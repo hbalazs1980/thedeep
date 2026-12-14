@@ -135,11 +135,11 @@ Az eredmény a `build/` könyvtárban:
 ### Kézikönyvek és puskalapok (PDF)
 
 ```
-sudo pacman -S --needed chromium   # ha még nincs Chromium vagy Google Chrome
+sudo pacman -S --needed chromium python-pillow python-img2pdf   # Chromium/Chrome, Pillow, img2pdf (vagy: pip install img2pdf)
 ./docs.sh
 ```
 
-A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
+A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is; ezeket a `tools/promo/` készíti. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
 
 Ha a sjasmplus nincs a PATH-on: `SJASMPLUS=/út/a/sjasmplus ./build.sh`. Debian/Ubuntu alatt az első lépés helyett: `sudo apt install git build-essential python3 python3-pil`.
 
@@ -151,6 +151,8 @@ A forrás felépítése:
   * `tools/music.py` – a zenék.
 * `tools/land.py` – a szárazföld 64×64-es cellatérképe és a látóhatár-sziluettek adatai (`src/gen/land.inc`).
 * `tools/shipsvg.py` – a kézikönyv hajórajzai (`docs/img/ships/`).
+* `tools/finale.py` – a hadjárat végi győzelmi zárókép.
+* `tools/promo/` – a plakát és a kazettaborító (a `docs.sh` hívja).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
 * `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött bővítés (menük, küldetések, zene, nézetek, fegyverek) a DAT-ban.

@@ -24,6 +24,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 | `tools/land.py` | Land map (64×64 cells of 512 m) and lighthouses (`LIGHTS`) → `src/gen/land.inc` |
 | `tools/missions.py` | The 30 career missions (type, date, target, time limit, allies) |
 | `tools/mkdat.py` | Packs `THEDEEP.DAT` (pictures, music, page-2 code `code2.bin`) |
+| `tools/promo/` | Promo poster (A3) and cassette J-card, HU/EN, built by `docs.sh` into `build/docs/promo/` (needs img2pdf + Chrome). It reads ship SVGs and screenshots `docs/img/v5_*/v7_*/v8_*`, `uni/hu_30.png`, `uni/en_30.png`: if you rename those, update `prepare_shots()` in `tools/promo/build.py`. |
 | `tools/shipsvg.py` | Ship side-view SVGs for the manual (`docs/img/ships/`) |
 | `docs/manual.html`, `docs/manual_en.html` | User manuals (HU/EN). **Edit the HTML directly.** |
 | `docs/cheat_hu.html`, `docs/cheat_en.html` | One-page cheatsheets (each must stay **1 page**) |
@@ -38,7 +39,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 ## Build
 ```sh
 SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.DAT, build/m.sym, build/m.lst
-./docs.sh                                 # -> build/docs/*.pdf (needs Chromium/Chrome)
+./docs.sh                                 # -> build/docs/*.pdf + build/docs/promo/ (needs Chromium/Chrome, Pillow, img2pdf)
 ```
 - The script runs these steps: land.py → gen.py → `mkdat.py --inc` → sjasmplus → mkdat.py. Python 3 needs Pillow.
 - sjasmplus: build it from github.com/z00m128/sjasmplus (cmake), or use the AUR package `sjasmplus-z00m128`.

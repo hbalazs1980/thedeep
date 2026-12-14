@@ -22,3 +22,5 @@ for x in manual.html:THEDEEP_hasznalati_utmutato.pdf \
     --print-to-pdf="$OUT/$pdf" "file://$PWD/docs/$src" 2>/dev/null
   echo "$OUT/$pdf"
 done
+# promo poster + cassette J-card (HU/EN), into $OUT/promo. Needs Pillow and img2pdf (pip install img2pdf).
+BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
