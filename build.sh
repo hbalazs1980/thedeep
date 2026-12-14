@@ -3,4 +3,5 @@ set -e
 cd "$(dirname "$0")"
 mkdir -p build
 python3 tools/gen.py >/dev/null
+python3 tools/mkdat.py >/dev/null
 cd src && ${SJASMPLUS:-sjasmplus} --nologo --msg=war --lst=../build/m.lst --sym=../build/m.sym "$@" main.asm

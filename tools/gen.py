@@ -5,6 +5,12 @@ from PIL import Image, ImageDraw
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'gen')
 os.makedirs(OUT, exist_ok=True)
+BIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'dat')
+os.makedirs(BIN, exist_ok=True)
+def wbin(name, data):
+    with open(os.path.join(BIN, name), 'wb') as f:
+        f.write(bytes(v & 0xFF for v in data))
+
 
 def w(name, lines):
     with open(os.path.join(OUT, name), 'w') as f:
@@ -240,8 +246,10 @@ for lab, hu, en in STRINGS:
     labs.append('%s equ str_block+%d' % (lab, len(blk_hu)))
     blk_hu += e_hu + [0] * (n - len(e_hu))
     blk_en += e_en + [0] * (n - len(e_en))
-w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs + ['str_block:'] + dbrow(blk_hu, 24) +
-  ['str_other:'] + dbrow(blk_en, 24))
+w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
+  ['m_nodat: db ' + ','.join(str(x) for x in enc('THEDEEP.DAT HIBA / MISSING') + [0])])
+wbin('str_hu.bin', blk_hu)
+wbin('str_en.bin', blk_en)
 
 # ---------------------------------------------------------------- 4-colour expansion
 # pixel p (0=left) of a byte: colour bit0 at bit (7-p), bit1 at bit (3-p)
@@ -387,30 +395,32 @@ VIEW_LINES = 128
 def ent(lines, mb, lm, rm, ld1, pal):
     pal = (pal + [0] * 8)[:8]
     return [(256 - lines) & 0xFF, mb, lm, rm, ld1 & 0xFF, ld1 >> 8, 0, 0] + pal
-lpt = []
-lpt += ent(10, MB4, LM, RM, NICK_STAT, [nick(0, 0, 0), nick(6, 6, 2), nick(7, 5, 0), nick(2, 6, 3)])
+STAT_PAL = [nick(0, 0, 0), nick(6, 6, 2), nick(7, 5, 0), nick(2, 6, 3)]
+MSG_PAL = [nick(0, 0, 0), nick(7, 7, 0), nick(7, 1, 0), nick(2, 7, 3)]
 # periscope eyepiece: one LPT line per view row, margins follow a superellipse
 VP_A, VP_N = 19.4, 4.0
-vp_w = []
+vp_lm = []
 for y in range(VIEW_LINES):
     dy = abs(y + 0.5 - VIEW_LINES / 2.0) / (VIEW_LINES / 2.0)
     wdt = VP_A * (max(0.0, 1.0 - dy ** VP_N)) ** (1.0 / VP_N)
     half = max(2, int(round(wdt)))
-    lm = LM + 20 - half
-    rm = RM - 20 + half
-    vp_w.append(half)
-    lpt += ent(1, MB4, lm, rm, NICK_VA + y * 80 + (lm - LM) * 2, [0, 0, 0, 0])
+    vp_lm.append(LM + 20 - half)
+head = ent(10, MB4, LM, RM, NICK_STAT, STAT_PAL)
+rest = []
 for i in range(13):
-    lpt += ent(8, MB4, LM, RM, NICK_PANEL + i * 640, PANEL_PAL)
-lpt += ent(10, MB4, LM, RM, NICK_MSG, [nick(0, 0, 0), nick(7, 7, 0), nick(7, 1, 0), nick(2, 7, 3)])
+    rest += ent(8, MB4, LM, RM, NICK_PANEL + i * 640, PANEL_PAL)
+rest += ent(10, MB4, LM, RM, NICK_MSG, MSG_PAL)
 # border / sync part (as used by EXOS)
 tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0x3F),
         (0xFF, 0x10, 0x3F, 0x20), (0xFC, 0x12, 0x06, 0x3F), (0xDE, 0x13, 0x3F, 0x00)]
 for t in tail:
-    lpt += list(t) + [0] * 12
-w('lpt.inc', ['LPT_SIZE equ %d' % len(lpt), 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+    rest += list(t) + [0] * 12
+LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
+w('lpt.inc', ['LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
-              'LPT_E_MSG equ LPT_E_PANEL+16*13', 'lpt_template:'] + dbrow(lpt, 16))
+              'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
+              'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +
+  ['LPT_REST_LEN equ %d' % len(rest), 'lpt_vplm:'] + dbrow(vp_lm, 16))
 # visual range per half-hour (metres)
 vis = []
 for step in range(48):

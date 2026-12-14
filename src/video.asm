@@ -11,25 +11,76 @@ video_init:
         call clear_seg
         ; LPT for buffer A (FC) and buffer B (FE, LD1 +0x8000)
         MAPSEG SEG_VB
-        call .cpy
-        ld hl,WIN+(LPT_E_VIEW&0x3FFF)+5
-        ld de,16
-        ld b,LPT_NVIEW
-.hb:    set 7,(hl)
-        add hl,de
-        djnz .hb
+        ld c,0x80
+        call build_lpt
         MAPSEG SEG_VA
-        call .cpy
+        ld c,0
+        call build_lpt
         ld a,BORDER_COL
         ld (border_col),a
         ld a,1
         ld (back_buf),a         ; A shown, draw into B
         jr nick_lpt_ports
-.cpy:   ld hl,lpt_template
+
+; build the LPT in the mapped segment; C = 0x00 / 0x80 added to view LD1
+build_lpt:
+        ld a,c
+        ld (bl_or),a
+        ld hl,lpt_head
         ld de,WIN+(NICK_LPT&0x3FFF)
-        ld bc,LPT_SIZE
+        ld bc,16
+        ldir
+        xor a
+        ld hl,0                 ; y*80
+        ld ix,lpt_vplm
+.vl:    push af
+        ld a,0xFF
+        ld (de),a               ; 1 line
+        inc de
+        ld a,LPT_MB
+        ld (de),a
+        inc de
+        ld a,(ix+0)
+        ld (de),a               ; LM
+        inc de
+        ld b,a
+        ld a,2*LPT_LM0+40
+        sub b
+        ld (de),a               ; RM
+        inc de
+        ld a,b
+        sub LPT_LM0
+        add a,a
+        push hl
+        add a,l
+        ld l,a
+        jr nc,.nc
+        inc h
+.nc:    ld a,l
+        ld (de),a               ; LD1 low
+        inc de
+        ld a,(bl_or)
+        or h
+        ld (de),a               ; LD1 high
+        inc de
+        pop hl
+        ld bc,80
+        add hl,bc
+        xor a
+        ld b,10
+.z:     ld (de),a               ; LD2 + palette
+        inc de
+        djnz .z
+        inc ix
+        pop af
+        inc a
+        cp LPT_NVIEW
+        jr c,.vl
+        ld hl,lpt_rest
+        ld bc,LPT_REST_LEN
         ldir
         ret
+bl_or:  db 0
 
 ; program Nick with the LPT of the buffer currently shown
 nick_lpt_ports:

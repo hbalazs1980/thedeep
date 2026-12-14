@@ -5,21 +5,21 @@ down 46
 wait 10
 up 46
 wait 100
-poke 4DF1 E
-poke 4DFE 39 30
+poke 4B2C E
+poke 4B39 39 30
 wait 30
 down 27
 wait 4
 up 27
 wait 60
 shot s1.ppm
-poke 4DF1 3
-poke 4DFE 20 4E
+poke 4B2C 3
+poke 4B39 20 4E
 wait 50
 down 26
 wait 4
 up 26
 wait 100
 shot s2.ppm
-peek 4DFE 2
-peek 4DF1 1
+peek 4B39 2
+peek 4B2C 1

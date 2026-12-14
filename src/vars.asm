@@ -171,3 +171,6 @@ rs_type:    db 0
 rs_sink:    db 0
 rs_maxy:    db 0
 scl_tab:    ds 130
+
+str_block:  ds STR_LEN
+dat_buf:    ds DAT_BUFSZ

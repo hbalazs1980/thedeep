@@ -238,7 +238,8 @@ def rle(data):
     return out
 
 prle = rle(pbytes)
-w('panelgfx.inc', ['PANEL_RAW equ %d' % len(pbytes), 'panel_rle:'] + dbrow(prle, 16) + ['panel_rle_end:'])
+w('panelgfx.inc', ['PANEL_RAW equ %d' % len(pbytes)])
+wbin('panel.bin', pbytes)
 
 # preview
 def nick_rgb(v):

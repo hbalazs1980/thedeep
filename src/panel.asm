@@ -20,32 +20,13 @@ panel_init:
         ld a,SEG_PN
         ld (cur_p3),a
         out (0xB3),a
-        ; decode RLE background
-        ld hl,panel_rle
-        ld de,WIN
-.dl:    ld a,(hl)
-        inc hl
-        bit 7,a
-        jr nz,.run
-        inc a
-        ld c,a
-        ld b,0
-        ldir
-        jr .nx
-.run:   and 0x7F
-        add a,3
-        ld b,a
-        ld a,(hl)
-        inc hl
-.rl:    ld (de),a
-        inc de
-        djnz .rl
-.nx:    push hl
-        ld hl,WIN+PANEL_RAW
-        or a
-        sbc hl,de
-        pop hl
-        jr nz,.dl
+        ld a,D_PANEL
+        ld b,SEG_PN
+        ld hl,WIN
+        call dat_load
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
         ; labels in the current language
         ld hl,panel_labels
 .lb:    ld a,(hl)

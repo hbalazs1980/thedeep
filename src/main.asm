@@ -46,6 +46,11 @@ start:
         ld bc,3
         ldir
         call alloc_segments
+        ld a,D_STR_HU
+        ld b,0
+        ld hl,str_block
+        call dat_load
+        push af
         di
         ld a,0xC3
         ld (0x0038),a
@@ -56,8 +61,16 @@ start:
         call video_init
         ld a,0x30               ; video interrupt only
         out (0xB4),a
+        ld a,1
+        ld (isr_on),a
         ei
-        call rnd_seed
+        pop af
+        jr z,.datok
+        ld de,m_nodat
+        ld a,2
+        call post_msg
+        jr $
+.datok: call rnd_seed
         jp title_screen
 
 ; =====================================================================
@@ -312,6 +325,7 @@ rnd:
         INCLUDE "sim.asm"
         INCLUDE "ships.asm"
         INCLUDE "game.asm"
+        INCLUDE "dat.asm"
 
 ; =====================================================================
 ;  data
@@ -324,6 +338,7 @@ rnd:
         INCLUDE "gen/ships.inc"
         INCLUDE "gen/vis.inc"
         INCLUDE "gen/panelgfx.inc"
+        INCLUDE "gen/dat.inc"
 
         INCLUDE "vars.asm"
 

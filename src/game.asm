@@ -118,19 +118,13 @@ title_panel:
         jr .lp
 ; switch Hungarian <-> English: swap the active string block with the other one
 lang_toggle:
-        ld hl,str_block
-        ld de,str_other
-        ld bc,STR_LEN
-.lp:    ld a,(de)
-        ldi
-        dec hl
-        ld (hl),a
-        inc hl
-        jp pe,.lp
         ld a,(lang)
         xor 1
         ld (lang),a
-        ret
+        add a,D_STR_HU
+        ld b,0
+        ld hl,str_block
+        jp dat_load
 lang:   db 0
 
 title_lines:

@@ -1,0 +1,10 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+peeks isr_on 1
+peeks dl_rem 3
+peeks dl_dst 2
+peeks dl_len 2
+peeks dat_buf 16
+pages
+shot g1.ppm
