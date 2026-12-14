@@ -1,0 +1,873 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+down 46
+wait 14
+up 46
+wait 40
+shot c1.ppm
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 40
+down 46
+wait 14
+up 46
+wait 200
+shot c2.ppm
+down 46
+pokes mis_no 29
+pokes mis_rec 5 50 15 5 4 3 20 30 16 238 0 60 2 9 8 0
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot f_ord.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot f_g1.ppm
+peeks ships 640
+peeks fk_out 1
+wait 14
+w16 conv_wait 2
+wait 100
+down 14
+wait 14
+up 14
+wait 14
+down 14
+wait 14
+up 14
+wait 14
+down 14
+wait 14
+up 14
+wait 14
+down 14
+wait 14
+up 14
+wait 14
+down 14
+wait 14
+up 14
+wait 14
+wait 750
+wait 500
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc
+step 997
+pc

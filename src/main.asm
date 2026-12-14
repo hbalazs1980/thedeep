@@ -265,6 +265,9 @@ K_TAB   equ 0x17
 K_G     equ 0x0A
 K_J     equ 0x30
 K_F3    equ 0x22
+K_1     equ 0x19
+K_2     equ 0x1E
+K_3     equ 0x1D
 K_X     equ 0x05
 K_Z     equ 0x06
 K_LSH   equ 0x07
@@ -405,6 +408,7 @@ code2:
         INCLUDE "music.asm"
         INCLUDE "view2.asm"
         INCLUDE "weapons.asm"
+        INCLUDE "allies.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:

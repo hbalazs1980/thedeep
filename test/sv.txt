@@ -21,18 +21,18 @@ down 46
 wait 14
 up 46
 wait 200
-peek 5065 1
+peek 5554 1
 down 27
 wait 14
 up 27
 wait 300
 shot sv1.ppm
 wait 400
-peek 5065 1
+peek 5554 1
 down 26
 wait 14
 up 26
 wait 300
 shot sv2.ppm
-peek 5065 1
+peek 5554 1
 pc

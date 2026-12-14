@@ -8,7 +8,7 @@ SH_Y     equ 5
 SH_HEAD  equ 8
 SH_THEAD equ 9
 SH_SPD   equ 10     ; kn 8.8
-SH_HP    equ 11
+SH_HP    equ 32     ; hits it can take
 SH_SINK  equ 12
 SH_TX    equ 13     ; target x (m)
 SH_TY    equ 15
@@ -27,6 +27,78 @@ SH_GUN   equ 31     ; shell hits taken
 T_FREIGHTER equ 1
 T_TANKER    equ 2
 T_DESTROYER equ 3
+T_TORPBOAT  equ 4       ; Italian Spica-class torpedo boat (escort)
+T_ALLYSUB   equ 5       ; own: U-class submarine of the 10th Flotilla
+T_CRUISER   equ 6       ; own: Force K light cruiser
+T_ALLYDD    equ 7       ; own: Force K destroyer
+NTYPES      equ 7
+
+; per-type data (8 bytes): turn/tick, accel (kn/256 per tick), hunt speed kn,
+; depth-charge pattern, gun range (100 m), size (16 = destroyer-ish), hit points, flags
+TY_TURN     equ 0
+TY_ACC      equ 1
+TY_HUNT     equ 2
+TY_DCS      equ 3
+TY_GUN      equ 4
+TY_SIZE     equ 5
+TY_HP       equ 6
+TY_FLAGS    equ 7
+TF_ESCORT   equ 1
+TF_ALLY     equ 2
+ty_tab:
+        db 2,0x10, 0,0,  0,16,1,0                 ; freighter (6-8000 GRT, ~9 kn)
+        db 1,0x0C, 0,0,  0,18,2,0                 ; tanker (slow to turn and to speed up)
+        db 5,0x40,32,6, 60,13,1,TF_ESCORT         ; destroyer (Soldati / Navigatori: 32+ kn)
+        db 6,0x48,30,4, 45, 9,1,TF_ESCORT         ; torpedo boat (Spica: 34 kn design)
+        db 2,0x20,10,0,  0, 7,1,TF_ALLY           ; U-class submarine
+        db 3,0x30,30,0,110,19,3,TF_ALLY           ; Arethusa-class light cruiser
+        db 5,0x40,32,0, 60,13,2,TF_ALLY           ; L-class destroyer
+
+; IY = ship -> A = shell hits (12-pounder equivalents) that sink it
+gun_limit:
+        ld a,(iy+SH_TYPE)
+        cp T_TORPBOAT
+        ld a,3
+        ret z
+        ld a,(iy+SH_TYPE)
+        cp T_DESTROYER
+        ld a,5
+        ret z
+        ld a,(iy+SH_TYPE)
+        cp T_CRUISER
+        ld a,12
+        ret z
+        ld a,8
+        ret
+
+; A = field -> A = value for the ship at IX (preserves BC, DE, HL)
+ty_get:
+        push hl
+        push de
+        ld e,a
+        ld a,(ix+SH_TYPE)
+        dec a
+        add a,a
+        add a,a
+        add a,a
+        add a,e
+        ld e,a
+        ld d,0
+        ld hl,ty_tab
+        add hl,de
+        ld a,(hl)
+        pop de
+        pop hl
+        ret
+; Z flag set if the ship at IX has flag bit(s) A
+ty_flag:
+        push bc
+        ld c,a
+        ld a,TY_FLAGS
+        call ty_get
+        and c
+        pop bc
+        ret
 
 ST_CRUISE   equ 0
 ST_HUNT     equ 1
@@ -75,6 +147,11 @@ tgt_delta:
 
 ; turn ship heading toward A by at most C per tick
 turn_toward:
+        ld b,a
+        ld a,TY_TURN
+        call ty_get
+        ld c,a
+        ld a,b
         sub (ix+SH_HEAD)        ; signed difference
         jr z,.done
         jp m,.neg
@@ -97,6 +174,10 @@ turn_toward:
 ; approach speed: HL = target kn 8.8, step 0x40 per tick
 speed_toward:
         ld (st_t),hl
+        ld a,TY_ACC
+        call ty_get
+        ld c,a
+        ld b,0
         ld e,(ix+SH_SPD)
         ld d,(ix+SH_SPD+1)
         or a
@@ -104,16 +185,15 @@ speed_toward:
         ret z
         bit 7,h
         jr nz,.dec
-        ld bc,0x41
+        inc bc
         or a
         sbc hl,bc
         jr c,.set
+        dec bc
         ex de,hl
-        ld bc,0x40
         add hl,bc
         jr .st
-.dec:   ld bc,0x40
-        add hl,bc
+.dec:   add hl,bc
         bit 7,h
         jr z,.set
         ex de,hl
@@ -140,11 +220,13 @@ convoy_spawn:
         ld hl,conv_num
         inc (hl)
         xor a
+        ld (rep_on),a
+        ld (atk_sig),a
         ld (conv_alert),a
         ld (conv_seen),a
         ; clear ships
         ld hl,ships
-        ld bc,MAX_SHIPS*SH_SIZE
+        ld bc,CONV_SLOTS*SH_SIZE
 .clr:   ld (hl),0
         inc hl
         dec bc
@@ -297,8 +379,13 @@ convoy_spawn:
         ret z
         ld b,a
 .me:    push bc
+        ; the Italian escort forces relied heavily on torpedo boats
+        call rnd
+        cp 110
+        ld a,T_TORPBOAT
+        jr c,.mt
         ld a,T_DESTROYER
-        call place_ship
+.mt:    call place_ship
         pop bc
         ld de,SH_SIZE
         add ix,de
@@ -312,15 +399,17 @@ place_ship:
         ld (ix+SH_TYPE),a
         ld (ix+SH_STATE),ST_CRUISE
         ld c,a
-        cp T_DESTROYER
-        ld a,1
-        jr z,.hp
-        ld a,2
-.hp:    ld (ix+SH_HP),a
+        ld a,TY_HP
+        call ty_get
+        ld (ix+SH_HP),a
         ; tonnage (hundreds)
         ld a,c
+        cp T_TORPBOAT
+        ld a,7                  ; Spica: ~700 t
+        jr z,.tn
+        ld a,c
         cp T_DESTROYER
-        ld a,13
+        ld a,17                 ; Soldati: ~1700 t
         jr z,.tn
         ld a,c
         cp T_TANKER
@@ -420,7 +509,12 @@ form_escort:
 ; ---------------------------------------------------------------------
 ; per tick
 ships_tick:
-        ; convoy centre & zigzag
+        ld a,(fk_eng)           ; Force K action fades unless renewed
+        or a
+        jr z,.fk
+        dec a
+        ld (fk_eng),a
+.fk:    ; convoy centre & zigzag
         call convoy_tick
         ld a,(fired_t)
         or a
@@ -442,9 +536,9 @@ ships_tick:
         ret
 
 convoy_tick:
-        ; any ship alive?
+        ; any convoy ship alive?
         ld ix,ships
-        ld b,MAX_SHIPS
+        ld b,CONV_SLOTS
         ld de,SH_SIZE
 .any:   ld a,(ix+SH_TYPE)
         or a
@@ -560,10 +654,13 @@ ship_tick:
         ld h,(ix+7)
         call .outchk
         jr c,.gone
+        ld a,TF_ALLY
+        call ty_flag
+        jp nz,ally_tick
         call enemy_gun
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
-        jp z,destroyer_tick
+        ld a,TF_ESCORT
+        call ty_flag
+        jp nz,destroyer_tick
         jp merchant_tick
 .gone:  ld (ix+SH_TYPE),0
         ; last ship leaving?
@@ -624,6 +721,12 @@ ship_sinking:
         ld (ix+SH_SINK),a
         cp 250
         ret c
+        ld a,TF_ALLY
+        call ty_flag
+        jr nz,.ally
+        ld a,(ix+SH_LOST)
+        cp 0xA5                 ; sunk by a friendly unit
+        jr z,.team
         ld e,(ix+SH_TYPE)
         ld d,0
         ld hl,kills
@@ -635,6 +738,17 @@ ship_sinking:
         ld de,m_sunk
         ld a,2
         jp post_msg
+.team:  ld (ix+SH_TYPE),0
+        ld e,(ix+SH_TONS)
+        ld d,0
+        ld hl,(team_t)
+        add hl,de
+        ld (team_t),hl
+        ret
+.ally:  ld (ix+SH_TYPE),0
+        ld de,m_fsunk
+        ld a,2
+        jp game_msg
 
 merchant_tick:
         ld a,(conv_alert)
@@ -778,7 +892,9 @@ destroyer_tick:
         ld a,(ix+SH_TIMER)
         or a
         jr nz,.drop
-        ld (ix+SH_DROPS),4
+        ld a,TY_DCS
+        call ty_get
+        ld (ix+SH_DROPS),a
         ld (ix+SH_TIMER),50
 .drop:  ld a,(ix+SH_DROPS)
         or a
@@ -788,11 +904,34 @@ destroyer_tick:
         jr nz,.fast
         dec (ix+SH_DROPS)
         call drop_charge
-.fast:  ld hl,0x1A00            ; 26 kn
+.fast:  ld a,TY_HUNT
+        call ty_get
+        ld h,a
+        ld l,0
         call speed_toward
         jp ship_move
 .cruise:
-        ; station keeping like merchants
+        ; Force K in action: the escorts turn against it
+        ld a,(fk_eng)
+        or a
+        jr z,.nofk
+        ld hl,(fk_x)
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(fk_y)
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        call tgt_delta
+        call atan2
+        ld a,h
+        call turn_toward
+        ld a,TY_HUNT
+        call ty_get
+        ld h,a
+        ld l,0
+        call speed_toward
+        jp ship_move
+.nofk:  ; station keeping like merchants
         ld hl,(conv_obj+3)
         ld e,(ix+SH_OFFX)
         ld d,(ix+SH_OFFX+1)
@@ -1261,9 +1400,13 @@ torp_one:
         call approx_dist
         ld de,70
         ld a,(iy+SH_TYPE)
+        cp T_ALLYSUB            ; own torpedoes pass friendly units
+        jr nc,.nx
         cp T_DESTROYER
-        jr nz,.r
+        jr c,.r
         ld de,45
+        jr z,.r
+        ld de,35                ; torpedo boat
 .r:     or a
         sbc hl,de
         jr nc,.nx

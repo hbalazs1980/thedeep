@@ -334,13 +334,19 @@ render_ship:
         add hl,de
         jr nc,.dok
         ld hl,120
-.dok:   ex de,hl
-        ld hl,13000
+.dok:   push hl
+        ; K = 812 * size (13000 for a destroyer-sized ship), x4 when zoomed
+        ld a,TY_SIZE
+        call ty_get
+        ld de,812
+        call mul16x8
         ld a,(zoom)
         or a
         jr z,.k
-        ld hl,52000
-.k:     call div16
+        add hl,hl
+        add hl,hl
+.k:     pop de
+        call div16
         ld a,h
         or a
         jr nz,.hmax
@@ -962,10 +968,14 @@ draw_hydro:
         ld a,103
         sub c
         ld b,a
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
+        ld a,TF_ESCORT
+        call ty_flag
         ld a,3
-        jr z,.cc
+        jr nz,.cc
+        ld a,TF_ALLY
+        call ty_flag
+        ld a,2
+        jr nz,.cc
         ld a,1
 .cc:    call fill_box
 .cn:    pop bc

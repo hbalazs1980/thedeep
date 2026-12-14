@@ -54,7 +54,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDP5"
+save_magic: db "TDP6"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -130,8 +130,10 @@ conv_seen:  db 0
 panel_phase: db 0
 msg_timer:  dw 0
 
-MAX_SHIPS   equ 8
-SH_SIZE     equ 32
+MAX_SHIPS   equ 16
+CONV_SLOTS  equ 10              ; convoy ships use slots 0..9, friendly units 10..15
+ALLY_SLOT   equ 10
+SH_SIZE     equ 34
 ships:      ds MAX_SHIPS*SH_SIZE
 
 MAX_TORP    equ 4
@@ -168,7 +170,16 @@ mis_result: db 0            ; 1 success, 2 out of time, 3 lost
 mis_elapsed: dw 0           ; game minutes
 mis_rcn:    db 0
 prev_min:   db 0
-kills:      ds 4            ; by ship type
+kills:      ds 8            ; by ship type (own kills)
+team_t:     dw 0            ; tonnage sunk by friendly units (hundreds)
+rep_on:     db 0            ; convoy position reported to Malta
+rep_x:      dw 0
+rep_y:      dw 0
+atk_sig:    db 0            ; attack signal given
+radio_q:    db 0            ; queued radio message (received at periscope depth)
+radio_ix:   dw ships
+radio_arg:  dw 0
+stat_i:     db 0
 cs_ft:      db 0            ; forced tankers left while spawning
 tut_step:   db 0
 tut_t:      db 0

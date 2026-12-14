@@ -40,12 +40,8 @@ fire_gun:
         cp b
         jr nc,.miss
         inc (iy+SH_GUN)
-        ld a,(iy+SH_TYPE)
-        cp T_DESTROYER
-        ld a,5
-        jr z,.nd
-        ld a,8
-.nd:    cp (iy+SH_GUN)
+        call gun_limit
+        cp (iy+SH_GUN)
         jr z,.sink
         jr c,.sink
         ld de,m_ghit
@@ -89,6 +85,9 @@ sight_target:
         ld a,(ix+SH_STATE)
         cp ST_SINK
         jr z,.nx
+        ld a,TF_ALLY
+        call ty_flag
+        jr nz,.nx
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,(cur_vis)
@@ -392,9 +391,9 @@ enemy_gun:
         ld a,(clk_sec)
         and 7
         ret nz
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
-        jr z,.dd
+        ld a,TF_ESCORT
+        call ty_flag
+        jr nz,.dd
         ; merchants: only some carry a gun, and only once alarmed
         ld a,(ix+SH_TONS)
         and 1

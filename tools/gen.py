@@ -250,6 +250,44 @@ STRINGS = [
  ('s_diff2', 'NEHÉZSÉG: NEHÉZ', 'DIFFICULTY: HARD'),
  ('s_mexit', 'KILÉPÉS A JÁTÉKBÓL', 'EXIT GAME'),
  ('s_rn', 'É', 'N'),
+ ('o_fleet', 'FLOTTÁVAL SÜLLYESSZETEK EL', 'WITH THE FLOTILLA, SINK'),
+ ('o_ally', 'VELÜNK: ', 'WITH US: '),
+ ('o_asubs', ' TENGERALATTJÁRÓ ', ' SUBMARINES '),
+ ('o_fk', 'K-ERŐ', 'FORCE K'),
+ ('o_radio', 'RÁDIÓ 14 M FÖLÖTT: 1 KONVOJJELENTÉS', 'RADIO ABOVE 14 M: 1 CONTACT REPORT'),
+ ('o_radio2', '2 TÁMADÁSI JEL  3 HELYZETJELENTÉS', '2 ATTACK SIGNAL  3 STATUS REQUEST'),
+ ('s_radio', 'RÁDIÓ: ', 'RADIO: '),
+ ('r_cont', ': KONVOJ', ': CONVOY'),
+ ('r_att', ': TÁMADUNK!', ': ATTACKING!'),
+ ('r_hit', ': TALÁLAT A KONVOJBAN!', ': HITS ON THE CONVOY!'),
+ ('r_miss', ': A SORTŰZ MELLÉMENT', ': SALVO MISSED'),
+ ('r_lost', ' NEM JELENTKEZIK...', ' DOES NOT ANSWER...'),
+ ('r_sortie', 'MÁLTA: A K-ERŐ KIFUT!', 'MALTA: FORCE K SAILS!'),
+ ('r_eng', ': TŰZHARC A KONVOJJAL', ': ENGAGING THE CONVOY'),
+ ('r_dmg', ': SÉRÜLTEN HAZATÉRÜNK', ': DAMAGED, RETURNING'),
+ ('r_s0', ' ŐRHELYEN', ' ON STATION'),
+ ('r_s1', ' ÚTON', ' UNDER WAY'),
+ ('r_s3', ' HARCBAN', ' IN ACTION'),
+ ('r_s4', ' HAZATÉR', ' RETURNING'),
+ ('m_rsent', 'RÁDIÓ: KONVOJJELENTÉS ELKÜLDVE', 'RADIO: CONTACT REPORT SENT'),
+ ('m_rnone', 'NINCS LÁTOTT VAGY HALLOTT KONVOJ', 'NO CONVOY SEEN OR HEARD'),
+ ('m_rdeep', 'TÚL MÉLYEN VAGYUNK A RÁDIÓHOZ', 'TOO DEEP FOR THE RADIO'),
+ ('m_ratk', 'RÁDIÓ: JELZÉS - MINDENKI TÁMAD!', 'RADIO: SIGNAL - ALL BOATS ATTACK!'),
+ ('m_rnoal', 'NINCS SZÖVETSÉGES A KÖRZETBEN', 'NO FRIENDLY UNITS IN THE AREA'),
+ ('m_fsunk', 'RÁDIÓ: SZÖVETSÉGES HAJÓ ELSÜLLYEDT!', 'RADIO: A FRIENDLY SHIP WAS SUNK!'),
+ ('n_uph', 'UPHOLDER', 'UPHOLDER'),
+ ('n_urg', 'URGE', 'URGE'),
+ ('n_unb', 'UNBEATEN', 'UNBEATEN'),
+ ('n_aur', 'AURORA', 'AURORA'),
+ ('n_liv', 'LIVELY', 'LIVELY'),
+ ('n_ubr', 'UNBROKEN', 'UNBROKEN'),
+ ('n_uni', 'UNITED', 'UNITED'),
+ ('n_unr', 'UNRUFFLED', 'UNRUFFLED'),
+ ('n_pen', 'PENELOPE', 'PENELOPE'),
+ ('n_uns', 'UNSEEN', 'UNSEEN'),
+ ('n_ult', 'ULTOR', 'ULTOR'),
+ ('n_cle', 'CLEOPATRA', 'CLEOPATRA'),
+ ('n_jer', 'JERVIS', 'JERVIS'),
  ('s_rs', 'D', 'S'),
  ('s_rw', 'NY', ' W'),
  ('s_re', 'K', 'E'),
@@ -448,6 +486,34 @@ def ship_img(kind):
         d.line([(13, 4), (13, 13)], fill=1)
         for x in range(30, 96, 12): d.rectangle([x, 18, x + 3, 19], fill=2)
         for x in range(100, 119, 4): d.point((x, 11), fill=3)
+    elif kind == 'torpboat':   # Spica class: small, one funnel, low
+        d.polygon([(0, 21), (10, 31), (120, 31), (127, 25), (127, 23), (50, 24), (18, 23)], fill=1)
+        d.rectangle([34, 12, 50, 23], fill=2)
+        d.rectangle([38, 8, 46, 12], fill=2)
+        d.line([(43, 2), (43, 9)], fill=1); d.line([(39, 4), (47, 4)], fill=1)
+        d.polygon([(60, 11), (68, 11), (69, 23), (59, 23)], fill=1)
+        d.rectangle([16, 18, 26, 23], fill=2); d.line([(9, 19), (16, 19)], fill=2)
+        d.rectangle([96, 18, 106, 23], fill=2); d.line([(106, 19), (114, 19)], fill=2)
+        d.rectangle([76, 19, 88, 23], fill=2)
+        for x in range(36, 49, 4): d.point((x, 15), fill=3)
+    elif kind == 'allysub':    # U-class on the surface: low hull, conning tower
+        d.polygon([(0, 26), (8, 31), (118, 31), (127, 27), (127, 26), (60, 25)], fill=1)
+        d.polygon([(46, 25), (50, 12), (74, 12), (78, 25)], fill=1)
+        d.rectangle([52, 14, 72, 16], fill=2)
+        d.line([(58, 2), (58, 12)], fill=1); d.line([(64, 5), (64, 12)], fill=1)
+        d.rectangle([30, 21, 36, 25], fill=2); d.line([(24, 22), (30, 22)], fill=2)
+    elif kind == 'cruiser':    # Arethusa class light cruiser
+        d.polygon([(0, 16), (12, 31), (122, 31), (127, 22), (127, 18), (70, 19), (20, 17)], fill=1)
+        d.rectangle([24, 4, 44, 18], fill=2)
+        d.rectangle([28, 0, 38, 4], fill=2)
+        d.line([(36, 0), (36, 4)], fill=1)
+        d.polygon([(52, 3), (60, 3), (61, 18), (51, 18)], fill=1)
+        d.polygon([(66, 5), (74, 5), (75, 18), (65, 18)], fill=1)
+        d.rectangle([80, 11, 92, 18], fill=2)
+        d.rectangle([8, 13, 18, 17], fill=2); d.line([(2, 14), (8, 14)], fill=2)
+        d.rectangle([96, 13, 106, 18], fill=2); d.line([(106, 14), (114, 14)], fill=2)
+        d.rectangle([108, 15, 118, 19], fill=2); d.line([(118, 16), (124, 16)], fill=2)
+        for x in range(26, 43, 4): d.point((x, 8), fill=3)
     else:  # destroyer
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)
@@ -462,7 +528,7 @@ def ship_img(kind):
     return im
 
 ship_lines = []
-for kind in ('freighter', 'tanker', 'destroyer'):
+for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser'):
     im = ship_img(kind)
     px = im.load()
     rows = []
@@ -489,7 +555,7 @@ for kind in ('freighter', 'tanker', 'destroyer'):
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer')
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_destroyer')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x

@@ -12,6 +12,7 @@ MT_TANK     equ 1
 MT_DEST     equ 2
 MT_RECON    equ 3
 MT_RUN      equ 4
+MT_FLEET    equ 5
 
 MR_TYPE     equ 0
 MR_GOAL     equ 1
@@ -204,6 +205,7 @@ apply_mission:
         ld (air_st),a
         ld (air_seen),a
         call clock_tod
+        call allies_init
         ld a,(game_mode)
         cp GM_TUT
         ret nz
@@ -328,6 +330,7 @@ briefing:
         call pnum0
         ld de,s_hm00
         call pstr
+        call ally_lines
 .wait:  ld de,s_space
         ld b,23
         ld a,2
@@ -354,10 +357,13 @@ objective_line:
         ld c,2
         call at_panel
         ld a,(mis_rec+MR_TYPE)
+        ld de,o_fleet
+        cp MT_FLEET
+        jr z,.tn
         or a
         jr nz,.n0
         ld de,o_tons
-        call pstr
+.tn:    call pstr
         ld a,' '
         call pchar
         ld a,3
@@ -476,24 +482,47 @@ objective_done:
         ld hl,kills+T_TANKER
         cp MT_TANK
         jr z,.cnt
-        ld hl,kills+T_DESTROYER
         cp MT_DEST
-        jr z,.cnt
+        jr nz,.nd
+        ld a,(kills+T_DESTROYER)
+        ld hl,kills+T_TORPBOAT
+        add a,(hl)
+        jr .cnt1
+.nd:    cp MT_FLEET
+        jr z,.fleet
         cp MT_RECON
         jr z,.recon
         ; run: reach the harbour
         ld a,(docked)
         or a
         ret
-.cnt:   ld a,(mis_rec+MR_GOAL)
+.cnt:   ld a,(hl)
+.cnt1:  ld c,a
+        ld a,(mis_rec+MR_GOAL)
         ld b,a
-        ld a,(hl)
+        ld a,c
         cp b
         jr nc,.yes
 .no:    xor a
         ret
 .yes:   or 1
         ret
+.fleet: ; own + friendly tonnage >= goal * 10
+        ld a,(mis_rec+MR_GOAL)
+        ld l,a
+        ld h,0
+        ld de,10
+        call mul_hl_de
+        ex de,hl
+        push de
+        ld hl,(score_t)
+        ld de,(team_t)
+        add hl,de
+        pop de
+        or a
+        sbc hl,de
+        jr nc,.yes
+        jr .no
 .recon: ; a merchant within 6 km for 15 game minutes
         ld ix,ships
         ld b,MAX_SHIPS
@@ -501,7 +530,7 @@ objective_done:
         or a
         jr z,.rn
         cp T_DESTROYER
-        jr z,.rn
+        jr nc,.rn
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,6000
@@ -782,6 +811,47 @@ retry_ask:
         jp mission_again
 .menu:  call scr_close
         jp title_screen
+
+; friendly forces and radio keys on the orders page
+ally_lines:
+        ld a,(mis_rec+MR_FLAGS)
+        and MF_SUBS|MF_FORCEK
+        ret z
+        ld de,o_ally
+        ld b,16
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,(mis_rec+MR_FLAGS)
+        and MF_SUBS
+        jr z,.nk
+        rrca
+        add a,'0'
+        call pchar
+        ld de,o_asubs
+        call pstr
+        ld a,(mis_rec+MR_FLAGS)
+        and MF_FORCEK
+        jr z,.r
+        ld a,'+'
+        call pchar
+.nk:    ld a,(mis_rec+MR_FLAGS)
+        and MF_FORCEK
+        jr z,.r
+        ld de,o_fk
+        call pstr
+.r:     ld de,o_radio
+        ld b,18
+        ld c,2
+        ld a,1
+        call scr_text
+        ld de,o_radio2
+        ld b,19
+        ld c,2
+        ld a,1
+        jp scr_text
 
 ; ---------------------------------------------------------------------
 ; briefing page 1: the flotilla officer reads out the orders (typewriter text,

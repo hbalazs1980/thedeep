@@ -631,21 +631,28 @@ map_draw:
         ld a,(ix+SH_TYPE)
         or a
         jr z,.sn
+        ld a,TF_ALLY
+        call ty_flag            ; friendly units: positions known by radio
+        jr nz,.sk
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,9000
         or a
         sbc hl,de
         jr nc,.sn
-        ld l,(ix+3)
+.sk:    ld l,(ix+3)
         ld h,(ix+4)
         ld e,(ix+6)
         ld d,(ix+7)
         call map_xy
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
+        ld a,TF_ESCORT
+        call ty_flag
         ld a,3
-        jr z,.dc
+        jr nz,.dc
+        ld a,TF_ALLY
+        call ty_flag
+        ld a,2
+        jr nz,.dc
         ld a,1
 .dc:    push af
         dec b

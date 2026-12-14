@@ -856,10 +856,16 @@ draw_map:
         ld c,1
         jr z,.sp
         ld c,3
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
+        ld a,TF_ALLY
+        call ty_flag
+        ld a,C_BLACK
+        ld c,1
+        jr nz,.sp
+        ld c,3
+        ld a,TF_ESCORT
+        call ty_flag
         ld a,C_RED
-        jr z,.sp
+        jr nz,.sp
         ld a,C_STEEL
 .sp:    call map_plot
 .sn:    pop bc

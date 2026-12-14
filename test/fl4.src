@@ -1,0 +1,128 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+down 46
+wait 14
+up 46
+wait 40
+down 39
+wait 20
+up 39
+wait 60
+down 39
+wait 20
+up 39
+wait 60
+down 39
+wait 20
+up 39
+wait 60
+down 46
+wait 14
+up 46
+wait 200
+down 46
+wait 30
+up 46
+wait 150
+pokes mis_no 29
+pokes mis_rec 5 50 15 5 4 3 20 30 16 238 0 60 2 9 8 0
+down 46
+wait 30
+up 46
+wait 150
+down 46
+wait 30
+up 46
+wait 150
+shot f_ord.ppm
+down 46
+wait 30
+up 46
+wait 300
+shot f_g1.ppm
+peeks ships 640
+peeks fk_out 1
+wait 14
+w16 conv_wait 2
+wait 100
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2
+pokes time_scale 4
+wait 250
+peeks clk_sec 3
+peeks ships 512
+peeks team_t 2

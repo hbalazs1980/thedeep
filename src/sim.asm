@@ -222,7 +222,17 @@ handle_input:
         jr c,.ts
         xor a
 .ts:    ld (time_scale),a
-.nt:    ; torpedo: on release of SPACE / fire, unless it was used for ballast
+.nt:    ; radio: 1 contact report, 2 attack signal, 3 status
+        KEYHIT K_1
+        ld a,1
+        call nz,radio_key
+        KEYHIT K_2
+        ld a,2
+        call nz,radio_key
+        KEYHIT K_3
+        ld a,3
+        call nz,radio_key
+        ; torpedo: on release of SPACE / fire, unless it was used for ballast
         KEYTEST K_SPACE
         ld a,0
         jr z,.su
@@ -266,6 +276,7 @@ sim_tick:
         call clock_tick
         call sub_tick
         call ships_tick
+        call radio_tick
         jp air_tick
 
 clock_tick:
