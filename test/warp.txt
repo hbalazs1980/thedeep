@@ -20,11 +20,11 @@ wait 200
 poke 4F62 4
 peek 4F64 3
 peek 4F62 1
-peek 359A 2
+peek 35B0 2
 wait 500
 peek 4F64 3
 peek 4F62 1
-peek 359A 2
+peek 35B0 2
 shot w1.ppm
 poke 4F62 0
 wait 100

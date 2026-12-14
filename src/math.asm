@@ -5,11 +5,21 @@
 ; DE * A -> C:HL (unsigned 24-bit)
 mul16x8:
         ld hl,0
-        ld c,0
+        ld c,l
+        or a
+        ret z
         ld b,8
+        ; skip leading zero bits (small multipliers are common)
+.z:     dec b
+        add a,a
+        jr nc,.z
+        ld h,d          ; top set bit: HL = DE
+        ld l,e
+        inc b
+        jr .n
 .l:     add hl,hl
         rl c
-        rla
+        add a,a
         jr nc,.n
         add hl,de
         jr nc,.n

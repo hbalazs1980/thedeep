@@ -263,9 +263,16 @@ game_loop:
         ld a,b
         ld (last_frame),a
         sub c
-        cp 12
+        ld c,12
+        ld b,a
+        ld a,(time_scale)
+        cp 3
+        ld a,b
+        jr c,.cap
+        ld c,60         ; strong warp: allow catching up after a drawn frame
+.cap:   cp c
         jr c,.ok
-        ld a,12
+        ld a,c
 .ok:    ld hl,tick_acc
         add a,(hl)
         ld (hl),a
@@ -299,12 +306,17 @@ game_loop:
 .rv:    ld a,(time_scale)
         cp 3
         jr c,.rv1
-        ; strong time warp: draw only every 8th loop, the rest goes to the simulation
-        ld a,(loop_cnt)
-        and 7
-        jr z,.rv1
+        ; strong time warp: draw only every ~0.5 s, the rest goes to the simulation
+        ld a,(last_rend)
+        ld b,a
+        ld a,(frame_cnt)
+        sub b
+        cp 25
+        jr nc,.rv0
         call engine_sound
         jr .rd
+.rv0:   ld a,(frame_cnt)
+        ld (last_rend),a
 .rv1:   call render_view
         call panel_step
 .rd:
@@ -630,6 +642,7 @@ seg_free:   ds 16
 exos_irq:   ds 3
 exos_st:    ds 8
 loop_cnt:   dw 0
+last_rend:  db 0
 prof_t:     db 0
 prof_r:     dw 0
 prof_p:     dw 0

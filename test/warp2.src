@@ -1,0 +1,40 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+down 46
+wait 14
+up 46
+wait 40
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 200
+down 46
+wait 14
+up 46
+wait 200
+pokes time_scale 4
+peeks clk_sec 3
+peeks time_scale 1
+peeks loop_cnt 2
+wait 500
+peeks clk_sec 3
+peeks time_scale 1
+peeks loop_cnt 2
+shot w1.ppm
+pokes time_scale 0
+wait 100
+down 17
+wait 14
+up 17
+pokes time_scale 4
+peeks clk_sec 3
+peeks time_scale 1
+wait 150
+peeks clk_sec 3
+peeks time_scale 1
+shot w2.ppm
