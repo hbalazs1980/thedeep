@@ -242,6 +242,9 @@ briefing:
         ld hl,txt_buf
         call dat_p2
         call brief_officer
+        ld a,(game_mode)
+        cp GM_FREE
+        ret z                   ; free patrol: no orders page
         xor a
         call scr_open
         MAPSEG SEG_PN
