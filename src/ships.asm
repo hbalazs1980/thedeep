@@ -212,7 +212,8 @@ ship_move:
         ld a,132
         call mulfrac
         ld a,(ix+SH_HEAD)
-        jp move_obj
+        call move_obj
+        jp ship_land
 
 ; ---------------------------------------------------------------------
 ; spawn a convoy
@@ -564,6 +565,8 @@ convoy_tick:
         call mulfrac
         ld a,(conv_head)
         call move_obj
+        call conv_land
+        ld ix,conv_obj
         ; zigzag
         ld hl,(conv_zig)
         dec hl
@@ -1361,6 +1364,14 @@ torp_one:
         ld hl,5933              ; Mk VIII: 45 kn
         ld a,(ix+8)
         call move_obj
+        call land_obj
+        or a
+        jr z,.sea
+        ld (ix+0),0             ; ran onto the shore
+        ld de,m_tshore
+        ld a,3
+        jp post_msg
+.sea:
         ld l,(ix+9)
         ld h,(ix+10)
         ld de,23

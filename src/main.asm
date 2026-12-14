@@ -122,6 +122,7 @@ isr:
         ld a,(cur_p3)
         out (0xB3),a
         call kbd_scan
+        call kbd_latch
         call snd_frame
         ; alarm: cabin light flashes red
         ld a,(alarm_t)
@@ -295,22 +296,58 @@ K_F1    equ 0x27
 
 ; edge detection: call once per frame; kpress = newly pressed bits
 kbd_edges:
+        ; presses latched by the interrupt since the last call (a slow
+        ; frame, e.g. a chart redraw, must not lose a short key press)
+        di
+        ld hl,klatch
+        ld de,kpress
+        ld b,10
+.lp:    ld a,(hl)
+        ld (de),a
+        ld (hl),0
+        inc hl
+        inc de
+        djnz .lp
+        xor a
+        ld (klatch_age),a
+        ei
+        ret
+
+; interrupt: latch new presses (1 = up before AND down now); old ones expire
+kbd_latch:
         ld hl,kbd
         ld de,kbd_prev
-        ld ix,kpress
+        ld ix,klatch
         ld b,10
-.lp:    ld a,(de)               ; prev (1 = up)
-        ld c,(hl)               ; cur
-        cpl                     ; prev down
-        or c                    ; down before or up now -> 1
-        cpl                     ; 1 = up before AND down now
+        ld c,0
+.lp:    ld a,(de)
+        cpl
+        or (hl)
+        cpl
+        or (ix+0)
         ld (ix+0),a
-        ld a,c
+        or c
+        ld c,a
+        ld a,(hl)
         ld (de),a
         inc hl
         inc de
         inc ix
         djnz .lp
+        ld a,c
+        or a
+        ret z
+        ld hl,klatch_age
+        inc (hl)
+        ld a,(hl)
+        cp 25
+        ret c
+        ld (hl),0
+        ld hl,klatch
+        ld b,10
+.cl:    ld (hl),0
+        inc hl
+        djnz .cl
         ret
 
         MACRO KEYHIT code       ; NZ if newly pressed this frame
@@ -409,6 +446,7 @@ code2:
         INCLUDE "view2.asm"
         INCLUDE "weapons.asm"
         INCLUDE "allies.asm"
+        INCLUDE "land.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:

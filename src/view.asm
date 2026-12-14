@@ -195,6 +195,7 @@ mul_hl_de:
 
 ; ---------------------------------------------------------------------
 draw_periscope:
+        call draw_land
         ; collect visible ships
         xor a
         ld (vis_n),a
@@ -306,14 +307,17 @@ draw_periscope:
         jp draw_reticle
 
 ; A = ship index -> IY
-ship_ptr:
+ship_ptr:                       ; x SH_SIZE (34 = 32 + 2)
         ld l,a
         ld h,0
         add hl,hl
+        ld d,h
+        ld e,l
         add hl,hl
         add hl,hl
         add hl,hl
         add hl,hl
+        add hl,de
         ld de,ships
         add hl,de
         push hl
@@ -846,7 +850,23 @@ draw_reticle:
         call pnum0
         ld a,CH_DEG
         call pchar
+        ; depth in the periscope view
+        ld a,(sub_depth+1)
+        cp 2
+        jr c,.nd
         ld b,12
+        ld c,25
+        call at_rowcol
+        ld a,(sub_depth+1)
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum
+        ld a,' '
+        call pchar
+        ld a,'M'
+        call pchar
+.nd:    ld b,12
         ld c,33
         call at_rowcol
         ld a,'X'

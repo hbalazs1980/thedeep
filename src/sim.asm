@@ -171,6 +171,9 @@ handle_input:
         ld (peri_rel),hl
 .nrk:   KEYHIT K_N
         jr z,.nn
+        ld a,(map_on)
+        or a
+        jr nz,.nn               ; on the chart N zooms the chart
         ld a,(zoom)
         xor 1
         ld (zoom),a
@@ -437,7 +440,18 @@ sub_tick:
         call mulfrac
         pop af
         ld ix,sub_obj
+        push hl
+        ld hl,(sub_obj+2)
+        ld (sv_pos),hl
+        ld hl,(sub_obj+4)
+        ld (sv_pos+2),hl
+        ld hl,(sub_obj+6)
+        ld (sv_pos+4),hl
+        pop hl
         call move_obj
+        call land_obj
+        or a
+        call nz,aground
         ; clamp to map
         ld hl,(sub_x)
         call clamp_map

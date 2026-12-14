@@ -25,6 +25,8 @@ rnd_state:  dw 0x5A3C
 kbd:        ds 10,0xFF
 kbd_prev:   ds 10,0xFF
 kpress:     ds 10
+klatch:     ds 10
+klatch_age: db 0
 
 hl_col:     db 0
 hl_y:       db 0

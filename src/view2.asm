@@ -546,34 +546,34 @@ map_step:
         sub b
         cp 50
         ret c
+        xor a                   ; only the rows our markers touched
+        jr map_redraw
 map_draw:
+        ld a,1                  ; everything
+map_redraw:
+        ld (ml_full),a
         ld a,(frame_cnt)
         ld (map_t),a
         MAPSEG SEG_PN
-        ; clear the chart square (rows 0..191, bytes 0..48)
-        ld b,0
-.cl:    push bc
-        ld a,b
-        ld l,a
-        ld h,0
-        add hl,hl
-        ld de,view_rowaddr
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        ld h,d
-        ld l,e
-        inc de
-        ld (hl),0
-        ld bc,48
-        ldir
-        pop bc
-        inc b
-        ld a,b
-        cp 192
-        jr c,.cl
-        ; frame + grid crosses every 4 km (24 px)
+        call map_origin
+        ld hl,(map_ox)
+        ld de,(ml_lox)
+        or a
+        sbc hl,de
+        jr nz,.mv
+        ld hl,(map_oy)
+        ld de,(ml_loy)
+        or a
+        sbc hl,de
+        jr z,.nmv
+.mv:    ld a,1
+        ld (ml_full),a
+.nmv:   ld hl,(map_ox)
+        ld (ml_lox),hl
+        ld hl,(map_oy)
+        ld (ml_loy),hl
+        call map_land
+        ; frame
         ld b,0
         ld de,0
         ld hl,196
@@ -584,35 +584,34 @@ map_draw:
         ld hl,196
         ld a,1
         call hline
+        ; grid crosses every 4 km
         ld c,0
-.gy:    ld e,0
+.gy:    ld b,0
 .gx:    push bc
-        push de
-        ld a,c
-        add a,MAP_PX
-        ld b,a
-        ld a,e
-        add a,MAP_PX
-        ld e,a
-        ld d,0
+        ld h,b
+        ld l,0
+        ld d,c
+        ld e,l
+        call map_xy
+        jr c,.gn
         ld a,1
         call pset
-        pop de
-        pop bc
-        ld a,e
-        add a,24
-        ld e,a
-        cp 192
+.gn:    pop bc
+        ld a,b
+        add a,16                ; 4096 m
+        ld b,a
+        cp 128
         jr c,.gx
         ld a,c
-        add a,24
+        add a,16
         ld c,a
-        cp 192
+        cp 128
         jr c,.gy
         ; harbour
         ld hl,PORT_X
         ld de,PORT_Y
         call map_xy
+        jr c,.nh
         ld a,b
         sub 3
         ld b,a
@@ -622,8 +621,9 @@ map_draw:
         dec de
         dec de
         dec de
-        ld a,1
+        ld a,3
         call fill_box
+.nh:
         ; ships: merchants cream, warships red (only those within 9 km)
         ld ix,ships
         ld b,MAX_SHIPS
@@ -645,6 +645,11 @@ map_draw:
         ld e,(ix+6)
         ld d,(ix+7)
         call map_xy
+        jr c,.sn
+        ld a,b
+        dec a
+        ld c,3
+        call ml_mark
         ld a,TF_ESCORT
         call ty_flag
         ld a,3
@@ -673,6 +678,13 @@ map_draw:
         ld (mp_sx),de
         ld a,b
         ld (mp_sy),a
+        sub 17
+        jr nc,.bm
+        xor a
+.bm:    ld c,35
+        call ml_mark
+        ld a,(mp_sy)
+        ld b,a
         ld c,4
         dec b
         dec b
@@ -799,22 +811,42 @@ nd_h:   db 0
 nd_c:   db 0
 
 ; world HL = x, DE = y -> DE = px x, B = px y
-map_xy:
+map_xy:                         ; HL = x, DE = y (m) -> DE = px, B = py; carry: off the chart
         push de
-        ld a,h                  ; x / 256
-        ld l,a
-        ld h,0
-        ld d,h
-        ld e,l
-        add hl,hl
-        add hl,de               ; *3
-        srl h
-        rr l                    ; *3/2
-        ld de,MAP_PX
-        add hl,de
-        ex (sp),hl
+        ld de,(map_ox)
+        or a
+        sbc hl,de
+        call .ax
+        pop hl
+        ret c
+        push af
+        ld de,(map_oy)
+        or a
+        sbc hl,de
+        call .ax
+        ld b,a
+        pop hl                  ; H = px
+        ret c
         ld a,h
-        ld l,a
+        ld e,a
+        ld d,0
+        ret
+.ax:    bit 7,h                 ; HL = offset -> A = pixel + MAP_PX
+        scf
+        ret nz
+        ld de,(map_span)
+        or a
+        sbc hl,de
+        ccf
+        ret c                   ; beyond the chart
+        add hl,de
+        ld a,(map_zs)
+        or a
+        jr z,.a0
+.as:    add hl,hl
+        dec a
+        jr nz,.as
+.a0:    ld l,h
         ld h,0
         ld d,h
         ld e,l
@@ -824,9 +856,270 @@ map_xy:
         rr l
         ld a,l
         add a,MAP_PX
-        ld b,a
-        pop de
+        or a
         ret
+
+; chart origin for the zoom: centred on our boat, kept inside the area
+map_origin:
+        ld a,(map_zs)
+        ld hl,32768
+        or a
+        jr z,.s0
+.sp:    srl h
+        dec a
+        jr nz,.sp
+.s0:    ld (map_span),hl
+        ld hl,(sub_x)
+        call .o
+        ld l,0
+        res 0,h                 ; whole 512 m cells
+        ld (map_ox),hl
+        ld hl,(sub_y)
+        call .o
+        ld l,0
+        res 0,h
+        ld (map_oy),hl
+        ret
+.o:     ld de,(map_span)
+        srl d
+        rr e
+        or a
+        sbc hl,de               ; pos - span/2
+        jr nc,.p
+        ld hl,0
+.p:     push hl
+        ld hl,32768
+        ld de,(map_span)
+        or a
+        sbc hl,de               ; max origin
+        ex de,hl
+        pop hl
+        push hl
+        or a
+        sbc hl,de
+        pop hl
+        ret c
+        ex de,hl
+        ret
+
+; the whole chart square, cell by cell, as horizontal runs (sea blue,
+; low land cream, hills cream/yellow checker, mountains yellow): it
+; overwrites the old picture, so the once-a-second redraw does not flicker
+map_land:
+        ld a,(map_zs)
+        ld b,a
+        ld c,3
+        ld e,64
+        or a
+        jr z,.z0
+.zs:    sla c
+        srl e
+        djnz .zs
+.z0:    ld a,c
+        ld (ml_s),a
+        ld a,e
+        ld (ml_n),a
+        ld a,(map_ox+1)
+        srl a
+        ld (ml_cx0),a
+        ld a,(map_oy+1)
+        srl a
+        ld (ml_cy),a
+        xor a
+        ld (ml_py),a
+        ld a,(ml_n)
+        ld (ml_r),a
+.row:   ; only marked rows, unless everything is redrawn
+        ld a,(ml_full)
+        or a
+        jr nz,.rdo
+        ld a,(ml_r)
+        ld e,a
+        ld d,0
+        ld hl,ml_dirty
+        add hl,de
+        ld a,(hl)
+        or a
+        jp z,.rnext
+        ld (hl),0
+.rdo:   ; row pointer = land_map + cy*16
+        ld a,(ml_cy)
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,land_map
+        add hl,de
+        ld (ml_rp),hl
+        ld a,0xFF
+        ld (ml_col),a
+        ld hl,MAP_PX
+        ld (ml_px),hl
+        ld a,(ml_cx0)
+        ld (ml_cx),a
+        ld a,(ml_n)
+        ld (ml_c),a
+.cell:  ld a,(ml_cx)
+        ld c,a
+        srl a
+        srl a
+        ld e,a
+        ld d,0
+        ld hl,(ml_rp)
+        add hl,de
+        ld a,c
+        and 3
+        ld b,a
+        ld a,(hl)
+        jr z,.s0
+.sh:    rrca
+        rrca
+        djnz .sh
+.s0:    and 3
+        jr z,.cv                ; sea: colour 0
+        cp 2
+        jr c,.cv                ; low land: 1
+        ld a,2
+        jr nz,.cv               ; mountains: 2
+        ld a,(ml_cy)
+        xor c
+        and 1
+        inc a                   ; hills: checker 1/2
+.cv:    ld hl,ml_col
+        cp (hl)
+        jr z,.same
+        push af
+        call .flush
+        pop af
+        ld (ml_col),a
+        ld hl,(ml_px)
+        ld (ml_x0),hl
+.same:  ld a,(ml_s)
+        ld e,a
+        ld d,0
+        ld hl,(ml_px)
+        add hl,de
+        ld (ml_px),hl
+        ld hl,ml_cx
+        inc (hl)
+        ld hl,ml_c
+        dec (hl)
+        jr nz,.cell
+        call .flush
+        ; margins of this row
+        ld a,(ml_py)
+        ld b,a
+        ld a,(ml_s)
+        ld c,a
+        ld de,0
+        ld hl,1
+        xor a
+        call fill_box
+        ld a,(ml_py)
+        ld b,a
+        ld a,(ml_s)
+        ld c,a
+        ld de,MAP_PX+192
+        ld hl,196
+        xor a
+        call fill_box
+.rnext: ld a,(ml_s)
+        ld hl,ml_py
+        add a,(hl)
+        ld (hl),a
+        ld hl,ml_cy
+        inc (hl)
+        ld hl,ml_r
+        dec (hl)
+        jp nz,.row
+        ret
+; draw the pending run [ml_x0, ml_px) of colour ml_col
+.flush: ld a,(ml_col)
+        cp 0xFF
+        ret z
+        ld a,(ml_py)
+        ld b,a
+        ld a,(ml_s)
+        ld c,a
+        ld de,(ml_x0)
+        ld hl,(ml_px)
+        ld a,(ml_col)
+        jp fill_box
+
+ml_s:       db 0
+ml_n:       db 0
+ml_cx0:     db 0
+ml_cx:      db 0
+ml_cy:      db 0
+ml_py:      db 0
+ml_r:       db 0
+ml_c:       db 0
+ml_col:     db 0
+ml_rp:      dw 0
+ml_px:      dw 0
+ml_x0:      dw 0
+ml_full:    db 1
+ml_lox:     dw 0xFFFF
+ml_loy:     dw 0
+ml_dirty:   ds 65,0             ; by remaining-row count (1..64)
+
+; A = top pixel row, C = height: redraw those chart rows next second
+ml_mark:
+        push bc
+        push de
+        push hl
+        ld e,a
+        add a,c
+        dec a
+        call .row
+        ld b,a                  ; last cell row
+        ld a,e
+        call .row               ; first
+        ld d,0
+.lp:    cp b
+        jr z,.l1
+        jr nc,.done
+.l1:    push af
+        ld e,a
+        ld a,(ml_n)
+        sub e
+        jr c,.sk
+        jr z,.sk
+        ld e,a                  ; remaining count = n - row
+        ld hl,ml_dirty
+        add hl,de
+        ld (hl),1
+.sk:    pop af
+        inc a
+        jr .lp
+.done:  pop hl
+        pop de
+        pop bc
+        ret
+; A = pixel row -> A = cell row (row / (3 << zs)); saturates
+.row:   cp 192
+        jr c,.r0
+        ld a,191
+.r0:    push bc
+        ld b,-1
+.d3:    inc b
+        sub 3
+        jr nc,.d3
+        ld a,(map_zs)
+        or a
+        jr z,.r1
+.r2:    srl b
+        dec a
+        jr nz,.r2
+.r1:    ld a,b
+        pop bc
+        ret
+map_ox:     dw 0
+map_oy:     dw 0
+map_span:   dw 32768
+map_zs:     db 0
 
 ; time warp as text (X1 .. X32)
 ts_print:

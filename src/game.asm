@@ -238,6 +238,16 @@ game_loop:
 .ntab:  ld a,(map_on)
         or a
         jr z,.nmesc
+        KEYHIT K_N
+        jr z,.nmz
+        ld a,(map_zs)
+        inc a
+        cp 3
+        jr c,.mz
+        xor a
+.mz:    ld (map_zs),a
+        call map_draw
+.nmz:
         KEYHIT K_ESC
         jr z,.nmesc
         call map_close

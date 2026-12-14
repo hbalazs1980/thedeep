@@ -25,8 +25,8 @@ down 46
 wait 30
 up 46
 wait 150
-poke 5537 1D
-poke 5538 5 32 F 5 4 3 14 1E 10 EE 0 3C 2 9 8 0
+poke 5642 1D
+poke 5643 5 32 F 5 4 3 14 1E 10 EE 0 3C 2 9 8 0
 down 46
 wait 30
 up 46
@@ -41,88 +41,88 @@ wait 30
 up 46
 wait 300
 shot f_g1.ppm
-peek 559E 640
-peek AA02 1
+peek 56A9 640
+peek AC73 1
 wait 14
-poke 5597 2 0
+poke 56A2 2 0
 wait 100
-poke 5551 4
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
-poke 5551 4
+peek 565E 3
+peek 56A9 512
+peek 5986 2
+poke 565C 4
 wait 250
-peek 5553 3
-peek 559E 512
-peek 587B 2
+peek 565E 3
+peek 56A9 512
+peek 5986 2
