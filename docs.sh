@@ -13,6 +13,9 @@ if [ -z "$BROWSER" ]; then
 fi
 [ -n "$BROWSER" ] || { echo "Chromium or Google Chrome is needed (or set BROWSER=...)"; exit 1; }
 python3 tools/shipsvg.py >/dev/null
+# promo poster + cassette J-card (HU/EN) into $OUT/promo; also renders docs/img/cover_*.png,
+# the manuals' title pages. Needs Pillow and img2pdf (pip install img2pdf).
+BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
 for x in manual.html:THEDEEP_hasznalati_utmutato.pdf \
          manual_en.html:THEDEEP_user_manual.pdf \
          cheat_hu.html:THEDEEP_puskalap.pdf \
@@ -22,5 +25,3 @@ for x in manual.html:THEDEEP_hasznalati_utmutato.pdf \
     --print-to-pdf="$OUT/$pdf" "file://$PWD/docs/$src" 2>/dev/null
   echo "$OUT/$pdf"
 done
-# promo poster + cassette J-card (HU/EN), into $OUT/promo. Needs Pillow and img2pdf (pip install img2pdf).
-BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"

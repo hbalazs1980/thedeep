@@ -1,7 +1,7 @@
 """Usage: python3 tools/promo/render.py [output dir]  (needs Chrome/Chromium, Pillow, img2pdf)"""
 import subprocess, sys, os, math, shutil
 sys.path.insert(0, os.path.dirname(__file__))
-from build import build_all, WORK
+from build import build_all, WORK, ROOT
 from PIL import Image
 import img2pdf
 R = os.path.join(WORK, 'render'); os.makedirs(R, exist_ok=True)
@@ -19,6 +19,9 @@ for html, name, w, h in build_all():
     W, H = round(w / 25.4 * DPI), round(h / 25.4 * DPI)
     im = im.crop((0, 0, W, H)); im.save(png, dpi=(DPI, DPI), optimize=True)
     out[name] = (png, w, h)
+    if name.startswith('cover_'):  # manual title page (A4 = A3 scaled), used by docs/manual*.html
+        im.resize((round(210 / 25.4 * 220), round(297 / 25.4 * 220)), Image.LANCZOS).save(
+            os.path.join(ROOT, 'docs', 'img', name + '.png'), dpi=(220, 220), optimize=True)
 mm = img2pdf.mm_to_pt
 def pdf(names, fn):
     w, h = out[names[0]][1:]

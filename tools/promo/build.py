@@ -67,6 +67,7 @@ T = {
   copy='© 2026 · Minden jog fenntartva',
   spine='TENGERALATTJÁRÓ-SZIMULÁTOR',
   goal='A CÉL: SORHAJÓKAPITÁNY, VIKTÓRIA-KERESZT',
+  manual='HASZNÁLATI ÚTMUTATÓ',
  ),
  'en': dict(
   sub='SUBMARINE SIMULATOR',
@@ -112,8 +113,21 @@ T = {
   copy='© 2026 · All rights reserved',
   spine='SUBMARINE SIMULATOR',
   goal='THE GOAL: CAPTAIN, VICTORIA CROSS',
+  manual='USER MANUAL',
  ),
 }
+
+_LOGO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enterprise_logo.svg')).read()
+_LOGO_IN = _LOGO[_LOGO.find('>') + 1:_LOGO.rfind('</svg>')].replace('fill="#000" fill-rule', 'fill="#fff" fill-rule')
+
+
+def ep_logo(w_mm, shadow=True):
+    """the Enterprise logo: white stencil letters and six colour bars on a black plate (vector, traced)"""
+    h = w_mm * 80 / 336
+    sh = f'box-shadow:{w_mm*0.025:.2f}mm {w_mm*0.035:.2f}mm 0 rgba(0,0,0,.5);' if shadow else ''
+    return (f'<svg viewBox="0 0 336 80" width="{w_mm}mm" height="{h:.2f}mm" style="display:block;background:#000;{sh}">'
+            f'{_LOGO_IN}</svg>')
+
 
 FONTS = '''
 @page { margin:0 }
@@ -195,20 +209,27 @@ def shot(name, w_mm, cap=None, frame=True, capsize=3.2):
 
 
 # ---------------- POSTER -----------------
-def poster(lang, bleed=3):
+def poster(lang, bleed=3, cover=False):
     t = T[lang]
     W, H = 297 + 2 * bleed, 420 + 2 * bleed
     b = bleed
     css = FONTS + f'@page {{ size:{W}mm {H}mm }} .page {{ position:relative; width:{W}mm; height:{H}mm; overflow:hidden; background:#07061c }}'
     feats = ''.join(f'<div style="display:flex;gap:2mm;align-items:baseline;margin-bottom:1.6mm"><span style="color:#ff9a1a;font-size:4.2mm">▶</span><span>{f}</span></div>' for f in t['feats'])
     shots = ''.join(shot(n, 78, c) for n, c in t['shots'])
+    if cover:
+        feats_or_title = (f'<div style="margin-top:5mm;text-align:center;font-family:\'Inter Display\';font-weight:900;font-style:italic;'
+                          f'font-size:11mm;letter-spacing:.8mm;color:#9fdcff;text-shadow:.8mm .8mm 0 #2b1a7a">{t["manual"]}</div>')
+    else:
+        feats_or_title = (f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin:4.5mm 4mm 0;'
+                          f'font-size:4.3mm;font-weight:700;color:#fff">{feats}</div>')
     html = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="page">
 <div class="abs" style="left:0;top:{-32}mm;width:{W}mm;height:{W*1.04:.1f}mm">{scene('ps')}</div>
 <div class="abs" style="left:0;top:{256+b}mm;width:{W}mm;height:{12}mm;background:linear-gradient(to bottom,rgba(7,6,28,0),#07061c 92%)"></div>
 <!-- top band -->
 <div class="abs" style="left:0;top:0;width:{W}mm;height:{b+13}mm;background:#07061c"></div>
 <div class="abs" style="left:0;top:{b+13}mm;width:{W}mm;height:5mm">{stripes(100,6)}</div>
-<div class="abs pix" style="left:{b+10}mm;top:{b+3.2}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">ENTERPRISE 64·128</div>
+<div class="abs" style="left:{b+9}mm;top:{b+2.5}mm">{ep_logo(56)}</div>
+<div class="abs pix" style="left:{b+70}mm;top:{b+3.6}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">64·128</div>
 <div class="abs pix" style="right:{b+10}mm;top:{b+3.2}mm;color:#9fdcff;font-size:7.4mm;letter-spacing:1mm">{t['lang2']}</div>
 <!-- logo -->
 <div class="abs" style="left:{b+24}mm;top:{b+20}mm">{chrome('pt', 25, 76, 250, 96, 36, 25, 88)}</div>
@@ -221,7 +242,7 @@ def poster(lang, bleed=3):
    text-shadow:.6mm .6mm 0 #b03a6a">{t['tag']}</div>
  <div style="font-size:4.15mm;line-height:1.42;margin:3mm 0 0;text-align:center;color:#e8e4ff">{t['body']}</div>
  <div style="display:flex;justify-content:space-between;margin-top:5mm">{shots}</div>
- <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin:4.5mm 4mm 0;font-size:4.3mm;font-weight:700;color:#fff">{feats}</div>
+ {feats_or_title}
 </div>
 <!-- bottom band -->
 <div class="abs" style="left:0;bottom:0;width:{W}mm;height:{b+15}mm;background:#07061c"></div>
@@ -251,17 +272,18 @@ def jc_outside(t, p):
     # spine
     parts.append(f'''<div class="abs" style="left:{x}mm;top:0;width:{SPINE}mm;height:{JH}mm;background:#140626;overflow:hidden">
  <div class="abs" style="left:0;top:0;width:{SPINE}mm;height:9mm">{stripes(6,100,True)}</div>
- <div class="abs pix" style="left:0;top:1.4mm;width:{SPINE}mm;text-align:center;font-size:2.6mm;color:#140626;line-height:1.1">EP<br>128</div>
- <div class="abs" style="left:{SPINE/2}mm;top:{9+(JH-9)/2}mm;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;display:flex;align-items:center;gap:2.2mm">
-  <span style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:7.2mm;color:#ffd65a;letter-spacing:.3mm">THE DEEP</span>
-  <span style="font-family:'Inter Display';font-weight:800;font-style:italic;font-size:2.5mm;color:#ff4fa3;letter-spacing:.25mm">{t['spine']}</span></div></div>''')
+ <div class="abs" style="left:{SPINE/2}mm;top:{9+(JH-9)/2}mm;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;display:flex;align-items:center;gap:1.8mm">
+  {ep_logo(17, shadow=False)}
+  <span style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:5.8mm;color:#ffd65a;letter-spacing:.25mm">THE DEEP</span>
+  <span style="font-family:'Inter Display';font-weight:800;font-style:italic;font-size:2mm;color:#ff4fa3;letter-spacing:.15mm">{t['spine']}</span></div></div>''')
     x += SPINE
     # front
     parts.append(f'''<div class="abs" style="left:{x}mm;top:0;width:{FRONT}mm;height:{JH}mm;background:#07061c;overflow:hidden">
  <div class="abs" style="left:-10mm;top:1mm;width:{FRONT+20}mm;height:{JH}mm">{scene(p+'f')}</div>
  <div class="abs" style="left:0;top:0;width:{FRONT}mm;height:7mm;background:#07061c"></div>
  <div class="abs" style="left:0;top:7mm;width:{FRONT}mm;height:2.2mm">{stripes(100,6)}</div>
- <div class="abs pix" style="left:2.6mm;top:1.6mm;font-size:3.6mm;color:#ffd65a;letter-spacing:.45mm">ENTERPRISE 64·128</div>
+ <div class="abs" style="left:2.2mm;top:.7mm">{ep_logo(25.5, shadow=False)}</div>
+ <div class="abs pix" style="left:30.5mm;top:1.7mm;font-size:3.6mm;color:#ffd65a;letter-spacing:.45mm">64·128</div>
  <div class="abs" style="left:1mm;top:10mm">{chrome(p+'c', 6.6, 21, 61, 28, 7.5, 7.2, 25.5, ext=.8)}</div>
  <div class="abs" style="left:0;width:{FRONT}mm;top:38.5mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
    font-size:3mm;letter-spacing:.35mm;color:#ff4fa3;text-shadow:0 0 .8mm #ff4fa3,.25mm .25mm 0 #140626">{t['sub']}</div>
@@ -403,6 +425,8 @@ def build_all():
     for lang in ('hu', 'en'):
         f = f'{OUT}/poster_{lang}.html'; open(f, 'w').write(poster(lang))
         jobs.append((f, f'poster_{lang}', 303, 426))
+        f = f'{OUT}/cover_{lang}.html'; open(f, 'w').write(poster(lang, bleed=0, cover=True))
+        jobs.append((f, f'cover_{lang}', 297, 420))
         for mode in ('print', 'home'):
             for sd in ('out', 'in'):
                 h, pw, ph = jcard(lang, mode, sd)
