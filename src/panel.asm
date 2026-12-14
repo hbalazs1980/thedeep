@@ -692,13 +692,17 @@ ps_lamps:
         ld b,11
         ld c,26
         call at_panel
-        ld a,'X'
-        call pchar
         ld a,(time_scale)
+        add a,a
         ld e,a
         ld d,0
         ld hl,ts_chars
         add hl,de
+        ld a,(hl)
+        push hl
+        call pchar
+        pop hl
+        inc hl
         ld a,(hl)
         call pchar
         ; map scale under the chart
@@ -721,7 +725,7 @@ ps_lamps:
 rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
 rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
-ts_chars:   db '148'
+ts_chars:   db 'X1X4X81632'
 ms_km:      db 3,12,49
 
 nd_ang:     db 0

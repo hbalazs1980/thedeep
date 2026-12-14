@@ -3,8 +3,8 @@
 ; =====================================================================
 
 ; telegraph speeds (kn 8.8): back, stop, slow, half, full
-tel_elec:   dw -0x200, 0, 0x300, 0x580, 0x800
-tel_dies:   dw -0x300, 0, 0x600, 0xB00, 0x1100
+tel_elec:   dw -0x200, 0, 0x200, 0x500, 0x900     ; U class: 9 kn submerged
+tel_dies:   dw -0x300, 0, 0x500, 0x800, 0xB40     ; 11.25 kn surfaced
 bat_drain:  db 6, 1, 3, 7, 14
 fuel_drain: db 2, 1, 1, 2, 4
 
@@ -174,7 +174,37 @@ handle_input:
         ld a,(zoom)
         xor 1
         ld (zoom),a
-.nn:    KEYHIT K_M
+.nn:    KEYHIT K_V
+        jr z,.nv
+        ld a,(ext_view)
+        xor 1
+        ld (ext_view),a
+        ld a,1
+        ld (need_pal),a
+        ld (force_full),a
+        ld a,0xFE
+        ld (ext_ys_old),a
+        ld a,(tut_step)
+        cp 8
+        jr nz,.nv
+        ld a,1
+        ld (tut_flag),a
+.nv:    KEYHIT K_B
+        jr z,.nb
+        ld a,(sub_depth+1)
+        cp 2
+        jr nc,.nb
+        ld a,(bino)
+        xor 1
+        ld (bino),a
+        ld (zoom),a
+        ld a,1
+        ld (need_pal),a
+.nb:    KEYHIT K_G
+        call nz,fire_gun
+        KEYHIT K_J
+        call nz,fire_mg
+.nn2:   KEYHIT K_M
         jr z,.nm
         ld a,(map_scale)
         inc a
@@ -188,7 +218,7 @@ handle_input:
         jr z,.nt
         ld a,(time_scale)
         inc a
-        cp 3
+        cp 5
         jr c,.ts
         xor a
 .ts:    ld (time_scale),a
@@ -236,7 +266,7 @@ sim_tick:
         call clock_tick
         call sub_tick
         call ships_tick
-        ret
+        jp air_tick
 
 clock_tick:
         ld hl,clk_sec
@@ -641,13 +671,15 @@ crush_check:
         inc a
         ld (ballast),a
 .nl:    ld a,(sub_depth+1)
-        cp 200
+        cp 100                  ; U class: test depth 60 m, hull fails from ~100 m
         ret c
+        ld a,ALARM_T
+        ld (alarm_t),a
         ld a,(clk_sec)
         and 3
         ret nz
         ld a,(sub_depth+1)
-        sub 200
+        sub 100
         srl a
         srl a
         srl a

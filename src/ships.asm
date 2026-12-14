@@ -22,6 +22,7 @@ SH_OFFY  equ 26
 SH_LOST  equ 28
 SH_PING  equ 29
 SH_TONS  equ 30
+SH_GUN   equ 31     ; shell hits taken
 
 T_FREIGHTER equ 1
 T_TANKER    equ 2
@@ -551,6 +552,7 @@ ship_tick:
         ld h,(ix+7)
         call .outchk
         jr c,.gone
+        call enemy_gun
         ld a,(ix+SH_TYPE)
         cp T_DESTROYER
         jp z,destroyer_tick
@@ -1121,6 +1123,8 @@ dc_one:
         jp snd_play
 .near:  ld a,FX_DCHG
         call snd_play
+        ld a,ALARM_T
+        ld (alarm_t),a
         ld a,1
         ld (shake),a
         ld hl,(dc_hd)
@@ -1149,6 +1153,8 @@ dc_one:
 
 ; A = damage points
 add_damage:
+        ld hl,alarm_t
+        ld (hl),ALARM_T
         ld hl,damage
         add a,(hl)
         jr c,.max
@@ -1174,12 +1180,12 @@ torps_tick:
 
 ; torpedo: +0 active, +2..+7 pos, +8 heading, +9,10 range, +11 dud
 torp_one:
-        ld hl,5274              ; 40 kn
+        ld hl,5933              ; Mk VIII: 45 kn
         ld a,(ix+8)
         call move_obj
         ld l,(ix+9)
         ld h,(ix+10)
-        ld de,21
+        ld de,23
         or a
         sbc hl,de
         jr nc,.rok
@@ -1322,7 +1328,7 @@ fire_torpedo:
         jr z,.dir
         ld a,(sub_head+1)
 .dir:   ld (ix+8),a
-        ld hl,6000
+        ld hl,4570              ; 5000 yards
         ld (ix+9),l
         ld (ix+10),h
         call rnd

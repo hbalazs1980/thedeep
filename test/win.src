@@ -1,0 +1,53 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+down 46
+wait 14
+up 46
+wait 40
+shot c1.ppm
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 40
+down 46
+wait 14
+up 46
+wait 200
+shot c2.ppm
+down 46
+wait 14
+up 46
+wait 300
+pokes mis_state 1
+pokes docked 1
+pokes score_n 2
+w16 score_t 95
+pokes clk_min 33
+wait 300
+shot e1.ppm
+down 46
+wait 14
+up 46
+wait 200
+shot e2.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot e3.ppm
+pokes damage 100
+wait 400
+shot e4.ppm

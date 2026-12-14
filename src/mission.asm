@@ -200,6 +200,9 @@ apply_mission:
         ld (conv_wait),hl
         ld a,120
         ld (gun_ammo),a
+        xor a
+        ld (air_st),a
+        ld (air_seen),a
         call clock_tod
         ld a,(game_mode)
         cp GM_TUT
@@ -698,10 +701,7 @@ debrief_stats:
         ld a,3
         ld (txt_fg),a
         ld hl,(score_t)
-        ld de,100
-        call mul_hl_de
-        ld b,6
-        call pnum
+        call ptons
         ld de,s_dtime
         ld b,10
         ld c,4
@@ -984,10 +984,7 @@ uniform_page:
         ld a,3
         ld (txt_fg),a
         ld hl,(car_tons)
-        ld de,100
-        call mul_hl_de
-        ld b,7
-        call pnum
+        call ptons
         ; what is new
         ld b,22
         ld a,(new_rank)
@@ -1029,7 +1026,9 @@ uniform_page:
         ld a,1
         ld (txt_fg),a
         ld a,' '
+        push de
         call pchar
+        pop de
         call pstr
 .skip:  pop bc
         pop af
@@ -1037,6 +1036,17 @@ uniform_page:
 .nx:    inc c
         jr .nm
 .done:  jp scr_wait
+
+; print HL hundreds of tons
+ptons:  ld b,5
+        ld a,h
+        or l
+        jp z,pnum
+        call pnum
+        ld a,'0'
+        call pchar
+        ld a,'0'
+        jp pchar
 
 rank_strs:  dw r_0, r_1, r_2, r_3, r_4, r_5
 medal_strs: dw d_0, d_1, d_2, d_3, d_4, d_5, d_6, d_7
@@ -1055,9 +1065,9 @@ fill16:
 .row:   push bc
         push de
         ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld bc,view_rowaddr
         add hl,bc
         ld a,(hl)
@@ -1236,9 +1246,9 @@ draw_medals:
 .sr:    push bc
         push hl
         ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld de,view_rowaddr
         add hl,de
         ld e,(hl)

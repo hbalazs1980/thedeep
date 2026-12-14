@@ -32,9 +32,9 @@ at_panel:
 ; B = pixel row in a view/status bitmap, C = column
 at_rowcol:
         ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld de,view_rowaddr
         add hl,de
         ld a,(hl)
@@ -316,9 +316,9 @@ pbig:
         jr .ch
 ; draw one doubled row of 8 bits -> 16 pixels = 4 bytes at row B, column big_x
 .line:  ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld de,view_rowaddr
         add hl,de
         ld a,(hl)

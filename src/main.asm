@@ -8,6 +8,7 @@
         IFNDEF SAVE_NAME
             DEFINE SAVE_NAME "THEDEEP.SAV"
         ENDIF
+ALARM_T     equ 150
 SEG_VA      equ 0xFC        ; view buffer A + status + msg + LPT
 SEG_PN      equ 0xFD        ; panel bitmap
 SEG_VB      equ 0xFE        ; view buffer B
@@ -122,7 +123,26 @@ isr:
         out (0xB3),a
         call kbd_scan
         call snd_frame
-        pop ix
+        ; alarm: cabin light flashes red
+        ld a,(alarm_t)
+        or a
+        jr z,.na
+        dec a
+        ld (alarm_t),a
+        ld a,(pic_on)
+        or a
+        jr nz,.na
+        ld a,(alarm_t)
+        or a
+        ld a,(border_col)
+        jr z,.bo
+        ld a,(frame_cnt)
+        and 8
+        ld a,(border_col)
+        jr z,.bo
+        ld a,ALARM_COL
+.bo:    out (0x81),a
+.na:    pop ix
         pop hl
         pop de
         pop bc
@@ -241,6 +261,10 @@ K_N     equ 0x00
 K_B     equ 0x02
 K_C     equ 0x03
 K_V     equ 0x04
+K_TAB   equ 0x17
+K_G     equ 0x0A
+K_J     equ 0x30
+K_F3    equ 0x22
 K_X     equ 0x05
 K_Z     equ 0x06
 K_LSH   equ 0x07
@@ -379,6 +403,9 @@ code2:
         INCLUDE "menu.asm"
         INCLUDE "mission.asm"
         INCLUDE "music.asm"
+        INCLUDE "view2.asm"
+        INCLUDE "weapons.asm"
+        INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:
         ASSERT code2_end <= 0xC000

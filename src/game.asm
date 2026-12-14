@@ -217,18 +217,43 @@ game_loop:
         call kbd_edges
         KEYHIT K_STOP
         jp nz,.pause
+        ld a,(map_on)
+        or a
+        jr nz,.nesc
         KEYHIT K_ESC
         jp nz,.pause
+.nesc:
         KEYHIT K_F1
         call nz,save_game
         KEYHIT K_F2
         call nz,load_game
-        ld a,(in_reset)
+        KEYHIT K_TAB
+        jr z,.ntab
+        ld a,(map_on)
+        or a
+        jr nz,.mcl
+        call map_open
+        jr .ntab
+.mcl:   call map_close
+.ntab:  ld a,(map_on)
+        or a
+        jr z,.nmesc
+        KEYHIT K_ESC
+        jr z,.nmesc
+        call map_close
+        jr .nir0
+.nmesc: KEYHIT K_F3
+        jr z,.nf3
+        ld a,(music_on)
+        xor 1
+        ld (music_on),a
+.nf3:   ld a,(in_reset)
         or a
         jr z,.nir
         xor a
         ld (in_reset),a
         call input_reset
+.nir0:
 .nir:   call handle_input
         ; simulation ticks
         ld a,(frame_cnt)
@@ -266,8 +291,14 @@ game_loop:
         jr z,.tk1
         djnz .tk
 .tk1:   jr .tl
-.rend:  call render_view
+.rend:  ld a,(map_on)
+        or a
+        jr z,.rv
+        call map_step
+        jr .rd
+.rv:    call render_view
         call panel_step
+.rd:
         ld a,(damage)
         cp 100
         jr c,.alive
@@ -280,6 +311,7 @@ game_loop:
         ld (mis_result),a
         jp mission_end
 .notlost:
+        call alarm_tick
         call mission_tick
         ld a,(mis_result)
         or a
@@ -308,7 +340,7 @@ game_loop:
         ld a,1
         ld (in_reset),a
         jp game_loop
-ts_ticks:   db 1,4,8
+ts_ticks:   db 1,4,8,16,32
 
 game_over_screen:
         ld a,FX_DCHG
@@ -610,6 +642,56 @@ prof_acc:
         inc hl
         inc (hl)
         ret
+
+; alarm bell and the flashing alarm lamp in the status line
+alarm_tick:
+        ld a,(alarm_t)
+        or a
+        jr nz,.on
+        ld a,(alarm_shown)
+        or a
+        ret z
+        xor a
+        ld (alarm_shown),a
+        jp status_bar
+.on:    ld hl,bell_t
+        ld a,(hl)
+        or a
+        jr z,.ring
+        dec (hl)
+        jr .lamp
+.ring:  ld (hl),12
+        ld a,FX_BELL
+        ld b,PAN_C
+        call snd_play
+.lamp:  ld a,(frame_cnt)
+        and 16
+        ld b,a
+        ld a,(alarm_shown)
+        cp b
+        ret z
+        ld a,b
+        ld (alarm_shown),a
+        or a
+        jp z,status_bar
+        MAPSEG SEG_VA
+        ld c,0
+        call at_status
+        ld hl,(txt_ptr)
+        ld de,ROWB
+        add hl,de
+        ld (txt_ptr),hl
+        ld a,2
+        ld (txt_fg),a
+        ld a,1
+        ld (txt_bg),a
+        ld de,m_alarm8
+        call pstr
+        xor a
+        ld (txt_bg),a
+        ret
+alarm_shown: db 0
+bell_t:     db 0
 
 ; ---------------------------------------------------------------------
 ; generic small files: DE = name (length-prefixed), HL = data, BC = length

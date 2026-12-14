@@ -289,7 +289,7 @@ STRINGS = [
  ('m_misok', 'KÜLDETÉS TELJESÍTVE!', 'MISSION ACCOMPLISHED!'),
  ('m_timeup', 'LEJÁRT AZ IDŐ!', 'TIME IS UP!'),
  ('m_recon', 'KONVOJ FELDERÍTVE, JELENTÉS LEADVA', 'CONVOY LOCATED, REPORT SENT'),
- ('m_alarm', 'RIADÓ!', 'ALARM!'),
+ ('m_alarm8', '█RIADÓ█ ', '█ALARM█ '),
  ('m_mus', 'ZENE BE/KI', 'MUSIC ON/OFF'),
  # ---- ranks (Hungarian naval equivalents) and medals
  ('r_0', 'TENGERÉSZKADÉT', 'MIDSHIPMAN'),
@@ -324,8 +324,19 @@ STRINGS = [
  ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
  ('s_vbino', 'TÁVCSŐ', 'BINOCULARS'),
  ('s_map', 'TENGERÉSZETI TÉRKÉP', 'NAVIGATION CHART'),
- ('s_maph', 'TAB/ESC: VISSZA  T: IDŐ  M: LÉPTÉK', 'TAB/ESC: BACK  T: TIME  M: SCALE'),
+ ('s_maph', 'TAB/ESC: VISSZA    T: IDŐGYORSÍTÁS', 'TAB/ESC: BACK    T: TIME WARP'),
  ('s_port', 'KIKÖTŐ', 'HARBOUR'),
+ ('s_kn', ' CSOMÓ', ' KNOTS'),
+ ('m_ghit', 'LÖVEG: TALÁLAT!', 'GUN: A HIT!'),
+ ('m_gsink', 'A LÖVEG ELSÜLLYESZTETTE A HAJÓT!', 'SUNK BY GUNFIRE!'),
+ ('m_gmiss', 'LÖVEG: MELLÉ', 'GUN: MISSED'),
+ ('m_gsurf', 'A FEGYVEREK CSAK A FELSZÍNEN!', 'GUNS ONLY ON THE SURFACE!'),
+ ('m_gammo', 'NINCS TÖBB LÖVEDÉK', 'NO MORE SHELLS'),
+ ('m_airdown', 'A REPÜLŐGÉPET LELŐTTÜK!', 'AIRCRAFT SHOT DOWN!'),
+ ('m_plane', 'REPÜLŐGÉP! GYORSMERÜLÉS?', 'AIRCRAFT! CRASH DIVE?'),
+ ('m_bombed', 'BOMBATALÁLAT A REPÜLŐGÉPTŐL!', 'BOMBED BY THE AIRCRAFT!'),
+ ('m_shelled', 'ÁGYÚTŰZ - TALÁLATOT KAPTUNK!', 'SHELLFIRE - WE ARE HIT!'),
+ ('m_splash', 'ÁGYÚTŰZ - BECSAPÓDÁS A KÖZELBEN', 'SHELLFIRE - NEAR MISS'),
 ]
 blk_hu, blk_en, labs = [], [], []
 for lab, hu, en in STRINGS:
@@ -489,7 +500,7 @@ VIEW_LINES = 128
 def ent(lines, mb, lm, rm, ld1, pal):
     pal = (pal + [0] * 8)[:8]
     return [(256 - lines) & 0xFF, mb, lm, rm, ld1 & 0xFF, ld1 >> 8, 0, 0] + pal
-STAT_PAL = [nick(0, 0, 0), nick(6, 6, 2), nick(7, 5, 0), nick(2, 6, 3)]
+STAT_PAL = [nick(0, 0, 0), nick(6, 6, 2), nick(7, 3, 0), nick(2, 6, 3)]
 MSG_PAL = [nick(0, 0, 0), nick(7, 7, 0), nick(7, 1, 0), nick(2, 7, 3)]
 # periscope eyepiece: one LPT line per view row, margins follow a superellipse
 VP_A, VP_N = 19.4, 4.0
@@ -499,6 +510,15 @@ for y in range(VIEW_LINES):
     wdt = VP_A * (max(0.0, 1.0 - dy ** VP_N)) ** (1.0 / VP_N)
     half = max(2, int(round(wdt)))
     vp_lm.append(LM + 20 - half)
+# binoculars: two overlapping circles (centres +-5 columns, radius 8 columns = 64 lines)
+bino_lm, bino_notch = [], []
+for y in range(VIEW_LINES):
+    dy = abs(y + 0.5 - VIEW_LINES / 2.0) / 8.0
+    wv = math.sqrt(max(0.0, 8.0 ** 2 - dy ** 2))
+    bino_lm.append(LM + max(0, int(round(20 - 5 - wv))) if wv > 0.5 else LM + 19)
+    bino_notch.append(max(0, int(round(5 - wv))) if wv > 0.5 else 0)
+ext_water = [nickf(0.02, 0.32 * (1 - l / 17.0), 0.75 * (1 - l / 19.0)) for l in range(16)]
+w('shapes.inc', ['bino_lm:'] + dbrow(bino_lm, 16) + ['bino_notch:'] + dbrow(bino_notch, 16) + ['ext_water:'] + dbrow(ext_water, 16))
 head = ent(10, MB4, LM, RM, NICK_STAT, STAT_PAL)
 rest = []
 for i in range(13):
@@ -510,7 +530,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(6,6,3), 'MAP_C2 equ 0x%02X' % nick(7,7,0), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

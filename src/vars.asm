@@ -8,6 +8,7 @@ isr_stack_top:
 
 isr_sp:     dw 0
 start_err:  db 0
+cur_shape:  db 0
 vc_sp:      dw 0
 cur_p3:     db 0
 frame_cnt:  db 0

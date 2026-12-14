@@ -3,6 +3,9 @@
 ; =====================================================================
 
 render_view:
+        ld a,(ext_view)
+        or a
+        jp nz,render_ext
         ; view bearing
         ld hl,(sub_head)
         ld de,(peri_rel)
@@ -22,7 +25,8 @@ render_view:
         ld (need_pal),a
         ld a,2
         ld (force_full),a
-.same:  ; flash effect
+.same:  call view_shape_check
+        ; flash effect
         ld a,(flash_t)
         or a
         jr z,.nofl
@@ -149,6 +153,7 @@ render_view:
         or a
         jr nz,.hy
         call draw_periscope
+        call view_overlay
         jr .ov
 .hy:    call draw_hydro
 .ov:    ld a,(title_mode)
@@ -294,6 +299,7 @@ draw_periscope:
         inc hl
         djnz .dl
 .ret:   call draw_torp_wakes
+        call draw_plane
         ld a,(title_mode)
         or a
         ret nz
@@ -563,9 +569,9 @@ dup_ship_row:
         cp (hl)
         jr c,.t
         ld (hl),a
-.t:     add a,a
-        ld l,a
+.t:     ld l,a
         ld h,0
+        add hl,hl
         ld de,view_rowaddr
         add hl,de
         ld e,(hl)
@@ -816,9 +822,15 @@ draw_reticle:
         ld a,(sub_depth+1)
         cp 2
         ld de,s_bridge
-        jr c,.lb
+        jr nc,.lp0
+        ld a,(bino)
+        or a
+        jr z,.lb
+        jr .lbx
+.lp0:
         ld de,s_peri
 .lb:    call pstr
+.lbx:
         ld b,12
         ld c,18
         call at_rowcol

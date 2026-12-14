@@ -16,6 +16,8 @@ video_init:
         MAPSEG SEG_VA
         ld c,0
         call build_lpt
+        xor a
+        ld (cur_shape),a
         ld a,BORDER_COL
         ld (border_col),a
         ld a,1
@@ -217,9 +219,9 @@ vclear_rows:
 vfill_rows:
         push af
         ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld de,view_rowaddr
         add hl,de
         ld a,(hl)
@@ -314,9 +316,9 @@ hline_nc:                       ; entry without clipping: DE<HL valid
         ld (hl_n),a
         ; row address
         ld a,(hl_y)
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         ld bc,view_rowaddr
         add hl,bc
         ld a,(hl)
@@ -401,9 +403,9 @@ pset:
         srl d
         rr e
         ld a,b
-        add a,a
         ld l,a
         ld h,0
+        add hl,hl
         push bc
         ld bc,view_rowaddr
         add hl,bc

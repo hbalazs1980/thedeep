@@ -11,6 +11,11 @@ FX_DCHG     equ 5
 FX_CREAK    equ 6
 FX_SPLASH   equ 7
 FX_FAR      equ 8
+FX_BELL     equ 9
+FX_GUN      equ 10
+FX_MG       equ 11
+FX_PLANE    equ 12
+FX_BOMB     equ 13
 
 PAN_C       equ 0
 PAN_L       equ 1
@@ -265,6 +270,11 @@ fx_table:
         db 1 : dw sc_creak : db 0
         db 2 : dw sc_splash : db 0
         db 2 : dw sc_far : db 0
+        db 1 : dw sc_bell : db 0
+        db 2 : dw sc_gun : db 0
+        db 2 : dw sc_mg : db 0
+        db 2 : dw sc_plane : db 0
+        db 2 : dw sc_boom : db 0
 
 ; step: frames, freq(2), vol, decay, slide
 sc_ping:    db 3 : dw 104 : db 44,0,0
@@ -287,8 +297,31 @@ sc_klaxon:  db 10 : dw 300 : db 40,0,0
             db 0
 sc_beep:    db 6 : dw 90 : db 30,5,0
             db 0
-sc_dchg:    db 4 : dw 500 : db 63,0,0
-            db 90 : dw 900 : db 63,1,8
+; depth charge: pistol click, a hard crack, then the long roar of the water
+sc_dchg:    db 2 : dw 20 : db 40,0,0
+            db 6 : dw 20 : db 0,0,0
+            db 3 : dw 300 : db 63,0,0
+            db 8 : dw 700 : db 63,0,20
+            db 60 : dw 1500 : db 63,1,12
+            db 50 : dw 2200 : db 30,0,4
+            db 0
+; alarm bell: fast alternating strikes
+sc_bell:
+        REPT 10
+            db 2 : dw 40 : db 50,4,0
+            db 2 : dw 43 : db 50,4,0
+        ENDR
+            db 0
+sc_gun:     db 2 : dw 100 : db 63,0,0
+            db 24 : dw 600 : db 55,2,15
+            db 0
+sc_mg:
+        REPT 8
+            db 2 : dw 60 : db 45,0,0
+            db 2 : dw 60 : db 0,0,0
+        ENDR
+            db 0
+sc_plane:   db 120 : dw 700 : db 30,0,0
             db 0
 sc_creak:   db 40 : dw 2500 : db 30,0,-20
             db 30 : dw 1800 : db 30,1,20

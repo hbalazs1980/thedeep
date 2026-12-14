@@ -116,12 +116,12 @@ def depth_ang(d): return (160 + d * 197 / 256.0) % 256
 depth_ticks = []
 for d in range(0, 251, 10):
     major = d % 50 == 0
-    col = P_RED if d >= 200 else P_BLACK
+    col = P_RED if d >= 100 else P_BLACK
     depth_ticks.append((depth_ang(d), 5 if major else 2, col))
-for d in range(200, 251, 2):
+for d in range(100, 251, 2):
     depth_ticks.append((depth_ang(d), 1, P_RED))
 dial(DIAL_X[0], {'ticks': depth_ticks,
-                  'labels': [(depth_ang(d), str(d // 10), P_RED if d >= 200 else P_BLACK, 12.5)
+                  'labels': [(depth_ang(d), str(d // 10), P_RED if d >= 100 else P_BLACK, 12.5)
                              for d in range(0, 251, 50)]})
 # speed: 0..20 kn, a = 160 + kn*9.75
 def spd_ang(k): return (160 + k * 9.75) % 256
