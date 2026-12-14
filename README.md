@@ -74,7 +74,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Jobbra a térképasztal:**
   * fekete pont és vonal: saját hajó és orrirány
   * zöldesszürke: teherhajók
-  * piros: rombolók
+  * piros: rombolók és torpedónaszádok
+  * kis fekete pont: szövetséges egység (flottás küldetésben)
   * piros pont: torpedó
   * kis fekete négyzet: kikötő
 
@@ -91,6 +92,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * A hajó egy brit **U-osztályú** tengeralattjáró: a felszínen dízellel legfeljebb kb. 11 csomó, víz alatt villanymotorral kb. 9 csomó (az U-osztály valós adatai).
 * **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 10%-uk nem robban), újratöltés 3 perc játékidő. A felszínen 12 fontos fedélzeti löveg (120 lövés) és Lewis-géppuska a repülők ellen.
 * **Ellenség:** a rombolók mélységi bombát dobnak, és ha a felszínen vagy 4,5 km-en belül, ágyúval lőnek. Egyes felfegyverzett teherhajók is visszalőnek. Nappal repülőgépek járőröznek, a felszínen vagy sekély mélységben bombáznak.
+* **Hajótípusok:** teherhajó (egy torpedó), tartályhajó (két torpedó), romboló (Soldati/Navigatori: 32 csomóval vadászik, 6-os bombasorozat), torpedónaszád (Spica: kisebb, fordulékonyabb, 4-es sorozat). Minden típus a saját fordulóképességével, gyorsulásával és fegyverzetével mozog.
+* **Flottás küldetések és rádió** (a karrier 11., 12., 18., 20., 23., 24., 26., 28., 29. és 30. küldetése): a tengeren vannak a 10. flottilla U-osztályú társhajói, és Máltán vár a K-erő (cirkáló + romboló). Rádió csak 14 m-nél sekélyebben működik: <kbd>1</kbd> konvojjelentés (erre fut ki a K-erő), <kbd>2</kbd> támadási jel a társaknak, <kbd>3</kbd> helyzetjelentés. A társak jelentik a konvojt, követik és torpedóval támadják, a K-erő éjszakai tűzharcot vív, a kísérők feléjük fordulnak. A flotta típusú feladatnál a közösen elsüllyesztett tonna számít. A hadjárat végén a küldetések hosszabbak (60–120 perc), több konvojjal.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
@@ -142,4 +145,5 @@ A forrás felépítése:
 ## Ismert korlátok
 
 * A térkép a látott vagy hallott hajókat mutatja, szárazföld és sekély víz nincs.
+* Az időgyorsítás flottás küldetésben kb. 30%-kal lassabb (több hajót számol a gép).
 * Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.
