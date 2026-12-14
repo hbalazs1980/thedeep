@@ -915,7 +915,7 @@ contact:
 ; HL = detection range (m) of the sub for the escort at IX
 detect_range:
         call detect_range0
-        ld a,(mis_rec+MR_SKILL)
+        call eff_skill
         or a
         ret z
         ld b,a
@@ -928,6 +928,19 @@ detect_range:
         pop hl
 .sk:    add hl,de
         djnz .sk
+        ret
+; enemy skill of the mission, shifted by the difficulty (-1 / 0 / +1), 0..5
+eff_skill:
+        ld a,(difficulty)
+        dec a
+        ld b,a
+        ld a,(mis_rec+MR_SKILL)
+        add a,b
+        jp p,.p
+        xor a
+.p:     cp 6
+        ret c
+        ld a,5
         ret
 detect_range0:
         ld a,(fired_t)
@@ -1163,6 +1176,24 @@ dc_one:
 add_damage:
         ld hl,alarm_t
         ld (hl),ALARM_T
+        ; difficulty: easy half damage, hard one and a half
+        ld b,a
+        ld a,(difficulty)
+        or a
+        jr nz,.n0
+        srl b
+        jr nz,.dm
+        inc b
+        jr .dm
+.n0:    cp 2
+        jr c,.dm
+        ld a,b
+        srl a
+        add a,b
+        jr nc,.dmx
+        ld a,0xFF
+.dmx:   ld b,a
+.dm:    ld a,b
         ld hl,damage
         add a,(hl)
         jr c,.max

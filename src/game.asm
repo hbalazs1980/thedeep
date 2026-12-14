@@ -343,6 +343,8 @@ game_loop:
         call post_msg
 .pw:    call wait_frame
         call kbd_edges
+        KEYHIT K_M
+        jr nz,.tomenu
         ld hl,kpress
         ld b,10
         xor a
@@ -361,6 +363,17 @@ game_loop:
         ld a,1
         ld (in_reset),a
         jp game_loop
+.tomenu:                        ; leave the mission, back to the main menu
+        ld de,s_blank9
+        ld a,1
+        call post_msg
+        ld hl,0
+        ld (msg_timer),hl
+        ld a,(map_on)
+        or a
+        call nz,map_close
+        call music_stop
+        jp title_screen
 ts_ticks:   db 1,4,8,16,32
 
 game_over_screen:
@@ -434,6 +447,37 @@ CHAN    equ 0x55
             rst 0x30
             db fn
         ENDM
+
+; ---------------------------------------------------------------------
+; leave the game: hand the machine back to EXOS and start IS-BASIC
+; (the program was loaded from BASIC); a cold reset if that fails
+game_exit:
+        di
+        xor a
+        ld (isr_on),a
+        ld b,8
+        ld c,0xA8
+.v:     out (c),a
+        inc c
+        djnz .v
+        out (0x81),a            ; black border
+        call exos_enter
+        di
+        ld a,low (0xF900>>4)    ; EXOS' own line parameter table
+        out (0x82),a
+        ld a,0xF900>>12
+        out (0x83),a
+        or 0x40
+        out (0x83),a
+        or 0x80
+        out (0x83),a
+        ei
+        ld de,s_basicx
+        EXOS 26
+        ld c,0x80               ; no BASIC: cold start
+        EXOS 0
+        jr $
+s_basicx:   db 5,'BASIC'
 
 exos_enter:
         di

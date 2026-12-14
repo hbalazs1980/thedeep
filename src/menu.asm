@@ -3,6 +3,7 @@
 ; =====================================================================
 MS_CTRL     equ 1               ; special item: control mode text
 MS_MUS      equ 2               ; special item: music on/off
+MS_DIFF     equ 3               ; special item: difficulty
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -63,13 +64,18 @@ menu_draw:
         or a
         jr nz,.str
         ld a,e
-        cp MS_CTRL
+        cp MS_DIFF
+        jr nz,.nd
+        ld a,(difficulty)
+        ld hl,diff_strs
+        jr .tab
+.nd:    cp MS_CTRL
         jr nz,.nm
         ld a,(ctrl_mode)
-        add a,a
+        ld hl,ctrl_strs
+.tab:   add a,a
         ld e,a
         ld d,0
-        ld hl,ctrl_strs
         add hl,de
         ld e,(hl)
         inc hl
@@ -84,10 +90,17 @@ menu_draw:
         pop bc
         push bc
         push hl
-        ; row = 2 + 2 * index
+        ; row = 2 + 2 * index (up to 5 items), 3 + index for longer menus
+        push hl
+        ld hl,(mn_def)
+        ld a,(hl)
+        pop hl
+        cp 6
         ld a,c
+        jr nc,.dense
         add a,a
-        add a,2
+        dec a
+.dense: add a,3
         ld b,a
         ld a,(mn_sel)
         cp c
@@ -105,6 +118,7 @@ menu_draw:
         jp scr_ctext
 
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
+diff_strs:  dw s_diff0, s_diff1, s_diff2
 
 ; one frame of the title demo
 title_frame:
@@ -133,22 +147,34 @@ main_menu:
         cp 0xFF
         jr z,.again0
         or a
-        jr z,mode_menu
+        jp z,mode_menu
         dec a
         jr z,.load
         dec a
         jr z,.ctrl
         dec a
+        jr z,.diff
+        dec a
         jr z,.lang
-        ; music
-        ld a,(music_on)
+        dec a
+        jr z,.mus
+        jp game_exit
+.mus:   ld a,(music_on)
         xor 1
         ld (music_on),a
         call music_title
-        ld a,4
+        ld a,5
         jr .again
 .again0:
         xor a
+        jr .again
+.diff:  ld a,(difficulty)
+        inc a
+        cp 3
+        jr c,.d
+        xor a
+.d:     ld (difficulty),a
+        ld a,3
         jr .again
 .ctrl:  ld a,(ctrl_mode)
         inc a
@@ -160,7 +186,7 @@ main_menu:
         jr .again
 .lang:  call lang_toggle
         call status_bar
-        ld a,3
+        ld a,4
         jr .again
 .load:  xor a
         ld (title_mode),a
@@ -174,7 +200,7 @@ main_menu:
         ld (in_reset),a
         jp game_loop
 
-mm_def:     db 5 : dw s_mnew, s_mload, MS_CTRL, s_mlang, MS_MUS
+mm_def:     db 7 : dw s_mnew, s_mload, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mexit
 
 mode_menu:
         xor a
@@ -190,7 +216,7 @@ mode_menu:
         ld (game_mode),a
         jp mission_start
 
-md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
+md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mtomain
 
 career_menu:
         xor a
@@ -223,3 +249,4 @@ mn_title:   dw 0
 mn_sel:     db 0
 ctrl_mode:  db 1
 music_on:   db 1
+difficulty: db 1                ; 0 easy, 1 normal, 2 hard

@@ -180,7 +180,7 @@ air_tick:
         or a
         sbc hl,de
         ret c
-        ld a,(mis_rec+MR_SKILL)
+        call eff_skill
         add a,a
         add a,a
         add a,6
