@@ -264,6 +264,8 @@ vfill_rows:
 hline:
         ld (hl_col),a
         ld a,b
+        cp 200
+        ret nc
         ld (hl_y),a
         ; track drawn row range
         push hl
@@ -395,6 +397,9 @@ hline_nc:                       ; entry without clipping: DE<HL valid
 ; pset: B = y, DE = x (0..319, unclipped), A = colour
 pset:
         ld (hl_col),a
+        ld a,b
+        cp 200                  ; off the bitmap (also negative rows)
+        ret nc
         ld a,e
         and 3
         ld c,a

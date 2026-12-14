@@ -760,7 +760,7 @@ lost_page:
         ld hl,WIN
         call dat_load
         call pic_setup
-        MAPSEG SEG_PN
+        call pic_clear_text
         ld de,s_lost
         ld b,20
         ld a,3

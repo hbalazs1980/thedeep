@@ -1,0 +1,53 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+down 46
+wait 14
+up 46
+wait 40
+down 46
+wait 14
+up 46
+wait 200
+shot u0.ppm
+down 46
+wait 14
+up 46
+wait 200
+down 3A
+wait 30
+up 3A
+wait 60
+peek 5161 1
+down 11
+wait 14
+up 11
+wait 60
+peek 5161 1
+down 17
+wait 14
+up 17
+wait 100
+down 17
+wait 14
+up 17
+wait 150
+peek 5161 1
+down 15
+wait 14
+up 15
+wait 60
+poke 4F7D 9
+wait 60
+down 4C
+wait 14
+up 4C
+down 00
+wait 14
+up 00
+wait 100
+peek 5161 1
+shot u1.ppm
+poke 4F8D 64
+wait 400
+shot u2.ppm
