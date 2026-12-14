@@ -2,3 +2,4 @@ build/
 src/gen/
 __pycache__/
 *.ppm
+docs/img/
