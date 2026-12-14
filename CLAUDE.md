@@ -3,7 +3,7 @@
 Read this first. With this file and the git bundle you can build, test and extend the game.
 
 ## What it is
-- An original submarine simulator for the **Enterprise 64/128** (Z80, Nick + Dave chips, EXOS 2.x).
+- An original submarine simulator for the **Enterprise 128** (Z80, Nick + Dave chips, EXOS 2.x).
   It is written in Z80 assembly for **sjasmplus**. The program is an EXOS type-5 `THEDEEP.COM` plus a data file `THEDEEP.DAT`.
   Save files are `THEDEEP.SAV` (game) and `THEDEEP.CAR` (career).
 - Setting: a Royal Navy U-class submarine, HMS UNWAVERING, operating from Malta in 1940–44.

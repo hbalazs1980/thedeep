@@ -34,7 +34,7 @@ T = {
          'Valódi térkép: Málta, Szicília, Lampedusa', 'Akku, oxigén, ballaszt, sérülés: valós időben'],
   burst=['30', 'KÜLDETÉS!'],
   shots=[('v8_hu_dfire', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
-  band='ENTERPRISE 64 / 128 · 1 MB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
+  band='ENTERPRISE 128 · 1 MB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
   story_h='A KÜLDETÉS',
   story=['1940 ősze. Málta, a „elsüllyeszthetetlen repülőgép-anyahajó” ostrom alatt áll. Szicília és Líbia között '
@@ -51,7 +51,7 @@ T = {
         'IS-BASIC-ben állj abba a könyvtárba, és írd be:', '<code>LOAD "THEDEEP.COM"</code>', 'majd nyomd meg az ENTER-t.',
         'A játék a mentéseit (THEDEEP.SAV, THEDEEP.CAR) ugyanide írja, ezért a kártya legyen írható.'],
   req_h='RENDSZERKÖVETELMÉNY',
-  req='Enterprise 64/128, legalább <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick nem kötelező.',
+  req='Enterprise 128, legalább <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick nem kötelező.',
   keys_h='IRÁNYÍTÁS',
   keys=[('Q / A', 'géptávíró előre / hátra'), ('← →', 'kormány'), ('W / S', 'ballaszt el / ki'), ('↑ ↓', 'mélységi kormány'),
         ('E', 'dízel / villanymotor'), ('C', 'kompresszor'), ('P', 'periszkóp fel / le'), ('Z / X', 'periszkóp forgatása'),
@@ -80,7 +80,7 @@ T = {
          'Real chart: Malta, Sicily, Lampedusa', 'Battery, oxygen, ballast, damage: in real time'],
   burst=['30', 'MISSIONS!'],
   shots=[('v8_en_dfire', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
-  band='ENTERPRISE 64 / 128 · 1 MB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
+  band='ENTERPRISE 128 · 1 MB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
   story_h='THE MISSION',
   story=['Autumn 1940. Malta, the “unsinkable aircraft carrier”, is under siege. Every day Axis convoys run between Sicily '
@@ -97,7 +97,7 @@ T = {
         'In IS-BASIC, change to that directory and type:', '<code>LOAD "THEDEEP.COM"</code>', 'then press ENTER.',
         'The game writes its saves (THEDEEP.SAV, THEDEEP.CAR) there too, so the card must be writable.'],
   req_h='REQUIREMENTS',
-  req='Enterprise 64/128 with at least <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick optional.',
+  req='Enterprise 128 with at least <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick optional.',
   keys_h='CONTROLS',
   keys=[('Q / A', 'telegraph ahead / back'), ('← →', 'rudder'), ('W / S', 'flood / blow ballast'), ('↑ ↓', 'dive planes'),
         ('E', 'diesel / electric'), ('C', 'compressor'), ('P', 'periscope up / down'), ('Z / X', 'turn periscope'),
@@ -229,7 +229,7 @@ def poster(lang, bleed=3, cover=False):
 <div class="abs" style="left:0;top:0;width:{W}mm;height:{b+13}mm;background:#07061c"></div>
 <div class="abs" style="left:0;top:{b+13}mm;width:{W}mm;height:5mm">{stripes(100,6)}</div>
 <div class="abs" style="left:{b+9}mm;top:{b+2.5}mm">{ep_logo(56)}</div>
-<div class="abs pix" style="left:{b+70}mm;top:{b+3.6}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">64·128</div>
+<div class="abs pix" style="left:{b+70}mm;top:{b+3.6}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">128</div>
 <div class="abs pix" style="right:{b+10}mm;top:{b+3.2}mm;color:#9fdcff;font-size:7.4mm;letter-spacing:1mm">{t['lang2']}</div>
 <!-- logo -->
 <div class="abs" style="left:{b+24}mm;top:{b+20}mm">{chrome('pt', 25, 76, 250, 96, 36, 25, 88)}</div>
@@ -266,7 +266,7 @@ def jc_outside(t, p):
  <div class="abs" style="left:0;top:0;width:3.2mm;height:{JH}mm">{stripes(6,100,True)}</div>
  <div class="abs" style="left:{FLAP/2+1.4}mm;top:{JH/2}mm;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;text-align:center">
   <div style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:5.4mm;color:#9fdcff;letter-spacing:.4mm">THE DEEP</div>
-  <div class="pix" style="font-size:2.4mm;color:#ffd65a;letter-spacing:.2mm">ENTERPRISE 64·128 · 1 MB · {t['lang2']}</div>
+  <div class="pix" style="font-size:2.4mm;color:#ffd65a;letter-spacing:.2mm">ENTERPRISE 128 · 1 MB · {t['lang2']}</div>
   <div style="font-size:1.9mm;color:#aaa;margin-top:.4mm">{t['copy']}</div></div></div>''')
     x += FLAP
     # spine
@@ -283,7 +283,7 @@ def jc_outside(t, p):
  <div class="abs" style="left:0;top:0;width:{FRONT}mm;height:7mm;background:#07061c"></div>
  <div class="abs" style="left:0;top:7mm;width:{FRONT}mm;height:2.2mm">{stripes(100,6)}</div>
  <div class="abs" style="left:2.2mm;top:.7mm">{ep_logo(25.5, shadow=False)}</div>
- <div class="abs pix" style="left:30.5mm;top:1.7mm;font-size:3.6mm;color:#ffd65a;letter-spacing:.45mm">64·128</div>
+ <div class="abs pix" style="left:30.5mm;top:1.7mm;font-size:3.6mm;color:#ffd65a;letter-spacing:.45mm">128</div>
  <div class="abs" style="left:1mm;top:10mm">{chrome(p+'c', 6.6, 21, 61, 28, 7.5, 7.2, 25.5, ext=.8)}</div>
  <div class="abs" style="left:0;width:{FRONT}mm;top:38.5mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
    font-size:3mm;letter-spacing:.35mm;color:#ff4fa3;text-shadow:0 0 .8mm #ff4fa3,.25mm .25mm 0 #140626">{t['sub']}</div>
