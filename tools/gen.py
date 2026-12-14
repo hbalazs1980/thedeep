@@ -524,21 +524,46 @@ def ship_img(kind):
         d.rectangle([96, 13, 106, 18], fill=2); d.line([(106, 14), (114, 14)], fill=2)
         d.rectangle([108, 15, 118, 19], fill=2); d.line([(118, 16), (124, 16)], fill=2)
         for x in range(26, 43, 4): d.point((x, 8), fill=3)
-    else:  # destroyer
+    elif kind == 'dido':       # Dido class light cruiser: 3 turrets forward, 2 aft, upright funnels
+        d.polygon([(0, 15), (12, 31), (122, 31), (127, 22), (127, 18), (70, 19), (20, 17)], fill=1)
+        d.rectangle([4, 13, 12, 16], fill=2); d.line([(0, 14), (4, 14)], fill=2)
+        d.rectangle([14, 10, 22, 16], fill=2); d.line([(9, 11), (14, 11)], fill=2)
+        d.rectangle([24, 7, 32, 16], fill=2); d.line([(19, 8), (24, 8)], fill=2)
+        d.rectangle([34, 3, 48, 17], fill=2)
+        d.line([(42, 0), (42, 3)], fill=1)
+        d.rectangle([56, 3, 63, 18], fill=1)
+        d.rectangle([70, 3, 77, 18], fill=1)
+        d.rectangle([82, 11, 94, 18], fill=2)
+        d.rectangle([98, 12, 106, 18], fill=2); d.line([(106, 13), (112, 13)], fill=2)
+        d.rectangle([110, 15, 118, 19], fill=2); d.line([(118, 16), (124, 16)], fill=2)
+        for x in range(36, 47, 4): d.point((x, 7), fill=3)
+    elif kind == 'ldd':        # British L class destroyer: one raked funnel, A/B turrets, Y turret
+        d.polygon([(0, 18), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 20)], fill=1)
+        d.rectangle([10, 15, 18, 20], fill=2); d.line([(4, 16), (10, 16)], fill=2)
+        d.rectangle([20, 11, 28, 20], fill=2); d.line([(14, 12), (20, 12)], fill=2)
+        d.rectangle([30, 6, 44, 20], fill=2)
+        d.line([(38, 0), (38, 6)], fill=1); d.line([(35, 2), (41, 2)], fill=1)
+        d.polygon([(52, 5), (61, 5), (66, 21), (53, 21)], fill=1)
+        d.rectangle([72, 17, 84, 21], fill=2)
+        d.rectangle([88, 16, 98, 21], fill=2)
+        d.rectangle([104, 15, 112, 21], fill=2); d.line([(112, 16), (119, 16)], fill=2)
+        for x in range(32, 43, 4): d.point((x, 10), fill=3)
+    else:  # Italian destroyer (Soldati class): one big funnel, twin turrets fore and aft
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)
         d.rectangle([32, 5, 42, 9], fill=2)
         d.line([(40, 0), (40, 6)], fill=1); d.line([(36, 2), (44, 2)], fill=1)
-        d.polygon([(54, 6), (62, 6), (63, 21), (53, 21)], fill=1)
-        d.polygon([(70, 8), (78, 8), (79, 21), (69, 21)], fill=1)
+        d.polygon([(56, 5), (68, 5), (69, 21), (55, 21)], fill=1)
+        d.rectangle([56, 5, 68, 6], fill=2)
         d.rectangle([14, 16, 23, 20], fill=2); d.line([(8, 17), (14, 17)], fill=2)
         d.rectangle([100, 16, 109, 21], fill=2); d.line([(109, 17), (116, 17)], fill=2)
-        d.rectangle([84, 14, 94, 21], fill=2)
+        d.rectangle([90, 13, 98, 21], fill=2); d.line([(84, 14), (90, 14)], fill=2)
+        d.rectangle([74, 18, 84, 21], fill=2)
         for x in range(30, 45, 4): d.point((x, 12), fill=3)
     return im
 
 ship_lines = []
-for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser'):
+for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido'):
     im = ship_img(kind)
     px = im.load()
     rows = []
@@ -565,7 +590,7 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_destroyer')
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_dido')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x
@@ -615,7 +640,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(6,6,3), 'MAP_C2 equ 0x%02X' % nick(7,7,0), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

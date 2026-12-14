@@ -477,7 +477,14 @@ render_ship:
         djnz .st
         ; sprite
         ld a,(rs_type)
-        dec a
+        cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
+        jr nz,.nd
+        ld a,(mis_no)
+        cp 20
+        ld a,6
+        jr c,.nd
+        ld a,8
+.nd:    dec a
         add a,a
         ld l,a
         ld h,0

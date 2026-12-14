@@ -2,7 +2,7 @@
 """tiny script compiler: 'poke sym+off val...' with symbols; w16 sym value"""
 import sys,re
 sym={}
-for l in open('/tmp/sub/build/m.sym'):
+for l in open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','build','m.sym')):
     m=re.match(r'(\S+): EQU 0x([0-9A-F]+)',l)
     if m: sym[m.group(1)]=int(m.group(2),16)
 def addr(e):

@@ -858,15 +858,23 @@ draw_map:
         ld c,3
         ld a,TF_ALLY
         call ty_flag
-        ld a,C_BLACK
-        ld c,1
+        ld a,C_STEEL            ; friendly: grey-green
         jr nz,.sp
-        ld c,3
-        ld a,TF_ESCORT
+        call is_target
+        jr z,.nt
+        push hl
+        push de
+        ld a,C_BLACK            ; mission target: black frame
+        ld c,5
+        call map_plot
+        pop de
+        pop hl
+.nt:    ld a,TF_ESCORT
         call ty_flag
-        ld a,C_RED
+        ld a,C_RED              ; enemy: red, warships bigger
+        ld c,3
         jr nz,.sp
-        ld a,C_STEEL
+        ld c,2
 .sp:    call map_plot
 .sn:    pop bc
         ld de,SH_SIZE

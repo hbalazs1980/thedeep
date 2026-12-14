@@ -860,6 +860,38 @@ ship_lights:
         ld a,3
         jp hline
 
+; IX = ship: NZ if it is a target of the mission (what you must sink or find)
+is_target:
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        jr z,.no
+        ld a,TF_ALLY
+        call ty_flag
+        jr nz,.no
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_TANK
+        jr z,.tk
+        cp MT_DEST
+        jr z,.dd
+        cp MT_RUN
+        jr z,.no
+        ; tonnage, reconnaissance, fleet: the merchants of the convoy
+        ld a,TF_ESCORT
+        call ty_flag
+        jr nz,.no
+.yes:   or 1
+        ret
+.tk:    ld a,(ix+SH_TYPE)
+        cp T_TANKER
+        jr z,.yes
+.no:    xor a
+        ret
+.dd:    ld a,TF_ESCORT
+        call ty_flag
+        jr nz,.yes
+        xor a
+        ret
+
 fl_t:       db 0
 fl_x:       dw 0
 fl_y:       dw 0

@@ -73,13 +73,13 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
   A KORM ablak a kormány állását, az IDŐ ablak az időgyorsítást mutatja.
 * **Jobbra a térképasztal:**
   * fekete pont és vonal: saját hajó és orrirány
-  * zöldesszürke: teherhajók
-  * piros: rombolók és torpedónaszádok
-  * kis fekete pont: szövetséges egység (flottás küldetésben)
-  * piros pont: torpedó
+  * piros: ellenséges hajó (a nagyobb négyzet hadihajó)
+  * fekete keretben piros: a küldetés célpontja
+  * zöldesszürke: szövetséges egység (flottás küldetésben)
+  * apró piros pont: torpedó, apró szürke pont: süllyedő hajó
   * kis fekete négyzet: kikötő
 
-  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4).
+  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4). Rajta a saját hajó fehér, az ellenség piros (hadihajó: csík), a célpont fehér keretes, a szövetséges homokszínű gyűrű.
 
   Alatta a méretarány látható.
 
@@ -155,6 +155,10 @@ A forrás felépítése:
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
 * `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött bővítés (menük, küldetések, zene, nézetek, fegyverek) a DAT-ban.
 * `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`) és tesztszkriptek.
+
+## Fejlesztés Claude-dal
+
+A `CLAUDE.md` minden fejlesztői tudnivalót tartalmaz (fordítás, memóriatérkép, emulátoros tesztek, kézikönyv-szabályok). Ha más is fejlesztene: a git bundle-t és a `CLAUDE.md`-t kell odaadni a Claude-nak.
 
 ## Ismert korlátok
 

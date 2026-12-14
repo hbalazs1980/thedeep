@@ -26,6 +26,8 @@ figure { margin: 8pt 0 10pt 0; text-align: center; page-break-inside: avoid; }
 figure img { width: 100%; border: 1px solid #889; }
 figure.half img { width: 49%; }
 figure.ship img { border: none; }
+figure.ship { break-after: avoid; page-break-after: avoid; }
+figure.ig { break-before: avoid; page-break-before: avoid; }
 figure.ig img { width: 62%; }
 figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt; text-align: left; }
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
@@ -34,6 +36,11 @@ figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt;
 .gal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin: 6pt 0 10pt 0; }
 .gal div { page-break-inside: avoid; font-size: 8pt; font-style: italic; color: #556; }
 .gal img { width: 100%; border: 1px solid #889; }
+tr.rk td { background: #fbeec4; }
+tr.md td { background: #dcebf7; }
+tr.rm td { background: linear-gradient(90deg, #fbeec4, #dcebf7); }
+span.rk { background:#fbeec4; border:1px solid #c9a227; padding:0 4pt; }
+span.md { background:#dcebf7; border:1px solid #5b8bb5; padding:0 4pt; }
 td img.ins { height: 34pt; border: 1px solid #889; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
@@ -199,8 +206,8 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <tr><td class="n">12</td><td>Lámpák és ablakok</td><td><b>TORP</b>: a 4 orrcső lámpája. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a tartaléktorpedók száma (az U-osztály 8 torpedót vitt: 4 a csövekben, 4 tartalék).
 <b>KORM</b>: a kormány állása (◄◄ balra, ►► jobbra). <b>IDŐ</b>: időgyorsítás (X1, X4, X8, 16, 32).
 <b>DÍZEL</b> / <b>VILL</b>: melyik motor megy. <b>KOMPR</b>: a kompresszor jár. <b>PERI</b>: a periszkóp fent van.</td></tr>
-<tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. Zöldesszürke: teherhajók és tankerek.
-Piros négyzet: romboló. Piros pont: torpedó. Kis fekete négyzet: kikötő. A piros nyíl az északot mutatja. Csak a látott vagy hallott hajók jelennek meg.</td></tr>
+<tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. <b>Piros</b>: ellenséges hajó (a nagyobb piros négyzet hadihajó). <b>Fekete keretben piros</b>: a küldetés célpontja.
+<b>Zöldesszürke</b>: szövetséges egység. Kis szürke pont: süllyedő hajó. Apró piros pont: torpedó. Kis fekete négyzet: kikötő. A színek összefoglalója a 7. fejezetben van. A piros nyíl az északot mutatja. Csak a látott vagy hallott hajók jelennek meg.</td></tr>
 <tr><td class="n">14</td><td>Méretarány</td><td>A térkép méretaránya: 3 km, 12 km vagy a teljes körzet (49 km). Az <kbd>M</kbd> billentyű váltja.</td></tr>
 <tr><td class="n">15</td><td>Üzenetsor</td><td>Rádióüzenetek, a legénység jelentései és figyelmeztetések.</td></tr>
 </table>
@@ -238,18 +245,33 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <figcaption>8. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
 
 <h3>A teljes képernyős térkép</h3>
-<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (sárga pont és orrirány-vonal), a 9 km-en belül látott vagy hallott hajók, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (piros négyzet). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
-<p>Az <kbd>N</kbd> billentyű a térképen <b>nagyít</b>: X1 (az egész 32 × 32 km-es terület), X2 (16 km) és X4 (8 km), majd újra X1. Nagyításkor a térkép a saját hajódra áll, a terület szélén megáll. A szárazföld színei: halvány = alacsony part, halvány-sárga kockás = dombok, sárga = hegyek. A térkép másodpercenként frissül, villogás nélkül.</p>
+<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (fehér folt és orrirány-vonal), a 9 km-en belüli ellenséges hajók, a szövetséges egységek, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (fehér négyzet homokszínű közepével). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
+<p>Az <kbd>N</kbd> billentyű a térképen <b>nagyít</b>: X1 (az egész 32 × 32 km-es terület), X2 (16 km) és X4 (8 km), majd újra X1. Nagyításkor a térkép a saját hajódra áll, a terület szélén megáll. A térkép másodpercenként frissül.</p>
+<h3>A térképek színei</h3>
+<p>A teljes térkép egyszerre csak 4 színt tud (tenger, homok, fehér, piros), ezért a hajókat a szín mellett az alak is megkülönbözteti.</p>
+<table><tr><th style="width:24%">Mi</th><th style="width:38%">Teljes térkép (TAB)</th><th>Térképasztal a kabinban</th></tr>
+<tr><td><b>Saját hajó</b></td><td>fehér folt, belőle pontozott orrirány-vonal</td><td>fekete pont, rövid irányvonallal</td></tr>
+<tr><td><b>Ellenséges kereskedelmi hajó</b> (teherhajó, tanker)</td><td>kis piros négyzet</td><td>kis piros négyzet</td></tr>
+<tr><td><b>Ellenséges hadihajó</b> (romboló, torpedónaszád)</td><td>piros vízszintes csík</td><td>nagyobb piros négyzet</td></tr>
+<tr><td><b>A küldetés célpontja</b></td><td>a piros jel <b>fehér keretben</b></td><td>a piros jel <b>fekete keretben</b></td></tr>
+<tr><td><b>Szövetséges egység</b> (társ tengeralattjáró, K-erő)</td><td>homokszínű üres négyzet (gyűrű)</td><td>zöldesszürke négyzet</td></tr>
+<tr><td>Süllyedő hajó</td><td>nem látszik</td><td>apró szürke pont</td></tr>
+<tr><td>Kikötő (Málta)</td><td>fehér négyzet homokszínű közepével</td><td>kis fekete négyzet</td></tr>
+<tr><td>Szárazföld</td><td>homokszín = alacsony part, homok-kék kockás = dombok, homok-piros (barnás) kockás = hegyek</td><td>–</td></tr></table>
+<p><b>Mi a célpont?</b> Tonna-, flottás és felderítő küldetésben a konvoj kereskedelmi hajói, tankeres küldetésben csak a tartályhajók, hadihajós küldetésben a kísérők.
+Áttörésben nincs célpont: ott minden ellenség csak piros, kerüld el őket. Az ellenséges hajók csak 9 km-en belül látszanak, a szövetségesek helyét viszont a rádió mindig megadja.</p>
+<figure><img src="img/v9_hu_map.png" style="width:72%"><figcaption>9. ábra – Teljes térkép tonnás küldetésben: fenn a konvoj, a három fehér keretes piros négyzet a célpont (teherhajók és a tanker), a két piros csík a kísérő romboló és torpedónaszád. Lent a fehér folt a saját hajó az orrirány-vonallal, a két homokszínű gyűrű a társ tengeralattjárók. Bal fent Szicília, bal lent Málta a kikötővel.</figcaption></figure>
+<figure><img src="img/v9_hu_chart.png" style="width:42%"><figcaption>10. ábra – Ugyanez a kabin térképasztalán (12 km): fekete keretben a célpontok, piros négyzetek a kísérők, zöldesszürke a két társ, középen a saját hajó.</figcaption></figure>
 <p>A térkép nyitva maradhat, miközben kormányzol, merülsz és gyorsítod az időt (<kbd>T</kbd>): így a legkényelmesebb hosszú utakat megtenni.
 A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképasztal a kabinban továbbra is működik (<kbd>M</kbd>: méretarány).</p>
 <figure class="half"><img src="img/v7_hu_map1.png"> <img src="img/v7_hu_map4.png">
-<figcaption>9. ábra – A teljes térkép X1 nagyításban (balra lent Málta és Gozo, fent Szicília, jobbra Lampedusa) és X4 nagyításban Málta mellett.</figcaption></figure>
+<figcaption>11. ábra – A teljes térkép X1 nagyításban (balra lent Málta és Gozo, fent Szicília, jobbra Lampedusa) és X4 nagyításban Málta mellett.</figcaption></figure>
 
 <h3>Szárazföld, szigetek, hegyek</h3>
 <p>A hadműveleti terület délnyugati sarkában <b>Málta</b> fekszik (Gozo és Comino szigetével, a Grand Harbour-ral), északnyugaton <b>Szicília</b> partja és hegyei, keleten <b>Lampedusa</b>, <b>Linosa</b> és a kis Lampione. A szárazföld a hídról és a periszkópból is látszik: a látóhatár fölé emelkedő szürke sziluett, amely közelebbről nagyobb. A magas szicíliai hegyek messzebbről is feltűnnek, ezért jó tájékozódási pontok.</p>
 <p>A sekély part veszélyes: ha a tengeralattjáró partnak fut, megáll, és ha 3 csomónál gyorsabban haladt, megsérül (<b>ZÁTONYRA FUTOTTUNK!</b>). A torpedó, amely partnak fut, elvész. Az ellenséges és a saját hajók kikerülik a szárazföldet.</p>
 <figure class="half"><img src="img/v7_hu_sicily.png"> <img src="img/v7_hu_peri.png">
-<figcaption>10. ábra – Szicília hegyei a hídról, és a máltai part periszkópmélységből (11 m, a mélység a felső sorban látszik).</figcaption></figure>
+<figcaption>12. ábra – Szicília hegyei a hídról, és a máltai part periszkópmélységből (11 m, a mélység a felső sorban látszik).</figcaption></figure>
 
 <h2>8. Irányítás: billentyűzet és joystick</h2>
 <table><tr><th style="width:24%%">Billentyű</th><th>Funkció</th></tr>
@@ -300,7 +322,7 @@ Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
 <li><b>Mélységi kormány</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): menet közben gyorsan változtatja a mélységet. Álló hajóval nem hat.</li>
 </ul>
 <p>Periszkópmélység: legfeljebb 14 m. Ilyenkor a periszkóp (<kbd>P</kbd>) felemelhető, és látod a felszínt.</p>
-<figure><img src="img/x_p1.png"><figcaption>11. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
+<figure><img src="img/x_p1.png"><figcaption>13. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
 <h3>Erőforrások</h3>
 <ul>
 <li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
@@ -346,9 +368,9 @@ kizárólag U-osztályú hajókból állt. A <b>HMS UNWAVERING</b> valódi U-osz
 kis célfelület. A gyengéi: kevés torpedó, lassú víz alatt (egy konvojt víz alatt nem lehet utolérni), kicsi akku.</p>
 
 <figure class="ship"><img src="img/ships/uclass.svg" style="width:62%">
-<figcaption>12. ábra – Az U-osztályú tengeralattjáró oldalnézete (HMS UNWAVERING). Középen a torony a két periszkóppal, előtte a 12 fontos löveg. A vízvonal alatti rész halványan látszik.</figcaption></figure>
+<figcaption>14. ábra – <b>U-osztályú tengeralattjáró (HMS UNWAVERING és társai)</b>: oldalnézet. Középen a torony a két periszkóppal, előtte a 12 fontos löveg. A vízvonal alatti rész halványan látszik.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allysub.png">
-<figcaption>13. ábra – Így látszik a játékban egy társ U-osztályú tengeralattjáró a felszínen, 600 m-ről, X4 periszkópnagyítással.</figcaption></figure>
+<figcaption>15. ábra – <b>U-osztályú tengeralattjáró a játékban</b>: egy társhajó a felszínen, 600 m-ről, X4 periszkópnagyítással.</figcaption></figure>
 
 <h2>12. Brit egységek: a társaink</h2>
 <p>A flottás küldetésekben (lásd a 14. fejezetet) nem egyedül vagy a tengeren. A társak a térképen és a hidrofonon is látszanak, a nevük pedig korszakonként változik,
@@ -363,15 +385,17 @@ ahogy a valóságban is jöttek-mentek a hajók.</p>
 <tr><td>L- és J-osztályú romboló (LIVELY, JERVIS)</td><td>1700–1900 t, 36 csomó, 6–8 db 4,7 hüvelykes (120 mm) löveg, torpedók.</td><td>Löveg hatótáv 6 km. Ha túl sok találatot kap, elsüllyed.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/arethusa.svg" style="width:100%">
-<figcaption>14. ábra – Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE): két kémény, elöl és hátul két-két ikerlövegtorony.</figcaption></figure>
-<figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
-<figcaption>15. ábra – Dido-osztályú könnyűcirkáló (CLEOPATRA): egyenes kémények, elöl három, hátul két lövegtorony.</figcaption></figure>
+<figcaption>16. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE)</b>: két kémény, elöl és hátul két-két ikerlövegtorony.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/cruiser.png">
-<figcaption>16. ábra – A játékban a K-erő cirkálója (Arethusa vagy Dido) így látszik, 3,3 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>17. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1940–42-ben ez a K-erő cirkálója.</figcaption></figure>
+<figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
+<figcaption>18. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA)</b>: egyenes kémények, elöl három, hátul két lövegtorony.</figcaption></figure>
+<figure class="ig"><img src="img/ingame/dido.png">
+<figcaption>19. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1943-tól (a 20. küldetéstől) ez a K-erő cirkálója.</figcaption></figure>
 <figure class="ship"><img src="img/ships/ldd.svg" style="width:70%">
-<figcaption>17. ábra – L-osztályú romboló (LIVELY): egy ferde kémény, három ikerlövegtorony, középen a torpedócsövek. A J-osztály (JERVIS) hasonló.</figcaption></figure>
+<figcaption>20. ábra – <b>L-osztályú romboló (LIVELY, LANCE)</b>: egy ferde kémény, három ikerlövegtorony, középen a torpedócsövek. A J-osztály (JERVIS) hasonló.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allydd.png">
-<figcaption>18. ábra – A játékban a K-erő rombolója, 2 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>21. ábra – <b>L-osztályú romboló (LIVELY) a játékban</b>, 2 km-ről, X4 nagyítással. 1943-tól ugyanígy látszik a JERVIS is.</figcaption></figure>
 <p>A társak nevei: 1940–41-ben UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942-ben UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44-ben UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
 <h2 class="brk">13. Az ellenség: olasz és német hajók</h2>
@@ -386,21 +410,21 @@ a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új j
 <tr><td><b>Repülőgépek</b></td><td>Cant Z.506 hidroplánok, Ju 88 és más bombázók Szicíliából és Szardíniából.</td><td>Nappal járőröznek, a felszínen vagy sekélyen bombáznak.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
-<figcaption>19. ábra – Olasz teherhajó (kb. 5000 BRT): középen a felépítmény és a kémény, elöl-hátul raktárnyílások, árbocok rakodódaruval.</figcaption></figure>
+<figcaption>22. ábra – <b>Olasz teherhajó</b> (kb. 5000 BRT): középen a felépítmény és a kémény, elöl-hátul raktárnyílások, árbocok rakodódaruval.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/freighter.png">
-<figcaption>20. ábra – A teherhajó a játékban, 1,9 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>23. ábra – <b>Olasz teherhajó a játékban</b>, 1,9 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/tanker.svg" style="width:95%">
-<figcaption>21. ábra – Tartályhajó: hátul a gépház a kéménnyel, középen a parancsnoki híd, köztük a hosszú, alacsony tankfedélzet.</figcaption></figure>
+<figcaption>24. ábra – <b>Tartályhajó</b>: hátul a gépház a kéménnyel, középen a parancsnoki híd, köztük a hosszú, alacsony tankfedélzet.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/tanker.png">
-<figcaption>22. ábra – A tartályhajó a játékban, 2,3 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>25. ábra – <b>Tartályhajó a játékban</b>, 2,3 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/soldati.svg" style="width:68%">
-<figcaption>23. ábra – Soldati-osztályú olasz romboló: egy kémény, elöl és hátul két-két ikerlövegtorony, két torpedócső-csoport.</figcaption></figure>
+<figcaption>26. ábra – <b>Soldati-osztályú olasz romboló</b>: egy kémény, elöl és hátul két-két ikerlövegtorony, két torpedócső-csoport.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/destroyer.png">
-<figcaption>24. ábra – Az olasz romboló a játékban, 2 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>27. ábra – <b>Soldati-osztályú olasz romboló a játékban</b>, 2 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/spica.svg" style="width:52%">
-<figcaption>25. ábra – Spica-osztályú torpedónaszád: kicsi és alacsony, egy kémény, három 100 mm-es löveg. A konvojok leggyakoribb kísérője.</figcaption></figure>
+<figcaption>28. ábra – <b>Spica-osztályú torpedónaszád</b>: kicsi és alacsony, egy kémény, három 100 mm-es löveg. A konvojok leggyakoribb kísérője.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/torpboat.png">
-<figcaption>26. ábra – A torpedónaszád a játékban, 1,6 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>29. ábra – <b>Spica-osztályú torpedónaszád a játékban</b>, 1,6 km-ről, X4 nagyítással.</figcaption></figure>
 <h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
@@ -428,7 +452,7 @@ A romboló el is tud gázolni, ha a felszínen vagy periszkópmélységben marad
 „VELÜNK: 3 TENGERALATTJÁRÓ + K-ERŐ”. A flotta típusú feladatnál a <b>közösen</b> elsüllyesztett tonna számít. A társak által elsüllyesztett hajók
 nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb viszik.</p>
 <figure class="half"><img src="img/v6_hu_orders.png"> <img src="img/v6_hu_radio.png">
-<figcaption>27. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
+<figcaption>30. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
 <h3>A rádió</h3>
 <p>Rádióüzenetet csak <b>14 m-nél sekélyebben</b> (periszkópmélységben vagy a felszínen) lehet küldeni és venni. A mélyben érkezett üzenet megvár, és akkor jelenik meg, amikor feljössz.</p>
 <table><tr><th style="width:16%">Billentyű</th><th>Mit csinál</th></tr>
@@ -445,7 +469,7 @@ nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb vi
 <li>„URGE NEM JELENTKEZIK...” – a társat elsüllyesztették a kísérők. „SZÖVETSÉGES HAJÓ ELSÜLLYEDT!” – elvesztettünk egy egységet.</li>
 <li>„SÉRÜLTEN HAZATÉRÜNK” – a cirkáló túl sok találatot kapott, kiválik a harcból.</li>
 </ul>
-<figure><img src="img/v6_hu_map.png"><figcaption>28. ábra – A teljes térképen a szövetséges egységek kis sárga négyzetek (a társak az őrvonalon). A saját hajó nagyobb, irányvonallal.</figcaption></figure>
+<figure><img src="img/v6_hu_map.png"><figcaption>31. ábra – A teljes térképen a szövetséges egységek homokszínű gyűrűk (a társak az őrvonalon). A saját hajó fehér folt, irányvonallal.</figcaption></figure>
 <h3>Együttműködés</h3>
 <ul>
 <li>A társak csak 8 km-ről látják a konvojt. Ha te találod meg előbb, jelentsd azonnal (<kbd>1</kbd>), különben a K-erő a kikötőben marad.</li>
@@ -461,42 +485,43 @@ hajói 1941–1942-ben az olasz szállítóhajók tucatjait süllyesztették el.
 <p>A hadjárat követi a háborút. 1941-ben megérkezik az Afrika Korps, és Máltáról kifut a K-erő. 1942-ben jön a sziget ostroma és a flottilla kényszerű távozása, majd a Vigorous
 és a Pedestal konvoj. Utána El Alamein, a Fáklya-partraszállás és a tunéziai „halál útja” következik, végül 1943-ban Szicília és Olaszország fegyverletétele.
 Az utolsó küldetés 1944-ben a német konvojok ellen vezet.</p>
-<table><tr><th>#</th><th>Küldetés</th><th>Időpont</th><th>Feladat</th><th>Időkeret</th><th>Velünk</th></tr>
-<tr><td>1</td><td>Első járőr</td><td>1940. november, Málta</td><td>4000 BRT</td><td>10 óra</td><td>–</td></tr>
-<tr><td>2</td><td>Tripoli felé</td><td>1940. december</td><td>8000 BRT</td><td>12 óra</td><td>–</td></tr>
-<tr><td>3</td><td>Szemek a tengeren</td><td>1941. január</td><td>felderítés</td><td>12 óra</td><td>–</td></tr>
-<tr><td>4</td><td>Megérkezik az afrika korps</td><td>1941. február</td><td>10000 BRT</td><td>14 óra</td><td>–</td></tr>
-<tr><td>5</td><td>Éjszakai támadás</td><td>1941. március</td><td>1 tartályhajó</td><td>12 óra</td><td>–</td></tr>
-<tr><td>6</td><td>Vadász és vad</td><td>1941. április</td><td>1 hadihajó</td><td>12 óra</td><td>–</td></tr>
-<tr><td>7</td><td>Csapatszállítók</td><td>1941. május</td><td>12000 BRT</td><td>16 óra</td><td>–</td></tr>
-<tr><td>8</td><td>Át a blokádon</td><td>1941. június</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td></tr>
-<tr><td>9</td><td>A 10. flottilla</td><td>1941. augusztus</td><td>14000 BRT</td><td>16 óra</td><td>–</td></tr>
-<tr><td>10</td><td>Gyors konvoj</td><td>1941. szeptember</td><td>12000 BRT</td><td>12 óra</td><td>–</td></tr>
-<tr><td>11</td><td>A duisburg-konvoj</td><td>1941. november</td><td>25000 BRT a flottával</td><td>18 óra</td><td>1 tengeralattjáró + K-erő</td></tr>
-<tr><td>12</td><td>Karácsonyi konvoj</td><td>1941. december</td><td>2 tartályhajó</td><td>16 óra</td><td>1 tengeralattjáró + K-erő</td></tr>
-<tr><td>13</td><td>Ostromlott sziget</td><td>1942. január</td><td>15000 BRT</td><td>18 óra</td><td>–</td></tr>
-<tr><td>14</td><td>A flotta nyomában</td><td>1942. február</td><td>felderítés</td><td>12 óra</td><td>–</td></tr>
-<tr><td>15</td><td>Szirti vizeken</td><td>1942. március</td><td>1 hadihajó</td><td>12 óra</td><td>–</td></tr>
-<tr><td>16</td><td>Búcsú máltától</td><td>1942. április</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td></tr>
-<tr><td>17</td><td>Bengázi konvojok</td><td>1942. május</td><td>16000 BRT</td><td>18 óra</td><td>–</td></tr>
-<tr><td>18</td><td>Vigorous hadművelet</td><td>1942. június</td><td>felderítés</td><td>14 óra</td><td>2 tengeralattjáró</td></tr>
-<tr><td>19</td><td>Varázsszőnyeg</td><td>1942. július</td><td>áttörés a kikötőbe</td><td>12 óra</td><td>–</td></tr>
-<tr><td>20</td><td>Pedestal</td><td>1942. augusztus</td><td>2 hadihajó</td><td>16 óra</td><td>2 tengeralattjáró</td></tr>
-<tr><td>21</td><td>El alamein előtt</td><td>1942. szeptember</td><td>2 tartályhajó</td><td>16 óra</td><td>–</td></tr>
-<tr><td>22</td><td>El alamein</td><td>1942. október</td><td>18000 BRT</td><td>18 óra</td><td>–</td></tr>
-<tr><td>23</td><td>Fáklya</td><td>1942. november</td><td>30000 BRT a flottával</td><td>20 óra</td><td>2 tengeralattjáró + K-erő</td></tr>
-<tr><td>24</td><td>A halál útja</td><td>1942. december</td><td>30000 BRT a flottával</td><td>20 óra</td><td>1 tengeralattjáró + K-erő</td></tr>
-<tr><td>25</td><td>Aknazár</td><td>1943. január</td><td>áttörés a kikötőbe</td><td>8 óra</td><td>–</td></tr>
-<tr><td>26</td><td>Bizerta</td><td>1943. március</td><td>35000 BRT a flottával</td><td>22 óra</td><td>2 tengeralattjáró</td></tr>
-<tr><td>27</td><td>Tunézia eleste</td><td>1943. május</td><td>15000 BRT</td><td>14 óra</td><td>–</td></tr>
-<tr><td>28</td><td>Husky</td><td>1943. július</td><td>felderítés</td><td>12 óra</td><td>3 tengeralattjáró</td></tr>
-<tr><td>29</td><td>Fegyverszünet után</td><td>1943. szeptember</td><td>40000 BRT a flottával</td><td>24 óra</td><td>2 tengeralattjáró + K-erő</td></tr>
-<tr><td>30</td><td>Az utolsó konvoj</td><td>1944</td><td>50000 BRT a flottával</td><td>30 óra</td><td>3 tengeralattjáró + K-erő</td></tr>
+<table><tr><th>#</th><th>Küldetés</th><th>Időpont</th><th>Feladat</th><th>Időkeret</th><th>Velünk</th><th>Jutalom</th></tr>
+<tr><td>1</td><td>Első járőr</td><td>1940. november, Málta</td><td>4000 BRT</td><td>10 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>2</td><td>Tripoli felé</td><td>1940. december</td><td>8000 BRT</td><td>12 óra</td><td>–</td><td><b>Fregatthadnagy</b></td></tr>
+<tr class="md"><td>3</td><td>Szemek a tengeren</td><td>1941. január</td><td>felderítés</td><td>12 óra</td><td>–</td><td>1939–45 Csillag</td></tr>
+<tr><td>4</td><td>Megérkezik az afrika korps</td><td>1941. február</td><td>10000 BRT</td><td>14 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>5</td><td>Éjszakai támadás</td><td>1941. március</td><td>1 tartályhajó</td><td>12 óra</td><td>–</td><td>DSC</td></tr>
+<tr><td>6</td><td>Vadász és vad</td><td>1941. április</td><td>1 hadihajó</td><td>12 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>7</td><td>Csapatszállítók</td><td>1941. május</td><td>12000 BRT</td><td>16 óra</td><td>–</td><td><b>Sorhajóhadnagy</b></td></tr>
+<tr><td>8</td><td>Át a blokádon</td><td>1941. június</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>9</td><td>A 10. flottilla</td><td>1941. augusztus</td><td>14000 BRT</td><td>16 óra</td><td>–</td><td>Afrika Csillag</td></tr>
+<tr><td>10</td><td>Gyors konvoj</td><td>1941. szeptember</td><td>12000 BRT</td><td>12 óra</td><td>–</td><td>–</td></tr>
+<tr><td>11</td><td>A duisburg-konvoj</td><td>1941. november</td><td>25000 BRT a flottával</td><td>18 óra</td><td>1 tengeralattjáró + K-erő</td><td>–</td></tr>
+<tr class="md"><td>12</td><td>Karácsonyi konvoj</td><td>1941. december</td><td>2 tartályhajó</td><td>16 óra</td><td>1 tengeralattjáró + K-erő</td><td>DSC másodszor</td></tr>
+<tr><td>13</td><td>Ostromlott sziget</td><td>1942. január</td><td>15000 BRT</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>14</td><td>A flotta nyomában</td><td>1942. február</td><td>felderítés</td><td>12 óra</td><td>–</td><td><b>Korvettkapitány</b></td></tr>
+<tr><td>15</td><td>Szirti vizeken</td><td>1942. március</td><td>1 hadihajó</td><td>12 óra</td><td>–</td><td>–</td></tr>
+<tr><td>16</td><td>Búcsú máltától</td><td>1942. április</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>17</td><td>Bengázi konvojok</td><td>1942. május</td><td>16000 BRT</td><td>18 óra</td><td>–</td><td>DSO</td></tr>
+<tr><td>18</td><td>Vigorous hadművelet</td><td>1942. június</td><td>felderítés</td><td>14 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
+<tr><td>19</td><td>Varázsszőnyeg</td><td>1942. július</td><td>áttörés a kikötőbe</td><td>12 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>20</td><td>Pedestal</td><td>1942. augusztus</td><td>2 hadihajó</td><td>16 óra</td><td>2 tengeralattjáró</td><td>Említés a hadijelentésben (legkésőbb)</td></tr>
+<tr><td>21</td><td>El alamein előtt</td><td>1942. szeptember</td><td>2 tartályhajó</td><td>16 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>22</td><td>El alamein</td><td>1942. október</td><td>18000 BRT</td><td>18 óra</td><td>–</td><td><b>Fregattkapitány</b></td></tr>
+<tr><td>23</td><td>Fáklya</td><td>1942. november</td><td>30000 BRT a flottával</td><td>20 óra</td><td>2 tengeralattjáró + K-erő</td><td>–</td></tr>
+<tr><td>24</td><td>A halál útja</td><td>1942. december</td><td>30000 BRT a flottával</td><td>20 óra</td><td>1 tengeralattjáró + K-erő</td><td>–</td></tr>
+<tr class="md"><td>25</td><td>Aknazár</td><td>1943. január</td><td>áttörés a kikötőbe</td><td>8 óra</td><td>–</td><td>DSO másodszor</td></tr>
+<tr><td>26</td><td>Bizerta</td><td>1943. március</td><td>35000 BRT a flottával</td><td>22 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
+<tr><td>27</td><td>Tunézia eleste</td><td>1943. május</td><td>15000 BRT</td><td>14 óra</td><td>–</td><td>–</td></tr>
+<tr><td>28</td><td>Husky</td><td>1943. július</td><td>felderítés</td><td>12 óra</td><td>3 tengeralattjáró</td><td>–</td></tr>
+<tr><td>29</td><td>Fegyverszünet után</td><td>1943. szeptember</td><td>40000 BRT a flottával</td><td>24 óra</td><td>2 tengeralattjáró + K-erő</td><td>–</td></tr>
+<tr class="rm"><td>30</td><td>Az utolsó konvoj</td><td>1944</td><td>50000 BRT a flottával</td><td>30 óra</td><td>3 tengeralattjáró + K-erő</td><td><b>Sorhajókapitány</b>, Viktória-kereszt</td></tr>
 </table>
-<p>A rangot a 2., 7., 14., 22. és 30. küldetés után kapod. A küldetések nehézsége (az ellenség ügyessége, a kíséret és a konvoj mérete) a hadjárat során nő.</p>
+<p><span class="rk">Sárga sor</span>: ezután előléptetnek (vastagon az új rang). <span class="md">Kék sor</span>: ezután kitüntetést kapsz. A 30. küldetés után mindkettő jár. Az Említés a hadijelentésben korábban is jöhet, ha a kért tonnatartalom kétszeresét süllyeszted el (lásd a 4. fejezetet).
+A rangot a 2., 7., 14., 22. és 30. küldetés után kapod. A küldetések nehézsége (az ellenség ügyessége, a kíséret és a konvoj mérete) a hadjárat során nő.</p>
 
 <h2>16. Kikötő, utánpótlás</h2>
-<p>A saját kikötő a körzet <b>délnyugati sarkában</b> van (a térképen kis fekete négyzet). Állj meg a felszínen, a kikötőtől
+<p>A saját kikötő a körzet <b>délnyugati sarkában</b> van (a teljes térképen fehér négyzet, a kabin térképasztalán kis fekete négyzet). Állj meg a felszínen, a kikötőtől
 900 m-en belül: a legénység feltölti a torpedókat, az üzemanyagot, az akkut és a sűrített levegőt, és kijavítja a sérüléseket.
 Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!” A karrier legtöbb küldetése akkor teljesül, ha a feladat után ide visszatérsz.</p>
 
@@ -519,9 +544,9 @@ Egy küldetés így a játékbeli 10–20 órát is 15–60 perc alatt lejátszh
 </ul>
 <p>Az <b>éjszakai küldetéseket</b> az eligazítás az indulási idő mellett jelzi („INDULÁS: 22:00 – ÉJSZAKA”). Ilyen a karrier 5., 7., 8., 10., 16., 19., 20., 23., 25., 27., 28., 29. és 30. küldetése, és a hosszú küldetésekben a nappalból is éjszaka lesz. Éjjel nincsenek repülőgépek, a konvojt a felszínen is meg lehet közelíteni, de vigyázz a világítólövedékekre.</p>
 <figure class="half"><img src="img/v8_hu_nmalta.png"> <img src="img/v8_hu_nconv.png">
-<figcaption>29. ábra – Éjjel Málta partja X4 nagyítással: a parton pislákoló városfények, jobbra lent a Fort St Elmo világítótornyának villanása. Mellette éjszakai konvoj: égő tanker, egy teherhajó és balra a romboló torkolattüze.</figcaption></figure>
+<figcaption>32. ábra – Éjjel Málta partja X4 nagyítással: a parton pislákoló városfények, jobbra lent a Fort St Elmo világítótornyának villanása. Mellette éjszakai konvoj: égő tanker, egy teherhajó és balra a romboló torkolattüze.</figcaption></figure>
 <figure class="half"><img src="img/v8_hu_nflare.png"> <img src="img/v8_hu_dfire.png">
-<figcaption>30. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
+<figcaption>33. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
 
 <h2>18. Taktikai tanácsok</h2>
 <ul>

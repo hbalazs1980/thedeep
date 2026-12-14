@@ -1,0 +1,1 @@
+  -Wall -O3 -mtune=generic -fno-inline-functions -fomit-frame-pointer -ffast-math -DHAVE_STDINT_H -DHAVE_LINUX_FD_H -DHAVE_LUA_H -DENABLE_SDEXT -DENABLE_RESID -I. -Isrc -I/usr/local/include -I/usr/include/cairo -I/usr/include/libpng16 -I/usr/include/freetype2 -I/usr/include/pixman-1 -I/usr/include/opus -I/usr/include/x86_64-linux-gnu -I/usr/include/lua5.3 -Iz80 src/ep128vm.cpp

@@ -621,16 +621,29 @@ map_redraw:
         dec de
         dec de
         dec de
-        ld a,3
+        ld a,2
+        call fill_box
+        ld hl,PORT_X
+        ld de,PORT_Y
+        call map_xy
+        ld a,b
+        dec a
+        ld b,a
+        ld c,3
+        ld hl,2
+        add hl,de
+        dec de
+        ld a,1
         call fill_box
 .nh:
-        ; ships: merchants cream, warships red (only those within 9 km)
+        ; ships: enemy red (warships a bar), mission targets framed in white,
+        ; friendly units a sand-coloured ring (only enemies within 9 km)
         ld ix,ships
         ld b,MAX_SHIPS
 .sl:    push bc
         ld a,(ix+SH_TYPE)
         or a
-        jr z,.sn
+        jp z,.sn
         ld a,TF_ALLY
         call ty_flag            ; friendly units: positions known by radio
         jr nz,.sk
@@ -639,38 +652,54 @@ map_redraw:
         ld de,9000
         or a
         sbc hl,de
-        jr nc,.sn
+        jp nc,.sn
 .sk:    ld l,(ix+3)
         ld h,(ix+4)
         ld e,(ix+6)
         ld d,(ix+7)
         call map_xy
-        jr c,.sn
+        jp c,.sn
+        ld (mk_x),de
         ld a,b
-        dec a
-        ld c,3
+        ld (mk_y),a
+        sub 3
+        jr nc,.mk0
+        xor a
+.mk0:   ld c,7
         call ml_mark
-        ld a,TF_ESCORT
-        call ty_flag
-        ld a,3
-        jr nz,.dc
         ld a,TF_ALLY
         call ty_flag
-        ld a,2
-        jr nz,.dc
+        jr z,.en
+        ; friendly: sand ring 5 x 5
+        ld bc,0x0202
         ld a,1
-.dc:    push af
-        dec b
-        ld c,3
-        ld hl,3
-        add hl,de
-        dec de
-        pop af
-        call fill_box
+        call mk_box
+        ld bc,0x0101
+        xor a
+        call mk_box
+        jr .sn
+.en:    call is_target
+        jr z,.nt
+        ; mission target: white frame around the red mark
+        ld a,TF_ESCORT
+        call ty_flag
+        ld bc,0x0302            ; 7 x 5 around a warship bar
+        jr nz,.tf
+        ld bc,0x0202            ; 5 x 5 around a merchant
+.tf:    ld a,2
+        call mk_box
+.nt:    ld a,TF_ESCORT
+        call ty_flag
+        ld bc,0x0201            ; warship: bar 5 x 3
+        jr nz,.ec
+        ld bc,0x0101            ; merchant: 3 x 3
+.ec:    ld a,3
+        call mk_box
 .sn:    ld de,SH_SIZE
         add ix,de
         pop bc
-        djnz .sl
+        dec b
+        jp nz,.sl
         ; own boat: yellow with a heading line
         ld hl,(sub_x)
         ld de,(sub_y)
@@ -981,12 +1010,18 @@ map_land:
         jr z,.cv                ; sea: colour 0
         cp 2
         jr c,.cv                ; low land: 1
-        ld a,2
-        jr nz,.cv               ; mountains: 2
+        ld b,a
         ld a,(ml_cy)
         xor c
         and 1
-        inc a                   ; hills: checker 1/2
+        jr z,.cl1               ; checker: sand on even cells
+        ld a,b
+        cp 3
+        ld a,3                  ; mountains: sand / red (brown)
+        jr z,.cv
+        xor a                   ; hills: sand / sea (lighter)
+        jr .cv
+.cl1:   ld a,1
 .cv:    ld hl,ml_col
         cp (hl)
         jr z,.same
@@ -1116,6 +1151,34 @@ ml_mark:
 .r1:    ld a,b
         pop bc
         ret
+; mark centred on (mk_x, mk_y): B = half width, C = half height, A = colour
+mk_box:
+        push af
+        ld a,(mk_y)
+        sub c
+        jr nc,.y
+        xor a
+.y:     ld h,b
+        ld b,a
+        ld a,c
+        add a,a
+        inc a
+        ld c,a                  ; height
+        ld a,h
+        ld e,a
+        ld d,0
+        ld hl,(mk_x)
+        push hl
+        or a
+        sbc hl,de
+        ex (sp),hl
+        add hl,de
+        inc hl                  ; x1 (excl)
+        pop de                  ; x0
+        pop af
+        jp fill_box
+mk_x:       dw 0
+mk_y:       db 0
 map_ox:     dw 0
 map_oy:     dw 0
 map_span:   dw 32768
