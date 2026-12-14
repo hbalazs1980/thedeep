@@ -109,7 +109,6 @@ def scene(p, W=1000, H=1040, reticle=True, k=0.42):
                  f'<line x1="{cx}" y1="{cy-r}" x2="{cx}" y2="{cy-30}"/>'
                  + ''.join(f'<line x1="{cx+k*25}" y1="{cy-6}" x2="{cx+k*25}" y2="{cy+6}"/>' for k in range(-6,7) if k)
                  + '</g>')
-        o.append(f'<text x="{cx}" y="{cy-r-12}" text-anchor="middle" font-family="Unifont" font-size="26" fill="#e9fff2" fill-opacity=".7">045°</text>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">'+''.join(o)+'</svg>'
 if __name__=='__main__':
     open('scene_test.svg','w').write(scene('t'))
