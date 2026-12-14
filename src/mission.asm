@@ -1062,7 +1062,9 @@ career_award:
         ld l,a
         ld h,0
         ld de,20
+        push bc
         call mul_hl_de
+        pop bc
         ex de,hl
         ld hl,(score_t)
         or a
@@ -1311,7 +1313,10 @@ draw_rank:
         push hl
         ld b,a                  ; y
         ld c,2
-        ld d,1
+        cp 138                  ; lieutenant-commander: thin middle ring
+        jr nz,.th
+        ld c,1
+.th:    ld d,1
         ld e,13
         ld a,2
         push bc
@@ -1351,7 +1356,7 @@ draw_rank:
 ring_tab:
         db 140,0,0,0            ; sub-lieutenant
         db 136,140,0,0          ; lieutenant
-        db 134,138,141,0        ; lt-cdr (middle ring is drawn full here)
+        db 134,138,141,0        ; lt-cdr (thin middle ring)
         db 132,136,140,0        ; commander
         db 128,132,136,140      ; captain
 

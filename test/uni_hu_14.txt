@@ -1,0 +1,54 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+poke 5537 D
+poke 5548 2
+poke 5549 F
+poke 554A 90 6
+poke 5536 3
+poke 5538 0 4 1 1 0 0 8 A 2F CB 20 14 0 7 8 0
+poke 586F 0 0
+poke 586E 1
+poke 558D 2
+poke 558B A 0
+wait 300
+shot dbg.ppm
+down 46
+wait 14
+up 46
+wait 250
+shot u_hu_14.ppm

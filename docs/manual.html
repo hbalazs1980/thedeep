@@ -29,6 +29,10 @@ figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt;
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
 .warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
 .brk { page-break-before: always; }
+.gal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin: 6pt 0 10pt 0; }
+.gal div { page-break-inside: avoid; font-size: 8pt; font-style: italic; color: #556; }
+.gal img { width: 100%; border: 1px solid #889; }
+td img.ins { height: 34pt; border: 1px solid #889; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
 
@@ -124,37 +128,59 @@ A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodsz
 az új rangjelzéssel és a kitüntetésekkel. Ezután a karrier magától mentődik, és jön a következő küldetés eligazítása.</p>
 <p><b>Kudarc:</b> ha elsüllyesztenek, szomorú gyászinduló szól, és az elsüllyedt tengeralattjáró képe jelenik meg. Ha lejárt az idő, szintén kudarc.
 A játéknak ettől nincs vége: a <kbd>SPACE</kbd> újrakezdi ugyanazt a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe.</p>
-<figure class="half"><img src="img/v5_hu_uniform.png"> <img src="img/v5_hu_lost.png">
+<figure class="half"><img src="img/uni/hu_30.png"> <img src="img/v5_hu_lost.png">
 <figcaption>3. ábra – Siker után a zubbony a rangjelzéssel és a kitüntetésekkel; kudarc után az elsüllyedt hajó.</figcaption></figure>
 
-<h3>Rangok</h3>
-<table><tr><th>Rang</th><th>Angolul</th><th>Mikor</th><th>Rangjelzés a zubbonyon</th></tr>
-<tr><td>Tengerészkadét</td><td>Midshipman</td><td>kezdéskor</td><td>fehér gallérjelzés</td></tr>
-<tr><td>Fregatthadnagy</td><td>Sub-Lieutenant</td><td>a 2. küldetés után</td><td>1 arany zsinór az ujjon</td></tr>
-<tr><td>Sorhajóhadnagy</td><td>Lieutenant</td><td>a 7. után</td><td>2 zsinór</td></tr>
-<tr><td>Korvettkapitány</td><td>Lieutenant-Commander</td><td>a 14. után</td><td>2½ zsinór (a képen 3 sűrű zsinór)</td></tr>
-<tr><td>Fregattkapitány</td><td>Commander</td><td>a 22. után</td><td>3 zsinór</td></tr>
-<tr><td>Sorhajókapitány</td><td>Captain</td><td>a 30. után</td><td>4 zsinór</td></tr>
+<h3>Rangok és rangjelzések</h3>
+<p>A Királyi Haditengerészet tisztjeinek rangját az ujjukon viselt arany zsinórok jelzik. A legfelső zsinór hurkot (<i>executive curl</i>) vet,
+ez a képeken a zsinór fölötti kis arany négyzet. A tengerészkadétnak még nincs zsinórja, csak fehér gallérjelzése.</p>
+<table><tr><th style="width:22%">Rang</th><th style="width:20%">Angolul</th><th style="width:15%">Mikor</th><th>Rangjelzés a játékban</th></tr>
+<tr><td>Tengerészkadét</td><td>Midshipman</td><td>kezdéskor</td><td><img class="ins" src="img/uni/rank0.png"><br>fehér gallérjelzés</td></tr>
+<tr><td>Fregatthadnagy</td><td>Sub-Lieutenant</td><td>a 2. küldetés után</td><td><img class="ins" src="img/uni/rank1.png"><br>1 zsinór</td></tr>
+<tr><td>Sorhajóhadnagy</td><td>Lieutenant</td><td>a 7. után</td><td><img class="ins" src="img/uni/rank2.png"><br>2 zsinór</td></tr>
+<tr><td>Korvettkapitány</td><td>Lieutenant-Commander</td><td>a 14. után</td><td><img class="ins" src="img/uni/rank3.png"><br>2½ zsinór: a középső keskeny</td></tr>
+<tr><td>Fregattkapitány</td><td>Commander</td><td>a 22. után</td><td><img class="ins" src="img/uni/rank4.png"><br>3 zsinór</td></tr>
+<tr><td>Sorhajókapitány</td><td>Captain</td><td>a 30. után</td><td><img class="ins" src="img/uni/rank5.png"><br>4 zsinór</td></tr>
 </table>
 <h3>Kitüntetések</h3>
-<table><tr><th>Kitüntetés</th><th>Mikor</th></tr>
-<tr><td>1939–45 Csillag (1939–45 Star)</td><td>a 3. küldetés után</td></tr>
-<tr><td>Kiváló Szolgálati Kereszt (DSC)</td><td>az 5. után</td></tr>
-<tr><td>Afrika Csillag (Africa Star)</td><td>a 9. után</td></tr>
-<tr><td>DSC másodszor (szalagsáv)</td><td>a 12. után</td></tr>
-<tr><td>Kiváló Szolgálati Rend (DSO)</td><td>a 17. után</td></tr>
-<tr><td>DSO másodszor (szalagsáv)</td><td>a 25. után</td></tr>
-<tr><td>Viktória-kereszt (Victoria Cross)</td><td>a 30. küldetés után</td></tr>
-<tr><td>Dicsérő említés jelentésben (Mentioned in Despatches)</td><td>kiemelkedő eredményért, pl. ha a kért tonnatartalom kétszeresét süllyeszted el</td></tr>
+<p>A szalagok a zubbony bal mellén sorakoznak rangsor szerint, balról jobbra a legmagasabbtól. Mindegyik alatt ott lóg az érme. Ha valaki ugyanazt a kitüntetést másodszor is megkapja,
+a szalagon egy kis jelvény (<i>bar</i>) jelzi. Ez a képen egy arany pont a szalag közepén.</p>
+<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>4. ábra – Mind a hét kitüntetés a hadjárat végén, balról jobbra: Viktória-kereszt, DSO (másodszor), DSC (másodszor), 1939–45 Csillag (tölgylevéllel), Afrika Csillag.</figcaption></figure>
+<table><tr><th style="width:30%">Kitüntetés</th><th style="width:16%">Mikor</th><th>Mit jelent, hogyan néz ki</th></tr>
+<tr><td>1939–45 Csillag (1939–45 Star)</td><td>a 3. küldetés után</td><td>Hadjárati csillag mindenkinek, aki hadműveletben szolgált. Bronz hatágú csillag, a szalag sötétkék–piros–világoskék (a haditengerészet, a hadsereg és a légierő színei).</td></tr>
+<tr><td>Kiváló Szolgálati Kereszt (DSC)</td><td>az 5. után</td><td>Tiszteknek ellenséggel szemben tanúsított vitézségért. Ezüstkereszt, a szalag kék–fehér–kék.</td></tr>
+<tr><td>Afrika Csillag (Africa Star)</td><td>a 9. után</td><td>Az észak-afrikai hadjáratért, ide tartozik a Máltáról vívott konvojháború is. Bronz csillag, a szalag homokszínű, közepén piros, sötétkék és világoskék csíkkal.</td></tr>
+<tr><td>DSC másodszor (szalagsáv)</td><td>a 12. után</td><td>Második DSC: a szalagra egy jelvény kerül.</td></tr>
+<tr><td>Kiváló Szolgálati Rend (DSO)</td><td>a 17. után</td><td>Parancsnokoknak sikeres hadműveleti vezetésért. Fehér zománcos, aranyszegélyes kereszt, piros közép, a szalag piros, két szélén kék.</td></tr>
+<tr><td>Említés a hadijelentésben (Mentioned in Despatches)</td><td>kiemelkedő eredményért (a kért tonnatartalom kétszereséért), de legkésőbb a 20. küldetés után</td><td>Nem érem: bronz tölgylevél kerül a hadjárati csillag szalagjára.</td></tr>
+<tr><td>DSO másodszor (szalagsáv)</td><td>a 25. után</td><td>Második DSO: jelvény a szalagon.</td></tr>
+<tr><td>Viktória-kereszt (Victoria Cross)</td><td>a 30. küldetés után</td><td>A legmagasabb brit vitézségi kitüntetés. Bronz kereszt, bíborvörös szalag. A 10. flottillából Wanklyn (UPHOLDER) kapta meg.</td></tr>
 </table>
-<p>A szalagok a zubbony bal mellén sorakoznak, a legmagasabb kitüntetés érme alattuk lóg.</p>
+<h3>A zubbony a karrier során</h3>
+<p>Minden sikeres küldetés után megjelenik a zubbony a rangjelzéssel és az addig kapott kitüntetésekkel. Alul a küldetések száma, az összesen elsüllyesztett tonna, és hogy mit kaptál most.
+A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami változik:</p>
+<div class="gal">
+<div><img src="img/uni/hu_01.png">1. küldetés után: tengerészkadét, még kitüntetés nélkül</div>
+<div><img src="img/uni/hu_02.png">2.: előléptetés fregatthadnaggyá (1 zsinór)</div>
+<div><img src="img/uni/hu_03.png">3.: 1939–45 Csillag</div>
+<div><img src="img/uni/hu_05.png">5.: Kiváló Szolgálati Kereszt (DSC)</div>
+<div><img src="img/uni/hu_07.png">7.: sorhajóhadnagy (2 zsinór)</div>
+<div><img src="img/uni/hu_09.png">9.: Afrika Csillag</div>
+<div><img src="img/uni/hu_12.png">12.: DSC másodszor (szalagsáv)</div>
+<div><img src="img/uni/hu_14.png">14.: korvettkapitány (2½ zsinór)</div>
+<div><img src="img/uni/hu_17.png">17.: Kiváló Szolgálati Rend (DSO)</div>
+<div><img src="img/uni/hu_20.png">20.: említés a hadijelentésben (tölgylevél)</div>
+<div><img src="img/uni/hu_22.png">22.: fregattkapitány (3 zsinór)</div>
+<div><img src="img/uni/hu_25.png">25.: DSO másodszor (szalagsáv)</div>
+<div><img src="img/uni/hu_30.png">30.: sorhajókapitány (4 zsinór) és Viktória-kereszt</div>
+</div>
 
 <h2>5. A kabin: a játékképernyő</h2>
 <p>A képernyő felső része a <b>kémlelőnyílás</b>: a felszínen a hídról, periszkópmélységben a periszkópon át látod a tengert.
 Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Alatta a <b>műszerfal</b> van, jobbra a
 <b>térképasztallal</b>. A legalsó sor az <b>üzenetsor</b>: ide érkeznek a rádióüzenetek és a legénység jelentései.</p>
 <figure><img src="img/a_kabin.png">
-<figcaption>4. ábra – A kabin hídnézetben, 4-szeres nagyítással. Előttünk egy teherhajó és egy tanker halad.</figcaption></figure>
+<figcaption>5. ábra – A kabin hídnézetben, 4-szeres nagyítással. Előttünk egy teherhajó és egy tanker halad.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
 <tr><td class="n">1</td><td>Állapotsor</td><td>A játék neve (vészhelyzetben helyette a villogó <b>RIADÓ</b> lámpa), a nap sorszáma, a játékbeli idő és a süllyesztett tonnatartalom.</td></tr>
 <tr><td class="n">2</td><td>Kémlelőnyílás</td><td>A periszkópkép. Az ég és a tenger színe a napszakkal változik: hajnal, nappal, naplemente, éjszaka.</td></tr>
@@ -181,7 +207,7 @@ Piros négyzet: romboló. Piros pont: torpedó. Kis fekete négyzet: kikötő. A
 <p>Ha periszkópmélység alá merülsz, vagy leengeded a periszkópot, a kémlelőnyílásban a hidrofon kijelzője jelenik meg.
 A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saját orrirányodhoz képest.</p>
 <figure><img src="img/a_hidrofon.png">
-<figcaption>5. ábra – A hidrofon 42 m mélyen. Előttünk két teherhajó hallatszik, köztük egy romboló, amely felfedezett minket, és felénk tart.</figcaption></figure>
+<figcaption>6. ábra – A hidrofon 42 m mélyen. Előttünk két teherhajó hallatszik, köztük egy romboló, amely felfedezett minket, és felénk tart.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
 <tr><td class="n">1</td><td>HIDROFON</td><td>A kijelző neve: víz alatt csak hallasz, nem látsz.</td></tr>
 <tr><td class="n">2</td><td>Mélység</td><td>A tengeralattjáró pillanatnyi mélysége méterben.</td></tr>
@@ -205,9 +231,9 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <tr><td><b>KÜLSŐ</b></td><td>A <kbd>V</kbd> billentyű bármikor átvált külső nézetre, és vissza. Oldalról látod a saját hajódat a vízben: a felszínt, a mélységet, a buborékokat.</td></tr>
 </table>
 <figure class="half"><img src="img/v5_hu_bridge.png"> <img src="img/v5_hu_bino.png">
-<figcaption>6. ábra – Hídnézet és binokulár a felszínen.</figcaption></figure>
+<figcaption>7. ábra – Hídnézet és binokulár a felszínen.</figcaption></figure>
 <figure class="half"><img src="img/v5_hu_peri.png"> <img src="img/v5_hu_ext.png">
-<figcaption>7. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
+<figcaption>8. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
 
 <h3>A teljes képernyős térkép</h3>
 <p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (sárga pont és orrirány-vonal),
@@ -216,7 +242,7 @@ alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az
 <p>A térkép nyitva maradhat, miközben kormányzol, merülsz és gyorsítod az időt (<kbd>T</kbd>): így a legkényelmesebb hosszú utakat megtenni.
 A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképasztal a kabinban továbbra is működik (<kbd>M</kbd>: méretarány).</p>
 <figure><img src="img/v5_hu_map.png">
-<figcaption>8. ábra – A teljes képernyős térkép iránytűvel.</figcaption></figure>
+<figcaption>9. ábra – A teljes képernyős térkép iránytűvel.</figcaption></figure>
 
 <h2>8. Irányítás: billentyűzet és joystick</h2>
 <table><tr><th style="width:24%%">Billentyű</th><th>Funkció</th></tr>
@@ -267,7 +293,7 @@ Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
 <li><b>Mélységi kormány</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): menet közben gyorsan változtatja a mélységet. Álló hajóval nem hat.</li>
 </ul>
 <p>Periszkópmélység: legfeljebb 14 m. Ilyenkor a periszkóp (<kbd>P</kbd>) felemelhető, és látod a felszínt.</p>
-<figure><img src="img/x_p1.png"><figcaption>9. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
+<figure><img src="img/x_p1.png"><figcaption>10. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
 <h3>Erőforrások</h3>
 <ul>
 <li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
@@ -364,7 +390,7 @@ A romboló el is tud gázolni, ha a felszínen vagy periszkópmélységben marad
 „VELÜNK: 3 TENGERALATTJÁRÓ + K-ERŐ”. A flotta típusú feladatnál a <b>közösen</b> elsüllyesztett tonna számít. A társak által elsüllyesztett hajók
 nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb viszik.</p>
 <figure class="half"><img src="img/v6_hu_orders.png"> <img src="img/v6_hu_radio.png">
-<figcaption>10. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
+<figcaption>11. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
 <h3>A rádió</h3>
 <p>Rádióüzenetet csak <b>14 m-nél sekélyebben</b> (periszkópmélységben vagy a felszínen) lehet küldeni és venni. A mélyben érkezett üzenet megvár, és akkor jelenik meg, amikor feljössz.</p>
 <table><tr><th style="width:16%">Billentyű</th><th>Mit csinál</th></tr>
@@ -381,7 +407,7 @@ nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb vi
 <li>„URGE NEM JELENTKEZIK...” – a társat elsüllyesztették a kísérők. „SZÖVETSÉGES HAJÓ ELSÜLLYEDT!” – elvesztettünk egy egységet.</li>
 <li>„SÉRÜLTEN HAZATÉRÜNK” – a cirkáló túl sok találatot kapott, kiválik a harcból.</li>
 </ul>
-<figure><img src="img/v6_hu_map.png"><figcaption>11. ábra – A teljes térképen a szövetséges egységek kis sárga négyzetek (a társak az őrvonalon). A saját hajó nagyobb, irányvonallal.</figcaption></figure>
+<figure><img src="img/v6_hu_map.png"><figcaption>12. ábra – A teljes térképen a szövetséges egységek kis sárga négyzetek (a társak az őrvonalon). A saját hajó nagyobb, irányvonallal.</figcaption></figure>
 <h3>Együttműködés</h3>
 <ul>
 <li>A társak csak 8 km-ről látják a konvojt. Ha te találod meg előbb, jelentsd azonnal (<kbd>1</kbd>), különben a K-erő a kikötőben marad.</li>

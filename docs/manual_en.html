@@ -29,6 +29,10 @@ figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt;
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
 .warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
 .brk { page-break-before: always; }
+.gal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin: 6pt 0 10pt 0; }
+.gal div { page-break-inside: avoid; font-size: 8pt; font-style: italic; color: #556; }
+.gal img { width: 100%; border: 1px solid #889; }
+td img.ins { height: 34pt; border: 1px solid #889; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
 <div class="cover">
@@ -121,37 +125,59 @@ While saving, the game briefly hands the machine back to EXOS, so the picture ma
 with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows.</p>
 <p><b>Failure:</b> if your boat is sunk, a sad funeral march plays and a picture of the sunken submarine appears. Running out of time is also a failure.
 This is not the end of the game: <kbd>SPACE</kbd> restarts the same mission, <kbd>ESC</kbd> returns to the main menu.</p>
-<figure class="half"><img src="img/v5_en_uniform.png"> <img src="img/v5_en_lost.png">
+<figure class="half"><img src="img/uni/en_30.png"> <img src="img/v5_en_lost.png">
 <figcaption>Figure 3 – After a success the jacket with rank and decorations; after a failure the sunken boat.</figcaption></figure>
 
-<h3>Ranks</h3>
-<table><tr><th>Rank</th><th>When</th><th>Insignia on the jacket</th></tr>
-<tr><td>Midshipman</td><td>at the start</td><td>white collar patches</td></tr>
-<tr><td>Sub-Lieutenant</td><td>after mission 2</td><td>1 gold ring on the cuff</td></tr>
-<tr><td>Lieutenant</td><td>after mission 7</td><td>2 rings</td></tr>
-<tr><td>Lieutenant-Commander</td><td>after mission 14</td><td>2½ rings (shown as 3 close rings)</td></tr>
-<tr><td>Commander</td><td>after mission 22</td><td>3 rings</td></tr>
-<tr><td>Captain</td><td>after mission 30</td><td>4 rings</td></tr>
+<h3>Ranks and insignia</h3>
+<p>Royal Navy officers wear their rank as gold rings on the cuffs. The top ring has a loop (the <i>executive curl</i>), shown in the pictures as the small gold square above the rings.
+A Midshipman has no rings yet, only white collar patches.</p>
+<table><tr><th style="width:26%">Rank</th><th style="width:18%">When</th><th>Insignia in the game</th></tr>
+<tr><td>Midshipman</td><td>at the start</td><td><img class="ins" src="img/uni/rank0.png"><br>white collar patches</td></tr>
+<tr><td>Sub-Lieutenant</td><td>after mission 2</td><td><img class="ins" src="img/uni/rank1.png"><br>1 ring</td></tr>
+<tr><td>Lieutenant</td><td>after mission 7</td><td><img class="ins" src="img/uni/rank2.png"><br>2 rings</td></tr>
+<tr><td>Lieutenant-Commander</td><td>after mission 14</td><td><img class="ins" src="img/uni/rank3.png"><br>2½ rings: the middle one is thin</td></tr>
+<tr><td>Commander</td><td>after mission 22</td><td><img class="ins" src="img/uni/rank4.png"><br>3 rings</td></tr>
+<tr><td>Captain</td><td>after mission 30</td><td><img class="ins" src="img/uni/rank5.png"><br>4 rings</td></tr>
 </table>
 <h3>Decorations</h3>
-<table><tr><th>Decoration</th><th>When</th></tr>
-<tr><td>1939–45 Star</td><td>after mission 3</td></tr>
-<tr><td>Distinguished Service Cross (DSC)</td><td>after mission 5</td></tr>
-<tr><td>Africa Star</td><td>after mission 9</td></tr>
-<tr><td>Bar to the DSC</td><td>after mission 12</td></tr>
-<tr><td>Distinguished Service Order (DSO)</td><td>after mission 17</td></tr>
-<tr><td>Bar to the DSO</td><td>after mission 25</td></tr>
-<tr><td>Victoria Cross</td><td>after mission 30</td></tr>
-<tr><td>Mentioned in Despatches</td><td>for an outstanding result, e.g. sinking twice the required tonnage</td></tr>
+<p>The ribbons line up on the left breast in order of precedence, highest on the left, each with its medal hanging below. A second award of the same decoration is shown by a small
+emblem (a <i>bar</i>) on the ribbon – a gold dot in the middle of the ribbon in the picture.</p>
+<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>Figure 4 – All seven decorations at the end of the campaign, left to right: Victoria Cross, DSO (with bar), DSC (with bar), 1939–45 Star (with oak leaf), Africa Star.</figcaption></figure>
+<table><tr><th style="width:30%">Decoration</th><th style="width:16%">When</th><th>What it means, what it looks like</th></tr>
+<tr><td>1939–45 Star</td><td>after mission 3</td><td>Campaign star for operational service. Bronze six-pointed star; ribbon dark blue, red and light blue (the colours of the navy, army and air force).</td></tr>
+<tr><td>Distinguished Service Cross (DSC)</td><td>after mission 5</td><td>For officers' gallantry in the face of the enemy. Silver cross; ribbon blue, white, blue.</td></tr>
+<tr><td>Africa Star</td><td>after mission 9</td><td>For the North African campaign, including the convoy war from Malta. Bronze star; sand-coloured ribbon with red, dark blue and light blue stripes.</td></tr>
+<tr><td>Bar to the DSC</td><td>after mission 12</td><td>A second DSC: an emblem on the ribbon.</td></tr>
+<tr><td>Distinguished Service Order (DSO)</td><td>after mission 17</td><td>For commanders' distinguished leadership in action. White enamelled cross edged in gold with a red centre; red ribbon with blue edges.</td></tr>
+<tr><td>Mentioned in Despatches</td><td>for an outstanding result (twice the required tonnage), at the latest after mission 20</td><td>Not a medal: a bronze oak leaf worn on the campaign star ribbon.</td></tr>
+<tr><td>Bar to the DSO</td><td>after mission 25</td><td>A second DSO: an emblem on the ribbon.</td></tr>
+<tr><td>Victoria Cross</td><td>after mission 30</td><td>The highest British award for gallantry. Bronze cross on a crimson ribbon. In the 10th Flotilla it was won by Wanklyn of UPHOLDER.</td></tr>
 </table>
-<p>The ribbons line up on the left breast of the jacket, with the medal of the highest decoration hanging below them.</p>
+<h3>The jacket through the career</h3>
+<p>After every successful mission the jacket appears with your rank insignia and decorations so far. Below it: the number of missions, the total tonnage sunk and what you have just received.
+These pictures show the jacket at every point of the campaign where something changes:</p>
+<div class="gal">
+<div><img src="img/uni/en_01.png">After mission 1: Midshipman, no decorations yet</div>
+<div><img src="img/uni/en_02.png">2: promoted to Sub-Lieutenant (1 ring)</div>
+<div><img src="img/uni/en_03.png">3: 1939–45 Star</div>
+<div><img src="img/uni/en_05.png">5: Distinguished Service Cross</div>
+<div><img src="img/uni/en_07.png">7: Lieutenant (2 rings)</div>
+<div><img src="img/uni/en_09.png">9: Africa Star</div>
+<div><img src="img/uni/en_12.png">12: Bar to the DSC</div>
+<div><img src="img/uni/en_14.png">14: Lieutenant-Commander (2½ rings)</div>
+<div><img src="img/uni/en_17.png">17: Distinguished Service Order</div>
+<div><img src="img/uni/en_20.png">20: Mentioned in Despatches (oak leaf)</div>
+<div><img src="img/uni/en_22.png">22: Commander (3 rings)</div>
+<div><img src="img/uni/en_25.png">25: Bar to the DSO</div>
+<div><img src="img/uni/en_30.png">30: Captain (4 rings) and the Victoria Cross</div>
+</div>
 
 <h2>5. The cabin: the game screen</h2>
 <p>The upper part of the screen is the <b>eyepiece</b>: on the surface you look out from the bridge, at periscope depth through the periscope.
 Under water the green sonar display of the hydrophone appears here (chapter 6). Below it is the <b>instrument panel</b>, with the
 <b>chart table</b> on the right. The bottom line is the <b>message line</b>: radio messages and crew reports appear here.</p>
 <figure><img src="img/a_kabin_en.png">
-<figcaption>Figure 4 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
+<figcaption>Figure 5 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
 <tr><td class="n">1</td><td>Status line</td><td>The game title (in an emergency the flashing <b>ALARM</b> lamp), the day number, the game time and the tonnage sunk.</td></tr>
 <tr><td class="n">2</td><td>Eyepiece</td><td>The periscope view. The colours of the sky and the sea change with the time of day: dawn, day, sunset, night.</td></tr>
@@ -178,7 +204,7 @@ Red square: destroyer. Red dot: torpedo. Small black square: harbour. The red ar
 <p>When you dive below periscope depth, or lower the periscope, the hydrophone display appears in the eyepiece.
 The hydrophone listens all around: the display shows the whole circle unrolled, relative to your own heading.</p>
 <figure><img src="img/a_hidrofon_en.png">
-<figcaption>Figure 5 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
+<figcaption>Figure 6 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
 <tr><td class="n">1</td><td>HYDROPHONE</td><td>The name of the display: under water you can only listen, not see.</td></tr>
 <tr><td class="n">2</td><td>Depth</td><td>The current depth of the submarine in metres.</td></tr>
@@ -202,9 +228,9 @@ The hydrophone listens all around: the display shows the whole circle unrolled, 
 <tr><td><b>OUTSIDE</b></td><td><kbd>V</kbd> switches to the outside view at any time, and back. You see your own boat from the side in the water: the surface, the depth, the bubbles.</td></tr>
 </table>
 <figure class="half"><img src="img/v5_en_bridge.png"> <img src="img/v5_en_bino.png">
-<figcaption>Figure 6 – Bridge view and binoculars on the surface.</figcaption></figure>
+<figcaption>Figure 7 – Bridge view and binoculars on the surface.</figcaption></figure>
 <figure class="half"><img src="img/v5_en_peri.png"> <img src="img/v5_en_ext.png">
-<figcaption>Figure 7 – Periscope at 12 m and the outside view.</figcaption></figure>
+<figcaption>Figure 8 – Periscope at 12 m and the outside view.</figcaption></figure>
 
 <h3>The full-screen chart</h3>
 <p><kbd>TAB</kbd> opens the full-screen navigation chart. On the left, the chart with a 4 km grid: your boat (yellow dot and heading line),
@@ -213,7 +239,7 @@ and below it the time and time acceleration, speed in knots, depth and heading i
 <p>The chart can stay open while you steer, dive and accelerate time (<kbd>T</kbd>): it is the most comfortable way to make long passages.
 <kbd>TAB</kbd> or <kbd>ESC</kbd> returns to the cabin. The small chart table in the cabin still works (<kbd>M</kbd>: scale).</p>
 <figure><img src="img/v5_en_map.png">
-<figcaption>Figure 8 – The full-screen chart with compass.</figcaption></figure>
+<figcaption>Figure 9 – The full-screen chart with compass.</figcaption></figure>
 
 <h2>8. Controls: keyboard and joystick</h2>
 <table><tr><th style="width:24%%">Key</th><th>Function</th></tr>
@@ -264,7 +290,7 @@ With a flat battery you cannot move under water.</p>
 <li><b>Dive planes</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): change the depth quickly while moving. They do nothing when the boat is stopped.</li>
 </ul>
 <p>Periscope depth: 14 m or less. Here the periscope (<kbd>P</kbd>) can be raised to see the surface.</p>
-<figure><img src="img/x_en_p1.png"><figcaption>Figure 9 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
+<figure><img src="img/x_en_p1.png"><figcaption>Figure 10 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
 <h3>Resources</h3>
 <ul>
 <li><b>Oxygen</b>: used up only under water, replenished on the surface. Surface when it runs low.</li>
@@ -360,7 +386,7 @@ A destroyer can also ram you if you stay on the surface or at periscope depth. I
 “WITH US: 3 SUBMARINES + FORCE K”. In a fleet objective the tonnage sunk <b>together</b> counts. Ships sunk by your comrades do not count as your own sinkings,
 but they bring the objective closer.</p>
 <figure class="half"><img src="img/v6_en_orders.png"> <img src="img/v6_en_radio.png">
-<figcaption>Figure 10 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
+<figcaption>Figure 11 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
 <h3>The radio</h3>
 <p>Radio messages can only be sent and received <b>shallower than 14 m</b> (at periscope depth or on the surface). A message that arrives while you are deep waits and appears when you come up.</p>
 <table><tr><th style="width:16%">Key</th><th>What it does</th></tr>
@@ -377,7 +403,7 @@ but they bring the objective closer.</p>
 <li>“URGE DOES NOT ANSWER...” – the boat was sunk by the escorts. “A FRIENDLY SHIP WAS SUNK!” – we have lost a unit.</li>
 <li>“DAMAGED, RETURNING” – the cruiser has taken too many hits and breaks off.</li>
 </ul>
-<figure><img src="img/v6_en_map.png"><figcaption>Figure 11 – On the full chart friendly units are small yellow squares (here the boats on their patrol line). Your own boat is bigger, with a heading line.</figcaption></figure>
+<figure><img src="img/v6_en_map.png"><figcaption>Figure 12 – On the full chart friendly units are small yellow squares (here the boats on their patrol line). Your own boat is bigger, with a heading line.</figcaption></figure>
 <h3>Working together</h3>
 <ul>
 <li>Your comrades only see the convoy from 8 km. If you find it first, report it at once (<kbd>1</kbd>), otherwise Force K stays in harbour.</li>
