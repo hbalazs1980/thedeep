@@ -237,7 +237,7 @@ air_tick:
         call snd_play
         ld de,m_plane
         ld a,2
-        call post_msg
+        call game_msg
 .sn:    ld hl,(air_dist)
         ld de,AIR_SPD
         or a
@@ -267,7 +267,7 @@ air_tick:
         call add_damage
         ld de,m_bombed
         ld a,2
-        call post_msg
+        call game_msg
 .lost:  ld a,3
         ld (air_st),a
         ret
@@ -383,6 +383,9 @@ pl_x:   dw 0
 ; ---------------------------------------------------------------------
 ; enemy gunfire at a surfaced boat (IX = ship, called each tick)
 enemy_gun:
+        ld a,(title_mode)       ; not in the title demo
+        or a
+        ret nz
         ld a,(sub_depth+1)
         cp 3
         ret nc

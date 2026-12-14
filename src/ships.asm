@@ -497,7 +497,7 @@ msg_convoy:
         push hl
         ld de,m_convoy
         ld a,1
-        call post_msg
+        call game_msg
         ld a,' '
         call pchar
         pop hl
@@ -704,7 +704,7 @@ destroyer_tick:
         call add_damage
         ld de,m_ram
         ld a,2
-        call post_msg
+        call game_msg
         ld a,FX_BOOM
         ld b,PAN_C
         call snd_play
@@ -733,7 +733,7 @@ destroyer_tick:
         ld (ix+SH_STATE),ST_CRUISE
         ld de,m_lost
         ld a,3
-        call post_msg
+        call game_msg
 .nodet:
         ld a,(ix+SH_STATE)
         cp ST_HUNT
@@ -882,7 +882,7 @@ contact:
         jr nz,.nomsg
         ld de,m_detected
         ld a,2
-        call post_msg
+        call game_msg
         xor a
         ld (time_scale),a
 .nomsg: ret
@@ -1061,7 +1061,7 @@ drop_charge:
         ld (dc_msg_t),a
         ld de,m_dc
         ld a,2
-        call post_msg
+        call game_msg
         call pan_of_ship
         ld a,FX_SPLASH
         jp snd_play
@@ -1299,7 +1299,7 @@ torp_hit:
         ld (time_scale),a
         ld de,m_hit
         ld a,2
-        call post_msg
+        call game_msg
         ; convoy scatters, escorts hunt
         ld a,1
         ld (conv_alert),a
@@ -1380,8 +1380,19 @@ fire_torpedo:
         ld (fired_t),a
         ld de,m_fire
         ld a,1
-        call post_msg
+        call game_msg
         ld a,FX_TORP
         ld b,PAN_C
         jp snd_play
 
+
+; messages from the simulation: silent in the title demo
+game_msg:
+        push af
+        ld a,(title_mode)
+        or a
+        jr nz,.no
+        pop af
+        jp post_msg
+.no:    pop af
+        ret

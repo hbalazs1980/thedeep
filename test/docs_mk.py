@@ -18,5 +18,5 @@ s+="pokes sub_depth+1 40\nwait 100\nshot %shydro.ppm\n"%P
 s+="pokes sub_depth+1 0\npokes alarm_t 150\nwait 9\nshot %salarm.ppm\n"%P
 s+="pokes mis_state 1\npokes docked 1\npokes score_n 2\nw16 score_t 95\npokes clk_min 33\nwait 300\nshot %sdebrief.ppm\n"%P
 s+=k('46',200)+"shot %suniform.ppm\n"%P
-s+=k('46',300)+k('46',900)+k('46',200)+"pokes damage 100\nwait 400\nshot %slost.ppm\n"%P
+s+=k("46",300)+k("46",900)+k("46",200)+k("46",200)+"pokes damage 100\nwait 400\nshot %slost.ppm\n"%P
 open('docs_%s.src'%lang,'w').write(s)

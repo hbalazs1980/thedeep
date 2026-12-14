@@ -147,6 +147,10 @@ down 46
 wait 14
 up 46
 wait 200
+down 46
+wait 14
+up 46
+wait 200
 pokes damage 100
 wait 400
 shot en_lost.ppm

@@ -111,6 +111,10 @@ down 46
 wait 14
 up 46
 wait 200
+down 46
+wait 14
+up 46
+wait 200
 poke 508D 64
 wait 400
 shot hu_lost.ppm
