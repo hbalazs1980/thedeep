@@ -1,0 +1,77 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+pokes clk_hour 14
+w16 sub_x 12345
+wait 30
+down 27
+wait 14
+up 27
+wait 100
+shot sv_a.ppm
+pokes clk_hour 3
+w16 sub_x 20000
+wait 50
+down 26
+wait 14
+up 26
+wait 150
+shot sv_b.ppm
+peeks sub_x 2
+peeks clk_hour 1
+w16 sub_x 20000
+down 1F
+wait 14
+up 1F
+wait 60
+down 40
+wait 14
+up 40
+wait 200
+shot sv_c.ppm
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+shot sv_d.ppm
+peeks sub_x 2
+peeks clk_hour 1

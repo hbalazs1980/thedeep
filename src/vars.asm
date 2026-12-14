@@ -210,5 +210,8 @@ rs_sink:    db 0
 rs_maxy:    db 0
 scl_tab:    ds 130
 
+ctrl_mode:  db 1
+music_on:   db 1
+difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ

@@ -27,7 +27,7 @@ menu_run:
         cp (hl)
         jr nc,.nd
 .mv:    ld (mn_sel),a
-        call beep
+        call xc_beep
         call menu_draw
         jr .lp
 .nd:    KEYHIT K_ESC
@@ -36,7 +36,7 @@ menu_run:
         jr nz,.ok
         KEYHIT K_SPACE
         jr z,.lp
-.ok:    call beep
+.ok:    call xc_beep
         ld a,(mn_sel)
         ret
 .esc:   ld a,0xFF
@@ -131,8 +131,8 @@ title_frame:
         ld (peri_rel),hl
         ld a,(frame_cnt)
         and 3
-        call z,ships_tick
-        call render_view
+        call z,xc_ships_tick
+        call xc_render_view
         ld a,(frame_cnt)
         and 63
         ret nz
@@ -190,15 +190,15 @@ main_menu:
         jr .again
 .load:  xor a
         ld (title_mode),a
-        call new_game
-        call load_game
+        call xc_new_game
+        call xc_load_game
         ld a,(game_over)
         or a
-        jp nz,title_screen
+        jp nz,xj_title_screen
         call music_game
         ld a,1
         ld (in_reset),a
-        jp game_loop
+        jp xj_game_loop
 
 mm_def:     db 7 : dw s_mnew, s_mload, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mexit
 
@@ -247,6 +247,3 @@ cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
 mn_def:     dw 0
 mn_title:   dw 0
 mn_sel:     db 0
-ctrl_mode:  db 1
-music_on:   db 1
-difficulty: db 1                ; 0 easy, 1 normal, 2 hard

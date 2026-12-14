@@ -47,7 +47,7 @@ start:
         ld bc,3
         ldir
         call alloc_segments
-        ld a,(seg_x)
+        ld a,(seg_y)
         or a
         jr nz,.memok
         ld a,1
@@ -65,9 +65,16 @@ start:
         ld a,D_CODE2
         ld hl,WIN
         call dat_load
+        jr nz,.daterr
+        ld a,(seg_y)
+        ld b,a
+        ld a,D_CODE3
+        ld hl,WIN
+        call dat_load
 .daterr:
         push af
         ld a,(seg_x)
+        ld (cur_p2),a
         out (0xB2),a
         di
         ld a,0xC3
@@ -411,10 +418,11 @@ rnd:
         INCLUDE "sound.asm"
         INCLUDE "view.asm"
         INCLUDE "panel.asm"
-        INCLUDE "sim.asm"
         INCLUDE "ships.asm"
         INCLUDE "game.asm"
         INCLUDE "dat.asm"
+        INCLUDE "screen.asm"
+        INCLUDE "music.asm"
 
 ; =====================================================================
 ;  data
@@ -440,10 +448,8 @@ prog_end:
 ; =====================================================================
         ORG 0x8000
 code2:
-        INCLUDE "screen.asm"
-        INCLUDE "menu.asm"
-        INCLUDE "mission.asm"
-        INCLUDE "music.asm"
+        INCLUDE "sim.asm"
+        INCLUDE "mtick.asm"
         INCLUDE "view2.asm"
         INCLUDE "weapons.asm"
         INCLUDE "allies.asm"
@@ -454,3 +460,16 @@ code2:
 code2_end:
         ASSERT code2_end <= 0xC000
         SAVEBIN "../build/dat/code2.bin",code2,code2_end-code2
+
+; =====================================================================
+;  page 2 overlay: menus and mission screens, loaded into seg_y.
+;  It is mapped instead of code2 (map_y / map_x in game.asm): from here
+;  call in-game code only through the xc_ / xj_ trampolines.
+; =====================================================================
+        ORG 0x8000
+code3:
+        INCLUDE "menu.asm"
+        INCLUDE "mission.asm"
+code3_end:
+        ASSERT code3_end <= 0xC000
+        SAVEBIN "../build/dat/code3.bin",code3,code3_end-code3

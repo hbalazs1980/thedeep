@@ -42,7 +42,7 @@ title_screen:
         ld (msg_timer),a
         ld (msg_timer+1),a
         call music_title
-        jp main_menu
+        jp yj_main_menu
 
 demo_pos:
         dw 16900,13200, 14200,12800, 19500,15000, 12500,17500
@@ -354,13 +354,13 @@ game_loop:
         jr z,.notlost
         ld a,3
         ld (mis_result),a
-        jp mission_end
+        jp yj_mission_end
 .notlost:
         call alarm_tick
         call mission_tick
         ld a,(mis_result)
         or a
-        jp nz,mission_end
+        jp nz,yj_mission_end
         jp game_loop
 .pause: ld de,s_pause
         ld a,3
@@ -518,7 +518,7 @@ exos_enter:
 
 exos_leave:
         di
-        ld a,(seg_x)
+        ld a,(cur_p2)
         out (0xB2),a
         ld a,0xC3
         ld (0x0038),a
@@ -530,7 +530,7 @@ exos_leave:
         out (0xB4),a
         ld a,(cur_p3)
         out (0xB3),a
-        ld a,(seg_x)
+        ld a,(cur_p2)
         out (0xB2),a
         ld a,1
         ld (need_pal),a
@@ -661,9 +661,15 @@ alloc_segments:
         jr z,.keep
         ld a,(seg_x)
         or a
+        jr nz,.y
+        ld a,c
+        ld (seg_x),a            ; in-game code (code2, page 2)
+        jr .nx
+.y:     ld a,(seg_y)
+        or a
         jr nz,.free1
         ld a,c
-        ld (seg_x),a            ; extension segment (code / data, page 2)
+        ld (seg_y),a            ; menus and mission screens (code3, page 2)
         jr .done
 .free1: ld hl,(seg_fp)
         ld (hl),c
@@ -704,6 +710,8 @@ alloc_segments:
         ret
 
 seg_x:      db 0
+seg_y:      db 0
+cur_p2:     db 0
 seg_got:    db 0
 seg_fp:     dw 0
 seg_free:   ds 16
@@ -834,3 +842,47 @@ car_name:   db 11,"THEDEEP.CAR"
 fw_hl:  dw 0
 fw_bc:  dw 0
 fw_de:  dw 0
+
+; ---------------------------------------------------------------------
+; page-2 overlays: seg_x = in-game code (code2), seg_y = menus and mission
+; screens (code3). AF is kept.
+map_x:  push af
+        ld a,(seg_x)
+        jr map_p2
+map_y:  push af
+        ld a,(seg_y)
+map_p2: ld (cur_p2),a
+        out (0xB2),a
+        pop af
+        ret
+; into code3
+yj_main_menu:   call map_y
+                jp main_menu
+yj_mission_end: call map_y
+                jp mission_end
+; from code3 into in-game code (code2, or page-0/1 code that uses it)
+xc_beep:        call map_x
+                call beep
+                jp map_y
+xc_ships_tick:  call map_x
+                call ships_tick
+                jp map_y
+xc_render_view: call map_x
+                call render_view
+                jp map_y
+xc_new_game:    call map_x
+                call new_game
+                jp map_y
+xc_load_game:   call map_x
+                call load_game
+                jp map_y
+xc_clock_tod:   call map_x
+                call clock_tod
+                jp map_y
+xc_allies_init: call map_x
+                call allies_init
+                jp map_y
+xj_title_screen: call map_x
+                jp title_screen
+xj_game_loop:   call map_x
+                jp game_loop
