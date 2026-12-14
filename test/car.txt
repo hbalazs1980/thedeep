@@ -30,7 +30,17 @@ shot c2.ppm
 down 46
 wait 14
 up 46
-wait 300
+wait 100
 shot c3.ppm
-peek 4D48 16
-peek 4DA7 2
+down 46
+wait 14
+up 46
+wait 100
+shot c4.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot c5.ppm
+peek 4F49 16
+peek 4FA8 2

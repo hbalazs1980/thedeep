@@ -190,5 +190,122 @@ for b in range(NB):
 sbytes, spals = render(s, sband)
 wbin('sunk.bin', sbytes + spals)
 
+
+# ---------------------------------------------------------------- briefing officer (160 x 80, 10 bands)
+OW, OH, ONB = 160, 80, 10
+COL.update({'wall': nick(2, 3, 1), 'walld': nick(1, 2, 1), 'skin': nick(7, 5, 2), 'skind': nick(5, 3, 1),
+            'sea': nick(1, 3, 3), 'land': nick(6, 5, 1), 'hair': nick(2, 1, 0), 'mouth': nick(3, 0, 0)})
+o = [['wall'] * OW for _ in range(OH)]
+def orect(x0, y0, x1, y1, c):
+    for y in range(max(0, y0), min(OH, y1)):
+        for x in range(max(0, x0), min(OW, x1)):
+            o[y][x] = c
+def opoly(pts, c):
+    ys = [p[1] for p in pts]
+    for y in range(max(0, int(min(ys))), min(OH, int(max(ys)) + 1)):
+        xs = []
+        n = len(pts)
+        for i in range(n):
+            (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+            if (y0 <= y + 0.5 < y1) or (y1 <= y + 0.5 < y0):
+                xs.append(x0 + (y + 0.5 - y0) * (x1 - x0) / (y1 - y0))
+        xs.sort()
+        for i in range(0, len(xs) - 1, 2):
+            for x in range(max(0, int(round(xs[i]))), min(OW, int(round(xs[i + 1])))):
+                o[y][x] = c
+def oell(cx, cy, rx, ry, c):
+    for y in range(OH):
+        for x in range(OW):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
+                o[y][x] = c
+# wall planking
+# wall chart of the central Mediterranean (right side)
+orect(76, 6, 156, 70, 'navyd')
+orect(78, 8, 154, 68, 'sea')
+opoly([(84, 10), (92, 9), (93, 22), (90, 30), (84, 28)], 'land')                                # Sardinia
+opoly([(104, 8), (154, 8), (154, 20), (140, 24), (134, 30), (130, 36), (126, 34), (128, 26), (122, 18), (112, 12)], 'land')  # Italy
+opoly([(106, 32), (128, 30), (124, 42)], 'land')                                             # Sicily
+opoly([(78, 36), (90, 34), (98, 38), (100, 46), (98, 54), (108, 60), (126, 60), (140, 64), (154, 62), (154, 68), (78, 68)], 'land')  # Tunisia/Libya
+orect(119, 45, 121, 47, 'red')                                                                 # Malta
+for y in range(12, 60, 4):                                                                     # convoy route
+    x = 128 - (y - 12) // 2 if y < 40 else 114 - (y - 40) // 4
+    o[y][x] = 'white'
+    o[y + 1][x] = 'white'
+# officer: shoulders / jacket
+opoly([(4, 80), (8, 60), (22, 52), (40, 50), (58, 52), (72, 60), (76, 80)], 'navy')
+opoly([(32, 50), (48, 50), (40, 66)], 'white')                 # shirt
+opoly([(38, 52), (42, 52), (43, 62), (40, 66), (37, 62)], 'black')   # tie
+opoly([(30, 50), (40, 66), (35, 72), (24, 54)], 'navyd')       # lapels
+opoly([(50, 50), (40, 66), (45, 72), (56, 54)], 'navyd')
+for by in (70, 77):
+    for bx in (31, 49):
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                o[by + dy][bx + dx] = 'gold'
+# neck, face
+orect(35, 42, 46, 52, 'skind')
+oell(40, 33, 10, 13, 'skin')
+for y in range(26, 44):                    # shaded right cheek
+    for x in range(46, 51):
+        if o[y][x] == 'skin':
+            o[y][x] = 'skind'
+orect(29, 30, 31, 37, 'skind'); orect(49, 30, 51, 37, 'skind')   # ears
+# eyes, brows, nose
+orect(34, 30, 38, 31, 'black'); orect(42, 30, 46, 31, 'black')
+orect(35, 32, 37, 33, 'black'); orect(43, 32, 45, 33, 'black')
+orect(40, 33, 41, 37, 'skind')
+# moustache
+orect(36, 38, 45, 39, 'black')
+# cap: crown, band, peak, badge
+opoly([(26, 22), (30, 12), (40, 9), (50, 12), (55, 22)], 'white')
+orect(28, 20, 53, 25, 'black')
+opoly([(28, 25), (53, 25), (50, 28), (31, 28)], 'black')
+orect(38, 19, 43, 24, 'gold'); o[18][40] = 'gold'; o[18][41] = 'gold'
+# pointer from the hand to Malta
+for i in range(0, 44):
+    x = 76 + i; y = 64 - (i * 17) // 44
+    o[y][x] = 'navyd'
+oell(74, 66, 4, 3, 'skin')
+oband = []
+for b in range(ONB):
+    used = []
+    for y in range(b * 8, b * 8 + 8):
+        for c in o[y]:
+            if c not in used:
+                used.append(c)
+    assert len(used) <= 8, (b, used)
+    oband.append(used + [used[0]] * (8 - len(used)))
+obytes, opals = [], []
+for y in range(OH):
+    idx = {n: i for i, n in enumerate(oband[y // 8])}
+    for x in range(0, OW, 2):
+        obytes.append(enc16(idx[o[y][x]], idx[o[y][x + 1]]))
+for b in range(ONB):
+    opals += [COL[n] for n in oband[b]]
+# mouth sprites: x 36..45 (bytes 18..22), lines 40..43; closed / open
+MOUTH_Y, MOUTH_X = 40, 18
+def mouth(open_):
+    m = [row[:] for row in o[MOUTH_Y:MOUTH_Y + 4]]
+    if open_:
+        for y in range(1, 4):
+            for x in range(38, 44 if y < 3 else 43):
+                if not (y == 3 and x in (38, 43)):
+                    m[y][x] = 'navyd'
+    else:
+        for x in range(38, 44):
+            m[1][x] = 'skind'
+    out = []
+    for y in range(4):
+        idx = {n: i for i, n in enumerate(oband[(MOUTH_Y + y) // 8])}
+        out += [enc16(idx[m[y][x]], idx[m[y][x + 1]]) for x in range(36, 46, 2)]
+    return out
+# draw the closed mouth into the picture itself too
+mc = mouth(False)
+for y in range(4):
+    for i in range(5):
+        obytes[(MOUTH_Y + y) * 80 + MOUTH_X + i] = mc[y * 5 + i]
+wbin('officer.bin', obytes + opals + mc + mouth(True))
+OFF_INC = ['OFF_BYTES equ %d' % (OW // 2 * OH), 'OFF_BANDS equ %d' % ONB,
+           'MOUTH_ADR equ %d' % (MOUTH_Y * 80 + MOUTH_X)]
 w('pics.inc', ['PIC_BYTES equ %d' % (PW // 2 * PH), 'PIC_BANDS equ %d' % NB, 'RIB_X equ %d' % RIB_X,
-               'RIB_Y equ %d' % RIB_Y, 'tbl_c16:'] + dbrow(C16, 16))
+               'RIB_Y equ %d' % RIB_Y, ] + OFF_INC + ['tbl_c16:'] + dbrow(C16, 16))

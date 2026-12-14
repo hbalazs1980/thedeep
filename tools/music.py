@@ -34,6 +34,13 @@ TUNES = {
    'BB3/q BB3/e. BB3/s BB3/h DB4/e. C4/s C4/e. BB3/s BB3/e. A3/s BB3/h '
    'BB3/q BB3/e. BB3/s BB3/h DB4/e. C4/s C4/e. BB3/s BB3/e. A3/s BB3/h',
    'BB2/q F2/q BB2/q F2/q BB2/q F2/q BB2/q F2/q BB2/q F2/q BB2/q F2/q BB2/q F2/q BB2/q F2/q'),
+ 'brief': (5, 44, 30, True,
+   'C4/e. F4/s F4/q A4/e. F4/s C5/q F5/q. E5/e D5/q C5/q BB4/e. A4/s G4/q A4/q BB4/q C5/h. r/q '
+   'C5/e. D5/s C5/q A4/q F4/q G4/e. A4/s BB4/q G4/q E4/q F4/e. G4/s A4/q BB4/q C5/q '
+   'D5/e. E5/s F5/q C5/q A4/q BB4/q G4/q E4/q G4/q F4/h F4/q r/q',
+   'F2/q C3/q F2/q C3/q F2/q C3/q BB2/q F2/q C3/q G2/q C3/q G2/q C3/q G2/q C3/q E2/q '
+   'F2/q C3/q F2/q C3/q C3/q G2/q C3/q G2/q F2/q C3/q F2/q C3/q BB2/q F2/q BB2/q F2/q '
+   'C3/q G2/q C3/q G2/q F2/q C3/q F2/h'),
  'sad': (8, 36, 26, False,
    'A4/q G4/q F4/q E4/q D4/h C#4/h D4/w', 'D3/h A2/h BB2/h A2/h D2/w'),
 }

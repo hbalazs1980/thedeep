@@ -30,7 +30,17 @@ shot c2.ppm
 down 46
 wait 14
 up 46
-wait 300
+wait 100
 shot c3.ppm
+down 46
+wait 14
+up 46
+wait 100
+shot c4.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot c5.ppm
 peeks mis_rec 16
 peeks conv_wait 2
