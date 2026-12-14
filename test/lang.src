@@ -1,0 +1,19 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+shot l0.ppm
+down 34
+wait 6
+up 34
+wait 80
+shot l1.ppm
+down 46
+wait 10
+up 46
+wait 20
+pokes clk_hour 11
+pokes clk_min 19
+pokes clk_sec 58
+w16 conv_wait 1
+wait 200
+shot l2.ppm

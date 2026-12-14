@@ -1,0 +1,34 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 34
+wait 6
+up 34
+wait 30
+down 46
+wait 10
+up 46
+wait 20
+pokes clk_hour 11
+w16 conv_wait 1
+wait 50
+w16 sub_x 16000
+w16 sub_y 20000
+w16 sub_head 0
+w16 conv_obj+3 16000
+w16 conv_obj+6 16500
+w16 ships+3 15500
+w16 ships+6 16300
+w16 ships+35 16600
+w16 ships+38 16200
+w16 ships+67 16200
+w16 ships+70 17200
+w16 ships+99 16900
+w16 ships+102 15000
+wait 200
+w16 sub_depth 0x0C00
+pokes ballast 128
+pokes peri_up 1
+pokes engine 0
+wait 60
+shot en_p1.ppm

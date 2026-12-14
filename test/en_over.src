@@ -1,0 +1,14 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 34
+wait 6
+up 34
+wait 30
+down 46
+wait 10
+up 46
+wait 100
+pokes damage 100
+wait 100
+shot en_o1.ppm

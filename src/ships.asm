@@ -1,0 +1,1285 @@
+; =====================================================================
+;  ships: convoys, escorts, torpedoes, depth charges
+; =====================================================================
+SH_TYPE  equ 0
+SH_STATE equ 1
+SH_X     equ 2      ; frac, lo, hi
+SH_Y     equ 5
+SH_HEAD  equ 8
+SH_THEAD equ 9
+SH_SPD   equ 10     ; kn 8.8
+SH_HP    equ 11
+SH_SINK  equ 12
+SH_TX    equ 13     ; target x (m)
+SH_TY    equ 15
+SH_TIMER equ 17
+SH_DROPS equ 18
+SH_SEEN  equ 19
+SH_DIST  equ 20     ; 16
+SH_BRG   equ 22     ; 16
+SH_OFFX  equ 24     ; station offset (signed m)
+SH_OFFY  equ 26
+SH_LOST  equ 28
+SH_PING  equ 29
+SH_TONS  equ 30
+
+T_FREIGHTER equ 1
+T_TANKER    equ 2
+T_DESTROYER equ 3
+
+ST_CRUISE   equ 0
+ST_HUNT     equ 1
+ST_SINK     equ 2
+
+PORT_X      equ 2000
+PORT_Y      equ 30500
+MAP_MAX     equ 32500
+
+
+; ---------------------------------------------------------------------
+; helpers
+; IX = object: DE = obj.x - sub.x, HL = obj.y - sub.y (metres, signed)
+obj_delta:
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld de,(sub_x)
+        or a
+        sbc hl,de
+        push hl
+        ld l,(ix+6)
+        ld h,(ix+7)
+        ld de,(sub_y)
+        or a
+        sbc hl,de
+        pop de
+        ret
+
+; IX = ship: DE = tx - x, HL = ty - y
+tgt_delta:
+        ld l,(ix+SH_TX)
+        ld h,(ix+SH_TX+1)
+        ld e,(ix+3)
+        ld d,(ix+4)
+        or a
+        sbc hl,de
+        push hl
+        ld l,(ix+SH_TY)
+        ld h,(ix+SH_TY+1)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        or a
+        sbc hl,de
+        pop de
+        ret
+
+; turn ship heading toward A by at most C per tick
+turn_toward:
+        sub (ix+SH_HEAD)        ; signed difference
+        jr z,.done
+        jp m,.neg
+        cp c
+        jr c,.add
+        ld a,c
+.add:   add a,(ix+SH_HEAD)
+        ld (ix+SH_HEAD),a
+.done:  ret
+.neg:   neg
+        cp c
+        jr c,.sub
+        ld a,c
+.sub:   ld b,a
+        ld a,(ix+SH_HEAD)
+        sub b
+        ld (ix+SH_HEAD),a
+        ret
+
+; approach speed: HL = target kn 8.8, step 0x40 per tick
+speed_toward:
+        ld (st_t),hl
+        ld e,(ix+SH_SPD)
+        ld d,(ix+SH_SPD+1)
+        or a
+        sbc hl,de
+        ret z
+        bit 7,h
+        jr nz,.dec
+        ld bc,0x41
+        or a
+        sbc hl,bc
+        jr c,.set
+        ex de,hl
+        ld bc,0x40
+        add hl,bc
+        jr .st
+.dec:   ld bc,0x40
+        add hl,bc
+        bit 7,h
+        jr z,.set
+        ex de,hl
+        or a
+        sbc hl,bc
+        jr .st
+.set:   ld hl,(st_t)
+.st:    ld (ix+SH_SPD),l
+        ld (ix+SH_SPD+1),h
+        ret
+
+; move ship one tick: d88 = spd88 * 132 >> 8
+ship_move:
+        ld l,(ix+SH_SPD)
+        ld h,(ix+SH_SPD+1)
+        ld a,132
+        call mulfrac
+        ld a,(ix+SH_HEAD)
+        jp move_obj
+
+; ---------------------------------------------------------------------
+; spawn a convoy
+convoy_spawn:
+        ld hl,conv_num
+        inc (hl)
+        xor a
+        ld (conv_alert),a
+        ld (conv_seen),a
+        ; clear ships
+        ld hl,ships
+        ld bc,MAX_SHIPS*SH_SIZE
+.clr:   ld (hl),0
+        inc hl
+        dec bc
+        ld a,b
+        or c
+        jr nz,.clr
+        ; direction
+        call rnd
+        and 3
+        ld (cs_dir),a
+        call rnd
+        and 31
+        sub 16
+        ld b,a                  ; heading variation
+        call rnd
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; 0..16320
+        ld de,8000
+        add hl,de               ; cross position 8000..24320
+        ex de,hl
+        ld ix,conv_obj
+        xor a
+        ld (ix+2),a
+        ld (ix+5),a
+        ld a,(cs_dir)
+        or a
+        jr nz,.d1
+        ; W -> E
+        ld hl,1200
+        ld (ix+3),l
+        ld (ix+4),h
+        ld (ix+6),e
+        ld (ix+7),d
+        ld a,64
+        jr .dset
+.d1:    dec a
+        jr nz,.d2
+        ; E -> W
+        ld hl,31300
+        ld (ix+3),l
+        ld (ix+4),h
+        ld (ix+6),e
+        ld (ix+7),d
+        ld a,192
+        jr .dset
+.d2:    dec a
+        jr nz,.d3
+        ; N -> S
+        ld hl,1200
+        ld (ix+6),l
+        ld (ix+7),h
+        ld (ix+3),e
+        ld (ix+4),d
+        ld a,128
+        jr .dset
+.d3:    ; S -> N
+        ld hl,31300
+        ld (ix+6),l
+        ld (ix+7),h
+        ld (ix+3),e
+        ld (ix+4),d
+        xor a
+.dset:  add a,b
+        ld (conv_head),a
+        ld (cs_base),a
+        call rnd
+        and 3
+        add a,7
+        ld h,a
+        ld l,0
+        ld (conv_spd),hl
+        ld hl,500
+        ld (conv_zig),hl
+        ; number of merchants: 2 + conv_num (max 5)
+        ld a,(conv_num)
+        inc a
+        cp 6
+        jr c,.nm
+        ld a,5
+.nm:    ld (cs_nm),a
+        ; escorts: 1 + conv_num/2 (max 3)
+        ld a,(conv_num)
+        srl a
+        inc a
+        cp 4
+        jr c,.ne
+        ld a,3
+.ne:    ld (cs_ne),a
+        ; create ships
+        ld ix,ships
+        ld iy,form_merchant
+        ld a,(cs_nm)
+        ld b,a
+.mk:    push bc
+        call rnd
+        cp 80
+        ld a,T_TANKER
+        jr c,.tk
+        ld a,T_FREIGHTER
+.tk:    call place_ship
+        pop bc
+        ld de,SH_SIZE
+        add ix,de
+        ld de,4
+        add iy,de
+        djnz .mk
+        ld iy,form_escort
+        ld a,(cs_ne)
+        ld b,a
+.me:    push bc
+        ld a,T_DESTROYER
+        call place_ship
+        pop bc
+        ld de,SH_SIZE
+        add ix,de
+        ld de,4
+        add iy,de
+        djnz .me
+        ret
+
+; A = type, IX = ship slot, IY -> (along, across) words
+place_ship:
+        ld (ix+SH_TYPE),a
+        ld (ix+SH_STATE),ST_CRUISE
+        ld c,a
+        cp T_DESTROYER
+        ld a,1
+        jr z,.hp
+        ld a,2
+.hp:    ld (ix+SH_HP),a
+        ; tonnage (hundreds)
+        ld a,c
+        cp T_DESTROYER
+        ld a,13
+        jr z,.tn
+        ld a,c
+        cp T_TANKER
+        jr z,.tt
+        call rnd
+        and 15
+        add a,42
+        jr .tn
+.tt:    call rnd
+        and 15
+        add a,78
+.tn:    ld (ix+SH_TONS),a
+        ld a,(conv_head)
+        ld (ix+SH_HEAD),a
+        ld hl,(conv_spd)
+        ld (ix+SH_SPD),l
+        ld (ix+SH_SPD+1),h
+        ; offset = rotate(along, across) by heading
+        ld l,(iy+0)
+        ld h,(iy+1)
+        ld (ro_al),hl
+        ld l,(iy+2)
+        ld h,(iy+3)
+        ld (ro_ac),hl
+        ld a,(conv_head)
+        call rot_off            ; DE = dx, HL = dy
+        ld (ix+SH_OFFX),e
+        ld (ix+SH_OFFX+1),d
+        ld (ix+SH_OFFY),l
+        ld (ix+SH_OFFY+1),h
+        ; position = centre + offset
+        push hl
+        ld hl,(conv_obj+3)
+        add hl,de
+        ld (ix+3),l
+        ld (ix+4),h
+        pop de
+        ld hl,(conv_obj+6)
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        xor a
+        ld (ix+2),a
+        ld (ix+5),a
+        call rnd
+        and 31
+        ld (ix+SH_PING),a
+        ret
+
+; rotate (ro_al along, ro_ac across) by heading A -> DE = dx, HL = dy
+; dx = al*sin + ac*cos ; dy = -al*cos + ac*sin
+rot_off:
+        ld (ro_h),a
+        call sin_a
+        ld hl,(ro_al)
+        call smul               ; al*sin
+        push hl
+        ld a,(ro_h)
+        call cos_a
+        ld hl,(ro_ac)
+        call smul               ; ac*cos
+        pop de
+        add hl,de
+        push hl                 ; dx
+        ld a,(ro_h)
+        call sin_a
+        ld hl,(ro_ac)
+        call smul               ; ac*sin
+        push hl
+        ld a,(ro_h)
+        call cos_a
+        ld hl,(ro_al)
+        call smul               ; al*cos
+        pop de
+        ex de,hl
+        or a
+        sbc hl,de
+        pop de
+        ret
+
+; HL signed * A signed / 128 -> HL
+smul:
+        bit 7,h
+        jr z,.p
+        push af
+        call neg_hl
+        pop af
+        call mulsin
+        jp neg_hl
+.p:     jp mulsin
+
+form_merchant:
+        dw 0,0, 0,-700, 0,700, -800,-350, -800,350
+form_escort:
+        dw 1600,0, -300,-1500, -300,1500
+
+; ---------------------------------------------------------------------
+; per tick
+ships_tick:
+        ; convoy centre & zigzag
+        call convoy_tick
+        ld a,(fired_t)
+        or a
+        jr z,.nf
+        dec a
+        ld (fired_t),a
+.nf:    ld ix,ships
+        ld b,MAX_SHIPS
+.lp:    push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        call nz,ship_tick
+        pop bc
+        ld de,SH_SIZE
+        add ix,de
+        djnz .lp
+        call torps_tick
+        call dcs_tick
+        ret
+
+convoy_tick:
+        ; any ship alive?
+        ld ix,ships
+        ld b,MAX_SHIPS
+        ld de,SH_SIZE
+.any:   ld a,(ix+SH_TYPE)
+        or a
+        jr nz,.alive
+        add ix,de
+        djnz .any
+        ; none: wait then spawn
+        ld hl,(conv_wait)
+        ld a,h
+        or l
+        jr z,.spawn
+        dec hl
+        ld (conv_wait),hl
+        ret
+.spawn: ld hl,900
+        ld (conv_wait),hl
+        call convoy_spawn
+        jp msg_convoy
+.alive: ; move centre
+        ld ix,conv_obj
+        ld hl,(conv_spd)
+        ld a,132
+        call mulfrac
+        ld a,(conv_head)
+        call move_obj
+        ; zigzag
+        ld hl,(conv_zig)
+        dec hl
+        ld (conv_zig),hl
+        ld a,h
+        or l
+        ret nz
+        ld hl,420
+        ld (conv_zig),hl
+        call rnd
+        and 31
+        sub 16
+        ld b,a
+        ld a,(cs_base)
+        add a,b
+        ld (conv_head),a
+        ret
+
+msg_convoy:
+        ld ix,conv_obj
+        call obj_delta
+        call atan2
+        ld a,h
+        call deg_from_byte      ; HL = degrees
+        push hl
+        ld de,m_convoy
+        ld a,1
+        call post_msg
+        ld a,' '
+        call pchar
+        pop hl
+        ld b,3
+        call pnum0
+        ld a,CH_DEG
+        call pchar
+        ld a,0
+        ld (time_scale),a
+        ld a,FX_BEEP
+        ld b,PAN_C
+        jp snd_play
+
+; A = byte angle -> HL = degrees 0..359  (A*360/256)
+deg_from_byte:
+        ld e,a
+        ld d,0
+        ld a,180
+        call mul16x8
+        add hl,hl
+        ld l,h
+        ld a,0
+        adc a,0
+        ld h,a
+        ret
+
+; ---------------------------------------------------------------------
+; IX = ship
+ship_tick:
+        ; delta to sub, distance, bearing cache (bearing for map/hydrophone)
+        call obj_delta
+        push de
+        push hl
+        call approx_dist
+        ld (ix+SH_DIST),l
+        ld (ix+SH_DIST+1),h
+        pop hl
+        pop de
+        call atan2
+        ld (ix+SH_BRG),l
+        ld (ix+SH_BRG+1),h
+        call ship_seen_check
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        jp z,ship_sinking
+        ; out of map?
+        ld l,(ix+3)
+        ld h,(ix+4)
+        call .outchk
+        jr c,.gone
+        ld l,(ix+6)
+        ld h,(ix+7)
+        call .outchk
+        jr c,.gone
+        ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        jp z,destroyer_tick
+        jp merchant_tick
+.gone:  ld (ix+SH_TYPE),0
+        ; last ship leaving?
+        ret
+.outchk: ; carry if HL outside 300..32700
+        ld de,300
+        or a
+        sbc hl,de
+        ret c
+        ld de,32700-300
+        or a
+        sbc hl,de
+        ccf
+        ret
+
+ship_seen_check:
+        ld (ix+SH_SEEN),0
+        ld e,(ix+SH_DIST)
+        ld d,(ix+SH_DIST+1)
+        ; visual?
+        call can_see
+        jr z,.hyd
+        ld hl,(cur_vis)
+        or a
+        sbc hl,de
+        jr c,.hyd
+        ld (ix+SH_SEEN),1
+        ret
+.hyd:   ld hl,7000
+        or a
+        sbc hl,de
+        ret c
+        ld (ix+SH_SEEN),2
+        ret
+
+; NZ if periscope/bridge view available
+can_see:
+        ld a,(sub_depth+1)
+        cp 2
+        jr c,.yes
+        cp 15
+        jr nc,.no
+        ld a,(peri_up)
+        or a
+        ret
+.yes:   or 1
+        ret
+.no:    xor a
+        ret
+
+ship_sinking:
+        ; slow down
+        ld hl,0
+        call speed_toward
+        call ship_move
+        ld a,(ix+SH_SINK)
+        add a,2
+        ld (ix+SH_SINK),a
+        cp 250
+        ret c
+        ld (ix+SH_TYPE),0
+        ld hl,score_n
+        inc (hl)
+        ld de,m_sunk
+        ld a,2
+        jp post_msg
+
+merchant_tick:
+        ld a,(conv_alert)
+        or a
+        jr nz,.flee
+        ; station = centre + offset
+        ld hl,(conv_obj+3)
+        ld e,(ix+SH_OFFX)
+        ld d,(ix+SH_OFFX+1)
+        add hl,de
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(conv_obj+6)
+        ld e,(ix+SH_OFFY)
+        ld d,(ix+SH_OFFY+1)
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        call tgt_delta
+        push de
+        push hl
+        call approx_dist
+        ld de,200
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        jr c,.onst
+        call atan2
+        ld a,h
+        ld c,2
+        call turn_toward
+        ld hl,(conv_spd)
+        ld de,0x200
+        add hl,de
+        jr .spd
+.onst:  ld a,(conv_head)
+        ld c,2
+        call turn_toward
+        ld hl,(conv_spd)
+.spd:   call speed_toward
+        jp ship_move
+.flee:  ; scattered: keep own heading, full speed
+        ld hl,(conv_spd)
+        ld de,0x300
+        add hl,de
+        call speed_toward
+        jp ship_move
+
+; ---------------------------------------------------------------------
+destroyer_tick:
+        ; ramming
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld de,45
+        or a
+        sbc hl,de
+        jr nc,.noram
+        ld a,(sub_depth+1)
+        cp 12
+        jr nc,.noram
+        ld a,(ix+SH_TIMER)
+        or a
+        jr nz,.noram
+        ld (ix+SH_TIMER),30
+        ld a,40
+        call add_damage
+        ld de,m_ram
+        ld a,2
+        call post_msg
+        ld a,FX_BOOM
+        ld b,PAN_C
+        call snd_play
+.noram:
+        ; detection every 4 ticks (staggered)
+        ld a,(clk_sec)
+        add a,(ix+SH_PING)
+        and 3
+        jr nz,.nodet
+        call detect_range       ; HL = range
+        ld e,(ix+SH_DIST)
+        ld d,(ix+SH_DIST+1)
+        or a
+        sbc hl,de
+        jr c,.nocontact
+        call contact
+        jr .nodet
+.nocontact:
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jr nz,.nodet
+        inc (ix+SH_LOST)
+        ld a,(ix+SH_LOST)
+        cp 50
+        jr c,.nodet
+        ld (ix+SH_STATE),ST_CRUISE
+        ld de,m_lost
+        ld a,3
+        call post_msg
+.nodet:
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jp nz,.cruise
+        ; ---- hunting ----
+        ; asdic ping
+        dec (ix+SH_PING)
+        jp p,.np
+        ld (ix+SH_PING),30
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld de,7000
+        or a
+        sbc hl,de
+        jr nc,.np
+        call pan_of_ship
+        ld a,FX_PING
+        call snd_play
+.np:    ld a,(ix+SH_TIMER)
+        or a
+        jr z,.steer
+        dec (ix+SH_TIMER)
+        cp 25
+        jr nc,.drop             ; run straight while dropping/passing
+.steer: call tgt_delta
+        push de
+        push hl
+        call approx_dist
+        ld (dt_d),hl
+        pop hl
+        pop de
+        call atan2
+        ld a,h
+        ld c,5
+        call turn_toward
+        ; close to target: start a pattern
+        ld hl,(dt_d)
+        ld de,140
+        or a
+        sbc hl,de
+        jr nc,.drop
+        ld a,(ix+SH_TIMER)
+        or a
+        jr nz,.drop
+        ld (ix+SH_DROPS),4
+        ld (ix+SH_TIMER),50
+.drop:  ld a,(ix+SH_DROPS)
+        or a
+        jr z,.fast
+        ld a,(clk_sec)
+        and 1
+        jr nz,.fast
+        dec (ix+SH_DROPS)
+        call drop_charge
+.fast:  ld hl,0x1A00            ; 26 kn
+        call speed_toward
+        jp ship_move
+.cruise:
+        ; station keeping like merchants
+        ld hl,(conv_obj+3)
+        ld e,(ix+SH_OFFX)
+        ld d,(ix+SH_OFFX+1)
+        add hl,de
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(conv_obj+6)
+        ld e,(ix+SH_OFFY)
+        ld d,(ix+SH_OFFY+1)
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        call tgt_delta
+        push de
+        push hl
+        call approx_dist
+        ld de,300
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        jr c,.onst
+        call atan2
+        ld a,h
+        ld c,4
+        call turn_toward
+        ld hl,(conv_spd)
+        ld de,0x800
+        add hl,de
+        jr .cspd
+.onst:  ld a,(conv_head)
+        ld c,3
+        call turn_toward
+        ld hl,(conv_spd)
+.cspd:  call speed_toward
+        jp ship_move
+
+; contact with the sub: set target with error
+contact:
+        ld (ix+SH_LOST),0
+        ; error = rnd signed * dist/512
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l                    ; dist/16
+        call rnd
+        and 7
+        sub 4
+        ld b,a
+        call .err
+        ld de,(sub_x)
+        add hl,de
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        call rnd
+        and 7
+        sub 4
+        ld b,a
+        call .err
+        ld de,(sub_y)
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        ret z
+        ld (ix+SH_STATE),ST_HUNT
+        ld (ix+SH_TIMER),0
+        ld a,(conv_alert)
+        or a
+        jr nz,.nomsg
+        ld de,m_detected
+        ld a,2
+        call post_msg
+        xor a
+        ld (time_scale),a
+.nomsg: ret
+; HL = magnitude, B = signed small factor -> HL = HL*B/4 (signed)
+.err:   ld a,b
+        or a
+        jr z,.zero
+        ld d,h
+        ld e,l
+        ld hl,0
+        bit 7,b
+        jr nz,.neg
+.pl:    add hl,de
+        djnz .pl
+        jr .q
+.neg:   ld a,b
+        neg
+        ld b,a
+.nl:    or a
+        sbc hl,de
+        djnz .nl
+.q:     sra h
+        rr l
+        sra h
+        rr l
+        ret
+.zero:  ld hl,0
+        ret
+
+; HL = detection range (m) of the sub for the escort at IX
+detect_range:
+        ld a,(fired_t)
+        or a
+        jr z,.nf
+        ld hl,5000
+        ret
+.nf:    ld a,(sub_depth+1)
+        cp 2
+        jr nc,.sub
+        ; surfaced
+        ld hl,(cur_vis)
+        srl h
+        rr l
+        ld de,800
+        add hl,de
+        ret
+.sub:   cp 15
+        jr nc,.deep
+        ld a,(peri_up)
+        or a
+        jr z,.deep
+        ld hl,(cur_vis)
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l                    ; vis/8
+        ld de,300
+        add hl,de
+        ret
+.deep:  ; sonar: 350 + 160*speed_kn (+700 when hunting: active asdic)
+        ld a,(sub_spd+1)
+        bit 7,a
+        jr z,.ps
+        neg
+.ps:    ld e,a
+        ld d,0
+        ld a,160
+        call mul16x8
+        ld de,350
+        add hl,de
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jr nz,.nh
+        ld de,700
+        add hl,de
+.nh:    ld a,(sub_depth+1)
+        cp 80
+        ret c
+        srl h                   ; below the thermocline: half
+        rr l
+        ret
+
+; B = pan for ship IX relative to the sub heading
+pan_of_ship:
+        ld a,(ix+SH_BRG+1)
+        ld hl,sub_head+1
+        sub (hl)
+        ld b,PAN_C
+        cp 16
+        ret c
+        cp 240
+        ret nc
+        ld b,PAN_R
+        cp 128
+        ret c
+        ld b,PAN_L
+        ret
+
+; escort IX drops a depth charge at its position
+drop_charge:
+        ld iy,dcs
+        ld b,MAX_DC
+        ld de,DC_SIZE
+.f:     ld a,(iy+0)
+        or a
+        jr z,.got
+        add iy,de
+        djnz .f
+        ret
+.got:   ld (iy+0),1
+        ld a,(ix+3)
+        ld (iy+1),a
+        ld a,(ix+4)
+        ld (iy+2),a
+        ld a,(ix+6)
+        ld (iy+3),a
+        ld a,(ix+7)
+        ld (iy+4),a
+        ld (iy+5),0             ; current depth
+        ; set depth: actual sub depth +- error if contact fresh
+        ld a,(ix+SH_LOST)
+        cp 4
+        jr nc,.guess
+        call rnd
+        and 31
+        sub 16
+        ld b,a
+        ld a,(sub_depth+1)
+        add a,b
+        jr .sd
+.guess: call rnd
+        and 127
+        add a,20
+.sd:    cp 12
+        jr nc,.ok
+        ld a,12
+.ok:    cp 240
+        jr c,.ok2
+        ld a,240
+.ok2:   ld (iy+6),a
+        ld a,(dc_msg_t)
+        or a
+        ret nz
+        ld a,60
+        ld (dc_msg_t),a
+        ld de,m_dc
+        ld a,2
+        call post_msg
+        call pan_of_ship
+        ld a,FX_SPLASH
+        jp snd_play
+
+; ---------------------------------------------------------------------
+dcs_tick:
+        ld a,(dc_msg_t)
+        or a
+        jr z,.nm
+        dec a
+        ld (dc_msg_t),a
+.nm:    ld iy,dcs
+        ld b,MAX_DC
+.lp:    push bc
+        ld a,(iy+0)
+        or a
+        call nz,dc_one
+        pop bc
+        ld de,DC_SIZE
+        add iy,de
+        djnz .lp
+        ret
+
+dc_one:
+        ld a,(iy+5)
+        add a,5
+        ld (iy+5),a
+        cp (iy+6)
+        ret c
+        ; explode
+        ld (iy+0),0
+        ld l,(iy+1)
+        ld h,(iy+2)
+        ld de,(sub_x)
+        or a
+        sbc hl,de
+        push hl
+        ld l,(iy+3)
+        ld h,(iy+4)
+        ld de,(sub_y)
+        or a
+        sbc hl,de
+        pop de
+        push de
+        push hl
+        call approx_dist        ; horizontal
+        ld (dc_hd),hl
+        pop hl
+        pop de
+        call atan2
+        ld a,h
+        ld hl,sub_head+1
+        sub (hl)
+        ld b,PAN_C
+        cp 16
+        jr c,.pn
+        cp 240
+        jr nc,.pn
+        ld b,PAN_R
+        cp 128
+        jr c,.pn
+        ld b,PAN_L
+.pn:    push bc
+        ; vertical distance
+        ld a,(sub_depth+1)
+        sub (iy+6)
+        jr nc,.dz
+        neg
+.dz:    ld l,a
+        ld h,0
+        ld de,(dc_hd)
+        call approx_dist        ; 3d approx
+        pop bc
+        ld (dc_hd),hl
+        ld de,500
+        or a
+        sbc hl,de
+        jr c,.near
+        ld a,FX_FAR
+        jp snd_play
+.near:  ld a,FX_DCHG
+        call snd_play
+        ld a,1
+        ld (shake),a
+        ld hl,(dc_hd)
+        ld de,75
+        or a
+        sbc hl,de
+        ret nc
+        ; damage = (75 - d)/4 + 2
+        ld a,l
+        neg
+        ld b,0
+.dv:    sub 4
+        jr c,.dd
+        inc b
+        jr .dv
+.dd:    ld a,b
+        add a,2
+        call add_damage
+        ld a,COL_RED
+        ld (flash_col),a
+        ld a,6
+        ld (flash_t),a
+        ld de,m_dcdmg
+        ld a,2
+        jp post_msg
+
+; A = damage points
+add_damage:
+        ld hl,damage
+        add a,(hl)
+        jr c,.max
+        cp 100
+        jr c,.ok
+.max:   ld a,100
+.ok:    ld (hl),a
+        ret
+
+; ---------------------------------------------------------------------
+torps_tick:
+        ld ix,torps
+        ld b,MAX_TORP
+.lp:    push bc
+        ld a,(ix+0)
+        or a
+        call nz,torp_one
+        pop bc
+        ld de,TP_SIZE
+        add ix,de
+        djnz .lp
+        ret
+
+; torpedo: +0 active, +2..+7 pos, +8 heading, +9,10 range, +11 dud
+torp_one:
+        ld hl,5274              ; 40 kn
+        ld a,(ix+8)
+        call move_obj
+        ld l,(ix+9)
+        ld h,(ix+10)
+        ld de,21
+        or a
+        sbc hl,de
+        jr nc,.rok
+        ld (ix+0),0
+        ld de,m_miss
+        ld a,3
+        jp post_msg
+.rok:   ld (ix+9),l
+        ld (ix+10),h
+        ; hit test
+        ld iy,ships
+        ld b,MAX_SHIPS
+.sl:    push bc
+        ld a,(iy+SH_TYPE)
+        or a
+        jr z,.nx
+        ld a,(iy+SH_STATE)
+        cp ST_SINK
+        jr z,.nx
+        ld l,(iy+3)
+        ld h,(iy+4)
+        ld e,(ix+3)
+        ld d,(ix+4)
+        or a
+        sbc hl,de
+        push hl
+        ld l,(iy+6)
+        ld h,(iy+7)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        or a
+        sbc hl,de
+        pop de
+        call approx_dist
+        ld de,70
+        ld a,(iy+SH_TYPE)
+        cp T_DESTROYER
+        jr nz,.r
+        ld de,45
+.r:     or a
+        sbc hl,de
+        jr nc,.nx
+        pop bc
+        jp torp_hit
+.nx:    pop bc
+        ld de,SH_SIZE
+        add iy,de
+        djnz .sl
+        ret
+
+; IX = torpedo, IY = ship
+torp_hit:
+        ld (ix+0),0
+        ld a,(ix+11)
+        or a
+        jr z,.boom
+        ld de,m_dud
+        ld a,3
+        jp post_msg
+.boom:  push ix
+        push iy
+        pop ix
+        call pan_of_ship
+        ld a,FX_BOOM
+        call snd_play
+        pop ix
+        ld a,COL_ORANGE
+        ld (flash_col),a
+        ld a,5
+        ld (flash_t),a
+        xor a
+        ld (time_scale),a
+        ld de,m_hit
+        ld a,2
+        call post_msg
+        ; convoy scatters, escorts hunt
+        ld a,1
+        ld (conv_alert),a
+        ld a,30
+        ld (fired_t),a
+        dec (iy+SH_HP)
+        ret nz
+        ld (iy+SH_STATE),ST_SINK
+        ld (iy+SH_SINK),0
+        ld e,(iy+SH_TONS)
+        ld d,0
+        ld hl,(score_t)
+        add hl,de
+        ld (score_t),hl
+        ret
+
+; fire a torpedo (called from input)
+fire_torpedo:
+        ld a,(sub_depth+1)
+        cp 21
+        jr c,.dok
+        ld de,m_toodeep
+        ld a,3
+        jp post_msg
+.dok:   ld hl,tubes
+        ld b,4
+.t:     ld a,(hl)
+        cp 255
+        jr z,.got
+        inc hl
+        djnz .t
+        ld de,m_notube
+        ld a,3
+        jp post_msg
+.got:   ld (tube_ptr),hl
+        ld ix,torps
+        ld b,MAX_TORP
+        ld de,TP_SIZE
+.f:     ld a,(ix+0)
+        or a
+        jr z,.slot
+        add ix,de
+        djnz .f
+        ret
+.slot:  ld hl,(tube_ptr)
+        ld (hl),0
+        ld a,(reserve)
+        or a
+        jr z,.nores
+        dec a
+        ld (reserve),a
+        ld (hl),180             ; reload time (s)
+.nores: ld (ix+0),1
+        ld hl,sub_obj+2
+        push ix
+        pop de
+        inc de
+        inc de
+        ld bc,6
+        ldir
+        ; direction
+        ld a,(view_mode)
+        or a
+        ld a,(view_brg+1)
+        jr z,.dir
+        ld a,(sub_head+1)
+.dir:   ld (ix+8),a
+        ld hl,6000
+        ld (ix+9),l
+        ld (ix+10),h
+        call rnd
+        cp 26
+        ld a,0
+        jr nc,.nd
+        inc a
+.nd:    ld (ix+11),a
+        ld a,60
+        ld (fired_t),a
+        ld de,m_fire
+        ld a,1
+        call post_msg
+        ld a,FX_TORP
+        ld b,PAN_C
+        jp snd_play
+

@@ -1,0 +1,1244 @@
+; =====================================================================
+;  cabin instrument panel: dials, tube gauges, lamps, chart table, status
+;  static background is pre-rendered (tools/panel_gfx.py, RLE) and a copy
+;  of rows 0..95 is kept at PN_COPY to restore what needles/marks covered
+; =====================================================================
+MAP_X0      equ 224
+MAP_CX      equ 272
+MAP_CY      equ 48
+PN_COPY     equ WIN+0x2080          ; copy of panel rows 0..95 (FD segment)
+PN_COPY_ROWS equ 96
+DIAL_CY     equ 28
+NEEDLE_L    equ 16
+TUBE_W      equ 56
+C_STEEL     equ 0
+C_CREAM     equ 1
+C_BLACK     equ 2
+C_RED       equ 3
+
+panel_init:
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ; decode RLE background
+        ld hl,panel_rle
+        ld de,WIN
+.dl:    ld a,(hl)
+        inc hl
+        bit 7,a
+        jr nz,.run
+        inc a
+        ld c,a
+        ld b,0
+        ldir
+        jr .nx
+.run:   and 0x7F
+        add a,3
+        ld b,a
+        ld a,(hl)
+        inc hl
+.rl:    ld (de),a
+        inc de
+        djnz .rl
+.nx:    push hl
+        ld hl,WIN+PANEL_RAW
+        or a
+        sbc hl,de
+        pop hl
+        jr nz,.dl
+        ; labels in the current language
+        ld hl,panel_labels
+.lb:    ld a,(hl)
+        cp 0xFF
+        jr z,.lbe
+        ld b,a
+        inc hl
+        ld c,(hl)
+        inc hl
+        ld a,(hl)
+        ld (txt_fg),a
+        inc hl
+        ld a,(hl)
+        ld (txt_bg),a
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        push de
+        call at_panel
+        pop de
+        call pstr
+        pop hl
+        jr .lb
+.lbe:   ; keep a clean copy
+        ld hl,WIN
+        ld de,PN_COPY
+        ld bc,PN_COPY_ROWS*ROWB
+        ldir
+        xor a
+        ld (map_frame),a
+        ld (mp_cnt),a
+        ld hl,dials
+        ld de,DL_SIZE
+        ld b,4
+.dv:    ld (hl),a               ; invalidate
+        add hl,de
+        djnz .dv
+        ret
+
+; row, col, fg, bg, string
+panel_labels:
+        db 7,0,C_CREAM,C_BLACK : dw pl_depth
+        db 7,7,C_CREAM,C_BLACK : dw pl_speed
+        db 7,14,C_CREAM,C_BLACK : dw pl_head
+        db 8,0,C_BLACK,C_STEEL : dw pl_batt
+        db 9,0,C_BLACK,C_STEEL : dw pl_air
+        db 10,0,C_BLACK,C_STEEL : dw pl_oxy
+        db 8,14,C_BLACK,C_STEEL : dw pl_fuel
+        db 9,14,C_BLACK,C_STEEL : dw pl_ball
+        db 10,14,C_BLACK,C_STEEL : dw pl_dmg
+        db 11,0,C_BLACK,C_STEEL : dw pl_torp
+        db 11,12,C_BLACK,C_STEEL : dw pl_rud
+        db 11,22,C_BLACK,C_STEEL : dw pl_time
+        db 12,0,C_BLACK,C_STEEL : dw pl_diesel
+        db 12,8,C_BLACK,C_STEEL : dw pl_elec
+        db 12,14,C_BLACK,C_STEEL : dw pl_comp
+        db 12,21,C_BLACK,C_STEEL : dw pl_peri
+        db 0xFF
+
+; one step per frame
+panel_step:
+        ld a,(panel_phase)
+        inc a
+        and 15
+        ld (panel_phase),a
+        push af
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        pop af
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,ps_table
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        jp (hl)
+
+ps_table:
+        dw ps_depth, ps_speed, ps_compass, ps_tele
+        dw ps_bat, ps_air, ps_oxy, ps_fuel
+        dw ps_ball, ps_dmg, ps_torp, ps_lamps
+        dw draw_map, status_bar, msg_tick, engine_sound
+
+; ---------------------------------------------------------------------
+; dials. struct: +0 valid, +1 angle, +2 cx, +3 counter col,
+;                +4 bbox byte x0, +5 bytes, +6 y0, +7 rows
+DL_SIZE     equ 8
+dials:
+        db 0,0,28,2, 0,0,0,0
+        db 0,0,84,9, 0,0,0,0
+        db 0,0,140,16, 0,0,0,0
+        db 0,0,196,0, 0,0,0,0
+
+ps_depth:
+        ld a,(sub_depth+1)
+        push af
+        ld e,a
+        ld d,0
+        ld a,197
+        call mul16x8
+        ld a,h
+        add a,160
+        ld ix,dials
+        call dial_needle
+        pop af
+        ld l,a
+        ld h,0
+        ld b,3
+        jr dial_counter
+
+ps_speed:
+        ld hl,(sub_spd)
+        call abs_hl
+        push hl
+        ex de,hl
+        ld a,39
+        call mul16x8            ; C:HL = spd*39 ; >>10
+        ld a,h
+        srl c
+        rra
+        srl c
+        rra
+        ld b,a
+        ld a,c
+        or a
+        ld a,b
+        jr nz,.cap
+        cp 196
+        jr c,.ok
+.cap:   ld a,196
+.ok:    add a,160
+        ld ix,dials+DL_SIZE
+        call dial_needle
+        pop hl
+        ld l,h
+        ld h,0
+        ld b,3
+        jr dial_counter
+
+ps_compass:
+        ld a,(sub_head+1)
+        ld ix,dials+2*DL_SIZE
+        call dial_needle
+        ld a,(sub_head+1)
+        call deg_from_byte
+        ld b,3
+        ld a,(ix+3)
+        ld c,a
+        push hl
+        push bc
+        ld b,5
+        call at_panel
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        pop bc
+        pop hl
+        push ix
+        call pnum0
+        pop ix
+        jr dial_hub
+
+; HL = value, B = digits, IX = dial: counter on text row 5
+dial_counter:
+        ld a,(ix+3)
+        ld c,a
+        push hl
+        push bc
+        ld b,5
+        call at_panel
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        pop bc
+        pop hl
+        push ix
+        call pnum
+        pop ix
+        ; needle may cross the counter: draw it again on top
+dial_hub:
+        ld a,(ix+0)
+        or a
+        ret z
+        ld a,(ix+1)
+        call needle_draw
+        ret
+
+ps_tele:
+        ld a,(telegraph)
+        ld e,a
+        ld d,0
+        ld hl,tel_angles
+        add hl,de
+        ld a,(hl)
+        ld ix,dials+3*DL_SIZE
+        call dial_needle
+        ld b,7
+        ld c,22
+        call at_panel
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        ld a,(telegraph)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,tel_names
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        jp pstr
+tel_names:  dw s_tel0,s_tel1,s_tel2,s_tel3,s_tel4
+tel_angles: db 256-71, 256-36, 0, 36, 71
+
+; IX = dial, A = new angle: erase old needle (restore), draw new one
+dial_needle:
+        ld b,a
+        ld a,(ix+0)
+        or a
+        jr z,.new
+        ld a,(ix+1)
+        cp b
+        ret z                   ; unchanged
+        push bc
+        ld b,(ix+6)
+        ld c,(ix+7)
+        ld e,(ix+4)
+        ld d,(ix+5)
+        call restore_rect
+        pop bc
+.new:   ld (ix+0),1
+        ld (ix+1),b
+        ld a,b
+        call needle_draw
+        ; bounding box (bytes / rows) incl. hub
+        ld a,(nd_x0)
+        ld b,a
+        ld a,(nd_x1)
+        cp b
+        jr nc,.o1
+        ld c,b
+        ld b,a
+        ld a,c
+.o1:    ; B = min x, A = max x
+        inc a
+        srl a
+        srl a
+        ld c,a
+        ld a,b
+        dec a
+        srl a
+        srl a
+        ld (ix+4),a
+        ld b,a
+        ld a,c
+        sub b
+        inc a
+        ld (ix+5),a
+        ld a,(nd_y1)
+        cp DIAL_CY-1
+        jr c,.up
+        ld (ix+6),DIAL_CY-1
+        sub DIAL_CY-1-2
+        ld (ix+7),a             ; rows = y1 - (cy-1) + 2
+        ret
+.up:    dec a
+        ld (ix+6),a
+        ld b,a
+        ld a,DIAL_CY+2
+        sub b
+        ld (ix+7),a
+        ret
+
+; A = angle, IX = dial: draw needle (red) + hub (black)
+needle_draw:
+        ld (nd_ang),a
+        ld a,(ix+2)
+        ld (nd_x0),a
+        ld a,DIAL_CY
+        ld (nd_y0),a
+        ld a,(nd_ang)
+        call sin_a
+        ld hl,NEEDLE_L
+        call mulsin
+        ld a,(ix+2)
+        add a,l
+        ld (nd_x1),a
+        ld a,(nd_ang)
+        call cos_a
+        ld hl,NEEDLE_L
+        call mulsin
+        ld a,DIAL_CY
+        sub l
+        ld (nd_y1),a
+        ld a,C_RED
+        call draw_line
+        ; hub
+        ld a,(ix+2)
+        dec a
+        ld e,a
+        ld d,0
+        ld l,a
+        ld h,0
+        inc hl
+        inc hl
+        inc hl
+        ld b,DIAL_CY-1
+        ld c,3
+        ld a,C_BLACK
+        jp fill_box
+
+; restore panel rect from the copy: B = y0, C = rows, E = byte x0, D = bytes
+restore_rect:
+        ld a,b
+        cp PN_COPY_ROWS
+        ret nc
+        ld a,d
+        or a
+        ret z
+.lp:    push bc
+        push de
+        ld l,b
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; *16
+        push hl
+        add hl,hl
+        add hl,hl               ; *64
+        pop bc
+        add hl,bc               ; *80
+        ld c,e
+        ld b,0
+        add hl,bc
+        push hl
+        ld bc,PN_COPY
+        add hl,bc
+        pop bc
+        push hl
+        ld hl,WIN
+        add hl,bc
+        ex de,hl                ; DE = dest
+        pop hl                  ; HL = src
+        pop bc
+        push bc
+        ld c,b
+        ld b,0
+        ldir
+        pop de
+        pop bc
+        inc b
+        ld a,b
+        cp PN_COPY_ROWS
+        ret nc
+        dec c
+        jr nz,.lp
+        ret
+
+; Bresenham line in the mapped panel: nd_x0,nd_y0 -> nd_x1,nd_y1, colour A
+draw_line:
+        ld (ln_col),a
+        ld a,(nd_x0)
+        ld (ln_x),a
+        ld a,(nd_y0)
+        ld (ln_y),a
+        ld a,(nd_x1)
+        ld hl,nd_x0
+        sub (hl)
+        ld c,1
+        jr nc,.dxp
+        neg
+        ld c,0xFF
+.dxp:   ld (ln_dx),a
+        ld a,c
+        ld (ln_sx),a
+        ld a,(nd_y1)
+        ld hl,nd_y0
+        sub (hl)
+        ld c,1
+        jr nc,.dyp
+        neg
+        ld c,0xFF
+.dyp:   ld (ln_dy),a
+        ld a,c
+        ld (ln_sy),a
+        ; err = dx - dy
+        ld a,(ln_dx)
+        ld l,a
+        ld h,0
+        ld a,(ln_dy)
+        ld e,a
+        ld d,0
+        or a
+        sbc hl,de
+        ld (ln_err),hl
+.lp:    ld a,(ln_x)
+        ld e,a
+        ld d,0
+        ld a,(ln_y)
+        ld b,a
+        ld a,(ln_col)
+        call pset
+        ld a,(ln_x)
+        ld hl,nd_x1
+        cp (hl)
+        jr nz,.go
+        ld a,(ln_y)
+        ld hl,nd_y1
+        cp (hl)
+        ret z
+.go:    ld hl,(ln_err)
+        add hl,hl               ; e2
+        push hl
+        ; if e2 > -dy  (e2 + dy > 0): err -= dy, x += sx
+        ld a,(ln_dy)
+        ld e,a
+        ld d,0
+        add hl,de
+        bit 7,h
+        jr nz,.nx
+        ld a,h
+        or l
+        jr z,.nx
+        ld hl,(ln_err)
+        or a
+        sbc hl,de
+        ld (ln_err),hl
+        ld a,(ln_sx)
+        ld hl,ln_x
+        add a,(hl)
+        ld (hl),a
+.nx:    pop hl
+        ; if e2 < dx: err += dx, y += sy
+        ld a,(ln_dx)
+        ld e,a
+        ld d,0
+        or a
+        sbc hl,de
+        bit 7,h
+        jr z,.lp
+        ld hl,(ln_err)
+        add hl,de
+        ld (ln_err),hl
+        ld a,(ln_sy)
+        ld hl,ln_y
+        add a,(hl)
+        ld (hl),a
+        jr .lp
+
+; ---------------------------------------------------------------------
+; glass tube gauges: rows 8..10, two columns
+ps_bat:     ld a,(battery+1)
+            ld b,8
+            ld hl,52
+            jr tube_low
+ps_air:     ld a,(air)
+            ld b,9
+            ld hl,52
+            jr tube_low
+ps_oxy:     ld a,(oxygen+1)
+            ld b,10
+            ld hl,52
+            jr tube_low
+ps_fuel:    ld a,(fuel+1)
+            ld b,8
+            ld hl,164
+            jr tube_low
+ps_ball:    ld a,(ballast)
+            ld b,9
+            ld hl,164
+            ld c,C_CREAM
+            jr draw_tube
+ps_dmg:     ld a,(damage)
+            ld c,a
+            add a,a
+            add a,c
+            srl a                   ; *1.5
+            add a,c                 ; ~ *2.5
+            jr nc,.k
+            ld a,255
+.k:         ld b,10
+            ld hl,164
+            ld c,C_RED
+            cp 100
+            jr nc,draw_tube
+            ld c,C_CREAM
+            jr draw_tube
+tube_low:   ld c,C_CREAM
+            cp 40
+            jr nc,draw_tube
+            ld c,C_RED
+; A = value 0..255, B = panel row, C = colour, HL = inner x0
+draw_tube:
+        ld (db_x0),hl
+        push bc
+        ; px = v*7/32
+        ld l,a
+        ld h,0
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        or a
+        sbc hl,de
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        ld de,(db_x0)
+        add hl,de
+        ld (db_px),hl
+        pop bc
+        ld a,b
+        add a,a
+        add a,a
+        add a,a
+        add a,2
+        ld b,a
+        ld (db_y),a
+        ld a,c
+        ld c,4
+        ld hl,(db_px)
+        call fill_box
+        ld a,(db_y)
+        ld b,a
+        ld c,4
+        ld hl,(db_x0)
+        ld de,TUBE_W
+        add hl,de
+        ld de,(db_px)
+        ld a,C_BLACK
+        jp fill_box
+
+; A = colour, C = text column, B = text row: light the lamp in that cell
+lamp:
+        push af
+        ld a,b
+        add a,a
+        add a,a
+        add a,a
+        add a,2
+        ld b,a
+        ld l,c
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        inc hl
+        inc hl
+        ld d,h
+        ld e,l
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        ld c,4
+        pop af
+        jp fill_box
+
+ps_torp:
+        ld hl,tubes
+        ld c,5
+        ld b,4
+.lp:    push bc
+        push hl
+        ld a,(hl)
+        or a
+        ld a,C_BLACK
+        jr z,.p
+        ld a,(hl)
+        cp 255
+        ld a,C_CREAM
+        jr z,.p
+        ld a,C_RED
+.p:     ld b,11
+        call lamp
+        pop hl
+        pop bc
+        inc hl
+        inc c
+        djnz .lp
+        ld b,11
+        ld c,9
+        call at_panel
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,(reserve)
+        ld l,a
+        ld h,0
+        ld b,2
+        jp pnum
+
+ps_lamps:
+        ; rudder
+        ld b,11
+        ld c,17
+        call at_panel
+        ld a,(rudder)
+        or a
+        ld de,rud_c
+        jr z,.p
+        ld de,rud_r
+        jp p,.p
+        ld de,rud_l
+.p:     call pstr
+        ; engine lamps
+        ld a,(engine)
+        or a
+        ld a,C_RED
+        jr nz,.d1
+        ld a,C_BLACK
+.d1:    ld b,12
+        ld c,6
+        call lamp
+        ld a,(engine)
+        or a
+        ld a,C_CREAM
+        jr z,.d2
+        ld a,C_BLACK
+.d2:    ld b,12
+        ld c,12
+        call lamp
+        ld a,(compressor)
+        or a
+        ld a,C_CREAM
+        jr nz,.d3
+        ld a,C_BLACK
+.d3:    ld b,12
+        ld c,19
+        call lamp
+        ld a,(peri_up)
+        or a
+        ld a,C_CREAM
+        jr nz,.d4
+        ld a,C_BLACK
+.d4:    ld b,12
+        ld c,25
+        call lamp
+        ; time scale
+        ld b,11
+        ld c,26
+        call at_panel
+        ld a,'X'
+        call pchar
+        ld a,(time_scale)
+        ld e,a
+        ld d,0
+        ld hl,ts_chars
+        add hl,de
+        ld a,(hl)
+        call pchar
+        ; map scale under the chart
+        ld b,12
+        ld c,31
+        call at_panel
+        ld a,(map_scale)
+        ld e,a
+        ld d,0
+        ld hl,ms_km
+        add hl,de
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum
+        ld a,' '
+        call pchar
+        ld de,s_km
+        jp pstr
+rud_c:  db ' ',' ',CH_BAR,' ',' ',0
+rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
+rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
+ts_chars:   db '148'
+ms_km:      db 3,12,49
+
+nd_ang:     db 0
+nd_x0:      db 0
+nd_y0:      db 0
+nd_x1:      db 0
+nd_y1:      db 0
+ln_col:     db 0
+ln_x:       db 0
+ln_y:       db 0
+ln_dx:      db 0
+ln_dy:      db 0
+ln_sx:      db 0
+ln_sy:      db 0
+ln_err:     dw 0
+db_x0:      dw 0
+
+; ---------------------------------------------------------------------
+draw_map:
+        ; erase marks drawn last time (restore chart background)
+        ld hl,mp_list
+        ld a,(mp_cnt)
+        or a
+        jr z,.ee
+        ld b,a
+.el:    push bc
+        ld b,(hl)               ; y
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)               ; DE = x0
+        inc hl
+        ld c,(hl)               ; size
+        inc hl
+        push hl
+        ; bytes: x0>>2 .. (x0+size-1)>>2
+        push de
+        ld a,c
+        dec a
+        add a,e
+        ld l,a
+        ld a,d
+        adc a,0
+        ld h,a
+        srl h
+        rr l
+        srl h
+        rr l
+        pop de
+        srl d
+        rr e
+        srl d
+        rr e
+        ld a,l
+        sub e
+        inc a
+        ld d,a
+        call restore_rect
+        pop hl
+        pop bc
+        djnz .el
+.ee:    xor a
+        ld (mp_cnt),a
+        ld a,(map_frame)
+        or a
+        jr nz,.fr
+        inc a
+        ld (map_frame),a
+        ld b,0
+        ld c,96
+        ld e,MAP_X0/4
+        ld d,(320-MAP_X0)/4
+        call restore_rect
+.fr:
+        ; origin & shift
+        ld a,(map_scale)
+        ld e,a
+        ld d,0
+        ld hl,map_shifts
+        add hl,de
+        ld a,(hl)
+        ld (mp_shift),a
+        ld a,(map_scale)
+        cp 2
+        jr z,.whole
+        ld hl,(sub_x)
+        ld (mp_ox),hl
+        ld hl,(sub_y)
+        ld (mp_oy),hl
+        jr .org
+.whole: ld hl,16384
+        ld (mp_ox),hl
+        ld (mp_oy),hl
+        ; area border (32 km = 64 px)
+        ld b,16
+        ld de,MAP_CX-32
+        ld hl,MAP_CX+32
+        ld a,C_BLACK
+        call hline
+        ld b,79
+        ld de,MAP_CX-32
+        ld hl,MAP_CX+32
+        ld a,C_BLACK
+        call hline
+.org:   ; port
+        ld hl,PORT_X
+        ld de,PORT_Y
+        ld a,C_BLACK
+        ld c,2
+        call map_plot
+        ; ships
+        ld ix,ships
+        ld b,MAX_SHIPS
+.sl:    push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        jr z,.sn
+        ld a,(ix+SH_SEEN)
+        or a
+        jr z,.sn
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        ld a,C_STEEL
+        ld c,1
+        jr z,.sp
+        ld c,3
+        ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        ld a,C_RED
+        jr z,.sp
+        ld a,C_STEEL
+.sp:    call map_plot
+.sn:    pop bc
+        ld de,SH_SIZE
+        add ix,de
+        djnz .sl
+        ; torpedoes
+        ld ix,torps
+        ld b,MAX_TORP
+.tl:    push bc
+        ld a,(ix+0)
+        or a
+        jr z,.tn
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        ld a,C_RED
+        ld c,1
+        call map_plot
+.tn:    pop bc
+        ld de,TP_SIZE
+        add ix,de
+        djnz .tl
+        ; sub + heading
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        ld a,C_BLACK
+        ld c,3
+        call map_plot
+        ld b,3
+.hd:    push bc
+        ld a,b
+        add a,a
+        add a,b
+        ld l,a
+        ld h,0
+        ld (mp_len),hl
+        ld a,(sub_head+1)
+        call sin_a
+        ld hl,(mp_len)
+        call mulsin
+        ld de,(mp_subpx)
+        add hl,de
+        ld (mp_tx),hl
+        ld a,(sub_head+1)
+        call cos_a
+        neg
+        ld hl,(mp_len)
+        call mulsin
+        ld de,(mp_subpy)
+        add hl,de
+        ld b,l
+        ld de,(mp_tx)
+        ld a,C_BLACK
+        call map_pset
+        pop bc
+        djnz .hd
+        ret
+
+map_shifts: db 5,7,9
+
+; HL = world x, DE = world y, A = colour, C = size (1..3)
+map_plot:
+        ld (mp_col),a
+        ld a,c
+        ld (mp_size),a
+        push de
+        ld de,(mp_ox)
+        or a
+        sbc hl,de
+        call mp_shift_hl
+        ld de,MAP_CX
+        add hl,de
+        ld (mp_px),hl
+        pop hl
+        ld de,(mp_oy)
+        or a
+        sbc hl,de
+        call mp_shift_hl
+        ld de,MAP_CY
+        add hl,de
+        ld (mp_py),hl
+        ; remember sub position
+        ld a,(mp_size)
+        cp 3
+        jr nz,.ns
+        ld a,(mp_col)
+        cp C_BLACK
+        jr nz,.ns
+        ld hl,(mp_px)
+        ld (mp_subpx),hl
+        ld hl,(mp_py)
+        ld (mp_subpy),hl
+.ns:    ; clip: x 226..316, y 2..92
+        ld hl,(mp_px)
+        ld de,226
+        or a
+        sbc hl,de
+        ret c
+        ld de,316-226
+        or a
+        sbc hl,de
+        ret nc
+        ld hl,(mp_py)
+        ld a,h
+        or a
+        ret nz
+        ld a,l
+        cp 2
+        ret c
+        cp 93
+        ret nc
+        ; draw size x size box centred
+        ld a,(mp_size)
+        srl a
+        ld c,a
+        ld a,l
+        sub c
+        ld b,a
+        ld hl,(mp_px)
+        ld e,c
+        ld d,0
+        or a
+        sbc hl,de
+        ex de,hl
+        ld a,(mp_size)
+        ld c,a
+        call mp_record
+        ld l,a
+        ld h,0
+        add hl,de
+        ld a,(mp_col)
+        jp fill_box
+
+; remember mark B=y, DE=x0, C=size for erasing (keeps A, regs)
+mp_record:
+        push af
+        push hl
+        ld a,(mp_cnt)
+        cp MP_MAX
+        jr nc,.x
+        inc a
+        ld (mp_cnt),a
+        dec a
+        add a,a
+        add a,a
+        ld l,a
+        ld h,0
+        push de
+        ld de,mp_list
+        add hl,de
+        pop de
+        ld (hl),b
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),c
+.x:     pop hl
+        pop af
+        ret
+mp_shift_hl: ld a,(mp_shift)
+        ld b,a
+.s:     sra h
+        rr l
+        djnz .s
+        ret
+
+; DE = x, B = y (clipped)
+map_pset:
+        ld (mp_col),a
+        push de
+        ld hl,225
+        or a
+        sbc hl,de
+        pop de
+        ret nc
+        push de
+        ld hl,316
+        or a
+        sbc hl,de
+        pop de
+        ret c
+        ld a,b
+        cp 2
+        ret c
+        cp 93
+        ret nc
+        ld c,1
+        call mp_record
+        ld a,(mp_col)
+        jp pset
+
+; ---------------------------------------------------------------------
+status_bar:
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        xor a
+        ld (txt_bg),a
+        ld a,2
+        ld (txt_fg),a
+        ld c,0
+        call at_status
+        call .down
+        ld de,s_name
+        call pstr
+        ld a,1
+        ld (txt_fg),a
+        ld c,9
+        call at_status
+        call .down
+        ld de,s_daypre
+        call pstr
+        ld a,(clk_day)
+        inc a
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum
+        ld de,s_day
+        call pstr
+        ld c,17
+        call at_status
+        call .down
+        ld a,(clk_hour)
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum0
+        ld a,':'
+        call pchar
+        ld a,(clk_min)
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum0
+        ld c,23
+        call at_status
+        call .down
+        ld de,s_sunk
+        call pstr
+        ld a,3
+        ld (txt_fg),a
+        ld hl,(score_t)
+        ld de,100
+        call mul_hl_de
+        ld b,5
+        jp pnum
+.down:  ld hl,(txt_ptr)
+        ld de,ROWB
+        add hl,de
+        ld (txt_ptr),hl
+        ret
+
+; ---------------------------------------------------------------------
+; DE = message, A = colour (1 yellow, 2 red, 3 cyan)
+post_msg:
+        ld (pm_col),a
+        push de
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN+(NICK_MSG&0x3FFF)
+        ld de,WIN+(NICK_MSG&0x3FFF)+1
+        ld bc,10*ROWB-1
+        ld (hl),0
+        ldir
+        ld c,0
+        call at_msg
+        ld hl,(txt_ptr)
+        ld de,ROWB
+        add hl,de
+        ld (txt_ptr),hl
+        ld a,(pm_col)
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        pop de
+        call pstr
+        ld hl,300
+        ld (msg_timer),hl
+        ret
+
+msg_tick:
+        ld hl,(msg_timer)
+        ld a,h
+        or l
+        ret z
+        ld de,16
+        or a
+        sbc hl,de
+        jr nc,.s
+        ld hl,0
+.s:     ld (msg_timer),hl
+        ld a,h
+        or l
+        ret nz
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN+(NICK_MSG&0x3FFF)
+        ld de,WIN+(NICK_MSG&0x3FFF)+1
+        ld bc,10*ROWB-1
+        ld (hl),0
+        ldir
+        ret
+
+; ---------------------------------------------------------------------
+engine_sound:
+        ld a,(sub_spd+1)
+        bit 7,a
+        jr z,.p
+        neg
+.p:     ld b,a                  ; kn
+        ld a,(engine)
+        or a
+        jr z,.el
+        ; diesel: loud low rumble
+        ld a,b
+        add a,a
+        add a,14
+        ld (engine_vol),a
+        ld a,b
+        add a,a
+        add a,a
+        ld c,a
+        ld a,220
+        sub c
+        ld l,a
+        ld h,0
+        ld (engine_frq),hl
+        ret
+.el:    ld a,b
+        add a,a
+        ld (engine_vol),a
+        ld a,b
+        add a,a
+        add a,a
+        ld c,a
+        ld a,90
+        sub c
+        ld l,a
+        ld h,0
+        ld (engine_frq),hl
+        ret
+
+db_px:      dw 0
+db_y:       db 0
+pm_col:     db 0
+mp_shift:   db 0
+mp_ox:      dw 0
+mp_oy:      dw 0
+mp_px:      dw 0
+mp_py:      dw 0
+mp_col:     db 0
+mp_size:    db 0
+mp_len:     dw 0
+mp_tx:      dw 0
+mp_subpx:   dw 0
+mp_subpy:   dw 0
+MP_MAX      equ 24
+mp_cnt:     db 0
+map_frame:  db 0
+mp_list:    ds MP_MAX*4

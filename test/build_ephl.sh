@@ -1,0 +1,1 @@
+cd /tmp/tools/ep128emu && g++ $(cat /tmp/harness/flags) -o /tmp/harness/ephl /tmp/harness/ephl.cpp -L. -lep128 -lep128emu -lresid -lepcompress $(fltk-config --ldflags) $(pkg-config --libs sndfile portaudio-2.0 lua5.3) -lpthread

@@ -1,0 +1,8 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 200
+shot t1.ppm
+regs
+pages
+wait 150
+shot t2.ppm

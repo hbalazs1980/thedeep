@@ -1,0 +1,783 @@
+; =====================================================================
+;  player input and submarine physics
+; =====================================================================
+
+; telegraph speeds (kn 8.8): back, stop, slow, half, full
+tel_elec:   dw -0x200, 0, 0x300, 0x580, 0x800
+tel_dies:   dw -0x300, 0, 0x600, 0xB00, 0x1100
+bat_drain:  db 6, 1, 3, 7, 14
+fuel_drain: db 2, 1, 1, 2, 4
+
+; ---------------------------------------------------------------------
+bl_flood:   db 0
+bl_blow:    db 0
+sp_down:    db 1
+sp_used:    db 1
+; call when (re)entering the game loop: a SPACE still held does not fire
+input_reset:
+        ld a,1
+        ld (sp_down),a
+        ld (sp_used),a
+        ret
+handle_input:
+        ; --- held keys ---
+        ; rudder
+        xor a
+        ld (rudder),a
+        KEYTEST K_LEFT
+        jr z,.nl
+        ld a,-2
+        ld (rudder),a
+.nl:    KEYTEST K_RIGHT
+        jr z,.nr
+        ld a,2
+        ld (rudder),a
+.nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
+        xor a
+        ld (planes),a
+        ld (bl_flood),a
+        ld (bl_blow),a
+        KEYTEST K_SPACE
+        jr z,.pl
+        KEYTEST K_UP
+        jr z,.cu
+        ld a,1
+        ld (bl_blow),a
+        ld (sp_used),a
+.cu:    KEYTEST K_DOWN
+        jr z,.nd
+        ld a,1
+        ld (bl_flood),a
+        ld (sp_used),a
+        jr .nd
+.pl:    KEYTEST K_UP
+        jr z,.nu
+        ld a,-2
+        ld (planes),a
+.nu:    KEYTEST K_DOWN
+        jr z,.nd
+        ld a,2
+        ld (planes),a
+.nd:    ; ballast flood
+        KEYTEST K_W
+        jr nz,.fl
+        ld a,(bl_flood)
+        or a
+        jr z,.nw
+.fl:
+        ld a,(ballast)
+        cp 254
+        jr nc,.nw
+        add a,2
+        ld (ballast),a
+.nw:    ; blow
+        KEYTEST K_S
+        jr nz,.bw
+        ld a,(bl_blow)
+        or a
+        jr z,.ns
+.bw:
+        ld a,(air)
+        or a
+        jr nz,.blow
+        ld a,(warn_flags)
+        bit 2,a
+        jr nz,.ns
+        set 2,a
+        ld (warn_flags),a
+        ld de,m_airlow
+        ld a,3
+        call post_msg
+        jr .ns
+.blow:  ld a,(ballast)
+        cp 3
+        jr c,.ns
+        sub 3
+        ld (ballast),a
+        ld a,(frame_cnt)
+        and 3
+        jr nz,.ns
+        ld hl,air
+        dec (hl)
+.ns:    ; periscope rotation
+        ld a,(zoom)
+        or a
+        ld de,160
+        jr z,.zr
+        ld de,40
+.zr:    KEYTEST K_Z
+        jr z,.nzk
+        ld hl,(peri_rel)
+        or a
+        sbc hl,de
+        ld (peri_rel),hl
+.nzk:   KEYTEST K_X
+        jr z,.nxk
+        ld hl,(peri_rel)
+        add hl,de
+        ld (peri_rel),hl
+.nxk:
+        ; --- edges ---
+        KEYHIT K_Q
+        jr z,.nq
+        ld a,(telegraph)
+        cp 4
+        jr nc,.nq
+        inc a
+        ld (telegraph),a
+        call beep
+.nq:    KEYHIT K_A
+        jr z,.na
+        ld a,(telegraph)
+        or a
+        jr z,.na
+        dec a
+        ld (telegraph),a
+        call beep
+.na:    KEYHIT K_E
+        jr z,.ne
+        ld a,(engine)
+        or a
+        jr nz,.toel
+        ld a,(sub_depth+1)
+        cp 2
+        jr c,.todi
+        ld de,m_nodiesel
+        ld a,3
+        call post_msg
+        jr .ne
+.todi:  ld a,1
+        ld (engine),a
+        call beep
+        jr .ne
+.toel:  xor a
+        ld (engine),a
+        call beep
+.ne:    KEYHIT K_C
+        jr z,.nc
+        ld a,(compressor)
+        xor 1
+        ld (compressor),a
+        call beep
+.nc:    KEYHIT K_P
+        jr z,.np
+        ld a,(peri_up)
+        xor 1
+        ld (peri_up),a
+        call beep
+.np:    KEYHIT K_R
+        jr z,.nrk
+        ld hl,0
+        ld (peri_rel),hl
+.nrk:   KEYHIT K_N
+        jr z,.nn
+        ld a,(zoom)
+        xor 1
+        ld (zoom),a
+.nn:    KEYHIT K_M
+        jr z,.nm
+        ld a,(map_scale)
+        inc a
+        cp 3
+        jr c,.ms
+        xor a
+.ms:    ld (map_scale),a
+        xor a
+        ld (map_frame),a
+.nm:    KEYHIT K_T
+        jr z,.nt
+        ld a,(time_scale)
+        inc a
+        cp 3
+        jr c,.ts
+        xor a
+.ts:    ld (time_scale),a
+.nt:    ; torpedo: on release of SPACE / fire, unless it was used for ballast
+        KEYTEST K_SPACE
+        ld a,0
+        jr z,.su
+        inc a
+.su:    ld hl,sp_down
+        ld b,(hl)               ; previous
+        ld (hl),a
+        cp b
+        jr z,.nsp               ; no change
+        or a
+        jr z,.rel
+        ; pressed now: arm, unless combined with up/down
+        ld a,(bl_flood)
+        ld hl,bl_blow
+        or (hl)
+        ld (sp_used),a
+        jr .nsp
+.rel:   ld a,(sp_used)
+        or a
+        ld a,1
+        ld (sp_used),a
+        call z,fire_torpedo
+.nsp:   KEYHIT K_W
+        jr z,.nwk
+        ld a,(sub_depth+1)
+        cp 2
+        jr nc,.nwk
+        ld a,FX_KLAXON
+        ld b,PAN_C
+        call snd_play
+.nwk:   ret
+
+beep:
+        ld a,FX_BEEP
+        ld b,PAN_C
+        jp snd_play
+
+; ---------------------------------------------------------------------
+; one simulation tick = 1 game second
+sim_tick:
+        call clock_tick
+        call sub_tick
+        call ships_tick
+        ret
+
+clock_tick:
+        ld hl,clk_sec
+        inc (hl)
+        ld a,(hl)
+        cp 60
+        ret c
+        ld (hl),0
+        inc hl
+        inc (hl)
+        ld a,(hl)
+        cp 60
+        jr c,.tod
+        ld (hl),0
+        inc hl
+        inc (hl)
+        ld a,(hl)
+        cp 24
+        jr c,.tod
+        ld (hl),0
+        inc hl
+        inc (hl)
+.tod:
+clock_tod:      ; time-of-day dependent visibility
+        ld a,(clk_hour)
+        add a,a
+        ld b,a
+        ld a,(clk_min)
+        cp 30
+        ld a,b
+        jr c,.h
+        inc a
+.h:     ld (tod_idx),a
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,tbl_visrange
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld (cur_vis),hl
+        ret
+
+; ---------------------------------------------------------------------
+sub_tick:
+        ; --- engine / speed ---
+        ld a,(sub_depth+1)
+        cp 2
+        jr c,.surf
+        ld a,(engine)
+        or a
+        jr z,.surf
+        xor a
+        ld (engine),a
+        ld de,m_nodiesel
+        ld a,3
+        call post_msg
+.surf:  ld a,(telegraph)
+        add a,a
+        ld l,a
+        ld h,0
+        ld a,(engine)
+        or a
+        ld de,tel_elec
+        jr z,.te
+        ld de,tel_dies
+.te:    add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ; no power -> 0
+        ld a,(engine)
+        or a
+        jr nz,.cdf
+        ld a,(battery+1)
+        or a
+        jr nz,.pw
+        ld hl,0
+        jr .pw
+.cdf:   ld de,(fuel)
+        ld a,d
+        or e
+        jr nz,.pw
+        ld hl,0
+.pw:    ; damage limits speed: >60% -> half
+        ld a,(damage)
+        cp 60
+        jr c,.dl
+        sra h
+        rr l
+.dl:    ; approach
+        ld de,(sub_spd)
+        or a
+        sbc hl,de               ; diff
+        jr z,.spok
+        bit 7,h
+        jr nz,.sdec
+        ld bc,0x30
+        or a
+        sbc hl,bc
+        jr nc,.sinc
+        add hl,bc
+        add hl,de
+        jr .sset
+.sinc:  ex de,hl
+        add hl,bc
+        jr .sset
+.sdec:  ld bc,0x30
+        add hl,bc
+        bit 7,h
+        jr nz,.sdec2
+        or a
+        sbc hl,bc
+        add hl,de
+        jr .sset
+.sdec2: ex de,hl
+        or a
+        sbc hl,bc
+.sset:  ld (sub_spd),hl
+.spok:
+        ; --- turning: dh = rudder * |spd|/8 ---
+        ld hl,(sub_spd)
+        call abs_hl
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        ld a,(rudder)
+        or a
+        jr z,.noturn
+        ex de,hl
+        ld hl,(sub_head)
+        bit 7,a
+        jr nz,.tl
+        add hl,de
+        add hl,de
+        jr .ts
+.tl:    or a
+        sbc hl,de
+        sbc hl,de
+.ts:    ld (sub_head),hl
+.noturn:
+        ; --- move ---
+        ld hl,(sub_spd)
+        ld a,(sub_head+1)
+        bit 7,h
+        jr z,.fw
+        call neg_hl
+        add a,128
+.fw:    push af
+        ld a,132
+        call mulfrac
+        pop af
+        ld ix,sub_obj
+        call move_obj
+        ; clamp to map
+        ld hl,(sub_x)
+        call clamp_map
+        ld (sub_x),hl
+        ld hl,(sub_y)
+        call clamp_map
+        ld (sub_y),hl
+        ; --- depth ---
+        ; target vz = (ballast-128)*2 + planes*|spd|/16
+        ld a,(ballast)
+        sub 128
+        ld l,a
+        rla
+        sbc a,a
+        ld h,a
+        add hl,hl
+        push hl
+        ld hl,(sub_spd)
+        call abs_hl
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        srl h
+        rr l
+        ld a,(planes)
+        or a
+        jr z,.p0
+        bit 7,a
+        jr nz,.pneg
+        add hl,hl
+        jr .padd
+.pneg:  add hl,hl
+        call neg_hl
+        jr .padd
+.p0:    ld hl,0
+.padd:  pop de
+        add hl,de               ; target vz
+        ; at the surface the sub cannot rise
+        ; vz += (target - vz)/8
+        ld de,(sub_vz)
+        or a
+        sbc hl,de
+        sra h
+        rr l
+        sra h
+        rr l
+        sra h
+        rr l
+        add hl,de
+        ld (sub_vz),hl
+        ; depth += vz  (depth unsigned 8.8, vz signed)
+        ld de,(sub_depth)
+        bit 7,h
+        add hl,de
+        jr z,.vpos
+        jr c,.dpos              ; negative vz, no underflow
+        jr .surf0
+.vpos:  jr nc,.dpos
+        ld hl,0xFFFF            ; overflow -> seabed clamp below
+        jr .dpos
+.surf0: ; surfaced
+        ld hl,0
+        ld (sub_vz),hl
+        ld a,(sub_depth+1)
+        or a
+        jr z,.dset
+        push hl
+        ld de,m_surface
+        ld a,1
+        call post_msg
+        pop hl
+        jr .dset
+.dpos:  ld a,h
+        cp 250
+        jr c,.dset
+        ; seabed
+        ld a,(sub_vz+1)
+        or a
+        jr z,.soft
+        ld a,5
+        call add_damage
+        ld de,m_seabed
+        ld a,2
+        call post_msg
+.soft:  ld hl,0
+        ld (sub_vz),hl
+        ld hl,250*256
+.dset:  ld (sub_depth),hl
+        ; --- resources ---
+        call resources
+        call crush_check
+        call tubes_tick
+        call dock_check
+        ret
+
+; HL -> clamped to 300..32400
+clamp_map:
+        bit 7,h
+        jr nz,.lo
+        ld de,300
+        or a
+        sbc hl,de
+        jr c,.lo
+        add hl,de
+        ld de,32400
+        or a
+        sbc hl,de
+        jr nc,.hi
+        add hl,de
+        ret
+.lo:    ld hl,300
+        ret
+.hi:    ld hl,32400
+        ret
+
+resources:
+        ld a,(sub_depth+1)
+        cp 2
+        jr nc,.under
+        ; surface: fresh air
+        ld hl,(oxygen)
+        ld de,300
+        add hl,de
+        jr nc,.ox
+        ld hl,0xFFFF
+.ox:    ld (oxygen),hl
+        ld a,(warn_flags)
+        and 0xF7
+        ld (warn_flags),a
+        ; compressor
+        ld a,(compressor)
+        or a
+        jr z,.eng
+        ld a,(clk_sec)
+        and 1
+        jr nz,.eng
+        ld a,(air)
+        cp 255
+        jr z,.eng
+        inc a
+        ld (air),a
+        ld a,(warn_flags)
+        and 0xFB
+        ld (warn_flags),a
+        jr .eng
+.under: ld hl,(oxygen)
+        ld a,h
+        or l
+        jr z,.dead
+        dec hl
+        ld (oxygen),hl
+        ld de,7000
+        or a
+        sbc hl,de
+        jr nc,.eng
+        ld a,(warn_flags)
+        bit 3,a
+        jr nz,.eng
+        set 3,a
+        ld (warn_flags),a
+        ld de,m_oxylow
+        ld a,2
+        call post_msg
+        jr .eng
+.dead:  ld a,2
+        ld (game_over),a
+        ret
+.eng:   ld a,(engine)
+        or a
+        jr nz,.diesel
+        ; electric drain
+        ld a,(telegraph)
+        ld e,a
+        ld d,0
+        ld hl,bat_drain
+        add hl,de
+        ld e,(hl)
+        ld hl,(battery)
+        or a
+        sbc hl,de
+        jr nc,.bs
+        ld hl,0
+        ld a,(warn_flags)
+        bit 0,a
+        jr nz,.bs
+        set 0,a
+        ld (warn_flags),a
+        push hl
+        ld de,m_battlow
+        ld a,3
+        call post_msg
+        pop hl
+.bs:    ld (battery),hl
+        ret
+.diesel:
+        ld a,(telegraph)
+        ld e,a
+        ld d,0
+        ld hl,fuel_drain
+        add hl,de
+        ld e,(hl)
+        ld hl,(fuel)
+        or a
+        sbc hl,de
+        jr nc,.fs
+        ld hl,0
+        push hl
+        ld de,m_fuel
+        ld a,3
+        call post_msg
+        pop hl
+.fs:    ld (fuel),hl
+        ld a,h
+        or l
+        ret z
+        ; charge battery
+        ld hl,(battery)
+        ld de,40
+        add hl,de
+        jr nc,.bc
+        ld hl,0xFFFF
+.bc:    ld (battery),hl
+        ld a,(warn_flags)
+        and 0xFE
+        ld (warn_flags),a
+        ret
+
+crush_check:
+        ; leak: damage > 50 -> slowly floods
+        ld a,(damage)
+        cp 50
+        jr c,.nl
+        ld a,(clk_sec)
+        and 3
+        jr nz,.nl
+        ld a,(ballast)
+        cp 255
+        jr z,.nl
+        inc a
+        ld (ballast),a
+.nl:    ld a,(sub_depth+1)
+        cp 200
+        ret c
+        ld a,(clk_sec)
+        and 3
+        ret nz
+        ld a,(sub_depth+1)
+        sub 200
+        srl a
+        srl a
+        srl a
+        srl a
+        inc a
+        call add_damage
+        ld a,(creak_t)
+        or a
+        jr z,.cr
+        dec a
+        ld (creak_t),a
+        ret
+.cr:    ld a,4
+        ld (creak_t),a
+        ld a,FX_CREAK
+        ld b,PAN_C
+        call snd_play
+        ld de,m_crush
+        ld a,2
+        jp post_msg
+
+tubes_tick:
+        ld hl,tubes
+        ld b,4
+.lp:    ld a,(hl)
+        or a
+        jr z,.nx
+        cp 255
+        jr z,.nx
+        dec a
+        jr nz,.st
+        ld a,255
+        ld (hl),a
+        push hl
+        push bc
+        ld de,m_reload
+        ld a,1
+        call post_msg
+        pop bc
+        pop hl
+        jr .nx
+.st:    ld (hl),a
+.nx:    inc hl
+        djnz .lp
+        ret
+
+dock_check:
+        ld a,(sub_depth+1)
+        or a
+        jp nz,.no
+        ld hl,(sub_spd)
+        call abs_hl
+        ld a,h
+        or a
+        jp nz,.no
+        ld hl,(sub_x)
+        ld de,PORT_X
+        or a
+        sbc hl,de
+        push hl
+        ld hl,(sub_y)
+        ld de,PORT_Y
+        or a
+        sbc hl,de
+        pop de
+        call approx_dist
+        ld de,900
+        or a
+        sbc hl,de
+        jp nc,.no
+        ; docked: resupply
+        ld a,(docked)
+        or a
+        jr nz,.sup
+        ld a,1
+        ld (docked),a
+        ld de,m_dock
+        ld a,1
+        call post_msg
+.sup:   ld hl,(fuel)
+        ld de,500
+        add hl,de
+        jr nc,.f
+        ld hl,0xFFFF
+.f:     ld (fuel),hl
+        ld hl,(battery)
+        ld de,500
+        add hl,de
+        jr nc,.b
+        ld hl,0xFFFF
+.b:     ld (battery),hl
+        ld a,(air)
+        add a,4
+        jr nc,.a
+        ld a,255
+.a:     ld (air),a
+        ld a,(damage)
+        or a
+        jr z,.d
+        ld a,(clk_sec)
+        and 3
+        jr nz,.d
+        ld hl,damage
+        dec (hl)
+.d:     ld a,8
+        ld (reserve),a
+        ld hl,tubes
+        ld b,4
+.t:     ld (hl),255
+        inc hl
+        djnz .t
+        ; finished?
+        ld a,(docked)
+        cp 2
+        ret z
+        ld a,(fuel+1)
+        cp 255
+        ret nz
+        ld a,(battery+1)
+        cp 255
+        ret nz
+        ld a,(damage)
+        or a
+        ret nz
+        ld a,2
+        ld (docked),a
+        ld de,m_docked
+        ld a,1
+        jp post_msg
+.no:    xor a
+        ld (docked),a
+        ret
+

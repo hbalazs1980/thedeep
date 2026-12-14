@@ -1,0 +1,332 @@
+; =====================================================================
+;  THE DEEP - tengeralattjáró-szimulátor Enterprise 128-ra
+;  Z80 assembly, sjasmplus.  Loads as an EXOS type-5 (.COM) program.
+; =====================================================================
+        DEVICE NOSLOT64K
+
+; ---- memory / hardware -------------------------------------------------
+        IFNDEF SAVE_NAME
+            DEFINE SAVE_NAME "THEDEEP.SAV"
+        ENDIF
+SEG_VA      equ 0xFC        ; view buffer A + status + msg + LPT
+SEG_PN      equ 0xFD        ; panel bitmap
+SEG_VB      equ 0xFE        ; view buffer B
+
+NICK_VA     equ 0x0000
+NICK_VB     equ 0x8000
+NICK_STAT   equ 0x2800
+NICK_MSG    equ 0x2C00
+NICK_LPT    equ 0x3000
+NICK_LPTB   equ 0xB000        ; second LPT (buffer B shown), in SEG_VB
+        ASSERT low (NICK_LPT>>4) == low (NICK_LPTB>>4)
+NICK_PANEL  equ 0x4000
+
+WIN         equ 0xC000      ; page 3 window
+VIEW_H      equ 128
+HORIZON     equ 56
+ROWB        equ 80
+
+        MACRO MAPSEG seg
+            ld a,seg
+            ld (cur_p3),a
+            out (0xB3),a
+        ENDM
+
+        ORG 0x00F0
+        db 0,5
+        dw prog_end-0x0100
+        ds 12,0
+
+; =====================================================================
+start:
+        ld sp,stack_top
+        ; keep EXOS' interrupt entry for later (save / load)
+        ld hl,0x0038
+        ld de,exos_irq
+        ld bc,3
+        ldir
+        call alloc_segments
+        di
+        ld a,0xC3
+        ld (0x0038),a
+        ld hl,isr
+        ld (0x0039),hl
+        im 1
+        call snd_init
+        call video_init
+        ld a,0x30               ; video interrupt only
+        out (0xB4),a
+        ei
+        call rnd_seed
+        jp title_screen
+
+; =====================================================================
+;  interrupt: once per frame (VINT in LPT)
+; =====================================================================
+isr:
+        ld (isr_sp),sp
+        ld sp,isr_stack_top
+        push af
+        push bc
+        push de
+        push hl
+        push ix
+        ld a,0x30
+        out (0xB4),a
+        ld hl,frame_cnt
+        inc (hl)
+        ; video segment FC for LPT work
+        ld a,SEG_VA
+        out (0xB3),a
+        ld a,(swap_req)
+        or a
+        call nz,isr_swap
+        ld a,(pal_req)
+        or a
+        call nz,isr_palette
+        ld a,(cur_p3)
+        out (0xB3),a
+        call kbd_scan
+        call snd_frame
+        pop ix
+        pop hl
+        pop de
+        pop bc
+        pop af
+        ld sp,(isr_sp)
+        ei
+        reti
+
+; write LD1 of all view entries for the buffer that was just drawn
+isr_swap:
+        xor a
+        ld (swap_req),a
+        ld a,(back_buf)         ; buffer just drawn -> show it
+        xor 1
+        ld (back_buf),a
+        ; back_buf 1 = A shown
+        ld a,0xC0|(NICK_LPT>>12)
+        jr nz,.a
+        ld a,0xC0|(NICK_LPTB>>12)
+.a:     out (0x83),a            ; new LPT base, taken at the next frame reload
+        ret
+
+; copy view palettes (colour 0..3 of each 4-line band) from pal_buf to LPT
+isr_palette:
+        xor a
+        ld (pal_req),a
+        ld de,WIN+(LPT_E_VIEW&0x3FFF)+8
+        call .one
+        ld a,SEG_VB
+        out (0xB3),a
+        ld de,WIN+(LPT_E_VIEW&0x3FFF)+8
+        call .one
+        ; panel / status flash colour (border)
+        ld a,(border_col)
+        out (0x81),a
+        ret
+.one:   ld hl,pal_buf
+        ld a,NB_VIEW
+.lp:    ex af,af'
+        REPT 4
+        push hl
+        ldi
+        ldi
+        ldi
+        ldi
+        pop hl
+        ex de,hl
+        ld bc,12
+        add hl,bc
+        ex de,hl
+        ENDR
+        ld bc,4
+        add hl,bc
+        ex af,af'
+        dec a
+        jr nz,.lp
+        ret
+
+; =====================================================================
+;  keyboard
+; =====================================================================
+kbd_scan:
+        ld hl,kbd
+        ld b,10
+        ld c,0
+.lp:    ld a,c
+        out (0xB5),a
+        in a,(0xB5)
+        ld (hl),a
+        inc hl
+        inc c
+        djnz .lp
+        ; external joysticks (CONTROL 1: rows 0-4, CONTROL 2: rows 5-9, port B6 bit 0)
+        ; merged into the internal joystick / cursor keys (row 7) and SPACE (row 8)
+        ld hl,joy_map
+        ld c,0
+.jl:    ld a,c
+        out (0xB5),a
+        in a,(0xB6)
+        rrca
+        jr c,.jn                ; 1 = not pressed
+        ld e,(hl)
+        ld d,0
+        inc hl
+        ld a,(hl)
+        dec hl
+        push hl
+        ld hl,kbd
+        add hl,de
+        and (hl)
+        ld (hl),a
+        pop hl
+.jn:    inc hl
+        inc hl
+        inc c
+        ld a,c
+        cp 10
+        jr c,.jl
+        ret
+; per row: kbd index, AND mask  (fire, up, down, left, right)
+joy_map:
+        db 8,0xBF, 7,0xF7, 7,0xFD, 7,0xDF, 7,0xFB
+        db 8,0xBF, 7,0xF7, 7,0xFD, 7,0xDF, 7,0xFB
+
+; key codes: (row<<3)|bit  ->  test with KEY macro
+        MACRO KEYTEST code      ; Z = pressed? -> returns NZ if pressed
+            ld a,(kbd+(code>>3))
+            cpl
+            and 1<<(code&7)
+        ENDM
+
+K_N     equ 0x00
+K_B     equ 0x02
+K_C     equ 0x03
+K_V     equ 0x04
+K_X     equ 0x05
+K_Z     equ 0x06
+K_LSH   equ 0x07
+K_H     equ 0x08
+K_D     equ 0x0B
+K_S     equ 0x0D
+K_A     equ 0x0E
+K_Q     equ 0x11
+K_R     equ 0x13
+K_T     equ 0x14
+K_E     equ 0x15
+K_W     equ 0x16
+K_ESC   equ 0x1F
+K_STOP  equ 0x38
+K_DOWN  equ 0x39
+K_RIGHT equ 0x3A
+K_UP    equ 0x3B
+K_LEFT  equ 0x3D
+K_ENTER equ 0x3E
+K_M     equ 0x40
+K_L     equ 0x34
+K_SPACE equ 0x46
+K_P     equ 0x4C
+K_F1    equ 0x27
+
+; edge detection: call once per frame; kpress = newly pressed bits
+kbd_edges:
+        ld hl,kbd
+        ld de,kbd_prev
+        ld ix,kpress
+        ld b,10
+.lp:    ld a,(de)               ; prev (1 = up)
+        ld c,(hl)               ; cur
+        cpl                     ; prev down
+        or c                    ; down before or up now -> 1
+        cpl                     ; 1 = up before AND down now
+        ld (ix+0),a
+        ld a,c
+        ld (de),a
+        inc hl
+        inc de
+        inc ix
+        djnz .lp
+        ret
+
+        MACRO KEYHIT code       ; NZ if newly pressed this frame
+            ld a,(kpress+(code>>3))
+            and 1<<(code&7)
+        ENDM
+
+any_key:        ; NZ if any key down
+        ld hl,kbd
+        ld b,10
+        ld a,0xFF
+.lp:    and (hl)
+        inc hl
+        djnz .lp
+        cpl
+        or a
+        ret
+
+wait_frame:
+        ld a,(frame_cnt)
+        ld b,a
+.w:     halt
+        ld a,(frame_cnt)
+        cp b
+        jr z,.w
+        ret
+
+; =====================================================================
+;  random
+; =====================================================================
+rnd_seed:
+        ld a,r
+        ld (rnd_state),a
+        ret
+; A = random byte (16-bit xorshift)
+rnd:
+        push hl
+        ld hl,(rnd_state)
+        ld a,h
+        rra
+        ld a,l
+        rra
+        xor h
+        ld h,a
+        ld a,l
+        rra
+        ld a,h
+        rra
+        xor l
+        ld l,a
+        xor h
+        ld h,a
+        ld (rnd_state),hl
+        pop hl
+        ret
+
+        INCLUDE "video.asm"
+        INCLUDE "text.asm"
+        INCLUDE "math.asm"
+        INCLUDE "sound.asm"
+        INCLUDE "view.asm"
+        INCLUDE "panel.asm"
+        INCLUDE "sim.asm"
+        INCLUDE "ships.asm"
+        INCLUDE "game.asm"
+
+; =====================================================================
+;  data
+; =====================================================================
+        INCLUDE "gen/tables.inc"
+        INCLUDE "gen/font.inc"
+        INCLUDE "gen/strings.inc"
+        INCLUDE "gen/palettes.inc"
+        INCLUDE "gen/lpt.inc"
+        INCLUDE "gen/ships.inc"
+        INCLUDE "gen/vis.inc"
+        INCLUDE "gen/panelgfx.inc"
+
+        INCLUDE "vars.asm"
+
+prog_end:
+        ASSERT prog_end <= 0x8000
+        SAVEBIN "../build/thedeep.com",0x00F0,prog_end-0x00F0

@@ -1,0 +1,264 @@
+; =====================================================================
+;  Dave sound: 3 effect voices + engine rumble, stereo panning
+;  voice 0 -> tone ch0, voice 1 -> tone ch1, voice 2 -> noise (clocked by ch2)
+; =====================================================================
+FX_PING     equ 0
+FX_TORP     equ 1
+FX_BOOM     equ 2
+FX_KLAXON   equ 3
+FX_BEEP     equ 4
+FX_DCHG     equ 5
+FX_CREAK    equ 6
+FX_SPLASH   equ 7
+FX_FAR      equ 8
+
+PAN_C       equ 0
+PAN_L       equ 1
+PAN_R       equ 2
+
+; voice struct
+V_PTR   equ 0   ; 2
+V_LEFT  equ 2   ; frames left in step
+V_FRQ   equ 3   ; 2
+V_VOL   equ 5
+V_DEC   equ 6
+V_SLD   equ 7   ; signed slide
+V_PAN   equ 8
+V_SIZE  equ 9
+
+snd_init:
+        xor a
+        ld b,8
+        ld c,0xA8
+.v:     out (c),a
+        inc c
+        djnz .v
+        ld a,0x03               ; noise clocked by ch2, 17-bit
+        out (0xA6),a
+        xor a
+        out (0xA7),a
+        ld hl,voices
+        ld b,V_SIZE*3
+.c:     ld (hl),a
+        inc hl
+        djnz .c
+        ld (engine_vol),a
+        ld hl,300
+        ld (engine_frq),hl
+        ret
+
+; A = effect, B = pan
+snd_play:
+        push hl
+        push de
+        push ix
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl               ; *4
+        ld de,fx_table
+        add hl,de
+        ld a,(hl)               ; voice
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)               ; script
+        ld ix,voices
+        or a
+        jr z,.v
+        push de
+        ld de,V_SIZE
+.vl:    add ix,de
+        dec a
+        jr nz,.vl
+        pop de
+.v:     di
+        ld (ix+V_PTR),e
+        ld (ix+V_PTR+1),d
+        ld (ix+V_LEFT),0
+        ld (ix+V_PAN),b
+        ld (ix+V_VOL),0
+        ei
+        pop ix
+        pop de
+        pop hl
+        ret
+
+; called from ISR each frame
+snd_frame:
+        ld ix,voices
+        ld c,0                  ; voice index
+.vl:    push bc
+        call snd_voice
+        pop bc
+        ld de,V_SIZE
+        add ix,de
+        inc c
+        ld a,c
+        cp 3
+        jr c,.vl
+        ret
+
+; IX = voice, C = index
+snd_voice:
+        ld a,(ix+V_PTR)
+        or (ix+V_PTR+1)
+        jr nz,.act
+        ; idle
+        ld a,c
+        cp 2
+        jr nz,.mute
+        ; noise idle -> engine
+        ld hl,(engine_frq)
+        ld a,(engine_vol)
+        ld b,PAN_C
+        jr .out
+.mute:  xor a
+        ld hl,0
+        ld b,PAN_C
+        jr .out
+.act:   ld a,(ix+V_LEFT)
+        or a
+        jr nz,.run
+        ; load next step
+        ld l,(ix+V_PTR)
+        ld h,(ix+V_PTR+1)
+        ld a,(hl)
+        or a
+        jr nz,.step
+        ld (ix+V_PTR),0
+        ld (ix+V_PTR+1),0
+        jr snd_voice
+.step:  ld (ix+V_LEFT),a
+        inc hl
+        ld a,(hl)
+        ld (ix+V_FRQ),a
+        inc hl
+        ld a,(hl)
+        ld (ix+V_FRQ+1),a
+        inc hl
+        ld a,(hl)
+        ld (ix+V_VOL),a
+        inc hl
+        ld a,(hl)
+        ld (ix+V_DEC),a
+        inc hl
+        ld a,(hl)
+        ld (ix+V_SLD),a
+        inc hl
+        ld (ix+V_PTR),l
+        ld (ix+V_PTR+1),h
+        jr .emit
+.run:   ; envelope
+        ld a,(ix+V_VOL)
+        sub (ix+V_DEC)
+        jr nc,.vok
+        xor a
+.vok:   ld (ix+V_VOL),a
+        ld a,(ix+V_SLD)
+        ld e,a
+        rla
+        sbc a,a
+        ld d,a
+        ld l,(ix+V_FRQ)
+        ld h,(ix+V_FRQ+1)
+        add hl,de
+        ld (ix+V_FRQ),l
+        ld (ix+V_FRQ+1),h
+.emit:  dec (ix+V_LEFT)
+        ld l,(ix+V_FRQ)
+        ld h,(ix+V_FRQ+1)
+        ld a,(ix+V_VOL)
+        ld b,(ix+V_PAN)
+.out:   ; HL = freq code, A = volume, B = pan, C = voice
+        ld e,a                  ; left
+        ld d,a                  ; right
+        ld a,b
+        cp PAN_L
+        jr nz,.nl
+        srl d
+        srl d
+        jr .pv
+.nl:    cp PAN_R
+        jr nz,.pv
+        srl e
+        srl e
+.pv:    ld a,c
+        cp 2
+        jr z,.noise
+        ; tone channel c: freq at A0+2c
+        add a,a
+        add a,0xA0
+        ld b,c
+        ld c,a
+        out (c),l
+        inc c
+        ld a,h
+        and 0x0F
+        out (c),a
+        ld a,b
+        add a,0xA8
+        ld c,a
+        out (c),e
+        add a,4
+        ld c,a
+        out (c),d
+        ret
+.noise: ld a,l
+        out (0xA4),a
+        ld a,h
+        and 0x0F
+        out (0xA5),a
+        ld a,e
+        out (0xAB),a
+        ld a,d
+        out (0xAF),a
+        xor a
+        out (0xAA),a            ; ch2 itself silent
+        out (0xAE),a
+        ret
+
+; effect table: voice, script, pad
+fx_table:
+        db 0 : dw sc_ping : db 0
+        db 2 : dw sc_torp : db 0
+        db 2 : dw sc_boom : db 0
+        db 1 : dw sc_klaxon : db 0
+        db 1 : dw sc_beep : db 0
+        db 2 : dw sc_dchg : db 0
+        db 1 : dw sc_creak : db 0
+        db 2 : dw sc_splash : db 0
+        db 2 : dw sc_far : db 0
+
+; step: frames, freq(2), vol, decay, slide
+sc_ping:    db 3 : dw 104 : db 44,0,0
+            db 30 : dw 104 : db 44,1,0
+            db 20 : dw 104 : db 0,0,0
+            db 20 : dw 104 : db 10,0,0
+            db 0
+sc_torp:    db 8 : dw 30 : db 50,0,0
+            db 40 : dw 40 : db 40,1,0
+            db 0
+sc_boom:    db 6 : dw 120 : db 63,0,0
+            db 60 : dw 250 : db 63,1,6
+            db 0
+sc_klaxon:  db 10 : dw 300 : db 40,0,0
+            db 10 : dw 380 : db 40,0,0
+            db 10 : dw 300 : db 40,0,0
+            db 10 : dw 380 : db 40,0,0
+            db 10 : dw 300 : db 40,0,0
+            db 10 : dw 380 : db 40,4,0
+            db 0
+sc_beep:    db 6 : dw 90 : db 30,5,0
+            db 0
+sc_dchg:    db 4 : dw 500 : db 63,0,0
+            db 90 : dw 900 : db 63,1,8
+            db 0
+sc_creak:   db 40 : dw 2500 : db 30,0,-20
+            db 30 : dw 1800 : db 30,1,20
+            db 0
+sc_splash:  db 25 : dw 20 : db 40,2,1
+            db 0
+sc_far:     db 4 : dw 400 : db 30,0,0
+            db 60 : dw 700 : db 30,0,6
+            db 0

@@ -1,0 +1,173 @@
+; =====================================================================
+;  variables (inside the loaded image, zero-initialised)
+; =====================================================================
+        ds 256
+stack_top:
+        ds 128
+isr_stack_top:
+
+isr_sp:     dw 0
+vc_sp:      dw 0
+cur_p3:     db 0
+frame_cnt:  db 0
+swap_req:   db 0
+back_buf:   db 0
+pal_req:    db 0
+border_col: db 0
+pal_buf:    ds NB_VIEW*4
+pv_c1:      db 0
+pv_c2:      db 0
+pv_c3:      db 0
+rnd_state:  dw 0x5A3C
+
+kbd:        ds 10,0xFF
+kbd_prev:   ds 10,0xFF
+kpress:     ds 10
+
+hl_col:     db 0
+hl_y:       db 0
+hl_p0:      db 0
+hl_p1:      db 0
+hl_n:       db 0
+hl_ymin:    db 0
+hl_ymax:    db 0
+fb_col:     db 0
+
+txt_ptr:    dw 0
+txt_fg:     db 1
+txt_bg:     db 0
+txt_bgp:    db 0
+num_buf:    ds 6
+big_x:      db 0
+big_y:      db 0
+big_bits:   db 0
+
+at_sx:      db 0
+at_sy:      db 0
+mv_h:       db 0
+mv_d:       dw 0
+
+voices:     ds V_SIZE*3
+engine_vol: db 0
+engine_frq: dw 0
+
+; ---- game state (saved) -----------------------------------------------
+save_magic: db "MLY1"
+GS_START:
+game_over:  db 0
+tick_acc:   db 0
+last_frame: db 0
+time_scale: db 0            ; 0,1,2 -> x1,x4,x8
+paused:     db 0
+
+; clock
+clk_sec:    db 0
+clk_min:    db 0
+clk_hour:   db 0
+clk_day:    db 0
+pal_idx:    db 0xFF         ; current half hour palette shown
+view_mode:  db 0xFF         ; 0 periscope, 1 hydrophone (last rendered)
+uw_level:   db 0xFF
+flash_t:    db 0
+flash_col:  db 0
+dirty:      ds 2            ; rows used per buffer
+need_pal:   db 1
+
+; submarine (same x/y layout as ships: +2..+4 x, +5..+7 y)
+sub_obj:    ds 8
+sub_x       equ sub_obj+3   ; metres (16 bit)
+sub_y       equ sub_obj+6
+sub_head:   dw 0            ; 16-bit heading
+sub_spd:    dw 0            ; kn 8.8 signed
+sub_depth:  dw 0            ; m 8.8
+sub_vz:     dw 0            ; m/s 8.8 signed
+ballast:    db 0            ; 0..255, 128 neutral
+planes:     db 0            ; signed -2..2 (+ = dive)
+rudder:     db 0            ; signed -2..2 (+ = starboard)
+telegraph:  db 0            ; 0..4
+engine:     db 0            ; 0 electric, 1 diesel
+compressor: db 0
+battery:    dw 0
+fuel:       dw 0
+oxygen:     dw 0
+air:        db 0
+damage:     db 0
+tubes:      ds 4            ; 255 ready, 1..n loading, 0 empty
+reserve:    db 0
+peri_up:    db 0
+peri_rel:   dw 0            ; periscope bearing relative to bow (16-bit)
+zoom:       db 0            ; 0 = x1, 1 = x4
+map_scale:  db 0            ; 0,1,2
+view_brg:   dw 0            ; absolute view bearing
+docked:     db 0
+warn_flags: db 0
+score_t:    dw 0            ; hundreds of BRT
+score_n:    db 0
+creak_t:    db 0
+leak_t:     db 0
+fired_t:    db 0            ; >0 after a torpedo launch: escorts alerted
+
+; convoy
+conv_head:  db 0
+conv_spd:   dw 0
+conv_zig:   dw 0
+conv_num:   db 0
+conv_wait:  dw 0
+conv_alert: db 0
+conv_seen:  db 0
+
+; panel
+panel_phase: db 0
+msg_timer:  dw 0
+
+MAX_SHIPS   equ 8
+SH_SIZE     equ 32
+ships:      ds MAX_SHIPS*SH_SIZE
+
+MAX_TORP    equ 4
+TP_SIZE     equ 12
+torps:      ds MAX_TORP*TP_SIZE
+
+MAX_DC      equ 8
+DC_SIZE     equ 8
+dcs:        ds MAX_DC*DC_SIZE
+
+; render lists
+vis_n:      db 0
+vis_list:   ds MAX_SHIPS
+bubbles:    ds 16
+conv_obj:   ds 8
+tod_idx:    db 12
+cs_dir:     db 0
+cs_base:    db 0
+cs_nm:      db 0
+cs_ne:      db 0
+ro_h:       db 0
+ro_al:      dw 0
+ro_ac:      dw 0
+dt_d:       dw 0
+st_t:       dw 0
+dc_hd:      dw 0
+dc_msg_t:   db 0
+tube_ptr:   dw 0
+cur_vis:    dw 11000
+shake:      db 0
+GS_END:
+SAVE_END:
+
+; ship renderer work
+rs_xc:      dw 0
+rs_h:       db 0
+rs_l:       dw 0
+rs_left:    dw 0
+rs_wl:      db 0
+rs_off:     db 0
+rs_mir:     db 0
+rs_rowstep: dw 0
+rs_racc:    dw 0
+rs_dy:      db 0
+rs_spr:     dw 0
+rs_type:    db 0
+rs_sink:    db 0
+rs_maxy:    db 0
+scl_tab:    ds 130

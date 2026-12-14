@@ -1,0 +1,451 @@
+; =====================================================================
+;  video: LPT setup, buffer management, primitives
+; =====================================================================
+
+video_init:
+        ld a,SEG_VA
+        call clear_seg
+        ld a,SEG_PN
+        call clear_seg
+        ld a,SEG_VB
+        call clear_seg
+        ; LPT for buffer A (FC) and buffer B (FE, LD1 +0x8000)
+        MAPSEG SEG_VB
+        call .cpy
+        ld hl,WIN+(LPT_E_VIEW&0x3FFF)+5
+        ld de,16
+        ld b,LPT_NVIEW
+.hb:    set 7,(hl)
+        add hl,de
+        djnz .hb
+        MAPSEG SEG_VA
+        call .cpy
+        ld a,BORDER_COL
+        ld (border_col),a
+        ld a,1
+        ld (back_buf),a         ; A shown, draw into B
+        jr nick_lpt_ports
+.cpy:   ld hl,lpt_template
+        ld de,WIN+(NICK_LPT&0x3FFF)
+        ld bc,LPT_SIZE
+        ldir
+        ret
+
+; program Nick with the LPT of the buffer currently shown
+nick_lpt_ports:
+        xor a
+        out (0x80),a            ; FIXBIAS
+        ld a,(border_col)
+        out (0x81),a            ; border
+        ld a,low (NICK_LPT>>4)
+        out (0x82),a
+        ld a,(back_buf)
+        or a
+        ld a,NICK_LPT>>12
+        jr nz,.p
+        ld a,NICK_LPTB>>12
+.p:     out (0x83),a
+        or 0x40
+        out (0x83),a
+        or 0x80
+        out (0x83),a
+        ret
+
+; A = segment: fill with zero
+clear_seg:
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN
+        ld de,WIN+1
+        ld bc,0x3FFF
+        ld (hl),0
+        ldir
+        ret
+
+; map the current back (draw) buffer to page 3
+map_back:
+        call swap_wait
+        ld a,(back_buf)
+        or a
+        ld a,SEG_VA
+        jr z,.a
+        ld a,SEG_VB
+.a:     ld (cur_p3),a
+        out (0xB3),a
+        ret
+
+; request a buffer swap at the next frame (does not wait)
+swap_view:
+        ld a,1
+        ld (swap_req),a
+        ret
+
+; wait until a requested swap has happened (before drawing again)
+swap_wait:
+.w:     ld a,(swap_req)
+        or a
+        ret z
+        halt
+        jr .w
+
+; clear rows 0..A-1 of the mapped view buffer (A = 1..128)
+vclear:
+        or a
+        ret z
+        ld b,a
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; n*16
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl               ; n*64
+        add hl,de               ; n*80
+        ld de,WIN
+        add hl,de
+        ld (vc_sp),sp
+        ld sp,hl
+        ld hl,0
+        dec b
+        jr z,.last
+.lp:
+        DUP 40
+        push hl
+        EDUP
+        djnz .lp
+.last:  ; first row: 39 pushes, then the last word by hand, so that an
+        ; interrupt never finds SP at the start of the window
+        DUP 39
+        push hl
+        EDUP
+        ld sp,(vc_sp)
+        ld (WIN),hl
+        ret
+
+; clear C rows starting at row B (B > 0) of the mapped buffer, interrupts off
+vclear_rows:
+        ld a,c
+        or a
+        ret z
+        ld a,b
+        add a,c                 ; end row
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl
+        add hl,de
+        ld de,WIN
+        add hl,de
+        ld b,c
+        di
+        ld (vc_sp),sp
+        ld sp,hl
+        ld hl,0
+.lp:
+        DUP 40
+        push hl
+        EDUP
+        djnz .lp
+        ld sp,(vc_sp)
+        ei
+        ret
+
+; fill rows of the mapped buffer with byte pattern: B = first row, C = count, A = byte
+vfill_rows:
+        push af
+        ld a,b
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,view_rowaddr
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ; bytes = C*80
+        push hl
+        ld l,c
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl
+        add hl,de
+        ld b,h
+        ld c,l
+        pop hl
+        pop af
+        ld (hl),a
+        dec bc
+        ld a,b
+        or c
+        ret z
+        ld d,h
+        ld e,l
+        inc de
+        ldir
+        ret
+
+; ---------------------------------------------------------------------
+; hline: B = y (0..127), DE = x0, HL = x1 (exclusive), A = colour 0..3
+; x values signed 16-bit, clipped to 0..320.  Works on the mapped buffer
+; (all 80 byte/row bitmaps that start at WIN: view buffers and panel).
+; ---------------------------------------------------------------------
+hline:
+        ld (hl_col),a
+        ld a,b
+        ld (hl_y),a
+        ; track drawn row range
+        push hl
+        ld hl,hl_ymin
+        cp (hl)
+        jr nc,.t1
+        ld (hl),a
+.t1:    inc hl
+        cp (hl)
+        jr c,.t2
+        ld (hl),a
+.t2:    pop hl
+        bit 7,d
+        jr z,.x0ok
+        ld de,0
+.x0ok:  bit 7,h
+        ret nz
+        ld a,h
+        or a
+        jr z,.x1ok
+        dec a
+        jr nz,.clamp
+        ld a,l
+        cp 64
+        jr c,.x1ok
+.clamp: ld hl,320
+.x1ok:  or a
+        sbc hl,de
+        ret c
+        ret z
+        add hl,de
+hline_nc:                       ; entry without clipping: DE<HL valid
+        dec hl
+        ld a,l
+        and 3
+        ld (hl_p1),a
+        srl h
+        rr l
+        srl h
+        rr l                    ; L = last byte
+        ld a,e
+        and 3
+        ld (hl_p0),a
+        srl d
+        rr e
+        srl d
+        rr e                    ; E = first byte
+        ld a,l
+        sub e
+        ld (hl_n),a
+        ; row address
+        ld a,(hl_y)
+        add a,a
+        ld l,a
+        ld h,0
+        ld bc,view_rowaddr
+        add hl,bc
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld d,0
+        add hl,de
+        ; colour pattern
+        ld a,(hl_col)
+        ld de,tbl_colpat
+        add a,e
+        ld e,a
+        ld a,(de)
+        ld e,a                  ; E = pattern
+        ld a,(hl_n)
+        or a
+        jr nz,.multi
+        ; single byte
+        push hl
+        ld hl,tbl_lmask
+        ld a,(hl_p0)
+        add a,l
+        ld l,a
+        ld c,(hl)
+        ld hl,tbl_rmask
+        ld a,(hl_p1)
+        add a,l
+        ld l,a
+        ld a,(hl)
+        and c
+        ld c,a
+        pop hl
+        ld a,e
+        xor (hl)
+        and c
+        xor (hl)
+        ld (hl),a
+        ret
+.multi: push hl
+        ld hl,tbl_lmask
+        ld a,(hl_p0)
+        add a,l
+        ld l,a
+        ld c,(hl)
+        pop hl
+        ld a,e
+        xor (hl)
+        and c
+        xor (hl)
+        ld (hl),a
+        inc hl
+        ld a,(hl_n)
+        dec a
+        jr z,.right
+        ld b,a
+.mid:   ld (hl),e
+        inc hl
+        djnz .mid
+.right: push hl
+        ld hl,tbl_rmask
+        ld a,(hl_p1)
+        add a,l
+        ld l,a
+        ld c,(hl)
+        pop hl
+        ld a,e
+        xor (hl)
+        and c
+        xor (hl)
+        ld (hl),a
+        ret
+
+; pset: B = y, DE = x (0..319, unclipped), A = colour
+pset:
+        ld (hl_col),a
+        ld a,e
+        and 3
+        ld c,a
+        srl d
+        rr e
+        srl d
+        rr e
+        ld a,b
+        add a,a
+        ld l,a
+        ld h,0
+        push bc
+        ld bc,view_rowaddr
+        add hl,bc
+        pop bc
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld d,0
+        add hl,de
+        ; mask = 0x88 >> p
+        ld a,0x88
+        inc c
+.sh:    dec c
+        jr z,.m
+        rrca
+        and 0x77
+        jr .sh
+.m:     ld c,a
+        ld a,(hl_col)
+        push hl
+        ld hl,tbl_colpat
+        add a,l
+        ld l,a
+        ld a,(hl)
+        pop hl
+        xor (hl)
+        and c
+        xor (hl)
+        ld (hl),a
+        ret
+
+; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour
+fill_box:
+        ld (fb_col),a
+.lp:    push bc
+        push de
+        push hl
+        ld a,(fb_col)
+        call hline
+        pop hl
+        pop de
+        pop bc
+        inc b
+        dec c
+        jr nz,.lp
+        ret
+
+; HL -> NB_VIEW colour-0 values, DE -> 3 shared colours (1..3); ISR copies
+set_view_palette:
+        ld a,(de)
+        ld (pv_c1),a
+        inc de
+        ld a,(de)
+        ld (pv_c2),a
+        inc de
+        ld a,(de)
+        ld (pv_c3),a
+        ld de,pal_buf
+        ld b,NB_VIEW
+.lp:    ld a,(hl)
+        ld (de),a
+        inc hl
+        inc de
+        ld a,(pv_c1)
+        ld (de),a
+        inc de
+        ld a,(pv_c2)
+        ld (de),a
+        inc de
+        ld a,(pv_c3)
+        ld (de),a
+        inc de
+        djnz .lp
+        ld a,1
+        ld (pal_req),a
+        ret
+
+; whole view one colour (flash): A = colour
+flash_view_palette:
+        ld hl,pal_buf
+        ld b,NB_VIEW*4
+.lp:    ld (hl),a
+        inc hl
+        djnz .lp
+        ld a,1
+        ld (pal_req),a
+        ret
+
+        ALIGN 8
+tbl_lmask:  db 0xFF,0x77,0x33,0x11
+tbl_rmask:  db 0x88,0xCC,0xEE,0xFF
+
+view_rowaddr:
+.y = 0
+        DUP VIEW_H
+        dw WIN + .y*ROWB
+.y = .y + 1
+        EDUP

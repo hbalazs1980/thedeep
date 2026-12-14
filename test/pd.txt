@@ -1,0 +1,30 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 46
+wait 10
+up 46
+wait 20
+poke 4DF1 B
+poke 4E33 1 0
+wait 50
+poke 4DFE 80 3E
+poke 4E01 20 4E
+poke 4E03 0 0
+poke 4FC6 80 3E
+poke 4FC9 74 40
+poke 4E3D 8C 3C
+poke 4E40 AC 3F
+poke 4E5D D8 40
+poke 4E60 48 3F
+poke 4E7D 48 3F
+poke 4E80 30 43
+poke 4E9D 4 42
+poke 4EA0 98 3A
+wait 200
+poke 4E07 0 C
+poke 4E0B 80
+poke 4E1E 1
+poke 4E0F 0
+wait 60
+shot p1.ppm

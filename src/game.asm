@@ -1,0 +1,633 @@
+; =====================================================================
+;  title, game flow, save / load
+; =====================================================================
+K_F2    equ 0x26
+
+; ---------------------------------------------------------------------
+title_screen:
+        call new_game_state
+        ; demo scene: sunset, ships around
+        ld a,18
+        ld (clk_hour),a
+        ld a,40
+        ld (clk_min),a
+        call clock_tod
+        ld hl,16000
+        ld (sub_x),hl
+        ld (sub_y),hl
+        call convoy_spawn
+        ; place demo ships around the sub at 2-6 km
+        ld ix,ships
+        ld iy,demo_pos
+        ld b,MAX_SHIPS
+.dp:    ld a,(ix+SH_TYPE)
+        or a
+        jr z,.dn
+        ld l,(iy+0)
+        ld h,(iy+1)
+        ld (ix+3),l
+        ld (ix+4),h
+        ld l,(iy+2)
+        ld h,(iy+3)
+        ld (ix+6),l
+        ld (ix+7),h
+.dn:    ld de,SH_SIZE
+        add ix,de
+        ld de,4
+        add iy,de
+        djnz .dp
+        ld a,1
+        ld (title_mode),a
+        call title_panel
+        xor a
+        ld (msg_timer),a
+        ld (msg_timer+1),a
+.loop:  call wait_frame
+        call kbd_edges
+        ld hl,(peri_rel)
+        ld de,40
+        add hl,de
+        ld (peri_rel),hl
+        ld a,(frame_cnt)
+        and 3
+        jr nz,.nt
+        call ships_tick
+.nt:    call render_view
+        ld a,(frame_cnt)
+        and 63
+        jr nz,.nm
+        call status_bar
+.nm:    KEYHIT K_SPACE
+        jr nz,.start
+        KEYHIT K_F2
+        jr nz,.load
+        KEYHIT K_L
+        jr z,.loop
+        call lang_toggle
+        call title_panel
+        call status_bar
+        jr .loop
+.start: xor a
+        ld (title_mode),a
+        call new_game
+        ld a,1
+        ld (in_reset),a
+        jp game_loop
+.load:  xor a
+        ld (title_mode),a
+        call new_game
+        call load_game
+        ld a,1
+        ld (in_reset),a
+        jp game_loop
+
+demo_pos:
+        dw 16900,13200, 14200,12800, 19500,15000, 12500,17500
+        dw 17800,18900, 15100,19800, 11800,14300, 20500,17000
+
+title_panel:
+        ld a,SEG_PN
+        call clear_seg
+        ld hl,title_lines
+.lp:    ld a,(hl)
+        cp 0xFF
+        ret z
+        ld b,a
+        inc hl
+        ld a,(hl)
+        ld (txt_fg),a
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        push de
+        call strlen
+        ld c,a
+        ld a,40
+        sub c
+        srl a
+        ld c,a
+        call at_panel
+        xor a
+        ld (txt_bg),a
+        pop de
+        call pstr
+        pop hl
+        jr .lp
+; switch Hungarian <-> English: swap the active string block with the other one
+lang_toggle:
+        ld hl,str_block
+        ld de,str_other
+        ld bc,STR_LEN
+.lp:    ld a,(de)
+        ldi
+        dec hl
+        ld (hl),a
+        inc hl
+        jp pe,.lp
+        ld a,(lang)
+        xor 1
+        ld (lang),a
+        ret
+lang:   db 0
+
+title_lines:
+        db 0,2 : dw s_help7
+        db 2,1 : dw s_help1
+        db 3,1 : dw s_help2
+        db 4,1 : dw s_help3
+        db 5,1 : dw s_help4
+        db 6,1 : dw s_help5
+        db 7,1 : dw s_help6
+        db 8,1 : dw s_help9
+        db 9,2 : dw s_help8
+        db 10,1 : dw s_lang
+        db 12,3 : dw s_title_start
+        db 0xFF
+
+draw_title_overlay:
+        cp 2
+        jr z,.over
+        ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld de,s_name
+        push de
+        call strlen
+        add a,a
+        neg
+        add a,40
+        ld c,a
+        ld b,20
+        pop de
+        call pbig
+        ld b,40
+        ld de,s_title_sub
+        call pcentre_view
+        ld b,118
+        ld de,s_title_ent
+        jp pcentre_view
+.over:  ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld b,30
+        ld de,s_over1
+        jp pcentre_view
+
+; ---------------------------------------------------------------------
+new_game_state:
+        ld hl,GS_START
+        ld bc,GS_END-GS_START
+.z:     ld (hl),0
+        inc hl
+        dec bc
+        ld a,b
+        or c
+        jr nz,.z
+        ld a,0xFF
+        ld (pal_idx),a
+        ld (view_mode),a
+        ld (uw_level),a
+        ld a,1
+        ld (need_pal),a
+        ld hl,0xFFFF
+        ld (battery),hl
+        ld (fuel),hl
+        ld (oxygen),hl
+        ld a,255
+        ld (air),a
+        ld a,100
+        ld (ballast),a
+        ld hl,tubes
+        ld b,4
+.t:     ld (hl),255
+        inc hl
+        djnz .t
+        ld a,8
+        ld (reserve),a
+        ld a,1
+        ld (engine),a
+        ld (map_scale),a
+        ld a,3
+        ld (telegraph),a
+        ld hl,0x2000
+        ld (sub_head),hl
+        ld hl,0x800
+        ld (sub_spd),hl
+        ld hl,4500
+        ld (sub_x),hl
+        ld hl,28000
+        ld (sub_y),hl
+        ld a,5
+        ld (clk_hour),a
+        ld a,20
+        ld (clk_min),a
+        call clock_tod
+        ld hl,40
+        ld (conv_wait),hl
+        ld hl,11000
+        ld (cur_vis),hl
+        ld a,(frame_cnt)
+        ld (last_frame),a
+        jp clock_tod
+
+new_game:
+        call new_game_state
+        ld hl,ships
+        ld bc,MAX_SHIPS*SH_SIZE
+.c:     ld (hl),0
+        inc hl
+        dec bc
+        ld a,b
+        or c
+        jr nz,.c
+        call panel_init
+        call status_bar
+        ld de,m_start
+        ld a,1
+        jp post_msg
+
+; ---------------------------------------------------------------------
+in_reset:   db 1
+game_loop:
+        ld hl,(loop_cnt)
+        inc hl
+        ld (loop_cnt),hl
+        call kbd_edges
+        KEYHIT K_STOP
+        jp nz,.pause
+        KEYHIT K_ESC
+        jp nz,.pause
+        KEYHIT K_F1
+        call nz,save_game
+        KEYHIT K_F2
+        call nz,load_game
+        ld a,(in_reset)
+        or a
+        jr z,.nir
+        xor a
+        ld (in_reset),a
+        call input_reset
+.nir:   call handle_input
+        ; simulation ticks
+        ld a,(frame_cnt)
+        ld b,a
+        ld a,(last_frame)
+        ld c,a
+        ld a,b
+        ld (last_frame),a
+        sub c
+        cp 12
+        jr c,.ok
+        ld a,12
+.ok:    ld hl,tick_acc
+        add a,(hl)
+        ld (hl),a
+.tl:    ld a,(tick_acc)
+        cp 4
+        jr c,.rend
+        sub 4
+        ld (tick_acc),a
+        ld a,(time_scale)
+        ld e,a
+        ld d,0
+        ld hl,ts_ticks
+        add hl,de
+        ld b,(hl)
+.tk:    push bc
+        call sim_tick
+        pop bc
+        ld a,(game_over)
+        or a
+        jr nz,.rend
+        ld a,(time_scale)
+        or a
+        jr z,.tk1
+        djnz .tk
+.tk1:   jr .tl
+.rend:  call render_view
+        call panel_step
+        ld a,(damage)
+        cp 100
+        jr c,.alive
+        ld a,1
+        ld (game_over),a
+.alive: ld a,(game_over)
+        or a
+        jp nz,game_over_screen
+        jp game_loop
+.pause: ld de,s_pause
+        ld a,3
+        call post_msg
+.pw:    call wait_frame
+        call kbd_edges
+        ld hl,kpress
+        ld b,10
+        xor a
+.pk:    or (hl)
+        inc hl
+        djnz .pk
+        or a
+        jr z,.pw
+        ld hl,0
+        ld (msg_timer),hl
+        ld a,(frame_cnt)
+        ld (last_frame),a
+        ld de,s_blank9
+        ld a,1
+        call post_msg
+        ld a,1
+        ld (in_reset),a
+        jp game_loop
+ts_ticks:   db 1,4,8
+
+game_over_screen:
+        ld a,FX_DCHG
+        ld b,PAN_C
+        call snd_play
+        xor a
+        ld (engine_vol),a
+        ld a,2
+        ld (title_mode),a
+        ; sinking view: hydrophone/underwater
+        ld a,1
+        ld (peri_up),a
+        ld a,200
+        ld (sub_depth+1),a
+        ld a,SEG_PN
+        call clear_seg
+        ld a,1
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld b,3
+        ld c,4
+        call at_panel
+        ld de,s_over2
+        call pstr
+        ld a,3
+        ld (txt_fg),a
+        ld a,(score_n)
+        ld l,a
+        ld h,0
+        ld b,4
+        call pnum
+        ld a,1
+        ld (txt_fg),a
+        ld b,5
+        ld c,4
+        call at_panel
+        ld de,s_over3
+        call pstr
+        ld a,3
+        ld (txt_fg),a
+        ld hl,(score_t)
+        ld de,100
+        call mul_hl_de
+        ld b,5
+        call pnum
+        ld a,2
+        ld (txt_fg),a
+        ld b,9
+        ld c,12
+        call at_panel
+        ld de,s_over4
+        call pstr
+.w:     call wait_frame
+        call kbd_edges
+        call render_view
+        KEYHIT K_SPACE
+        jr z,.w
+        xor a
+        ld (title_mode),a
+        jp title_screen
+
+; =====================================================================
+;  EXOS interface (save / load) - the game runs with EXOS switched off,
+;  for file access we give the machine back to EXOS for a moment.
+; =====================================================================
+CHAN    equ 0x55
+
+        MACRO EXOS fn
+            rst 0x30
+            db fn
+        ENDM
+
+exos_enter:
+        di
+        ld hl,exos_irq
+        ld de,0x0038
+        ld bc,3
+        ldir
+        ld a,0x34
+        out (0xB4),a
+        ei
+        ret
+
+exos_leave:
+        di
+        ld a,0xC3
+        ld (0x0038),a
+        ld hl,isr
+        ld (0x0039),hl
+        call nick_lpt_ports
+        call snd_init
+        ld a,0x30
+        out (0xB4),a
+        ld a,(cur_p3)
+        out (0xB3),a
+        ld a,1
+        ld (need_pal),a
+        ei
+        ret
+
+save_game:
+        call exos_enter
+        ld a,CHAN
+        ld de,save_name
+        EXOS 2                  ; create channel
+        ld (exos_st),a
+        or a
+        jr z,.ok
+        ; file exists (or create refused): open it and overwrite in place
+        ld a,CHAN
+        EXOS 3
+        ld a,CHAN
+        ld de,save_name
+        EXOS 1
+        or a
+        jr nz,.err
+.ok:
+        ld a,CHAN
+        ld de,save_magic
+        ld bc,SAVE_END-save_magic
+        EXOS 8                  ; write block
+        ld (exos_st+1),a
+        push af
+        ld a,CHAN
+        EXOS 3                  ; close
+        pop af
+        or a
+        jr nz,.err2
+        call exos_leave
+        ld de,m_saved
+        ld a,3
+        jp post_msg
+.err:
+.err2:  ld a,CHAN
+        EXOS 3
+        call exos_leave
+        ld de,m_saveerr
+        ld a,2
+        jp post_msg
+
+load_game:
+        call exos_enter
+        ld a,CHAN
+        ld de,save_name
+        EXOS 1                  ; open
+        or a
+        jr nz,.err
+        ld a,CHAN
+        ld de,load_buf
+        ld bc,4
+        EXOS 6                  ; read magic
+        or a
+        jr nz,.err
+        ld hl,load_buf
+        ld de,save_magic
+        ld b,4
+.cmp:   ld a,(de)
+        cp (hl)
+        jr nz,.err
+        inc hl
+        inc de
+        djnz .cmp
+        ld a,CHAN
+        ld de,save_magic+4
+        ld bc,SAVE_END-save_magic-4
+        EXOS 6
+        or a
+        jr nz,.err
+        ld a,CHAN
+        EXOS 3
+        call exos_leave
+        ; refresh everything
+        ld a,0xFF
+        ld (pal_idx),a
+        ld (view_mode),a
+        ld (uw_level),a
+        ld a,(frame_cnt)
+        ld (last_frame),a
+        xor a
+        ld (tick_acc),a
+        ld (game_over),a
+        call clock_tod
+        call panel_init
+        call status_bar
+        ld de,m_loaded
+        ld a,3
+        jp post_msg
+.err:   ld a,CHAN
+        EXOS 3
+        call exos_leave
+        ld de,m_loaderr
+        ld a,2
+        jp post_msg
+
+save_name:  db SVN_LEN
+            db SAVE_NAME
+SVN_LEN equ $-save_name-1
+load_buf:   ds 4
+
+; ask EXOS for the video segments we draw into (so EXOS never puts
+; channel buffers there); give back everything else
+alloc_segments:
+        ld hl,seg_free
+        ld (seg_fp),hl
+        ld b,16
+.lp:    push bc
+        EXOS 24
+        ld (exos_st+1),a
+        ld a,c
+        ld (exos_st+2),a
+        ld a,(exos_st+1)
+        pop bc
+        or a
+        jr nz,.done
+        ld a,c
+        cp SEG_VA
+        jr z,.keep
+        cp SEG_PN
+        jr z,.keep
+        cp SEG_VB
+        jr z,.keep
+        ld hl,(seg_fp)
+        ld (hl),c
+        inc hl
+        ld (seg_fp),hl
+        jr .nx
+.keep:  ld hl,seg_got
+        inc (hl)
+.nx:    ld a,(seg_got)
+        cp 3
+        jr z,.done
+        djnz .lp
+.done:  ; if we got the shared segment, keep only a token part of it so that
+        ; EXOS has room for channel buffers (save / load)
+        ld a,(exos_st+1)
+        cp 0x7F
+        jr nz,.nosh
+        ld (exos_st+4),de
+        ld de,0x0100
+        EXOS 23
+        ld (exos_st),a
+.nosh:  ; free the rest
+        ld hl,(seg_fp)
+        ld de,seg_free
+        or a
+        sbc hl,de
+        ret z
+        ld b,l
+        ld hl,seg_free
+.fr:    push bc
+        push hl
+        ld c,(hl)
+        EXOS 25
+        pop hl
+        pop bc
+        inc hl
+        djnz .fr
+        ret
+
+seg_got:    db 0
+seg_fp:     dw 0
+seg_free:   ds 16
+exos_irq:   ds 3
+exos_st:    ds 8
+loop_cnt:   dw 0
+prof_t:     db 0
+prof_r:     dw 0
+prof_p:     dw 0
+prof_s:     dw 0
+prof_r2:    dw 0
+prof_r3:    dw 0
+; add frames elapsed since prof_t to (HL), restart timer
+prof_acc:
+        ld a,(frame_cnt)
+        ld b,a
+        ld a,(prof_t)
+        ld c,a
+        ld a,b
+        ld (prof_t),a
+        sub c
+        add a,(hl)
+        ld (hl),a
+        ret nc
+        inc hl
+        inc (hl)
+        ret

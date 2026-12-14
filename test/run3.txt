@@ -1,0 +1,24 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 46
+wait 10
+up 46
+wait 50
+down 3D
+wait 60
+up 3D
+down 14
+wait 6
+up 14
+wait 6
+down 14
+wait 6
+up 14
+wait 1500
+shot g3.ppm
+down 14
+wait 6
+up 14
+wait 30
+shot g4.ppm

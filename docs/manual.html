@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>THE DEEP – Használati útmutató</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+@page :first { margin: 0; }
+body { margin: 0; font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1d2430; }
+.cover { height: 296mm; width: 210mm; background: linear-gradient(#0d3b5e, #071a2b); color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; page-break-after: always; }
+.cover h1 { font-size: 46pt; letter-spacing: 10pt; margin: 0 0 6mm 0; }
+.cover .sub { font-size: 14pt; color: #a9d4ee; line-height: 1.6; }
+.cover .small { font-size: 9pt; color: #cfe3f1; margin-top: 14mm; line-height: 1.8; }
+.cover img { width: 120mm; margin-top: 14mm; border: 2px solid #3b6b8a; }
+h2 { color: #0d3b5e; font-size: 15pt; border-bottom: 2px solid #1f7a8c; padding-bottom: 2pt; margin-top: 18pt; page-break-after: avoid; }
+h3 { color: #1f7a8c; font-size: 11.5pt; margin: 12pt 0 4pt 0; page-break-after: avoid; }
+.toc { font-size: 11pt; line-height: 1.9; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; font-size: 9.3pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #0d3b5e; color: #fff; text-align: left; padding: 4pt 6pt; }
+td { border-bottom: 1px solid #d4dde5; padding: 4pt 6pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f3f7fa; }
+td.n { color: #d32f2f; font-weight: bold; text-align: center; width: 18pt; }
+kbd { display: inline-block; border: 1px solid #555; border-bottom-width: 2px; border-radius: 3px; padding: 0 4pt;
+  font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #fafafa; line-height: 1.35; }
+figure { margin: 8pt 0 10pt 0; text-align: center; page-break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #889; }
+figure.half img { width: 49%; }
+figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt; text-align: left; }
+.note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
+.warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
+.brk { page-break-before: always; }
+ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
+</style></head><body>
+
+<div class="cover">
+  <h1>THE DEEP</h1>
+  <div class="sub">Tengeralattjáró-szimulátor<br>Használati útmutató – Enterprise 128</div>
+  <img src="img/x_t1.png">
+  <div class="small">Magyar nyelvű kézikönyv</div>
+</div>
+
+<h2>Tartalom</h2>
+<div class="toc">
+1. A játékról<br>2. A küldetés<br>3. Betöltés, nyelv, mentés<br>4. A kabin: a játékképernyő<br>
+5. A hidrofon (szonárképernyő)<br>6. Irányítás: billentyűzet és joystick<br>7. A tengeralattjáró kezelése<br>
+8. Torpedók<br>9. Az ellenség<br>10. Kikötő, utánpótlás<br>11. Napszakok és látótávolság<br>12. Taktikai tanácsok<br>13. Technikai megjegyzések
+</div>
+
+<h2>1. A játékról</h2>
+<p>A THE DEEP valós idejű tengeralattjáró-szimulátor Enterprise 128-ra. Te vagy a tengeralattjáró parancsnoka:
+a géptávíróval, a kormánnyal, a ballaszttartályokkal és a mélységi kormánnyal irányítod a hajót, a periszkópon és a
+hidrofonon át keresed a célpontokat, és torpedóval támadod meg őket. A játék a 80-as évek tengeralattjárós
+játékainak műfajában készült, de saját grafikával, szabályokkal és pályával. A kijelzők egy valódi
+tengeralattjáró-kabinra emlékeztetnek: mutatós órák, üvegcsöves szintjelzők, jelzőlámpák és térképasztal.</p>
+
+<h2>2. A küldetés</h2>
+<p>A 32 × 32 km-es tengeri körzetben időnként konvojok haladnak át. Az érkezésükről rádióüzenet tájékoztat,
+irányszöggel együtt. A konvojt teherhajók és tankerek alkotják, rombolók kísérik. A konvojok cikcakkban haladnak,
+és a játék előrehaladtával egyre nagyobbak lesznek. A feladatod: süllyessz el minél nagyobb tonnatartalmat,
+és maradj életben. A játéknak nincs vége, amíg a tengeralattjárót el nem süllyesztik. Az állapotsor jobb oldalán a
+süllyesztett tonnatartalom látszik.</p>
+
+<h2>3. Betöltés, nyelv, mentés</h2>
+<h3>Betöltés</h3>
+<p>A játék egyetlen fájl: <b>THEDEEP.COM</b> (EXOS 5-ös típusú, gépi kódú program, kb. 28 KB). 128K memória kell hozzá.
+SD kártyáról vagy lemezről IS-BASIC-ből így töltheted be:</p>
+<p style="margin-left:16pt"><kbd>LOAD "THEDEEP.COM"</kbd></p>
+<p>Betöltés után a címképernyő jelenik meg. A periszkópon át naplemente látszik, előtte hajók haladnak el, alul pedig a billentyűk összefoglalója olvasható.</p>
+<figure class="half"><img src="img/x_t1.png"> <img src="img/x_l1.png">
+<figcaption>1. ábra – A címképernyő magyarul és angolul. Az <kbd>L</kbd> billentyű vált a két nyelv között.</figcaption></figure>
+<h3>A címképernyő billentyűi</h3>
+<table><tr><th style="width:30%">Billentyű</th><th>Funkció</th></tr>
+<tr><td><kbd>SPACE</kbd> vagy joystick tűzgomb</td><td>Új járőr indítása</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Mentett játék betöltése</td></tr>
+<tr><td><kbd>L</kbd></td><td>Nyelv: magyar / angol. A választás a program újratöltéséig megmarad, a mentésekbe nem kerül bele.</td></tr>
+</table>
+<h3>Mentés és betöltés</h3>
+<p>Játék közben az <kbd>F1</kbd> elmenti, az <kbd>F2</kbd> visszatölti a játékállást. A mentés a <b>THEDEEP.SAV</b> fájlba kerül, az EXOS
+alapértelmezett eszközére, vagyis oda, ahonnan a játékot betöltötted (SD kártya, lemez). A mentés felülírja a korábbit.
+Mentés közben a játék egy pillanatra visszaadja a gépet az EXOS-nak, ezért a kép egy rövid időre megállhat.
+Sikeres mentés után az üzenetsorban ez áll: „JÁTÉKÁLLÁS ELMENTVE.”</p>
+
+<h2 class="brk">4. A kabin: a játékképernyő</h2>
+<p>A képernyő felső része a <b>kémlelőnyílás</b>: a felszínen a hídról, periszkópmélységben a periszkópon át látod a tengert.
+Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (5. fejezet). Alatta a <b>műszerfal</b> van, jobbra a
+<b>térképasztallal</b>. A legalsó sor az <b>üzenetsor</b>: ide érkeznek a rádióüzenetek és a legénység jelentései.</p>
+<figure><img src="img/a_kabin.png">
+<figcaption>2. ábra – A kabin hídnézetben, 4-szeres nagyítással. Előttünk egy teherhajó és egy tanker halad.</figcaption></figure>
+<table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
+<tr><td class="n">1</td><td>Állapotsor</td><td>A játék neve, a nap sorszáma, a játékbeli idő és a süllyesztett tonnatartalom.</td></tr>
+<tr><td class="n">2</td><td>Kémlelőnyílás</td><td>A periszkópkép. Az ég és a tenger színe a napszakkal változik: hajnal, nappal, naplemente, éjszaka.</td></tr>
+<tr><td class="n">3</td><td>Nézet</td><td><b>HÍD</b>: a felszínen vagy, a hídról nézel. <b>PERISZKÓP</b>: periszkópmélységben vagy, felemelt periszkóppal.</td></tr>
+<tr><td class="n">4</td><td>Nézési irány</td><td>Merre néz a periszkóp, fokban (0° = észak, 90° = kelet). A felső pontsor 45°-os osztás.</td></tr>
+<tr><td class="n">5</td><td>Nagyítás</td><td>X1 vagy X4 (<kbd>N</kbd> billentyű).</td></tr>
+<tr><td class="n">6</td><td>Célkereszt</td><td>A torpedó ebbe az irányba indul. A vízszintes vonalak a horizontot jelölik.</td></tr>
+<tr><td class="n">7</td><td>MÉLYSÉG</td><td>Mélységmérő 0–250 m-ig, 200 m-től piros zónával. A számlálóablak méterben mutatja a mélységet.</td></tr>
+<tr><td class="n">8</td><td>CSOMÓ</td><td>Sebességmérő, csomóban (0–20). A számlálóablak a pontos értéket mutatja.</td></tr>
+<tr><td class="n">9</td><td>IRÁNY</td><td>Iránytű. A mutató a hajó orrirányát jelzi, a piros háromszög az északot. A számlálóablakban fokban látszik.</td></tr>
+<tr><td class="n">10</td><td>Géptávíró</td><td>A gépparancs: piros nyíl = HÁTRA, 0 = ÁLLJ, 1 = LASSÚ, 2 = FÉL, 3 = TELJES. A parancs neve az óra alatti ablakban olvasható.</td></tr>
+<tr><td class="n">11</td><td>Üvegcsöves szintjelzők</td><td><b>AKKU</b> (akkumulátor), <b>LEVEGŐ</b> (sűrített levegő), <b>OXIGÉN</b>, <b>OLAJ</b> (üzemanyag): pirosra váltanak, ha kevés van belőlük.
+<b>TANK</b>: a ballaszttartályok töltöttsége (több víz = nehezebb hajó). <b>SÉRÜL.</b>: a sérülés mértéke, sok sérülésnél piros.</td></tr>
+<tr><td class="n">12</td><td>Lámpák és ablakok</td><td><b>TORP</b>: a 4 orrcső lámpája. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a tartaléktorpedók száma.
+<b>KORM</b>: a kormány állása (◄◄ balra, ►► jobbra). <b>IDŐ</b>: időgyorsítás (X1, X4, X8).
+<b>DÍZEL</b> / <b>VILL</b>: melyik motor megy. <b>KOMPR</b>: a kompresszor jár. <b>PERI</b>: a periszkóp fent van.</td></tr>
+<tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. Zöldesszürke: teherhajók és tankerek.
+Piros négyzet: romboló. Piros pont: torpedó. Kis fekete négyzet: kikötő. A piros nyíl az északot mutatja. Csak a látott vagy hallott hajók jelennek meg.</td></tr>
+<tr><td class="n">14</td><td>Méretarány</td><td>A térkép méretaránya: 3 km, 12 km vagy a teljes körzet (49 km). Az <kbd>M</kbd> billentyű váltja.</td></tr>
+<tr><td class="n">15</td><td>Üzenetsor</td><td>Rádióüzenetek, a legénység jelentései és figyelmeztetések.</td></tr>
+</table>
+
+<h2 class="brk">5. A hidrofon (szonárképernyő)</h2>
+<p>Ha periszkópmélység alá merülsz, vagy leengeded a periszkópot, a kémlelőnyílásban a hidrofon kijelzője jelenik meg.
+A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saját orrirányodhoz képest.</p>
+<figure><img src="img/a_hidrofon.png">
+<figcaption>3. ábra – A hidrofon 42 m mélyen. Előttünk két teherhajó hallatszik, köztük egy romboló, amely felfedezett minket, és felénk tart.</figcaption></figure>
+<table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
+<tr><td class="n">1</td><td>HIDROFON</td><td>A kijelző neve: víz alatt csak hallasz, nem látsz.</td></tr>
+<tr><td class="n">2</td><td>Mélység</td><td>A tengeralattjáró pillanatnyi mélysége méterben.</td></tr>
+<tr><td class="n">3</td><td>Zöld csíkok</td><td>Teherhajók és tankerek. Minél magasabb a csík, annál közelebb van a hajó. 9 km-nél messzebbről semmit sem hallasz. A csík kicsit remeg, ez a zaj.</td></tr>
+<tr><td class="n">4</td><td>Fényes csík</td><td>Romboló. Ha rád vadászik, a csíkja hirtelen megnő, mert gyorsan és hangosan jön.</td></tr>
+<tr><td class="n">5</td><td>Középső jel</td><td>A saját orrirányod (előre). Ami ettől balra van, az balra, ami jobbra, az jobbra van tőled.</td></tr>
+<tr><td class="n">6</td><td>Alapvonal</td><td>Osztásjelek 45°-onként. A két szélén a hajó fara (hátra) van.</td></tr>
+</table>
+<p>A felszálló apró pontok a hajótest mellett elhaladó buborékok, ezek csak díszítésnek vannak.</p>
+<div class="note"><b>Példa:</b> ha egy fényes csík középen magasra nő, akkor egy romboló jön szembe veled. Ideje irányt és mélységet váltani.</div>
+<p>A rombolók ASDIC-pingelését is hallod. A hang sztereó: abból az irányból szól, amerre a romboló van.</p>
+
+<h2>6. Irányítás: billentyűzet és joystick</h2>
+<table><tr><th style="width:24%">Billentyű</th><th>Funkció</th></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Kormány balra / jobbra (amíg nyomod)</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Mélységi kormány: emelkedés / merülés. Csak akkor hat, ha a hajó halad.</td></tr>
+<tr><td><kbd>W</kbd> <kbd>S</kbd></td><td>Ballaszt: elárasztás (merülés) / kifúvás sűrített levegővel (emelkedés)</td></tr>
+<tr><td><kbd>Q</kbd> <kbd>A</kbd></td><td>Géptávíró: HÁTRA – ÁLLJ – LASSÚ – FÉL – TELJES</td></tr>
+<tr><td><kbd>E</kbd></td><td>Dízel / villanymotor. A dízel csak a felszínen működik, és ez tölti az akkut.</td></tr>
+<tr><td><kbd>C</kbd></td><td>Kompresszor be/ki: a felszínen tölti a sűrített levegőt</td></tr>
+<tr><td><kbd>P</kbd></td><td>Periszkóp fel/le (periszkópmélység: legfeljebb 14 m)</td></tr>
+<tr><td><kbd>Z</kbd> <kbd>X</kbd> / <kbd>R</kbd></td><td>Periszkóp forgatása balra / jobbra; <kbd>R</kbd>: vissza előre</td></tr>
+<tr><td><kbd>N</kbd></td><td>Periszkóp nagyítása: X1 / X4</td></tr>
+<tr><td><kbd>SPACE</kbd></td><td>Torpedó a periszkóp irányába (víz alatt a hajó orrirányába), legfeljebb 20 m mélyről. A torpedó a billentyű felengedésekor indul.</td></tr>
+<tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Ballaszt kifúvása / elárasztása (ilyenkor nem indul torpedó)</td></tr>
+<tr><td><kbd>M</kbd></td><td>Térkép méretaránya: 3 km / 12 km / teljes körzet</td></tr>
+<tr><td><kbd>T</kbd></td><td>Időgyorsítás: X1 / X4 / X8. Fontos eseménynél magától visszaáll X1-re.</td></tr>
+<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Szünet (bármely billentyű folytatja)</td></tr>
+<tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Mentés / betöltés</td></tr>
+</table>
+<h3>Joystick</h3>
+<p>A beépített botkormány és a két külső joystick (CONTROL 1 és CONTROL 2 aljzat) egyszerre is használható.</p>
+<table><tr><th style="width:24%">Joystick</th><th>Funkció</th></tr>
+<tr><td>Balra / jobbra</td><td>Kormány</td></tr>
+<tr><td>Fel / le</td><td>Mélységi kormány: emelkedés / merülés</td></tr>
+<tr><td>Tűz nyomva + fel / le</td><td>Ballaszt kifúvása / elárasztása</td></tr>
+<tr><td>Tűz (rövid megnyomás)</td><td>Torpedó, a gomb felengedésekor. A címképernyőn és a játék vége után: indítás.</td></tr>
+</table>
+<p>Így a merülés és az emelkedés teljesen joystickkal is vezérelhető. A többi funkcióhoz (géptávíró, periszkóp, motor stb.) billentyű kell.</p>
+
+<h2 class="brk">7. A tengeralattjáró kezelése</h2>
+<h3>Haladás</h3>
+<p>A sebességet a géptávíróval (<kbd>Q</kbd>/<kbd>A</kbd>) állítod. A hajó lassan gyorsul és lassul, a sebességmérőn követheted.
+A <b>dízel</b> gyors, és tölti az akkut, de csak a felszínen jár. Merülés előtt válts <b>villanymotorra</b> (<kbd>E</kbd>), amely az akkumulátorból fogy.
+Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
+<h3>Merülés és emelkedés</h3>
+<p>A mélységet két dolog határozza meg:</p>
+<ul>
+<li><b>Ballaszt</b> (<kbd>W</kbd>/<kbd>S</kbd>, vagy tűzgomb + le/fel): elárasztva a hajó nehezebb lesz és süllyed, kifúvatva könnyebb és emelkedik. A kifúváshoz sűrített levegő kell (LEVEGŐ cső).</li>
+<li><b>Mélységi kormány</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): menet közben gyorsan változtatja a mélységet. Álló hajóval nem hat.</li>
+</ul>
+<p>Periszkópmélység: legfeljebb 14 m. Ilyenkor a periszkóp (<kbd>P</kbd>) felemelhető, és látod a felszínt.</p>
+<figure><img src="img/x_p1.png"><figcaption>4. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
+<h3>Erőforrások</h3>
+<ul>
+<li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
+<li><b>Sűrített levegő</b>: a ballaszt kifúvása fogyasztja. A felszínen a kompresszor (<kbd>C</kbd>) tölti.</li>
+<li><b>Akkumulátor</b>: a villanymotor fogyasztja, a dízel tölti.</li>
+<li><b>Üzemanyag (OLAJ)</b>: a dízel fogyasztja. Csak a kikötőben pótolható.</li>
+</ul>
+<h3>Sérülés és mélységhatár</h3>
+<p>200 m alatt recseg a hajótest és sérül. 250 m-en van a tengerfenék. 50% sérülés felett szivárog a víz (nő a ballaszt),
+60% felett felére esik a sebesség, 100%-nál a tengeralattjáró elsüllyed.</p>
+
+<h2>8. Torpedók</h2>
+<p>A tengeralattjárónak 4 orrcsöve van, és 8 tartaléktorpedót visz. A torpedó (<kbd>SPACE</kbd> vagy tűzgomb) a felszínen és
+periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó orrirányába. 20 m-nél mélyebbről nem lehet torpedót indítani.</p>
+<ul>
+<li>A torpedó 40 csomóval fut, 6 km-es hatótávval. A térképen piros pontként követheted.</li>
+<li>Kb. 10%-uk nem robban („A TORPEDÓ NEM ROBBANT!”).</li>
+<li>Az üres cső 3 perc játékidő alatt töltődik újra a tartalékból. Töltés közben a lámpája piros.</li>
+<li>Mozgó célpontnál célozz elé: a torpedónak idő kell, amíg odaér.</li>
+</ul>
+<figure><img src="img/x_e2.png"><figcaption>5. ábra – Találat. Az első cső lámpája piros (töltés alatt), a tartalék 7-re csökkent.</figcaption></figure>
+
+<h2 class="brk">9. Az ellenség</h2>
+<p><b>Teherhajók és tankerek</b>: lassúak, fegyvertelenek. Ha a konvojt támadás éri, a hajók szétszóródnak és gyorsítanak.</p>
+<p><b>Rombolók</b>: gyorsak, és szonárral (ASDIC) keresnek. Ha felfedeznek („FELDERÍTETTEK! ROMBOLÓ TÁMAD!”), rád vadásznak,
+pingelnek, és mélységi bombákat dobnak. A bombák a beállított mélységben robbannak, és közelről súlyos sérülést okoznak.
+A romboló el is tud gázolni, ha a felszínen vagy periszkópmélységben maradsz.</p>
+<ul>
+<li>A felszínen messziről észrevesznek. Periszkópmélységben, felemelt periszkóppal közelebbről.</li>
+<li>80 m alatt (termoklin) a rombolók szonárja csak fele akkora távolságról fog be.</li>
+<li>A gyors haladás zajos: lassan haladva nehezebb meghallani.</li>
+<li>Kitérés: irányváltás, mélységváltás, lebukás a termoklin alá. Ha a romboló elveszíti a kapcsolatot, az üzenetsor jelzi.</li>
+</ul>
+
+<h2>10. Kikötő, utánpótlás</h2>
+<p>A saját kikötő a körzet <b>délnyugati sarkában</b> van (a térképen kis fekete négyzet). Állj meg a felszínen, a kikötőtől
+900 m-en belül: a legénység feltölti a torpedókat, az üzemanyagot, az akkut és a sűrített levegőt, és kijavítja a sérüléseket.
+Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!”</p>
+
+<h2>11. Napszakok és látótávolság</h2>
+<p>A játékbeli idő folyamatosan telik (időgyorsítással gyorsabban). A járőr hajnalban, 5:20-kor indul. Nappal kb. 11 km-re látsz,
+hajnalban és alkonyatkor kevésbé, éjszaka csak kb. 2,5 km-re.</p>
+
+<h2>12. Taktikai tanácsok</h2>
+<ul>
+<li>A konvojt a rádióüzenet irányszöge alapján keresd. Időgyorsítással (<kbd>T</kbd>) gyorsan odaérsz.</li>
+<li>Közeledj a felszínen dízellel, de mielőtt a rombolók látótávolságába érsz, merülj periszkópmélységre és válts villanymotorra.</li>
+<li>Támadás előtt állj a konvoj útvonala elé, és várd meg lassan haladva. Oldalról a legnagyobb a célfelület.</li>
+<li>4-szeres nagyítással pontosabban célozhatsz. Egyszerre több csövet is kilőhetsz legyezőszerűen, a periszkópot közben kicsit elforgatva.</li>
+<li>Indítás után merülj mélyre és fordulj el, mert a találat után a rombolók keresni kezdenek.</li>
+<li>Mélységi bombázáskor a hidrofonon kövesd a romboló csíkját, és a termoklin alá (80 m alá) bukj.</li>
+<li>Figyeld az oxigént és az akkut. Hosszú víz alatti menet után ne a rombolók közelében emelkedj fel.</li>
+<li>Menj vissza a kikötőbe, mielőtt minden torpedó elfogy, vagy ha a sérülés 50% felett van.</li>
+<li>Ments rendszeresen (<kbd>F1</kbd>), főleg támadás előtt.</li>
+</ul>
+
+<h2>13. Technikai megjegyzések</h2>
+<ul>
+<li>A periszkópkép 32 sávban, sávonként külön palettával készül, így 4 színnel is folytonos égbolt- és tengerszínátmenet látszik.</li>
+<li>A kémlelőnyílás lekerekített szélét a Nick videochip rajzolja soronként változó margókkal, ez nem kerül processzoridőbe.</li>
+<li>Két képpuffer váltja egymást, ezért a kép nem villog.</li>
+<li>A hangok sztereók: a pingek és robbanások abból az irányból szólnak, ahol a forrásuk van.</li>
+<li>A mentés EXOS-csatornán át történik, ezért SD kártyával és lemezzel is működik.</li>
+</ul>
+<figure><img src="img/x_o1.png"><figcaption>6. ábra – A játék vége: a tengeralattjáró elveszett. SPACE (vagy tűzgomb): új járőr.</figcaption></figure>
+</body></html>

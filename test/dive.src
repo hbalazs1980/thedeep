@@ -1,0 +1,40 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 46
+wait 10
+up 46
+wait 20
+pokes clk_hour 11
+w16 conv_wait 1
+wait 50
+w16 sub_x 16000
+w16 sub_y 20000
+w16 sub_head 0
+w16 conv_obj+3 16000
+w16 conv_obj+6 17500
+w16 ships+3 15500
+w16 ships+6 17300
+w16 ships+35 16600
+w16 ships+38 17200
+w16 ships+67 16200
+w16 ships+70 18200
+w16 ships+99 16900
+w16 ships+102 16000
+down 15
+wait 4
+up 15
+wait 10
+down 16
+down 39
+wait 150
+up 16
+up 39
+wait 100
+shot f1.ppm
+wait 600
+shot f2.ppm
+wait 600
+shot f3.ppm
+peeks damage 1
+peeks sub_depth 2

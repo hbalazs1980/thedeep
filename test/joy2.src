@@ -1,0 +1,32 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 46
+wait 40
+up 46
+wait 40
+peeks tubes 4
+peeks ballast 1
+down 74
+wait 4
+down 72
+wait 60
+up 72
+up 74
+wait 20
+peeks tubes 4
+peeks ballast 1
+down 74
+wait 4
+down 73
+wait 60
+up 73
+up 74
+wait 20
+peeks ballast 1
+peeks tubes 4
+down 74
+wait 6
+up 74
+wait 20
+peeks tubes 4

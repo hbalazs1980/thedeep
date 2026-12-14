@@ -1,0 +1,42 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 46
+wait 10
+up 46
+wait 20
+pokes clk_hour 11
+pokes clk_min 19
+pokes clk_sec 58
+w16 conv_wait 1
+wait 50
+w16 sub_x 16000
+w16 sub_y 20000
+w16 sub_head 0
+w16 conv_obj+3 16000
+w16 conv_obj+6 16500
+w16 ships+3 15500
+w16 ships+6 16300
+w16 ships+35 16600
+w16 ships+38 16200
+w16 ships+67 16200
+w16 ships+70 17200
+w16 ships+99 16900
+w16 ships+102 15000
+wait 200
+shot d1.ppm
+down 27
+wait 4
+up 27
+wait 20
+pokes zoom 1
+wait 60
+peeks loop_cnt 2
+wait 500
+peeks loop_cnt 2
+clearaudio
+down 46
+wait 4
+up 46
+wait 300
+wav torp.wav

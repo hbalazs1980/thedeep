@@ -1,0 +1,15 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+peek 4B05 1
+peek 2CAB 2
+down 46
+wait 10
+up 46
+wait 100
+peek 4B05 1
+peek 2CAB 2
+wait 100
+peek 4B05 1
+peek 2CAB 2
+peek 4B06 1

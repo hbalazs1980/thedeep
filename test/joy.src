@@ -1,0 +1,26 @@
+wait 300
+type       load "file:thedeep.com"|
+wait 300
+down 74
+wait 10
+up 74
+wait 60
+peeks title_mode 1
+down 70
+wait 30
+peeks rudder 1
+peeks sub_head 2
+up 70
+down 7B
+wait 30
+peeks planes 1
+up 7B
+down 7A
+wait 30
+peeks planes 1
+up 7A
+down 7C
+wait 6
+up 7C
+wait 30
+shot j1.ppm
