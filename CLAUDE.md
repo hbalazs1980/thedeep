@@ -19,12 +19,12 @@ Read this first. With this file and the git bundle you can build, test and exten
 |---|---|
 | `src/main.asm` | Entry, includes, memory map, ASSERTs. Page 0/1 code ends at `prog_end` (must be ≤ 0x8000). |
 | `src/help.asm` | In-mission guidance (page 2): `phase_tick` posts “TASK: …” when `mis_phase` changes (search / attack / shadow / return / run); `H` = task + hint page (`help_task`, `help_hint` priority list), `K` = key page (`k_0`…`k_13` strings). |
-| `src/*.asm` | `game` (main loop), `sim` (physics, clock, fuel/battery), `ships` (AI, convoys), `weapons`, `allies` (friendly subs, Force K, radio), `view`/`view2` (periscope/bridge renderer, full chart), `panel` (cabin instruments, chart table), `land` (land, aground, night lights), `mission` (briefings, career, uniform screen), `menu`, `music`, `sound`, `text`, `screen`, `video`, `math`, `vars` |
+| `src/*.asm` | `game` (main loop, segment switching, trampolines), `sim` (physics, clock, fuel/battery with real U-class rates: tables `bat_drain`/`bat_chg`/`fuel_drain` in 1/16 resp. 1/256 units per game second), `mtick` (mission_tick, objectives, tutorial), `ships` (AI, convoys), `weapons`, `allies` (friendly subs, Force K, radio), `view`/`view2` (periscope/bridge renderer, full chart), `panel` (cabin instruments, chart table), `land` (land, aground, night lights), `mission` (briefings, career, uniform screen, finale; code3), `menu` (code3), `music`, `sound`, `text`, `screen`, `video`, `math`, `vars` |
 | `tools/gen.py` | Generates `src/gen/*.inc`: font, **all strings (HU/EN table `STRINGS`)**, palettes, ship sprites (`ship_img`), and LPT. It `exec`s `panel_gfx.py`, `missions.py`, `pics.py`, `finale.py` and `music.py` (tunes: `TUNES`, original compositions). |
 | `tools/finale.py` | Career finale picture (Grand Harbour celebration), drawn at 640×304 and reduced to 160×152 with ≤ 8 colours per 8-line band → `finale.bin` in the DAT; preview `src/gen/finale_preview.png`. Shown by `career_done` (mission.asm) with `music_finale`. |
 | `tools/land.py` | Land map (64×64 cells of 512 m) and lighthouses (`LIGHTS`) → `src/gen/land.inc` |
 | `tools/missions.py` | The 30 career missions (type, date, target, time limit, allies) |
-| `tools/mkdat.py` | Packs `THEDEEP.DAT` (pictures, music, page-2 code `code2.bin`) |
+| `tools/mkdat.py` | Packs `THEDEEP.DAT` (pictures, music, page-2 code `code2.bin` and the overlay `code3.bin`; fixed `ENTRIES` list) |
 | `tools/promo/` | Promo poster (A3) and cassette J-card, HU/EN, built by `docs.sh` into `build/docs/promo/` (needs img2pdf + Chrome). It reads ship SVGs and screenshots `docs/img/v5_*/v7_*/v8_*`, `uni/hu_30.png`, `uni/en_30.png`: if you rename those, update `prepare_shots()` in `tools/promo/build.py`. |
 | `tools/shipsvg.py` | Ship side-view SVGs for the manual (`docs/img/ships/`) |
 | `docs/manual.html`, `docs/manual_en.html` | User manuals (HU/EN). **Edit the HTML directly.** |
@@ -44,14 +44,20 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 ```
 - The script runs these steps: land.py → gen.py → `mkdat.py --inc` → sjasmplus → mkdat.py. Python 3 needs Pillow.
 - sjasmplus: build it from github.com/z00m128/sjasmplus (cmake), or use the AUR package `sjasmplus-z00m128`.
-- Watch the two ASSERTs: `prog_end <= 0x8000` (main program, loaded by EXOS) and `code2_end <= 0xC000` (page-2 extension).
-  At the last check `prog_end` was 0x7881 and `code2_end` 0xBD30 (only ~700 bytes left in page 2): move code to page 0/1 or trim before adding big features.
+- Watch the three ASSERTs: `prog_end <= 0x8000` (main program, loaded by EXOS), `code2_end <= 0xC000` (in-game page-2 code) and `code3_end <= 0xC000` (page-2 overlay: menus and mission screens).
+  At the last check: `prog_end` 0x78AA (~1.9 KB free), `code2_end` 0xACDB (~4.9 KB free), `code3_end` 0x914A (~11.8 KB free). New menu/screen code goes to code3, new in-game code to code2.
 - After `./docs.sh`, check that each cheatsheet PDF is still 1 page, for example with `pypdf` or `pdfinfo`.
 
 ## Memory / architecture (important)
 - EXOS loads the COM to 0x0100 (page 0/1 segments). On start the program allocates segments.
-  The first free segment `seg_x` stays mapped in **page 2 (0x8000)** and holds `code2` (screen, menu, mission, music, view2, weapons, allies, land and pictures).
-  `code2` is loaded from the DAT.
+  Page 2 (0x8000) holds one of two overlay segments, both loaded from the DAT at start:
+  - `seg_x` = **code2**, everything that runs during a mission: sim, mtick, view2, weapons, allies, land, help, ship shapes, pictures.
+  - `seg_y` = **code3**, the menus and mission screens: menu.asm, mission.asm (title, main menu, briefing, mission_end, debrief, uniform, lost/fail pages, career finale, mission table `mis_tab`, `txt_buf`).
+  - Page 0/1 (always present): game loop, screen, music, sound, text, video, panel, view, ships, vars. The ISR calls `snd_frame`→`music_frame`, so music must stay in page 0/1.
+  - `cur_p2` holds the segment now in page 2; `exos_leave` restores it. Switch only with `map_x` / `map_y` (they set `cur_p2` and port 0xB2, keep all registers but F).
+  - **Trampoline rule:** code3 never calls code2 directly and vice versa. code3 → code2 calls go through `xc_<name>` (map_x, call, map_y) and jumps through `xj_<name>`; page-0/1 → code3 jumps go through `yj_<name>` (game.asm). Add a new trampoline when you add a cross call. A direct cross call crashes (the other segment is not mapped).
+  - Variables shared by both (ctrl_mode, music_on, difficulty…) live in vars.asm, not in code2/code3.
+  - `dat_p2` (mission.asm) loads DAT entries into page-2 buffers of `seg_y`.
 - Video segments: `SEG_VA 0xFC` holds view buffer A, the status line, the message line and the LPT. `SEG_PN 0xFD` is the panel bitmap, also used by the full chart. `SEG_VB 0xFE` is view buffer B.
   Video memory is mapped into **page 3** through `cur_p3`/port 0xB3. Always set `cur_p3` when you remap page 3.
 - `exos_enter` sets B2=FF. `exos_leave` restores B2 first.

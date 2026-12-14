@@ -1,0 +1,50 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+pokes clk_hour 11
+pokes sub_depth+1 11
+w16 sub_vz 0
+pokes ballast 128
+pokes peri_up 1
+pokes engine 0
+pokes telegraph 4
+w16 battery 13090
+wait 40
+peeks warn_flags 1
+peeks battery 2
+shot bat20.ppm

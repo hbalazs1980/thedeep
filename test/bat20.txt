@@ -1,0 +1,50 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+poke 59D2 B
+poke 59D2 B
+poke 59E9 B
+poke 59EA 0 0
+poke 59EC 80
+poke 59FF 1
+poke 59F0 0
+poke 59EF 4
+poke 59F2 22 33
+wait 40
+peek 5A07 1
+peek 59F2 2
+shot bat20.ppm

@@ -5,8 +5,15 @@
 ; telegraph speeds (kn 8.8): back, stop, slow, half, full
 tel_elec:   dw -0x200, 0, 0x200, 0x500, 0x900     ; U class: 9 kn submerged
 tel_dies:   dw -0x300, 0, 0x500, 0x800, 0xB40     ; 11.25 kn surfaced
-bat_drain:  db 6, 1, 3, 7, 14
-fuel_drain: db 2, 1, 1, 2, 4
+; Real U-class figures (battery 65535 units, fuel 65535 units, 1 tick = 1 s):
+;   battery: 9 kn ~2.5 h, 5 kn ~12 h, 2 kn ~60 h, hotel load alone ~70 h
+;   charge:  ~4.5-9 h for a full charge, slower the faster the diesels drive us
+;   fuel:    3800 nmi at 10 kn -> ~11 days at full speed, weeks at cruise
+bat_drain:  db 5, 4, 5, 23, 116         ; 1/16 unit per second
+bat_chg:    db 48, 64, 64, 48, 32       ; 1/16 unit per second (diesel)
+fuel_drain: db 6, 4, 6, 9, 18           ; 1/256 unit per second
+bat_frac:   db 0
+fuel_frac:  db 0
 
 ; ---------------------------------------------------------------------
 bl_flood:   db 0
@@ -627,12 +634,9 @@ resources:
         or a
         jr nz,.diesel
         ; electric drain
-        ld a,(telegraph)
-        ld e,a
-        ld d,0
         ld hl,bat_drain
-        add hl,de
-        ld e,(hl)
+        call tel_rate
+        call bat_frac16
         ld hl,(battery)
         or a
         sbc hl,de
@@ -649,38 +653,88 @@ resources:
         call post_msg
         pop hl
 .bs:    ld (battery),hl
-        ret
+        ; 20% warning (once, re-armed when charged above 25%)
+        ld a,h
+        cp 51
+        ret nc
+        ld a,(warn_flags)
+        bit 4,a
+        ret nz
+        set 4,a
+        ld (warn_flags),a
+        ld de,m_bat20
+        ld a,3
+        jp post_msg
 .diesel:
-        ld a,(telegraph)
-        ld e,a
-        ld d,0
         ld hl,fuel_drain
-        add hl,de
-        ld e,(hl)
-        ld hl,(fuel)
+        call tel_rate
+        ld hl,fuel_frac
+        add a,(hl)
+        ld (hl),a
+        ld de,0
+        jr nc,.f0
+        inc e
+.f0:    ld hl,(fuel)
         or a
         sbc hl,de
         jr nc,.fs
         ld hl,0
-        push hl
-        ld de,m_fuel
-        ld a,3
-        call post_msg
-        pop hl
 .fs:    ld (fuel),hl
         ld a,h
         or l
-        ret z
-        ; charge battery
+        jr nz,.chg
+        ld a,(warn_flags)
+        bit 5,a
+        ret nz
+        set 5,a
+        ld (warn_flags),a
+        ld de,m_fuel
+        ld a,3
+        jp post_msg
+.chg:   ; charge battery
+        ld hl,bat_chg
+        call tel_rate
+        call bat_frac16
         ld hl,(battery)
-        ld de,40
         add hl,de
         jr nc,.bc
         ld hl,0xFFFF
 .bc:    ld (battery),hl
         ld a,(warn_flags)
         and 0xFE
-        ld (warn_flags),a
+        ld b,a
+        ld a,h
+        cp 64
+        ld a,b
+        jr c,.b2
+        and 0xEF
+.b2:    ld (warn_flags),a
+        ret
+
+; hl = table indexed by telegraph -> a = entry
+tel_rate:
+        ld a,(telegraph)
+        ld e,a
+        ld d,0
+        add hl,de
+        ld a,(hl)
+        ret
+
+; a = amount in 1/16 units -> de = whole units, remainder kept in bat_frac
+bat_frac16:
+        ld hl,bat_frac
+        add a,(hl)
+        ld e,a
+        and 15
+        ld (hl),a
+        ld a,e
+        rrca
+        rrca
+        rrca
+        rrca
+        and 15
+        ld e,a
+        ld d,0
         ret
 
 crush_check:

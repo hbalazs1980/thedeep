@@ -90,7 +90,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * A felszínen gyors vagy (dízel), de messziről látnak. Periszkópmélységben felemelt periszkóppal közelebbről vesznek észre. Mélyen csak a hidrofonon hallasz. 80 m alatt (termoklin) fele akkora távolságról fognak be a rombolók szonárjai. A gyors haladás zajos.
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
 * 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). 50% sérülés felett szivárog a víz (nő a ballaszt), 60% felett felére esik a sebesség, 100%-nál elsüllyedsz.
-* Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik.
+* Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik, a valódi U-osztály adatai szerint: teljes sebességgel 2,5 óra, lassú menetben kb. 60 óra alatt merül le, a dízel 4,5–9 óra alatt tölti fel. Víz alatt menj lassan, éjjel a felszínen tölts. Az üzemanyag heteken át kitart.
 * **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.
 * A hajó egy brit **U-osztályú** tengeralattjáró: a felszínen dízellel legfeljebb kb. 11 csomó, víz alatt villanymotorral kb. 9 csomó (az U-osztály valós adatai).
@@ -109,7 +109,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Dupla pufferelés két LPT-vel:** két képpuffer váltja egymást, mindegyikhez saját LPT tartozik. A csere egyetlen portírás (83h) a képváltási megszakításban, ezért nincs villogás, és gyorsabb, mint az első változatban.
 * **Előre megrajzolt műszerfal:** a számlapok, szegecsek, csövek és a térképasztal tömörítve (RLE) van a programban. A mutatók és jelek alól a háttér egy tiszta másolatból kerül vissza.
 * **Dave:** sztereó hangok (a pingek és robbanások a forrásuk irányából szólnak), zajcsatornás dízel-, illetve villanymotor-hang, burkológörbés effektek (merülési sziréna, torpedóindítás, robbanások, hajótest-recsegés).
-* **1 MB és EXOS:** a program második része egy külön RAM-szegmensben fut a 2. lapon, a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
+* **1 MB és EXOS:** a program két további része két külön RAM-szegmensben van, és felváltva kerül a 2. lapra (küldetés alatti kód, illetve menük és küldetésképernyők), a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
 * Saját, ékezetes 8×8-as betűkészlet; a hajók méretezhető, tükrözhető vektoros (sávos) sziluettjei látószög szerint rövidülnek.
 
 ## Fordítás mai Linuxon (pl. Manjaro)
@@ -156,7 +156,7 @@ A forrás felépítése:
 * `tools/promo/` – a plakát és a kazettaborító (a `docs.sh` hívja).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
-* `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött bővítés (menük, küldetések, zene, nézetek, fegyverek) a DAT-ban.
+* `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött két bővítés a DAT-ban: `code2` (szimuláció, nézetek, fegyverek, társak, súgó) és `code3` (menük, eligazítás, küldetés vége, finálé). A memóriatérkép és a lapváltás szabályai a `CLAUDE.md`-ben.
 * `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`) és tesztszkriptek.
 
 ## Fejlesztés Claude-dal

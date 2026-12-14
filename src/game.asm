@@ -155,6 +155,8 @@ new_game_state:
         ld (battery),hl
         ld (fuel),hl
         ld (oxygen),hl
+        xor a
+        ld (warn_flags),a
         ld a,255
         ld (air),a
         ld a,100

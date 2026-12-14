@@ -1,0 +1,71 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+pokes clk_hour 11
+pokes sub_depth+1 11
+w16 sub_vz 0
+pokes ballast 128
+pokes engine 0
+pokes telegraph 4
+w16 battery 65535
+pokes bat_frac 0
+pokes clk_sec 0
+pokes clk_min 0
+wait 1500
+peeks clk_sec 2
+peeks battery 2
+pokes telegraph 2
+w16 battery 65535
+pokes clk_sec 0
+pokes clk_min 0
+wait 1500
+peeks clk_sec 2
+peeks battery 2
+pokes sub_depth+1 0
+pokes ballast 0
+pokes engine 1
+pokes telegraph 4
+w16 battery 30000
+w16 fuel 65535
+pokes clk_sec 0
+pokes clk_min 0
+wait 1500
+peeks clk_sec 2
+peeks battery 2
+peeks fuel 2
+shot bat.ppm
