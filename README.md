@@ -39,7 +39,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 * **Főmenü:** új játék, játékállás betöltése, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, kilépés.
 * **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad járőr, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
-* **Karrier:** új karrier vagy a mentett folytatása.
+* **Karrier:** új karrier vagy a mentett folytatása. A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd vissza a főmenübe.
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
 * Játék közben **ESC / STOP** = szünet; szünetben **M** = vissza a főmenübe, bármely más billentyű = folytatás.
 

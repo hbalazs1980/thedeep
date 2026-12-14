@@ -1115,15 +1115,38 @@ career_load:
 CAR_LEN     equ car_ships+2-mis_no
 
 career_done:
-        call music_victory
+        ; finale: Grand Harbour celebration with its own march, then back to the menu
+        call music_finale
         xor a
         call scr_open
-        MAPSEG SEG_PN
-        ld de,s_carend
-        ld b,10
+        ld a,D_FINALE
+        ld b,SEG_PN
+        ld hl,WIN
+        call dat_load
+        call pic_setup
+        call pic_clear_text
+        ld de,s_fin1
+        ld b,19
         ld a,2
         call scr_ctext
-        ld de,s_space
+        ld de,s_fin2
+        ld b,20
+        ld a,1
+        call scr_ctext
+        ld de,s_utons
+        ld b,21
+        ld c,10
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld hl,(car_tons)
+        call ptons
+        ld de,s_fin3
+        ld b,22
+        ld a,2
+        call scr_ctext
+        ld de,s_fin4
         ld b,23
         ld a,1
         call scr_ctext

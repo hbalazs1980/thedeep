@@ -19,7 +19,8 @@ Read this first. With this file and the git bundle you can build, test and exten
 |---|---|
 | `src/main.asm` | Entry, includes, memory map, ASSERTs. Page 0/1 code ends at `prog_end` (must be ≤ 0x8000). |
 | `src/*.asm` | `game` (main loop), `sim` (physics, clock, fuel/battery), `ships` (AI, convoys), `weapons`, `allies` (friendly subs, Force K, radio), `view`/`view2` (periscope/bridge renderer, full chart), `panel` (cabin instruments, chart table), `land` (land, aground, night lights), `mission` (briefings, career, uniform screen), `menu`, `music`, `sound`, `text`, `screen`, `video`, `math`, `vars` |
-| `tools/gen.py` | Generates `src/gen/*.inc`: font, **all strings (HU/EN table `STRINGS`)**, palettes, ship sprites (`ship_img`), and LPT. It `exec`s `panel_gfx.py`, `missions.py`, `pics.py` and `music.py`. |
+| `tools/gen.py` | Generates `src/gen/*.inc`: font, **all strings (HU/EN table `STRINGS`)**, palettes, ship sprites (`ship_img`), and LPT. It `exec`s `panel_gfx.py`, `missions.py`, `pics.py`, `finale.py` and `music.py` (tunes: `TUNES`, original compositions). |
+| `tools/finale.py` | Career finale picture (Grand Harbour celebration), drawn at 640×304 and reduced to 160×152 with ≤ 8 colours per 8-line band → `finale.bin` in the DAT; preview `src/gen/finale_preview.png`. Shown by `career_done` (mission.asm) with `music_finale`. |
 | `tools/land.py` | Land map (64×64 cells of 512 m) and lighthouses (`LIGHTS`) → `src/gen/land.inc` |
 | `tools/missions.py` | The 30 career missions (type, date, target, time limit, allies) |
 | `tools/mkdat.py` | Packs `THEDEEP.DAT` (pictures, music, page-2 code `code2.bin`) |
@@ -88,7 +89,7 @@ The tests use ep128emu (github.com/istvan-v/ep128emu) as a library plus `test/ep
 - Key codes: 46 SPACE, 39 DOWN, 3B UP, 17 TAB, 00 N, 4C P, 02 B.
   On the title screen SPACE leads to the mode menu, and career is 3× DOWN.
 - To set up a scene, poke `ships+…`, `sub_x/sub_y` (w16), `conv_spd 0`, `conv_wait 30000`, `clk_hour` and so on after the briefing.
-  Good examples are `test/igs.src` (one ship per periscope shot), `test/col_hu.src` (charts with convoy and allies) and `test/night.src`.
+  Good examples are `test/fin_hu.src` (career end: poke `mis_no 30`, `mis_result 1`), `test/igs.src` (one ship per periscope shot), `test/col_hu.src` (charts with convoy and allies) and `test/night.src`.
 - Pitfalls:
   - Escorts shell you on the surface. Put the sub at periscope depth (`sub_depth+1 11`, `ballast 128`, `peri_up 1`).
   - Give allies a valid `SH_TONS` name index (0..4), or the radio prints garbage.

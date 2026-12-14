@@ -21,6 +21,8 @@ music_funeral:  ld hl,tune_funeral
                 jr music_play
 music_brief:    ld hl,tune_brief
                 jr music_play
+music_finale:   ld hl,tune_finale
+                jr music_play
 music_sad:      ld hl,tune_sad
 ; HL = tune: db vol1, vol2 : dw melody, bass
 music_play:

@@ -333,6 +333,10 @@ STRINGS = [
  ('s_award', 'KITÜNTETÉS:', 'AWARDED:'),
  ('s_retry', 'SPACE: ÚJRA   ESC: MENÜ', 'SPACE: RETRY   ESC: MENU'),
  ('s_carend', 'A KARRIER VÉGET ÉRT. GRATULÁLUNK!', 'YOUR CAREER IS COMPLETE. WELL DONE!'),
+ ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
+ ('s_fin2', 'A HMS UNWAVERING HAZATÉRT MÁLTÁRA', 'HMS UNWAVERING IS HOME IN MALTA'),
+ ('s_fin3', 'KÖSZÖNJÜK, KAPITÁNY!', 'THANK YOU, CAPTAIN!'),
+ ('s_fin4', 'SPACE: VISSZA A FŐMENÜBE', 'SPACE: BACK TO THE MAIN MENU'),
  ('s_unif', 'SZOLGÁLATI LAP', 'SERVICE RECORD'),
  ('s_umis', 'KÜLDETÉSEK:', 'MISSIONS:'),
  ('s_utons', 'ÖSSZES BRT:', 'TOTAL GRT:'),
@@ -600,6 +604,7 @@ print('generated', len(CHARS), 'glyphs,', len(STRINGS), 'strings')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_gfx.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template
