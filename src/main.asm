@@ -290,6 +290,7 @@ K_LEFT  equ 0x3D
 K_ENTER equ 0x3E
 K_M     equ 0x40
 K_L     equ 0x34
+K_K     equ 0x32
 K_SPACE equ 0x46
 K_P     equ 0x4C
 K_F1    equ 0x27
@@ -447,6 +448,7 @@ code2:
         INCLUDE "weapons.asm"
         INCLUDE "allies.asm"
         INCLUDE "land.asm"
+        INCLUDE "help.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:

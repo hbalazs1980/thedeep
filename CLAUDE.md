@@ -18,6 +18,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 | Path | What |
 |---|---|
 | `src/main.asm` | Entry, includes, memory map, ASSERTs. Page 0/1 code ends at `prog_end` (must be ≤ 0x8000). |
+| `src/help.asm` | In-mission guidance (page 2): `phase_tick` posts “TASK: …” when `mis_phase` changes (search / attack / shadow / return / run); `H` = task + hint page (`help_task`, `help_hint` priority list), `K` = key page (`k_0`…`k_13` strings). |
 | `src/*.asm` | `game` (main loop), `sim` (physics, clock, fuel/battery), `ships` (AI, convoys), `weapons`, `allies` (friendly subs, Force K, radio), `view`/`view2` (periscope/bridge renderer, full chart), `panel` (cabin instruments, chart table), `land` (land, aground, night lights), `mission` (briefings, career, uniform screen), `menu`, `music`, `sound`, `text`, `screen`, `video`, `math`, `vars` |
 | `tools/gen.py` | Generates `src/gen/*.inc`: font, **all strings (HU/EN table `STRINGS`)**, palettes, ship sprites (`ship_img`), and LPT. It `exec`s `panel_gfx.py`, `missions.py`, `pics.py`, `finale.py` and `music.py` (tunes: `TUNES`, original compositions). |
 | `tools/finale.py` | Career finale picture (Grand Harbour celebration), drawn at 640×304 and reduced to 160×152 with ≤ 8 colours per 8-line band → `finale.bin` in the DAT; preview `src/gen/finale_preview.png`. Shown by `career_done` (mission.asm) with `music_finale`. |
@@ -44,7 +45,7 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - The script runs these steps: land.py → gen.py → `mkdat.py --inc` → sjasmplus → mkdat.py. Python 3 needs Pillow.
 - sjasmplus: build it from github.com/z00m128/sjasmplus (cmake), or use the AUR package `sjasmplus-z00m128`.
 - Watch the two ASSERTs: `prog_end <= 0x8000` (main program, loaded by EXOS) and `code2_end <= 0xC000` (page-2 extension).
-  `code2` was about 0xB8CE at the last check, so keep an eye on page-2 space.
+  At the last check `prog_end` was 0x7881 and `code2_end` 0xBD30 (only ~700 bytes left in page 2): move code to page 0/1 or trim before adding big features.
 - After `./docs.sh`, check that each cheatsheet PDF is still 1 page, for example with `pypdf` or `pdfinfo`.
 
 ## Memory / architecture (important)

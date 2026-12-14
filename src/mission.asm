@@ -422,6 +422,7 @@ mission_tick:
         ld hl,(mis_elapsed)
         inc hl
         ld (mis_elapsed),hl
+        call phase_tick
         ld a,(game_mode)
         cp GM_FREE
         ret z

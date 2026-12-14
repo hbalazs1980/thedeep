@@ -223,6 +223,20 @@ game_loop:
         KEYHIT K_ESC
         jp nz,.pause
 .nesc:
+        KEYHIT K_H
+        jr z,.nhlp
+        xor a
+        jr .hlp
+.nhlp:  KEYHIT K_K
+        jr z,.nkey
+        ld a,1
+.hlp:   call help_show
+        ld a,(frame_cnt)
+        ld (last_frame),a
+        ld a,1
+        ld (in_reset),a
+        jp game_loop
+.nkey:
         KEYHIT K_F1
         call nz,save_game
         KEYHIT K_F2

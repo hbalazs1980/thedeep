@@ -85,6 +85,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 ## Játékmenet
 
+* **Feladat és súgó:** az üzenetsor mindig kiírja a következő feladatot (keresd meg a konvojt, süllyeszd el a célpontokat, térj vissza a kikötőbe). Játék közben a <kbd>H</kbd> megmutatja a feladatot, az állást, a hátralévő időt és egy helyzethez illő tippet, a <kbd>K</kbd> a billentyűkiosztást.
 * A körzet 32×32 km. Időnként rádióüzenet jelez egy konvojt, irányszöggel. A konvojt teherhajók és tankerek alkotják, rombolók kísérik. A konvojok cikcakkban haladnak, és később egyre nagyobbak.
 * A felszínen gyors vagy (dízel), de messziről látnak. Periszkópmélységben felemelt periszkóppal közelebbről vesznek észre. Mélyen csak a hidrofonon hallasz. 80 m alatt (termoklin) fele akkora távolságról fognak be a rombolók szonárjai. A gyors haladás zajos.
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
