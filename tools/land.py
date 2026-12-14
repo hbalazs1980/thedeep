@@ -104,6 +104,7 @@ def emit(path):
         kh = h * 326 // 64
         assert kw < 65536 and kh < 65536
         out.append('        dw %d,%d,%d,%d : db %d' % (x, y, kw, kh, sh))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write('\n'.join(out) + '\n')
 
 
