@@ -1,5 +1,0 @@
-wait 700
-type              load "file:thedeep.com"|
-wait 30
-peek 3347 6
-peek 3331 4

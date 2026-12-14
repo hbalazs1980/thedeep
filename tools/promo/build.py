@@ -129,7 +129,13 @@ def ep_logo(w_mm, shadow=True):
             f'{_LOGO_IN}</svg>')
 
 
-FONTS = '''
+FONTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+FONTFACES = ''.join(
+    f"@font-face {{ font-family:'{n}'; font-weight:{w}; font-style:{st}; src:url('file://{FONTDIR}/{f}.woff2') format('woff2') }}\n"
+    for n, w, st, f in [('Inter Display', 900, 'normal', 'InterDisplay-Black'), ('Inter Display', 900, 'italic', 'InterDisplay-BlackItalic'), ('Inter Display', 800, 'italic', 'InterDisplay-ExtraBoldItalic'), ('Inter Display', 800, 'normal', 'InterDisplay-Black'), ('Inter', 400, 'normal', 'Inter-Regular'), ('Inter', 400, 'italic', 'Inter-Italic'), ('Inter', 600, 'normal', 'Inter-SemiBold'), ('Inter', 700, 'normal', 'Inter-Bold'), ('Inter', 800, 'normal', 'Inter-ExtraBold'), ('Inter', 900, 'normal', 'Inter-ExtraBold'), ('Unifont', 400, 'normal', 'unifont')])
+
+
+FONTS = FONTFACES + '''
 @page { margin:0 }
 * { box-sizing:border-box; margin:0; padding:0 }
 html,body { background:#fff }
@@ -234,7 +240,7 @@ def poster(lang, bleed=3, cover=False):
 <!-- logo -->
 <div class="abs" style="left:{b+24}mm;top:{b+20}mm">{chrome('pt', 25, 76, 250, 96, 36, 25, 88)}</div>
 <div class="abs" style="left:0;width:{W}mm;top:{b+112}mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
-  font-size:10.5mm;letter-spacing:1.6mm;color:#ff4fa3;-webkit-text-stroke:.25mm #140626;text-shadow:0 0 1.5mm #ff4fa3,0 0 5mm #b03a6a,.8mm .8mm 0 #140626">{t['sub']}</div>
+  font-size:10.5mm;letter-spacing:1.6mm;color:#fff4c8;-webkit-text-stroke:.3mm #140626;text-shadow:.8mm .8mm 0 #140626,0 0 2.5mm #ff4fa3,0 0 7mm #140626">{t['sub']}</div>
 <div class="abs" style="right:{b+10}mm;top:{b+205}mm">{burst(t['burst'], 46)}</div>
 <!-- copy -->
 <div class="abs" style="left:{b+14}mm;width:{297-28}mm;top:{b+265}mm;color:#fff">
@@ -286,7 +292,7 @@ def jc_outside(t, p):
  <div class="abs pix" style="left:30.5mm;top:1.7mm;font-size:3.6mm;color:#ffd65a;letter-spacing:.45mm">128</div>
  <div class="abs" style="left:1mm;top:10mm">{chrome(p+'c', 6.6, 21, 61, 28, 7.5, 7.2, 25.5, ext=.8)}</div>
  <div class="abs" style="left:0;width:{FRONT}mm;top:38.5mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
-   font-size:3mm;letter-spacing:.35mm;color:#ff4fa3;text-shadow:0 0 .8mm #ff4fa3,.25mm .25mm 0 #140626">{t['sub']}</div>
+   font-size:3mm;letter-spacing:.35mm;color:#fff4c8;text-shadow:.25mm .25mm 0 #140626,0 0 .8mm #ff4fa3,0 0 2mm #140626">{t['sub']}</div>
  <div class="abs" style="right:2mm;top:47mm">{burst(t['burst'], 14)}</div>
  <div class="abs" style="left:0;bottom:0;width:{FRONT}mm;height:6.4mm;background:#07061c"></div>
  <div class="abs" style="left:0;bottom:6.4mm;width:{FRONT}mm;height:1.6mm;transform:scaleY(-1)">{stripes(100,6)}</div>
