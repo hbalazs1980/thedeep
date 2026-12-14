@@ -1,5 +1,5 @@
 # exec'd from gen.py (after pics.py): career finale picture, 160 x 152, 19 bands of 8 colours
-# Evening in Grand Harbour, Malta: HMS UNWAVERING moored at the quay flying the Jolly Roger,
+# Evening in Grand Harbour, Malta: HMS UNDERTOW moored at the quay flying the Jolly Roger,
 # crew on deck, cheering crowd, Valletta's bastions and dome, fireworks and signal flares.
 # Drawn at 640 x 304 (one picture pixel = 4 x 2), reduced, then each band is cut to 8 colours.
 from PIL import Image as _Im, ImageDraw as _Dr

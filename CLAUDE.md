@@ -6,7 +6,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 - An original submarine simulator for the **Enterprise 128** (Z80, Nick + Dave chips, EXOS 2.x).
   It is written in Z80 assembly for **sjasmplus**. The program is an EXOS type-5 `THEDEEP.COM` plus a data file `THEDEEP.DAT`.
   Save files are `THEDEEP.SAV` (game) and `THEDEEP.CAR` (career).
-- Setting: a Royal Navy U-class submarine, HMS UNWAVERING, operating from Malta in 1940–44.
+- Setting: a Royal Navy U-class submarine, HMS UNDERTOW, operating from Malta in 1940–44.
   There is a 30-mission career with ranks and medals, plus allied submarines and Force K in fleet missions.
 - The game is fully bilingual (Hungarian and English): a menu option chooses the language at runtime.
   Every user-visible string exists in both languages.
@@ -19,6 +19,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 |---|---|
 | `src/main.asm` | Entry, includes, memory map, ASSERTs. Page 0/1 code ends at `prog_end` (must be ≤ 0x8000). |
 | `src/help.asm` | In-mission guidance (page 2): `phase_tick` posts “TASK: …” when `mis_phase` changes (search / attack / shadow / return / run); `H` = task + hint page (`help_task`, `help_hint` priority list), `K` = key page (`k_0`…`k_13` strings). |
+| damage model | `sec_cond` (vars.asm, 6 bytes: bow, tower, battery, engine, stern, hull; 100 = intact). `add_damage` (ships.asm, random section) / `add_damage_z` (C = section) takes 3× the points from one section, overflow goes to the hull; `dmg_recalc` sets `damage` = sum of deficits / 3 (100 = sunk). Effects below 50%: bow reload half speed (sim `tubes_tick`), tower radio out (allies `radio_key`) and <25% periscope (sim P key), battery 2× drain, engine half speed, stern half turn rate, hull leak. Dock repair: +1% per section every `REP_SEC` = 240 game s (sim.asm). `D` = `dmg_show` (help.asm) with the side view from `src/gen/dmgsub.inc` (gen.py `_dmg_shape`, spans in 2-px units, palette `DMG_C1..3` in bands 2–8). Save magic is `TDP7`. |
 | `src/*.asm` | `game` (main loop, segment switching, trampolines), `sim` (physics, clock, fuel/battery with real U-class rates: tables `bat_drain`/`bat_chg`/`fuel_drain` in 1/16 resp. 1/256 units per game second), `mtick` (mission_tick, objectives, tutorial), `ships` (AI, convoys), `weapons`, `allies` (friendly subs, Force K, radio), `view`/`view2` (periscope/bridge renderer, full chart), `panel` (cabin instruments, chart table), `land` (land, aground, night lights), `mission` (briefings, career, uniform screen, finale; code3), `menu` (code3), `music`, `sound`, `text`, `screen`, `video`, `math`, `vars` |
 | `tools/gen.py` | Generates `src/gen/*.inc`: font, **all strings (HU/EN table `STRINGS`)**, palettes, ship sprites (`ship_img`), and LPT. It `exec`s `panel_gfx.py`, `missions.py`, `pics.py`, `finale.py` and `music.py` (tunes: `TUNES`, original compositions). |
 | `tools/finale.py` | Career finale picture (Grand Harbour celebration), drawn at 640×304 and reduced to 160×152 with ≤ 8 colours per 8-line band → `finale.bin` in the DAT; preview `src/gen/finale_preview.png`. Shown by `career_done` (mission.asm) with `music_finale`. |
@@ -45,7 +46,7 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - The script runs these steps: land.py → gen.py → `mkdat.py --inc` → sjasmplus → mkdat.py. Python 3 needs Pillow.
 - sjasmplus: build it from github.com/z00m128/sjasmplus (cmake), or use the AUR package `sjasmplus-z00m128`.
 - Watch the three ASSERTs: `prog_end <= 0x8000` (main program, loaded by EXOS), `code2_end <= 0xC000` (in-game page-2 code) and `code3_end <= 0xC000` (page-2 overlay: menus and mission screens).
-  At the last check: `prog_end` 0x78AA (~1.9 KB free), `code2_end` 0xACDB (~4.9 KB free), `code3_end` 0x914A (~11.8 KB free). New menu/screen code goes to code3, new in-game code to code2.
+  At the last check: `prog_end` 0x7B8E (~1.1 KB free), `code2_end` 0xB128 (~3.8 KB free), `code3_end` 0x914A (~11.8 KB free). New menu/screen code goes to code3, new in-game code to code2.
 - After `./docs.sh`, check that each cheatsheet PDF is still 1 page, for example with `pypdf` or `pdfinfo`.
 
 ## Memory / architecture (important)

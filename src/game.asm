@@ -157,6 +157,11 @@ new_game_state:
         ld (oxygen),hl
         xor a
         ld (warn_flags),a
+        ld hl,sec_cond
+        ld b,6
+.sc:    ld (hl),100
+        inc hl
+        djnz .sc
         ld a,255
         ld (air),a
         ld a,100
@@ -225,7 +230,11 @@ game_loop:
         KEYHIT K_ESC
         jp nz,.pause
 .nesc:
-        KEYHIT K_H
+        KEYHIT K_D
+        jr z,.ndmg
+        call dmg_show
+        jr .hres
+.ndmg:  KEYHIT K_H
         jr z,.nhlp
         xor a
         jr .hlp
@@ -233,7 +242,7 @@ game_loop:
         jr z,.nkey
         ld a,1
 .hlp:   call help_show
-        ld a,(frame_cnt)
+.hres:  ld a,(frame_cnt)
         ld (last_frame),a
         ld a,1
         ld (in_reset),a

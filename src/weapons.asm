@@ -426,7 +426,8 @@ enemy_gun:
         cp c
         jr nc,.splash
         ld a,b
-        call add_damage
+        ld c,1
+        call add_damage_z
         ld a,COL_ORANGE
         ld (flash_col),a
         ld a,4

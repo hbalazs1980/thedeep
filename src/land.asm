@@ -135,7 +135,8 @@ aground:
         cp 3
         ret c                   ; slow: just touched the bottom
         ld a,4
-        call add_damage
+        ld c,0
+        call add_damage_z
         ld de,m_aground
         ld a,2
         jp post_msg

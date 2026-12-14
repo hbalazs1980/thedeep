@@ -865,6 +865,13 @@ r_st:   dw r_s0, r_s1, r_s0, r_s3, r_s4
 ; radio keys: 1 contact report, 2 attack signal, 3 status request
 radio_key:
         ld b,a
+        ld a,(sec_cond+1)       ; tower below 50%: radio out
+        cp 50
+        jr nc,.rok
+        ld de,m_radiod
+        ld a,2
+        jp post_msg
+.rok:
         ld a,(sub_depth+1)
         cp 15
         jr c,.ok

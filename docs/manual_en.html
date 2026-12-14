@@ -51,13 +51,13 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 <div class="toc">
 1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
 5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Controls: keyboard and joystick<br>
-9. Handling the submarine<br>10. Weapons<br>11. Our boat: HMS UNWAVERING<br>12. British units: our comrades<br>13. The enemy: Italian and German ships<br>
+9. Handling the submarine<br>10. Weapons<br>11. Our boat: HMS UNDERTOW<br>12. British units: our comrades<br>13. The enemy: Italian and German ships<br>
 14. Fleet missions and the radio<br>15. The campaign: the story of the 30 missions<br>16. Harbour and resupply<br>17. Time of day and time acceleration<br>18. Tactical tips<br>19. Technical notes
 </div>
 
 <h2>1. About the game</h2>
 <p>THE DEEP is a real-time submarine simulator for the Enterprise. It is November 1940. The Royal Navy’s <b>10th Submarine Flotilla</b>
-attacks, from Malta, the Italian and German convoys carrying supplies to the Axis armies in North Africa. You command <b>HMS UNWAVERING</b>,
+attacks, from Malta, the Italian and German convoys carrying supplies to the Axis armies in North Africa. You command <b>HMS UNDERTOW</b>,
 a small U-class submarine. You start as a midshipman and rise to captain over 30 missions.</p>
 <p>You steer the boat with the engine telegraph, the rudder, the ballast tanks and the dive planes, search for targets from the bridge, through the periscope
 and on the hydrophone, and attack with torpedoes or, on the surface, with the deck gun. The displays recall a real submarine cabin:
@@ -178,7 +178,7 @@ These pictures show the jacket at every point of the campaign where something ch
 </div>
 
 <h3>The end of the campaign</h3>
-<p>After mission 30 and the final promotion a march of its own plays and the finale appears: HMS UNWAVERING comes home to Malta's Grand Harbour in the evening.
+<p>After mission 30 and the final promotion a march of its own plays and the finale appears: HMS UNDERTOW comes home to Malta's Grand Harbour in the evening.
 She flies the Jolly Roger (British submarines really did fly it when returning from a successful patrol, the white bars count the ships sunk) and the White Ensign at the stern.
 The crew is on deck, a cheering crowd fills the quay, and fireworks rise over Valletta's bastions and dome. Below is your total tonnage sunk. <kbd>SPACE</kbd> takes you back to the main menu.</p>
 <figure><img src="img/v10_en_finale.png" style="width:72%"><figcaption>Figure 5 – The victory finale after mission 30.</figcaption></figure>
@@ -299,6 +299,7 @@ Breakthrough missions have no targets: every enemy is plain red there, keep away
 <tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause. While paused, <kbd>M</kbd>: back to the main menu, any other key: resume.</td></tr>
 <tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Save / load</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Task and hint</b>: the mission objective, your progress, the time left, the next step and advice for the current situation. Then <kbd>SPACE</kbd>: keys, <kbd>ESC</kbd>: back.</td></tr>
+<tr><td><kbd>D</kbd></td><td><b>Damage report</b>: a side view of the boat with the damaged sections, and the condition of each section in per cent (see chapter 9). <kbd>SPACE</kbd> or <kbd>ESC</kbd>: back to the game.</td></tr>
 <tr><td><kbd>K</kbd></td><td><b>Keys</b>: the full key layout during the game. <kbd>SPACE</kbd> or <kbd>ESC</kbd>: back to the game.</td></tr>
 </table>
 <h3>Task, hint and key help during the game</h3>
@@ -361,13 +362,30 @@ the message line warns you ("BATTERY BELOW 20%! CHARGE ON SURFACE!"). When it is
 <li><b>Charge at night.</b> In the dark a boat on the surface is hard to see. One night (4.5–6 hours at slow speed) is enough for a full charge.</li>
 <li><b>After a depth-charge attack</b> creep away slowly, and only surface to charge when the destroyers' stripes have gone from the hydrophone.</li>
 </ul>
-<h3>Damage and depth limit</h3>
-<p>The U-class was a small coastal submarine and could not go deep. Below 100 m the hull creaks and takes damage, and the alarm bell rings. The seabed is at 250 m. Above 50% damage water leaks in (the ballast grows),
-above 60% speed is halved, and at 100% the submarine sinks.</p>
+<h3>Depth limit</h3>
+<p>The U-class was a small coastal submarine and could not go deep. Below 100 m the hull creaks and takes damage, and the alarm bell rings. The seabed is at 250 m.</p>
+<h3>Damage and the damage report (<kbd>D</kbd>)</h3>
+<p>The boat has six sections, each with its own condition: <b>100% is undamaged</b>, 0% is wrecked. A hit strikes one section: depth charges and air bombs any of them,
+a destroyer's gun the tower, running aground the bow, too much depth and the seabed the pressure hull. What a section can no longer take goes on to the pressure hull.
+The DAMAGE bar on the panel shows the total: when it reaches 100% the submarine sinks.</p>
+<p>The <kbd>D</kbd> key pauses the game and shows the <b>damage report</b>. At the top is a side view of the boat: each section is green (above 70%), yellow (40–70%) or red (below 40%),
+and its number refers to the list below. The list gives each section's name, condition and what is out of action because of it. At the bottom is the repair status: at sea it says that repairs
+are only possible in the dockyard, in the harbour it shows the time left.</p>
+<table><tr><th style="width:34%">Section</th><th>Below 50%</th></tr>
+<tr><td>1. Bow – torpedo room, tubes</td><td>the tubes reload at half speed</td></tr>
+<tr><td>2. Tower – periscope, radio</td><td>the radio is out; below 25% the periscope too (it cannot be raised)</td></tr>
+<tr><td>3. Battery room</td><td>the battery drains twice as fast</td></tr>
+<tr><td>4. Engine room – diesels, motors</td><td>half speed only</td></tr>
+<tr><td>5. Stern – rudder, propellers</td><td>the boat turns at half rate</td></tr>
+<tr><td>6. Pressure hull</td><td>water leaks in and the ballast slowly fills (blow it or surface)</td></tr></table>
+<figure><img src="img/v12_en_damage.png" style="width:60%"><figcaption>Figure 18 – The damage report (<kbd>D</kbd>) after a depth-charge attack. The tower is at 30% (red), so the radio is out; the stern is at 40% (yellow), so we turn more slowly. The pressure hull is the colour of the number 6 under the keel.</figcaption></figure>
+<p><b>Repairs.</b> Nothing can be repaired at sea, only in the Malta dockyard (chapter 16). There every damaged section gains <b>1% every 4 minutes</b>, all at the same time. A section at 50%
+is as good as new after about 3 hours 20 minutes, a wrecked one after about 6 hours 40 minutes. This is realistic: in Malta repairs really took days, with the air raids going on all the while.
+If time is short you may decide to put to sea again with a half-repaired boat.</p>
 
 <h2>10. Weapons</h2>
 <h3>Torpedoes</h3>
-<p>HMS UNWAVERING has 4 bow tubes and carries 8 <b>Mk VIII</b> torpedoes in all (4 in the tubes, 4 reloads). On the surface and at periscope depth a torpedo (<kbd>SPACE</kbd> or fire)
+<p>HMS UNDERTOW has 4 bow tubes and carries 8 <b>Mk VIII</b> torpedoes in all (4 in the tubes, 4 reloads). On the surface and at periscope depth a torpedo (<kbd>SPACE</kbd> or fire)
 runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torpedoes cannot be fired from deeper than 20 m.</p>
 <ul>
 <li>Torpedoes run at 45 knots with a range of about 4.5 km. You can follow them on the chart as red dots.</li>
@@ -381,9 +399,9 @@ up to 5.5 km away. There are 120 rounds on board. Finish off small ships and dam
 <h3>Lewis gun</h3>
 <p>A Lewis machine gun on the bridge defends against aircraft. <kbd>J</kbd> fires a burst at the approaching aircraft (surface only). If you hit it, it turns away or may even crash.</p>
 
-<h2 class="brk">11. Our boat: HMS UNWAVERING</h2>
+<h2 class="brk">11. Our boat: HMS UNDERTOW</h2>
 <p>The U class was the Royal Navy's small, cheap submarine, first designed for training. In the shallow, clear waters of the Mediterranean its small size became its strength:
-hard to see from the air, quick to dive and handy. The 10th Flotilla at Malta was made up almost entirely of U-class boats. <b>HMS UNWAVERING</b> is a made-up name in the style of the real U-class boats (HMS UNSWERVING, UNBENDING, UNSHAKEN, UPHOLDER). Her data are real, her story is fictional.</p>
+hard to see from the air, quick to dive and handy. The 10th Flotilla at Malta was made up almost entirely of U-class boats. <b>HMS UNDERTOW</b> is a made-up name in the style of the real U-class boats (HMS UNSWERVING, UNBENDING, UNSHAKEN, UPHOLDER). Her data are real, her story is fictional.</p>
 <table><tr><th style="width:38%">Item</th><th>Real boat</th><th>In the game</th></tr>
 <tr><td>Displacement</td><td>about 540 t surfaced, 730 t submerged</td><td>–</td></tr>
 <tr><td>Length / beam</td><td>58 m / 4.9 m</td><td>–</td></tr>
@@ -400,9 +418,9 @@ hard to see from the air, quick to dive and handy. The 10th Flotilla at Malta wa
 small target. Weaknesses: few torpedoes, slow underwater (you cannot catch a convoy submerged), small battery.</p>
 
 <figure class="ship"><img src="img/ships/uclass.svg" style="width:62%">
-<figcaption>Figure 18 – <b>U-class submarine (HMS UNWAVERING and her sisters)</b>: side view. The conning tower with the two periscopes in the middle, the 12-pounder forward of it. The part below the waterline is shown faintly.</figcaption></figure>
+<figcaption>Figure 19 – <b>U-class submarine (HMS UNDERTOW and her sisters)</b>: side view. The conning tower with the two periscopes in the middle, the 12-pounder forward of it. The part below the waterline is shown faintly.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allysub.png">
-<figcaption>Figure 19 – <b>U-class submarine in the game</b>: a friendly boat on the surface, from 600 m at X4 periscope zoom.</figcaption></figure>
+<figcaption>Figure 20 – <b>U-class submarine in the game</b>: a friendly boat on the surface, from 600 m at X4 periscope zoom.</figcaption></figure>
 
 <h2>12. British units: our comrades</h2>
 <p>In the fleet missions (see chapter 14) you are not alone at sea. Friendly units show on the chart and on the hydrophone. Their names change with the period of the war,
@@ -417,17 +435,17 @@ just as boats came and went in reality.</p>
 <tr><td>L- and J-class destroyers (LIVELY, JERVIS)</td><td>1,700–1,900 t, 36 kn, six to eight 4.7-inch (120 mm) guns, torpedoes.</td><td>Gun range 6 km. Sinks if it takes too many hits.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/arethusa.svg" style="width:100%">
-<figcaption>Figure 20 – <b>Arethusa-class light cruiser (AURORA, PENELOPE)</b>: two funnels, two twin turrets forward and two aft.</figcaption></figure>
+<figcaption>Figure 21 – <b>Arethusa-class light cruiser (AURORA, PENELOPE)</b>: two funnels, two twin turrets forward and two aft.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/cruiser.png">
-<figcaption>Figure 21 – <b>Arethusa-class light cruiser (AURORA, PENELOPE) in the game</b>, from 3.3 km at X4 zoom. This is the Force K cruiser in 1940–42.</figcaption></figure>
+<figcaption>Figure 22 – <b>Arethusa-class light cruiser (AURORA, PENELOPE) in the game</b>, from 3.3 km at X4 zoom. This is the Force K cruiser in 1940–42.</figcaption></figure>
 <figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
-<figcaption>Figure 22 – <b>Dido-class light cruiser (CLEOPATRA)</b>: upright funnels, three turrets forward and two aft.</figcaption></figure>
+<figcaption>Figure 23 – <b>Dido-class light cruiser (CLEOPATRA)</b>: upright funnels, three turrets forward and two aft.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/dido.png">
-<figcaption>Figure 23 – <b>Dido-class light cruiser (CLEOPATRA) in the game</b>, from 3.3 km at X4 zoom. From 1943 (mission 20 on) this is the Force K cruiser.</figcaption></figure>
+<figcaption>Figure 24 – <b>Dido-class light cruiser (CLEOPATRA) in the game</b>, from 3.3 km at X4 zoom. From 1943 (mission 20 on) this is the Force K cruiser.</figcaption></figure>
 <figure class="ship"><img src="img/ships/ldd.svg" style="width:70%">
-<figcaption>Figure 24 – <b>L-class destroyer (LIVELY, LANCE)</b>: one raked funnel, three twin turrets, torpedo tubes amidships. The J class (JERVIS) is similar.</figcaption></figure>
+<figcaption>Figure 25 – <b>L-class destroyer (LIVELY, LANCE)</b>: one raked funnel, three twin turrets, torpedo tubes amidships. The J class (JERVIS) is similar.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allydd.png">
-<figcaption>Figure 25 – <b>L-class destroyer (LIVELY) in the game</b>, from 2 km at X4 zoom. JERVIS looks the same from 1943.</figcaption></figure>
+<figcaption>Figure 26 – <b>L-class destroyer (LIVELY) in the game</b>, from 2 km at X4 zoom. JERVIS looks the same from 1943.</figcaption></figure>
 <p>Names: 1940–41 UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942 UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44 UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
 <h2 class="brk">13. The enemy: Italian and German ships</h2>
@@ -442,21 +460,21 @@ the Italian ships and ran them with German crews under new designations (TA, KT)
 <tr><td><b>Aircraft</b></td><td>Cant Z.506 floatplanes, Ju 88 and other bombers from Sicily and Sardinia.</td><td>Patrol by day and bomb boats on the surface or shallow.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
-<figcaption>Figure 26 – <b>Italian freighter</b> (about 5000 GRT): superstructure and funnel amidships, hatches fore and aft, masts with cargo derricks.</figcaption></figure>
+<figcaption>Figure 27 – <b>Italian freighter</b> (about 5000 GRT): superstructure and funnel amidships, hatches fore and aft, masts with cargo derricks.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/freighter.png">
-<figcaption>Figure 27 – <b>Italian freighter in the game</b>, from 1.9 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 28 – <b>Italian freighter in the game</b>, from 1.9 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/tanker.svg" style="width:95%">
-<figcaption>Figure 28 – <b>Tanker</b>: engine room and funnel aft, the bridge amidships, the long low tank deck between them.</figcaption></figure>
+<figcaption>Figure 29 – <b>Tanker</b>: engine room and funnel aft, the bridge amidships, the long low tank deck between them.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/tanker.png">
-<figcaption>Figure 29 – <b>Tanker in the game</b>, from 2.3 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 30 – <b>Tanker in the game</b>, from 2.3 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/soldati.svg" style="width:68%">
-<figcaption>Figure 30 – <b>Soldati-class Italian destroyer</b>: one funnel, two twin turrets fore and aft, two sets of torpedo tubes.</figcaption></figure>
+<figcaption>Figure 31 – <b>Soldati-class Italian destroyer</b>: one funnel, two twin turrets fore and aft, two sets of torpedo tubes.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/destroyer.png">
-<figcaption>Figure 31 – <b>Soldati-class Italian destroyer in the game</b>, from 2 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 32 – <b>Soldati-class Italian destroyer in the game</b>, from 2 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/spica.svg" style="width:52%">
-<figcaption>Figure 32 – <b>Spica-class torpedo boat</b>: small and low, one funnel, three 100 mm guns. The most common convoy escort.</figcaption></figure>
+<figcaption>Figure 33 – <b>Spica-class torpedo boat</b>: small and low, one funnel, three 100 mm guns. The most common convoy escort.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/torpboat.png">
-<figcaption>Figure 33 – <b>Spica-class torpedo boat in the game</b>, from 1.6 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 34 – <b>Spica-class torpedo boat in the game</b>, from 1.6 km at X4 zoom.</figcaption></figure>
 <h3>German ships (September 1943 – 1944)</h3>
 <table><tr><th style="width:22%">Type</th><th style="width:36%">Real history</th><th>In the game</th></tr>
 <tr><td><b>TA torpedo boats</b></td><td>Seized Italian torpedo boats and destroyers with German crews.</td><td>Torpedo boat / destroyer; German escorts are more skilled.</td></tr>
@@ -484,7 +502,7 @@ A destroyer can also ram you if you stay on the surface or at periscope depth. I
 “WITH US: 3 SUBMARINES + FORCE K”. In a fleet objective the tonnage sunk <b>together</b> counts. Ships sunk by your comrades do not count as your own sinkings,
 but they bring the objective closer.</p>
 <figure class="half"><img src="img/v6_en_orders.png"> <img src="img/v6_en_radio.png">
-<figcaption>Figure 34 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
+<figcaption>Figure 35 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
 <h3>The radio</h3>
 <p>Radio messages can only be sent and received <b>shallower than 14 m</b> (at periscope depth or on the surface). A message that arrives while you are deep waits and appears when you come up.</p>
 <table><tr><th style="width:16%">Key</th><th>What it does</th></tr>
@@ -501,7 +519,7 @@ but they bring the objective closer.</p>
 <li>“URGE DOES NOT ANSWER...” – the boat was sunk by the escorts. “A FRIENDLY SHIP WAS SUNK!” – we have lost a unit.</li>
 <li>“DAMAGED, RETURNING” – the cruiser has taken too many hits and breaks off.</li>
 </ul>
-<figure><img src="img/v6_en_map.png"><figcaption>Figure 35 – On the full chart friendly units are sand-coloured rings (here the boats on their patrol line). Your own boat is a white blob with a heading line.</figcaption></figure>
+<figure><img src="img/v6_en_map.png"><figcaption>Figure 36 – On the full chart friendly units are sand-coloured rings (here the boats on their patrol line). Your own boat is a white blob with a heading line.</figcaption></figure>
 <h3>Working together</h3>
 <ul>
 <li>Your comrades only see the convoy from 8 km. If you find it first, report it at once (<kbd>1</kbd>), otherwise Force K stays in harbour.</li>
@@ -554,7 +572,7 @@ You are promoted after missions 2, 7, 14, 22 and 30. The difficulty (enemy skill
 
 <h2>16. Harbour and resupply</h2>
 <p>Your own harbour is in the <b>south-west corner</b> of the area (a white square on the full chart, a small black square on the cabin chart table). Stop on the surface within
-900 m of the harbour: the crew reloads the torpedoes, refuels, charges the battery, refills the compressed air and repairs the damage.
+900 m of the harbour: the crew reloads the torpedoes, refuels, charges the battery, refills the compressed air. <b>Repairing damage is slow</b>: 1% per section every 4 minutes (see chapter 9), and <kbd>D</kbd> shows the time left. Time warp (<kbd>T</kbd>) gets it done sooner.
 When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most career missions are completed when you return here after the task.</p>
 
 <h2>17. Time of day and time acceleration</h2>
@@ -576,9 +594,9 @@ This way 10–20 hours of game time can be played in 15–60 minutes.</p>
 </ul>
 <p>The briefing marks <b>night missions</b> next to the start time ("START TIME: 22:00 - NIGHT"). These are career missions 5, 7, 8, 10, 16, 19, 20, 23, 25, 27, 28, 29 and 30, and in the long missions day also turns into night. There are no aircraft at night and you can close the convoy on the surface, but watch out for star shells.</p>
 <figure class="half"><img src="img/v8_en_nmalta.png"> <img src="img/v8_en_nconv.png">
-<figcaption>Figure 36 – The Maltese coast at night at X4: flickering town lights on the shore, and at the bottom right the flash of the Fort St Elmo lighthouse. Next to it a convoy lit by a star shell: a burning tanker, a freighter and the destroyer's gun flash on the left.</figcaption></figure>
+<figcaption>Figure 37 – The Maltese coast at night at X4: flickering town lights on the shore, and at the bottom right the flash of the Fort St Elmo lighthouse. Next to it a convoy lit by a star shell: a burning tanker, a freighter and the destroyer's gun flash on the left.</figcaption></figure>
 <figure class="half"><img src="img/v8_en_nflare.png"> <img src="img/v8_en_dfire.png">
-<figcaption>Figure 37 – A star shell lights up the convoy; the shell itself is in the upper part of the picture. A freighter burning by day, with flames and smoke.</figcaption></figure>
+<figcaption>Figure 38 – A star shell lights up the convoy; the shell itself is in the upper part of the picture. A freighter burning by day, with flames and smoke.</figcaption></figure>
 
 <h2>18. Tactical tips</h2>
 <ul>
@@ -589,7 +607,7 @@ This way 10–20 hours of game time can be played in 15–60 minutes.</p>
 <li>After firing, dive deep and turn away, because the destroyers start searching after a hit.</li>
 <li>During a depth-charge attack, follow the destroyer’s bar on the hydrophone and get below the thermocline (below 80 m).</li>
 <li>Watch the oxygen and the battery. Go slow under water and charge on the surface with the diesels at night (see chapter 9). After a long run under water, do not surface near the destroyers.</li>
-<li>Return to the harbour before all torpedoes are gone, or when damage is above 50%.</li>
+<li>Return to the harbour before all torpedoes are gone, or when an important section (<kbd>D</kbd>) is below 50%. Repairs take hours: allow for it in the time limit.</li>
 <li>The fastest way through a long, quiet passage is the full-screen chart (<kbd>TAB</kbd>) with X32 time acceleration.</li>
 <li>Use the deck gun only against lone, unescorted ships: destroyer guns and aircraft are dangerous on the surface.</li>
 <li>In a fleet mission, report the convoy (<kbd>1</kbd>) as soon as you see it: that is what sends Force K to sea. During the gun battle the escorts turn towards the cruisers – the best moment for a torpedo attack.</li>

@@ -2,7 +2,7 @@
 
 Saját fejlesztésű játék, a 80-as évek tengeralattjárós játékainak (pl. a Nautilus) műfajában, de saját grafikával, pályával, szabályokkal, és az Enterprise hardverére szabva.
 
-A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos a máltai 10. tengeralattjáró-flottilla egyik U-osztályú hajóját, a HMS UNWAVERING-et vezeti olasz és német konvojok ellen, tengerészkadétból indulva.
+A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos a máltai 10. tengeralattjáró-flottilla egyik U-osztályú hajóját, a HMS UNDERTOW-et vezeti olasz és német konvojok ellen, tengerészkadétból indulva.
 
 ## Rendszerkövetelmény
 
@@ -85,11 +85,11 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 ## Játékmenet
 
-* **Feladat és súgó:** az üzenetsor mindig kiírja a következő feladatot (keresd meg a konvojt, süllyeszd el a célpontokat, térj vissza a kikötőbe). Játék közben a <kbd>H</kbd> megmutatja a feladatot, az állást, a hátralévő időt és egy helyzethez illő tippet, a <kbd>K</kbd> a billentyűkiosztást.
+* **Feladat és súgó:** az üzenetsor mindig kiírja a következő feladatot (keresd meg a konvojt, süllyeszd el a célpontokat, térj vissza a kikötőbe). Játék közben a <kbd>H</kbd> megmutatja a feladatot, az állást, a hátralévő időt és egy helyzethez illő tippet, a <kbd>K</kbd> a billentyűkiosztást, a <kbd>D</kbd> a sérülésjelentést.
 * A körzet 32×32 km. Időnként rádióüzenet jelez egy konvojt, irányszöggel. A konvojt teherhajók és tankerek alkotják, rombolók kísérik. A konvojok cikcakkban haladnak, és később egyre nagyobbak.
 * A felszínen gyors vagy (dízel), de messziről látnak. Periszkópmélységben felemelt periszkóppal közelebbről vesznek észre. Mélyen csak a hidrofonon hallasz. 80 m alatt (termoklin) fele akkora távolságról fognak be a rombolók szonárjai. A gyors haladás zajos.
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
-* 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). 50% sérülés felett szivárog a víz (nő a ballaszt), 60% felett felére esik a sebesség, 100%-nál elsüllyedsz.
+* 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). A sérülés hat szakaszra oszlik (orr, torony, akkutér, géptér, tat, nyomásálló test). A **D** billentyű a sérülésjelentést mutatja: oldalnézet színezett szakaszokkal és szakaszonként az állapot (100% a hibátlan). 50% alatt minden szakasznak van hatása (pl. géptér: fél sebesség, test: szivárgás, torony: rádió, 25% alatt periszkóp). Az összesített sérülés 100%-ánál elsüllyedsz. Javítani csak a dokkban lehet, lassan: szakaszonként 4 percenként 1%.
 * Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik, a valódi U-osztály adatai szerint: teljes sebességgel 2,5 óra, lassú menetben kb. 60 óra alatt merül le, a dízel 4,5–9 óra alatt tölti fel. Víz alatt menj lassan, éjjel a felszínen tölts. Az üzemanyag heteken át kitart.
 * **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.

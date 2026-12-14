@@ -13,6 +13,8 @@ bat_drain:  db 5, 4, 5, 23, 116         ; 1/16 unit per second
 bat_chg:    db 48, 64, 64, 48, 32       ; 1/16 unit per second (diesel)
 fuel_drain: db 6, 4, 6, 9, 18           ; 1/256 unit per second
 bat_frac:   db 0
+REP_SEC     equ 240                     ; dockyard: 1% per section per 4 game minutes
+rep_t:      dw 0
 fuel_frac:  db 0
 
 ; ---------------------------------------------------------------------
@@ -169,6 +171,16 @@ handle_input:
 .nc:    KEYHIT K_P
         jr z,.np
         ld a,(peri_up)
+        or a
+        jr nz,.pdn
+        ld a,(sec_cond+1)       ; tower below 25%: periscope wrecked
+        cp 25
+        jr nc,.pdn
+        ld de,m_perid
+        ld a,2
+        call post_msg
+        jr .np
+.pdn:   ld a,(peri_up)
         xor 1
         ld (peri_up),a
         call beep
@@ -377,9 +389,9 @@ sub_tick:
         jr nz,.pw
         ld hl,0
 .pw:    ; damage limits speed: >60% -> half
-        ld a,(damage)
-        cp 60
-        jr c,.dl
+        ld a,(sec_cond+3)       ; engine room below 50%
+        cp 50
+        jr nc,.dl
         sra h
         rr l
 .dl:    ; approach
@@ -426,7 +438,14 @@ sub_tick:
         jr z,.noturn
         ex de,hl
         ld hl,(sub_head)
-        bit 7,a
+        ld c,a
+        ld a,(sec_cond+4)       ; stern below 50%: half turn rate
+        cp 50
+        ld a,c
+        jr nc,.rf
+        srl d
+        rr e
+.rf:    bit 7,a
         jr nz,.tl
         add hl,de
         add hl,de
@@ -543,7 +562,8 @@ sub_tick:
         or a
         jr z,.soft
         ld a,5
-        call add_damage
+        ld c,5
+        call add_damage_z
         ld de,m_seabed
         ld a,2
         call post_msg
@@ -636,7 +656,13 @@ resources:
         ; electric drain
         ld hl,bat_drain
         call tel_rate
-        call bat_frac16
+        ld b,a
+        ld a,(sec_cond+2)       ; battery room below 50%: twice the drain
+        cp 50
+        ld a,b
+        jr nc,.bd
+        add a,a
+.bd:    call bat_frac16
         ld hl,(battery)
         or a
         sbc hl,de
@@ -738,10 +764,10 @@ bat_frac16:
         ret
 
 crush_check:
-        ; leak: damage > 50 -> slowly floods
-        ld a,(damage)
+        ; leak: pressure hull below 50% -> slowly floods
+        ld a,(sec_cond+5)
         cp 50
-        jr c,.nl
+        jr nc,.nl
         ld a,(clk_sec)
         and 3
         jr nz,.nl
@@ -765,7 +791,8 @@ crush_check:
         srl a
         srl a
         inc a
-        call add_damage
+        ld c,5
+        call add_damage_z
         ld a,(creak_t)
         or a
         jr z,.cr
@@ -782,7 +809,13 @@ crush_check:
         jp post_msg
 
 tubes_tick:
-        ld hl,tubes
+        ld a,(sec_cond)         ; bow below 50%: reload at half speed
+        cp 50
+        jr nc,.full
+        ld a,(clk_sec)
+        rrca
+        ret c
+.full:  ld hl,tubes
         ld b,4
 .lp:    ld a,(hl)
         or a
@@ -856,14 +889,27 @@ dock_check:
         jr nc,.a
         ld a,255
 .a:     ld (air),a
+        ; repairs: every section +1% per REP_SEC game seconds, all at once
         ld a,(damage)
         or a
         jr z,.d
-        ld a,(clk_sec)
-        and 3
-        jr nz,.d
-        ld hl,damage
-        dec (hl)
+        ld hl,(rep_t)
+        inc hl
+        ld (rep_t),hl
+        ld de,REP_SEC
+        or a
+        sbc hl,de
+        jr c,.d
+        ld (rep_t),hl
+        ld hl,sec_cond
+        ld b,6
+.r:     ld a,(hl)
+        cp 100
+        jr nc,.rn
+        inc (hl)
+.rn:    inc hl
+        djnz .r
+        call dmg_recalc
 .d:     ld a,8
         ld (reserve),a
         ld hl,tubes

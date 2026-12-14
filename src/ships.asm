@@ -1314,8 +1314,11 @@ dc_one:
         ld a,2
         jp post_msg
 
-; A = damage points
+; A = damage points (C = section 0..5 with add_damage_z, else random)
+; a section loses 3x the points; what it cannot take goes to the hull
 add_damage:
+        ld c,0xFF
+add_damage_z:
         ld hl,alarm_t
         ld (hl),ALARM_T
         ; difficulty: easy half damage, hard one and a half
@@ -1335,14 +1338,68 @@ add_damage:
         jr nc,.dmx
         ld a,0xFF
 .dmx:   ld b,a
-.dm:    ld a,b
-        ld hl,damage
-        add a,(hl)
-        jr c,.max
+.dm:    ld a,c
+        cp 6
+        jr c,.zk
+        call rnd
+.m6:    sub 6
+        jr nc,.m6
+        add a,6
+.zk:    ld e,a
+        ld a,b
+        cp 85
+        ld a,0xFF
+        jr nc,.n2
+        ld a,b
+        add a,a
+        add a,b
+.n2:    ld c,a
+.app:   ld d,0
+        ld hl,sec_cond
+        add hl,de
+        ld a,(hl)
+        sub c
+        jr nc,.st
+        neg
+        ld c,a
+        ld (hl),0
+        ld a,e
+        cp 5
+        jr z,.rec
+        ld e,5
+        jr .app
+.st:    ld (hl),a
+.rec:   call dmg_recalc
+        ld a,(sec_cond+1)       ; tower wrecked: periscope gone
+        cp 25
+        ret nc
+        xor a
+        ld (peri_up),a
+        ret
+
+; damage = min(100, sum of (100 - section condition) / 3)
+dmg_recalc:
+        ld hl,sec_cond
+        ld b,6
+        ld de,0
+.l:     ld a,100
+        sub (hl)
+        add a,e
+        ld e,a
+        jr nc,.nc
+        inc d
+.nc:    inc hl
+        djnz .l
+        srl d
+        rr e
+        ld a,d
+        or a
+        jr nz,.cap
+        ld a,e
         cp 100
         jr c,.ok
-.max:   ld a,100
-.ok:    ld (hl),a
+.cap:   ld a,100
+.ok:    ld (damage),a
         ret
 
 ; ---------------------------------------------------------------------

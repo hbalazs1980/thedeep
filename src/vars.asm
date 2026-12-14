@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDP6"
+save_magic: db "TDP7"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -103,7 +103,8 @@ battery:    dw 0
 fuel:       dw 0
 oxygen:     dw 0
 air:        db 0
-damage:     db 0
+damage:     db 0            ; overall 0..100 = sum(100-sec_cond)/3
+sec_cond:   ds 6            ; condition % per section: bow, tower, battery, engine, stern, hull
 tubes:      ds 4            ; 255 ready, 1..n loading, 0 empty
 reserve:    db 0
 peri_up:    db 0

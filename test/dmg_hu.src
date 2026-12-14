@@ -1,0 +1,64 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+pokes clk_hour 11
+pokes sub_depth+1 11
+w16 sub_vz 0
+pokes ballast 128
+pokes peri_up 1
+pokes sec_cond 55 30 95 65 40 85
+pokes damage 76
+wait 60
+down 0B
+wait 14
+up 0B
+wait 120
+shot dmg_hu.ppm
+down 46
+wait 14
+up 46
+wait 120
+pokes sec_cond+1 20
+pokes peri_up 0
+down 4C
+wait 14
+up 4C
+wait 30
+shot dmg_peri.ppm
+peeks peri_up 1
+peeks ballast 1

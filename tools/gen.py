@@ -208,6 +208,26 @@ STRINGS = [
  ('m_docked', 'FELSZERELÉS KÉSZ. KIFUTHATUNK!', 'ALL DONE. READY TO PUT TO SEA!'),
  ('m_reload', 'TORPEDÓCSŐ ÚJRATÖLTVE.', 'TORPEDO TUBE RELOADED.'),
  ('m_surface', 'FELSZÍNEN.', 'SURFACED.'),
+ ('m_radiod', 'A RÁDIÓ MEGSÉRÜLT!', 'THE RADIO IS DAMAGED!'),
+ ('m_perid', 'A PERISZKÓP MEGSÉRÜLT!', 'THE PERISCOPE IS DAMAGED!'),
+ ('d_title', 'SÉRÜLÉSJELENTÉS', 'DAMAGE REPORT'),
+ ('d_s0', 'ORR - TORPEDÓTÉR, CSÖVEK', 'BOW - TORPEDO ROOM, TUBES'),
+ ('d_s1', 'TORONY - PERISZKÓP, RÁDIÓ', 'TOWER - PERISCOPE, RADIO'),
+ ('d_s2', 'AKKUMULÁTORTÉR', 'BATTERY ROOM'),
+ ('d_s3', 'GÉPTÉR - DÍZEL, VILLANYMOTOR', 'ENGINE ROOM - DIESELS, MOTORS'),
+ ('d_s4', 'TAT - KORMÁNY, HAJÓCSAVAROK', 'STERN - RUDDER, PROPELLERS'),
+ ('d_s5', 'NYOMÁSÁLLÓ HAJÓTEST', 'PRESSURE HULL'),
+ ('d_ok', 'RENDBEN', 'IN ORDER'),
+ ('d_e0', 'FELE OLYAN GYORS ÚJRATÖLTÉS', 'TUBES RELOAD AT HALF SPEED'),
+ ('d_e1', 'A RÁDIÓ KIESETT', 'THE RADIO IS OUT'),
+ ('d_e1b', 'A RÁDIÓ ÉS A PERISZKÓP KIESETT', 'RADIO AND PERISCOPE ARE OUT'),
+ ('d_e2', 'AZ AKKU KÉTSZER GYORSABBAN MERÜL', 'THE BATTERY DRAINS TWICE AS FAST'),
+ ('d_e3', 'CSAK FÉL SEBESSÉG', 'HALF SPEED ONLY'),
+ ('d_e4', 'LASSÚ FORDULÁS', 'SLOW TURNING'),
+ ('d_e5', 'SZIVÁROG A VÍZ, NŐ A BALLASZT', 'LEAKING: THE BALLAST FILLS UP'),
+ ('d_rep', 'DOKKBAN JAVÍTJÁK: MÉG KB. ', 'DOCKYARD REPAIRS: ABOUT '),
+ ('d_norep', 'JAVÍTANI CSAK A MÁLTAI DOKKBAN LEHET.', 'REPAIRS ONLY IN THE MALTA DOCKYARD.'),
+ ('d_allok', 'A HAJÓ ÉP, NINCS SÉRÜLÉS.', 'THE BOAT IS UNDAMAGED.'),
  ('m_ram', 'ÜTKÖZÉS!', 'COLLISION!'),
  ('m_seabed', 'LEÉRTÜNK A TENGERFENÉKRE!', 'WE HAVE HIT THE SEABED!'),
  ('s_over1', 'A TENGERALATTJÁRÓ ELVESZETT', 'THE SUBMARINE IS LOST'),
@@ -360,7 +380,7 @@ STRINGS = [
  ('h_done', 'A FELADAT TELJESÍTVE.', 'OBJECTIVE ACHIEVED.'),
  ('h_tip', 'TIPP:', 'HINT:'),
  ('t_dmg1', 'SÚLYOSAN SÉRÜLT A HAJÓ!', 'THE BOAT IS BADLY DAMAGED!'),
- ('t_dmg2', 'TÉRJ VISSZA A KIKÖTŐBE JAVÍTÁSRA.', 'RETURN TO THE HARBOUR FOR REPAIRS.'),
+ ('t_dmg2', 'D: SÉRÜLÉSEK. JAVÍTÁS A KIKÖTŐBEN.', 'D: DAMAGE. REPAIRS IN THE HARBOUR.'),
  ('t_deep1', 'TÚL MÉLYEN VAGY: 100 M ALATT', 'YOU ARE TOO DEEP: BELOW 100 M'),
  ('t_deep2', 'SÉRÜL A HAJÓTEST. EMELKEDJ!', 'THE HULL IS DAMAGED. COME UP!'),
  ('t_hunt1', 'A KÍSÉRŐK VADÁSZNAK RÁD! MERÜLJ 80 M-RE,', 'ESCORTS ARE HUNTING YOU! DIVE TO 80 M,'),
@@ -393,11 +413,11 @@ STRINGS = [
  ('k_8', 'TAB       NAGY TÉRKÉP   T   IDŐGYORSÍTÁS', 'TAB       FULL CHART    T   TIME WARP'),
  ('k_9', '1 2 3     RÁDIÓ: JELENT, TÁMAD, HELYZET', '1 2 3     RADIO: REPORT, ATTACK, STATUS'),
  ('k_10', 'F1/F2     MENTÉS/TÖLT.  F3  ZENE', 'F1/F2     SAVE/LOAD     F3  MUSIC'),
- ('k_11', 'H         FELADAT,TIPP  K   BILLENTYŰK', 'H         TASK, HINT    K   KEYS'),
+ ('k_11', 'H/K       TIPP/BILL.    D   SÉRÜLÉSEK', 'H/K       HINT/KEYS     D   DAMAGE'),
  ('k_12', 'STOP/ESC  SZÜNET (SZÜNETBEN M: FŐMENÜ)', 'STOP/ESC  PAUSE (THEN M: MAIN MENU)'),
  ('k_13', 'JOYSTICK  TŰZ + FEL/LE: BALLASZT', 'JOYSTICK  FIRE + UP/DOWN: BALLAST'),
  ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
- ('s_fin2', 'A HMS UNWAVERING HAZATÉRT MÁLTÁRA', 'HMS UNWAVERING IS HOME IN MALTA'),
+ ('s_fin2', 'A HMS UNDERTOW HAZATÉRT MÁLTÁRA', 'HMS UNDERTOW IS HOME IN MALTA'),
  ('s_fin3', 'KÖSZÖNJÜK, KAPITÁNY!', 'THANK YOU, CAPTAIN!'),
  ('s_fin4', 'SPACE: VISSZA A FŐMENÜBE', 'SPACE: BACK TO THE MAIN MENU'),
  ('s_unif', 'SZOLGÁLATI LAP', 'SERVICE RECORD'),
@@ -708,7 +728,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +
@@ -723,3 +743,49 @@ for step in range(48):
     else: v = 2500
     vis.append(int(v))
 w('vis.inc', ['tbl_visrange:'] + dwrow(vis))
+
+
+# ---------------------------------------------------------------- damage view (help.asm dmg_show)
+def _dmg_shape():
+    import math
+    CY, HH = 50, 13
+    def half(x):
+        t = (x - 160) / 144
+        if abs(t) >= 1: return 0
+        e = 4 if t < 0 else 2
+        return HH * math.sqrt(1 - abs(t) ** e)
+    def sec(x, y):
+        h = half(x)
+        if h > 0 and CY - h <= y <= CY + h:
+            if h < 4 or y < CY - h + 3 or y > CY + h - 3: return 5
+            if x < 86: return 0
+            if 88 <= x < 148: return 2
+            if 150 <= x < 236: return 3
+            if x >= 238: return 4
+            return None
+        top = CY - h
+        if 140 <= x < 186 and y < top - 0.5:
+            yt = 24 if x >= 146 else 24 + (146 - x) * 1.8
+            if y >= yt: return 1
+        if (160 <= x < 162 or 170 <= x < 172) and 16 <= y < 24: return 1
+        return None
+    out = []
+    for sn in range(6):
+        out.append('        db %d' % sn)
+        for y in range(16, 72):
+            gx = 0
+            while gx < 160:
+                if sec(gx * 2 + 1, y + 0.5) == sn:
+                    g0 = gx
+                    while gx < 160 and sec(gx * 2 + 1, y + 0.5) == sn: gx += 1
+                    out.append('        db %d,%d,%d' % (y, g0, gx))
+                else:
+                    gx += 1
+        out.append('        db 0xFF')
+    out.append('        db 0xFF')
+    # digit cells: section, text row, column (hull label sits under the keel)
+    out.append('dmg_digits:')
+    for sn, r, c in ((0, 6, 6), (1, 3, 20), (2, 6, 14), (3, 6, 24), (4, 6, 32), (5, 8, 20)):
+        out.append('        db %d,%d,%d' % (sn, r, c))
+    return ['; generated by tools/gen.py - do not edit', 'dmg_shape:'] + out
+w('dmgsub.inc', _dmg_shape())

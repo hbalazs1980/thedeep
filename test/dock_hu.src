@@ -1,0 +1,86 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+pokes clk_hour 11
+pokes sub_depth+1 0
+w16 sub_vz 0
+pokes ballast 0
+pokes telegraph 1
+w16 sub_spd 0
+w16 sub_x 2100
+w16 sub_y 30400
+pokes sec_cond 70 50 95 80 60 90
+pokes damage 51
+wait 100
+peeks docked 1
+down 0B
+wait 14
+up 0B
+wait 120
+shot dock_hu.ppm
+down 46
+wait 14
+up 46
+wait 60
+pokes clk_sec 0
+pokes clk_min 0
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 4
+wait 150
+pokes time_scale 0
+peeks clk_sec 3
+peeks sec_cond 6
+peeks damage 1
+shot dock_end.ppm

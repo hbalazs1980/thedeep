@@ -26,7 +26,7 @@ T = {
  'hu': dict(
   sub='TENGERALATTJÁRÓ-SZIMULÁTOR',
   tag='MÁLTA, 1940. A KONVOJOKNAK NEM SZABAD ÁTJUTNIUK.',
-  body='Átveszed a <b>HMS UNWAVERING</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
+  body='Átveszed a <b>HMS UNDERTOW</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
        'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
   feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
@@ -40,7 +40,7 @@ T = {
   story=['1940 ősze. Málta, a „elsüllyeszthetetlen repülőgép-anyahajó” ostrom alatt áll. Szicília és Líbia között '
          'naponta futnak a tengely konvojai: tank, üzemanyag, lőszer Rommel csapatainak.',
          'A 10. tengeralattjáró-flottilla kis U-osztályú hajói az egyetlenek, akik megállíthatják őket. '
-         'Tengerészkadétként lépsz a HMS UNWAVERING fedélzetére. Harminc járőr vár rád a hadjárat végéig.',
+         'Tengerészkadétként lépsz a HMS UNDERTOW fedélzetére. Harminc járőr vár rád a hadjárat végéig.',
          'Periszkópmélység. Csend a hajóban. A hidrofonban egy romboló csavarzaja erősödik…'],
   ranks_h='RANGLÉTRA',
   ranks=['Tengerészkadét', 'Fregatthadnagy', 'Sorhajóhadnagy', 'Korvettkapitány', 'Fregattkapitány', 'Sorhajókapitány'],
@@ -72,7 +72,7 @@ T = {
  'en': dict(
   sub='SUBMARINE SIMULATOR',
   tag='MALTA, 1940. THE CONVOYS MUST NOT GET THROUGH.',
-  body='Take command of <b>HMS UNWAVERING</b>, a small U-class submarine of the 10th Flotilla at Malta. '
+  body='Take command of <b>HMS UNDERTOW</b>, a small U-class submarine of the 10th Flotilla at Malta. '
        'Find Italian and German convoys by periscope and hydrophone, attack them with Mk VIII torpedoes, '
        'and survive the destroyers’ depth charges… if you dive deep enough.',
   feats=['30-mission career, 1940–44', 'From Midshipman to Captain, with medals',
@@ -85,7 +85,7 @@ T = {
   story_h='THE MISSION',
   story=['Autumn 1940. Malta, the “unsinkable aircraft carrier”, is under siege. Every day Axis convoys run between Sicily '
          'and Libya: tanks, fuel and ammunition for Rommel’s army.',
-         'Only the small U-class boats of the 10th Submarine Flotilla can stop them. You join HMS UNWAVERING as a '
+         'Only the small U-class boats of the 10th Submarine Flotilla can stop them. You join HMS UNDERTOW as a '
          'Midshipman. Thirty patrols lie ahead before the campaign is over.',
          'Periscope depth. Silence on board. In the hydrophone, a destroyer’s screws grow louder…'],
   ranks_h='RANKS',

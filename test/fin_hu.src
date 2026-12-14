@@ -36,6 +36,7 @@ wait 14
 up 46
 wait 300
 wait 100
+wait 300
 pokes mis_no 30
 pokes mis_result 1
 wait 400
