@@ -9,3 +9,7 @@ test/*.txt
 !test/ephl_flags.txt
 !test/h.txt
 !test/run[123].txt
+# editor backup / autosave files
+*~
+\#*\#
+.#*
