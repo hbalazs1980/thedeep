@@ -27,8 +27,8 @@ T = {
   sub='TENGERALATTJÁRÓ-SZIMULÁTOR',
   tag='MÁLTA, 1940. A KONVOJOKNAK NEM SZABAD ÁTJUTNIUK.',
   body='Átveszed a <b>HMS UNWAVERING</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
-       'Periszkóppal és hidrofonnal vadászol olasz és német konvojokra, Mk VIII torpedókkal támadsz, '
-       'és túléled a rombolók mélységi bombáit… ha elég mélyre bukol.',
+       'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
+       'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
   feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a K-erő',
          'Valódi térkép: Málta, Szicília, Lampedusa', 'Akku, oxigén, ballaszt, sérülés: valós időben'],
@@ -59,7 +59,7 @@ T = {
         ('TAB', 'térkép'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('F1 / F2', 'mentés / betöltés'),
         ('ESC', 'szünet (M: főmenü)')],
   tips_h='JÓ TANÁCSOK A PARANCSNOKNAK',
-  tips=['Nappal repülők járnak: merülj 15 m alá.', 'Találat után bukj 80 m alá, a termoklin alá. 100 m alatt recseg a test!',
+  tips=['Nappal repülők járnak: merülj 15 m alá.', 'Találat után merülj 80 m alá, a termoklin alá. 100 m alatt recseg a test!',
         'Dízel csak a felszínen megy. Merülés előtt kapcsolj villanymotorra.', 'A torpedó 45 csomóval fut, 4,5 km-ig. Célozz a hajó elé!',
         'Utánpótlás a délnyugati kikötőben.'],
   cred_h='A JÁTÉKRÓL',
@@ -73,7 +73,7 @@ T = {
   sub='SUBMARINE SIMULATOR',
   tag='MALTA, 1940. THE CONVOYS MUST NOT GET THROUGH.',
   body='Take command of <b>HMS UNWAVERING</b>, a small U-class submarine of the 10th Flotilla at Malta. '
-       'Hunt Italian and German convoys by periscope and hydrophone, strike with Mk VIII torpedoes, '
+       'Find Italian and German convoys by periscope and hydrophone, attack them with Mk VIII torpedoes, '
        'and survive the destroyers’ depth charges… if you dive deep enough.',
   feats=['30-mission career, 1940–44', 'From Midshipman to Captain, with medals',
          'Night attacks, star shells, total blackout', 'Fleet actions with allied subs and Force K',
