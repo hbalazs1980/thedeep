@@ -79,6 +79,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
   * piros pont: torpedó
   * kis fekete négyzet: kikötő
 
+  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4).
+
   Alatta a méretarány látható.
 
 ## Játékmenet
@@ -88,6 +90,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
 * 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). 50% sérülés felett szivárog a víz (nő a ballaszt), 60% felett felére esik a sebesség, 100%-nál elsüllyedsz.
 * Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik.
+* **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.
 * A hajó egy brit **U-osztályú** tengeralattjáró: a felszínen dízellel legfeljebb kb. 11 csomó, víz alatt villanymotorral kb. 9 csomó (az U-osztály valós adatai).
 * **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 10%-uk nem robban), újratöltés 3 perc játékidő. A felszínen 12 fontos fedélzeti löveg (120 lövés) és Lewis-géppuska a repülők ellen.
@@ -137,6 +140,8 @@ A forrás felépítése:
   * `tools/missions.py` – a 30 karrierküldetés és az eligazítások,
   * `tools/pics.py` – a zubbony, az elsüllyedt hajó és az eligazító tiszt képe,
   * `tools/music.py` – a zenék.
+* `tools/land.py` – a szárazföld 64×64-es cellatérképe és a látóhatár-sziluettek adatai (`src/gen/land.inc`).
+* `tools/shipsvg.py` – a kézikönyv hajórajzai (`docs/img/ships/`).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
 * `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött bővítés (menük, küldetések, zene, nézetek, fegyverek) a DAT-ban.
@@ -144,6 +149,6 @@ A forrás felépítése:
 
 ## Ismert korlátok
 
-* A térkép a látott vagy hallott hajókat mutatja, szárazföld és sekély víz nincs.
+* A szárazföld 512 m-es cellákból áll, a partvonal ezért lépcsős. Sekély vizet (mélységet a part mellett) a játék nem számol: a tengerfenék mindenhol 250 m.
 * Az időgyorsítás flottás küldetésben kb. 30%-kal lassabb (több hajót számol a gép).
 * Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.

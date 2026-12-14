@@ -25,6 +25,7 @@ kbd { display: inline-block; border: 1px solid #555; border-bottom-width: 2px; b
 figure { margin: 8pt 0 10pt 0; text-align: center; page-break-inside: avoid; }
 figure img { width: 100%; border: 1px solid #889; }
 figure.half img { width: 49%; }
+figure.ship img { border: none; }
 figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt; text-align: left; }
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
 .warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
@@ -226,7 +227,7 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <table><tr><th style="width:24%%">Nézet</th><th>Mikor, hogyan</th></tr>
 <tr><td><b>HÍD</b></td><td>A felszínen. A híd peremén át előre nézel. A <kbd>Z</kbd> <kbd>X</kbd> forgatja a nézési irányt, az <kbd>R</kbd> visszaállítja előre.</td></tr>
 <tr><td><b>BINOKULÁR</b></td><td>A felszínen a <kbd>B</kbd> billentyűvel: távcsöves nézet nagyítással, a két okulár körvonalával. Merüléskor magától kikapcsol.</td></tr>
-<tr><td><b>PERISZKÓP</b></td><td>Periszkópmélységben (legfeljebb 14 m), felemelt periszkóppal (<kbd>P</kbd>). Forgatható (<kbd>Z</kbd> <kbd>X</kbd>, <kbd>R</kbd>) és nagyítható (<kbd>N</kbd>: X1 / X4).</td></tr>
+<tr><td><b>PERISZKÓP</b></td><td>Periszkópmélységben (legfeljebb 14 m), felemelt periszkóppal (<kbd>P</kbd>). Forgatható (<kbd>Z</kbd> <kbd>X</kbd>, <kbd>R</kbd>) és nagyítható (<kbd>N</kbd>: X1 / X4). A felső sorban a periszkóp mélysége is látszik (például <b>11 M</b>).</td></tr>
 <tr><td><b>HIDROFON</b></td><td>Mélyebben, vagy leengedett periszkóppal (6. fejezet).</td></tr>
 <tr><td><b>KÜLSŐ</b></td><td>A <kbd>V</kbd> billentyű bármikor átvált külső nézetre, és vissza. Oldalról látod a saját hajódat a vízben: a felszínt, a mélységet, a buborékokat.</td></tr>
 </table>
@@ -236,13 +237,18 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <figcaption>8. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
 
 <h3>A teljes képernyős térkép</h3>
-<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (sárga pont és orrirány-vonal),
-a 9 km-en belül látott vagy hallott hajók és a kikötő (délnyugaton). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel,
-alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban. A térkép másodpercenként frissül.</p>
+<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (sárga pont és orrirány-vonal), a 9 km-en belül látott vagy hallott hajók, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (piros négyzet). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
+<p>Az <kbd>N</kbd> billentyű a térképen <b>nagyít</b>: X1 (az egész 32 × 32 km-es terület), X2 (16 km) és X4 (8 km), majd újra X1. Nagyításkor a térkép a saját hajódra áll, a terület szélén megáll. A szárazföld színei: halvány = alacsony part, halvány-sárga kockás = dombok, sárga = hegyek. A térkép másodpercenként frissül, villogás nélkül.</p>
 <p>A térkép nyitva maradhat, miközben kormányzol, merülsz és gyorsítod az időt (<kbd>T</kbd>): így a legkényelmesebb hosszú utakat megtenni.
 A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképasztal a kabinban továbbra is működik (<kbd>M</kbd>: méretarány).</p>
-<figure><img src="img/v5_hu_map.png">
-<figcaption>9. ábra – A teljes képernyős térkép iránytűvel.</figcaption></figure>
+<figure class="half"><img src="img/v7_hu_map1.png"> <img src="img/v7_hu_map4.png">
+<figcaption>9. ábra – A teljes térkép X1 nagyításban (balra lent Málta és Gozo, fent Szicília, jobbra Lampedusa) és X4 nagyításban Málta mellett.</figcaption></figure>
+
+<h3>Szárazföld, szigetek, hegyek</h3>
+<p>A hadműveleti terület délnyugati sarkában <b>Málta</b> fekszik (Gozo és Comino szigetével, a Grand Harbour-ral), északnyugaton <b>Szicília</b> partja és hegyei, keleten <b>Lampedusa</b>, <b>Linosa</b> és a kis Lampione. A szárazföld a hídról és a periszkópból is látszik: a látóhatár fölé emelkedő szürke sziluett, amely közelebbről nagyobb. A magas szicíliai hegyek messzebbről is feltűnnek, ezért jó tájékozódási pontok.</p>
+<p>A sekély part veszélyes: ha a tengeralattjáró partnak fut, megáll, és ha 3 csomónál gyorsabban haladt, megsérül (<b>ZÁTONYRA FUTOTTUNK!</b>). A torpedó, amely partnak fut, elvész. Az ellenséges és a saját hajók kikerülik a szárazföldet.</p>
+<figure class="half"><img src="img/v7_hu_sicily.png"> <img src="img/v7_hu_peri.png">
+<figcaption>10. ábra – Szicília hegyei a hídról, és a máltai part periszkópmélységből (11 m, a mélység a felső sorban látszik).</figcaption></figure>
 
 <h2>8. Irányítás: billentyűzet és joystick</h2>
 <table><tr><th style="width:24%%">Billentyű</th><th>Funkció</th></tr>
@@ -254,7 +260,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>C</kbd></td><td>Kompresszor be/ki: a felszínen tölti a sűrített levegőt</td></tr>
 <tr><td><kbd>P</kbd></td><td>Periszkóp fel/le (periszkópmélység: legfeljebb 14 m)</td></tr>
 <tr><td><kbd>Z</kbd> <kbd>X</kbd> / <kbd>R</kbd></td><td>Periszkóp / nézési irány forgatása balra / jobbra; <kbd>R</kbd>: vissza előre</td></tr>
-<tr><td><kbd>N</kbd></td><td>Periszkóp nagyítása: X1 / X4</td></tr>
+<tr><td><kbd>N</kbd></td><td>Periszkóp nagyítása: X1 / X4 · a teljes térképen: X1 / X2 / X4</td></tr>
 <tr><td><kbd>B</kbd></td><td>Binokulár be/ki (csak a felszínen)</td></tr>
 <tr><td><kbd>V</kbd></td><td>Külső nézet be/ki</td></tr>
 <tr><td><kbd>TAB</kbd></td><td>Teljes képernyős térkép iránytűvel; <kbd>TAB</kbd> / <kbd>ESC</kbd>: vissza</td></tr>
@@ -293,7 +299,7 @@ Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
 <li><b>Mélységi kormány</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): menet közben gyorsan változtatja a mélységet. Álló hajóval nem hat.</li>
 </ul>
 <p>Periszkópmélység: legfeljebb 14 m. Ilyenkor a periszkóp (<kbd>P</kbd>) felemelhető, és látod a felszínt.</p>
-<figure><img src="img/x_p1.png"><figcaption>10. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
+<figure><img src="img/x_p1.png"><figcaption>11. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
 <h3>Erőforrások</h3>
 <ul>
 <li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
@@ -338,6 +344,9 @@ kizárólag U-osztályú hajókból állt. A <b>HMS UNWAVERING</b> valódi U-osz
 <p>A játékban a hajó a valódinál kicsit többet bír a mélységben, hogy a termoklin (80 m) alá lehessen bukni. Az erősségei: gyors merülés, kis zaj lassú menetben,
 kis célfelület. A gyengéi: kevés torpedó, lassú víz alatt (egy konvojt víz alatt nem lehet utolérni), kicsi akku.</p>
 
+<figure class="ship"><img src="img/ships/uclass.svg" style="width:62%">
+<figcaption>12. ábra – Az U-osztályú tengeralattjáró oldalnézete (HMS UNWAVERING). Középen a torony a két periszkóppal, előtte a 12 fontos löveg. A vízvonal alatti rész halványan látszik.</figcaption></figure>
+
 <h2>12. Brit egységek: a társaink</h2>
 <p>A flottás küldetésekben (lásd a 14. fejezetet) nem egyedül vagy a tengeren. A társak a térképen és a hidrofonon is látszanak, a nevük pedig korszakonként változik,
 ahogy a valóságban is jöttek-mentek a hajók.</p>
@@ -350,6 +359,12 @@ ahogy a valóságban is jöttek-mentek a hajók.</p>
 <tr><td>Dido-osztályú könnyűcirkáló (CLEOPATRA)</td><td>5600 t, 32 csomó, 10 db 5,25 hüvelykes löveg. 1943-ban a Földközi-tengeren harcolt.</td><td>A játékban 1943-tól a K-erő cirkálója.</td></tr>
 <tr><td>L- és J-osztályú romboló (LIVELY, JERVIS)</td><td>1700–1900 t, 36 csomó, 6–8 db 4,7 hüvelykes (120 mm) löveg, torpedók.</td><td>Löveg hatótáv 6 km. Ha túl sok találatot kap, elsüllyed.</td></tr>
 </table>
+<figure class="ship"><img src="img/ships/arethusa.svg" style="width:100%">
+<figcaption>13. ábra – Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE): két kémény, elöl és hátul két-két ikerlövegtorony.</figcaption></figure>
+<figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
+<figcaption>14. ábra – Dido-osztályú könnyűcirkáló (CLEOPATRA): egyenes kémények, elöl három, hátul két lövegtorony.</figcaption></figure>
+<figure class="ship"><img src="img/ships/ldd.svg" style="width:70%">
+<figcaption>15. ábra – L-osztályú romboló (LIVELY): egy ferde kémény, három ikerlövegtorony, középen a torpedócsövek. A J-osztály (JERVIS) hasonló.</figcaption></figure>
 <p>A társak nevei: 1940–41-ben UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942-ben UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44-ben UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
 <h2 class="brk">13. Az ellenség: olasz és német hajók</h2>
@@ -363,6 +378,14 @@ a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új j
 <tr><td><b>Torpedónaszád</b> (Spica osztály)</td><td>Kb. 700 t, 34 csomó, 3 db 100 mm-es löveg, 4 torpedócső, mélységi bombák. A konvojok legfőbb kísérői voltak.</td><td>Kisebb, fordulékonyabb a rombolónál, 30 csomó, 4-es bombasorozat. Az ágyúnak 3 találat elég. Nagyobb konvojokban a kísérők többsége ilyen.</td></tr>
 <tr><td><b>Repülőgépek</b></td><td>Cant Z.506 hidroplánok, Ju 88 és más bombázók Szicíliából és Szardíniából.</td><td>Nappal járőröznek, a felszínen vagy sekélyen bombáznak.</td></tr>
 </table>
+<figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
+<figcaption>16. ábra – Olasz teherhajó (kb. 5000 BRT): középen a felépítmény és a kémény, elöl-hátul raktárnyílások, árbocok rakodódaruval.</figcaption></figure>
+<figure class="ship"><img src="img/ships/tanker.svg" style="width:95%">
+<figcaption>17. ábra – Tartályhajó: hátul a gépház a kéménnyel, középen a parancsnoki híd, köztük a hosszú, alacsony tankfedélzet.</figcaption></figure>
+<figure class="ship"><img src="img/ships/soldati.svg" style="width:68%">
+<figcaption>18. ábra – Soldati-osztályú olasz romboló: egy kémény, elöl és hátul két-két ikerlövegtorony, két torpedócső-csoport.</figcaption></figure>
+<figure class="ship"><img src="img/ships/spica.svg" style="width:52%">
+<figcaption>19. ábra – Spica-osztályú torpedónaszád: kicsi és alacsony, egy kémény, három 100 mm-es löveg. A konvojok leggyakoribb kísérője.</figcaption></figure>
 <h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
@@ -390,7 +413,7 @@ A romboló el is tud gázolni, ha a felszínen vagy periszkópmélységben marad
 „VELÜNK: 3 TENGERALATTJÁRÓ + K-ERŐ”. A flotta típusú feladatnál a <b>közösen</b> elsüllyesztett tonna számít. A társak által elsüllyesztett hajók
 nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb viszik.</p>
 <figure class="half"><img src="img/v6_hu_orders.png"> <img src="img/v6_hu_radio.png">
-<figcaption>11. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
+<figcaption>20. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
 <h3>A rádió</h3>
 <p>Rádióüzenetet csak <b>14 m-nél sekélyebben</b> (periszkópmélységben vagy a felszínen) lehet küldeni és venni. A mélyben érkezett üzenet megvár, és akkor jelenik meg, amikor feljössz.</p>
 <table><tr><th style="width:16%">Billentyű</th><th>Mit csinál</th></tr>
@@ -407,7 +430,7 @@ nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb vi
 <li>„URGE NEM JELENTKEZIK...” – a társat elsüllyesztették a kísérők. „SZÖVETSÉGES HAJÓ ELSÜLLYEDT!” – elvesztettünk egy egységet.</li>
 <li>„SÉRÜLTEN HAZATÉRÜNK” – a cirkáló túl sok találatot kapott, kiválik a harcból.</li>
 </ul>
-<figure><img src="img/v6_hu_map.png"><figcaption>12. ábra – A teljes térképen a szövetséges egységek kis sárga négyzetek (a társak az őrvonalon). A saját hajó nagyobb, irányvonallal.</figcaption></figure>
+<figure><img src="img/v6_hu_map.png"><figcaption>21. ábra – A teljes térképen a szövetséges egységek kis sárga négyzetek (a társak az őrvonalon). A saját hajó nagyobb, irányvonallal.</figcaption></figure>
 <h3>Együttműködés</h3>
 <ul>
 <li>A társak csak 8 km-ről látják a konvojt. Ha te találod meg előbb, jelentsd azonnal (<kbd>1</kbd>), különben a K-erő a kikötőben marad.</li>

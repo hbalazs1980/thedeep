@@ -1,0 +1,123 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 200
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 80
+shot lang.ppm
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 sub_x 5200
+w16 sub_y 26500
+w16 sub_head 0
+pokes sub_head+1 0
+wait 60
+shot en_map0.ppm
+down 17
+wait 14
+up 17
+wait 150
+shot en_map1.ppm
+down 00
+wait 14
+up 00
+wait 120
+shot en_map2.ppm
+down 00
+wait 14
+up 00
+wait 120
+shot en_map4.ppm
+down 00
+wait 14
+up 00
+wait 60
+down 17
+wait 14
+up 17
+wait 60
+w16 sub_x 9000
+w16 sub_y 7000
+pokes sub_head+1 224
+wait 100
+shot en_sicily.ppm
+w16 sub_x 6500
+w16 sub_y 28500
+pokes sub_head+1 200
+pokes engine 0
+pokes telegraph 1
+pokes sub_depth+1 11
+pokes ballast 128
+pokes planes 0
+w16 sub_vz 0
+pokes peri_up 1
+wait 100
+shot en_peri.ppm
