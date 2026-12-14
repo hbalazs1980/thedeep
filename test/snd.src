@@ -1,5 +1,5 @@
-wait 300
-type       load "file:thedeep.com"|
+wait 700
+type              load "file:thedeep.com"|
 wait 300
 down 46
 wait 10

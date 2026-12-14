@@ -153,7 +153,12 @@ convoy_spawn:
         ; direction
         call rnd
         and 3
-        ld (cs_dir),a
+        ld b,a
+        ld a,(mis_rec+MR_CDIR)
+        cp 4
+        jr c,.dm
+        ld a,b
+.dm:    ld (cs_dir),a
         call rnd
         and 31
         sub 16
@@ -220,7 +225,11 @@ convoy_spawn:
         add a,7
         ld h,a
         ld l,0
-        ld (conv_spd),hl
+        ld a,(mis_rec+MR_CSPD)
+        or a
+        jr z,.rs
+        ld h,a
+.rs:    ld (conv_spd),hl
         ld hl,500
         ld (conv_zig),hl
         ; number of merchants: 2 + conv_num (max 5)
@@ -238,13 +247,38 @@ convoy_spawn:
         jr c,.ne
         ld a,3
 .ne:    ld (cs_ne),a
-        ; create ships
+        ld a,(game_mode)
+        cp GM_FREE
+        jr z,.cnt
+        ld a,(mis_rec+MR_NM)
+        ld (cs_nm),a
+        ld a,(mis_rec+MR_NE)
+        ld (cs_ne),a
+        xor a
+        ld b,a
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_TANK
+        jr nz,.ft
+        ld a,(mis_rec+MR_GOAL)
+        ld b,a
+.ft:    ld a,b
+        ld (cs_ft),a
+.cnt:   ; create ships
         ld ix,ships
         ld iy,form_merchant
         ld a,(cs_nm)
+        or a
+        jr z,.mkd
         ld b,a
 .mk:    push bc
-        call rnd
+        ld a,(cs_ft)
+        or a
+        jr z,.nft
+        dec a
+        ld (cs_ft),a
+        ld a,T_TANKER
+        jr .tk
+.nft:   call rnd
         cp 80
         ld a,T_TANKER
         jr c,.tk
@@ -256,8 +290,10 @@ convoy_spawn:
         ld de,4
         add iy,de
         djnz .mk
-        ld iy,form_escort
+.mkd:   ld iy,form_escort
         ld a,(cs_ne)
+        or a
+        ret z
         ld b,a
 .me:    push bc
         ld a,T_DESTROYER
@@ -378,7 +414,7 @@ smul:
 form_merchant:
         dw 0,0, 0,-700, 0,700, -800,-350, -800,350
 form_escort:
-        dw 1600,0, -300,-1500, -300,1500
+        dw 1600,0, -300,-1500, -300,1500, -1800,0
 
 ; ---------------------------------------------------------------------
 ; per tick
@@ -578,6 +614,11 @@ ship_sinking:
         ld (ix+SH_SINK),a
         cp 250
         ret c
+        ld e,(ix+SH_TYPE)
+        ld d,0
+        ld hl,kills
+        add hl,de
+        inc (hl)
         ld (ix+SH_TYPE),0
         ld hl,score_n
         inc (hl)
@@ -863,6 +904,22 @@ contact:
 
 ; HL = detection range (m) of the sub for the escort at IX
 detect_range:
+        call detect_range0
+        ld a,(mis_rec+MR_SKILL)
+        or a
+        ret z
+        ld b,a
+        push hl
+        srl h
+        rr l
+        srl h
+        rr l                    ; range/4
+        ex de,hl
+        pop hl
+.sk:    add hl,de
+        djnz .sk
+        ret
+detect_range0:
         ld a,(fired_t)
         or a
         jr z,.nf

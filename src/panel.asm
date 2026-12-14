@@ -1176,7 +1176,15 @@ engine_sound:
         ld a,(engine)
         or a
         jr z,.el
-        ; diesel: loud low rumble
+        ; diesel: loud low rumble, thumping with the revolutions
+        ld a,b
+        srl a
+        neg
+        add a,13
+        cp 4
+        jr nc,.pk
+        ld a,4
+.pk:    ld (engine_pulse),a
         ld a,b
         add a,a
         add a,14
@@ -1191,7 +1199,9 @@ engine_sound:
         ld h,0
         ld (engine_frq),hl
         ret
-.el:    ld a,b
+.el:    xor a
+        ld (engine_pulse),a
+        ld a,b
         add a,a
         ld (engine_vol),a
         ld a,b

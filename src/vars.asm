@@ -7,6 +7,7 @@ stack_top:
 isr_stack_top:
 
 isr_sp:     dw 0
+start_err:  db 0
 vc_sp:      dw 0
 cur_p3:     db 0
 frame_cnt:  db 0
@@ -52,7 +53,15 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "MLY1"
+save_magic: db "TDP5"
+; ---- mode / career (kept across new_game) ----
+game_mode:  db 1            ; GM_*
+mis_no:     db 0            ; career mission 0..29
+mis_rec:    ds 16           ; current mission record
+car_rank:   db 0
+car_medals: db 0
+car_tons:   dw 0            ; hundreds of GRT
+car_ships:  dw 0
 GS_START:
 game_over:  db 0
 tick_acc:   db 0
@@ -152,6 +161,21 @@ dc_msg_t:   db 0
 tube_ptr:   dw 0
 cur_vis:    dw 11000
 shake:      db 0
+; mission progress
+mis_state:  db 0            ; 0 running, 1 objective done (return)
+mis_result: db 0            ; 1 success, 2 out of time, 3 lost
+mis_elapsed: dw 0           ; game minutes
+mis_rcn:    db 0
+prev_min:   db 0
+kills:      ds 4            ; by ship type
+cs_ft:      db 0            ; forced tankers left while spawning
+tut_step:   db 0
+tut_t:      db 0
+tut_flag:   db 0
+ext_view:   db 0
+bino:       db 0
+gun_ammo:   db 0
+alarm_t:    db 0
 GS_END:
 SAVE_END:
 

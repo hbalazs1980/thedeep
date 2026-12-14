@@ -84,6 +84,9 @@ bl_or:  db 0
 
 ; program Nick with the LPT of the buffer currently shown
 nick_lpt_ports:
+        ld a,(pic_on)
+        or a
+        jp nz,scr_ports
         xor a
         out (0x80),a            ; FIXBIAS
         ld a,(border_col)
@@ -496,7 +499,7 @@ tbl_rmask:  db 0x88,0xCC,0xEE,0xFF
 
 view_rowaddr:
 .y = 0
-        DUP VIEW_H
+        DUP 200
         dw WIN + .y*ROWB
 .y = .y + 1
         EDUP

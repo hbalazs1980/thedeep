@@ -1,0 +1,225 @@
+; =====================================================================
+;  menus on the title screen (panel area), demo scene keeps running
+; =====================================================================
+MS_CTRL     equ 1               ; special item: control mode text
+MS_MUS      equ 2               ; special item: music on/off
+
+; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
+menu_run:
+        ld (mn_def),hl
+        ld (mn_title),de
+        ld (mn_sel),a
+        call menu_draw
+.lp:    call title_frame
+        KEYHIT K_UP
+        jr z,.nu
+        ld a,(mn_sel)
+        or a
+        jr z,.nu
+        dec a
+        jr .mv
+.nu:    KEYHIT K_DOWN
+        jr z,.nd
+        ld hl,(mn_def)
+        ld a,(mn_sel)
+        inc a
+        cp (hl)
+        jr nc,.nd
+.mv:    ld (mn_sel),a
+        call beep
+        call menu_draw
+        jr .lp
+.nd:    KEYHIT K_ESC
+        jr nz,.esc
+        KEYHIT K_ENTER
+        jr nz,.ok
+        KEYHIT K_SPACE
+        jr z,.lp
+.ok:    call beep
+        ld a,(mn_sel)
+        ret
+.esc:   ld a,0xFF
+        ret
+
+menu_draw:
+        ld a,SEG_PN
+        call clear_seg
+        ld de,(mn_title)
+        ld b,0
+        ld a,2
+        call scr_ctext
+        ld hl,(mn_def)
+        ld b,(hl)
+        inc hl
+        ld c,0                  ; index
+.it:    push bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        ; special items
+        ld a,d
+        or a
+        jr nz,.str
+        ld a,e
+        cp MS_CTRL
+        jr nz,.nm
+        ld a,(ctrl_mode)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,ctrl_strs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        jr .str
+.nm:    ld de,s_mus1
+        ld a,(music_on)
+        or a
+        jr nz,.str
+        ld de,s_mus0
+.str:   pop hl
+        pop bc
+        push bc
+        push hl
+        ; row = 2 + 2 * index
+        ld a,c
+        add a,a
+        add a,2
+        ld b,a
+        ld a,(mn_sel)
+        cp c
+        ld a,1
+        jr nz,.nsel
+        ld a,3
+.nsel:  call scr_ctext
+        pop hl
+        pop bc
+        inc c
+        djnz .it
+        ld de,s_mhint
+        ld b,12
+        ld a,2
+        jp scr_ctext
+
+ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
+
+; one frame of the title demo
+title_frame:
+        call wait_frame
+        call kbd_edges
+        call music_tick
+        ld hl,(peri_rel)
+        ld de,40
+        add hl,de
+        ld (peri_rel),hl
+        ld a,(frame_cnt)
+        and 3
+        call z,ships_tick
+        call render_view
+        ld a,(frame_cnt)
+        and 63
+        ret nz
+        jp status_bar
+
+; ---------------------------------------------------------------------
+main_menu:
+        xor a
+.again: ld hl,mm_def
+        ld de,s_mmain
+        call menu_run
+        cp 0xFF
+        jr z,.again0
+        or a
+        jr z,mode_menu
+        dec a
+        jr z,.load
+        dec a
+        jr z,.ctrl
+        dec a
+        jr z,.lang
+        ; music
+        ld a,(music_on)
+        xor 1
+        ld (music_on),a
+        call music_title
+        ld a,4
+        jr .again
+.again0:
+        xor a
+        jr .again
+.ctrl:  ld a,(ctrl_mode)
+        inc a
+        cp 3
+        jr c,.c
+        xor a
+.c:     ld (ctrl_mode),a
+        ld a,2
+        jr .again
+.lang:  call lang_toggle
+        call status_bar
+        ld a,3
+        jr .again
+.load:  xor a
+        ld (title_mode),a
+        call new_game
+        call load_game
+        ld a,(game_over)
+        or a
+        jp nz,title_screen
+        call music_game
+        ld a,1
+        ld (in_reset),a
+        jp game_loop
+
+mm_def:     db 5 : dw s_mnew, s_mload, MS_CTRL, s_mlang, MS_MUS
+
+mode_menu:
+        xor a
+.again: ld hl,md_def
+        ld de,s_mmode
+        call menu_run
+        cp 0xFF
+        jp z,main_menu
+        cp 4
+        jp z,main_menu
+        cp 3
+        jr z,career_menu
+        ld (game_mode),a
+        jp mission_start
+
+md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
+
+career_menu:
+        xor a
+.again: ld hl,cm_def
+        ld de,s_mcar
+        call menu_run
+        cp 0xFF
+        jr z,mode_menu
+        cp 2
+        jr z,mode_menu
+        or a
+        jr nz,.cont
+        call career_new
+        jr .go
+.cont:  call career_load
+        jr z,.go
+        ld de,s_nocar
+        ld a,3
+        call post_msg
+        ld a,1
+        jr .again
+.go:    ld a,GM_CAREER
+        ld (game_mode),a
+        jp mission_start
+
+cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
+
+mn_def:     dw 0
+mn_title:   dw 0
+mn_sel:     db 0
+ctrl_mode:  db 1
+music_on:   db 1

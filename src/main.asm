@@ -46,11 +46,28 @@ start:
         ld bc,3
         ldir
         call alloc_segments
+        ld a,(seg_x)
+        or a
+        jr nz,.memok
+        ld a,1
+        ld (start_err),a
+        or a
+        jr .daterr
+.memok:
         ld a,D_STR_HU
         ld b,0
         ld hl,str_block
         call dat_load
+        jr nz,.daterr
+        ld a,(seg_x)
+        ld b,a
+        ld a,D_CODE2
+        ld hl,WIN
+        call dat_load
+.daterr:
         push af
+        ld a,(seg_x)
+        out (0xB2),a
         di
         ld a,0xC3
         ld (0x0038),a
@@ -67,7 +84,11 @@ start:
         pop af
         jr z,.datok
         ld de,m_nodat
-        ld a,2
+        ld a,(start_err)
+        or a
+        jr z,.e1
+        ld de,m_nomem
+.e1:    ld a,2
         call post_msg
         jr $
 .datok: call rnd_seed
@@ -174,6 +195,9 @@ kbd_scan:
         inc hl
         inc c
         djnz .lp
+        ld a,(ctrl_mode)
+        cp 2
+        ret nz
         ; external joysticks (CONTROL 1: rows 0-4, CONTROL 2: rows 5-9, port B6 bit 0)
         ; merged into the internal joystick / cursor keys (row 7) and SPACE (row 8)
         ld hl,joy_map
@@ -345,3 +369,17 @@ rnd:
 prog_end:
         ASSERT prog_end <= 0x8000
         SAVEBIN "../build/thedeep.com",0x00F0,prog_end-0x00F0
+
+; =====================================================================
+;  page 2 extension (1 MB machines): loaded from THEDEEP.DAT into seg_x
+; =====================================================================
+        ORG 0x8000
+code2:
+        INCLUDE "screen.asm"
+        INCLUDE "menu.asm"
+        INCLUDE "mission.asm"
+        INCLUDE "music.asm"
+        INCLUDE "gen/pics.inc"
+code2_end:
+        ASSERT code2_end <= 0xC000
+        SAVEBIN "../build/dat/code2.bin",code2,code2_end-code2

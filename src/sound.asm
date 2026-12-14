@@ -86,6 +86,7 @@ snd_play:
 
 ; called from ISR each frame
 snd_frame:
+        call music_frame
         ld ix,voices
         ld c,0                  ; voice index
 .vl:    push bc
@@ -110,13 +111,45 @@ snd_voice:
         jr nz,.mute
         ; noise idle -> engine
         ld hl,(engine_frq)
+        ld a,(engine_pulse)
+        or a
         ld a,(engine_vol)
+        jr z,.ep
+        ; diesel: one thump per engine_pulse frames
+        push hl
+        ld hl,engine_ph
+        inc (hl)
+        ld b,(hl)
+        ld hl,engine_pulse
+        ld e,a
+        ld a,b
+        cp (hl)
+        ld a,e
+        jr c,.ep0
+        xor a
+        ld (engine_ph),a
+        ld a,e
+        add a,12
+        jr .ep1
+.ep0:   srl a
+        ld e,a
+        srl a
+        add a,e                 ; 3/4 between thumps
+.ep1:   pop hl
+.ep:    ld b,PAN_C
+        jp .out
+.mute:  ld hl,mus_ch+MC_FRQ   ; tone channel free: music
+        or a
+        jr z,.m0
+        ld hl,mus_ch+MC_SIZE+MC_FRQ
+.m0:    ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld a,(hl)
+        ex de,hl
         ld b,PAN_C
-        jr .out
-.mute:  xor a
-        ld hl,0
-        ld b,PAN_C
-        jr .out
+        jp .out
 .act:   ld a,(ix+V_LEFT)
         or a
         jr nz,.run
@@ -217,6 +250,9 @@ snd_voice:
         out (0xAA),a            ; ch2 itself silent
         out (0xAE),a
         ret
+
+engine_pulse: db 0
+engine_ph:  db 0
 
 ; effect table: voice, script, pad
 fx_table:

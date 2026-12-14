@@ -236,6 +236,96 @@ STRINGS = [
  ('pl_elec', 'VILL', 'ELEC'),
  ('pl_comp', 'KOMPR', 'COMPR'),
  ('pl_peri', 'PERI', 'PERI'),
+ # ---- menus
+ ('s_mmain', 'FŐMENÜ', 'MAIN MENU'),
+ ('s_mnew', 'ÚJ JÁTÉK', 'NEW GAME'),
+ ('s_mload', 'JÁTÉKÁLLÁS BETÖLTÉSE', 'LOAD SAVED GAME'),
+ ('s_ctrl0', 'IRÁNYÍTÁS: BILLENTYŰZET', 'CONTROLS: KEYBOARD ONLY'),
+ ('s_ctrl1', 'IRÁNYÍTÁS: BILL. + BELSŐ JOY', 'CONTROLS: KEYB. + INTERNAL JOY'),
+ ('s_ctrl2', 'IRÁNYÍTÁS: BILL. + KÜLSŐ JOY', 'CONTROLS: KEYB. + EXTERNAL JOY'),
+ ('s_mlang', 'NYELV: MAGYAR', 'LANGUAGE: ENGLISH'),
+ ('s_mus1', 'ZENE: BE', 'MUSIC: ON'),
+ ('s_mus0', 'ZENE: KI', 'MUSIC: OFF'),
+ ('s_mmode', 'JÁTÉKMÓD', 'GAME MODE'),
+ ('s_mtut', 'GYAKORLÁS (TUTORIAL)', 'TRAINING (TUTORIAL)'),
+ ('s_mfree', 'SZABAD JÁRŐR', 'FREE PATROL'),
+ ('s_mrand', 'VÉLETLEN KÜLDETÉS', 'RANDOM MISSION'),
+ ('s_mcar', 'KARRIER (30 KÜLDETÉS)', 'CAREER (30 MISSIONS)'),
+ ('s_mback', 'VISSZA', 'BACK'),
+ ('s_mcnew', 'ÚJ KARRIER', 'NEW CAREER'),
+ ('s_mccont', 'KARRIER FOLYTATÁSA', 'CONTINUE CAREER'),
+ ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
+ ('s_nocar', 'NINCS MENTETT KARRIER', 'NO SAVED CAREER'),
+ ('s_space', 'SPACE / TŰZ: TOVÁBB', 'SPACE / FIRE: CONTINUE'),
+ # ---- briefing / debriefing
+ ('s_brief', 'ELIGAZÍTÁS', 'BRIEFING'),
+ ('s_misn', '. KÜLDETÉS', '. MISSION'),
+ ('s_obj', 'FELADAT:', 'OBJECTIVE:'),
+ ('o_tons', 'SÜLLYESSZ EL LEGALÁBB', 'SINK AT LEAST'),
+ ('o_brt', ' BRT-T', ' GRT'),
+ ('o_tank', 'SÜLLYESSZ EL TARTÁLYHAJÓT:', 'SINK TANKERS:'),
+ ('o_dest', 'SÜLLYESSZ EL ROMBOLÓT:', 'SINK DESTROYERS:'),
+ ('o_recon', 'DERÍTSD FEL A KONVOJT', 'LOCATE AND SHADOW THE CONVOY'),
+ ('o_run', 'JUSS EL A KIKÖTŐBE (DNY SAROK)', 'REACH THE HARBOUR (SW CORNER)'),
+ ('o_ret', 'UTÁNA TÉRJ VISSZA A KIKÖTŐBE', 'THEN RETURN TO THE HARBOUR'),
+ ('o_limit', 'IDŐKERET (ÓRA):', 'TIME LIMIT (HOURS):'),
+ ('o_esc', 'KÍSÉRŐ ROMBOLÓK:', 'ESCORT DESTROYERS:'),
+ ('o_start', 'INDULÁS:', 'START TIME:'),
+ ('s_ok', 'KÜLDETÉS TELJESÍTVE', 'MISSION ACCOMPLISHED'),
+ ('s_fail', 'KÜLDETÉS SIKERTELEN', 'MISSION FAILED'),
+ ('s_lost', 'A HAJÓ ELVESZETT', 'THE BOAT WAS LOST'),
+ ('s_tout', 'LEJÁRT AZ IDŐ', 'OUT OF TIME'),
+ ('s_dships', 'ELSÜLLYESZTETT HAJÓK:', 'SHIPS SUNK:'),
+ ('s_dtons', 'TONNATARTALOM (BRT):', 'TONNAGE (GRT):'),
+ ('s_dtime', 'IDŐ A TENGEREN (ÓRA):', 'TIME AT SEA (HOURS):'),
+ ('s_promo', 'ELŐLÉPTETÉS:', 'PROMOTED TO:'),
+ ('s_award', 'KITÜNTETÉS:', 'AWARDED:'),
+ ('s_retry', 'SPACE: ÚJRA   ESC: MENÜ', 'SPACE: RETRY   ESC: MENU'),
+ ('s_carend', 'A KARRIER VÉGET ÉRT. GRATULÁLUNK!', 'YOUR CAREER IS COMPLETE. WELL DONE!'),
+ ('s_unif', 'SZOLGÁLATI LAP', 'SERVICE RECORD'),
+ ('s_umis', 'KÜLDETÉSEK:', 'MISSIONS:'),
+ ('s_utons', 'ÖSSZES BRT:', 'TOTAL GRT:'),
+ ('m_objok', 'FELADAT TELJESÍTVE! VISSZA A KIKÖTŐBE!', 'OBJECTIVE DONE! RETURN TO HARBOUR!'),
+ ('m_misok', 'KÜLDETÉS TELJESÍTVE!', 'MISSION ACCOMPLISHED!'),
+ ('m_timeup', 'LEJÁRT AZ IDŐ!', 'TIME IS UP!'),
+ ('m_recon', 'KONVOJ FELDERÍTVE, JELENTÉS LEADVA', 'CONVOY LOCATED, REPORT SENT'),
+ ('m_alarm', 'RIADÓ!', 'ALARM!'),
+ ('m_mus', 'ZENE BE/KI', 'MUSIC ON/OFF'),
+ # ---- ranks (Hungarian naval equivalents) and medals
+ ('r_0', 'TENGERÉSZKADÉT', 'MIDSHIPMAN'),
+ ('r_1', 'FREGATTHADNAGY', 'SUB-LIEUTENANT'),
+ ('r_2', 'SORHAJÓHADNAGY', 'LIEUTENANT'),
+ ('r_3', 'KORVETTKAPITÁNY', 'LIEUTENANT-COMMANDER'),
+ ('r_4', 'FREGATTKAPITÁNY', 'COMMANDER'),
+ ('r_5', 'SORHAJÓKAPITÁNY', 'CAPTAIN'),
+ ('d_0', '1939-45 CSILLAG', '1939-45 STAR'),
+ ('d_1', 'AFRIKA CSILLAG', 'AFRICA STAR'),
+ ('d_2', 'KIVÁLÓ SZOLGÁLATI KERESZT (DSC)', 'DISTINGUISHED SERVICE CROSS'),
+ ('d_3', 'DSC MÁSODSZOR (SZALAGSÁV)', 'BAR TO THE DSC'),
+ ('d_4', 'KIVÁLÓ SZOLGÁLATI REND (DSO)', 'DISTINGUISHED SERVICE ORDER'),
+ ('d_5', 'DSO MÁSODSZOR (SZALAGSÁV)', 'BAR TO THE DSO'),
+ ('d_6', 'VIKTÓRIA-KERESZT', 'VICTORIA CROSS'),
+ ('d_7', 'DICSÉRŐ EMLÍTÉS JELENTÉSBEN', 'MENTIONED IN DESPATCHES'),
+ # ---- tutorial
+ ('t_0', 'GYAKORLÁS: KORMÁNYOZZ A BAL/JOBB NYÍLLAL', 'TRAINING: STEER WITH LEFT/RIGHT'),
+ ('t_1', 'Q GYORSÍT, A LASSÍT (GÉPTELEGRÁF)', 'Q FASTER, A SLOWER (TELEGRAPH)'),
+ ('t_2', 'TAB: TÉRKÉP. NÉZD MEG, MAJD TAB VISSZA', 'TAB: CHART. LOOK, THEN TAB BACK'),
+ ('t_3', 'E: VILLANYMOTOR - MERÜLÉS ELŐTT KELL', 'E: ELECTRIC MOTOR - NEEDED TO DIVE'),
+ ('t_4', 'W: ELÁRASZT, MERÜLJ 8-12 MÉTERRE', 'W: FLOOD, DIVE TO 8-12 METRES'),
+ ('t_5', 'P: PERISZKÓP FEL. Z/X FORGAT, N NAGYÍT', 'P: RAISE PERISCOPE. Z/X TURN, N ZOOM'),
+ ('t_6', 'HAJÓ KÖZELEDIK! CÉLOZZ, SPACE: TORPEDÓ', 'SHIP APPROACHING! AIM, SPACE: TORPEDO'),
+ ('t_7', 'TALÁLAT? VÁRD MEG, AMÍG ELSÜLLYED', 'A HIT? WAIT UNTIL IT SINKS'),
+ ('t_8', 'V: KÜLSŐ NÉZET, V ÚJRA: VISSZA', 'V: OUTSIDE VIEW, V AGAIN: BACK'),
+ ('t_9', 'MERÜLJ 40 M ALÁ: HIDROFON NÉZET', 'DIVE BELOW 40 M: HYDROPHONE VIEW'),
+ ('t_10', 'S: SŰRÍTETT LEVEGŐ - EMELKEDJ FEL', 'S: BLOW BALLAST - SURFACE'),
+ ('t_11', 'T: IDŐGYORSÍTÁS. IRÁNY A KIKÖTŐ (DNY)!', 'T: TIME WARP. HEAD FOR HARBOUR (SW)!'),
+ ('s_tutok', 'A GYAKORLÁS SIKERES', 'TRAINING COMPLETE'),
+ # ---- views
+ ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
+ ('s_vbino', 'TÁVCSŐ', 'BINOCULARS'),
+ ('s_map', 'TENGERÉSZETI TÉRKÉP', 'NAVIGATION CHART'),
+ ('s_maph', 'TAB/ESC: VISSZA  T: IDŐ  M: LÉPTÉK', 'TAB/ESC: BACK  T: TIME  M: SCALE'),
+ ('s_port', 'KIKÖTŐ', 'HARBOUR'),
 ]
 blk_hu, blk_en, labs = [], [], []
 for lab, hu, en in STRINGS:
@@ -247,7 +337,8 @@ for lab, hu, en in STRINGS:
     blk_hu += e_hu + [0] * (n - len(e_hu))
     blk_en += e_en + [0] * (n - len(e_en))
 w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
-  ['m_nodat: db ' + ','.join(str(x) for x in enc('THEDEEP.DAT HIBA / MISSING') + [0])])
+  ['m_nodat: db ' + ','.join(str(x) for x in enc('THEDEEP.DAT HIBA / MISSING') + [0]),
+   'm_nomem: db ' + ','.join(str(x) for x in enc('1 MB RAM KELL / 1 MB RAM NEEDED') + [0])])
 wbin('str_hu.bin', blk_hu)
 wbin('str_en.bin', blk_en)
 
@@ -386,6 +477,9 @@ print('generated', len(CHARS), 'glyphs,', len(STRINGS), 'strings')
 
 # ---------------------------------------------------------------- cabin panel graphics
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_gfx.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template
 NICK_VA, NICK_STAT, NICK_MSG, NICK_LPT, NICK_PANEL = 0x0000, 0x2800, 0x2C00, 0x3000, 0x4000
@@ -416,7 +510,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

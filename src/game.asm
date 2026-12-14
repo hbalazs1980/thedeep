@@ -38,48 +38,11 @@ title_screen:
         djnz .dp
         ld a,1
         ld (title_mode),a
-        call title_panel
         xor a
         ld (msg_timer),a
         ld (msg_timer+1),a
-.loop:  call wait_frame
-        call kbd_edges
-        ld hl,(peri_rel)
-        ld de,40
-        add hl,de
-        ld (peri_rel),hl
-        ld a,(frame_cnt)
-        and 3
-        jr nz,.nt
-        call ships_tick
-.nt:    call render_view
-        ld a,(frame_cnt)
-        and 63
-        jr nz,.nm
-        call status_bar
-.nm:    KEYHIT K_SPACE
-        jr nz,.start
-        KEYHIT K_F2
-        jr nz,.load
-        KEYHIT K_L
-        jr z,.loop
-        call lang_toggle
-        call title_panel
-        call status_bar
-        jr .loop
-.start: xor a
-        ld (title_mode),a
-        call new_game
-        ld a,1
-        ld (in_reset),a
-        jp game_loop
-.load:  xor a
-        ld (title_mode),a
-        call new_game
-        call load_game
-        ld a,1
-        ld (in_reset),a
-        jp game_loop
+        call music_title
+        jp main_menu
 
 demo_pos:
         dw 16900,13200, 14200,12800, 19500,15000, 12500,17500
@@ -312,7 +275,15 @@ game_loop:
         ld (game_over),a
 .alive: ld a,(game_over)
         or a
-        jp nz,game_over_screen
+        jr z,.notlost
+        ld a,3
+        ld (mis_result),a
+        jp mission_end
+.notlost:
+        call mission_tick
+        ld a,(mis_result)
+        or a
+        jp nz,mission_end
         jp game_loop
 .pause: ld de,s_pause
         ld a,3
@@ -413,6 +384,8 @@ CHAN    equ 0x55
 
 exos_enter:
         di
+        ld a,0xFF
+        out (0xB2),a            ; EXOS system segment back to page 2
         ld hl,exos_irq
         ld de,0x0038
         ld bc,3
@@ -424,6 +397,8 @@ exos_enter:
 
 exos_leave:
         di
+        ld a,(seg_x)
+        out (0xB2),a
         ld a,0xC3
         ld (0x0038),a
         ld hl,isr
@@ -434,6 +409,8 @@ exos_leave:
         out (0xB4),a
         ld a,(cur_p3)
         out (0xB3),a
+        ld a,(seg_x)
+        out (0xB2),a
         ld a,1
         ld (need_pal),a
         ei
@@ -553,14 +530,21 @@ alloc_segments:
         pop bc
         or a
         jr nz,.done
-        ld a,c
+        ld a,(exos_st+2)
+        ld c,a
         cp SEG_VA
         jr z,.keep
         cp SEG_PN
         jr z,.keep
         cp SEG_VB
         jr z,.keep
-        ld hl,(seg_fp)
+        ld a,(seg_x)
+        or a
+        jr nz,.free1
+        ld a,c
+        ld (seg_x),a            ; extension segment (code / data, page 2)
+        jr .done
+.free1: ld hl,(seg_fp)
         ld (hl),c
         inc hl
         ld (seg_fp),hl
@@ -598,6 +582,7 @@ alloc_segments:
         djnz .fr
         ret
 
+seg_x:      db 0
 seg_got:    db 0
 seg_fp:     dw 0
 seg_free:   ds 16
@@ -625,3 +610,55 @@ prof_acc:
         inc hl
         inc (hl)
         ret
+
+; ---------------------------------------------------------------------
+; generic small files: DE = name (length-prefixed), HL = data, BC = length
+; Z = ok
+file_write:
+        ld (fw_hl),hl
+        ld (fw_bc),bc
+        ld (fw_de),de
+        call exos_enter
+        ld a,CHAN
+        ld de,(fw_de)
+        EXOS 2
+        or a
+        jr z,.ok
+        ld a,CHAN
+        EXOS 3
+        ld a,CHAN
+        ld de,(fw_de)
+        EXOS 1
+        or a
+        jr nz,fw_close
+.ok:    ld a,CHAN
+        ld de,(fw_hl)
+        ld bc,(fw_bc)
+        EXOS 8
+fw_close:
+        push af
+        ld a,CHAN
+        EXOS 3
+        call exos_leave
+        pop af
+        or a
+        ret
+file_read:
+        ld (fw_hl),hl
+        ld (fw_bc),bc
+        ld (fw_de),de
+        call exos_enter
+        ld a,CHAN
+        ld de,(fw_de)
+        EXOS 1
+        or a
+        jr nz,fw_close
+        ld a,CHAN
+        ld de,(fw_hl)
+        ld bc,(fw_bc)
+        EXOS 6
+        jr fw_close
+car_name:   db 11,"THEDEEP.CAR"
+fw_hl:  dw 0
+fw_bc:  dw 0
+fw_de:  dw 0
