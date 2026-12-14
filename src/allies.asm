@@ -433,6 +433,7 @@ fk_tick:
         ld a,FX_GUN
         call snd_play
         pop iy
+        ld (ix+SH_FLASH),6
         call rnd
         ld c,a
         ld a,(ix+SH_TYPE)

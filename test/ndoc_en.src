@@ -1,0 +1,198 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 200
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 80
+shot lang.ppm
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 1000
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes telegraph 1
+w16 sub_spd 0
+pokes clk_hour 22
+pokes clk_min 10
+pokes clk_sec 58
+wait 120
+w16 sub_x 7500
+w16 sub_y 29000
+w16 sub_head 0
+pokes sub_head+1 186
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes zoom 1
+wait 150
+shot en_nm0.ppm
+wait 9
+shot en_nm1.ppm
+wait 9
+shot en_nm2.ppm
+wait 9
+shot en_nm3.ppm
+wait 9
+shot en_nm4.ppm
+wait 9
+shot en_nm5.ppm
+wait 9
+shot en_nm6.ppm
+wait 9
+shot en_nm7.ppm
+wait 9
+pokes zoom 0
+w16 sub_x 16000
+w16 sub_y 16000
+pokes sub_head+1 0
+w16 conv_wait 0
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+0 1 0 0 184 61 0 208 57 64 64 0 0 0 0 0 0 0
+pokes ships+17 0 0 0 176 4 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+34 2 0 0 222 63 0 164 56 64 64 0 0 0 0 0 0 0
+pokes ships+51 0 0 0 220 5 0 0 0 0 0 0 0 0 50 1 5 0
+pokes ships+68 3 0 0 40 60 0 220 55 192 192 0 0 0 0 0 0 0
+pokes ships+85 0 0 0 8 7 0 0 0 0 0 0 0 0 50 0 5 0
+w16 conv_obj+3 16000
+w16 conv_obj+6 14600
+pokes conv_head 64
+pokes cs_base 64
+wait 30
+pokes ships+101 9
+pokes fl_t 0
+wait 7
+shot en_nc.ppm
+w16 fl_x 16100
+w16 fl_y 14700
+pokes fl_t 28
+wait 40
+shot en_nf.ppm
+pokes fl_t 0
+pokes zoom 1
+pokes clk_hour 11
+pokes clk_min 10
+pokes clk_sec 58
+wait 120
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+0 1 0 0 184 61 0 88 52 64 64 0 0 0 0 0 0 0
+pokes ships+17 0 0 0 40 10 0 0 0 0 0 0 0 0 50 2 5 0
+pokes ships+68 3 0 0 72 63 0 44 51 192 192 0 0 0 0 0 0 0
+pokes ships+85 0 0 0 84 11 0 0 0 0 0 0 0 0 50 0 5 0
+wait 30
+pokes ships+101 9
+wait 7
+shot en_nd.ppm
+peeks ships+101 1

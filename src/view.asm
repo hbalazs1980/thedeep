@@ -46,7 +46,7 @@ render_view:
         or a
         jr nz,.uwp
         ; periscope palette by time of day
-        ld a,(tod_idx)
+        call view_tod
         ld b,a
         ld a,(need_pal)
         or a
@@ -196,6 +196,7 @@ mul_hl_de:
 ; ---------------------------------------------------------------------
 draw_periscope:
         call draw_land
+        call night_lights
         ; collect visible ships
         xor a
         ld (vis_n),a
@@ -327,6 +328,7 @@ ship_ptr:                       ; x SH_SIZE (34 = 32 + 2)
 ; ---------------------------------------------------------------------
 ; IX = ship
 render_ship:
+        ld (rs_ship),ix
         ld a,(ix+SH_TYPE)
         ld (rs_type),a
         ; H = K / dist
@@ -564,7 +566,8 @@ render_ship:
         ld hl,rs_dy
         dec (hl)
         jr nz,.row
-.done:  ; smoke/fire for sinking ships
+.done:  call ship_lights
+        ; smoke/fire for sinking ships
         ld a,(rs_sinking)
         or a
         ret z

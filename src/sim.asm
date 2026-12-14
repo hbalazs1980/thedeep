@@ -280,6 +280,7 @@ sim_tick:
         call sub_tick
         call ships_tick
         call radio_tick
+        call night_tick
         jp air_tick
 
 clock_tick:
@@ -324,7 +325,7 @@ clock_tod:      ; time-of-day dependent visibility
         ld h,(hl)
         ld l,a
         ld (cur_vis),hl
-        ret
+        jp fl_vis
 
 ; ---------------------------------------------------------------------
 sub_tick:

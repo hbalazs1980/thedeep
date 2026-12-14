@@ -318,4 +318,567 @@ dl_xc:      dw 0
 dl_step:    dw 0
 dl_hw:      dw 0
 
+; =====================================================================
+;  Night: wartime blackout.  Ships show only a dim shaded stern light,
+;  gun flashes, fires and star shells; lighthouses are lit only for
+;  their own side's traffic; air raids light up the sky over Malta.
+; =====================================================================
+SH_FLASH equ 33                 ; frames of muzzle flash still to show
+
+; carry set at night (20:30 .. 05:00)
+is_night:
+        ld a,(tod_idx)
+        cp 10
+        ret c
+        cp 41
+        ccf
+        ret
+
+; palette index for the view: a burning star shell lights up the night
+view_tod:
+        ld a,(fl_t)
+        or a
+        jr z,.n
+        call is_night
+        jr nc,.n
+        ld a,(fl_t)
+        cp 12
+        ld a,48                 ; bright
+        ret nc
+        ld a,49                 ; fading
+        ret
+.n:     ld a,(tod_idx)
+        ret
+
+; once per game second: escorts fire star shells at a boat they hunt
+night_tick:
+        ld a,(fl_t)
+        or a
+        jr z,.nofl
+        dec a
+        ld (fl_t),a
+        jp z,clock_tod          ; burnt out: normal visibility again
+        ret
+.nofl:  call is_night
+        ret nc
+        ld a,(sub_depth+1)
+        cp 15
+        ret nc
+        ld a,(clk_sec)
+        and 7
+        ret nz
+        ld ix,ships
+        ld b,MAX_SHIPS
+.sl:    ld a,(ix+SH_TYPE)
+        or a
+        jr z,.sn
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jr nz,.sn
+        ld a,TF_ESCORT
+        call ty_flag
+        jr z,.sn
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld de,6000
+        or a
+        sbc hl,de
+        jr c,.fire
+.sn:    ld de,SH_SIZE
+        add ix,de
+        djnz .sl
+        ret
+.fire:  call rnd
+        cp 90
+        ret nc
+        ld (ix+SH_FLASH),6
+        ; the shell bursts above us, a few hundred metres off
+        call rnd
+        sub 128
+        ld l,a
+        rla
+        sbc a,a
+        ld h,a
+        add hl,hl
+        add hl,hl               ; +-512 m
+        ld de,(sub_x)
+        add hl,de
+        ld (fl_x),hl
+        call rnd
+        sub 128
+        ld l,a
+        rla
+        sbc a,a
+        ld h,a
+        add hl,hl
+        add hl,hl
+        ld de,(sub_y)
+        add hl,de
+        ld (fl_y),hl
+        ld a,FL_LIFE
+        ld (fl_t),a
+        call fl_vis
+        ld de,m_flare
+        ld a,2
+        jp post_msg
+FL_LIFE equ 30
+; while a star shell burns everything near it is lit
+fl_vis:
+        ld a,(fl_t)
+        or a
+        ret z
+        ld hl,(cur_vis)
+        ld de,5000
+        or a
+        sbc hl,de
+        ret nc
+        ld (cur_vis),de
+        ret
+
+; HL = x, DE = y (m) -> carry if off the view, else HL = screen x, (nl_d) = dist
+nl_proj:
+        ld bc,(sub_x)
+        or a
+        sbc hl,bc
+        ex de,hl
+        ld bc,(sub_y)
+        or a
+        sbc hl,bc               ; DE = dx, HL = dy
+        push de
+        push hl
+        call approx_dist
+        ld (nl_d),hl
+        pop hl
+        pop de
+        call atan2
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld b,5
+        ld a,(zoom)
+        or a
+        jr z,.sh
+        ld b,3
+.sh:    sra h
+        rr l
+        djnz .sh
+        push hl
+        call abs_hl
+        ld de,158
+        or a
+        sbc hl,de
+        pop hl
+        ccf
+        ret c
+        ld de,160
+        add hl,de
+        or a
+        ret
+
+; B = y, HL = x: a small light (2 px, 4 px zoomed)
+nl_dot:
+        ex de,hl
+        ld hl,2
+        ld a,(zoom)
+        or a
+        jr z,.w
+        ld l,4
+.w:     add hl,de
+        ld a,3
+        jp hline
+
+; after the land silhouettes: lighthouses, raids over Malta, star shell
+night_lights:
+        ld a,(sub_depth+1)
+        cp 15
+        ret nc
+        ; star shell (also at dusk / dawn)
+        ld a,(fl_t)
+        or a
+        jr z,.nfl
+        ld hl,(fl_x)
+        ld de,(fl_y)
+        call nl_proj
+        jr c,.nfl
+        push hl
+        ld a,(fl_t)
+        ld c,a
+        srl a
+        add a,c                 ; 1.5 px per second of its fall
+        ld c,a
+        ld a,HORIZON-6
+        sub c
+        jr nc,.fy
+        xor a
+.fy:    ld b,a
+        pop hl
+        push hl
+        push bc
+        dec hl
+        call nl_dot
+        pop bc
+        pop hl
+        push hl
+        push bc
+        inc b
+        call nl_dot
+        pop bc
+        pop hl
+        inc b
+        inc b
+        dec hl
+        call nl_dot
+.nfl:   call is_night
+        ret nc
+        ; lighthouses
+        ld ix,light_tab
+        ld b,LIGHT_N
+.ll:    push bc
+        call .one
+        pop bc
+        ld de,7
+        add ix,de
+        djnz .ll
+        ; towns: a few lights leaking through the blackout
+        ld ix,land_feat
+        ld b,LAND_NF
+.tl:    push bc
+        call .town
+        pop bc
+        ld de,9
+        add ix,de
+        djnz .tl
+        ; an air raid over Malta: flak bursts above the island
+        ld a,(clk_min)
+        and 16
+        ret nz
+        ld hl,(sub_x)
+        ld de,12000
+        or a
+        sbc hl,de
+        ret nc
+        call rnd
+        cp 50
+        ret nc
+        ld hl,1500
+        ld de,30000
+        call nl_proj
+        ret c
+        push hl
+        call rnd
+        and 63
+        sub 32
+        ld e,a
+        rla
+        sbc a,a
+        ld d,a
+        pop hl
+        add hl,de
+        call rnd
+        and 15
+        ld c,a
+        ld a,HORIZON-12
+        sub c
+        ld b,a
+        jp nl_dot
+.town:  ld l,(ix+0)
+        ld h,(ix+1)
+        ld e,(ix+2)
+        ld d,(ix+3)
+        call nl_proj
+        ret c
+        ld (nl_x),hl
+        ld hl,(nl_d)
+        ld de,16000
+        or a
+        sbc hl,de
+        ret nc
+        ; spread: half the silhouette width = K_w / (d / 64)
+        ld hl,(nl_d)
+        ld b,6
+.td:    srl h
+        rr l
+        djnz .td
+        ld a,h
+        or l
+        jr nz,.tdk
+        inc l
+.tdk:   ex de,hl
+        ld l,(ix+4)
+        ld h,(ix+5)
+        call div16
+        ld a,h
+        or a
+        jr z,.tw
+        ld l,150
+.tw:    ld a,l
+        cp 4
+        ret c
+        ld (nl_w),a
+        ; 6 lights at fixed pseudo-random spots, each one flickers
+        ld c,6
+        ld a,(ix+0)
+        ld (nl_seed),a
+.tp:    push bc
+        ld a,(nl_seed)
+        ld b,a
+        add a,a
+        add a,a
+        add a,b
+        add a,37
+        ld (nl_seed),a          ; seed*5+37
+        ld e,a
+        ld a,(nl_w)
+        ld d,a
+        call mul8x8_de          ; HL = seed * w
+        ld l,h
+        ld h,0
+        ld a,(nl_seed)
+        rra
+        jr c,.tpp
+        ex de,hl
+        ld hl,0
+        or a
+        sbc hl,de               ; left of the centre
+.tpp:   ld de,(nl_x)
+        add hl,de
+        push hl
+        call rnd
+        cp 230
+        pop hl
+        jr nc,.tpn              ; flicker
+        ld a,(nl_seed)
+        and 1
+        ld b,a
+        ld a,HORIZON-2
+        sub b
+        ld b,a
+        ex de,hl
+        ld hl,1
+        add hl,de
+        ld a,3
+        call hline
+.tpn:   pop bc
+        dec c
+        jr nz,.tp
+        ret
+.one:   ; lit?
+        ld a,(ix+6)
+        or a
+        jr nz,.axis
+        ; ours: lit for us when we are coming home (within 9 km of the harbour)
+        ld hl,(sub_x)
+        ld de,PORT_X
+        or a
+        sbc hl,de
+        ex de,hl
+        ld hl,(sub_y)
+        ld bc,PORT_Y
+        or a
+        sbc hl,bc
+        call approx_dist
+        ld de,9000
+        or a
+        sbc hl,de
+        ret nc
+        jr .lit
+.axis:  ld hl,(conv_wait)   ; theirs: while their convoy is at sea
+        ld a,h
+        or l
+        ret nz
+.lit:   ; flash
+        ld a,(frame_cnt)
+        add a,(ix+5)
+        and (ix+4)
+        cp 7
+        ret nc
+        ld l,(ix+0)
+        ld h,(ix+1)
+        ld e,(ix+2)
+        ld d,(ix+3)
+        call nl_proj
+        ret c
+        ld de,(nl_d)
+        push hl
+        ld hl,22000
+        or a
+        sbc hl,de
+        pop hl
+        ret c
+        ld b,HORIZON-5
+        push hl
+        call nl_dot
+        pop hl
+        dec hl
+        ld b,HORIZON-4
+        push hl
+        call nl_dot
+        pop hl
+        inc hl
+        inc hl
+        ld b,HORIZON-4
+        push hl
+        call nl_dot
+        pop hl
+        dec hl
+        ld b,HORIZON-3
+        jp nl_dot
+
+; render_ship ends here: gun flash, fires, the shaded stern light
+ship_lights:
+        ld ix,(rs_ship)
+        ld a,(ix+SH_FLASH)
+        or a
+        jr z,.nf
+        dec a
+        ld (ix+SH_FLASH),a
+        ; flash at the forward part of the ship, deck height
+        ld hl,(rs_l)
+        srl h
+        rr l
+        srl h
+        rr l
+        ld a,(rs_mir)
+        or a
+        jr z,.fl
+        ld de,(rs_l)
+        ex de,hl
+        or a
+        sbc hl,de               ; bow to the right
+.fl:    ld de,(rs_left)
+        add hl,de
+        ex de,hl
+        ld hl,5
+        add hl,de
+        ld a,(rs_h)
+        srl a
+        ld c,a
+        ld a,(rs_wl)
+        sub c
+        ld b,a
+        ld c,3
+        ld a,3
+        call fill_box
+.nf:    ld a,(rs_h)
+        cp 3
+        ret c                   ; too far for any detail
+        ; fire on a damaged or sinking ship
+        ld a,(ix+SH_SINK)
+        or (ix+SH_GUN)
+        jr z,.nofire
+        ld b,3
+.fr:    push bc
+        call rnd
+        ld e,a
+        ld d,0
+        ld a,(rs_l)
+        call mul16x8            ; rnd * L / 256
+        ld l,h
+        ld h,0
+        ld de,(rs_left)
+        add hl,de
+        ld (nl_x),hl
+        ; flame: height H/4 + flicker, smoke above it twice as tall
+        ld a,(rs_h)
+        srl a
+        srl a
+        ld c,a
+        call rnd
+        and 3
+        add a,c
+        inc a
+        ld (nl_w),a
+        ld c,a
+        ld a,(rs_wl)
+        sub 2
+        sub c
+        jr nc,.fy
+        xor a
+.fy:    ld b,a
+        ld de,(nl_x)
+        ld hl,2
+        add hl,de
+        ld a,3
+        call fill_box
+        ; smoke
+        ld a,(nl_w)
+        add a,a
+        ld c,a
+        ld a,(rs_wl)
+        sub 2
+        ld hl,nl_w
+        sub (hl)
+        sub c
+        jr nc,.sy
+        add a,c
+        ld c,a
+        xor a
+.sy:    ld b,a
+        ld a,c
+        or a
+        jr z,.fn
+        ld de,(nl_x)
+        dec de
+        ld hl,4
+        add hl,de
+        ld a,2
+        call fill_box
+.fn:    pop bc
+        djnz .fr
+.nofire:
+        call is_night
+        ret nc
+        ; merchants: shaded stern light for station keeping, seen within 3 km
+        ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        ret nc
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld de,3000
+        or a
+        sbc hl,de
+        ret nc
+        ld hl,(rs_left)
+        ld a,(rs_mir)
+        or a
+        jr nz,.sl               ; bow to the right: stern on the left
+        ld de,(rs_l)
+        add hl,de
+        dec hl
+        dec hl
+.sl:    ld a,(rs_h)
+        srl a
+        srl a
+        ld c,a
+        ld a,(rs_wl)
+        sub c
+        dec a
+        ld b,a
+        ex de,hl
+        ld hl,1
+        add hl,de
+        ld a,3
+        jp hline
+
+fl_t:       db 0
+fl_x:       dw 0
+fl_y:       dw 0
+nl_d:       dw 0
+nl_x:       dw 0
+nl_w:       db 0
+nl_seed:    db 0
+; D * E -> HL
+mul8x8_de:
+        ld hl,0
+        ld a,d
+        ld d,0
+        ld b,8
+.m:     add hl,hl
+        rla
+        jr nc,.n
+        add hl,de
+.n:     djnz .m
+        ret
+rs_ship:    dw 0
+
         INCLUDE "gen/land.inc"

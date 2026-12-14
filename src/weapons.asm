@@ -420,6 +420,7 @@ enemy_gun:
         call pan_of_ship
         ld a,FX_FAR
         call snd_play
+        ld (ix+SH_FLASH),6
         pop bc
         call rnd
         cp c

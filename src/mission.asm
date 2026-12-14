@@ -330,7 +330,14 @@ briefing:
         call pnum0
         ld de,s_hm00
         call pstr
-        call ally_lines
+        ld a,(mis_rec+MR_HOUR)
+        cp 5
+        jr c,.ngt
+        cp 20
+        jr c,.nnt
+.ngt:   ld de,s_night
+        call pstr
+.nnt:   call ally_lines
 .wait:  ld de,s_space
         ld b,23
         ld a,2
