@@ -1,0 +1,116 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+shot hu_menu.ppm
+down 46
+wait 14
+up 46
+wait 30
+shot hu_mode.ppm
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+shot hu_car.ppm
+down 46
+wait 14
+up 46
+wait 14
+wait 300
+shot hu_brief1.ppm
+wait 700
+shot hu_officer.ppm
+down 46
+wait 14
+up 46
+wait 80
+shot hu_orders.ppm
+down 46
+wait 14
+up 46
+wait 200
+pokes clk_hour 11
+w16 conv_wait 1
+wait 500
+shot hu_bridge.ppm
+down 02
+wait 14
+up 02
+wait 60
+shot hu_bino.ppm
+down 02
+wait 14
+up 02
+wait 30
+down 04
+wait 14
+up 04
+wait 80
+shot hu_ext.ppm
+down 04
+wait 14
+up 04
+wait 30
+down 17
+wait 14
+up 17
+wait 80
+shot hu_map.ppm
+down 17
+wait 14
+up 17
+wait 30
+pokes sub_depth+1 12
+wait 60
+down 4C
+wait 14
+up 4C
+wait 100
+shot hu_peri.ppm
+pokes sub_depth+1 40
+wait 100
+shot hu_hydro.ppm
+pokes sub_depth+1 0
+pokes alarm_t 150
+wait 9
+shot hu_alarm.ppm
+pokes mis_state 1
+pokes docked 1
+pokes score_n 2
+w16 score_t 95
+pokes clk_min 33
+wait 300
+shot hu_debrief.ppm
+down 46
+wait 14
+up 46
+wait 200
+shot hu_uniform.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 900
+down 46
+wait 14
+up 46
+wait 200
+pokes damage 100
+wait 400
+shot hu_lost.ppm

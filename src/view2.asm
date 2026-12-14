@@ -447,17 +447,13 @@ map_open:
         inc hl
         ld c,(hl)
         inc hl
-        ld a,(hl)
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
         inc hl
         push hl
-        push af
-        call at_panel
         ld a,2
-        ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
-        pop af
-        call pchar
+        call scr_text
         pop hl
         jr .rt
 .rtd:   ld de,s_maph
@@ -471,7 +467,11 @@ map_open:
         ld (rose_old),a
         jp map_draw
 
-rose_txt:   db 0,32,'N', 12,32,'S', 6,26,'W', 6,38,'E', 0xFF
+rose_txt:   db 0,32 : dw s_rn
+            db 12,32 : dw s_rs
+            db 6,25 : dw s_rw
+            db 6,38 : dw s_re
+            db 0xFF
 
 ; point on the compass circle: A = angle, B = radius -> DE = x, B = y
 ROSE_CX     equ 260
@@ -539,12 +539,16 @@ map_close:
 ; per frame while the chart is open
 map_step:
         call engine_sound
-        ld hl,map_t
-        ld a,(hl)
-        inc (hl)
-        and 15
-        ret nz
+        ; redraw once a second (the chart is cleared and drawn in place)
+        ld a,(map_t)
+        ld b,a
+        ld a,(frame_cnt)
+        sub b
+        cp 50
+        ret c
 map_draw:
+        ld a,(frame_cnt)
+        ld (map_t),a
         MAPSEG SEG_PN
         ; clear the chart square (rows 0..191, bytes 0..48)
         ld b,0
