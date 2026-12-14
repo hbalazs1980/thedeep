@@ -132,6 +132,15 @@ Az eredmény a `build/` könyvtárban:
 * `build/thedeep.com` → ezt másold a kártyára **THEDEEP.COM** néven,
 * `build/THEDEEP.DAT` → ezt pedig mellé **THEDEEP.DAT** néven.
 
+### Kézikönyvek és puskalapok (PDF)
+
+```
+sudo pacman -S --needed chromium   # ha még nincs Chromium vagy Google Chrome
+./docs.sh
+```
+
+A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
+
 Ha a sjasmplus nincs a PATH-on: `SJASMPLUS=/út/a/sjasmplus ./build.sh`. Debian/Ubuntu alatt az első lépés helyett: `sudo apt install git build-essential python3 python3-pil`.
 
 A forrás felépítése:
