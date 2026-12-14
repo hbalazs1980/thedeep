@@ -25,7 +25,7 @@ Read this first. With this file and the git bundle you can build, test and exten
 | `tools/land.py` | Land map (64×64 cells of 512 m) and lighthouses (`LIGHTS`) → `src/gen/land.inc` |
 | `tools/missions.py` | The 30 career missions (type, date, target, time limit, allies) |
 | `tools/mkdat.py` | Packs `THEDEEP.DAT` (pictures, music, page-2 code `code2.bin` and the overlay `code3.bin`; fixed `ENTRIES` list) |
-| `tools/promo/` | Promo poster (A3) and cassette J-card, HU/EN, built by `docs.sh` into `build/docs/promo/` (needs img2pdf + Chrome). It reads ship SVGs and screenshots `docs/img/v5_*/v7_*/v8_*`, `uni/hu_30.png`, `uni/en_30.png`: if you rename those, update `prepare_shots()` in `tools/promo/build.py`. |
+| `tools/promo/` | Promo poster (A3) and cassette J-card, HU/EN, built by `docs.sh` into `build/docs/promo/` (needs img2pdf + Chrome). Fonts (Inter, Unifont subsets) are embedded from `tools/promo/fonts/` with @font-face, so nothing has to be installed. It reads ship SVGs and screenshots `docs/img/v5_*/v7_*/v8_*`, `uni/hu_30.png`, `uni/en_30.png`: if you rename those, update `prepare_shots()` in `tools/promo/build.py`. |
 | `tools/shipsvg.py` | Ship side-view SVGs for the manual (`docs/img/ships/`) |
 | `docs/manual.html`, `docs/manual_en.html` | User manuals (HU/EN). **Edit the HTML directly.** |
 | `docs/cheat_hu.html`, `docs/cheat_en.html` | One-page cheatsheets (each must stay **1 page**) |
