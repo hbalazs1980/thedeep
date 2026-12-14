@@ -528,7 +528,14 @@ deg_from_byte:
 ; IX = ship
 ship_tick:
         ; delta to sub, distance, bearing cache (bearing for map/hydrophone)
-        call obj_delta
+        ; under strong time warp only every 4th second (saves CPU time)
+        ld a,(time_scale)
+        cp 3
+        jr c,.full
+        ld a,(clk_sec)
+        and 3
+        jr nz,.cached
+.full:  call obj_delta
         push de
         push hl
         call approx_dist
@@ -539,6 +546,7 @@ ship_tick:
         call atan2
         ld (ix+SH_BRG),l
         ld (ix+SH_BRG+1),h
+.cached:
         call ship_seen_check
         ld a,(ix+SH_STATE)
         cp ST_SINK

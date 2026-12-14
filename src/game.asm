@@ -296,7 +296,16 @@ game_loop:
         jr z,.rv
         call map_step
         jr .rd
-.rv:    call render_view
+.rv:    ld a,(time_scale)
+        cp 3
+        jr c,.rv1
+        ; strong time warp: draw only every 8th loop, the rest goes to the simulation
+        ld a,(loop_cnt)
+        and 7
+        jr z,.rv1
+        call engine_sound
+        jr .rd
+.rv1:   call render_view
         call panel_step
 .rd:
         ld a,(damage)
