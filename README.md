@@ -2,42 +2,59 @@
 
 Saját fejlesztésű játék, a 80-as évek tengeralattjárós játékainak (pl. a Nautilus) műfajában, de saját grafikával, pályával, szabályokkal, és az Enterprise hardverére szabva.
 
-## Futtatás
+A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos a máltai 10. tengeralattjáró-flottilla egyik U-osztályú hajóját, a HMS UNWAVERING-et vezeti olasz és német konvojok ellen, tengerészkadétból indulva.
 
-* `THEDEEP.COM` – EXOS 5-ös típusú (gépi kódú) program, kb. 28 KB, 128K-s gépen fut.
-* SD kártyáról / lemezről IS-BASIC-ből: `LOAD "THEDEEP.COM"`
-* Nyelv: a címképernyőn az **L** billentyű vált magyar és angol között. A választás a következő játékra is megmarad, amíg a programot újra nem töltöd. A mentésekbe nem kerül bele.
-* Mentés: **F1**, betöltés: **F2** (a címképernyőn is). A mentés a `THEDEEP.SAV` fájlba kerül, az EXOS alapértelmezett eszközére, vagyis oda, ahonnan a játékot betöltötted. Meglévő mentést felülír.
-* Emulátorban (ep128emu) is fut. Ha a FILE: eszközről töltöd be, a mentéshez fordítsd így: `./build.sh '-DSAVE_NAME="FILE:THEDEEP.SAV"'`.
+## Rendszerkövetelmény
 
-## Irányítás
+* **Enterprise 64/128, legalább 1 MB RAM-mal** (bővített gép). Kevesebb memóriánál a játék kiírja: „1 MB RAM KELL”.
+* EXOS 2.x, IS-BASIC, és egy háttértár, ahonnan a két fájl betölthető (SD kártya / SDEXT, lemez).
 
-| Billentyű | Funkció |
+## Mit kell kimásolni az SD kártyára
+
+Ugyanabba a könyvtárba (a kártya gyökerébe vagy egy saját mappába) ez a **két fájl** kell:
+
+| Fájl | Mi ez |
 |---|---|
-| ← / → | kormány (amíg nyomod) |
-| ↑ / ↓ | mélységi kormány: emelkedés / merülés (sebesség kell hozzá) |
-| W / S | ballaszt elárasztása (merülés) / kifúvása sűrített levegővel |
-| Q / A | géptávíró: HÁTRA – ÁLLJ – LASSÚ – FÉL – TELJES |
-| E | dízel / villanymotor (dízel csak a felszínen, ez tölti az akkut) |
-| C | kompresszor (a felszínen tölti a sűrített levegőt) |
-| P | periszkóp fel/le (periszkópmélység: legfeljebb 14 m) |
-| Z / X, R | periszkóp forgatása, R: vissza előre |
-| N | periszkóp nagyítás ×1 / ×4 |
-| SPACE | torpedó a periszkóp irányába (víz alatt a hajó orrirányába), legfeljebb 20 m mélyről; felengedéskor indul |
-| SPACE + ↑ / ↓ | ballaszt kifúvása / elárasztása (ilyenkor nincs torpedó) |
-| M | térkép méretaránya: 3 km / 12 km / teljes körzet |
-| L (a címképernyőn) | nyelv: magyar / angol (English) |
-| T | időgyorsítás ×1 / ×4 / ×8 (fontos eseménynél visszaáll ×1-re) |
-| STOP / ESC | szünet |
-| F1 / F2 | mentés / betöltés |
+| `THEDEEP.COM` | a program (EXOS 5-ös típusú gépi kódú fájl) |
+| `THEDEEP.DAT` | adatfájl: képek, szövegek, küldetések, zenék és a program második fele. A játék futás közben olvassa, ezért a COM mellett kell lennie. |
 
-**Joystick:** a beépített botkormány és a két külső joystick (CONTROL 1 és CONTROL 2 aljzat) egyszerre használható. Balra/jobbra: kormány, fel: emelkedés, le: merülés (mélységi kormány). Tűzgombot nyomva tartva fel: ballaszt kifúvása, le: ballaszt elárasztása. A tűzgomb rövid megnyomása: torpedó (a címképernyőn és a játék vége után: indítás). A torpedó a gomb felengedésekor indul. Ugyanez billentyűzetről: SPACE + ↑/↓. A többi funkcióhoz billentyű kell.
+A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
+
+| Fájl | Mi ez |
+|---|---|
+| `THEDEEP.SAV` | játékállás (F1 ment, F2 tölt) |
+| `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
+
+Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
+
+```
+LOAD "THEDEEP.COM"
+```
+
+Mappában például: `:CD \JATEKOK\THEDEEP`, utána `LOAD "THEDEEP.COM"`. A kártya legyen írható, különben a mentés nem működik.
+
+Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be.
+
+## Menük
+
+* **Főmenü:** új játék, játékállás betöltése, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, kilépés.
+* **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad járőr, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
+* **Karrier:** új karrier vagy a mentett folytatása.
+* Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
+* Játék közben **ESC / STOP** = szünet; szünetben **M** = vissza a főmenübe, bármely más billentyű = folytatás.
+
+## Nehézség
+
+| | Könnyű | Normál | Nehéz |
+|---|---|---|---|
+| Ellenség ügyessége (észlelés, repülők gyakorisága) | a küldetésé −1 | a küldetésé | a küldetésé +1 |
+| Kapott sérülés | fele | normál | másfélszeres |
 
 ## A kabin (játékképernyő)
 
 * **Felül a kémlelőnyílás:** periszkópkép, a felszínen hídnézet. Víz alatt ugyanitt van a zöld szonárképernyő (hidrofon), rajta a hallott hajók függőleges csíkok. A rombolók fényesebbek, a középső jel a saját orrirányod.
 * **Mutatós órák** balról jobbra:
-  * MÉLYSÉG (0–250 m, 200 m-től piros zóna)
+  * MÉLYSÉG (0–250 m, 100 m-től piros zóna)
   * CSOMÓ (sebesség)
   * IRÁNY (iránytű, a piros háromszög jelöli az északot)
   * géptávíró (piros nyíl = hátra, 0 = állj, 1–3 = lassú, fél, teljes)
@@ -68,10 +85,15 @@ Saját fejlesztésű játék, a 80-as évek tengeralattjárós játékainak (pl.
 * A körzet 32×32 km. Időnként rádióüzenet jelez egy konvojt, irányszöggel. A konvojt teherhajók és tankerek alkotják, rombolók kísérik. A konvojok cikcakkban haladnak, és később egyre nagyobbak.
 * A felszínen gyors vagy (dízel), de messziről látnak. Periszkópmélységben felemelt periszkóppal közelebbről vesznek észre. Mélyen csak a hidrofonon hallasz. 80 m alatt (termoklin) fele akkora távolságról fognak be a rombolók szonárjai. A gyors haladás zajos.
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
-* 200 m alatt recseg a hajótest és sérül. 50% sérülés felett szivárog a víz (nő a ballaszt), 60% felett felére esik a sebesség, 100%-nál elsüllyedsz.
+* 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). 50% sérülés felett szivárog a víz (nő a ballaszt), 60% felett felére esik a sebesség, 100%-nál elsüllyedsz.
 * Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.
-* A torpedók 40 csomóval futnak, 6 km-es hatótávval. Kb. 10%-uk nem robban. 4 orrcső van, 8 tartalék torpedó, újratöltés: 3 perc játékidő.
+* A hajó egy brit **U-osztályú** tengeralattjáró: a felszínen dízellel legfeljebb kb. 11 csomó, víz alatt villanymotorral kb. 9 csomó (az U-osztály valós adatai).
+* **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 10%-uk nem robban), újratöltés 3 perc játékidő. A felszínen 12 fontos fedélzeti löveg (120 lövés) és Lewis-géppuska a repülők ellen.
+* **Ellenség:** a rombolók mélységi bombát dobnak, és ha a felszínen vagy 4,5 km-en belül, ágyúval lőnek. Egyes felfegyverzett teherhajók is visszalőnek. Nappal repülőgépek járőröznek, a felszínen vagy sekély mélységben bombáznak.
+* **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
+* **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
+* **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
 
 ## Amiben az Enterprise-t használja ki
 
@@ -80,24 +102,44 @@ Saját fejlesztésű játék, a 80-as évek tengeralattjárós játékainak (pl.
 * **Dupla pufferelés két LPT-vel:** két képpuffer váltja egymást, mindegyikhez saját LPT tartozik. A csere egyetlen portírás (83h) a képváltási megszakításban, ezért nincs villogás, és gyorsabb, mint az első változatban.
 * **Előre megrajzolt műszerfal:** a számlapok, szegecsek, csövek és a térképasztal tömörítve (RLE) van a programban. A mutatók és jelek alól a háttér egy tiszta másolatból kerül vissza.
 * **Dave:** sztereó hangok (a pingek és robbanások a forrásuk irányából szólnak), zajcsatornás dízel-, illetve villanymotor-hang, burkológörbés effektek (merülési sziréna, torpedóindítás, robbanások, hajótest-recsegés).
-* **128K és EXOS:** a játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
+* **1 MB és EXOS:** a program második része egy külön RAM-szegmensben fut a 2. lapon, a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
 * Saját, ékezetes 8×8-as betűkészlet; a hajók méretezhető, tükrözhető vektoros (sávos) sziluettjei látószög szerint rövidülnek.
 
-## Fordítás
+## Fordítás mai Linuxon (pl. Manjaro)
 
-Szükséges: Python 3 + Pillow, [sjasmplus](https://github.com/z00m128/sjasmplus).
+Kell hozzá: **git**, **Python 3** a **Pillow** csomaggal, egy C++ fordító és a **sjasmplus** assembler (1.20 vagy újabb; ezzel teszteltem: 1.24.1).
 
 ```
-./build.sh                # -> build/thedeep.com
+# 1. eszközök (Manjaro / Arch)
+sudo pacman -S --needed git base-devel python python-pillow
+
+# 2. sjasmplus forrásból (vagy AUR-ból: yay -S sjasmplus-z00m128)
+git clone --recursive https://github.com/z00m128/sjasmplus.git
+cd sjasmplus && make && sudo make install && cd ..
+
+# 3. a játék fordítása (a forráskönyvtárban)
+./build.sh
 ```
 
-* `tools/gen.py` – betűkészlet, magyar és angol szövegek, színpaletták, LPT, hajósziluettek, táblázatok generálása (`src/gen/`)
-* `tools/panel_gfx.py` – a műszerfal háttérképe (számlapok, csövek, lámpák, térképasztal), RLE-tömörítve
-* `src/` – Z80 forrás (main, video, text, math, sound, view, panel, sim, ships, game, vars)
-* `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`, az ep128emu könyvtáraihoz linkelve) és tesztszkriptek (képernyőkép, billentyűleütés, memória-írás, WAV-felvétel)
+Az eredmény a `build/` könyvtárban:
 
-## Ismert korlátok (első változat)
+* `build/thedeep.com` → ezt másold a kártyára **THEDEEP.COM** néven,
+* `build/THEDEEP.DAT` → ezt pedig mellé **THEDEEP.DAT** néven.
 
-* Nincs kilépés BASIC-be (reset).
+Ha a sjasmplus nincs a PATH-on: `SJASMPLUS=/út/a/sjasmplus ./build.sh`. Debian/Ubuntu alatt az első lépés helyett: `sudo apt install git build-essential python3 python3-pil`.
+
+A forrás felépítése:
+
+* `tools/gen.py` – betűkészlet, magyar és angol szövegek, paletták, LPT, hajósziluettek, táblázatok (`src/gen/`). Meghívja ezeket is:
+  * `tools/missions.py` – a 30 karrierküldetés és az eligazítások,
+  * `tools/pics.py` – a zubbony, az elsüllyedt hajó és az eligazító tiszt képe,
+  * `tools/music.py` – a zenék.
+* `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
+* `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
+* `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött bővítés (menük, küldetések, zene, nézetek, fegyverek) a DAT-ban.
+* `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`) és tesztszkriptek.
+
+## Ismert korlátok
+
 * A térkép a látott vagy hallott hajókat mutatja, szárazföld és sekély víz nincs.
-* Valódi gépen nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 128K). A mentést a FILE: eszközzel teszteltem.
+* Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.
