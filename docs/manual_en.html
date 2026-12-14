@@ -33,73 +33,138 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
 <div class="cover">
   <h1>THE DEEP</h1>
-  <div class="sub">Submarine Simulator<br>User Manual – Enterprise 128</div>
-  <img src="img/x_l1.png">
-  <div class="small">English manual</div>
+  <div class="sub">Submarine Simulator<br>Malta, 1940–1944<br>User Manual – Enterprise 128</div>
+  <img src="img/v5_en_officer.png">
+  <div class="small">English manual · version 5</div>
 </div>
 
 <h2>Contents</h2>
 <div class="toc">
-1. About the game<br>2. The mission<br>3. Loading, language, saving<br>4. The cabin: the game screen<br>
-5. The hydrophone (sonar display)<br>6. Controls: keyboard and joystick<br>7. Handling the submarine<br>
-8. Torpedoes<br>9. The enemy<br>10. Harbour and resupply<br>11. Time of day and visibility<br>12. Tactical tips<br>13. Technical notes
+1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
+5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Controls: keyboard and joystick<br>
+9. Handling the submarine<br>10. Weapons<br>11. The enemy<br>12. Harbour and resupply<br>13. Time of day and time acceleration<br>14. Tactical tips<br>15. Technical notes
 </div>
 
 <h2>1. About the game</h2>
-<p>THE DEEP is a real-time submarine simulator for the Enterprise 128. You are the commander of the submarine:
-you steer the boat with the engine telegraph, the rudder, the ballast tanks and the dive planes, search for targets through
-the periscope and the hydrophone, and attack them with torpedoes. The game belongs to the genre of the submarine games
-of the 1980s, but it has its own graphics, rules and map. The displays look like a real submarine cabin:
-dial gauges, glass-tube level indicators, warning lamps and a chart table.</p>
+<p>THE DEEP is a real-time submarine simulator for the Enterprise. It is November 1940. The Royal Navy’s <b>10th Submarine Flotilla</b>
+attacks, from Malta, the Italian and German convoys carrying supplies to the Axis armies in North Africa. You command <b>HMS UNWAVERING</b>,
+a small U-class submarine. You start as a midshipman and rise to captain over 30 missions.</p>
+<p>You steer the boat with the engine telegraph, the rudder, the ballast tanks and the dive planes, search for targets from the bridge, through the periscope
+and on the hydrophone, and attack with torpedoes or, on the surface, with the deck gun. The displays recall a real submarine cabin:
+dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, speeds and depth limits of your boat and of the enemy follow the real figures of the period.</p>
 
-<h2>2. The mission</h2>
-<p>Convoys pass through the 32 × 32 km sea area from time to time. A radio message announces each one, together with its
-bearing. A convoy consists of freighters and tankers escorted by destroyers. Convoys zigzag, and they grow larger as the game
-goes on. Your task: sink as much tonnage as you can, and stay alive. The game goes on until your submarine is sunk.
-The right side of the status line shows the tonnage sunk.</p>
-
-<h2>3. Loading, language, saving</h2>
-<h3>Loading</h3>
-<p>The game is a single file: <b>THEDEEP.COM</b> (an EXOS type 5 machine code program, about 28 KB). It needs 128K of memory.
-Load it from SD card or disk in IS-BASIC:</p>
-<p style="margin-left:16pt"><kbd>LOAD "THEDEEP.COM"</kbd></p>
-<p>After loading, the title screen appears. A sunset is visible through the periscope with ships passing by, and a summary of the keys is shown below.
-The game starts in Hungarian: press <kbd>L</kbd> to switch to English.</p>
-<figure class="half"><img src="img/x_t1.png"> <img src="img/x_l1.png">
-<figcaption>Figure 1 – The title screen in Hungarian and in English. The <kbd>L</kbd> key switches between the two languages.</figcaption></figure>
-<h3>Title screen keys</h3>
-<table><tr><th style="width:30%">Key</th><th>Function</th></tr>
-<tr><td><kbd>SPACE</kbd> or joystick fire</td><td>Start a new patrol</td></tr>
-<tr><td><kbd>F2</kbd></td><td>Load a saved game</td></tr>
-<tr><td><kbd>L</kbd></td><td>Language: Hungarian / English. The choice is kept until the program is reloaded; it is not stored in saved games.</td></tr>
+<h2>2. Starting and requirements</h2>
+<p><b>Requirement: an Enterprise with at least 1 MB of RAM</b> (expanded machine), EXOS 2.x and IS-BASIC. With less memory the game says “1 MB RAM NEEDED”.</p>
+<p>The game consists of two files. Copy both into the same directory (SD card, disk):</p>
+<table><tr><th style="width:26%%">File</th><th>What it is</th></tr>
+<tr><td><b>THEDEEP.COM</b></td><td>The program (EXOS type 5 machine code).</td></tr>
+<tr><td><b>THEDEEP.DAT</b></td><td>Data file: pictures, texts, missions, music and the second half of the program. It is read during the game, so it must be next to the COM file.</td></tr>
+<tr><td>THEDEEP.SAV</td><td>The saved game. Created on the first save.</td></tr>
+<tr><td>THEDEEP.CAR</td><td>The career state (rank, decorations, next mission). Saved automatically after every successful mission.</td></tr>
 </table>
-<h3>Saving and loading</h3>
-<p>During the game <kbd>F1</kbd> saves and <kbd>F2</kbd> restores the game. The save goes to the file <b>THEDEEP.SAV</b> on the EXOS
-default device, that is, where you loaded the game from (SD card, disk). A new save overwrites the previous one.
-While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.
-After a successful save the message line says “GAME SAVED.”</p>
+<p>Load it from IS-BASIC, in the directory that holds the files:</p>
+<p style="margin-left:16pt"><kbd>LOAD "THEDEEP.COM"</kbd></p>
+<p>The card must be writable, otherwise saving does not work. <b>EXIT GAME</b> in the main menu returns to IS-BASIC.</p>
 
-<h2 class="brk">4. The cabin: the game screen</h2>
+<h2>3. Menus, difficulty, saving</h2>
+<p>After loading, the main menu appears. In the background a sunset is seen through the periscope and the title music plays.
+In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or fire accept, and <kbd>ESC</kbd> goes back.</p>
+<figure class="half"><img src="img/v5_en_menu.png"> <img src="img/v5_en_mode.png">
+<figcaption>Figure 1 – The main menu and the game mode menu.</figcaption></figure>
+
+<table><tr><th style="width:32%%">Main menu</th><th>Function</th></tr>
+<tr><td>NEW GAME</td><td>Choose a game mode (chapter 4).</td></tr>
+<tr><td>LOAD SAVED GAME</td><td>Continue the game saved in THEDEEP.SAV.</td></tr>
+<tr><td>CONTROLS</td><td>Keyboard only / keyboard + internal joystick / keyboard + external joystick.</td></tr>
+<tr><td>DIFFICULTY</td><td>Easy / normal / hard (see below).</td></tr>
+<tr><td>LANGUAGE</td><td>English / Hungarian. All texts switch, including missions and briefings.</td></tr>
+<tr><td>MUSIC</td><td>Background music on/off (in the game: <kbd>F3</kbd>).</td></tr>
+<tr><td>EXIT GAME</td><td>Back to IS-BASIC.</td></tr>
+</table>
+<h3>Difficulty</h3>
+<table><tr><th style="width:32%%"></th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+<tr><td>Enemy skill (destroyer detection, how often aircraft appear)</td><td>mission’s −1</td><td>mission’s</td><td>mission’s +1</td></tr>
+<tr><td>Damage taken</td><td>half</td><td>normal</td><td>one and a half</td></tr>
+</table>
+<h3>Pause, exit to the menu</h3>
+<p>In the game <kbd>ESC</kbd> or <kbd>STOP</kbd> pauses. While paused, <kbd>M</kbd> leaves the mission for the main menu, any other key resumes.</p>
+<h3>Saving and loading</h3>
+<p>During the game <kbd>F1</kbd> saves and <kbd>F2</kbd> restores the game (together with the mission and the career state).
+The save goes to <b>THEDEEP.SAV</b>, where you loaded the game from, and overwrites the previous one.
+While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.</p>
+
+<h2 class="brk">4. Game modes and the career</h2>
+<table><tr><th style="width:32%%">Game mode</th><th>What it is</th></tr>
+<tr><td>TRAINING (TUTORIAL)</td><td>Teaches you step by step how to handle the boat: rudder, telegraph, chart, electric motor, diving, periscope, torpedo, outside view, hydrophone, surfacing, time acceleration. The message line always shows the next task, and the game waits until you do it.</td></tr>
+<tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another and get bigger.</td></tr>
+<tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit).</td></tr>
+<tr><td>CAREER (30 MISSIONS)</td><td>The story: 30 linked missions of rising difficulty, from November 1940 to 1944. A mission takes about 15–60 minutes of real time; game time can be much longer (time acceleration).</td></tr>
+</table>
+<h3>Briefing</h3>
+<p>Every mission starts with a briefing. The flotilla officer reads out the orders in front of the chart while a stirring march plays.
+<kbd>SPACE</kbd> (fire) first shows the whole text at once, then moves on. The second page shows the objective, the time limit, the number of escorting destroyers and the start time.</p>
+<figure class="half"><img src="img/v5_en_officer.png"> <img src="img/v5_en_orders.png">
+<figcaption>Figure 2 – Briefing: the officer reads out the orders, then the second page gives the details.</figcaption></figure>
+
+<h3>Objective types</h3>
+<ul>
+<li><b>Tonnage:</b> sink at least the given GRT.</li>
+<li><b>Tankers / destroyers:</b> sink the given number of tankers or destroyers.</li>
+<li><b>Reconnaissance:</b> find the convoy and shadow it within 6 km for 15 minutes.</li>
+<li><b>Breakthrough:</b> reach the harbour (south-west corner of the chart).</li>
+<li>Many missions also require you to <b>return to the harbour</b> after the task. If the time limit runs out, the mission fails.</li>
+</ul>
+<h3>End of a mission</h3>
+<p><b>Success:</b> victory music plays, the debriefing appears (ships sunk, tonnage, time at sea), then your <b>uniform jacket</b>
+with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows.</p>
+<p><b>Failure:</b> if your boat is sunk, a sad funeral march plays and a picture of the sunken submarine appears. Running out of time is also a failure.
+This is not the end of the game: <kbd>SPACE</kbd> restarts the same mission, <kbd>ESC</kbd> returns to the main menu.</p>
+<figure class="half"><img src="img/v5_en_uniform.png"> <img src="img/v5_en_lost.png">
+<figcaption>Figure 3 – After a success the jacket with rank and decorations; after a failure the sunken boat.</figcaption></figure>
+
+<h3>Ranks</h3>
+<table><tr><th>Rank</th><th>When</th><th>Insignia on the jacket</th></tr>
+<tr><td>Midshipman</td><td>at the start</td><td>white collar patches</td></tr>
+<tr><td>Sub-Lieutenant</td><td>after mission 2</td><td>1 gold ring on the cuff</td></tr>
+<tr><td>Lieutenant</td><td>after mission 7</td><td>2 rings</td></tr>
+<tr><td>Lieutenant-Commander</td><td>after mission 14</td><td>2½ rings (shown as 3 close rings)</td></tr>
+<tr><td>Commander</td><td>after mission 22</td><td>3 rings</td></tr>
+<tr><td>Captain</td><td>after mission 30</td><td>4 rings</td></tr>
+</table>
+<h3>Decorations</h3>
+<table><tr><th>Decoration</th><th>When</th></tr>
+<tr><td>1939–45 Star</td><td>after mission 3</td></tr>
+<tr><td>Distinguished Service Cross (DSC)</td><td>after mission 5</td></tr>
+<tr><td>Africa Star</td><td>after mission 9</td></tr>
+<tr><td>Bar to the DSC</td><td>after mission 12</td></tr>
+<tr><td>Distinguished Service Order (DSO)</td><td>after mission 17</td></tr>
+<tr><td>Bar to the DSO</td><td>after mission 25</td></tr>
+<tr><td>Victoria Cross</td><td>after mission 30</td></tr>
+<tr><td>Mentioned in Despatches</td><td>for an outstanding result, e.g. sinking twice the required tonnage</td></tr>
+</table>
+<p>The ribbons line up on the left breast of the jacket, with the medal of the highest decoration hanging below them.</p>
+
+<h2>5. The cabin: the game screen</h2>
 <p>The upper part of the screen is the <b>eyepiece</b>: on the surface you look out from the bridge, at periscope depth through the periscope.
-Under water the green sonar display of the hydrophone appears here (chapter 5). Below it is the <b>instrument panel</b>, with the
+Under water the green sonar display of the hydrophone appears here (chapter 6). Below it is the <b>instrument panel</b>, with the
 <b>chart table</b> on the right. The bottom line is the <b>message line</b>: radio messages and crew reports appear here.</p>
 <figure><img src="img/a_kabin_en.png">
-<figcaption>Figure 2 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
+<figcaption>Figure 4 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
-<tr><td class="n">1</td><td>Status line</td><td>The game title, the day number, the game time and the tonnage sunk.</td></tr>
+<tr><td class="n">1</td><td>Status line</td><td>The game title (in an emergency the flashing <b>ALARM</b> lamp), the day number, the game time and the tonnage sunk.</td></tr>
 <tr><td class="n">2</td><td>Eyepiece</td><td>The periscope view. The colours of the sky and the sea change with the time of day: dawn, day, sunset, night.</td></tr>
-<tr><td class="n">3</td><td>View</td><td><b>BRIDGE</b>: you are on the surface, looking from the bridge. <b>PERISCOPE</b>: you are at periscope depth with the periscope raised.</td></tr>
+<tr><td class="n">3</td><td>View</td><td><b>BRIDGE</b>: you are on the surface, looking from the bridge. <b>PERISCOPE</b>: you are at periscope depth with the periscope raised. <b>OUTSIDE</b>: outside view (chapter 7).</td></tr>
 <tr><td class="n">4</td><td>View bearing</td><td>Where the periscope is pointing, in degrees (0° = north, 90° = east). The row of dots at the top marks every 45°.</td></tr>
 <tr><td class="n">5</td><td>Zoom</td><td>X1 or X4 (<kbd>N</kbd> key).</td></tr>
 <tr><td class="n">6</td><td>Crosshair</td><td>Torpedoes are fired in this direction. The horizontal lines mark the horizon.</td></tr>
-<tr><td class="n">7</td><td>DEPTH</td><td>Depth gauge, 0–250 m, red zone from 200 m. The counter window shows the depth in metres.</td></tr>
+<tr><td class="n">7</td><td>DEPTH</td><td>Depth gauge, 0–250 m, red zone from 100 m. The counter window shows the depth in metres.</td></tr>
 <tr><td class="n">8</td><td>KNOTS</td><td>Speed gauge in knots (0–20). The counter window shows the exact value.</td></tr>
 <tr><td class="n">9</td><td>COURSE</td><td>Compass. The needle shows the boat’s heading, the red triangle marks north. The counter window shows it in degrees.</td></tr>
 <tr><td class="n">10</td><td>Engine telegraph</td><td>The engine order: red arrow = ASTERN, 0 = STOP, 1 = SLOW, 2 = HALF, 3 = FULL. The order is written in the window below the dial.</td></tr>
 <tr><td class="n">11</td><td>Glass-tube gauges</td><td><b>BATT</b> (battery), <b>AIR</b> (compressed air), <b>OXYGEN</b>, <b>FUEL</b>: they turn red when running low.
 <b>TANKS</b>: how full the ballast tanks are (more water = heavier boat). <b>DAMAGE</b>: hull damage, red when heavy.</td></tr>
-<tr><td class="n">12</td><td>Lamps and windows</td><td><b>TORP</b>: lamps of the 4 bow tubes. Yellow: loaded, red: reloading, dark: empty. Next to them: the number of reserve torpedoes.
-<b>HELM</b>: rudder position (◄◄ left, ►► right). <b>TIME</b>: time acceleration (X1, X4, X8).
+<tr><td class="n">12</td><td>Lamps and windows</td><td><b>TORP</b>: lamps of the 4 bow tubes. Yellow: loaded, red: reloading, dark: empty. Next to them: the number of reserve torpedoes (a U-class boat carried 8: 4 in the tubes, 4 reloads).
+<b>HELM</b>: rudder position (◄◄ left, ►► right). <b>TIME</b>: time acceleration (X1, X4, X8, 16, 32).
 <b>DIESEL</b> / <b>ELEC</b>: which engine is running. <b>COMPR</b>: the compressor is on. <b>PERI</b>: the periscope is raised.</td></tr>
 <tr><td class="n">13</td><td>Chart table</td><td>Black dot and line: your boat and its heading. Grey-green: freighters and tankers.
 Red square: destroyer. Red dot: torpedo. Small black square: harbour. The red arrow points north. Only ships you have seen or heard are shown.</td></tr>
@@ -107,11 +172,11 @@ Red square: destroyer. Red dot: torpedo. Small black square: harbour. The red ar
 <tr><td class="n">15</td><td>Message line</td><td>Radio messages, crew reports and warnings.</td></tr>
 </table>
 
-<h2 class="brk">5. The hydrophone (sonar display)</h2>
+<h2 class="brk">6. The hydrophone (sonar display)</h2>
 <p>When you dive below periscope depth, or lower the periscope, the hydrophone display appears in the eyepiece.
 The hydrophone listens all around: the display shows the whole circle unrolled, relative to your own heading.</p>
 <figure><img src="img/a_hidrofon_en.png">
-<figcaption>Figure 3 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
+<figcaption>Figure 5 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
 <tr><td class="n">1</td><td>HYDROPHONE</td><td>The name of the display: under water you can only listen, not see.</td></tr>
 <tr><td class="n">2</td><td>Depth</td><td>The current depth of the submarine in metres.</td></tr>
@@ -124,37 +189,67 @@ The hydrophone listens all around: the display shows the whole circle unrolled, 
 <div class="note"><b>Example:</b> if a bright bar in the middle grows tall, a destroyer is coming straight at you. Time to change course and depth.</div>
 <p>You can also hear the destroyers’ ASDIC pings. The sound is stereo: it comes from the direction of the destroyer.</p>
 
-<h2>6. Controls: keyboard and joystick</h2>
-<table><tr><th style="width:24%">Key</th><th>Function</th></tr>
+
+<h2 class="brk">7. Views and the chart</h2>
+<p>The eyepiece always shows what your situation allows:</p>
+<table><tr><th style="width:24%%">View</th><th>When and how</th></tr>
+<tr><td><b>BRIDGE</b></td><td>On the surface. You look ahead over the bridge coaming. <kbd>Z</kbd> <kbd>X</kbd> turn the view, <kbd>R</kbd> resets it forward.</td></tr>
+<tr><td><b>BINOCULARS</b></td><td>On the surface with <kbd>B</kbd>: magnified view through binoculars, with the outline of the two eyepieces. Switches off when you dive.</td></tr>
+<tr><td><b>PERISCOPE</b></td><td>At periscope depth (14 m or less) with the periscope raised (<kbd>P</kbd>). It can be turned (<kbd>Z</kbd> <kbd>X</kbd>, <kbd>R</kbd>) and zoomed (<kbd>N</kbd>: X1 / X4).</td></tr>
+<tr><td><b>HYDROPHONE</b></td><td>Deeper, or with the periscope lowered (chapter 6).</td></tr>
+<tr><td><b>OUTSIDE</b></td><td><kbd>V</kbd> switches to the outside view at any time, and back. You see your own boat from the side in the water: the surface, the depth, the bubbles.</td></tr>
+</table>
+<figure class="half"><img src="img/v5_en_bridge.png"> <img src="img/v5_en_bino.png">
+<figcaption>Figure 6 – Bridge view and binoculars on the surface.</figcaption></figure>
+<figure class="half"><img src="img/v5_en_peri.png"> <img src="img/v5_en_ext.png">
+<figcaption>Figure 7 – Periscope at 12 m and the outside view.</figcaption></figure>
+
+<h3>The full-screen chart</h3>
+<p><kbd>TAB</kbd> opens the full-screen navigation chart. On the left, the chart with a 4 km grid: your boat (yellow dot and heading line),
+ships seen or heard within 9 km, and the harbour (south-west). On the right, the <b>compass</b> (N, E, S, W) with a needle showing your heading,
+and below it the time and time acceleration, speed in knots, depth and heading in degrees. The chart is redrawn every second.</p>
+<p>The chart can stay open while you steer, dive and accelerate time (<kbd>T</kbd>): it is the most comfortable way to make long passages.
+<kbd>TAB</kbd> or <kbd>ESC</kbd> returns to the cabin. The small chart table in the cabin still works (<kbd>M</kbd>: scale).</p>
+<figure><img src="img/v5_en_map.png">
+<figcaption>Figure 8 – The full-screen chart with compass.</figcaption></figure>
+
+<h2>8. Controls: keyboard and joystick</h2>
+<table><tr><th style="width:24%%">Key</th><th>Function</th></tr>
 <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Rudder left / right (while held)</td></tr>
 <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Dive planes: rise / dive. Only works while the boat is moving.</td></tr>
-<tr><td><kbd>W</kbd> <kbd>S</kbd></td><td>Ballast: flood (dive) / blow with compressed air (rise)</td></tr>
+<tr><td><kbd>W</kbd> <kbd>S</kbd></td><td>Ballast: flood (dive) / blow with compressed air (surface)</td></tr>
 <tr><td><kbd>Q</kbd> <kbd>A</kbd></td><td>Engine telegraph: ASTERN – STOP – SLOW – HALF – FULL</td></tr>
-<tr><td><kbd>E</kbd></td><td>Diesel / electric motor. The diesel only runs on the surface, and it charges the battery.</td></tr>
+<tr><td><kbd>E</kbd></td><td>Diesel / electric motor. The diesel only runs on the surface and charges the battery.</td></tr>
 <tr><td><kbd>C</kbd></td><td>Compressor on/off: refills compressed air on the surface</td></tr>
 <tr><td><kbd>P</kbd></td><td>Periscope up/down (periscope depth: 14 m or less)</td></tr>
-<tr><td><kbd>Z</kbd> <kbd>X</kbd> / <kbd>R</kbd></td><td>Turn the periscope left / right; <kbd>R</kbd>: back to dead ahead</td></tr>
+<tr><td><kbd>Z</kbd> <kbd>X</kbd> / <kbd>R</kbd></td><td>Turn the periscope / view left / right; <kbd>R</kbd>: back to forward</td></tr>
 <tr><td><kbd>N</kbd></td><td>Periscope zoom: X1 / X4</td></tr>
-<tr><td><kbd>SPACE</kbd></td><td>Fire a torpedo in the periscope direction (under water: along the heading), from 20 m or shallower. The torpedo leaves when the key is released.</td></tr>
-<tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Blow / flood ballast (no torpedo is fired then)</td></tr>
-<tr><td><kbd>M</kbd></td><td>Chart scale: 3 km / 12 km / whole area</td></tr>
-<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8. It drops back to X1 by itself when something important happens.</td></tr>
-<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause (any key continues)</td></tr>
+<tr><td><kbd>B</kbd></td><td>Binoculars on/off (surface only)</td></tr>
+<tr><td><kbd>V</kbd></td><td>Outside view on/off</td></tr>
+<tr><td><kbd>TAB</kbd></td><td>Full-screen chart with compass; <kbd>TAB</kbd> / <kbd>ESC</kbd>: back</td></tr>
+<tr><td><kbd>M</kbd></td><td>Scale of the small chart: 3 km / 12 km / whole area</td></tr>
+<tr><td><kbd>SPACE</kbd></td><td>Torpedo in the periscope direction (under water: along the heading), from 20 m or shallower. It is launched when the key is released.</td></tr>
+<tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Blow / flood ballast (no torpedo is fired)</td></tr>
+<tr><td><kbd>G</kbd></td><td>Deck gun: one round at the ship seen in the view direction (surface only)</td></tr>
+<tr><td><kbd>J</kbd></td><td>Lewis machine gun against an approaching aircraft (surface only)</td></tr>
+<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8 / X16 / X32. Drops back to X1 by itself when something important happens.</td></tr>
+<tr><td><kbd>F3</kbd></td><td>Music on/off</td></tr>
+<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause. While paused, <kbd>M</kbd>: back to the main menu, any other key: resume.</td></tr>
 <tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Save / load</td></tr>
 </table>
 <h3>Joystick</h3>
-<p>The built-in joystick and both external joysticks (CONTROL 1 and CONTROL 2 sockets) can be used, even at the same time.</p>
+<p>Choose which joystick you use in the CONTROLS item of the main menu. The built-in joystick and both external joysticks (CONTROL 1 and CONTROL 2 sockets) can be used, even at the same time.</p>
 <table><tr><th style="width:24%">Joystick</th><th>Function</th></tr>
 <tr><td>Left / right</td><td>Rudder</td></tr>
 <tr><td>Up / down</td><td>Dive planes: rise / dive</td></tr>
 <tr><td>Fire held + up / down</td><td>Blow / flood ballast</td></tr>
-<tr><td>Fire (short press)</td><td>Torpedo, on release. On the title screen and after game over: start.</td></tr>
+<tr><td>Fire (short press)</td><td>Torpedo, on release. In the menus and briefings: accept, continue.</td></tr>
 </table>
 <p>So diving and surfacing can be fully controlled with the joystick. All other functions (telegraph, periscope, engines and so on) need the keyboard.</p>
 
-<h2 class="brk">7. Handling the submarine</h2>
+<h2 class="brk">9. Handling the submarine</h2>
 <h3>Propulsion</h3>
-<p>Set the speed with the engine telegraph (<kbd>Q</kbd>/<kbd>A</kbd>). The boat speeds up and slows down gradually; watch the speed gauge.
+<p>Your boat is a British <b>U-class</b> submarine with its real figures: about 11 knots on the surface with the diesels, about 9 knots submerged on the electric motors. Set the speed with the engine telegraph (<kbd>Q</kbd>/<kbd>A</kbd>). The boat speeds up and slows down gradually; watch the speed gauge.
 The <b>diesel</b> is fast and charges the battery, but it only runs on the surface. Before diving, switch to the <b>electric motor</b> (<kbd>E</kbd>), which draws on the battery.
 With a flat battery you cannot move under water.</p>
 <h3>Diving and surfacing</h3>
@@ -164,7 +259,7 @@ With a flat battery you cannot move under water.</p>
 <li><b>Dive planes</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): change the depth quickly while moving. They do nothing when the boat is stopped.</li>
 </ul>
 <p>Periscope depth: 14 m or less. Here the periscope (<kbd>P</kbd>) can be raised to see the surface.</p>
-<figure><img src="img/x_en_p1.png"><figcaption>Figure 4 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
+<figure><img src="img/x_en_p1.png"><figcaption>Figure 9 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
 <h3>Resources</h3>
 <ul>
 <li><b>Oxygen</b>: used up only under water, replenished on the surface. Surface when it runs low.</li>
@@ -173,25 +268,34 @@ With a flat battery you cannot move under water.</p>
 <li><b>Fuel</b>: used by the diesel. Can only be refilled in the harbour.</li>
 </ul>
 <h3>Damage and depth limit</h3>
-<p>Below 200 m the hull creaks and takes damage. The seabed is at 250 m. Above 50% damage water leaks in (the ballast grows),
+<p>The U-class was a small coastal submarine and could not go deep. Below 100 m the hull creaks and takes damage, and the alarm bell rings. The seabed is at 250 m. Above 50% damage water leaks in (the ballast grows),
 above 60% speed is halved, and at 100% the submarine sinks.</p>
 
-<h2>8. Torpedoes</h2>
-<p>The submarine has 4 bow tubes and carries 8 reserve torpedoes. On the surface and at periscope depth a torpedo (<kbd>SPACE</kbd> or fire button)
+<h2>10. Weapons</h2>
+<h3>Torpedoes</h3>
+<p>HMS UNWAVERING has 4 bow tubes and carries 8 <b>Mk VIII</b> torpedoes in all (4 in the tubes, 4 reloads). On the surface and at periscope depth a torpedo (<kbd>SPACE</kbd> or fire)
 runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torpedoes cannot be fired from deeper than 20 m.</p>
 <ul>
-<li>Torpedoes run at 40 knots with a range of 6 km. You can follow them on the chart as red dots.</li>
+<li>Torpedoes run at 45 knots with a range of about 4.5 km. You can follow them on the chart as red dots.</li>
 <li>About 10% are duds (“THE TORPEDO DID NOT EXPLODE!”).</li>
 <li>An empty tube is reloaded from the reserve in 3 minutes of game time. Its lamp is red while reloading.</li>
 <li>Lead a moving target: the torpedo needs time to get there.</li>
 </ul>
-<figure><img src="img/x_en_e2.png"><figcaption>Figure 5 – A hit. The lamp of the first tube is red (reloading), the reserve is down to 7.</figcaption></figure>
+<h3>Deck gun</h3>
+<p>U-class boats carried a 12-pounder (76 mm) deck gun. On the surface, <kbd>G</kbd> fires one round at the ship visible in the view direction,
+up to 5.5 km away. There are 120 rounds on board. Finish off small ships and damaged stragglers with the gun; torpedoes are precious.</p>
+<h3>Lewis gun</h3>
+<p>A Lewis machine gun on the bridge defends against aircraft. <kbd>J</kbd> fires a burst at the approaching aircraft (surface only). If you hit it, it turns away or may even crash.</p>
 
-<h2 class="brk">9. The enemy</h2>
-<p><b>Freighters and tankers</b>: slow and unarmed. When the convoy is attacked, the ships scatter and speed up.</p>
+<h2 class="brk">11. The enemy</h2>
+<p><b>Freighters and tankers</b>: slow. Most are unarmed, but some armed merchantmen fire back with a gun within 2.5 km if you are on the surface. When the convoy is attacked, the ships scatter and speed up.</p>
 <p><b>Destroyers</b>: fast, and they search with sonar (ASDIC). Once they detect you (“DETECTED! DESTROYER ATTACKING!”), they hunt you,
 ping, and drop depth charges. The charges explode at their set depth and cause heavy damage at close range.
-A destroyer can also ram you if you stay on the surface or at periscope depth.</p>
+A destroyer can also ram you if you stay on the surface or at periscope depth. If it catches you on the surface within 4.5 km, it opens fire with its <b>guns</b> (“SHELLFIRE - WE ARE HIT!”).</p>
+<p><b>Aircraft</b>: in daylight, maritime patrol and bomber aircraft are about. When one approaches (“AIRCRAFT! CRASH DIVE?”, time acceleration switches off), dive below 15 m, or try to drive it off with the Lewis gun (<kbd>J</kbd>) on the surface. They bomb boats on the surface or at shallow depth.</p>
+<p><b>Alarm:</b> when you are hit, when depth charges or bombs explode close by, and at dangerous depth, the <b>alarm bell</b> rings, the screen border flashes red and the <b>ALARM</b> lamp flashes in the status line.</p>
+
+<p>The enemy gets more skilful from mission to mission, and the difficulty chosen in the menu adjusts it too.</p>
 <ul>
 <li>On the surface you are spotted from far away; at periscope depth with the periscope raised, from closer.</li>
 <li>Below 80 m (the thermocline) the destroyers’ sonar only picks you up from half the distance.</li>
@@ -199,16 +303,19 @@ A destroyer can also ram you if you stay on the surface or at periscope depth.</
 <li>Evasion: change course, change depth, slip below the thermocline. The message line tells you when the destroyer loses contact.</li>
 </ul>
 
-<h2>10. Harbour and resupply</h2>
+<h2>12. Harbour and resupply</h2>
 <p>Your own harbour is in the <b>south-west corner</b> of the area (a small black square on the chart). Stop on the surface within
 900 m of the harbour: the crew reloads the torpedoes, refuels, charges the battery, refills the compressed air and repairs the damage.
-When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!”</p>
+When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most career missions are completed when you return here after the task.</p>
 
-<h2>11. Time of day and visibility</h2>
-<p>Game time passes continuously (faster with time acceleration). The patrol starts at dawn, at 5:20. In daylight you can see about 11 km,
-less at dawn and dusk, and only about 2.5 km at night.</p>
+<h2>13. Time of day and time acceleration</h2>
+<p>Game time passes continuously. The start time depends on the mission. In daylight you can see about 11 km,
+less at dawn and dusk, and only about 2.5 km at night. Aircraft fly by day.</p>
+<p><b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16 and X32. At high acceleration the picture is updated less often so the machine can concentrate on the simulation.
+When something important happens (a convoy arrives, you are detected, an aircraft approaches, you are hit), acceleration drops back to X1 by itself.
+This way 10–20 hours of game time can be played in 15–60 minutes.</p>
 
-<h2>12. Tactical tips</h2>
+<h2>14. Tactical tips</h2>
 <ul>
 <li>Search for the convoy using the bearing in the radio message. Time acceleration (<kbd>T</kbd>) gets you there quickly.</li>
 <li>Approach on the surface with the diesel, but before you get within sight of the destroyers, go to periscope depth and switch to the electric motor.</li>
@@ -218,16 +325,19 @@ less at dawn and dusk, and only about 2.5 km at night.</p>
 <li>During a depth-charge attack, follow the destroyer’s bar on the hydrophone and get below the thermocline (below 80 m).</li>
 <li>Watch the oxygen and the battery. After a long run under water, do not surface near the destroyers.</li>
 <li>Return to the harbour before all torpedoes are gone, or when damage is above 50%.</li>
+<li>The fastest way through a long, quiet passage is the full-screen chart (<kbd>TAB</kbd>) with X32 time acceleration.</li>
+<li>Use the deck gun only against lone, unescorted ships: destroyer guns and aircraft are dangerous on the surface.</li>
 <li>Save often (<kbd>F1</kbd>), especially before an attack.</li>
 </ul>
 
-<h2>13. Technical notes</h2>
+<h2>15. Technical notes</h2>
 <ul>
+<li>The game uses a 1 MB machine: the second half of the program runs in a separate RAM segment, and pictures, texts and music are loaded from THEDEEP.DAT.</li>
 <li>The periscope view is made of 32 bands, each with its own palette, so a smooth sky and sea gradient appears even with 4 colours.</li>
-<li>The rounded edge of the eyepiece is drawn by the Nick video chip with margins that change line by line; it costs no CPU time.</li>
+<li>The full-screen pages (briefing, jacket, sunken boat) are built from 16-colour bands, each with its own palette.</li>
+<li>The rounded edge of the eyepiece and the binocular outline are drawn by the Nick video chip with margins that change line by line.</li>
 <li>Two picture buffers alternate, so the image does not flicker.</li>
-<li>Sound is stereo: pings and explosions come from the direction of their source.</li>
+<li>Music plays on two tone channels, sound effects on the third and the noise channel. Pings and explosions are stereo, coming from the direction of their source.</li>
 <li>Saving goes through an EXOS channel, so it works with SD cards and disks.</li>
 </ul>
-<figure><img src="img/x_en_o1.png"><figcaption>Figure 6 – Game over: the submarine is lost. SPACE (or fire): new patrol.</figcaption></figure>
 </body></html>
