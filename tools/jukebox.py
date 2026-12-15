@@ -1,9 +1,15 @@
-import re
+#!/usr/bin/env python3
+# Writes a harness script (jb.src) that plays every tune and sound effect of the
+# real game code and records each one with the runner's `wav` command.
+# Usage: python3 tools/jukebox.py OUTDIR   (after ./build.sh; tools/hangok.sh does it all)
+import re, os, sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT=sys.argv[1] if len(sys.argv)>1 else '.'
 sym={}
-for l in open('/tmp/sub/build/m.sym'):
+for l in open(os.path.join(ROOT,'build','m.sym')):
     m=re.match(r'(\S+): EQU 0x([0-9A-F]+)',l)
     if m: sym[m[1]]=int(m[2],16)
-com=open('/tmp/sub/build/thedeep.com','rb').read()
+com=open(os.path.join(ROOT,'build','thedeep.com'),'rb').read()
 def rd(a,n=1): return com[a-0x100+16:a-0x100+16+n]
 def w16(a): b=rd(a,2); return b[0]|b[1]<<8
 def tune_len(a):
@@ -38,4 +44,4 @@ for name,v,sc in fx:
     L+=['pokes engine_vol 0','pokes voices+%d %d %d 0 0 0 0 0 0 0'%(v*9,a&255,a>>8),'clearaudio','wait 200','wav f_%s.wav'%name]
 # cable = rasp + squeal together
 L+=['pokes voices+18 %d %d 0 0 0 0 0 0 0'%(sym['sc_rasp']&255,sym['sc_rasp']>>8),'pokes voices+9 %d %d 0 0 0 0 0 0 0'%(sym['sc_squeal']&255,sym['sc_squeal']>>8),'clearaudio','wait 150','wav f_cable.wav']
-open('jb.src','w').write('\n'.join(L)+'\n'); print(info)
+open(os.path.join(OUT,'jb.src'),'w').write('\n'.join(L)+'\n'); print(info)

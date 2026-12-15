@@ -153,6 +153,15 @@ sudo pacman -S --needed chromium python-pillow python-img2pdf   # Chromium/Chrom
 
 A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is; ezeket a `tools/promo/` készíti. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
 
+### Zenék és hangeffektek MP3-ban
+
+```
+bash tools/hangok.sh
+```
+
+A játék összes zenéje (7) és hangeffektje (18) MP3-ba kerül a `hangok/` mappába, és egy `hangok.zip` is készül. Más helyre: `bash tools/hangok.sh /út/a/mappához`. A hangokat a valódi játékkód adja: egy ablak nélküli ep128emu futtatja a játékot, a szkript lejátszatja vele a dallamokat és az effekteket, WAV-ba veszi, majd ffmpeg-gel MP3-at csinál.
+Első futáskor a szkript feltelepíti a szükséges csomagokat (pacman, sudo jelszót kér), letölti és lefordítja az ep128emu-t (`~/src/ep128emu`) és a sjasmplus-t (`~/src/sjasmplus`), és letölti a ROM-okat az ep128.hu-ról. Ez pár perc. Utána egy újabb futás kb. 10 másodperc. Csomagtelepítés nélkül: `THEDEEP_NOPKG=1 bash tools/hangok.sh`.
+
 Ha a sjasmplus nincs a PATH-on: `SJASMPLUS=/út/a/sjasmplus ./build.sh`. Debian/Ubuntu alatt az első lépés helyett: `sudo apt install git build-essential python3 python3-pil`.
 
 A forrás felépítése:
@@ -167,7 +176,8 @@ A forrás felépítése:
 * `tools/promo/` – a plakát és a kazettaborító (a `docs.sh` hívja).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
-* `tools/jukebox.py` – emulátorszkriptet ír, amely felveszi a zenéket és a hangeffekteket (WAV, utána ffmpeg-gel MP3).
+* `tools/jukebox.py` – emulátorszkriptet ír, amely felveszi a zenéket és a hangeffekteket (WAV); a `tools/hangok.sh` ebből csinál MP3-at.
+* `tools/hangok.sh` – minden zene és effekt MP3-ba, egy paranccsal (lásd fent).
 * `tools/prof.py`, `tools/prof3.py` – profilozó: az emulátor `bt` mintáiból függvényenkénti időt számol (lásd CLAUDE.md).
 * `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött két bővítés a DAT-ban: `code2` (szimuláció, nézetek, fegyverek, társak, súgó) és `code3` (menük, eligazítás, küldetés vége, finálé). A memóriatérkép és a lapváltás szabályai a `CLAUDE.md`-ben.
 * `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`) és tesztszkriptek.

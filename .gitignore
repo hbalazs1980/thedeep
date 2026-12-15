@@ -1,4 +1,6 @@
 build/
+/hangok/
+/hangok.zip
 src/gen/
 __pycache__/
 *.ppm
