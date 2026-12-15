@@ -1,7 +1,7 @@
 ; =====================================================================
 ;  redefine keys (main menu, code3).  key_bind / key_def / kbd_remap
 ;  live in page 0/1 (the remap runs in the interrupt).  The list is also
-;  shown by the in-game K page when keys are redefined (yc_keys_list).
+;  shown by the in-game K page when keys are redefined (help_keys in dmg.asm).
 ; =====================================================================
 KL_ROWS equ 16                  ; actions in the left column
 keys_menu:

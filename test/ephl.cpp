@@ -118,6 +118,13 @@ int main(int argc, char **argv) {
     else if (cmd == "vpeek") { int a,n; is >> std::hex >> a >> n; for (int i=0;i<n;i++) { if(i%16==0) std::printf("\n%04X: ",a+i); std::printf("%02X ", vm.readMemory(0x3F0000+((a+i)&0xFFFF),false)); } std::printf("\n"); }
     else if (cmd == "dump") { int a,n; std::string fn; is >> std::hex >> a >> n >> fn; std::FILE *f=std::fopen(fn.c_str(),"wb"); for(int i=0;i<n;i++){uint8_t v=vm.readMemory(a+i,false); std::fwrite(&v,1,1,f);} std::fclose(f); }
     else if (cmd == "clearaudio") audio.data.clear();
+    else if (cmd == "profs") { int n; std::string fn; is >> n >> fn; std::map<std::string,uint32_t> h; long total=(long)n*20000/97;
+      for (long i=0;i<total;i++) { vm.run(97); auto &r = vm.getZ80Registers(); unsigned sp=r.SP.W; char b[96]; int o=std::snprintf(b,sizeof b,"%02X %04X",vm.getMemoryPage(2),(unsigned)vm.getProgramCounter());
+        for (int j=0;j<6;j++) o+=std::snprintf(b+o,sizeof b-o," %02X%02X",vm.readMemory((sp+2*j+1)&0xFFFF,true),vm.readMemory((sp+2*j)&0xFFFF,true)); h[b]++; }
+      std::FILE *f=std::fopen(fn.c_str(),"w"); for (auto &e: h) std::fprintf(f,"%s %u\n",e.first.c_str(),e.second); std::fclose(f); }
+    else if (cmd == "prof") { int n; std::string fn; is >> n >> fn; std::map<uint32_t,uint32_t> h; long total=(long)n*20000/97;
+      for (long i=0;i<total;i++) { vm.run(97); uint32_t k=(uint32_t(vm.getMemoryPage(2))<<16)|vm.getProgramCounter(); h[k]++; }
+      std::FILE *f=std::fopen(fn.c_str(),"w"); for (auto &e: h) std::fprintf(f,"%02X %04X %u\n",e.first>>16,e.first&0xFFFF,e.second); std::fclose(f); }
   }
   std::printf("frames=%d\n", disp.frames);
   return 0;

@@ -1226,6 +1226,50 @@ stat_sh:    ds 40,0xFF
 ; ---------------------------------------------------------------------
 ; DE = message, A = colour (1 yellow, 2 red, 3 cyan)
 post_msg:
+        ; the same fixed message again while it is still shown: keep it longer
+        ld c,a
+        ld hl,(msg_timer)
+        ld a,h
+        or l
+        jr z,.new
+        ld a,(pm_col)
+        cp c
+        jr nz,.new
+        ld hl,(pm_last)
+        or a
+        sbc hl,de
+        jr nz,.new
+        ld hl,-str_block
+        add hl,de
+        push de
+        ld de,STR_LEN           ; only strings of the string block (fixed text)
+        or a
+        sbc hl,de
+        pop de
+        jr nc,.new
+        ld hl,300
+        ld (msg_timer),hl
+        ; leave the text cursor after it, as a fresh post would: callers may
+        ; append (a number, a name) in the same colour
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN+(NICK_MSG&0x3FFF)+ROWB
+.ln:    ld a,(de)
+        or a
+        jr z,.e
+        inc de
+        inc hl
+        inc hl
+        jr .ln
+.e:     ld (txt_ptr),hl
+        ld a,c
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ret
+.new:   ld (pm_last),de
+        ld a,c
         ld (pm_col),a
         push de
         ld a,SEG_VA
@@ -1327,6 +1371,7 @@ engine_sound:
 
 db_px:      dw 0
 db_y:       db 0
+pm_last:    dw 0
 pm_col:     db 0
 mp_shift:   db 0
 mp_ox:      dw 0

@@ -924,11 +924,11 @@ yj_main_menu:   call map_y
                 jp main_menu
 yj_mission_end: call map_y
                 jp mission_end
-yc_keys_list:   call map_y
-                call keys_list_g
-                jp map_x
 yc_tut_fmt:     call map_y
                 call tut_fmt
+                jp map_x
+yc_help_keys:   call map_y
+                call help_keys
                 jp map_x
 yc_dmg_show:    call map_y
                 call dmg_show

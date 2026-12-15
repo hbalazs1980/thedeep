@@ -142,6 +142,27 @@ bridge_front:
         ld a,(ext_view)
         or a
         ret nz
+        ; still there from the last frame in this buffer (nothing cleared or
+        ; drew over it): skip the 640-byte fill
+        ld a,(hl_ymax)
+        cp 120
+        jr nc,.draw
+        ld a,(WIN+120*ROWB+3)
+        cp 0x0F
+        jr nz,.draw
+        ld a,(WIN+120*ROWB+70)
+        cp 0x0F
+        jr nz,.draw
+        ld hl,WIN+121*ROWB+40
+        ld de,2*ROWB
+        ld b,4
+.ck:    ld a,(hl)
+        cp 0xF0
+        jr nz,.draw
+        add hl,de
+        djnz .ck
+        ret
+.draw:
         ld b,121
         ld c,7
         ld a,0xF0               ; colour 1 (darkest)
@@ -150,6 +171,235 @@ bridge_front:
         ld c,1
         ld a,0x0F               ; colour 2 rim
         jp vfill_rows
+
+draw_hydro:
+        ld a,(back_buf)
+        ld hl,lbl_sh
+        or a
+        jr z,.hb0
+        ld hl,lbl_sh+40
+.hb0:   ld (lbl_ptr),hl
+        ld a,1
+        ld (lbl_on),a
+        call .lab
+        xor a
+        ld (lbl_on),a
+        jr .gfx
+.lab:   ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld b,12
+        ld c,4
+        call at_rowcol
+        ld de,s_hydro
+        call pstr
+        ld b,12
+        ld c,24
+        call at_rowcol
+        ld de,s_depth
+        call pstr
+        ld a,(sub_depth+1)
+        ld l,a
+        ld h,0
+        ld b,3
+        call pnum
+        ld de,s_m
+        jp pstr
+.gfx:   ; baseline + ticks
+        ld b,104
+        ld de,0
+        ld hl,320
+        ld a,2
+        call hline
+        ld de,0
+.tk:    push de
+        ld b,105
+        ld c,4
+        ld l,2
+        ld a,2
+        call vfill
+        pop de
+        ld hl,40
+        add hl,de
+        ex de,hl
+        ld hl,320
+        or a
+        sbc hl,de
+        jr nz,.tk
+        ld b,96
+        ld c,16
+        ld de,159
+        ld l,2
+        ld a,3
+        call vfill
+        ; contacts
+        ld a,104
+        ld (hy_new),a
+        ld ix,ships
+        ld b,MAX_SHIPS
+.cl:    push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        jr z,.cn
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ex de,hl
+        ld hl,9000
+        or a
+        sbc hl,de
+        jr c,.cn
+        ; height = (9000-d)/128
+        add hl,hl
+        ld a,h
+        srl a
+        cp 60
+        jr c,.hk
+        ld a,60
+.hk:    ld c,a
+        call rnd
+        and 3
+        add a,c
+        ld c,a
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jr nz,.nh
+        ld a,c
+        add a,12
+        ld c,a
+.nh:    ld a,c
+        or a
+        jr z,.cn
+        ; x = 160 + rel + rel/4
+        ld a,(ix+SH_BRG+1)
+        ld hl,sub_head+1
+        sub (hl)
+        ld l,a
+        rla
+        sbc a,a
+        ld h,a
+        push hl
+        sra h
+        rr l
+        sra h
+        rr l
+        pop de
+        add hl,de
+        ld de,160
+        add hl,de
+        ex de,hl
+        dec de
+        ld a,103
+        sub c
+        ld b,a
+        ld a,TF_ESCORT
+        call ty_flag
+        ld a,3
+        jr nz,.cc
+        ld a,TF_ALLY
+        call ty_flag
+        ld a,2
+        jr nz,.cc
+        ld a,1
+.cc:    push af
+        ld a,(hy_new)           ; highest bar top this frame
+        cp b
+        jr c,.ct
+        ld a,b
+        ld (hy_new),a
+.ct:    pop af
+        ld l,3
+        call vfill
+.cn:    pop bc
+        ld de,SH_SIZE
+        add ix,de
+        dec b
+        jp nz,.cl
+        ; bubbles
+        ld ix,bubbles
+        ld b,8
+.bl:    push bc
+        ld a,(ix+1)
+        sub 2
+        cp 22                   ; below the label row (kept between frames)
+        jr nc,.bok
+        call rnd
+        ld (ix+0),a
+        ld a,120
+.bok:   ld (ix+1),a
+        ld b,a
+        ld e,(ix+0)
+        ld d,0
+        ld hl,32
+        add hl,de
+        ex de,hl
+        ld a,3
+        call pset
+        inc ix
+        inc ix
+        pop bc
+        djnz .bl
+        ; remember what this buffer holds: bar top, bubble positions
+        call hy_slot
+        ld a,(hy_new)
+        ld (hl),a
+        inc hl
+        ex de,hl
+        ld hl,bubbles
+        ld bc,16
+        ldir
+        ret
+
+
+; hydrophone clear: the bars' band and the bubbles drawn last time into this
+; buffer (the scale, baseline and centre mark are redrawn every frame)
+hy_clear:
+        ld a,12
+        call vclear
+        call hy_slot
+        ld a,(hl)               ; top bar row last time
+        push hl
+        cp 104
+        jr nc,.nb
+        ld b,a
+        ld a,104
+        sub b
+        ld c,a
+        call vclear_rows        ; rows top..103
+.nb:    pop hl
+        inc hl
+        ld b,8
+.bl:    push bc
+        ld e,(hl)
+        inc hl
+        ld a,(hl)
+        inc hl
+        push hl
+        ld b,a
+        ld d,0
+        ld hl,32
+        add hl,de
+        ex de,hl
+        xor a
+        call pset
+        pop hl
+        pop bc
+        djnz .bl
+        ret
+; HL = this buffer's record: top row, 8 x (x, y)
+hy_slot:
+        ld hl,hy_rec
+        ld a,(back_buf)
+        or a
+        ret z
+        ld hl,hy_rec+17
+        ret
+hy_new:     db 104
+hy_rec:     db 20
+            ds 16,0
+            db 20
+            ds 16,0
+
 
 ; ---------------------------------------------------------------------
 ; outside view: the boat from the side, surface line by depth

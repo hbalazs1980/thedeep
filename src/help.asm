@@ -137,7 +137,7 @@ help_show:
         jr nz,.k
         call help_task
         jr .w
-.k:     call help_keys
+.k:     call yc_help_keys   ; code3 (dmg.asm)
 .w:     pop ix
         call scr_wait
         jr nz,.out
@@ -396,39 +396,6 @@ help_hint:
         ld de,t_spc1
         ld hl,t_spc2
         ret
-
-help_keys:
-        call key_custom
-        jr z,.std
-        call yc_keys_list       ; redefined: the real bindings
-        jr .e
-.std:   ld de,k_title
-        ld b,1
-        ld a,2
-        call scr_ctext
-        ld hl,k_tab
-        ld b,3
-.l:     ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        ld a,d
-        or e
-        jr z,.e
-        push hl
-        push bc
-        ld c,0
-        ld a,1
-        call scr_text
-        pop bc
-        pop hl
-        inc b
-        jr .l
-.e:     ld de,h_back
-        ld b,23
-        ld a,1
-        jp scr_ctext
-k_tab:  dw k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, 0
 
 ; print HL without leading spaces
 pnum_a:
