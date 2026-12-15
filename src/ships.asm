@@ -1131,7 +1131,8 @@ detect_range0:
         jr nz,.nh
         ld de,700
         add hl,de
-.nh:    ld a,(sub_depth+1)
+.nh:    call wx_sonar
+        ld a,(sub_depth+1)
         cp 80
         ret c
         srl h                   ; below the thermocline: half

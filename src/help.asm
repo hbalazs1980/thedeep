@@ -13,6 +13,8 @@ phase_tick:
         or a
         jr nz,.go
         ld a,l
+        cp 1
+        jp z,wx_msg
         cp 6
         jr nz,.n6
         ld de,p_hkey            ; remind once where help is
@@ -217,6 +219,14 @@ help_task:
         ld c,1
         ld a,1
         call scr_text
+        ld de,h_wx
+        ld b,15
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,1
+        ld (txt_fg),a
+        call wx_text
         ld de,h_more
         ld b,23
         ld a,1

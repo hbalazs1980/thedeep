@@ -217,6 +217,12 @@ STRINGS = [
  ('m_under', 'A TORPEDÓ ÁTMENT A KÍSÉRŐ ALATT!', 'THE TORPEDO RAN UNDER THE ESCORT!'),
  ('m_errat', 'HIDROFON: A TORPEDÓ RENDELLENESEN FUT!', 'HYDROPHONE: THE TORPEDO IS RUNNING WILD!'),
  ('s_tdep', 'SM', 'SD'),
+ ('h_wx', 'IDŐJÁRÁS: ', 'WEATHER: '),
+ ('w_0', 'SIMA TENGER', 'CALM SEA'),
+ ('w_1', 'ENYHE HULLÁMZÁS', 'SLIGHT SEA'),
+ ('w_2', 'ERŐS HULLÁMZÁS', 'ROUGH SEA'),
+ ('w_3', 'VIHAR', 'GALE'),
+ ('w_fog', ', KÖD', ', FOG'),
  ('m_radiod', 'A RÁDIÓ MEGSÉRÜLT!', 'THE RADIO IS DAMAGED!'),
  ('m_perid', 'A PERISZKÓP MEGSÉRÜLT!', 'THE PERISCOPE IS DAMAGED!'),
  ('d_title', 'SÉRÜLÉSJELENTÉS', 'DAMAGE REPORT'),
@@ -414,7 +420,7 @@ STRINGS = [
  ('k_0', 'BAL/JOBB  KORMÁNY       Q/A GÉPTÁVÍRÓ', 'L/R       RUDDER        Q/A TELEGRAPH'),
  ('k_1', 'FEL/LE    MÉLYSÉGI K.   E   DÍZEL/VILL', 'UP/DOWN   DIVE PLANES   E   DIESEL/ELEC'),
  ('k_2', 'W/S       BALLASZT      C   KOMPRESSZOR', 'W/S       BALLAST       C   COMPRESSOR'),
- ('k_3', 'SPACE     TORPEDÓ       G   LÖVEG', 'SPACE     TORPEDO       G   GUN'),
+ ('k_3', 'SPACE/F   TORP./MÉLYSÉG G   LÖVEG', 'SPACE/F   TORP./DEPTH   G   GUN'),
  ('k_4', 'J         GÉPPUSKA      P   PERISZKÓP', 'J         MACHINE GUN   P   PERISCOPE'),
  ('k_5', 'Z/X       NÉZET FORGAT  R   ELŐRE NÉZ', 'Z/X       TURN VIEW     R   LOOK AHEAD'),
  ('k_6', 'N         NAGYÍTÁS      B   BINOKULÁR', 'N         ZOOM          B   BINOCULARS'),
@@ -544,6 +550,13 @@ for step in range(48):
 # star shell over a night sea: 48 = bright, 49 = fading
 for k in (((0.12, 0.12, 0.16), (0.60, 0.60, 0.48), (0.40, 0.40, 0.34), (0.02, 0.04, 0.10), (0.0, 0.0, 0.0), (0.30, 0.30, 0.30), (1.0, 1.0, 0.8)),
           ((0.05, 0.05, 0.12), (0.30, 0.30, 0.30), (0.20, 0.20, 0.22), (0.01, 0.02, 0.08), (0.0, 0.0, 0.0), (0.18, 0.18, 0.22), (1.0, 0.9, 0.6))):
+    sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
+    sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
+    pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
+# weather: 50 = fog by day, 51 = fog at night, 52 = gale by day (overcast)
+for k in (((0.55, 0.57, 0.60), (0.80, 0.80, 0.80), (0.62, 0.64, 0.66), (0.20, 0.25, 0.30), (0.25, 0.25, 0.28), (0.50, 0.50, 0.52), (1.0, 1.0, 0.9)),
+          ((0.06, 0.06, 0.08), (0.16, 0.16, 0.18), (0.10, 0.10, 0.12), (0.01, 0.02, 0.05), (0.0, 0.0, 0.0), (0.10, 0.10, 0.12), (0.9, 0.8, 0.4)),
+          ((0.20, 0.22, 0.30), (0.45, 0.48, 0.55), (0.25, 0.32, 0.40), (0.02, 0.06, 0.15), (0.08, 0.08, 0.10), (0.35, 0.35, 0.40), (1.0, 1.0, 0.9))):
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]

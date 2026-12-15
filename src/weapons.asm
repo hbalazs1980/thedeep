@@ -174,6 +174,9 @@ air_tick:
         ld a,(clk_min)
         and 3
         ret nz
+        ld a,(sea_state)
+        cp 3
+        ret z
         ld hl,(cur_vis)
         ld de,8000
         or a

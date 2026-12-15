@@ -202,7 +202,7 @@ Under water the green sonar display of the hydrophone appears here (chapter 6). 
 <tr><td class="n">10</td><td>Engine telegraph</td><td>The engine order: red arrow = ASTERN, 0 = STOP, 1 = SLOW, 2 = HALF, 3 = FULL. The order is written in the window below the dial.</td></tr>
 <tr><td class="n">11</td><td>Glass-tube gauges</td><td><b>BATT</b> (battery), <b>AIR</b> (compressed air), <b>OXYGEN</b>, <b>FUEL</b>: they turn red when running low.
 <b>TANKS</b>: how full the ballast tanks are (more water = heavier boat). <b>DAMAGE</b>: hull damage, red when heavy.</td></tr>
-<tr><td class="n">12</td><td>Lamps and windows</td><td><b>TORP</b>: lamps of the 4 bow tubes. Yellow: loaded, red: reloading, dark: empty. Next to them: the number of reserve torpedoes (a U-class boat carried 8: 4 in the tubes, 4 reloads).
+<tr><td class="n">12</td><td>Lamps and windows</td><td><b>TORP</b>: lamps of the 4 bow tubes. Yellow: loaded, red: reloading, dark: empty. Next to them: the torpedo depth setting (<b>S</b> = shallow, <b>D</b> = deep), then the number of reserve torpedoes (a U-class boat carried 8: 4 in the tubes, 4 reloads).
 <b>HELM</b>: rudder position (◄◄ left, ►► right). <b>TIME</b>: time acceleration (X1, X4, X8, 16, 32).
 <b>DIESEL</b> / <b>ELEC</b>: which engine is running. <b>COMPR</b>: the compressor is on. <b>PERI</b>: the periscope is raised.</td></tr>
 <tr><td class="n">13</td><td>Chart table</td><td>Black dot and line: your boat and its heading. <b>Red</b>: enemy ship (the bigger red square is a warship). <b>Red in a black frame</b>: a mission target.
@@ -402,9 +402,18 @@ runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torp
 <ul>
 <li>Torpedoes run at 45 knots with a range of about 4.5 km. You can follow them on the chart as red dots.</li>
 <li>About 10% are duds (“THE TORPEDO DID NOT EXPLODE!”).</li>
+<li>About 3% are <b>erratic runners</b>: a fault in the depth gear or the gyro makes them wander about, and they almost always miss. The hydrophone operator reports it
+("HYDROPHONE: THE TORPEDO IS RUNNING WILD!"). Set shallow in a rough sea it happens more often: about 3% more for each sea state.</li>
 <li>An empty tube is reloaded from the reserve in 3 minutes of game time. Its lamp is red while reloading.</li>
 <li>Lead a moving target: the torpedo needs time to get there.</li>
 </ul>
+<h3>Running depth (<kbd>F</kbd>)</h3>
+<p>As in reality, the torpedoes' running depth has to be set before firing. The <kbd>F</kbd> key switches between the two settings; the panel shows
+<b>S</b> or <b>D</b> next to the TORP lamps.</p>
+<table><tr><th style="width:24%">Setting</th><th>Merchant ship, tanker, cruiser</th><th>Destroyer, torpedo boat</th></tr>
+<tr><td><b>Shallow (2 m)</b></td><td>hits, normal damage</td><td>hits</td></tr>
+<tr><td><b>Deep (5 m)</b></td><td>explodes under the keel and <b>breaks her back</b>: double damage (a tanker sinks from a single torpedo)</td><td><b>runs underneath</b> (the escorts draw about 3 m) and runs on</td></tr></table>
+<p>Tip: against a convoy fire set deep, so a torpedo that runs under an escort can still hit the merchant ship beyond. Against a destroyer, fire only set shallow.</p>
 <h3>Deck gun</h3>
 <p>U-class boats carried a 12-pounder (76 mm) deck gun. On the surface, <kbd>G</kbd> fires one round at the ship visible in the view direction,
 up to 5.5 km away. There are 120 rounds on board. Finish off small ships and damaged stragglers with the gun; torpedoes are precious.</p>

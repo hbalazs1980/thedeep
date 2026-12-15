@@ -205,7 +205,7 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <tr><td class="n">10</td><td>Géptávíró</td><td>A gépparancs: piros nyíl = HÁTRA, 0 = ÁLLJ, 1 = LASSÚ, 2 = FÉL, 3 = TELJES. A parancs neve az óra alatti ablakban olvasható.</td></tr>
 <tr><td class="n">11</td><td>Üvegcsöves szintjelzők</td><td><b>AKKU</b> (akkumulátor), <b>LEVEGŐ</b> (sűrített levegő), <b>OXIGÉN</b>, <b>OLAJ</b> (üzemanyag): pirosra váltanak, ha kevés van belőlük.
 <b>TANK</b>: a ballaszttartályok töltöttsége (több víz = nehezebb hajó). <b>SÉRÜL.</b>: a sérülés mértéke, sok sérülésnél piros.</td></tr>
-<tr><td class="n">12</td><td>Lámpák és ablakok</td><td><b>TORP</b>: a 4 orrcső lámpája. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a tartaléktorpedók száma (az U-osztály 8 torpedót vitt: 4 a csövekben, 4 tartalék).
+<tr><td class="n">12</td><td>Lámpák és ablakok</td><td><b>TORP</b>: a 4 orrcső lámpája. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a torpedók beállított futási mélysége (<b>S</b> = sekély, <b>M</b> = mély), utána a tartaléktorpedók száma (az U-osztály 8 torpedót vitt: 4 a csövekben, 4 tartalék).
 <b>KORM</b>: a kormány állása (◄◄ balra, ►► jobbra). <b>IDŐ</b>: időgyorsítás (X1, X4, X8, 16, 32).
 <b>DÍZEL</b> / <b>VILL</b>: melyik motor megy. <b>KOMPR</b>: a kompresszor jár. <b>PERI</b>: a periszkóp fent van.</td></tr>
 <tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. <b>Piros</b>: ellenséges hajó (a nagyobb piros négyzet hadihajó). <b>Fekete keretben piros</b>: a küldetés célpontja.
@@ -406,9 +406,18 @@ periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó 
 <ul>
 <li>A torpedó 45 csomóval fut, kb. 4,5 km-es hatótávval. A térképen piros pontként követheted.</li>
 <li>Kb. 10%-uk nem robban („A TORPEDÓ NEM ROBBANT!”).</li>
+<li>Kb. 3%-uk <b>rendellenesen fut</b>: a mélységtartó vagy a giroszkóp hibája miatt összevissza kanyarog, és szinte biztosan célt téveszt. A hidrofonos jelenti
+(„HIDROFON: A TORPEDÓ RENDELLENESEN FUT!”). Sekély beállításnál viharos tengeren gyakoribb: tengerállapotonként további kb. 3%.</li>
 <li>Az üres cső 3 perc játékidő alatt töltődik újra a tartalékból. Töltés közben a lámpája piros.</li>
 <li>Mozgó célpontnál célozz elé: a torpedónak idő kell, amíg odaér.</li>
 </ul>
+<h3>Futási mélység (<kbd>F</kbd>)</h3>
+<p>A torpedó futási mélységét indítás előtt be kell állítani, ahogy a valóságban is. Az <kbd>F</kbd> billentyű vált a két beállítás között, a műszerfalon a TORP lámpák mellett
+<b>S</b> vagy <b>M</b> betű mutatja.</p>
+<table><tr><th style="width:24%">Beállítás</th><th>Kereskedelmi hajó, tanker, cirkáló</th><th>Romboló, torpedónaszád</th></tr>
+<tr><td><b>Sekély (2 m)</b></td><td>talál, normál sérülés</td><td>talál</td></tr>
+<tr><td><b>Mély (5 m)</b></td><td>a gerinc alatt robban, és <b>kettétöri</b> a hajót: dupla sérülés (egy tanker egyetlen torpedótól elsüllyed)</td><td><b>átmegy alatta</b> (a kísérők merülése kb. 3 m), és fut tovább</td></tr></table>
+<p>Tanács: konvojra mélyre állítva lőj, így a kísérő alatt átmenő torpedó is eltalálhatja a mögötte haladó teherhajót. A rombolóra viszont csak sekélyre állítva lőj.</p>
 <h3>Fedélzeti löveg</h3>
 <p>Az U-osztályú hajók 12 fontos (76 mm-es) fedélzeti löveget hordtak. A <kbd>G</kbd> billentyű egy lövést ad le a felszínen arra a hajóra,
 amely a nézési irányban látszik, legfeljebb 5,5 km-re. 120 lövés van a fedélzeten. Kis hajókat és sérült, lemaradt teherhajókat érdemes ágyúval elintézni, a torpedó drága.</p>

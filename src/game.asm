@@ -209,6 +209,7 @@ new_game:
         ld a,b
         or c
         jr nz,.c
+        call wx_init
         call panel_init
         call status_bar
         ld de,m_start

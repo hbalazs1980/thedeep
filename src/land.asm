@@ -348,7 +348,22 @@ view_tod:
         ret nc
         ld a,49                 ; fading
         ret
-.n:     ld a,(tod_idx)
+.n:     ld a,(fog)
+        or a
+        jr z,.ng
+        call is_night
+        ld a,51
+        ret c
+        dec a
+        ret
+.ng:    ld a,(sea_state)
+        cp 3
+        jr nz,.nt
+        call is_night
+        jr c,.nt
+        ld a,52
+        ret
+.nt:    ld a,(tod_idx)
         ret
 
 ; once per game second: escorts fire star shells at a boat they hunt
@@ -1044,3 +1059,137 @@ mine_on:
         ret
 
 mine_in:    db 0
+
+; ---------------------------------------------------------------------
+; weather: sea_state 0 calm .. 3 gale, fog.  Drawn at mission start.
+wx_init:
+        xor a
+        ld (sea_state),a
+        ld (fog),a
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        cp GM_CAREER
+        jr nz,.r
+        ld a,(mis_no)           ; the first live patrol is always calm
+        or a
+        ret z
+.r:     call rnd
+        ld b,0
+        cp 100
+        jr c,.s
+        inc b
+        cp 180
+        jr c,.s
+        inc b
+        cp 230
+        jr c,.s
+        inc b
+.s:     ld a,b
+        ld (sea_state),a
+        cp 2
+        ret nc                  ; no fog in a blow
+        call rnd
+        cp 26
+        ret nc
+        ld a,1
+        ld (fog),a
+        ret
+
+; clock_tod: fog cuts visibility to 2.5 km, a gale to three quarters
+wx_vis:
+        ld a,(fog)
+        or a
+        jr z,.g
+        ld hl,(cur_vis)
+        ld de,2500
+        or a
+        sbc hl,de
+        ret c
+        ld (cur_vis),de
+        ret
+.g:     ld a,(sea_state)
+        cp 3
+        ret nz
+        ld hl,(cur_vis)
+        ld d,h
+        ld e,l
+        srl d
+        rr e
+        srl d
+        rr e
+        or a
+        sbc hl,de
+        ld (cur_vis),hl
+        ret
+
+; HL = asdic range -> rough sea: x3/4, gale: x1/2
+wx_sonar:
+        ld a,(sea_state)
+        cp 2
+        ret c
+        ld d,h
+        ld e,l
+        srl d
+        rr e
+        cp 3
+        jr z,.half
+        srl d
+        rr e
+        or a
+        sbc hl,de
+        ret
+.half:  ex de,hl
+        ret
+
+; once a game second near the surface: the sea heaves the boat about
+wx_heave:
+        ld a,(sea_state)
+        cp 2
+        ret c
+        ld a,(sub_depth+1)
+        cp 2
+        ret c
+        cp 25
+        ret nc
+        ld a,(sea_state)
+        cp 3
+        ld b,0x3F
+        jr nz,.m
+        ld b,0x7F
+.m:     call rnd
+        and b
+        srl b
+        sub b                   ; -b/2 .. +b/2 (m/256 s)
+        ld e,a
+        ld d,0
+        bit 7,a
+        jr z,.p
+        dec d
+.p:     ld hl,(sub_vz)
+        add hl,de
+        ld (sub_vz),hl
+        ret
+
+; H page / minute 1: "WEATHER: ROUGH SEA, FOG"
+wx_msg:
+        ld de,h_wx
+        ld a,1
+        call post_msg
+wx_text:
+        ld a,(sea_state)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,wx_tab
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call pstr
+        ld a,(fog)
+        or a
+        ret z
+        ld de,w_fog
+        jp pstr
+wx_tab: dw w_0, w_1, w_2, w_3

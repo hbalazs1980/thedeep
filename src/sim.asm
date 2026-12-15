@@ -312,6 +312,7 @@ sim_tick:
         call radio_tick
         call night_tick
         call mine_tick
+        call wx_heave
         jp air_tick
 
 clock_tick:
@@ -356,6 +357,7 @@ clock_tod:      ; time-of-day dependent visibility
         ld h,(hl)
         ld l,a
         ld (cur_vis),hl
+        call wx_vis
         jp fl_vis
 
 ; ---------------------------------------------------------------------
@@ -400,7 +402,21 @@ sub_tick:
         or e
         jr nz,.pw
         ld hl,0
-.pw:    ; damage limits speed: >60% -> half
+.pw:    ld a,(sea_state)        ; gale: on the surface three quarters
+        cp 3
+        jr nz,.pg
+        ld a,(sub_depth+1)
+        cp 2
+        jr nc,.pg
+        ld d,h
+        ld e,l
+        sra d
+        rr e
+        sra d
+        rr e
+        or a
+        sbc hl,de
+.pg:    ; damage limits speed
         ld a,(sec_cond+3)       ; engine room below 50%
         cp 50
         jr nc,.dl
