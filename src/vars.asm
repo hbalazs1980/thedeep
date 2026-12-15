@@ -275,6 +275,7 @@ kmap_list:  ds 2*N_ACT
 
 ; periscope label row cache, one per view buffer (view.asm draw_reticle)
 lbl_on:     db 0
+lbl_tr:     db 0            ; 1 = label row cleared this frame (see-through labels)
 lbl_col:    db 0
 lbl_ptr:    dw lbl_sh
 lbl_sh:     ds 80,0xFF

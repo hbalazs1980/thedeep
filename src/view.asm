@@ -125,7 +125,7 @@ render_view:
         jr z,.part
 .ff:    dec a
         ld (force_full),a
-.full:  call lbl_inval
+.full:  call lbl_clr
         call sky_inval
         ld a,VIEW_H
         call vclear
@@ -148,12 +148,15 @@ render_view:
         inc hl
         ld c,(hl)               ; hi
         cp 20
-        call c,lbl_inval        ; something was drawn over the label row
-        cp 12
-        jr nc,.lo
+        call c,lbl_clr          ; something was drawn over the label row:
+        jr nc,.lo               ; clear it all (rows 12-19), labels see-through
         ld a,12
 .lo:    ld b,a
         ld a,c
+        cp 20
+        jr nc,.hi
+        ld a,19
+.hi:
         sub b
         jr c,.cl
         inc a
@@ -1005,75 +1008,10 @@ draw_reticle:
         sbc hl,de
         add hl,de
         jr c,.mk
-        ; labels: only the characters that changed are drawn (lbl_on)
-        ld a,(back_buf)
-        ld hl,lbl_sh
-        or a
-        jr z,.lb0
-        ld hl,lbl_sh+40
-.lb0:   ld (lbl_ptr),hl
-        ld a,1
-        ld (lbl_on),a
-        call .labels
-        xor a
-        ld (lbl_on),a
-        ret
-.labels:
-        ld a,3
-        ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
-        ld b,12
-        ld c,4
-        call at_rowcol
-        ld a,(sub_depth+1)
-        cp 2
-        ld de,s_bridge
-        jr nc,.lp0
-        ld a,(bino)
-        or a
-        jr z,.lb
-        jr .lbx
-.lp0:
-        ld de,s_peri
-.lb:    call pstr
-.lbx:
-        ld b,12
-        ld c,18
-        call at_rowcol
-        ld a,(view_brg+1)
-        call deg_from_byte
-        ld b,3
-        call pnum0
-        ld a,CH_DEG
-        call pchar
-        ; depth in the periscope view
-        ld a,(sub_depth+1)
-        cp 2
-        jr c,.nd
-        ld b,12
-        ld c,25
-        call at_rowcol
-        ld a,(sub_depth+1)
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum
-        ld a,' '
-        call pchar
-        ld a,'M'
-        call pchar
-.nd:    ld b,12
-        ld c,33
-        call at_rowcol
-        ld a,'X'
-        call pchar
-        ld a,(zoom)
-        or a
-        ld a,'1'
-        jr z,.zz
-        ld a,'4'
-.zz:    jp pchar
+        ; labels (code3 lbl_draw: changed characters only, or see-through
+        ; over land when the label row was cleared this frame)
+        ld hl,lbl_draw
+        jp yc_hl
 
 ; bearing mark: 2 pixels of colour 3 at x = HL (0..319), rows 10 and 11 (keeps HL)
 rt_mark:
@@ -1128,6 +1066,12 @@ rt_mark:
         ret
 rt_m:   db 0xCC,0x66,0x33
 
+; the label row is cleared this frame: draw the labels see-through (keeps A, F)
+lbl_clr:
+        push af
+        ld a,1
+        ld (lbl_tr),a
+        pop af
 ; forget what the label row of the back buffer shows (keeps A)
 lbl_inval:
         push af

@@ -102,6 +102,8 @@ pchar:
         ld a,(lbl_on)
         or a
         jr z,.go
+        cp 2
+        jp z,lbl_tchar          ; see-through label
         ; label cache: skip a character that is already on screen
         push hl
         ld hl,lbl_col
@@ -192,6 +194,63 @@ pchar:
         inc hl
         inc hl
         ld (txt_ptr),hl
+        ret
+
+; pchar with lbl_on 2: C = character, drawn in txt_fg, background kept
+lbl_tchar:
+        ld a,c
+        sub 32
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,font_data
+        add hl,de
+        ex de,hl                ; DE = glyph
+        ld a,(txt_fg)
+        ld hl,tbl_colpat
+        add a,l
+        ld l,a
+        ld c,(hl)               ; C = foreground pattern
+        ld hl,(txt_ptr)
+        ld b,8
+.r:     ld a,(de)
+        inc de
+        push de
+        ld e,a
+        rrca
+        rrca
+        rrca
+        rrca
+        call .n
+        ld a,e
+        call .n
+        ld de,ROWB-2
+        add hl,de
+        pop de
+        djnz .r
+        ld hl,(txt_ptr)
+        inc hl
+        inc hl
+        ld (txt_ptr),hl
+        ret
+.n:     and 15                  ; one byte: (old AND NOT mask) OR (fg AND mask)
+        push hl
+        ld hl,tbl_nibmask
+        add a,l
+        ld l,a
+        ld d,(hl)
+        pop hl
+        ld a,d
+        cpl
+        and (hl)
+        ld (hl),a
+        ld a,d
+        and c
+        or (hl)
+        ld (hl),a
+        inc hl
         ret
 
 ; print HL as unsigned decimal, B = field width (1..5), right aligned

@@ -1854,8 +1854,14 @@ ts_print:
         add hl,de
         ld l,(hl)
         ld h,0
+        ld a,l
+        cp 10
         ld b,2
-        jp pnum
+        jp nc,pnum              ; X16, X32
+        dec b
+        call pnum               ; X1 .. X8: no gap after the X,
+        ld a,' '                ; a space wipes a former second digit
+        jp pchar
 
 map_on:     db 0
 map_t:      db 0
