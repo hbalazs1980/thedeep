@@ -1,0 +1,65 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+wait 100
+wait 300
+pokes mis_no 11
+pokes mis_result 1
+wait 400
+shot u1.ppm
+down 46
+wait 14
+up 46
+wait 200
+shot u2.ppm
+down 46
+wait 14
+up 46
+wait 200
+shot u3.ppm
+down 46
+wait 14
+up 46
+wait 200
+shot u4.ppm
+peeks mis_no 1
+peeks car_medals 1
+peeks car_rank 1

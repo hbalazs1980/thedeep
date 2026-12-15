@@ -20,7 +20,17 @@ log_view:       push hl
                 jr lg_ov
 hof_show:       push hl
                 ld hl,lo_hofshow
-lg_ov:  ld (.j+1),hl
+lg_ov:  push af
+        ld a,D_LOGC
+        jr ov_go
+; career award + service record overlay (src/career.asm, DAT carc)
+career_award:   push hl         ; award + service record page
+                ld hl,ca_award
+        push af
+        ld a,D_CARC
+ov_go:  ld (.d+1),a
+        pop af
+        ld (.j+1),hl
         pop hl
         push af
         push bc
@@ -30,7 +40,7 @@ lg_ov:  ld (.j+1),hl
         push af
         ld a,(seg_y)
         ld b,a
-        ld a,D_LOGC
+.d:     ld a,0
         ld hl,WIN+(tx_block-0x8000)
         call dat_load
         pop af

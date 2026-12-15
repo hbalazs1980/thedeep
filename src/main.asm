@@ -648,3 +648,14 @@ logc:
 logc_end:
         SAVEBIN "../build/dat/logc.bin",logc,logc_end-logc
         ASSERT logc_end-logc <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  career award + service record: overlay over tx_block (DAT entry
+;  carc), called through the stubs in src/logst.asm
+; ---------------------------------------------------------------------
+        ORG tx_block
+carc:
+        INCLUDE "career.asm"
+carc_end:
+        SAVEBIN "../build/dat/carc.bin",carc,carc_end-carc
+        ASSERT carc_end-carc <= TX_LEN
