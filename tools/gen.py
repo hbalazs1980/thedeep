@@ -286,6 +286,11 @@ STRINGS = [
  ('s_diff2', 'NEHÉZSÉG: NEHÉZ', 'DIFFICULTY: HARD'),
  ('s_mexit', 'KILÉPÉS A JÁTÉKBÓL', 'EXIT GAME'),
  ('s_mlog', 'NAPLÓ ÉS DICSŐSÉGLISTA', 'LOG AND HALL OF FAME'),
+ ('s_mkeys', 'BILLENTYŰK ÁTDEFINIÁLÁSA', 'REDEFINE KEYS'),
+ ('s_kt1', '▲▼◄► VÁLASZT   ENTER: ÁTÁLLÍT', '▲▼◄► SELECT   ENTER: CHANGE'),
+ ('s_kt2', 'F1: ALAPHELYZET   ESC: MENTÉS, VISSZA', 'F1: DEFAULTS   ESC: SAVE AND BACK'),
+ ('s_kt3', 'NYOMD MEG AZ ÚJ BILLENTYŰT!', 'PRESS THE NEW KEY!'),
+ ('s_kt4', 'A JOYSTICK ÉS A MENÜK NEM VÁLTOZNAK.', 'JOYSTICK AND MENUS ARE NOT CHANGED.'),
  ('l_title', 'JÁRŐRNAPLÓ', 'PATROL LOG'),
  ('l_cap', 'PARANCSNOK: ', 'COMMANDER: '),
  ('l_comma', ', ', ', '),
@@ -543,6 +548,39 @@ w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
    'm_nomem: db ' + ','.join(str(x) for x in enc('128 KB SZABAD RAM KELL / 128 KB FREE RAM NEEDED') + [0])])
 wbin('str_hu.bin', blk_hu)
 wbin('str_en.bin', blk_en)
+
+# ---------------------------------------------------------------- redefinable keys (code3)
+KEY_ACTS = [
+ ('GYORSABB', 'FASTER'), ('LASSABB', 'SLOWER'), ('KORMÁNY BALRA', 'RUDDER LEFT'), ('KORMÁNY JOBBRA', 'RUDDER RIGHT'),
+ ('EMELKEDÉS', 'PLANES UP'), ('MERÜLÉS', 'PLANES DOWN'), ('ELÁRASZTÁS', 'FLOOD BALLAST'), ('KIFÚVÁS', 'BLOW BALLAST'),
+ ('DÍZEL/VILLANY', 'DIESEL/ELEC.'), ('KOMPRESSZOR', 'COMPRESSOR'), ('TORPEDÓ', 'TORPEDO'), ('TORP. MÉLYSÉG', 'TORP. DEPTH'),
+ ('LÖVEG', 'DECK GUN'), ('GÉPPUSKA', 'MACHINE GUN'), ('PERISZKÓP', 'PERISCOPE'), ('NÉZET BALRA', 'VIEW LEFT'),
+ ('NÉZET JOBBRA', 'VIEW RIGHT'), ('NÉZET ELŐRE', 'VIEW AHEAD'), ('NAGYÍTÁS', 'ZOOM'), ('BINOKULÁR', 'BINOCULARS'),
+ ('KÜLSŐ NÉZET', 'OUTSIDE VIEW'), ('TELJES TÉRKÉP', 'FULL CHART'), ('KIS TÉRKÉP', 'SMALL CHART'), ('IDŐGYORSÍTÁS', 'TIME WARP'),
+ ('FELADAT, TIPP', 'TASK, HINT'), ('BILLENTYŰK', 'KEYS'), ('SÉRÜLÉSEK', 'DAMAGE'), ('RÁDIÓ: KONVOJ', 'RADIO: CONVOY'),
+ ('RÁDIÓ: TÁMADÁS', 'RADIO: ATTACK'), ('RÁDIÓ: HELYZET', 'RADIO: STATUS')]
+# Enterprise matrix (row<<3 | bit); '' = cannot be bound (missing, or kept fixed: ESC STOP F-keys ENTER ...)
+KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
+             'H', '', 'G', 'D', 'F', 'S', 'A', '',
+             'U', 'Q', 'Y', 'R', 'T', 'E', 'W', 'TAB',
+             '7', '1', '6', '4', '5', '3', '2', '',
+             '', '', '', '', '', '', '', '',
+             '8', '', '9', '-', '0', '', 'ERASE', '',
+             'J', '', 'K', ';', 'L', ':', '', '',
+             '', '▼', '►', '▲', '', '◄', '', '',
+             'M', 'DEL', ',', '/', '.', 'RSHFT', 'SPACE', 'INS',
+             'I', '', 'O', '@', 'P', '', '', '']
+assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 30
+kl = ['key_names:']
+for n in KEY_NAMES:
+    assert len(n) <= 5
+    kl.append('    db ' + ','.join(str(x) for x in enc(n) + [0] * (6 - len(n))))
+for li, tag in ((0, 'hu'), (1, 'en')):
+    kl.append('ka_%s:' % tag)
+    for a in KEY_ACTS:
+        assert len(a[li]) <= 14, a
+        kl.append('    db ' + ','.join(str(x) for x in enc(a[li]) + [0]))
+w('keys.inc', kl)
 
 # ---------------------------------------------------------------- 4-colour expansion
 # pixel p (0=left) of a byte: colour bit0 at bit (7-p), bit1 at bit (3-p)

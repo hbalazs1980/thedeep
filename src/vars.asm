@@ -226,3 +226,16 @@ music_on:   db 1
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ
+
+; redefinable keys (menu: KEYS).  key_bind must follow key_def at KB_OFS.
+N_ACT       equ 30
+KB_OFS      equ N_ACT+2
+key_def:    db K_Q, K_A, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_W, K_S, K_E, K_C
+            db K_SPACE, K_F, K_G, K_J, K_P, K_Z, K_X, K_R, K_N, K_B
+            db K_V, K_TAB, K_M, K_T, K_H, K_K, K_D, K_1, K_2, K_3
+key_magic:  dw 0
+key_bind:   ds N_ACT
+            ASSERT key_bind == key_def+KB_OFS
+key_fname:  db 11,"THEDEEP.KEY"
+kmap_on:    db 0
+kphys:      ds 10

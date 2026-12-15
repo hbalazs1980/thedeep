@@ -398,7 +398,11 @@ help_hint:
         ret
 
 help_keys:
-        ld de,k_title
+        call key_custom
+        jr z,.std
+        call yc_keys_list       ; redefined: the real bindings
+        jr .e
+.std:   ld de,k_title
         ld b,1
         ld a,2
         call scr_ctext

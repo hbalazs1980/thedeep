@@ -1,0 +1,41 @@
+import re
+sym={}
+for l in open('/tmp/sub/build/m.sym'):
+    m=re.match(r'(\S+): EQU 0x([0-9A-F]+)',l)
+    if m: sym[m[1]]=int(m[2],16)
+com=open('/tmp/sub/build/thedeep.com','rb').read()
+def rd(a,n=1): return com[a-0x100+16:a-0x100+16+n]
+def w16(a): b=rd(a,2); return b[0]|b[1]<<8
+def tune_len(a):
+    # frames until end (FE) or one loop (FF) of the longer channel
+    best=0
+    for ch in (w16(a+2),w16(a+4)):
+        t=0;p=ch
+        while True:
+            b=rd(p)[0]
+            if b in (0xFE,0xFF): break
+            t+=rd(p+1)[0]; p+=2
+        best=max(best,t)
+    return best
+L=['wait 700','type              load "file:thedeep.com"|','wait 500']
+MC=9
+tunes=['title','game','brief','victory','sad','funeral','finale']
+info=[]
+for t in tunes:
+    a=sym['tune_'+t]; h=rd(a,6); n=tune_len(a)
+    m1,b1=w16(a+2),w16(a+4)
+    L+=['pokes mus_act 0','wait 2',
+        'pokes mus_ch %d %d %d %d 0 0 0 0 %d'%(m1&255,m1>>8,m1&255,m1>>8,h[0]),
+        'pokes mus_ch+9 %d %d %d %d 0 0 0 0 %d'%(b1&255,b1>>8,b1&255,b1>>8,h[1]),
+        'pokes music_on 1','pokes mus_act 1','clearaudio','wait %d'%(n+60),'wav m_%s.wav'%t]
+    info.append((t,n))
+fx=[('ping',0,'sc_ping'),('torp',2,'sc_torp'),('boom',2,'sc_boom'),('klaxon',1,'sc_klaxon'),('beep',1,'sc_beep'),
+('dchg',2,'sc_dchg'),('creak',1,'sc_creak'),('splash',2,'sc_splash'),('far',2,'sc_far'),('bell',1,'sc_bell'),
+('gun',2,'sc_gun'),('mg',2,'sc_mg'),('plane',2,'sc_plane'),('wave',2,'sc_wave'),('wind',1,'sc_wind'),('rasp',2,'sc_rasp'),('squeal',1,'sc_squeal')]
+L+=['pokes mus_act 0','pokes mus_ch+7 0','pokes mus_ch+16 0','wait 10']
+for name,v,sc in fx:
+    a=sym[sc]
+    L+=['pokes engine_vol 0','pokes voices+%d %d %d 0 0 0 0 0 0 0'%(v*9,a&255,a>>8),'clearaudio','wait 200','wav f_%s.wav'%name]
+# cable = rasp + squeal together
+L+=['pokes voices+18 %d %d 0 0 0 0 0 0 0'%(sym['sc_rasp']&255,sym['sc_rasp']>>8),'pokes voices+9 %d %d 0 0 0 0 0 0 0'%(sym['sc_squeal']&255,sym['sc_squeal']>>8),'clearaudio','wait 150','wav f_cable.wav']
+open('jb.src','w').write('\n'.join(L)+'\n'); print(info)

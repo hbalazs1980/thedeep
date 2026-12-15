@@ -10,6 +10,9 @@ SCR_BANDS   equ 25
 ; band palettes: scr_pal (4 colours per band, default page colours)
 scr_open:
         ld (scr_n16),a
+        xor a
+        ld (kmap_on),a          ; pages read the real keys
+        ld a,(scr_n16)
         call swap_wait
         ld a,1
         ld (pic_on),a

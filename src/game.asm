@@ -220,6 +220,8 @@ new_game:
 ; ---------------------------------------------------------------------
 in_reset:   db 1
 game_loop:
+        ld a,1
+        ld (kmap_on),a          ; redefined keys apply in the game
         ld hl,(loop_cnt)
         inc hl
         ld (loop_cnt),hl
@@ -873,6 +875,9 @@ yj_main_menu:   call map_y
                 jp main_menu
 yj_mission_end: call map_y
                 jp mission_end
+yc_keys_list:   call map_y
+                call keys_list_g
+                jp map_x
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
 xc_beep:        call map_x
                 call beep

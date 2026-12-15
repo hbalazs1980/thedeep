@@ -102,6 +102,7 @@ start:
         call post_msg
         jr $
 .datok: call rnd_seed
+        call key_load
         jp title_screen
 
 ; =====================================================================
@@ -225,6 +226,9 @@ kbd_scan:
         inc hl
         inc c
         djnz .lp
+        ld a,(kmap_on)
+        or a
+        call nz,kbd_remap
         ld a,(ctrl_mode)
         cp 2
         ret nz
@@ -255,6 +259,105 @@ kbd_scan:
         cp 10
         jr c,.jl
         ret
+; redefined keys (in the game only, kmap_on): kbd becomes the logical
+; matrix.  1) every redefined action's default key is let go,  2) it is
+; pressed again if the key bound to it is down on the real keyboard.
+; Bindings are unique (the menu swaps), so no key does two things.
+kbd_remap:
+        ld hl,kbd
+        ld de,kphys
+        ld bc,10
+        ldir
+        ld ix,key_def
+        ld b,N_ACT
+.p1:    ld a,(ix+KB_OFS)
+        cp (ix+0)
+        jr z,.n1
+        ld a,(ix+0)
+        call kaddr
+        ld a,(hl)
+        or c
+        ld (hl),a
+.n1:    inc ix
+        djnz .p1
+        ld ix,key_def
+        ld b,N_ACT
+.p2:    ld a,(ix+KB_OFS)
+        cp (ix+0)
+        jr z,.n2
+        ld hl,kphys
+        call kadd2
+        ld a,(hl)
+        and c
+        jr nz,.n2               ; not down
+        ld a,(ix+0)
+        call kaddr
+        ld a,c
+        cpl
+        and (hl)
+        ld (hl),a
+.n2:    inc ix
+        djnz .p2
+        ret
+; A = key code -> HL = its kbd byte, C = bit mask (keeps B)
+kaddr:  ld hl,kbd
+kadd2:  ld c,a
+        rrca
+        rrca
+        rrca
+        and 15
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,c
+        and 7
+        ld c,1
+        ret z
+.s:     sla c
+        dec a
+        jr nz,.s
+        ret
+
+; key bindings: THEDEEP.KEY (magic "K1" + N_ACT codes)
+key_load:
+        ld hl,key_magic
+        ld de,key_fname
+        ld bc,N_ACT+2
+        call file_read
+        jr nz,key_reset
+        ld hl,(key_magic)
+        ld de,'K'+'1'*256
+        or a
+        sbc hl,de
+        ret z
+key_reset:
+        ld hl,key_def
+        ld de,key_bind
+        ld bc,N_ACT
+        ldir
+        ld hl,'K'+'1'*256
+        ld (key_magic),hl
+        ret
+key_save:
+        ld hl,key_magic
+        ld de,key_fname
+        ld bc,N_ACT+2
+        jp file_write
+; NZ if any key is redefined
+key_custom:
+        ld hl,key_def
+        ld de,key_bind
+        ld b,N_ACT
+.l:     ld a,(de)
+        cp (hl)
+        ret nz
+        inc hl
+        inc de
+        djnz .l
+        ret
+
 ; per row: kbd index, AND mask  (fire, up, down, left, right)
 joy_map:
         db 8,0xBF, 7,0xF7, 7,0xFD, 7,0xDF, 7,0xFB
@@ -473,6 +576,7 @@ code3:
         INCLUDE "menu.asm"
         INCLUDE "mission.asm"
         INCLUDE "log.asm"
+        INCLUDE "keys.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:

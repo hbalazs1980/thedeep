@@ -122,6 +122,8 @@ diff_strs:  dw s_diff0, s_diff1, s_diff2
 
 ; one frame of the title demo
 title_frame:
+        xor a
+        ld (kmap_on),a
         call wait_frame
         call kbd_edges
         call music_tick
@@ -160,7 +162,12 @@ main_menu:
         jr z,.lang
         dec a
         jr z,.mus
+        dec a
+        jr z,.keys
         jp game_exit
+.keys:  call keys_menu
+        call scr_close
+        jp xj_title_screen
 .mus:   ld a,(music_on)
         xor 1
         ld (music_on),a
@@ -208,7 +215,7 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 8 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mexit
+mm_def:     db 9 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, s_mexit
 
 mode_menu:
         xor a
