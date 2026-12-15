@@ -27,6 +27,7 @@ wait 14
 up 46
 wait 80
 shot lang.ppm
+wait 100
 down 3B
 wait 14
 up 3B

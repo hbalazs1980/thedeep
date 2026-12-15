@@ -6,7 +6,7 @@
 
 ; ---- memory / hardware -------------------------------------------------
         IFNDEF SAVE_NAME
-            DEFINE SAVE_NAME "THEDEEP.SAV"
+            DEFINE SAVE_NAME "THEDEEP1.SAV"   ; slot digit = game.asm SAVE_SLOT
         ENDIF
 ALARM_T     equ 150
 SEG_VA      equ 0xFC        ; view buffer A + status + msg + LPT
@@ -73,6 +73,7 @@ start:
         ld a,D_CODE3
         ld hl,WIN
         call dat_load
+        call z,tx_load
 .daterr:
         push af
         ld a,(seg_x)
@@ -350,7 +351,7 @@ kadd2:  ld c,a
         jr nz,.s
         ret
 
-; key bindings: THEDEEP.KEY (magic "K1" + N_ACT codes)
+; key bindings: THEDEEP.KEY (magic "K2" + N_ACT codes; K1 = 30 keys, before L)
 key_load:
         ld hl,key_magic
         ld de,key_fname
@@ -358,7 +359,7 @@ key_load:
         call file_read
         jr nz,key_reset
         ld hl,(key_magic)
-        ld de,'K'+'1'*256
+        ld de,'K'+'2'*256
         or a
         sbc hl,de
         jr z,key_prepare
@@ -367,7 +368,7 @@ key_reset:
         ld de,key_bind
         ld bc,N_ACT
         ldir
-        ld hl,'K'+'1'*256
+        ld hl,'K'+'2'*256
         ld (key_magic),hl
         jr key_prepare
 key_save:
@@ -608,6 +609,8 @@ code3:
         INCLUDE "mission.asm"
         INCLUDE "log.asm"
         INCLUDE "keys.asm"
+        INCLUDE "echo.asm"
+        INCLUDE "slots.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:

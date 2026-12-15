@@ -3,6 +3,7 @@
 ;  live in page 0/1 (the remap runs in the interrupt).  The list is also
 ;  shown by the in-game K page when keys are redefined (yc_keys_list).
 ; =====================================================================
+KL_ROWS equ 16                  ; actions in the left column
 keys_menu:
         xor a
         ld (km_sel),a
@@ -43,15 +44,15 @@ keys_menu:
 .nd:    KEYHIT K_LEFT
         jr z,.nl
         ld a,c
-        sub 15
+        sub KL_ROWS
         jr c,.lp
         jr .mv
 .nl:    KEYHIT K_RIGHT
         jr z,.nr
         ld a,c
-        cp 15
+        add a,KL_ROWS
+        cp N_ACT
         jr nc,.lp
-        add a,15
         jr .mv
 .nr:    KEYHIT K_F1
         jr z,.nf
@@ -169,6 +170,50 @@ key_name:
         ex de,hl
         ret
 
+; A = tutorial text (step*2, +1 for the hint) -> tut_buf in the current
+; language, '@'+letter (game key, action 'A'+n) replaced by the player's key
+tut_fmt:
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,tut_tab
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld hl,tut_buf
+.lp:    ld a,(de)
+        inc de
+        cp '@'
+        jr z,.key
+        ld (hl),a
+        inc hl
+        or a
+        jr nz,.lp
+        ret
+.key:   ld a,(de)
+        inc de
+        sub 'A'
+        push de
+        push hl
+        ld e,a
+        ld d,0
+        ld hl,key_bind
+        add hl,de
+        ld a,(hl)
+        call key_name           ; DE = name (up to 6 characters)
+        pop hl
+        ld b,6
+.c:     ld a,(de)
+        or a
+        jr z,.e
+        ld (hl),a
+        inc hl
+        inc de
+        djnz .c
+.e:     pop de
+        jr .lp
+
 ; the title and the two columns of actions with their keys (row 3..17)
 keys_list:
         ld de,k_title
@@ -186,9 +231,9 @@ keys_list:
         ; row / column
         ld a,c
         ld b,0
-        cp 15
+        cp KL_ROWS
         jr c,.c0
-        sub 15
+        sub KL_ROWS
         ld b,20
 .c0:    add a,3
         ld (km_row),a
@@ -267,3 +312,7 @@ km_colr:    db 0
 km_blank:   ds 39,' '
             db 0
         INCLUDE "gen/keys.inc"
+        INCLUDE "gen/tut.inc"
+
+; texts of the current language (game.asm tx_load), see tools/gen.py
+tx_block:   ds TX_LEN

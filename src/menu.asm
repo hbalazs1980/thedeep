@@ -216,7 +216,15 @@ main_menu:
 .log:   call log_view
         call scr_close
         jp xj_title_screen
-.load:  xor a
+.load:  ld a,1
+        call slot_pick
+        push af
+        call scr_close
+        pop af
+        or a
+        jp z,xj_title_screen
+        ld (SAVE_SLOT),a
+        xor a
         ld (title_mode),a
         call xc_new_game
         call xc_load_game

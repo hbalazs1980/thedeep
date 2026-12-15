@@ -206,6 +206,12 @@ apply_mission:
         xor a
         ld (air_st),a
         ld (air_seen),a
+        ld (echo_on),a
+        ld (echo_n),a
+        ld (echo_pos),a
+        ld (fl_rp),a
+        ld hl,0xFFFF
+        ld (fl_cell),hl         ; floor_d recomputed at once
         call xc_clock_tod
         call xc_allies_init
         ld a,(game_mode)
@@ -214,6 +220,12 @@ apply_mission:
         xor a
         ld (tut_step),a
         ld (conv_wait+1),a
+        ld a,8                  ; first prompt ~2 s after the start message
+        ld (tut_t),a
+        xor a
+        inc a
+        ld (peri_up),a          ; periscope up: the tutorial asks to lower it
+        xor a
         dec a
         ld (conv_wait),a        ; tutorial ship only when asked for
         ld hl,0xFFFF

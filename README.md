@@ -22,7 +22,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 
 | Fájl | Mi ez |
 |---|---|
-| `THEDEEP.SAV` | játékállás (F1 ment, F2 tölt) |
+| `THEDEEP1.SAV` … `THEDEEP5.SAV` | játékállások, öt mentési hely (F1 ment, F2 tölt; a játék hozza létre) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
 | `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
 | `THEDEEP.KEY` | az átdefiniált billentyűk (főmenü: BILLENTYŰK ÁTDEFINIÁLÁSA) |
@@ -40,8 +40,9 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 ## Menük
 
 * **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, billentyűk átdefiniálása, kilépés.
-* **Billentyűk átdefiniálása:** a játék 30 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük és a joystick nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
-* **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad őrjárat, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
+* **Billentyűk átdefiniálása:** a játék 31 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük és a joystick nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
+* **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS BETÖLTÉSE ugyanezt nyitja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS A JÁTÉKBÓL.
+* **Játékmód:** gyakorlás (tutorial: 20 lépés, az üzenetsor mindig kiírja a billentyűt is), szabad őrjárat, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
 * **Hadinapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
@@ -102,6 +103,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Ellenség:** a rombolók mélységi bombát dobnak, és ha a felszínen vagy 4,5 km-en belül, ágyúval lőnek. Egyes felfegyverzett teherhajók is visszalőnek. Nappal repülőgépek járőröznek, a felszínen vagy sekély mélységben bombáznak.
 * **Hajótípusok:** teherhajó (egy torpedó), tartályhajó (két torpedó), romboló (Soldati/Navigatori: 32 csomóval vadászik, 6-os bombasorozat), torpedónaszád (Spica: kisebb, fordulékonyabb, 4-es sorozat). Minden típus a saját fordulóképességével, gyorsulásával és fegyverzetével mozog.
 * **Flottás küldetések és rádió** (a karrier 11., 12., 18., 20., 23., 24., 26., 29. és 30. küldetése): a tengeren vannak a 10. flottilla U-osztályú társhajói, és Máltán vár a K-erő (cirkáló + romboló). Rádió csak 14 m-nél sekélyebben működik: <kbd>1</kbd> konvojjelentés (erre fut ki a K-erő), <kbd>2</kbd> támadási jel a társaknak, <kbd>3</kbd> helyzetjelentés. A társak jelentik a konvojt, követik és torpedóval támadják, a K-erő éjszakai tűzharcot vív, a kísérők feléjük fordulnak. A flotta típusú feladatnál a közösen elsüllyesztett tonna számít. A hadjárat végén a küldetések hosszabbak (60–120 perc), több konvojjal.
+* **Tengerfenék és mélységmérő:** a fenék mélysége a térképhez igazodik (a part mentén sekély, padok, nyílt tengeren kb. 180 m), sekély vízben a fenékre lehet ülni. Az **L** a Type 758N mélységmérő papírszalagját mutatja (fenék és saját mélység), SPACE be/ki; bekapcsolva a kísérők kb. 2,5 km-rel messzebbről hallanak meg. 100 m alatt sérül a hajótest, 150 m alatt összeroppan.
 * **Aknazárak:** négy aknamező (Szicília előtt 60 m-ig, Lampedusa előtt 25 m-ig, Málta előtt 1942-től 40 m-ig), a térképen piros pontozás. Az aknák mélysége alatt biztonságban vagy, felette minden megtett méter kockázat.
 * **Időjárás:** küldetésenként változik: sima tenger, enyhe hullámzás, erős hullámzás, vihar, nyugodt időben néha köd. Viharban rövidebb a látótávolság és a hidrofon hallótávolsága, periszkópmélységben dobálnak a hullámok, a felszínen lassabb vagy, repülők nem jönnek. Ködben 2,5 km a látótávolság. A H oldal kiírja az időjárást.
 * **Égbolt:** gomolyfelhők (a küldetéstől és az időjárástól függően, viharban borult ég), nappal a nap a valódi járása szerint, éjjel felhőtlen égen a hold (fázisokkal) és a csillagok. A főmenü ÉGBOLT RAJZA pontjával kikapcsolható, ha gyorsabb játék kell.
@@ -188,6 +190,6 @@ A `CLAUDE.md` minden fejlesztői tudnivalót tartalmaz (fordítás, memóriatér
 
 ## Ismert korlátok
 
-* A szárazföld 512 m-es cellákból áll, a partvonal ezért lépcsős. Sekély vizet (mélységet a part mellett) a játék nem számol: a tengerfenék mindenhol 250 m.
+* A szárazföld 512 m-es cellákból áll, a partvonal ezért lépcsős, és a tengerfenék mélysége is cellánként (512 m-enként) változik.
 * Az időgyorsítás flottás küldetésben kb. 30%-kal lassabb (több hajót számol a gép).
 * Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 128 KB és 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.

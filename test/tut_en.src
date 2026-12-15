@@ -1,0 +1,216 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 200
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 100
+wait 80
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+shot tu00.ppm
+peeks tut_step 1
+down 3D
+wait 30
+up 3D
+wait 120
+peeks tut_step 1
+shot tu01.ppm
+down 11
+wait 14
+up 11
+wait 120
+peeks tut_step 1
+shot tu02.ppm
+down 06
+wait 60
+up 06
+wait 120
+peeks tut_step 1
+shot tu03.ppm
+down 13
+wait 14
+up 13
+wait 120
+peeks tut_step 1
+shot tu04.ppm
+down 02
+wait 14
+up 02
+wait 120
+peeks tut_step 1
+shot tu05.ppm
+down 02
+wait 14
+up 02
+wait 120
+peeks tut_step 1
+shot tu06.ppm
+down 17
+wait 14
+up 17
+wait 120
+peeks tut_step 1
+shot tu07.ppm
+down 17
+wait 14
+up 17
+wait 120
+peeks tut_step 1
+shot tu08.ppm
+down 40
+wait 14
+up 40
+wait 120
+peeks tut_step 1
+shot tu09.ppm
+down 04
+wait 14
+up 04
+wait 120
+peeks tut_step 1
+down 04
+wait 14
+up 04
+wait 120
+peeks tut_step 1
+shot tu10.ppm
+down 4C
+wait 14
+up 4C
+wait 120
+peeks tut_step 1
+shot tu11.ppm
+down 15
+wait 14
+up 15
+wait 120
+peeks tut_step 1
+shot tu12.ppm
+down 16
+wait 22
+up 16
+wait 50
+pokes sub_depth+1 11
+pokes ballast 128
+w16 sub_vz 0
+wait 300
+peeks tut_step 1
+peeks sub_depth 2
+shot tu13.ppm
+down 4C
+wait 14
+up 4C
+wait 200
+peeks tut_step 1
+shot tu14.ppm
+down 00
+wait 14
+up 00
+wait 200
+peeks tut_step 1
+shot tu15.ppm
+peeks ships 34
+wait 600
+peeks tut_step 1
+shot tu15b.ppm
+down 46
+wait 14
+up 46
+wait 600
+peeks tut_step 1
+shot tu16.ppm
+wait 900
+peeks kills 9
+peeks tut_step 1
+shot tu17.ppm
+pokes kills+1 1
+wait 200
+peeks tut_step 1
+shot tu18.ppm
+pokes sub_depth+1 41
+wait 200
+peeks tut_step 1
+shot tu19.ppm
+down 0D
+wait 14
+up 0D
+pokes sub_depth+1 1
+w16 sub_vz 0
+wait 200
+peeks tut_step 1
+shot tu20.ppm
+down 15
+wait 14
+up 15
+wait 200
+peeks tut_step 1
+shot tu21.ppm
+pokes docked 1
+wait 300
+peeks tut_step 1
+shot tu22.ppm

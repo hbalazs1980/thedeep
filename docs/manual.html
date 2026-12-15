@@ -32,6 +32,7 @@ figure.ig { break-before: avoid; page-break-before: avoid; }
 figure.ig img { width: 62%; }
 figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt; text-align: left; }
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
+.note.warn { background: #fdecea; border-left: 4px solid #c62828; }
 .warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
 .brk { page-break-before: always; }
 .gal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin: 6pt 0 10pt 0; }
@@ -89,7 +90,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 
 <table><tr><th style="width:32%%">Főmenü</th><th>Funkció</th></tr>
 <tr><td>ÚJ JÁTÉK</td><td>A játékmód választása (4. fejezet).</td></tr>
-<tr><td>JÁTÉKÁLLÁS BETÖLTÉSE</td><td>A THEDEEP.SAV-ba mentett játék folytatása.</td></tr>
+<tr><td>JÁTÉKÁLLÁS BETÖLTÉSE</td><td>Egy elmentett játék folytatása: az öt mentési hely közül választhatsz (lásd lent).</td></tr>
 <tr><td>NAPLÓ ÉS DICSŐSÉGLISTA</td><td>A karrier hadinaplója és az öt legjobb karrier (4. fejezet).</td></tr>
 <tr><td>IRÁNYÍTÁS</td><td>Csak billentyűzet / billentyűzet + belső joystick / billentyűzet + külső joystick.</td></tr>
 <tr><td>NEHÉZSÉG</td><td>Könnyű / normál / nehéz (lásd lent).</td></tr>
@@ -100,7 +101,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>KILÉPÉS A JÁTÉKBÓL</td><td>Vissza az IS-BASIC-be.</td></tr>
 </table>
 <h3>Billentyűk átdefiniálása</h3>
-<p>A főmenü <b>BILLENTYŰK ÁTDEFINIÁLÁSA</b> pontja két oszlopban mutatja a játék 30 funkcióját és a hozzájuk tartozó billentyűt. A <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> választ,
+<p>A főmenü <b>BILLENTYŰK ÁTDEFINIÁLÁSA</b> pontja két oszlopban mutatja a játék 31 funkcióját és a hozzájuk tartozó billentyűt. A <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> választ,
 az <kbd>ENTER</kbd> (vagy <kbd>SPACE</kbd>) után a játék azt kéri: <b>„NYOMD MEG AZ ÚJ BILLENTYŰT!”</b>. A lenyomott billentyű a kiválasztott funkcióé lesz.
 Ha az a billentyű addig egy másik funkcióé volt, az a másik funkció megkapja a régi billentyűt, vagyis a kettő helyet cserél: így egy billentyű sosem jelent két dolgot.
 Az <kbd>ESC</kbd> a kérdésnél meghagyja a régi billentyűt. Az <kbd>F1</kbd> visszaállítja az eredeti kiosztást, az <kbd>ESC</kbd> elmenti a <b>THEDEEP.KEY</b> fájlba és visszalép a menübe. A játék induláskor betölti ezt a fájlt.</p>
@@ -115,25 +116,59 @@ Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd
 <tr><td>Az ellenség ügyessége (rombolók észlelése, repülők gyakorisága)</td><td>a küldetésé −1</td><td>a küldetésé</td><td>a küldetésé +1</td></tr>
 <tr><td>A kapott sérülés</td><td>fele</td><td>normál</td><td>másfélszeres</td></tr>
 </table>
-<h3>Szünet, kilépés a menübe</h3>
+<h3>Szünet, kilépés a menübe és a játékból</h3>
+<div class="note warn"><b>Kilépés:</b> játék közben <kbd>ESC</kbd> vagy <kbd>STOP</kbd> = szünet → szünetben <kbd>M</kbd> = főmenü → <b>KILÉPÉS A JÁTÉKBÓL</b> = vissza az IS-BASIC-be.
+Előtte ments (<kbd>F1</kbd>), ha később folytatni akarod!</div>
 <p>Játék közben az <kbd>ESC</kbd> vagy a <kbd>STOP</kbd> megállítja a játékot. Szünetben az <kbd>M</kbd> kilép a küldetésből a főmenübe, bármely más billentyű folytatja a játékot.</p>
-<h3>Mentés és betöltés</h3>
-<p>Játék közben az <kbd>F1</kbd> elmenti, az <kbd>F2</kbd> visszatölti a játékállást (a küldetéssel és a karrier állásával együtt).
-A mentés a <b>THEDEEP.SAV</b> fájlba kerül, oda, ahonnan a játékot betöltötted, és felülírja a korábbit.
-Mentés közben a játék egy pillanatra visszaadja a gépet az EXOS-nak, ezért a kép egy rövid időre megállhat.</p>
+<h3>Mentés és betöltés: öt mentési hely</h3>
+<p>Játék közben az <kbd>F1</kbd> <b>ment</b>, az <kbd>F2</kbd> <b>tölt be</b>. Mindkettő előbb egy választó oldalt nyit az <b>öt mentési hellyel</b>.
+Minden helynél látszik, mi van benne: a játékmód (gyakorlás, szabad őrjárat, véletlen küldetés, karrier), karrierben a küldetés sorszáma, valamint a nap és az óra a játék idejében. Az üres hely felirata „– ÜRES –”.
+A <kbd>↑</kbd> <kbd>↓</kbd> választ, az <kbd>ENTER</kbd> (vagy <kbd>SPACE</kbd>) elfogadja, az <kbd>ESC</kbd> mégsem ment vagy tölt, és visszavisz a játékba.
+Mentéskor a kiválasztott helyen lévő régi játékállást felülírja a játék. Betöltéskor üres helyet nem lehet választani.</p>
+<p>A főmenü <b>JÁTÉKÁLLÁS BETÖLTÉSE</b> pontja ugyanezt az oldalt nyitja meg. A játék a legutóbb használt helyen kezd, így az <kbd>F1</kbd> + <kbd>ENTER</kbd> mindig ugyanoda ment.
+A mentések a <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b> fájlokba kerülnek, oda, ahonnan a játékot betöltötted (SD-kártyán ugyanabba a könyvtárba).
+A karrier állását (THEDEEP.CAR) a játék ezektől függetlenül, minden küldetés után magától menti.
+Mentés közben a játék egy pillanatra visszaadja a gépet az EXOS-nak, ezért a kép egy rövid időre megállhat.
+A korábbi változatok THEDEEP.SAV mentései ezzel a változattal nem tölthetők be.</p>
+<figure><img src="img/v19_hu_slots.png" style="width:60%"><figcaption>3. ábra – A mentési helyek betöltéskor: a 3. helyen egy gyakorlás áll az 1. nap 9:01-es állásával, a többi hely üres.</figcaption></figure>
 
 <h2 class="brk">4. Játékmódok és karrier</h2>
 <table><tr><th style="width:32%%">Játékmód</th><th>Mi ez</th></tr>
-<tr><td>GYAKORLÁS (TUTORIAL)</td><td>Lépésről lépésre megtanít a hajó kezelésére: kormány, géptávíró, térkép, villanymotor, merülés, periszkóp, torpedó, külső nézet, hidrofon, emelkedés, időgyorsítás. Az üzenetsor mindig kiírja a következő feladatot, és a játék megvárja, amíg végrehajtod.</td></tr>
+<tr><td>GYAKORLÁS (TUTORIAL)</td><td>20 lépésben végigvezet a hajó kezelésén. Az üzenetsor minden lépésnél kiírja, <b>melyik billentyűvel</b> mit kell tenned, és a játék megvárja, amíg végrehajtod (lásd lent).</td></tr>
 <tr><td>SZABAD ŐRJÁRAT</td><td>Nincs parancs és nincs időkorlát. A konvojok egymás után érkeznek, és egyre nagyobbak.</td></tr>
 <tr><td>VÉLETLEN KÜLDETÉS</td><td>Egy véletlenszerűen összeállított feladat (célpont, kíséret, napszak, időkeret).</td></tr>
 <tr><td>KARRIER (30 KÜLDETÉS)</td><td>A történet: 30 egymásra épülő, egyre nehezebb küldetés 1940 novemberétől 1944-ig. Az első küldetések kb. 15–60 perc valós játékidőt kérnek, a hadjárat végén a nagy flottás küldetések 60–120 percet is. A játékbeli idő ennél sokkal több (időgyorsítás).</td></tr>
 </table>
+<h3>A gyakorlás lépései</h3>
+<p>A gyakorlás Málta előtt, a felszínen indul. Az üzenetsor a <b>feladatot</b> mindig a hozzá tartozó billentyűvel kezdi (pl. „Q: GÉPTÁVÍRÓ ELŐRE: TELJES GŐZ!”), és ha nem csinálod meg rögtön, néhány másodpercenként egy <b>magyarázattal</b> váltakozik.
+Ha átdefiniáltad a billentyűket, a saját billentyűidet írja ki. Amint végrehajtottad, jön a következő lépés:</p>
+<ol class="steps">
+<li><kbd>←</kbd> <kbd>→</kbd> kormány: fordulj el (a KORM. kijelző mutatja a kormány állását).</li>
+<li><kbd>Q</kbd> géptávíró előre, teljes gőz (<kbd>A</kbd>: hátrébb, ÁLLJ, LASSÚ, FÉL, TELJES).</li>
+<li><kbd>Z</kbd> <kbd>X</kbd> nézz körül a hídról, a hajó fordítása nélkül; fent látod, merre nézel.</li>
+<li><kbd>R</kbd> nézz újra előre.</li>
+<li><kbd>B</kbd> binokulár (csak a felszínen), 6. <kbd>B</kbd> újra: tedd le.</li>
+<li value="7"><kbd>TAB</kbd> teljes térkép; <kbd>TAB</kbd> vagy <kbd>ESC</kbd>: vissza.</li>
+<li><kbd>M</kbd> a kis térkép léptéke: 3 km / 12 km / teljes körzet.</li>
+<li><kbd>V</kbd> külső nézet, <kbd>V</kbd> újra: vissza.</li>
+<li><kbd>P</kbd> periszkóp le, merülés előtt.</li>
+<li><kbd>E</kbd> villanymotor: a dízel csak a felszínen jár.</li>
+<li><kbd>W</kbd> elárasztás: merülj 10 m-re (<kbd>↑</kbd> <kbd>↓</kbd> mélységi kormány, <kbd>S</kbd> kifúvás).</li>
+<li><kbd>P</kbd> periszkóp fel (14 m fölött).</li>
+<li><kbd>Z</kbd> <kbd>X</kbd> forgasd a periszkópot, <kbd>N</kbd> nagyítás X4.</li>
+<li>Célhajó jön: célozz elé, <kbd>SPACE</kbd> torpedó (a periszkóp irányába megy).</li>
+<li>Várd meg, amíg elsüllyed; ha elment mellette, lőj újra.</li>
+<li>Merülj 40 m alá: a periszkóp helyett a hidrofon képe jön.</li>
+<li><kbd>S</kbd> kifúvás: emelkedj a felszínre.</li>
+<li><kbd>E</kbd> dízel: a felszínen tölti az akkut (<kbd>C</kbd> kompresszor: a sűrített levegőt).</li>
+<li><kbd>T</kbd> időgyorsítás, irány a kikötő délnyugatra; állj meg 900 m-en belül. Ekkor „A GYAKORLÁS SIKERES”.</li>
+</ol>
+<figure><img src="img/v19_hu_tut.png" style="width:72%"><figcaption>4. ábra – A gyakorlás 11. lépése: az üzenetsor a billentyűvel együtt írja ki a feladatot („E: VILLANYMOTOR! DÍZEL CSAK FENT MEGY”).</figcaption></figure>
 <h3>Eligazítás</h3>
 <p>Minden küldetés eligazítással kezdődik. A flottilla tisztje a térkép előtt felolvassa a parancsot, közben lelkesítő induló szól.
 A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodszor továbblép. A második lapon a feladat, az időkeret, a kísérő rombolók száma és az indulás ideje látszik.</p>
 <figure class="half"><img src="img/v5_hu_officer.png"> <img src="img/v5_hu_orders.png">
-<figcaption>3. ábra – Eligazítás: a tiszt felolvassa a parancsot, majd a második lapon a feladat részletei.</figcaption></figure>
+<figcaption>5. ábra – Eligazítás: a tiszt felolvassa a parancsot, majd a második lapon a feladat részletei.</figcaption></figure>
 
 <h3>Feladattípusok</h3>
 <ul>
@@ -158,14 +193,14 @@ a hajónak <b>a felszínen</b> (2 m-nél sekélyebben) és <b>állva</b> (gépt�
 Ha valami nem stimmel, az üzenetsor szól: „ÁLLJ MEG A FELSZÍNEN!” vagy „VÁRD MEG A SÖTÉTET!”. A <kbd>H</kbd> oldalon az ÁLLÁS sor mutatja, hány perc telt el.
 Megállni a felszínen veszélyes: nappal repülők, éjjel a őrhajók figyelnek. Nézz körül a hidrofonnal, mielőtt felbukkansz.</p>
 <figure class="half"><img src="img/v14_hu_spmap.png"> <img src="img/v14_hu_land.png">
-<figcaption>4. ábra – Balra: a 13. küldetés térképe, középen a gumicsónak fehér jele. Jobbra: a HUSKY küldetés a szicíliai part előtt, éjjel; a hajó áll, a kajakok úton vannak.</figcaption></figure>
+<figcaption>6. ábra – Balra: a 13. küldetés térképe, középen a gumicsónak fehér jele. Jobbra: a HUSKY küldetés a szicíliai part előtt, éjjel; a hajó áll, a kajakok úton vannak.</figcaption></figure>
 <h3>A küldetés vége</h3>
 <p><b>Siker:</b> diadalzene szól, megjelenik az értékelés (elsüllyesztett hajók, tonnatartalom, a tengeren töltött idő), majd a <b>zubbonyod</b>
 az új rangjelzéssel és a kitüntetésekkel. Ezután a karrier magától mentődik, és jön a következő küldetés eligazítása.</p>
 <p><b>Kudarc:</b> ha elsüllyesztenek, szomorú gyászinduló szól, és az elsüllyedt tengeralattjáró képe jelenik meg. Ha lejárt az idő, szintén kudarc.
 A játéknak ettől nincs vége: a <kbd>SPACE</kbd> újrakezdi ugyanazt a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe.</p>
 <figure class="half"><img src="img/uni/hu_30.png"> <img src="img/v5_hu_lost.png">
-<figcaption>5. ábra – Siker után a zubbony a rangjelzéssel és a kitüntetésekkel; kudarc után az elsüllyedt hajó.</figcaption></figure>
+<figcaption>7. ábra – Siker után a zubbony a rangjelzéssel és a kitüntetésekkel; kudarc után az elsüllyedt hajó.</figcaption></figure>
 
 <h3>Rangok és rangjelzések</h3>
 <p>A Királyi Haditengerészet tisztjeinek rangját az ujjukon viselt arany zsinórok jelzik. A legfelső zsinór hurkot (<i>executive curl</i>) vet,
@@ -181,7 +216,7 @@ ez a képeken a zsinór fölötti kis arany négyzet. A tengerészkadétnak még
 <h3>Kitüntetések</h3>
 <p>A szalagok a zubbony bal mellén sorakoznak rangsor szerint, balról jobbra a legmagasabbtól. Mindegyik alatt ott lóg az érme. Ha valaki ugyanazt a kitüntetést másodszor is megkapja,
 a szalagon egy kis jelvény (<i>bar</i>) jelzi. Ez a képen egy arany pont a szalag közepén.</p>
-<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>6. ábra – Mind a hét kitüntetés a hadjárat végén, balról jobbra: Viktória-kereszt, DSO (másodszor), DSC (másodszor), 1939–45 Csillag (tölgylevéllel), Afrika Csillag.</figcaption></figure>
+<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>8. ábra – Mind a hét kitüntetés a hadjárat végén, balról jobbra: Viktória-kereszt, DSO (másodszor), DSC (másodszor), 1939–45 Csillag (tölgylevéllel), Afrika Csillag.</figcaption></figure>
 <table><tr><th style="width:30%">Kitüntetés</th><th style="width:16%">Mikor</th><th>Mit jelent, hogyan néz ki</th></tr>
 <tr><td>1939–45 Csillag (1939–45 Star)</td><td>a 3. küldetés után</td><td>Hadjárati csillag mindenkinek, aki hadműveletben szolgált. Bronz hatágú csillag, a szalag sötétkék–piros–világoskék (a haditengerészet, a hadsereg és a légierő színei).</td></tr>
 <tr><td>Kiváló Szolgálati Kereszt (DSC)</td><td>az 5. után</td><td>Tiszteknek ellenséggel szemben tanúsított vitézségért. Ezüstkereszt, a szalag kék–fehér–kék.</td></tr>
@@ -215,7 +250,7 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <p>A 30. küldetés és a végső előléptetés után saját induló szól, és megjelenik a záróképünk: a HMS UNDERTOW este hazatér a máltai Grand Harbourba.
 Az árbocon a kalózlobogó (a brit tengeralattjárók valóban ezzel futottak be sikeres őrjárat után, a fehér csíkok az elsüllyesztett hajókat jelzik), a tatján a hadilobogó.
 A legénység a fedélzeten, a parton ünneplő tömeg, Valletta bástyái és kupolája felett tűzijáték. Alul az összes elsüllyesztett tonna. A <kbd>SPACE</kbd> visszavisz a főmenübe.</p>
-<figure><img src="img/v10_hu_finale.png" style="width:72%"><figcaption>7. ábra – A győzelmi zárókép a 30. küldetés után.</figcaption></figure>
+<figure><img src="img/v10_hu_finale.png" style="width:72%"><figcaption>9. ábra – A győzelmi zárókép a 30. küldetés után.</figcaption></figure>
 
 <h3>A parancsnok neve, hadinapló, dicsőséglista</h3>
 <p><b>Új karrier</b> indításakor a játék megkérdezi a parancsnok nevét (legfeljebb 10 betű). A betűket <b>be is gépelheted</b>, vagy a <kbd>↑</kbd> <kbd>↓</kbd>
@@ -226,15 +261,15 @@ azzal, hányadik próbálkozásra sikerült. A folyamatban lévő küldetésnél
 A lista minden sikeres karrierküldetés után frissül, és a hadjárat végén, a zárókép után is megjelenik. A napló a <b>THEDEEP.LOG</b>, a lista a <b>THEDEEP.HOF</b> fájlba kerül
 (a karrier állása továbbra is a THEDEEP.CAR-ba). Egyszerre egy karrier fut: új karrier indításakor a napló újraindul, de a dicsőséglista megmarad.</p>
 <figure class="half"><img src="img/v15_hu_log.png"> <img src="img/v15_hu_hof.png">
-<figcaption>8. ábra – A hadinapló és a dicsőséglista.</figcaption></figure>
-<figure><img src="img/v15_hu_name.png" style="width:48%"><figcaption>9. ábra – A parancsnok nevének megadása új karrier indításakor.</figcaption></figure>
+<figcaption>10. ábra – A hadinapló és a dicsőséglista.</figcaption></figure>
+<figure><img src="img/v15_hu_name.png" style="width:48%"><figcaption>11. ábra – A parancsnok nevének megadása új karrier indításakor.</figcaption></figure>
 
 <h2>5. A kabin: a játékképernyő</h2>
 <p>A képernyő felső része a <b>kémlelőnyílás</b>: a felszínen a hídról, periszkópmélységben a periszkópon át látod a tengert.
 Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Alatta a <b>műszerfal</b> van, jobbra a
 <b>térképasztallal</b>. A legalsó sor az <b>üzenetsor</b>: ide érkeznek a rádióüzenetek és a legénység jelentései.</p>
 <figure><img src="img/a_kabin.png">
-<figcaption>10. ábra – A kabin hídnézetben, 4-szeres nagyítással. Előttünk egy teherhajó és egy tanker halad.</figcaption></figure>
+<figcaption>12. ábra – A kabin hídnézetben, 4-szeres nagyítással. Előttünk egy teherhajó és egy tanker halad.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
 <tr><td class="n">1</td><td>Állapotsor</td><td>A játék neve (vészhelyzetben helyette a villogó <b>RIADÓ</b> lámpa), a nap sorszáma, a játékbeli idő és a süllyesztett tonnatartalom.</td></tr>
 <tr><td class="n">2</td><td>Nézőablak</td><td>Amit látsz: a felszínen a hídról (téglalap alakú kép), periszkópmélységben a periszkópon át (kerek kép), binokulárral két körben. Az ég és a tenger színe a napszakkal változik: hajnal, nappal, naplemente, éjszaka.</td></tr>
@@ -261,7 +296,7 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <p>Ha periszkópmélység alá merülsz, vagy leengeded a periszkópot, a kémlelőnyílásban a hidrofon kijelzője jelenik meg.
 A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saját orrirányodhoz képest.</p>
 <figure><img src="img/a_hidrofon.png">
-<figcaption>11. ábra – A hidrofon 42 m mélyen. Előttünk két teherhajó hallatszik, köztük egy romboló, amely felfedezett minket, és felénk tart.</figcaption></figure>
+<figcaption>13. ábra – A hidrofon 42 m mélyen. Előttünk két teherhajó hallatszik, köztük egy romboló, amely felfedezett minket, és felénk tart.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Elem</th><th>Mit mutat</th></tr>
 <tr><td class="n">1</td><td>HIDROFON</td><td>A kijelző neve: víz alatt csak hallasz, nem látsz.</td></tr>
 <tr><td class="n">2</td><td>Mélység</td><td>A tengeralattjáró pillanatnyi mélysége méterben.</td></tr>
@@ -285,9 +320,9 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <tr><td><b>KÜLSŐ</b></td><td>A <kbd>V</kbd> billentyű bármikor átvált külső nézetre, és vissza. Oldalról látod a saját hajódat a vízben: a felszínt, a mélységet, a buborékokat.</td></tr>
 </table>
 <figure class="half"><img src="img/v5_hu_bridge.png"> <img src="img/v5_hu_bino.png">
-<figcaption>12. ábra – Hídnézet és binokulár a felszínen.</figcaption></figure>
+<figcaption>14. ábra – Hídnézet és binokulár a felszínen.</figcaption></figure>
 <figure class="half"><img src="img/v5_hu_peri.png"> <img src="img/v5_hu_ext.png">
-<figcaption>13. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
+<figcaption>15. ábra – Periszkóp 12 m-en és külső nézet.</figcaption></figure>
 
 <h3>A teljes képernyős térkép</h3>
 <p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (fehér folt és orrirány-vonal), a 9 km-en belüli ellenséges hajók, a szövetséges egységek, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (fehér négyzet homokszínű közepével). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
@@ -308,18 +343,18 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 <tr><td>Szárazföld</td><td>homokszín = alacsony part, homok-kék kockás = dombok, homok-piros (barnás) kockás = hegyek</td><td>–</td></tr></table>
 <p><b>Mi a célpont?</b> Tonna-, flottás és felderítő küldetésben a konvoj kereskedelmi hajói, tankeres küldetésben csak a tartályhajók, hadihajós küldetésben a kísérők.
 Áttörésben nincs célpont: ott minden ellenség csak piros, kerüld el őket. Az ellenséges hajók csak 9 km-en belül látszanak, a szövetségesek helyét viszont a rádió mindig megadja.</p>
-<figure><img src="img/v9_hu_map.png" style="width:72%"><figcaption>14. ábra – Teljes térkép tonnás küldetésben: fenn a konvoj, a három fehér keretes piros négyzet a célpont (teherhajók és a tanker), a két piros csík a kísérő romboló és torpedónaszád. Lent a fehér folt a saját hajó az orrirány-vonallal, a két homokszínű gyűrű a társ tengeralattjárók. Bal fent Szicília, bal lent Málta a kikötővel.</figcaption></figure>
-<figure><img src="img/v9_hu_chart.png" style="width:42%"><figcaption>15. ábra – Ugyanez a kabin térképasztalán (12 km): fekete keretben a célpontok, piros négyzetek a kísérők, zöldesszürke a két társ, középen a saját hajó.</figcaption></figure>
+<figure><img src="img/v9_hu_map.png" style="width:72%"><figcaption>16. ábra – Teljes térkép tonnás küldetésben: fenn a konvoj, a három fehér keretes piros négyzet a célpont (teherhajók és a tanker), a két piros csík a kísérő romboló és torpedónaszád. Lent a fehér folt a saját hajó az orrirány-vonallal, a két homokszínű gyűrű a társ tengeralattjárók. Bal fent Szicília, bal lent Málta a kikötővel.</figcaption></figure>
+<figure><img src="img/v9_hu_chart.png" style="width:42%"><figcaption>17. ábra – Ugyanez a kabin térképasztalán (12 km): fekete keretben a célpontok, piros négyzetek a kísérők, zöldesszürke a két társ, középen a saját hajó.</figcaption></figure>
 <p>A térkép nyitva maradhat, miközben kormányzol, merülsz és gyorsítod az időt (<kbd>T</kbd>): így a legkényelmesebb hosszú utakat megtenni.
 A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképasztal a kabinban továbbra is működik (<kbd>M</kbd>: méretarány).</p>
 <figure class="half"><img src="img/v7_hu_map1.png"> <img src="img/v7_hu_map4.png">
-<figcaption>16. ábra – A teljes térkép X1 nagyításban (balra lent Málta és Gozo, fent Szicília, jobbra Lampedusa) és X4 nagyításban Málta mellett.</figcaption></figure>
+<figcaption>18. ábra – A teljes térkép X1 nagyításban (balra lent Málta és Gozo, fent Szicília, jobbra Lampedusa) és X4 nagyításban Málta mellett.</figcaption></figure>
 
 <h3>Szárazföld, szigetek, hegyek</h3>
 <p>A hadműveleti terület délnyugati sarkában <b>Málta</b> fekszik (Gozo és Comino szigetével, a Grand Harbour-ral), északnyugaton <b>Szicília</b> partja és hegyei, keleten <b>Lampedusa</b>, <b>Linosa</b> és a kis Lampione. A szárazföld a hídról és a periszkópból is látszik: a látóhatár fölé emelkedő szürke sziluett, amely közelebbről nagyobb. A magas szicíliai hegyek messzebbről is feltűnnek, ezért jó tájékozódási pontok.</p>
 <p>A sekély part veszélyes: ha a tengeralattjáró partnak fut, megáll, és ha 3 csomónál gyorsabban haladt, megsérül (<b>ZÁTONYRA FUTOTTUNK!</b>). A torpedó, amely partnak fut, elvész. Az ellenséges és a saját hajók kikerülik a szárazföldet.</p>
 <figure class="half"><img src="img/v7_hu_sicily.png"> <img src="img/v7_hu_peri.png">
-<figcaption>17. ábra – Szicília hegyei a hídról, és a máltai part periszkópmélységből (11 m, a mélység a felső sorban látszik).</figcaption></figure>
+<figcaption>19. ábra – Szicília hegyei a hídról, és a máltai part periszkópmélységből (11 m, a mélység a felső sorban látszik).</figcaption></figure>
 
 <h2>8. Irányítás: billentyűzet és joystick</h2>
 <table><tr><th style="width:24%%">Billentyű</th><th>Funkció</th></tr>
@@ -346,10 +381,11 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>3</kbd></td><td>Rádió: helyzetjelentést kér a következő szövetséges egységtől</td></tr>
 <tr><td><kbd>F3</kbd></td><td>Zene be/ki</td></tr>
 <tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Szünet. Szünetben <kbd>M</kbd>: vissza a főmenübe, más billentyű: folytatás.</td></tr>
-<tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Mentés / betöltés</td></tr>
+<tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Mentés / betöltés: előbb kiválasztod az öt mentési hely egyikét (3. fejezet)</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Feladat és tipp</b>: mi a küldetés célja, hol tartasz, mennyi időd van, mi a következő lépés, és egy tanács a mostani helyzetre. Utána <kbd>SPACE</kbd>: billentyűk, <kbd>ESC</kbd>: vissza.</td></tr>
 <tr><td><kbd>D</kbd></td><td><b>Sérülésjelentés</b>: a hajó oldalnézete a sérült szakaszokkal, és szakaszonként az állapot százalékban (lásd a 9. fejezetet). <kbd>SPACE</kbd> vagy <kbd>ESC</kbd>: vissza a játékba.</td></tr>
 <tr><td><kbd>K</kbd></td><td><b>Billentyűk</b>: a teljes billentyűkiosztás játék közben. <kbd>SPACE</kbd> vagy <kbd>ESC</kbd>: vissza a játékba.</td></tr>
+<tr><td><kbd>L</kbd></td><td><b>Mélységmérő</b> (echolot): a papírszalag a tengerfenékkel és a saját mélységeddel; <kbd>SPACE</kbd>: be/ki, <kbd>ESC</kbd>: vissza (9. fejezet). Bekapcsolva a kísérők könnyebben meghallanak!</td></tr>
 </table>
 <p>Ez az eredeti kiosztás. A főmenüben bármelyik funkció más billentyűre tehető (3. fejezet, <b>Billentyűk átdefiniálása</b>).</p>
 <h3>Feladat, tipp és billentyűsúgó játék közben</h3>
@@ -359,9 +395,9 @@ végül <b>„TÉRJ VISSZA A KIKÖTŐBE!”</b>, ha a feladat kész. Áttörésn
 <p>A <kbd>H</kbd> megállítja a játékot, és megmutatja a feladatot, az állást (pl. elsüllyesztett tonna a kérthez képest), a hátralévő időt, a következő lépést és egy <b>tippet</b>.
 A tipp a helyzethez igazodik, a legfontosabb gond kerül előre: súlyos sérülés, túl nagy mélység, üldöző kísérők, lemerülő akku, fogyó sűrített levegő, elfogyott torpedó.
 Ha minden rendben, a feladat következő lépéséhez ad tanácsot. A <kbd>K</kbd> a billentyűkiosztást mutatja.</p>
-<figure><img src="img/v11_hu_task.png" style="width:72%"><figcaption>18. ábra – Az üzenetsor a következő feladattal.</figcaption></figure>
-<figure><img src="img/v11_hu_help.png" style="width:60%"><figcaption>19. ábra – A <kbd>H</kbd> oldala: feladat, állás, hátralévő idő, a következő lépés és a tipp.</figcaption></figure>
-<figure class="half"><img src="img/v11_hu_keys.png"> <img src="img/v17_hu_kpage.png"><figcaption>20. ábra – A <kbd>K</kbd> oldala: a billentyűkiosztás játék közben. Jobbra ugyanez átdefiniált billentyűkkel (a TORPEDÓ a <kbd>T</kbd>-n, az IDŐGYORSÍTÁS a <kbd>SPACE</kbd>-en): ilyenkor a saját kiosztásodat mutatja.</figcaption></figure>
+<figure><img src="img/v11_hu_task.png" style="width:72%"><figcaption>20. ábra – Az üzenetsor a következő feladattal.</figcaption></figure>
+<figure><img src="img/v11_hu_help.png" style="width:60%"><figcaption>21. ábra – A <kbd>H</kbd> oldala: feladat, állás, hátralévő idő, a következő lépés és a tipp.</figcaption></figure>
+<figure class="half"><img src="img/v11_hu_keys.png"> <img src="img/v17_hu_kpage.png"><figcaption>22. ábra – A <kbd>K</kbd> oldala: a billentyűkiosztás játék közben. Jobbra ugyanez átdefiniált billentyűkkel (a TORPEDÓ a <kbd>T</kbd>-n, az IDŐGYORSÍTÁS a <kbd>SPACE</kbd>-en): ilyenkor a saját kiosztásodat mutatja.</figcaption></figure>
 <h3>Joystick</h3>
 <p>A menü IRÁNYÍTÁS pontjában válaszd ki, melyik joystickot használod. A beépített botkormány és a két külső joystick (CONTROL 1 és CONTROL 2 aljzat) egyszerre is használható.</p>
 <table><tr><th style="width:24%">Joystick</th><th>Funkció</th></tr>
@@ -384,7 +420,7 @@ Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
 <li><b>Mélységi kormány</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): menet közben gyorsan változtatja a mélységet. Álló hajóval nem hat.</li>
 </ul>
 <p>Periszkópmélység: legfeljebb 14 m. Ilyenkor a periszkóp (<kbd>P</kbd>) felemelhető, és látod a felszínt.</p>
-<figure><img src="img/x_p1.png"><figcaption>21. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
+<figure><img src="img/x_p1.png"><figcaption>23. ábra – Periszkópmélységben, 12 m-en, felemelt periszkóppal. Egy romboló felfedezett minket.</figcaption></figure>
 <h3>Erőforrások</h3>
 <ul>
 <li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
@@ -413,7 +449,25 @@ A háborúban ezért minden tengeralattjáró-parancsnok így dolgozott: nappal 
 <li><b>Mélységi bombázás után</b> lassan lopakodj el, és csak akkor emelkedj fel tölteni, ha a rombolók csíkja eltűnt a hidrofonról.</li>
 </ul>
 <h3>Mélységhatár</h3>
-<p>Az U-osztály kis, part menti tengeralattjáró volt, nem bírta a nagy mélységet. 100 m alatt recseg a hajótest és sérül, megszólal a vészcsengő. 250 m-en van a tengerfenék.</p>
+<p>Az U-osztály kis, part menti tengeralattjáró volt, a tervezett tesztmélysége kb. 60 m. <b>100 m alatt</b> recseg a hajótest, megszólal a vészcsengő, és a nyomásálló test egyre gyorsabban sérül (minél mélyebben vagy, annál gyorsabban).
+Ha a nyomásálló test állapota 0%-ra csökken, vagy a hajó <b>150 m</b> alá kerül, a hajótest <b>összeroppan</b>, és a hajó elvész (a küldetés újrakezdhető).
+A tengerfenék nem mindenütt ugyanolyan mély: a partok és a padok közelében sekély, a nyílt tengeren kb. 180 m (lásd lent). Sekély vízben a hajó a fenékre is ülhet:
+ha lassan ereszkedsz rá, nem sérül, ha gyorsan, vagy menet közben egy emelkedő fenéknek ütközöl, az orra és a teste megsérül („LEÉRTÜNK A TENGERFENÉKRE!”).</p>
+<h3>A tengerfenék és a mélységmérő (<kbd>L</kbd>)</h3>
+<p>A brit tengeralattjárókon 1938-tól volt <b>visszhangos mélységmérő</b> (echolot): az U-osztályon a <b>Type 758N</b>. A hajó aljáról hangimpulzust (pinget) küld lefelé, és a fenékről visszaverődő visszhang idejéből méri a víz mélységét.
+Egy forgó írótű <b>papírszalagra</b> rajzolta folyamatosan a fenék vonalát, így a parancsnok látta, hogy sekélyedik-e a víz, és megtalálta a sekély padokat, a zátonyokat.
+Csakhogy a ping a víz alatt messzire hallatszik: az ellenség hidrofonja és ASDIC-ja is meghallja. Ezért a háborúban csak óvatosan, rövid ideig használták.</p>
+<p>A játékban a tengerfenék a térképhez igazodik: a partok mentén néhányszor 10 m, a parttól távolodva kilométerenként kb. 40 m-rel mélyebb, a nyílt tengeren kb. 180 m.
+A szicíliai aknazár alatt mély a víz (ott 60 m alatt át lehet menni az aknák alatt), Lampedusa megközelítése viszont egy kb. 50 m-es pad.</p>
+<p><b>Így használd:</b> játék közben nyomd meg az <kbd>L</kbd>-t. Megjelenik a mélységmérő oldala (a játék közben áll). A <kbd>SPACE</kbd> (vagy <kbd>ENTER</kbd>) be- vagy kikapcsolja a mélységmérőt, az <kbd>ESC</kbd> visszavisz a játékba.
+Bekapcsolva a mélységmérő a játék idejében <b>8 másodpercenként</b> megméri a mélységet és felírja a szalagra, és kb. fél percenként az üzenetsorra is kiírja, mennyi víz van a hajó alatt: „VÍZ A GERINC ALATT: 34 M”.
+A szalagra rajzolás csak bekapcsolt mélységmérővel megy.</p>
+<p><b>Amit a szalagon látsz:</b> fent az állapot (piros: bekapcsolva) és a legfrissebb mérés: a fenék mélysége és a víz a gerinc alatt. Lent a papírszalag: balra a korábbi, jobbra a legújabb mérések (128 mérés, kb. 17 perc a játék idejében).
+A <b>sötétbarna vastag vonal</b> a tengerfenék, a <b>kék vonal</b> a hajód mélysége. Bal oldalt a mélységskála 50 m-enként, a <b>piros vonal 150 m-en</b> az összeroppanás mélysége.
+Ha a kék vonal közel ér a barnához, kevés a víz alattad: emelkedj, vagy fordulj a mélyebb víz felé.</p>
+<div class="note warn"><b>Vigyázz, meghallanak!</b> Bekapcsolt mélységmérővel a kísérők (rombolók, torpedónaszádok) <b>kb. 2,5 km-rel messzebbről</b> hallanak meg a víz alatt, mint egyébként, és ez a különbség csak a 80 m-es termoklin alatt feleződik.
+Konvoj közelében, támadás előtt és mélységi bombázás alatt <b>kapcsold ki</b>! Akkor használd, ha nincs kísérő a közelben, vagy sekély vízben lopakodsz a part mentén, és tudnod kell, mennyi víz van alattad.</div>
+<figure><img src="img/v19_hu_echo.png" style="width:72%"><figcaption>24. ábra – A mélységmérő oldala (<kbd>L</kbd>): bal oldalt a nyílt tenger kb. 180 m-es feneke, aztán 50 m-es pad, végül 100 m; a kék vonal a hajó 30 m-es mélysége. Bekapcsolva: a kísérők meghallhatják!</figcaption></figure>
 <h3>Aknazárak</h3>
 <p>A máltai tengeralattjárók legnagyobb ellensége az akna volt: több U-osztályú hajó tűnt el nyom nélkül, valószínűleg aknára futva, a HMS OLYMPUS pedig 1942-ben
 közvetlenül Málta előtt süllyedt el egy aknától. A játékban négy aknazár van, a teljes térképen (<kbd>TAB</kbd>) <b>sűrű piros pontozás</b> jelöli őket. A karrierben
@@ -427,7 +481,7 @@ a hadjárat során sorra jelennek meg:</p>
 az esélye, hogy aknára futsz, és ez nem a sebességen múlik, hanem a megtett úton. Az akna 30 pontos sérülést okoz egy szakaszon, ami súlyos, de túlélhető.
 A legjobb: kerüld ki az aknazárat, vagy menj át alatta (a 60 m-es mező alatt 60–100 m között). Hazafelé a Málta előtti aknamezők között a söpört csatornán gyere be.</p>
 <figure class="half"><img src="img/v16_hu_mine.png"> <img src="img/v16_hu_minemap.png">
-<figcaption>22. ábra – Balra: a hajó a szicíliai aknazárba ért, az üzenetsor figyelmeztet („AKNAZÁR! AKNÁK 60 M MÉLYSÉGIG”). Jobbra: a teljes térképen (<kbd>TAB</kbd>) az aknazár sűrű piros pontozás, benne a saját hajó fehér jele.</figcaption></figure>
+<figcaption>25. ábra – Balra: a hajó a szicíliai aknazárba ért, az üzenetsor figyelmeztet („AKNAZÁR! AKNÁK 60 M MÉLYSÉGIG”). Jobbra: a teljes térképen (<kbd>TAB</kbd>) az aknazár sűrű piros pontozás, benne a saját hajó fehér jele.</figcaption></figure>
 <h3>Sérülések és a sérülésjelentés (<kbd>D</kbd>)</h3>
 <p>A hajó hat szakaszból áll, és mindegyiknek külön az állapota: <b>100% a hibátlan</b>, 0% a teljesen tönkrement. A találat egy szakaszt ér: a mélységi bomba és a repülőbomba
 bármelyiket, a romboló lövege a tornyot, a zátony az orrot, a nagy mélység és a tengerfenék a nyomásálló testet. Amit egy szakasz már nem bír el, az a nyomásálló testre megy át.
@@ -442,7 +496,7 @@ a kikötőben pedig a hátralévő idő.</p>
 <tr><td>4. Géptér – dízel, villanymotor</td><td>csak fél sebesség</td></tr>
 <tr><td>5. Tat – kormány, hajócsavarok</td><td>fele olyan gyorsan fordul a hajó</td></tr>
 <tr><td>6. Nyomásálló hajótest</td><td>szivárog a víz, lassan nő a ballaszt (fújd ki, vagy emelkedj)</td></tr></table>
-<figure><img src="img/v12_hu_damage.png" style="width:60%"><figcaption>23. ábra – A sérülésjelentés (<kbd>D</kbd>) egy mélységibomba-támadás után. A torony 30%-on van (piros), ezért kiesett a rádió; a tat 40%-on (sárga), lassabban fordulunk. A nyomásálló test a gerinc alatti 6-os szám színe.</figcaption></figure>
+<figure><img src="img/v12_hu_damage.png" style="width:60%"><figcaption>26. ábra – A sérülésjelentés (<kbd>D</kbd>) egy mélységibomba-támadás után. A torony 30%-on van (piros), ezért kiesett a rádió; a tat 40%-on (sárga), lassabban fordulunk. A nyomásálló test a gerinc alatti 6-os szám színe.</figcaption></figure>
 <p><b>Javítás.</b> Tengeren nem lehet javítani, csak a máltai dokkban (16. fejezet). Ott minden sérült szakasz <b>4 percenként 1%-ot</b> javul, egyszerre. Egy 50%-os szakasz
 így kb. 3 óra 20 perc, egy teljesen tönkrement kb. 6 óra 40 perc alatt lesz újra hibátlan. Ez valósághű: a máltai dokkban a javítás valójában napokig tartott, és közben
 a légitámadások is folytak. Ha szorít az idő, dönthetsz úgy, hogy félig javított hajóval futsz ki újra.</p>
@@ -466,7 +520,7 @@ periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó 
 <tr><td><b>Sekély (2 m)</b></td><td>talál, normál sérülés</td><td>talál</td></tr>
 <tr><td><b>Mély (5 m)</b></td><td>a gerinc alatt robban, és <b>kettétöri</b> a hajót: dupla sérülés (egy tanker egyetlen torpedótól elsüllyed)</td><td><b>átmegy alatta</b> (a kísérők merülése kb. 3 m), és fut tovább</td></tr></table>
 <p>Tanács: konvojra mélyre állítva lőj, így a kísérő alatt átmenő torpedó is eltalálhatja a mögötte haladó teherhajót. A rombolóra viszont csak sekélyre állítva lőj.</p>
-<figure><img src="img/v16_hu_tdeep.png" style="width:60%"><figcaption>24. ábra – Mélyre állított torpedó: átfutott a romboló alatt, és a mögötte haladó teherhajót találta el (lángokban, 6000 BRT). A TORP lámpák után az <b>M</b> betű a mély beállítást mutatja; a romboló már mélységi bombákkal válaszol.</figcaption></figure>
+<figure><img src="img/v16_hu_tdeep.png" style="width:60%"><figcaption>27. ábra – Mélyre állított torpedó: átfutott a romboló alatt, és a mögötte haladó teherhajót találta el (lángokban, 6000 BRT). A TORP lámpák után az <b>M</b> betű a mély beállítást mutatja; a romboló már mélységi bombákkal válaszol.</figcaption></figure>
 <h3>Fedélzeti löveg</h3>
 <p>Az U-osztályú hajók 12 fontos (76 mm-es) fedélzeti löveget hordtak. A <kbd>G</kbd> billentyű egy lövést ad le a felszínen arra a hajóra,
 amely a nézési irányban látszik, legfeljebb 5,5 km-re. 120 lövés van a fedélzeten. Kis hajókat és sérült, lemaradt teherhajókat érdemes ágyúval elintézni, a torpedó drága.</p>
@@ -485,7 +539,7 @@ kizárólag U-osztályú hajókból állt. A <b>HMS UNDERTOW</b> (undertow = mé
 <tr><td>Torpedók</td><td>4 orrcső (533 mm), 8 Mk VIII torpedó</td><td>4 cső + 4 tartalék, 45 csomó, 4,5 km</td></tr>
 <tr><td>Löveg</td><td>12 fontos (76 mm) fedélzeti löveg</td><td>120 lövés, 5,5 km</td></tr>
 <tr><td>Géppuska</td><td>Lewis (.303)</td><td>repülők ellen</td></tr>
-<tr><td>Merülési mélység</td><td>tervezett tesztmélység kb. 60 m</td><td>100 m alatt sérül, 250 m-en a fenék</td></tr>
+<tr><td>Merülési mélység</td><td>tervezett tesztmélység kb. 60 m</td><td>100 m alatt sérül, 150 m-en összeroppan</td></tr>
 <tr><td>Hatótáv a felszínen</td><td>kb. 3800 tengeri mérföld 10 csomóval</td><td>ugyanez (kb. 11 nap teljes sebességgel)</td></tr>
 <tr><td>Hatótáv víz alatt</td><td>kb. 23 mérföld 8–9 csomóval, 120 mérföld 2 csomóval</td><td>akku: 2,5 óra teljes, 60 óra lassú menetben</td></tr>
 <tr><td>Legénység</td><td>kb. 31 fő</td><td>–</td></tr></table>
@@ -493,9 +547,9 @@ kizárólag U-osztályú hajókból állt. A <b>HMS UNDERTOW</b> (undertow = mé
 kis célfelület. A gyengéi: kevés torpedó, lassú víz alatt (egy konvojt víz alatt nem lehet utolérni), kicsi akku.</p>
 
 <figure class="ship"><img src="img/ships/uclass.svg" style="width:62%">
-<figcaption>25. ábra – <b>U-osztályú tengeralattjáró (HMS UNDERTOW és társai)</b>: oldalnézet. Középen a torony a két periszkóppal, előtte a 12 fontos löveg. A vízvonal alatti rész halványan látszik.</figcaption></figure>
+<figcaption>28. ábra – <b>U-osztályú tengeralattjáró (HMS UNDERTOW és társai)</b>: oldalnézet. Középen a torony a két periszkóppal, előtte a 12 fontos löveg. A vízvonal alatti rész halványan látszik.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allysub.png">
-<figcaption>26. ábra – <b>U-osztályú tengeralattjáró a játékban</b>: egy társhajó a felszínen, 600 m-ről, X4 periszkópnagyítással.</figcaption></figure>
+<figcaption>29. ábra – <b>U-osztályú tengeralattjáró a játékban</b>: egy társhajó a felszínen, 600 m-ről, X4 periszkópnagyítással.</figcaption></figure>
 
 <h2>12. Brit egységek: a társaink</h2>
 <p>A flottás küldetésekben (lásd a 14. fejezetet) nem egyedül vagy a tengeren. A társak a térképen és a hidrofonon is látszanak, a nevük pedig korszakonként változik,
@@ -510,17 +564,17 @@ ahogy a valóságban is jöttek-mentek a hajók.</p>
 <tr><td>L- és J-osztályú romboló (LIVELY, JERVIS)</td><td>1700–1900 t, 36 csomó, 6–8 db 4,7 hüvelykes (120 mm) löveg, torpedók.</td><td>Löveg hatótáv 6 km. Ha túl sok találatot kap, elsüllyed.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/arethusa.svg" style="width:100%">
-<figcaption>27. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE)</b>: két kémény, elöl és hátul két-két ikerlövegtorony.</figcaption></figure>
+<figcaption>30. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE)</b>: két kémény, elöl és hátul két-két ikerlövegtorony.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/cruiser.png">
-<figcaption>28. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1940–42-ben ez a K-erő cirkálója.</figcaption></figure>
+<figcaption>31. ábra – <b>Arethusa-osztályú könnyűcirkáló (AURORA, PENELOPE) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1940–42-ben ez a K-erő cirkálója.</figcaption></figure>
 <figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
-<figcaption>29. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA)</b>: egyenes kémények, elöl három, hátul két lövegtorony.</figcaption></figure>
+<figcaption>32. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA)</b>: egyenes kémények, elöl három, hátul két lövegtorony.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/dido.png">
-<figcaption>30. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1943-tól (a 20. küldetéstől) ez a K-erő cirkálója.</figcaption></figure>
+<figcaption>33. ábra – <b>Dido-osztályú könnyűcirkáló (CLEOPATRA) a játékban</b>, 3,3 km-ről, X4 nagyítással. 1943-tól (a 20. küldetéstől) ez a K-erő cirkálója.</figcaption></figure>
 <figure class="ship"><img src="img/ships/ldd.svg" style="width:70%">
-<figcaption>31. ábra – <b>L-osztályú romboló (LIVELY, LANCE)</b>: egy ferde kémény, három ikerlövegtorony, középen a torpedócsövek. A J-osztály (JERVIS) hasonló.</figcaption></figure>
+<figcaption>34. ábra – <b>L-osztályú romboló (LIVELY, LANCE)</b>: egy ferde kémény, három ikerlövegtorony, középen a torpedócsövek. A J-osztály (JERVIS) hasonló.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allydd.png">
-<figcaption>32. ábra – <b>L-osztályú romboló (LIVELY) a játékban</b>, 2 km-ről, X4 nagyítással. 1943-tól ugyanígy látszik a JERVIS is.</figcaption></figure>
+<figcaption>35. ábra – <b>L-osztályú romboló (LIVELY) a játékban</b>, 2 km-ről, X4 nagyítással. 1943-tól ugyanígy látszik a JERVIS is.</figcaption></figure>
 <p>A társak nevei: 1940–41-ben UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942-ben UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44-ben UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
 <h2 class="brk">13. Az ellenség: olasz és német hajók</h2>
@@ -535,21 +589,21 @@ a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új j
 <tr><td><b>Repülőgépek</b></td><td>Cant Z.506 hidroplánok, Ju 88 és más bombázók Szicíliából és Szardíniából.</td><td>Nappal járőröznek, a felszínen vagy sekélyen bombáznak.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
-<figcaption>33. ábra – <b>Olasz teherhajó</b> (kb. 5000 BRT): középen a felépítmény és a kémény, elöl-hátul raktárnyílások, árbocok rakodódaruval.</figcaption></figure>
+<figcaption>36. ábra – <b>Olasz teherhajó</b> (kb. 5000 BRT): középen a felépítmény és a kémény, elöl-hátul raktárnyílások, árbocok rakodódaruval.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/freighter.png">
-<figcaption>34. ábra – <b>Olasz teherhajó a játékban</b>, 1,9 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>37. ábra – <b>Olasz teherhajó a játékban</b>, 1,9 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/tanker.svg" style="width:95%">
-<figcaption>35. ábra – <b>Tartályhajó</b>: hátul a gépház a kéménnyel, középen a parancsnoki híd, köztük a hosszú, alacsony tankfedélzet.</figcaption></figure>
+<figcaption>38. ábra – <b>Tartályhajó</b>: hátul a gépház a kéménnyel, középen a parancsnoki híd, köztük a hosszú, alacsony tankfedélzet.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/tanker.png">
-<figcaption>36. ábra – <b>Tartályhajó a játékban</b>, 2,3 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>39. ábra – <b>Tartályhajó a játékban</b>, 2,3 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/soldati.svg" style="width:68%">
-<figcaption>37. ábra – <b>Soldati-osztályú olasz romboló</b>: egy kémény, elöl és hátul két-két ikerlövegtorony, két torpedócső-csoport.</figcaption></figure>
+<figcaption>40. ábra – <b>Soldati-osztályú olasz romboló</b>: egy kémény, elöl és hátul két-két ikerlövegtorony, két torpedócső-csoport.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/destroyer.png">
-<figcaption>38. ábra – <b>Soldati-osztályú olasz romboló a játékban</b>, 2 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>41. ábra – <b>Soldati-osztályú olasz romboló a játékban</b>, 2 km-ről, X4 nagyítással.</figcaption></figure>
 <figure class="ship"><img src="img/ships/spica.svg" style="width:52%">
-<figcaption>39. ábra – <b>Spica-osztályú torpedónaszád</b>: kicsi és alacsony, egy kémény, három 100 mm-es löveg. A konvojok leggyakoribb kísérője.</figcaption></figure>
+<figcaption>42. ábra – <b>Spica-osztályú torpedónaszád</b>: kicsi és alacsony, egy kémény, három 100 mm-es löveg. A konvojok leggyakoribb kísérője.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/torpboat.png">
-<figcaption>40. ábra – <b>Spica-osztályú torpedónaszád a játékban</b>, 1,6 km-ről, X4 nagyítással.</figcaption></figure>
+<figcaption>43. ábra – <b>Spica-osztályú torpedónaszád a játékban</b>, 1,6 km-ről, X4 nagyítással.</figcaption></figure>
 <h3>A kórházhajó</h3>
 <p>A konvojok mellett néha egy <b>olasz kórházhajó</b> is átkel a körzeten (karrierben a 3. küldetéstől, a gyakorlás kivételével minden módban). A Regia Marina
 egykori utasszállítókat (például az ARNO, a PO, a CALIFORNIA, a GRADISCA) alakított át: ezek sebesülteket hoztak haza Észak-Afrikából. A genfi egyezmény
@@ -560,13 +614,13 @@ A periszkópkép soronként csak 4 színt tud, ezért a játék a keresztek sora
 A térképen más színe van, mint minden más hajónak: a teljes térképen fehér négyzet piros kereszttel, a kabin térképasztalán piros kereszt.
 Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság</b> következik: az őrjárat nem számít, újra kell kezdeni.</p>
 <figure class="ship"><img src="img/ships/hospital.svg" style="width:85%">
-<figcaption>41. ábra – <b>Olasz kórházhajó</b> (egykori utasszállító, kb. 8000 BRT): fehér hajótest zöld sávval, vörös keresztek az oldalon és a kéményen, mentőcsónakok sora.</figcaption></figure>
+<figcaption>44. ábra – <b>Olasz kórházhajó</b> (egykori utasszállító, kb. 8000 BRT): fehér hajótest zöld sávval, vörös keresztek az oldalon és a kéményen, mentőcsónakok sora.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_hu.png">
-<figcaption>42. ábra – <b>Olasz kórházhajó a játékban</b> nappal, 3 km-ről, X4 nagyítással: fehér hajótest, vörös keresztek.</figcaption></figure>
+<figcaption>45. ábra – <b>Olasz kórházhajó a játékban</b> nappal, 3 km-ről, X4 nagyítással: fehér hajótest, vörös keresztek.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_night_hu.png">
-<figcaption>43. ábra – <b>Ugyanez éjjel</b>: a kórházhajó teljes kivilágítással halad, míg a többi hajó elsötétít.</figcaption></figure>
-<figure><img src="img/v17_hu_hospmap.png" style="width:72%"><figcaption>44. ábra – A teljes térképen a fehér négyzet piros kereszttel a kórházhajó.</figcaption></figure>
-<figure><img src="img/v17_hu_court.png" style="width:60%"><figcaption>45. ábra – Hadbíróság: kórházhajót süllyesztettél el, az őrjáratot újra kell kezdeni.</figcaption></figure>
+<figcaption>46. ábra – <b>Ugyanez éjjel</b>: a kórházhajó teljes kivilágítással halad, míg a többi hajó elsötétít.</figcaption></figure>
+<figure><img src="img/v17_hu_hospmap.png" style="width:72%"><figcaption>47. ábra – A teljes térképen a fehér négyzet piros kereszttel a kórházhajó.</figcaption></figure>
+<figure><img src="img/v17_hu_court.png" style="width:60%"><figcaption>48. ábra – Hadbíróság: kórházhajót süllyesztettél el, az őrjáratot újra kell kezdeni.</figcaption></figure>
 <h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
@@ -594,7 +648,7 @@ A romboló el is tud gázolni, ha a felszínen vagy periszkópmélységben marad
 „VELÜNK: 3 TENGERALATTJÁRÓ + K-ERŐ”. A flotta típusú feladatnál a <b>közösen</b> elsüllyesztett tonna számít. A társak által elsüllyesztett hajók
 nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb viszik.</p>
 <figure class="half"><img src="img/v6_hu_orders.png"> <img src="img/v6_hu_radio.png">
-<figcaption>46. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
+<figcaption>49. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
 <h3>A rádió</h3>
 <p>Rádióüzenetet csak <b>14 m-nél sekélyebben</b> (periszkópmélységben vagy a felszínen) lehet küldeni és venni. A mélyben érkezett üzenet megvár, és akkor jelenik meg, amikor feljössz.</p>
 <table><tr><th style="width:16%">Billentyű</th><th>Mit csinál</th></tr>
@@ -611,7 +665,7 @@ nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb vi
 <li>„URGE NEM JELENTKEZIK...” – a társat elsüllyesztették a kísérők. „SZÖVETSÉGES HAJÓ ELSÜLLYEDT!” – elvesztettünk egy egységet.</li>
 <li>„SÉRÜLTEN HAZATÉRÜNK” – a cirkáló túl sok találatot kapott, kiválik a harcból.</li>
 </ul>
-<figure><img src="img/v6_hu_map.png"><figcaption>47. ábra – A teljes térképen a szövetséges egységek homokszínű gyűrűk (a társak az őrvonalon). A saját hajó fehér folt, irányvonallal.</figcaption></figure>
+<figure><img src="img/v6_hu_map.png"><figcaption>50. ábra – A teljes térképen a szövetséges egységek homokszínű gyűrűk (a társak az őrvonalon). A saját hajó fehér folt, irányvonallal.</figcaption></figure>
 <h3>Együttműködés</h3>
 <ul>
 <li>A társak csak 8 km-ről látják a konvojt. Ha te találod meg előbb, jelentsd azonnal (<kbd>1</kbd>), különben a K-erő a kikötőben marad.</li>
@@ -686,9 +740,9 @@ Egy küldetés így a játékbeli 10–20 órát is 15–60 perc alatt lejátszh
 </ul>
 <p>Az <b>éjszakai küldetéseket</b> az eligazítás az indulási idő mellett jelzi („INDULÁS: 22:00 – ÉJSZAKA”). Ilyen a karrier 5., 7., 8., 10., 16., 19., 20., 23., 25., 27., 28., 29. és 30. küldetése, és a hosszú küldetésekben a nappalból is éjszaka lesz. Éjjel nincsenek repülőgépek, a konvojt a felszínen is meg lehet közelíteni, de vigyázz a világítólövedékekre.</p>
 <figure class="half"><img src="img/v8_hu_nmalta.png"> <img src="img/v8_hu_nconv.png">
-<figcaption>48. ábra – Éjjel Málta partja X4 nagyítással: a parton pislákoló városfények, jobbra lent a Fort St Elmo világítótornyának villanása. Mellette éjszakai konvoj: égő tanker, egy teherhajó és balra a romboló torkolattüze.</figcaption></figure>
+<figcaption>51. ábra – Éjjel Málta partja X4 nagyítással: a parton pislákoló városfények, jobbra lent a Fort St Elmo világítótornyának villanása. Mellette éjszakai konvoj: égő tanker, egy teherhajó és balra a romboló torkolattüze.</figcaption></figure>
 <figure class="half"><img src="img/v8_hu_nflare.png"> <img src="img/v8_hu_dfire.png">
-<figcaption>49. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
+<figcaption>52. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
 
 <h3>Időjárás: hullámzás és köd</h3>
 <p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles őrjárata mindig sima tengeren indul). Az üzenetsor az első percben kiírja
@@ -702,7 +756,7 @@ A rombolók ASDIC-ja rosszabbul hall (háromnegyed távolság). Sekélyre állí
 a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
 <tr><td>Köd</td><td>kb. 10% (csak nyugodt időben)</td><td>a látótávolság legfeljebb 2,5 km, nappal is: a konvojt nehéz megtalálni (hallgass a hidrofonra!), de téged is nehezebb észrevenni, és repülők sincsenek.</td></tr></table>
 <figure class="half"><img src="img/v13_hu_fog.png"> <img src="img/v13_hu_gale.png">
-<figcaption>50. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámok 11 m-ről 6 m-re dobták fel a hajót.</figcaption></figure>
+<figcaption>53. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámok 11 m-ről 6 m-re dobták fel a hajót.</figcaption></figure>
 <p><b>A vihar hangja.</b> Erős hullámzásnál és viharban 20 m-nél sekélyebben hallod a tengert: a hajón átcsapó hullámok zúgását, viharban gyakrabban.
 A felszínen viharban a szél is süvít a torony korlátjain és a periszkópállványon. 20 m alatt csend van.</p>
 <p>Tanács: viharban menj 25 m alá, ott már nem érzed a hullámzást, és a rombolók is nehezen találnak meg. Ködben nappal is támadhatsz a felszínről, mint éjszaka.</p>
@@ -712,10 +766,12 @@ A felszínen viharban a szél is süvít a torony korlátjain és a periszkópá
 Hogy mennyi a felhő, az a küldetéstől és az időjárástól függ: sima tengeren néha teljesen tiszta az ég, erős hullámzásnál több a felhő, viharban borult, sötétszürke az ég.
 Nappal a <b>nap</b> is látszik: reggel keletről kel, délben délen jár a legmagasabban, este nyugaton nyugszik (hajnalban és alkonyatkor aranyszínű, a felhők is).
 Éjszaka, felhőtlen égen a <b>hold</b> és a <b>csillagok</b> látszanak. A hold 18 órakor kel keleten és reggel 6-kor nyugszik nyugaton; a fázisa (sarló, fél, domború, telihold) küldetésenként változik.
-Ködben nincs se felhő, se égitest.</p>
+Ködben nincs se felhő, se égitest.
+A felhők a binokulárban és a periszkóp X4-es nagyításában is látszanak, négyszer akkorának.</p>
 <p>Az égbolt rajzolása egy kicsit lassítja a játékot (periszkópnál kb. 3%, a hídon kb. 7%), ezért a főmenü <b>ÉGBOLT RAJZA</b> pontjával kikapcsolható.</p>
 <figure><img src="img/v18_hu_sky_day.png" style="width:100%"><img src="img/v18_hu_sky_dusk.png" style="width:100%"><img src="img/v18_hu_sky_night.png" style="width:100%">
-<figcaption>51. ábra – Az égbolt: délután a nap és gomolyfelhők (fent), naplemente nyugaton, aranyszínű nappal és felhővel (középen), éjjel a domború hold és a csillagok (lent).</figcaption></figure>
+<figcaption>54. ábra – Az égbolt: délután a nap és gomolyfelhők (fent), naplemente nyugaton, aranyszínű nappal és felhővel (középen), éjjel a domború hold és a csillagok (lent).</figcaption></figure>
+<figure><img src="img/v19_hu_bino.png" style="width:60%"><figcaption>55. ábra – Gomolyfelhő a binokulárban.</figcaption></figure>
 
 <h2>18. Taktikai tanácsok</h2>
 <ul>

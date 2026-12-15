@@ -1,0 +1,262 @@
+; =====================================================================
+;  save slots (code3): THEDEEP1.SAV .. THEDEEP5.SAV.  slot_pick shows the
+;  slots with mode, mission, day and time (read from the head of each
+;  file) and returns the chosen digit; game.asm (F1/F2 via yc_slot_pick)
+;  and menu.asm (LOAD) put it into the file name (SAVE_SLOT) and save/load.
+; =====================================================================
+NSLOT    equ 5
+SLOT_HDR equ clk_day+1-save_magic
+
+; A = 0 save, 1 load -> A = '1'..'5', or 0 (ESC).  The page stays open:
+; the caller closes it (scr_close).
+slot_pick:
+        ld (sl_mode),a
+        xor a
+        call scr_open
+        MAPSEG SEG_PN
+        ld de,y_tsave
+        ld a,(sl_mode)
+        or a
+        jr z,.t
+        ld de,y_tload
+.t:     ld b,1
+        ld a,2
+        call scr_ctext
+        ld de,y_foot
+        ld b,23
+        ld a,1
+        call scr_ctext
+        ld a,(sl_mode)
+        or a
+        jr nz,.rd0
+        ld de,y_over
+        ld b,21
+        ld a,3
+        call scr_ctext
+        ; the head of every slot file -> sl_info (mode 0xFF = empty)
+.rd0:   ld b,0
+.rd:    push bc
+        ld a,b
+        add a,'1'
+        ld (SAVE_SLOT),a
+        ld hl,sl_hdr
+        ld de,save_name
+        ld bc,SLOT_HDR
+        call file_read
+        pop bc
+        push bc
+        push af
+        ld a,b
+        call sl_ptr
+        ld (hl),0xFF
+        pop af
+        jr nz,.nx
+        push hl
+        ld hl,sl_hdr
+        ld de,save_magic
+        ld b,4
+.cm:    ld a,(de)
+        cp (hl)
+        jr nz,.bad
+        inc hl
+        inc de
+        djnz .cm
+        pop hl
+        ld a,(sl_hdr+game_mode-save_magic)
+        ld (hl),a
+        inc hl
+        ld a,(sl_hdr+mis_no-save_magic)
+        ld (hl),a
+        inc hl
+        ld a,(sl_hdr+clk_day-save_magic)
+        ld (hl),a
+        inc hl
+        ld a,(sl_hdr+clk_hour-save_magic)
+        ld (hl),a
+        inc hl
+        ld a,(sl_hdr+clk_min-save_magic)
+        ld (hl),a
+        jr .nx
+.bad:   pop hl
+.nx:    pop bc
+        inc b
+        ld a,b
+        cp NSLOT
+        jr c,.rd
+        ; load: start on the last slot used if it holds a game
+.draw:  ld b,0
+.dl:    push bc
+        ld a,b
+        add a,a
+        add a,b
+        add a,4
+        ld (sl_row),a
+        ld a,(sl_sel)
+        cp b
+        ld a,1
+        ld c,' '
+        jr nz,.c
+        ld a,(y_mark)
+        ld c,a
+        ld a,2
+.c:     ld (sl_col),a
+        ld a,c
+        ld (sl_lbl),a
+        ld a,b
+        add a,'1'
+        ld (sl_lbl+1),a
+        ld de,sl_lbl
+        ld a,(sl_row)
+        ld b,a
+        ld c,4
+        ld a,(sl_col)
+        call scr_text
+        pop bc
+        push bc
+        ld a,b
+        call sl_ptr
+        ld (sl_ip),hl
+        ld a,(hl)
+        cp 0xFF
+        jr nz,.full
+        ld de,y_empty
+        ld a,(sl_row)
+        ld b,a
+        ld c,8
+        ld a,(sl_col)
+        call scr_text
+        jp .dn
+.full:  add a,a
+        and 7
+        ld e,a
+        ld d,0
+        ld hl,sl_modes
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,(sl_row)
+        ld b,a
+        ld c,8
+        ld a,(sl_col)
+        call scr_text
+        ld a,(sl_row)
+        inc a
+        ld b,a
+        ld c,8
+        call at_panel
+        ld hl,(sl_ip)
+        ld a,(hl)
+        cp GM_CAREER
+        jr nz,.nm
+        ld de,y_mis
+        call pstr
+        ld hl,(sl_ip)
+        inc hl
+        ld a,(hl)
+        inc a
+        ld l,a
+        ld h,0
+        ld b,3
+        call pnum
+        ld de,y_sp2
+        call pstr
+.nm:    ld de,y_day
+        call pstr
+        ld hl,(sl_ip)
+        inc hl
+        inc hl
+        ld a,(hl)
+        inc a
+        ld l,a
+        ld h,0
+        ld b,3
+        call pnum
+        ld de,y_sp2
+        call pstr
+        ld hl,(sl_ip)
+        inc hl
+        inc hl
+        inc hl
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum0
+        ld de,y_colon
+        call pstr
+        ld hl,(sl_ip)
+        ld de,4
+        add hl,de
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum0
+.dn:    pop bc
+        inc b
+        ld a,b
+        cp NSLOT
+        jp c,.dl
+        ; keys
+.lp:    call wait_frame
+        call kbd_edges
+        call music_tick
+        KEYHIT K_ESC
+        jr nz,.esc
+        ld a,(sl_sel)
+        ld c,a
+        KEYHIT K_UP
+        jr z,.nu
+        ld a,c
+        or a
+        jr z,.lp
+        dec a
+        jr .mv
+.nu:    KEYHIT K_DOWN
+        jr z,.nd
+        ld a,c
+        cp NSLOT-1
+        jr nc,.lp
+        inc a
+.mv:    ld (sl_sel),a
+        call xc_beep
+        jp .draw
+.nd:    KEYHIT K_ENTER
+        jr nz,.ok
+        KEYHIT K_SPACE
+        jr z,.lp
+.ok:    ld a,(sl_mode)
+        or a
+        jr z,.go
+        ld a,(sl_sel)           ; nothing to load from an empty slot
+        call sl_ptr
+        ld a,(hl)
+        cp 0xFF
+        jr z,.lp
+.go:    call xc_beep
+        ld a,(sl_sel)
+        add a,'1'
+        ret
+.esc:   xor a
+        ret
+
+; A = slot -> HL = its sl_info entry (5 bytes)
+sl_ptr: ld l,a
+        add a,a
+        add a,a
+        add a,l
+        ld l,a
+        ld h,0
+        ld de,sl_info
+        add hl,de
+        ret
+
+sl_modes:   dw s_mtut, s_mfree, s_mrand, s_mcar
+sl_mode:    db 0
+sl_sel:     db 0
+sl_row:     db 0
+sl_col:     db 0
+sl_ip:      dw 0
+sl_lbl:     db ' ','1',0
+sl_info:    ds 5*NSLOT          ; mode, mission, day, hour, minute
+sl_hdr      equ dat_buf         ; page 0/1: EXOS maps its own segment into page 2
+            ASSERT SLOT_HDR <= DAT_BUFSZ

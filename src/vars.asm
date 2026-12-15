@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDP8"
+save_magic: db "TDP9"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -190,6 +190,22 @@ cs_ft:      db 0            ; forced tankers left while spawning
 tut_step:   db 0
 tut_t:      db 0
 tut_flag:   db 0
+tut_val:    db 0
+tut_buf:    ds 48
+; seabed and echo sounder (land.asm floor_tick, mtick.asm echo_tick, keys.asm echo_show)
+floor_d:    db 250          ; seabed under the boat (m)
+fl_cell:    dw 0xFFFF       ; cell of the last floor_d (cx, cy)
+fl_r:       db 0
+fl_rp:      db 0            ; ring of the last result (FLOOR_R+1 = open sea)
+fl_dx:      db 0
+fl_dy:      db 0
+echo_on:    db 0            ; sounder pinging: escorts hear it
+echo_t:     db 0            ; clk_sec of the last sample
+echo_cnt:   db 0            ; samples since the last keel message
+echo_pos:   db 0            ; next slot in echo_buf
+echo_n:     db 0            ; samples recorded (up to ECHO_N)
+ECHO_N      equ 128
+echo_buf:   ds 2*ECHO_N     ; seabed, own depth (m)
 ext_view:   db 0
 bino:       db 0
 gun_ammo:   db 0
@@ -229,11 +245,12 @@ str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ
 
 ; redefinable keys (menu: KEYS).  key_bind must follow key_def at KB_OFS.
-N_ACT       equ 30
+N_ACT       equ 31
 KB_OFS      equ N_ACT+2
 key_def:    db K_Q, K_A, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_W, K_S, K_E, K_C
             db K_SPACE, K_F, K_G, K_J, K_P, K_Z, K_X, K_R, K_N, K_B
             db K_V, K_TAB, K_M, K_T, K_H, K_K, K_D, K_1, K_2, K_3
+            db K_L
 key_magic:  dw 0
 key_bind:   ds N_ACT
             ASSERT key_bind == key_def+KB_OFS

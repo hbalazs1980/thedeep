@@ -25,7 +25,7 @@ wait 40
 down 46
 wait 14
 up 46
-wait 80
+wait 180
 down 3B
 wait 14
 up 3B

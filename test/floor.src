@@ -1,0 +1,81 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+pokes tut_step 20
+w16 sub_x 16000
+w16 sub_y 16000
+wait 120
+peeks floor_d 1
+w16 sub_x 8000
+w16 sub_y 6000
+wait 120
+peeks floor_d 1
+w16 sub_x 25000
+w16 sub_y 21000
+wait 120
+peeks floor_d 1
+w16 sub_x 6500
+w16 sub_y 26000
+wait 120
+peeks floor_d 1
+w16 sub_x 28000
+w16 sub_y 26000
+wait 120
+peeks floor_d 1
+w16 sub_x 20000
+w16 sub_y 3000
+wait 120
+peeks floor_d 1
+w16 sub_x 31000
+w16 sub_y 31000
+wait 120
+peeks floor_d 1
+w16 sub_x 15595
+w16 sub_y 8547
+wait 120
+peeks floor_d 1
+w16 sub_x 24245
+w16 sub_y 31067
+wait 120
+peeks floor_d 1
+w16 sub_x 30751
+w16 sub_y 16997
+wait 120
+peeks floor_d 1
+w16 sub_x 15357
+w16 sub_y 12566
+wait 120
+peeks floor_d 1
+w16 sub_x 30819
+w16 sub_y 31218
+wait 120
+peeks floor_d 1
+w16 sub_x 26026
+w16 sub_y 9870
+wait 120
+peeks floor_d 1
+w16 sub_x 15199
+w16 sub_y 9936
+wait 120
+peeks floor_d 1

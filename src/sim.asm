@@ -560,6 +560,8 @@ sub_tick:
         rr l
         add hl,de
         ld (sub_vz),hl
+        call floor_tick         ; seabed under the boat (land.asm)
+        ld hl,(sub_vz)
         ; depth += vz  (depth unsigned 8.8, vz signed)
         ld de,(sub_depth)
         bit 7,h
@@ -582,22 +584,29 @@ sub_tick:
         call post_msg
         pop hl
         jr .dset
-.dpos:  ld a,h
-        cp 250
+.dpos:  ld a,(floor_d)
+        ld c,a
+        ld a,h
+        cp c
         jr c,.dset
-        ; seabed
+        ; seabed: hard if sinking >= 1 m/s or run into a rising bottom
+        sub c
+        cp 2
+        jr nc,.hard
         ld a,(sub_vz+1)
         or a
         jr z,.soft
+.hard:  push bc
         ld a,5
         ld c,5
         call add_damage_z
         ld de,m_seabed
         ld a,2
         call post_msg
+        pop bc
 .soft:  ld hl,0
         ld (sub_vz),hl
-        ld hl,250*256
+        ld h,c
 .dset:  ld (sub_depth),hl
         ; --- resources ---
         call resources
@@ -791,6 +800,7 @@ bat_frac16:
         ld d,0
         ret
 
+CRUSH_D equ 150                 ; collapse depth (m), about 2.5x the test depth
 crush_check:
         ; leak: pressure hull below 50% -> slowly floods
         ld a,(sec_cond+5)
@@ -807,6 +817,11 @@ crush_check:
 .nl:    ld a,(sub_depth+1)
         cp 100                  ; U class: test depth 60 m, hull fails from ~100 m
         ret c
+        cp CRUSH_D              ; collapse depth: the hull implodes at once
+        jr nc,.lost
+        ld a,(sec_cond+5)       ; pressure hull gone below 100 m: lost as well
+        or a
+        jr z,.lost
         ld a,ALARM_T
         ld (alarm_t),a
         ld a,(clk_sec)
@@ -835,6 +850,9 @@ crush_check:
         ld de,m_crush
         ld a,2
         jp post_msg
+.lost:  ld a,1
+        ld (game_over),a
+        ret
 
 tubes_tick:
         ld a,(sec_cond)         ; bow below 50%: reload at half speed

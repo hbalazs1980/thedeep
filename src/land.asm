@@ -1819,19 +1819,8 @@ sky_obj:
         ld de,320
         sbc hl,de
         ret nc
-.on:    ld a,(zoom)
-        or a
-        ld a,c
-        jr z,.y
-        ld a,HORIZON            ; X4: y = HORIZON - 4*(HORIZON - y)
-        sub c
-        add a,a
-        add a,a
-        ld c,a
-        ld a,HORIZON
-        sub c
-        ret c
-.y:     ld (cld_y),a
+.on:    ld a,c                  ; X4 too: the base stays where it is (the sky band
+.y:     ld (cld_y),a            ; is rows 20..55); the shape is drawn 4x wide and tall
         ld hl,sky_lo            ; all rows above the wiped band: nothing to do
         cp (hl)
         ret c
@@ -2006,3 +1995,201 @@ sky_st:     ds SKY_KEY
             ds SKY_KEY
             db 255,0
         INCLUDE "gen/clouds.inc"
+
+; ---------------------------------------------------------------------
+; seabed under the boat -> floor_d (m).  Mirrors tools/land.py seabed():
+; 20 m per cell of distance to the nearest land (rings out to FLOOR_R),
+; open sea 176..191 m, banks (bank_tab) cap it, or 0x80|d sets a minimum.  Only when the cell changes.
+FLOOR_R equ 8
+floor_tick:
+        ld a,(sub_x+1)
+        srl a
+        ld b,a                  ; cx
+        ld a,(sub_y+1)
+        srl a
+        ld c,a                  ; cy
+        ld hl,(fl_cell)
+        ld a,l
+        cp b
+        jr nz,.new
+        ld a,h
+        cp c
+        ret z
+.new:   ld a,l                  ; moved one cell: the distance to land changed by
+        sub b                   ; at most 1, so start at the last ring - 1
+        call .near
+        jr nz,.all
+        ld a,h
+        sub c
+        call .near
+        jr nz,.all
+        ld a,(fl_rp)
+        or a
+        jr z,.st
+        dec a
+        jr .st
+.all:   xor a                   ; jumped (start, load): search from the boat out
+.st:    ld l,b
+        ld h,c
+        ld (fl_cell),hl
+.ring:  ld (fl_r),a
+        neg
+        ld (fl_dy),a
+.row:   ld a,(fl_dy)
+        ld b,a
+        ld a,(fl_r)
+        cp b
+        jr z,.full
+        neg
+        cp b
+        jr z,.full
+        call .test              ; dx = -r
+        jr nz,.hit
+        ld a,(fl_r)
+        call .test              ; dx = +r
+        jr nz,.hit
+        jr .nrow
+.full:  ld a,(fl_r)
+        neg
+.fl:    ld (fl_dx),a
+        call .test
+        jr nz,.hit
+        ld a,(fl_dx)
+        ld b,a
+        ld a,(fl_r)
+        cp b
+        jr z,.nrow
+        ld a,b
+        inc a
+        jr .fl
+.nrow:  ld a,(fl_dy)
+        ld b,a
+        ld a,(fl_r)
+        cp b
+        jr z,.nring
+        ld a,b
+        inc a
+        ld (fl_dy),a
+        jr .row
+.nring: ld a,(fl_r)
+        inc a
+        cp FLOOR_R+1
+        jr c,.ring
+        ld (fl_rp),a
+        call .hash              ; open sea
+        and 15
+        add a,176
+        jr .bank
+.hit:   ld a,(fl_r)
+        ld (fl_rp),a
+        or a
+        ld a,6
+        jr z,.bank
+        ld a,(fl_r)
+        add a,a
+        add a,a
+        ld b,a
+        add a,a
+        add a,a
+        add a,b                 ; r * 20
+        sub 8
+        ld b,a
+        call .hash
+        and 7
+        add a,b
+.bank:  ld (floor_d),a
+        ld hl,bank_tab
+        ld b,BANK_N
+.bk:    ld de,(fl_cell)         ; e = cx, d = cy
+        ld a,e
+        cp (hl)
+        jr c,.bn
+        inc hl
+        ld a,d
+        cp (hl)
+        dec hl
+        jr c,.bn
+        inc hl
+        inc hl
+        ld a,(hl)
+        cp e
+        dec hl
+        dec hl
+        jr c,.bn
+        inc hl
+        inc hl
+        inc hl
+        ld a,(hl)
+        cp d
+        dec hl
+        dec hl
+        dec hl
+        jr c,.bn
+        push hl
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        ld c,(hl)               ; bank depth
+        pop hl
+        ld a,(floor_d)
+        bit 7,c
+        jr z,.cap
+        res 7,c                 ; 0x80 | minimum: a deep basin
+        cp c
+        jr nc,.bn
+        jr .set
+.cap:   cp c
+        jr c,.bn
+        jr z,.bn
+.set:   push hl
+        call .hash
+        pop hl
+        and 7
+        add a,c
+        ld (floor_d),a
+.bn:    ld de,5
+        add hl,de
+        djnz .bk
+        ret
+; A = old - new cell coordinate -> Z if -1..1
+.near:  inc a
+        cp 3
+        jr c,.nz
+        or 1
+        ret
+.nz:    xor a
+        ret
+; A = dx -> NZ if land at (cx + dx, cy + dy); off the map = sea
+.test:  ld hl,(fl_cell)
+        add a,l
+        add a,a
+        inc a
+        ld l,a
+        ld a,(fl_dy)
+        add a,h
+        add a,a
+        inc a
+        ld d,a
+        ld e,0
+        ld h,l
+        ld l,e
+        call land_at
+        or a
+        ret
+; A = (cx*7 xor cy*13) and 255
+.hash:  ld hl,(fl_cell)
+        ld a,l
+        add a,a
+        add a,a
+        add a,a
+        sub l
+        ld e,a
+        ld a,h
+        add a,a
+        add a,h
+        add a,a
+        add a,a
+        add a,h                 ; cy * 13
+        xor e
+        ret

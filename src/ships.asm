@@ -1158,7 +1158,12 @@ detect_range0:
         jr nz,.nh
         ld de,700
         add hl,de
-.nh:    call wx_sonar
+.nh:    ld a,(echo_on)
+        or a
+        jr z,.ne
+        ld de,ECHO_HEAR         ; the sounder's pings carry far
+        add hl,de
+.ne:    call wx_sonar
         ld a,(sub_depth+1)
         cp 80
         ret c
@@ -1167,6 +1172,7 @@ detect_range0:
         ret
 
 ; B = pan for ship IX relative to the sub heading
+ECHO_HEAR equ 2500
 pan_of_ship:
         ld a,(ix+SH_BRG+1)
         ld hl,sub_head+1

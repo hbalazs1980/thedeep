@@ -87,6 +87,18 @@ lang_toggle:
         add a,D_STR_HU
         ld b,0
         ld hl,str_block
+        call dat_load
+        ; fall through: the code3 texts of the language too
+; code3 texts (tutorial, echo sounder, save slots) of the current language
+tx_load:
+        ld a,(seg_y)
+        ld b,a
+        ld a,(lang)
+        or a
+        ld a,D_TX_HU
+        jr z,.l
+        ld a,D_TX_EN
+.l:     ld hl,WIN+(tx_block-0x8000)
         jp dat_load
 lang:   db 0
 
@@ -238,7 +250,14 @@ game_loop:
         jr z,.ndmg
         call dmg_show
         jr .hres
-.ndmg:  KEYHIT K_H
+.ndmg:  KEYHIT K_L
+        jr z,.necho
+        ld a,(map_on)
+        or a
+        call nz,map_close
+        call yc_echo_show
+        jr .hres
+.necho: KEYHIT K_H
         jr z,.nhlp
         xor a
         jr .hlp
@@ -252,10 +271,33 @@ game_loop:
         ld (in_reset),a
         jp game_loop
 .nkey:
-        KEYHIT K_F1
-        call nz,save_game
-        KEYHIT K_F2
+        KEYHIT K_F1                 ; save / load: choose a slot first
+        jr z,.nf1
+        xor a
+        jr .slot
+.nf1:   KEYHIT K_F2
+        jr z,.nf2
+        ld a,1
+.slot:  ld (slot_mode),a
+        ld a,(map_on)
+        or a
+        call nz,map_close
+        ld a,(slot_mode)
+        call yc_slot_pick           ; A = '1'..'5', 0 = cancelled
+        push af
+        call scr_close
+        pop af
+        or a
+        jp z,.hres
+        ld (SAVE_SLOT),a
+        ld a,(slot_mode)
+        or a
+        call z,save_game
+        ld a,(slot_mode)
+        or a
         call nz,load_game
+        jp .hres
+.nf2:
         KEYHIT K_TAB
         jr z,.ntab
         ld a,(map_on)
@@ -649,7 +691,9 @@ load_game:
 save_name:  db SVN_LEN
             db SAVE_NAME
 SVN_LEN equ $-save_name-1
+SAVE_SLOT equ save_name+8           ; the digit of THEDEEPn.SAV
 load_buf:   ds 4
+slot_mode:  db 0            ; 0 save, 1 load (F1 / F2)
 
 ; ask EXOS for the video segments we draw into (so EXOS never puts
 ; channel buffers there); give back everything else
@@ -878,6 +922,15 @@ yj_mission_end: call map_y
                 jp mission_end
 yc_keys_list:   call map_y
                 call keys_list_g
+                jp map_x
+yc_tut_fmt:     call map_y
+                call tut_fmt
+                jp map_x
+yc_slot_pick:   call map_y
+                call slot_pick
+                jp map_x
+yc_echo_show:   call map_y
+                call echo_show
                 jp map_x
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
 xc_beep:        call map_x

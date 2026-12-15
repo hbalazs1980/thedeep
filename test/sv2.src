@@ -46,7 +46,16 @@ wait 30
 down 27
 wait 14
 up 27
-wait 100
+wait 120
+shot sv_p1.ppm
+down 39
+wait 14
+up 39
+wait 30
+down 3E
+wait 14
+up 3E
+wait 150
 shot sv_a.ppm
 pokes clk_hour 3
 w16 sub_x 20000
@@ -54,6 +63,11 @@ wait 50
 down 26
 wait 14
 up 26
+wait 150
+shot sv_p2.ppm
+down 3E
+wait 14
+up 3E
 wait 150
 shot sv_b.ppm
 peeks sub_x 2
@@ -75,6 +89,11 @@ wait 30
 down 46
 wait 14
 up 46
+wait 150
+shot sv_p3.ppm
+down 3E
+wait 14
+up 3E
 wait 300
 shot sv_d.ppm
 peeks sub_x 2

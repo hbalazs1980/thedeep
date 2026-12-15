@@ -245,6 +245,8 @@ STRINGS = [
  ('d_allok', 'A HAJÓ ÉP, NINCS SÉRÜLÉS.', 'THE BOAT IS UNDAMAGED.'),
  ('m_ram', 'ÜTKÖZÉS!', 'COLLISION!'),
  ('m_seabed', 'LEÉRTÜNK A TENGERFENÉKRE!', 'WE HAVE HIT THE SEABED!'),
+ ('m_keel', 'VÍZ A GERINC ALATT: ', 'UNDER THE KEEL: '),
+ ('s_spm', ' M', ' M'),
  ('s_over1', 'A TENGERALATTJÁRÓ ELVESZETT', 'THE SUBMARINE IS LOST'),
  ('s_over2', 'ELSÜLLYESZTETT HAJÓK:', 'SHIPS SUNK:'),
  ('s_over3', 'ELSÜLLYESZTETT TONNATARTALOM:', 'TONNAGE SUNK:'),
@@ -463,7 +465,7 @@ STRINGS = [
  ('k_8', 'TAB       NAGY TÉRKÉP   T   IDŐGYORSÍTÁS', 'TAB       FULL CHART    T   TIME WARP'),
  ('k_9', '1 2 3     RÁDIÓ: JELENT, TÁMAD, HELYZET', '1 2 3     RADIO: REPORT, ATTACK, STATUS'),
  ('k_10', 'F1/F2     MENTÉS/TÖLT.  F3  ZENE', 'F1/F2     SAVE/LOAD     F3  MUSIC'),
- ('k_11', 'H/K       TIPP/BILL.    D   SÉRÜLÉSEK', 'H/K       HINT/KEYS     D   DAMAGE'),
+ ('k_11', 'H/K/D     TIPP/BILL/SÉR L   MÉLYSÉGMÉRŐ', 'H/K/D     HINT/KEYS/DMG L   ECHO SOUNDER'),
  ('k_12', 'STOP/ESC  SZÜNET (SZÜNETBEN M: FŐMENÜ)', 'STOP/ESC  PAUSE (THEN M: MAIN MENU)'),
  ('k_13', 'JOYSTICK  TŰZ + FEL/LE: BALLASZT', 'JOYSTICK  FIRE + UP/DOWN: BALLAST'),
  ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
@@ -505,19 +507,70 @@ STRINGS = [
  ('d_6', 'VIKTÓRIA-KERESZT', 'VICTORIA CROSS'),
  ('d_7', 'EMLÍTÉS A HADIJELENTÉSBEN', 'MENTIONED IN DESPATCHES'),
  # ---- tutorial
- ('t_0', 'GYAKORLÁS: KORMÁNYOZZ A BAL/JOBB NYÍLLAL', 'TRAINING: STEER WITH LEFT/RIGHT'),
- ('t_1', 'Q GYORSÍT, A LASSÍT (GÉPTELEGRÁF)', 'Q FASTER, A SLOWER (TELEGRAPH)'),
- ('t_2', 'TAB: TÉRKÉP. NÉZD MEG, MAJD TAB VISSZA', 'TAB: CHART. LOOK, THEN TAB BACK'),
- ('t_3', 'E: VILLANYMOTOR - MERÜLÉS ELŐTT KELL', 'E: ELECTRIC MOTOR - NEEDED TO DIVE'),
- ('t_4', 'W: ELÁRASZT, MERÜLJ 8-12 MÉTERRE', 'W: FLOOD, DIVE TO 8-12 METRES'),
- ('t_5', 'P: PERISZKÓP FEL. Z/X FORGAT, N NAGYÍT', 'P: RAISE PERISCOPE. Z/X TURN, N ZOOM'),
- ('t_6', 'HAJÓ KÖZELEDIK! CÉLOZZ, SPACE: TORPEDÓ', 'SHIP APPROACHING! AIM, SPACE: TORPEDO'),
- ('t_7', 'TALÁLAT? VÁRD MEG, AMÍG ELSÜLLYED', 'A HIT? WAIT UNTIL IT SINKS'),
- ('t_8', 'V: KÜLSŐ NÉZET, V ÚJRA: VISSZA', 'V: OUTSIDE VIEW, V AGAIN: BACK'),
- ('t_9', 'MERÜLJ 40 M ALÁ: HIDROFON NÉZET', 'DIVE BELOW 40 M: HYDROPHONE VIEW'),
- ('t_10', 'S: SŰRÍTETT LEVEGŐ - EMELKEDJ FEL', 'S: BLOW BALLAST - SURFACE'),
- ('t_11', 'T: IDŐGYORSÍTÁS. IRÁNY A KIKÖTŐ (DNY)!', 'T: TIME WARP. HEAD FOR HARBOUR (SW)!'),
+ ('t_0', '@C @D: KORMÁNY. FORDULJ EL!', '@C @D: RUDDER. TURN THE BOAT!'),
+ ('u_0', 'A KORM. MUTATJA A KORMÁNY ÁLLÁSÁT.', 'HELM ON THE PANEL SHOWS THE RUDDER.'),
+ ('t_1', '@A: GÉPTÁVÍRÓ ELŐRE: TELJES GŐZ!', '@A: TELEGRAPH AHEAD: FULL SPEED!'),
+ ('u_1', '@B: HÁTRA. LENT: ÁLLJ/LASSÚ/FÉL/TELJES', '@B: BACK. BELOW: STOP/SLOW/HALF/FULL'),
+ ('t_2', '@P @Q: NÉZZ KÖRÜL A HÍDRÓL!', '@P @Q: LOOK AROUND FROM THE BRIDGE!'),
+ ('u_2', 'FENT LÁTOD, MERRE NÉZEL (FOKBAN).', 'THE BEARING IS SHOWN AT THE TOP.'),
+ ('t_3', '@R: NÉZZ ÚJRA ELŐRE!', '@R: LOOK AHEAD AGAIN!'),
+ ('u_3', 'ELŐRE NÉZEL, HA FENT A HAJÓ IRÁNYA ÁLL.', 'AHEAD = THE BEARING IS YOUR COURSE.'),
+ ('t_4', '@T: BINOKULÁR (CSAK A FELSZÍNEN)', '@T: BINOCULARS (ON THE SURFACE ONLY)'),
+ ('u_4', 'A BINOKULÁRRAL NAGYÍTVA LÁTSZ.', 'BINOCULARS MAGNIFY THE VIEW.'),
+ ('t_5', '@T: TEDD LE A BINOKULÁRT!', '@T: PUT THE BINOCULARS DOWN!'),
+ ('u_5', '@T ÚJRA: VISSZA A SZABAD SZEMES NÉZETRE.', '@T AGAIN: BACK TO THE NAKED EYE.'),
+ ('t_6', '@V: TELJES TÉRKÉP. NÉZD MEG!', '@V: FULL CHART. HAVE A LOOK!'),
+ ('u_6', '@V VAGY ESC: VISSZA. @S: NAGYÍTÁS', '@V OR ESC: BACK. @S: ZOOM'),
+ ('t_7', '@W: A KIS TÉRKÉP LÉPTÉKE', '@W: SCALE OF THE SMALL CHART'),
+ ('u_7', 'A KIS TÉRKÉP JOBBRA LENT: 3/12 KM/TELJES', 'SMALL CHART, LOWER RIGHT: 3/12 KM/ALL'),
+ ('t_8', '@U: KÜLSŐ NÉZET, @U ÚJRA: VISSZA', '@U: OUTSIDE VIEW, @U AGAIN: BACK'),
+ ('u_8', 'KÍVÜLRŐL LÁTOD A HAJÓDAT.', 'YOU SEE YOUR BOAT FROM OUTSIDE.'),
+ ('t_9', '@O: PERISZKÓP LE, MERÜLÉS ELŐTT!', '@O: LOWER THE PERISCOPE BEFORE DIVING!'),
+ ('u_9', 'A PERI LÁMPA MUTATJA, HA FENT VAN.', 'THE PERI LAMP SHOWS WHEN IT IS UP.'),
+ ('t_10', '@I: VILLANYMOTOR! DÍZEL CSAK FENT MEGY', '@I: ELECTRIC MOTOR! DIESEL: SURFACE ONLY'),
+ ('u_10', 'A DÍZEL ÉS A VILL LÁMPA MUTATJA.', 'THE DIESEL AND ELEC LAMPS SHOW IT.'),
+ ('t_11', '@G: ELÁRASZTÁS. MERÜLJ 10 M-RE!', '@G: FLOOD. DIVE TO 10 M!'),
+ ('u_11', '@E @F: MÉLYSÉGI KORMÁNY, @H: KIFÚVÁS', '@E @F: DIVE PLANES, @H: BLOW'),
+ ('t_12', '@O: PERISZKÓP FEL (14 M FÖLÖTT)', '@O: RAISE THE PERISCOPE (ABOVE 14 M)'),
+ ('u_12', 'HA MÉLYEBBEN VAGY: @H VAGY @E, EMELKEDJ', 'IF DEEPER: @H OR @E TO RISE.'),
+ ('t_13', '@P @Q: FORGASD, @S: NAGYÍTÁS X4', '@P @Q: TURN IT, @S: ZOOM X4'),
+ ('u_13', 'KERESD A HAJÓKAT A LÁTÓHATÁRON.', 'SEARCH THE HORIZON FOR SHIPS.'),
+ ('t_14', 'HAJÓ JÖN! CÉLOZZ ELÉ, @K: TORPEDÓ', 'A SHIP! AIM AHEAD OF IT, @K: TORPEDO'),
+ ('u_14', 'A TORPEDÓ A PERISZKÓP IRÁNYÁBA MEGY.', 'TORPEDOES RUN WHERE THE PERISCOPE LOOKS.'),
+ ('t_15', 'TALÁLAT? VÁRD MEG, AMÍG ELSÜLLYED!', 'A HIT? WAIT UNTIL IT SINKS!'),
+ ('u_15', 'HA ELMENT MELLETTE, LŐJ ÚJRA (@K)!', 'IF IT MISSED, FIRE AGAIN (@K)!'),
+ ('t_16', 'MERÜLJ 40 M ALÁ: HIDROFON NÉZET', 'DIVE BELOW 40 M: HYDROPHONE VIEW'),
+ ('u_16', '@G: ELÁRASZT, @F: MÉLYSÉGI KORMÁNY LE', '@G: FLOOD, @F: DIVE PLANES DOWN'),
+ ('t_17', '@H: KIFÚVÁS. EMELKEDJ A FELSZÍNRE!', '@H: BLOW. SURFACE THE BOAT!'),
+ ('u_17', 'A KIFÚVÁS SŰRÍTETT LEVEGŐT FOGYASZT.', 'BLOWING USES COMPRESSED AIR.'),
+ ('t_18', '@I: DÍZEL. A FELSZÍNEN TÖLTI AZ AKKUT', '@I: DIESEL. CHARGES THE BATTERY'),
+ ('u_18', '@J: KOMPRESSZOR, TÖLTI A LEVEGŐT.', '@J: COMPRESSOR, REFILLS THE AIR.'),
+ ('t_19', '@X: IDŐGYORSÍTÁS. IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
+ ('u_19', 'ÁLLJ MEG 900 M-EN BELÜL. @V: TÉRKÉP', 'STOP WITHIN 900 M OF IT. @V: CHART'),
  ('s_tutok', 'A GYAKORLÁS SIKERES', 'TRAINING COMPLETE'),
+ # ---- echo sounder page (code3, like the tutorial prompts: e_N after them in tut.inc)
+ ('e_0', 'MÉLYSÉGMÉRŐ (TYPE 758N ECHOLOT)', 'ECHO SOUNDER (TYPE 758N)'),
+ ('e_1', 'BEKAPCSOLVA: A KÍSÉRŐK MEGHALLHATJÁK!', 'ON: THE ESCORTS CAN HEAR THE PINGS!'),
+ ('e_2', 'KIKAPCSOLVA: CSENDES, NEM ÍR', 'OFF: SILENT, NOT RECORDING'),
+ ('e_3', 'FENÉK:', 'SEABED:'),
+ ('e_4', 'GERINC ALATT:', 'UNDER THE KEEL:'),
+ ('e_5', 'FENÉK', 'SEABED'),
+ ('e_6', 'A HAJÓNK', 'OUR BOAT'),
+ ('e_7', 'ÖSSZEROPPANÁS', 'CRUSH DEPTH'),
+ ('e_8', 'SPACE: BE/KI          ESC: VISSZA', 'SPACE: ON/OFF          ESC: BACK'),
+ ('e_9', '◄ KORÁBBAN   (8 MP/MINTA)        MOST ►', '◄ EARLIER    (8 S/SAMPLE)         NOW ►'),
+ ('e_10', 'MÉG NINCS FELVÉTEL.', 'NO TRACE RECORDED YET.'),
+ # ---- save slots page (code3, slots.asm)
+ ('y_tsave', 'MENTÉS: VÁLASSZ HELYET!', 'SAVE: CHOOSE A SLOT'),
+ ('y_tload', 'BETÖLTÉS: MELYIK JÁTÉKÁLLÁST?', 'LOAD: WHICH SAVED GAME?'),
+ ('y_over', 'A MENTÉS FELÜLÍRJA, AMI OTT VOLT.', 'SAVING OVERWRITES WHAT WAS THERE.'),
+ ('y_empty', '- ÜRES -', '- EMPTY -'),
+ ('y_mis', 'KÜLDETÉS:', 'MISSION:'),
+ ('y_day', 'NAP:', 'DAY:'),
+ ('y_foot', '▲ ▼ VÁLASZT  ENTER: RENDBEN  ESC: MÉGSE', '▲ ▼ CHOOSE   ENTER: OK   ESC: CANCEL'),
+ ('y_sp2', '  ', '  '),
+ ('y_colon', ':', ':'),
+ ('y_mark', '►', '►'),
  # ---- views
  ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
  ('s_vbino', 'TÁVCSŐ', 'BINOCULARS'),
@@ -536,6 +589,31 @@ STRINGS = [
  ('m_shelled', 'ÁGYÚTŰZ - TALÁLATOT KAPTUNK!', 'SHELLFIRE - WE ARE HIT!'),
  ('m_splash', 'ÁGYÚTŰZ - BECSAPÓDÁS A KÖZELBEN', 'SHELLFIRE - NEAR MISS'),
 ]
+# code3 texts: tutorial prompts t_N (task) / u_N (hint), echo sounder e_N and y_* (save
+# slots).  Page 0/1 is full, so they live in code3 at tx_block, one language at a time
+# (like str_block): DAT entries tx_hu / tx_en, loaded by game.asm tx_load.  tut_tab
+# indexes t_0, u_0, t_1, ... then e_0, e_1, ... (keys.asm tut_fmt expands '@' keys).
+import re as _re
+_C3 = r'([tue]_\d+|y_\w+)$'
+TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
+ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
+YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
+STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
+order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + sorted(ECH, key=lambda x: int(x[0][2:])) + YS
+_tx_hu, _tx_en, _offs = [], [], {}
+for lab, hu, en in order:
+    assert len(hu) <= 40 and len(en) <= 40, lab
+    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    _offs[lab] = len(_tx_hu)
+    _tx_hu += e_hu + [0] * (n - len(e_hu))
+    _tx_en += e_en + [0] * (n - len(e_en))
+_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu), 'tut_tab:']
+_tl += ['        dw tx_block+%d' % _offs[x[0]] for x in order if not x[0].startswith('y_')]
+_tl += ['%s equ tx_block+%d' % (x[0], _offs[x[0]]) for x in YS]
+w('tut.inc', _tl)
+wbin('tx_hu.bin', _tx_hu)
+wbin('tx_en.bin', _tx_en)
 blk_hu, blk_en, labs = [], [], []
 for lab, hu, en in STRINGS:
     for t in (hu, en):
@@ -560,7 +638,7 @@ KEY_ACTS = [
  ('NÉZET JOBBRA', 'VIEW RIGHT'), ('NÉZET ELŐRE', 'VIEW AHEAD'), ('NAGYÍTÁS', 'ZOOM'), ('BINOKULÁR', 'BINOCULARS'),
  ('KÜLSŐ NÉZET', 'OUTSIDE VIEW'), ('TELJES TÉRKÉP', 'FULL CHART'), ('KIS TÉRKÉP', 'SMALL CHART'), ('IDŐGYORSÍTÁS', 'TIME WARP'),
  ('FELADAT, TIPP', 'TASK, HINT'), ('BILLENTYŰK', 'KEYS'), ('SÉRÜLÉSEK', 'DAMAGE'), ('RÁDIÓ: KONVOJ', 'RADIO: CONVOY'),
- ('RÁDIÓ: TÁMADÁS', 'RADIO: ATTACK'), ('RÁDIÓ: HELYZET', 'RADIO: STATUS')]
+ ('RÁDIÓ: TÁMADÁS', 'RADIO: ATTACK'), ('RÁDIÓ: HELYZET', 'RADIO: STATUS'), ('MÉLYSÉGMÉRŐ', 'ECHO SOUNDER')]
 # Enterprise matrix (row<<3 | bit); '' = cannot be bound (missing, or kept fixed: ESC STOP F-keys ENTER ...)
 KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              'H', '', 'G', 'D', 'F', 'S', 'A', '',
@@ -572,7 +650,7 @@ KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              '', '▼', '►', '▲', '', '◄', '', '',
              'M', 'DEL', ',', '/', '.', 'RSHFT', 'SPACE', 'INS',
              'I', '', 'O', '@', 'P', '', '', '']
-assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 30
+assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 31
 kl = ['key_names:']
 for n in KEY_NAMES:
     assert len(n) <= 5
@@ -845,7 +923,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

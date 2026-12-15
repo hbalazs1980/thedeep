@@ -1,0 +1,35 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+pokes sub_depth+1 120
+pokes ballast 200
+wait 400
+peeks sec_cond 6
+peeks game_over 1
+shot cr1.ppm
+pokes sub_depth+1 155
+wait 200
+peeks game_over 1
+wait 400
+shot cr2.ppm

@@ -32,6 +32,7 @@ figure.ig { break-before: avoid; page-break-before: avoid; }
 figure.ig img { width: 62%; }
 figcaption { font-size: 8.6pt; font-style: italic; color: #556; margin-top: 3pt; text-align: left; }
 .note { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 5pt 8pt; margin: 8pt 0; }
+.note.warn { background: #fdecea; border-left: 4px solid #c62828; }
 .warn { background: #fff4e0; border-left: 4px solid #e08a00; padding: 5pt 8pt; margin: 8pt 0; }
 .brk { page-break-before: always; }
 .gal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin: 6pt 0 10pt 0; }
@@ -86,7 +87,7 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 
 <table><tr><th style="width:32%%">Main menu</th><th>Function</th></tr>
 <tr><td>NEW GAME</td><td>Choose a game mode (chapter 4).</td></tr>
-<tr><td>LOAD SAVED GAME</td><td>Continue the game saved in THEDEEP.SAV.</td></tr>
+<tr><td>LOAD SAVED GAME</td><td>Continue a saved game: choose one of the five save slots (see below).</td></tr>
 <tr><td>LOG AND HALL OF FAME</td><td>The patrol log of your career and the five best careers (chapter 4).</td></tr>
 <tr><td>CONTROLS</td><td>Keyboard only / keyboard + internal joystick / keyboard + external joystick.</td></tr>
 <tr><td>DIFFICULTY</td><td>Easy / normal / hard (see below).</td></tr>
@@ -97,7 +98,7 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>EXIT GAME</td><td>Back to IS-BASIC.</td></tr>
 </table>
 <h3>Redefining the keys</h3>
-<p>The <b>REDEFINE KEYS</b> item of the main menu lists the 30 game functions in two columns with their keys. <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> select,
+<p>The <b>REDEFINE KEYS</b> item of the main menu lists the 31 game functions in two columns with their keys. <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> select,
 and after <kbd>ENTER</kbd> (or <kbd>SPACE</kbd>) the game asks: <b>“PRESS THE NEW KEY!”</b>. The key you press now belongs to the selected function.
 If that key belonged to another function, the other function gets the old key, so the two swap places: one key never does two things.
 <kbd>ESC</kbd> at the question keeps the old key. <kbd>F1</kbd> restores the original layout, and <kbd>ESC</kbd> saves to <b>THEDEEP.KEY</b> and returns to the menu. The game loads this file at start.</p>
@@ -112,25 +113,59 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <tr><td>Enemy skill (destroyer detection, how often aircraft appear)</td><td>mission’s −1</td><td>mission’s</td><td>mission’s +1</td></tr>
 <tr><td>Damage taken</td><td>half</td><td>normal</td><td>one and a half</td></tr>
 </table>
-<h3>Pause, exit to the menu</h3>
+<h3>Pause, exit to the menu and quitting</h3>
+<div class="note warn"><b>Quitting:</b> in the game <kbd>ESC</kbd> or <kbd>STOP</kbd> = pause → while paused <kbd>M</kbd> = main menu → <b>EXIT GAME</b> = back to IS-BASIC.
+Save first (<kbd>F1</kbd>) if you want to go on later!</div>
 <p>In the game <kbd>ESC</kbd> or <kbd>STOP</kbd> pauses. While paused, <kbd>M</kbd> leaves the mission for the main menu, any other key resumes.</p>
-<h3>Saving and loading</h3>
-<p>During the game <kbd>F1</kbd> saves and <kbd>F2</kbd> restores the game (together with the mission and the career state).
-The save goes to <b>THEDEEP.SAV</b>, where you loaded the game from, and overwrites the previous one.
-While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.</p>
+<h3>Saving and loading: five save slots</h3>
+<p>During the game <kbd>F1</kbd> <b>saves</b> and <kbd>F2</kbd> <b>loads</b>. Both first open a page with the <b>five save slots</b>.
+Each slot shows what it holds: the game mode (training, free patrol, random mission, career), in the career the mission number, and the day and time in game time. An empty slot reads "– EMPTY –".
+<kbd>↑</kbd> <kbd>↓</kbd> select, <kbd>ENTER</kbd> (or <kbd>SPACE</kbd>) confirms, <kbd>ESC</kbd> cancels and goes back to the game.
+Saving overwrites the old game in the chosen slot. An empty slot cannot be loaded.</p>
+<p>The <b>LOAD SAVED GAME</b> item of the main menu opens the same page. The page starts on the slot used last, so <kbd>F1</kbd> + <kbd>ENTER</kbd> always saves to the same place.
+The saves go to the files <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b>, where you loaded the game from (on the SD card: the same directory).
+The career progress (THEDEEP.CAR) is saved on its own after every mission.
+While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.
+THEDEEP.SAV files of earlier versions cannot be loaded by this version.</p>
+<figure><img src="img/v19_en_slots.png" style="width:60%"><figcaption>Figure 3 – The save slots when loading: slot 3 holds a training game at day 1, 9:01; the other slots are empty.</figcaption></figure>
 
 <h2 class="brk">4. Game modes and the career</h2>
 <table><tr><th style="width:32%%">Game mode</th><th>What it is</th></tr>
-<tr><td>TRAINING (TUTORIAL)</td><td>Teaches you step by step how to handle the boat: rudder, telegraph, chart, electric motor, diving, periscope, torpedo, outside view, hydrophone, surfacing, time acceleration. The message line always shows the next task, and the game waits until you do it.</td></tr>
+<tr><td>TRAINING (TUTORIAL)</td><td>Takes you through handling the boat in 20 steps. For every step the message line says <b>which key</b> does what, and the game waits until you do it (see below).</td></tr>
 <tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another and get bigger.</td></tr>
 <tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit).</td></tr>
 <tr><td>CAREER (30 MISSIONS)</td><td>The story: 30 linked missions of rising difficulty, from November 1940 to 1944. Early missions take about 15–60 minutes of real time; the big fleet missions at the end of the campaign can take 60–120 minutes. Game time is much longer (time acceleration).</td></tr>
 </table>
+<h3>The training steps</h3>
+<p>The training starts off Malta, on the surface. The message line always starts the <b>task</b> with its key (e.g. "Q: TELEGRAPH AHEAD: FULL SPEED!") and, if you do not do it at once, alternates every few seconds with an <b>explanation</b>.
+If you have redefined the keys, it names your own keys. As soon as you have done it, the next step follows:</p>
+<ol class="steps">
+<li><kbd>←</kbd> <kbd>→</kbd> rudder: turn the boat (HELM on the panel shows the rudder).</li>
+<li><kbd>Q</kbd> telegraph ahead, full speed (<kbd>A</kbd>: back through STOP, SLOW, HALF, FULL).</li>
+<li><kbd>Z</kbd> <kbd>X</kbd> look around from the bridge without turning the boat; the bearing is shown at the top.</li>
+<li><kbd>R</kbd> look ahead again.</li>
+<li><kbd>B</kbd> binoculars (on the surface only); 6. <kbd>B</kbd> again: put them down.</li>
+<li value="7"><kbd>TAB</kbd> full chart; <kbd>TAB</kbd> or <kbd>ESC</kbd>: back.</li>
+<li><kbd>M</kbd> scale of the small chart: 3 km / 12 km / whole area.</li>
+<li><kbd>V</kbd> outside view, <kbd>V</kbd> again: back.</li>
+<li><kbd>P</kbd> lower the periscope before diving.</li>
+<li><kbd>E</kbd> electric motor: the diesel runs on the surface only.</li>
+<li><kbd>W</kbd> flood: dive to 10 m (<kbd>↑</kbd> <kbd>↓</kbd> dive planes, <kbd>S</kbd> blow).</li>
+<li><kbd>P</kbd> raise the periscope (above 14 m).</li>
+<li><kbd>Z</kbd> <kbd>X</kbd> turn the periscope, <kbd>N</kbd> zoom X4.</li>
+<li>A target ship comes: aim ahead of it, <kbd>SPACE</kbd> torpedo (it runs where the periscope looks).</li>
+<li>Wait until it sinks; if the torpedo missed, fire again.</li>
+<li>Dive below 40 m: the hydrophone picture replaces the periscope.</li>
+<li><kbd>S</kbd> blow: surface the boat.</li>
+<li><kbd>E</kbd> diesel: charges the battery on the surface (<kbd>C</kbd> compressor: the compressed air).</li>
+<li><kbd>T</kbd> time warp, head for the harbour to the south-west and stop within 900 m of it. Then "TRAINING COMPLETE".</li>
+</ol>
+<figure><img src="img/v19_en_tut.png" style="width:72%"><figcaption>Figure 4 – Step 11 of the training: the message line gives the task with its key ("E: ELECTRIC MOTOR! DIESEL: SURFACE ONLY").</figcaption></figure>
 <h3>Briefing</h3>
 <p>Every mission starts with a briefing. The flotilla officer reads out the orders in front of the chart while a stirring march plays.
 <kbd>SPACE</kbd> (fire) first shows the whole text at once, then moves on. The second page shows the objective, the time limit, the number of escorting destroyers and the start time.</p>
 <figure class="half"><img src="img/v5_en_officer.png"> <img src="img/v5_en_orders.png">
-<figcaption>Figure 3 – Briefing: the officer reads out the orders, then the second page gives the details.</figcaption></figure>
+<figcaption>Figure 5 – Briefing: the officer reads out the orders, then the second page gives the details.</figcaption></figure>
 
 <h3>Objective types</h3>
 <ul>
@@ -155,14 +190,14 @@ must be <b>on the surface</b> (shallower than 2 m) and <b>stopped</b> (telegraph
 If something is wrong the message line says so: "STOP ON THE SURFACE!" or "WAIT FOR DARKNESS!". The PROGRESS line of the <kbd>H</kbd> page counts the minutes.
 Lying stopped on the surface is dangerous: aircraft by day, patrol boats by night. Listen on the hydrophone before you surface.</p>
 <figure class="half"><img src="img/v14_en_spmap.png"> <img src="img/v14_en_land.png">
-<figcaption>Figure 4 – Left: the chart of mission 13, the white mark of the dinghy in the middle. Right: mission HUSKY off the Sicilian coast at night; the boat is stopped and the canoes are away.</figcaption></figure>
+<figcaption>Figure 6 – Left: the chart of mission 13, the white mark of the dinghy in the middle. Right: mission HUSKY off the Sicilian coast at night; the boat is stopped and the canoes are away.</figcaption></figure>
 <h3>End of a mission</h3>
 <p><b>Success:</b> victory music plays, the debriefing appears (ships sunk, tonnage, time at sea), then your <b>uniform jacket</b>
 with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows.</p>
 <p><b>Failure:</b> if your boat is sunk, a sad funeral march plays and a picture of the sunken submarine appears. Running out of time is also a failure.
 This is not the end of the game: <kbd>SPACE</kbd> restarts the same mission, <kbd>ESC</kbd> returns to the main menu.</p>
 <figure class="half"><img src="img/uni/en_30.png"> <img src="img/v5_en_lost.png">
-<figcaption>Figure 5 – After a success the jacket with rank and decorations; after a failure the sunken boat.</figcaption></figure>
+<figcaption>Figure 7 – After a success the jacket with rank and decorations; after a failure the sunken boat.</figcaption></figure>
 
 <h3>Ranks and insignia</h3>
 <p>Royal Navy officers wear their rank as gold rings on the cuffs. The top ring has a loop (the <i>executive curl</i>), shown in the pictures as the small gold square above the rings.
@@ -178,7 +213,7 @@ A Midshipman has no rings yet, only white collar patches.</p>
 <h3>Decorations</h3>
 <p>The ribbons line up on the left breast in order of precedence, highest on the left, each with its medal hanging below. A second award of the same decoration is shown by a small
 emblem (a <i>bar</i>) on the ribbon – a gold dot in the middle of the ribbon in the picture.</p>
-<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>Figure 6 – All seven decorations at the end of the campaign, left to right: Victoria Cross, DSO (with bar), DSC (with bar), 1939–45 Star (with oak leaf), Africa Star.</figcaption></figure>
+<figure><img src="img/uni/medals.png" style="width:70%"><figcaption>Figure 8 – All seven decorations at the end of the campaign, left to right: Victoria Cross, DSO (with bar), DSC (with bar), 1939–45 Star (with oak leaf), Africa Star.</figcaption></figure>
 <table><tr><th style="width:30%">Decoration</th><th style="width:16%">When</th><th>What it means, what it looks like</th></tr>
 <tr><td>1939–45 Star</td><td>after mission 3</td><td>Campaign star for operational service. Bronze six-pointed star; ribbon dark blue, red and light blue (the colours of the navy, army and air force).</td></tr>
 <tr><td>Distinguished Service Cross (DSC)</td><td>after mission 5</td><td>For officers' gallantry in the face of the enemy. Silver cross; ribbon blue, white, blue.</td></tr>
@@ -212,7 +247,7 @@ These pictures show the jacket at every point of the campaign where something ch
 <p>After mission 30 and the final promotion a march of its own plays and the finale appears: HMS UNDERTOW comes home to Malta's Grand Harbour in the evening.
 She flies the Jolly Roger (British submarines really did fly it when returning from a successful patrol, the white bars count the ships sunk) and the White Ensign at the stern.
 The crew is on deck, a cheering crowd fills the quay, and fireworks rise over Valletta's bastions and dome. Below is your total tonnage sunk. <kbd>SPACE</kbd> takes you back to the main menu.</p>
-<figure><img src="img/v10_en_finale.png" style="width:72%"><figcaption>Figure 7 – The victory finale after mission 30.</figcaption></figure>
+<figure><img src="img/v10_en_finale.png" style="width:72%"><figcaption>Figure 9 – The victory finale after mission 30.</figcaption></figure>
 
 <h3>Commander's name, patrol log, hall of fame</h3>
 <p>When you start a <b>new career</b> the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
@@ -223,15 +258,15 @@ how many tries it took. The mission in progress shows "UNDER WAY" and the tries 
 It is updated after every successful career mission and is also shown at the end of the campaign, after the finale. The log is saved in <b>THEDEEP.LOG</b>, the hall of fame in
 <b>THEDEEP.HOF</b> (the career itself is still in THEDEEP.CAR). One career runs at a time: a new career starts a new log, but the hall of fame stays.</p>
 <figure class="half"><img src="img/v15_en_log.png"> <img src="img/v15_en_hof.png">
-<figcaption>Figure 8 – The patrol log and the hall of fame.</figcaption></figure>
-<figure><img src="img/v15_en_name.png" style="width:48%"><figcaption>Figure 9 – Entering the commander's name for a new career.</figcaption></figure>
+<figcaption>Figure 10 – The patrol log and the hall of fame.</figcaption></figure>
+<figure><img src="img/v15_en_name.png" style="width:48%"><figcaption>Figure 11 – Entering the commander's name for a new career.</figcaption></figure>
 
 <h2>5. The cabin: the game screen</h2>
 <p>The upper part of the screen is the <b>eyepiece</b>: on the surface you look out from the bridge, at periscope depth through the periscope.
 Under water the green sonar display of the hydrophone appears here (chapter 6). Below it is the <b>instrument panel</b>, with the
 <b>chart table</b> on the right. The bottom line is the <b>message line</b>: radio messages and crew reports appear here.</p>
 <figure><img src="img/a_kabin_en.png">
-<figcaption>Figure 10 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
+<figcaption>Figure 12 – The cabin in bridge view, with 4× zoom. A freighter and a tanker are sailing ahead.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
 <tr><td class="n">1</td><td>Status line</td><td>The game title (in an emergency the flashing <b>ALARM</b> lamp), the day number, the game time and the tonnage sunk.</td></tr>
 <tr><td class="n">2</td><td>View window</td><td>What you see: on the surface from the bridge (a rectangular picture), at periscope depth through the periscope (a round picture), with binoculars in two circles. The colours of the sky and the sea change with the time of day: dawn, day, sunset, night.</td></tr>
@@ -258,7 +293,7 @@ Under water the green sonar display of the hydrophone appears here (chapter 6). 
 <p>When you dive below periscope depth, or lower the periscope, the hydrophone display appears in the eyepiece.
 The hydrophone listens all around: the display shows the whole circle unrolled, relative to your own heading.</p>
 <figure><img src="img/a_hidrofon_en.png">
-<figcaption>Figure 11 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
+<figcaption>Figure 13 – The hydrophone at 42 m. Two freighters can be heard ahead, with a destroyer between them that has detected us and is coming our way.</figcaption></figure>
 <table><tr><th>#</th><th style="width:28%">Item</th><th>What it shows</th></tr>
 <tr><td class="n">1</td><td>HYDROPHONE</td><td>The name of the display: under water you can only listen, not see.</td></tr>
 <tr><td class="n">2</td><td>Depth</td><td>The current depth of the submarine in metres.</td></tr>
@@ -282,9 +317,9 @@ The hydrophone listens all around: the display shows the whole circle unrolled, 
 <tr><td><b>OUTSIDE</b></td><td><kbd>V</kbd> switches to the outside view at any time, and back. You see your own boat from the side in the water: the surface, the depth, the bubbles.</td></tr>
 </table>
 <figure class="half"><img src="img/v5_en_bridge.png"> <img src="img/v5_en_bino.png">
-<figcaption>Figure 12 – Bridge view and binoculars on the surface.</figcaption></figure>
+<figcaption>Figure 14 – Bridge view and binoculars on the surface.</figcaption></figure>
 <figure class="half"><img src="img/v5_en_peri.png"> <img src="img/v5_en_ext.png">
-<figcaption>Figure 13 – Periscope at 12 m and the outside view.</figcaption></figure>
+<figcaption>Figure 15 – Periscope at 12 m and the outside view.</figcaption></figure>
 
 <h3>The full-screen chart</h3>
 <p><kbd>TAB</kbd> opens the full-screen navigation chart. On the left, the chart with a 4 km grid: your boat (white blob and heading line), enemy ships within 9 km, friendly units, <b>land and islands</b>, and the harbour at Malta (white square with a sand centre). On the right, the <b>compass</b> (N, E, S, W) with a needle showing your heading, and below it the time and time acceleration, speed in knots, depth and heading in degrees.</p>
@@ -305,18 +340,18 @@ The hydrophone listens all around: the display shows the whole circle unrolled, 
 <tr><td>Land</td><td>sand = low coast, sand/blue checks = hills, sand/red (brownish) checks = mountains</td><td>–</td></tr></table>
 <p><b>What is a target?</b> In tonnage, fleet and reconnaissance missions the convoy's merchant ships, in tanker missions only the tankers, in warship missions the escorts.
 Breakthrough missions have no targets: every enemy is plain red there, keep away from them. Enemy ships are shown only within 9 km, but the radio always gives the position of friendly units.</p>
-<figure><img src="img/v9_en_map.png" style="width:72%"><figcaption>Figure 14 – The full chart in a tonnage mission: the convoy at the top, the three red squares in white frames are the targets (freighters and the tanker), the two red bars are the escorting destroyer and torpedo boat. Below, the white blob is your boat with its heading line, the two sand rings are friendly submarines. Sicily top left, Malta with the harbour bottom left.</figcaption></figure>
-<figure><img src="img/v9_en_chart.png" style="width:42%"><figcaption>Figure 15 – The same on the cabin chart table (12 km): targets in black frames, escorts as red squares, the two friends in grey-green, your boat in the middle.</figcaption></figure>
+<figure><img src="img/v9_en_map.png" style="width:72%"><figcaption>Figure 16 – The full chart in a tonnage mission: the convoy at the top, the three red squares in white frames are the targets (freighters and the tanker), the two red bars are the escorting destroyer and torpedo boat. Below, the white blob is your boat with its heading line, the two sand rings are friendly submarines. Sicily top left, Malta with the harbour bottom left.</figcaption></figure>
+<figure><img src="img/v9_en_chart.png" style="width:42%"><figcaption>Figure 17 – The same on the cabin chart table (12 km): targets in black frames, escorts as red squares, the two friends in grey-green, your boat in the middle.</figcaption></figure>
 <p>The chart can stay open while you steer, dive and accelerate time (<kbd>T</kbd>): it is the most comfortable way to make long passages.
 <kbd>TAB</kbd> or <kbd>ESC</kbd> returns to the cabin. The small chart table in the cabin still works (<kbd>M</kbd>: scale).</p>
 <figure class="half"><img src="img/v7_en_map1.png"> <img src="img/v7_en_map4.png">
-<figcaption>Figure 16 – The full chart at X1 (bottom left Malta and Gozo, top Sicily, right Lampedusa) and at X4 next to Malta.</figcaption></figure>
+<figcaption>Figure 18 – The full chart at X1 (bottom left Malta and Gozo, top Sicily, right Lampedusa) and at X4 next to Malta.</figcaption></figure>
 
 <h3>Land, islands, mountains</h3>
 <p><b>Malta</b> lies in the south-west corner of the area (with Gozo, Comino and the Grand Harbour), the coast and mountains of <b>Sicily</b> to the north-west, and <b>Lampedusa</b>, <b>Linosa</b> and little Lampione to the east. Land can be seen from the bridge and through the periscope: a grey silhouette above the horizon that grows as you close it. The high Sicilian mountains show from further away, so they make good landmarks.</p>
 <p>Shallow coasts are dangerous: if the submarine runs onto land it stops, and if it was going faster than 3 knots it is damaged (<b>WE HAVE RUN AGROUND!</b>). A torpedo that runs ashore is lost. Enemy and friendly ships steer clear of land.</p>
 <figure class="half"><img src="img/v7_en_sicily.png"> <img src="img/v7_en_peri.png">
-<figcaption>Figure 17 – The Sicilian mountains from the bridge, and the Maltese coast from periscope depth (11 m; the depth is shown on the top line).</figcaption></figure>
+<figcaption>Figure 19 – The Sicilian mountains from the bridge, and the Maltese coast from periscope depth (11 m; the depth is shown on the top line).</figcaption></figure>
 
 <h2>8. Controls: keyboard and joystick</h2>
 <table><tr><th style="width:24%%">Key</th><th>Function</th></tr>
@@ -343,10 +378,11 @@ Breakthrough missions have no targets: every enemy is plain red there, keep away
 <tr><td><kbd>3</kbd></td><td>Radio: ask the next friendly unit for a status report</td></tr>
 <tr><td><kbd>F3</kbd></td><td>Music on/off</td></tr>
 <tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause. While paused, <kbd>M</kbd>: back to the main menu, any other key: resume.</td></tr>
-<tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Save / load</td></tr>
+<tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Save / load: first choose one of the five save slots (chapter 3)</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Task and hint</b>: the mission objective, your progress, the time left, the next step and advice for the current situation. Then <kbd>SPACE</kbd>: keys, <kbd>ESC</kbd>: back.</td></tr>
 <tr><td><kbd>D</kbd></td><td><b>Damage report</b>: a side view of the boat with the damaged sections, and the condition of each section in per cent (see chapter 9). <kbd>SPACE</kbd> or <kbd>ESC</kbd>: back to the game.</td></tr>
 <tr><td><kbd>K</kbd></td><td><b>Keys</b>: the full key layout during the game. <kbd>SPACE</kbd> or <kbd>ESC</kbd>: back to the game.</td></tr>
+<tr><td><kbd>L</kbd></td><td><b>Echo sounder</b>: the paper trace with the seabed and your own depth; <kbd>SPACE</kbd>: on/off, <kbd>ESC</kbd>: back (chapter 9). While it is on, escorts hear you more easily!</td></tr>
 </table>
 <p>This is the original layout. In the main menu any function can be put on another key (chapter 3, <b>Redefining the keys</b>).</p>
 <h3>Task, hint and key help during the game</h3>
@@ -356,9 +392,9 @@ and finally <b>“RETURN TO THE HARBOUR!”</b> when the objective is done. In a
 <p><kbd>H</kbd> pauses the game and shows the objective, your progress (for example tonnage sunk against the target), the time left, the next step and a <b>hint</b>.
 The hint follows the situation, the most urgent problem first: heavy damage, too deep, escorts hunting you, a low battery, low compressed air, no torpedoes left.
 If all is well it advises on the next step of the task. <kbd>K</kbd> shows the key layout.</p>
-<figure><img src="img/v11_en_task.png" style="width:72%"><figcaption>Figure 18 – The message line with the next task.</figcaption></figure>
-<figure><img src="img/v11_en_help.png" style="width:60%"><figcaption>Figure 19 – The <kbd>H</kbd> page: objective, progress, time left, the next step and the hint.</figcaption></figure>
-<figure class="half"><img src="img/v11_en_keys.png"> <img src="img/v17_en_kpage.png"><figcaption>Figure 20 – The <kbd>K</kbd> page: the key layout during the game. Right: the same with redefined keys (TORPEDO on <kbd>T</kbd>, TIME WARP on <kbd>SPACE</kbd>): then it shows your own layout.</figcaption></figure>
+<figure><img src="img/v11_en_task.png" style="width:72%"><figcaption>Figure 20 – The message line with the next task.</figcaption></figure>
+<figure><img src="img/v11_en_help.png" style="width:60%"><figcaption>Figure 21 – The <kbd>H</kbd> page: objective, progress, time left, the next step and the hint.</figcaption></figure>
+<figure class="half"><img src="img/v11_en_keys.png"> <img src="img/v17_en_kpage.png"><figcaption>Figure 22 – The <kbd>K</kbd> page: the key layout during the game. Right: the same with redefined keys (TORPEDO on <kbd>T</kbd>, TIME WARP on <kbd>SPACE</kbd>): then it shows your own layout.</figcaption></figure>
 <h3>Joystick</h3>
 <p>Choose which joystick you use in the CONTROLS item of the main menu. The built-in joystick and both external joysticks (CONTROL 1 and CONTROL 2 sockets) can be used, even at the same time.</p>
 <table><tr><th style="width:24%">Joystick</th><th>Function</th></tr>
@@ -381,7 +417,7 @@ With a flat battery you cannot move under water.</p>
 <li><b>Dive planes</b> (<kbd>↑</kbd>/<kbd>↓</kbd>): change the depth quickly while moving. They do nothing when the boat is stopped.</li>
 </ul>
 <p>Periscope depth: 14 m or less. Here the periscope (<kbd>P</kbd>) can be raised to see the surface.</p>
-<figure><img src="img/x_en_p1.png"><figcaption>Figure 21 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
+<figure><img src="img/x_en_p1.png"><figcaption>Figure 23 – At periscope depth (12 m) with the periscope raised. A destroyer has detected us.</figcaption></figure>
 <h3>Resources</h3>
 <ul>
 <li><b>Oxygen</b>: used up only under water, replenished on the surface. Surface when it runs low.</li>
@@ -410,7 +446,25 @@ the message line warns you ("BATTERY BELOW 20%! CHARGE ON SURFACE!"). When it is
 <li><b>After a depth-charge attack</b> creep away slowly, and only surface to charge when the destroyers' stripes have gone from the hydrophone.</li>
 </ul>
 <h3>Depth limit</h3>
-<p>The U-class was a small coastal submarine and could not go deep. Below 100 m the hull creaks and takes damage, and the alarm bell rings. The seabed is at 250 m.</p>
+<p>The U-class was a small coastal submarine with a design test depth of about 60 m. <b>Below 100 m</b> the hull creaks, the alarm bell rings and the pressure hull takes damage faster and faster (the deeper, the faster).
+If the pressure hull falls to 0%, or the boat goes below <b>150 m</b>, the hull <b>implodes</b> and the boat is lost (the mission can be retried).
+The seabed is not equally deep everywhere: it is shallow near the coasts and over banks, about 180 m in the open sea (see below). In shallow water the boat can rest on the bottom:
+settle on it slowly and nothing happens; come down fast, or run into a rising bottom under way, and the hull is damaged ("WE HAVE HIT THE SEABED!").</p>
+<h3>The seabed and the echo sounder (<kbd>L</kbd>)</h3>
+<p>From 1938 British submarines carried an <b>echo sounder</b>: on the U-class the <b>Type 758N</b>. It sends a sound pulse (a ping) down from the keel and measures the depth of water from the time the echo takes to come back from the bottom.
+A rotating stylus drew the bottom continuously on a <b>paper trace</b>, so the captain could see the water getting shallower and find shoals and banks.
+But a ping carries far under water: enemy hydrophones and ASDIC hear it too. So in wartime it was used carefully and only briefly.</p>
+<p>In the game the seabed follows the chart: a few tens of metres along the coasts, about 40 m deeper for every kilometre away from land, about 180 m in the open sea.
+Under the Sicilian minefield the water is deep (you can pass below the mines there, deeper than 60 m), while the approaches to Lampedusa are a bank of about 50 m.</p>
+<p><b>How to use it:</b> press <kbd>L</kbd> during the game. The echo sounder page opens (the game is paused meanwhile). <kbd>SPACE</kbd> (or <kbd>ENTER</kbd>) switches the sounder on or off, <kbd>ESC</kbd> goes back to the game.
+While it is on, the sounder takes a sounding every <b>8 seconds</b> of game time and draws it on the trace, and about every half minute the message line tells you the water under the keel: "UNDER THE KEEL: 34 M".
+It only records while it is switched on.</p>
+<p><b>What you see:</b> at the top the state (red: on) and the latest sounding: the depth of the seabed and the water under the keel. Below, the paper trace: earlier soundings on the left, the newest on the right (128 soundings, about 17 minutes of game time).
+The <b>thick dark brown line</b> is the seabed, the <b>blue line</b> your own depth. The depth scale on the left is in steps of 50 m; the <b>red line at 150 m</b> is the crush depth.
+When the blue line comes close to the brown one there is little water under you: rise, or turn towards deeper water.</p>
+<div class="note warn"><b>Careful, they can hear you!</b> With the echo sounder on, escorts (destroyers, torpedo boats) hear you under water from <b>about 2.5 km further away</b> than otherwise; only below the thermocline at 80 m is that halved.
+<b>Switch it off</b> near a convoy, before an attack and under depth charges! Use it when no escort is near, or when you creep along the coast in shallow water and need to know how much water is under you.</div>
+<figure><img src="img/v19_en_echo.png" style="width:72%"><figcaption>Figure 24 – The echo sounder page (<kbd>L</kbd>): on the left the open sea bottom at about 180 m, then a 50 m bank, then 100 m; the blue line is the boat at 30 m. While it is on, escorts can hear it!</figcaption></figure>
 <h3>Minefields</h3>
 <p>The Malta submarines' worst enemy was the mine: several U-class boats vanished without trace, probably mined, and HMS OLYMPUS sank on a mine just off Malta
 in 1942. The game has four minefields, shown on the full chart (<kbd>TAB</kbd>) as <b>dense red dots</b>. In the career they appear as the campaign goes on:</p>
@@ -423,7 +477,7 @@ in 1942. The game has four minefields, shown on the full chart (<kbd>TAB</kbd>) 
 of hitting a mine, and it depends on the distance, not the speed. A mine does 30 points of damage to one section: serious, but survivable.
 Best of all: go round the minefield or pass under it (under the 60 m field, between 60 and 100 m). Coming home, use the swept channel between the fields off Malta.</p>
 <figure class="half"><img src="img/v16_en_mine.png"> <img src="img/v16_en_minemap.png">
-<figcaption>Figure 22 – Left: the boat has entered the Sicilian minefield and the message line warns you ("MINEFIELD! MINES DOWN TO 60 M"). Right: on the full chart (<kbd>TAB</kbd>) the minefield is dense red dots, with your boat's white mark inside it.</figcaption></figure>
+<figcaption>Figure 25 – Left: the boat has entered the Sicilian minefield and the message line warns you ("MINEFIELD! MINES DOWN TO 60 M"). Right: on the full chart (<kbd>TAB</kbd>) the minefield is dense red dots, with your boat's white mark inside it.</figcaption></figure>
 <h3>Damage and the damage report (<kbd>D</kbd>)</h3>
 <p>The boat has six sections, each with its own condition: <b>100% is undamaged</b>, 0% is wrecked. A hit strikes one section: depth charges and air bombs any of them,
 a destroyer's gun the tower, running aground the bow, too much depth and the seabed the pressure hull. What a section can no longer take goes on to the pressure hull.
@@ -438,7 +492,7 @@ are only possible in the dockyard, in the harbour it shows the time left.</p>
 <tr><td>4. Engine room – diesels, motors</td><td>half speed only</td></tr>
 <tr><td>5. Stern – rudder, propellers</td><td>the boat turns at half rate</td></tr>
 <tr><td>6. Pressure hull</td><td>water leaks in and the ballast slowly fills (blow it or surface)</td></tr></table>
-<figure><img src="img/v12_en_damage.png" style="width:60%"><figcaption>Figure 23 – The damage report (<kbd>D</kbd>) after a depth-charge attack. The tower is at 30% (red), so the radio is out; the stern is at 40% (yellow), so we turn more slowly. The pressure hull is the colour of the number 6 under the keel.</figcaption></figure>
+<figure><img src="img/v12_en_damage.png" style="width:60%"><figcaption>Figure 26 – The damage report (<kbd>D</kbd>) after a depth-charge attack. The tower is at 30% (red), so the radio is out; the stern is at 40% (yellow), so we turn more slowly. The pressure hull is the colour of the number 6 under the keel.</figcaption></figure>
 <p><b>Repairs.</b> Nothing can be repaired at sea, only in the Malta dockyard (chapter 16). There every damaged section gains <b>1% every 4 minutes</b>, all at the same time. A section at 50%
 is as good as new after about 3 hours 20 minutes, a wrecked one after about 6 hours 40 minutes. This is realistic: in Malta repairs really took days, with the air raids going on all the while.
 If time is short you may decide to put to sea again with a half-repaired boat.</p>
@@ -462,7 +516,7 @@ runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torp
 <tr><td><b>Shallow (2 m)</b></td><td>hits, normal damage</td><td>hits</td></tr>
 <tr><td><b>Deep (5 m)</b></td><td>explodes under the keel and <b>breaks her back</b>: double damage (a tanker sinks from a single torpedo)</td><td><b>runs underneath</b> (the escorts draw about 3 m) and runs on</td></tr></table>
 <p>Tip: against a convoy fire set deep, so a torpedo that runs under an escort can still hit the merchant ship beyond. Against a destroyer, fire only set shallow.</p>
-<figure><img src="img/v16_en_tdeep.png" style="width:60%"><figcaption>Figure 24 – A torpedo set deep ran under the destroyer and hit the freighter beyond it (burning, 6000 GRT). The letter <b>D</b> after the TORP lamps shows the deep setting.</figcaption></figure>
+<figure><img src="img/v16_en_tdeep.png" style="width:60%"><figcaption>Figure 27 – A torpedo set deep ran under the destroyer and hit the freighter beyond it (burning, 6000 GRT). The letter <b>D</b> after the TORP lamps shows the deep setting.</figcaption></figure>
 <h3>Deck gun</h3>
 <p>U-class boats carried a 12-pounder (76 mm) deck gun. On the surface, <kbd>G</kbd> fires one round at the ship visible in the view direction,
 up to 5.5 km away. There are 120 rounds on board. Finish off small ships and damaged stragglers with the gun; torpedoes are precious.</p>
@@ -480,7 +534,7 @@ hard to see from the air, quick to dive and handy. The 10th Flotilla at Malta wa
 <tr><td>Torpedoes</td><td>4 bow tubes (21-inch), 8 Mk VIII torpedoes</td><td>4 tubes + 4 reloads, 45 kn, 4.5 km</td></tr>
 <tr><td>Gun</td><td>12-pounder (3-inch) deck gun</td><td>120 rounds, 5.5 km</td></tr>
 <tr><td>Machine gun</td><td>Lewis (.303)</td><td>against aircraft</td></tr>
-<tr><td>Diving depth</td><td>design test depth about 60 m</td><td>damage below 100 m, sea bed at 250 m</td></tr>
+<tr><td>Diving depth</td><td>design test depth about 60 m</td><td>damage below 100 m, implodes at 150 m</td></tr>
 <tr><td>Range on the surface</td><td>about 3,800 nautical miles at 10 knots</td><td>the same (about 11 days at full speed)</td></tr>
 <tr><td>Range submerged</td><td>about 23 miles at 8–9 knots, 120 miles at 2 knots</td><td>battery: 2.5 hours at full, 60 hours at slow speed</td></tr>
 <tr><td>Crew</td><td>about 31</td><td>–</td></tr></table>
@@ -488,9 +542,9 @@ hard to see from the air, quick to dive and handy. The 10th Flotilla at Malta wa
 small target. Weaknesses: few torpedoes, slow underwater (you cannot catch a convoy submerged), small battery.</p>
 
 <figure class="ship"><img src="img/ships/uclass.svg" style="width:62%">
-<figcaption>Figure 25 – <b>U-class submarine (HMS UNDERTOW and her sisters)</b>: side view. The conning tower with the two periscopes in the middle, the 12-pounder forward of it. The part below the waterline is shown faintly.</figcaption></figure>
+<figcaption>Figure 28 – <b>U-class submarine (HMS UNDERTOW and her sisters)</b>: side view. The conning tower with the two periscopes in the middle, the 12-pounder forward of it. The part below the waterline is shown faintly.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allysub.png">
-<figcaption>Figure 26 – <b>U-class submarine in the game</b>: a friendly boat on the surface, from 600 m at X4 periscope zoom.</figcaption></figure>
+<figcaption>Figure 29 – <b>U-class submarine in the game</b>: a friendly boat on the surface, from 600 m at X4 periscope zoom.</figcaption></figure>
 
 <h2>12. British units: our comrades</h2>
 <p>In the fleet missions (see chapter 14) you are not alone at sea. Friendly units show on the chart and on the hydrophone. Their names change with the period of the war,
@@ -505,17 +559,17 @@ just as boats came and went in reality.</p>
 <tr><td>L- and J-class destroyers (LIVELY, JERVIS)</td><td>1,700–1,900 t, 36 kn, six to eight 4.7-inch (120 mm) guns, torpedoes.</td><td>Gun range 6 km. Sinks if it takes too many hits.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/arethusa.svg" style="width:100%">
-<figcaption>Figure 27 – <b>Arethusa-class light cruiser (AURORA, PENELOPE)</b>: two funnels, two twin turrets forward and two aft.</figcaption></figure>
+<figcaption>Figure 30 – <b>Arethusa-class light cruiser (AURORA, PENELOPE)</b>: two funnels, two twin turrets forward and two aft.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/cruiser.png">
-<figcaption>Figure 28 – <b>Arethusa-class light cruiser (AURORA, PENELOPE) in the game</b>, from 3.3 km at X4 zoom. This is the Force K cruiser in 1940–42.</figcaption></figure>
+<figcaption>Figure 31 – <b>Arethusa-class light cruiser (AURORA, PENELOPE) in the game</b>, from 3.3 km at X4 zoom. This is the Force K cruiser in 1940–42.</figcaption></figure>
 <figure class="ship"><img src="img/ships/dido.svg" style="width:100%">
-<figcaption>Figure 29 – <b>Dido-class light cruiser (CLEOPATRA)</b>: upright funnels, three turrets forward and two aft.</figcaption></figure>
+<figcaption>Figure 32 – <b>Dido-class light cruiser (CLEOPATRA)</b>: upright funnels, three turrets forward and two aft.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/dido.png">
-<figcaption>Figure 30 – <b>Dido-class light cruiser (CLEOPATRA) in the game</b>, from 3.3 km at X4 zoom. From 1943 (mission 20 on) this is the Force K cruiser.</figcaption></figure>
+<figcaption>Figure 33 – <b>Dido-class light cruiser (CLEOPATRA) in the game</b>, from 3.3 km at X4 zoom. From 1943 (mission 20 on) this is the Force K cruiser.</figcaption></figure>
 <figure class="ship"><img src="img/ships/ldd.svg" style="width:70%">
-<figcaption>Figure 31 – <b>L-class destroyer (LIVELY, LANCE)</b>: one raked funnel, three twin turrets, torpedo tubes amidships. The J class (JERVIS) is similar.</figcaption></figure>
+<figcaption>Figure 34 – <b>L-class destroyer (LIVELY, LANCE)</b>: one raked funnel, three twin turrets, torpedo tubes amidships. The J class (JERVIS) is similar.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/allydd.png">
-<figcaption>Figure 32 – <b>L-class destroyer (LIVELY) in the game</b>, from 2 km at X4 zoom. JERVIS looks the same from 1943.</figcaption></figure>
+<figcaption>Figure 35 – <b>L-class destroyer (LIVELY) in the game</b>, from 2 km at X4 zoom. JERVIS looks the same from 1943.</figcaption></figure>
 <p>Names: 1940–41 UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942 UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44 UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
 <h2 class="brk">13. The enemy: Italian and German ships</h2>
@@ -530,21 +584,21 @@ the Italian ships and ran them with German crews under new designations (TA, KT)
 <tr><td><b>Aircraft</b></td><td>Cant Z.506 floatplanes, Ju 88 and other bombers from Sicily and Sardinia.</td><td>Patrol by day and bomb boats on the surface or shallow.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
-<figcaption>Figure 33 – <b>Italian freighter</b> (about 5000 GRT): superstructure and funnel amidships, hatches fore and aft, masts with cargo derricks.</figcaption></figure>
+<figcaption>Figure 36 – <b>Italian freighter</b> (about 5000 GRT): superstructure and funnel amidships, hatches fore and aft, masts with cargo derricks.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/freighter.png">
-<figcaption>Figure 34 – <b>Italian freighter in the game</b>, from 1.9 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 37 – <b>Italian freighter in the game</b>, from 1.9 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/tanker.svg" style="width:95%">
-<figcaption>Figure 35 – <b>Tanker</b>: engine room and funnel aft, the bridge amidships, the long low tank deck between them.</figcaption></figure>
+<figcaption>Figure 38 – <b>Tanker</b>: engine room and funnel aft, the bridge amidships, the long low tank deck between them.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/tanker.png">
-<figcaption>Figure 36 – <b>Tanker in the game</b>, from 2.3 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 39 – <b>Tanker in the game</b>, from 2.3 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/soldati.svg" style="width:68%">
-<figcaption>Figure 37 – <b>Soldati-class Italian destroyer</b>: one funnel, two twin turrets fore and aft, two sets of torpedo tubes.</figcaption></figure>
+<figcaption>Figure 40 – <b>Soldati-class Italian destroyer</b>: one funnel, two twin turrets fore and aft, two sets of torpedo tubes.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/destroyer.png">
-<figcaption>Figure 38 – <b>Soldati-class Italian destroyer in the game</b>, from 2 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 41 – <b>Soldati-class Italian destroyer in the game</b>, from 2 km at X4 zoom.</figcaption></figure>
 <figure class="ship"><img src="img/ships/spica.svg" style="width:52%">
-<figcaption>Figure 39 – <b>Spica-class torpedo boat</b>: small and low, one funnel, three 100 mm guns. The most common convoy escort.</figcaption></figure>
+<figcaption>Figure 42 – <b>Spica-class torpedo boat</b>: small and low, one funnel, three 100 mm guns. The most common convoy escort.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/torpboat.png">
-<figcaption>Figure 40 – <b>Spica-class torpedo boat in the game</b>, from 1.6 km at X4 zoom.</figcaption></figure>
+<figcaption>Figure 43 – <b>Spica-class torpedo boat in the game</b>, from 1.6 km at X4 zoom.</figcaption></figure>
 <h3>The hospital ship</h3>
 <p>Besides the convoys an <b>Italian hospital ship</b> sometimes crosses the area (in the career from mission 3, in every mode except training). The Regia Marina
 converted former liners (such as ARNO, PO, CALIFORNIA, GRADISCA) to bring the wounded home from North Africa. Under the Geneva Convention they had a white hull,
@@ -554,13 +608,13 @@ The periscope view has only 4 colours per line, so the game switches the palette
 On the charts it has a colour of its own: a white square with a red cross on the full chart, a red cross on the cabin chart table.
 If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follows: the patrol does not count and must be started again.</p>
 <figure class="ship"><img src="img/ships/hospital.svg" style="width:85%">
-<figcaption>Figure 41 – <b>Italian hospital ship</b> (former liner, about 8,000 GRT): white hull with a green band, red crosses on the side and the funnel, a row of lifeboats.</figcaption></figure>
+<figcaption>Figure 44 – <b>Italian hospital ship</b> (former liner, about 8,000 GRT): white hull with a green band, red crosses on the side and the funnel, a row of lifeboats.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_en.png">
-<figcaption>Figure 42 – <b>Italian hospital ship in the game</b> by day, from 3 km at X4 zoom: white hull, red crosses.</figcaption></figure>
+<figcaption>Figure 45 – <b>Italian hospital ship in the game</b> by day, from 3 km at X4 zoom: white hull, red crosses.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_night_en.png">
-<figcaption>Figure 43 – <b>The same at night</b>: the hospital ship sails fully lit while every other ship is blacked out.</figcaption></figure>
-<figure><img src="img/v17_en_hospmap.png" style="width:72%"><figcaption>Figure 44 – On the full chart the white square with the red cross is the hospital ship.</figcaption></figure>
-<figure><img src="img/v17_en_court.png" style="width:60%"><figcaption>Figure 45 – Court martial: you sank a hospital ship, and the patrol must be started again.</figcaption></figure>
+<figcaption>Figure 46 – <b>The same at night</b>: the hospital ship sails fully lit while every other ship is blacked out.</figcaption></figure>
+<figure><img src="img/v17_en_hospmap.png" style="width:72%"><figcaption>Figure 47 – On the full chart the white square with the red cross is the hospital ship.</figcaption></figure>
+<figure><img src="img/v17_en_court.png" style="width:60%"><figcaption>Figure 48 – Court martial: you sank a hospital ship, and the patrol must be started again.</figcaption></figure>
 <h3>German ships (September 1943 – 1944)</h3>
 <table><tr><th style="width:22%">Type</th><th style="width:36%">Real history</th><th>In the game</th></tr>
 <tr><td><b>TA torpedo boats</b></td><td>Seized Italian torpedo boats and destroyers with German crews.</td><td>Torpedo boat / destroyer; German escorts are more skilled.</td></tr>
@@ -588,7 +642,7 @@ A destroyer can also ram you if you stay on the surface or at periscope depth. I
 “WITH US: 3 SUBMARINES + FORCE K”. In a fleet objective the tonnage sunk <b>together</b> counts. Ships sunk by your comrades do not count as your own sinkings,
 but they bring the objective closer.</p>
 <figure class="half"><img src="img/v6_en_orders.png"> <img src="img/v6_en_radio.png">
-<figcaption>Figure 46 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
+<figcaption>Figure 49 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
 <h3>The radio</h3>
 <p>Radio messages can only be sent and received <b>shallower than 14 m</b> (at periscope depth or on the surface). A message that arrives while you are deep waits and appears when you come up.</p>
 <table><tr><th style="width:16%">Key</th><th>What it does</th></tr>
@@ -605,7 +659,7 @@ but they bring the objective closer.</p>
 <li>“URGE DOES NOT ANSWER...” – the boat was sunk by the escorts. “A FRIENDLY SHIP WAS SUNK!” – we have lost a unit.</li>
 <li>“DAMAGED, RETURNING” – the cruiser has taken too many hits and breaks off.</li>
 </ul>
-<figure><img src="img/v6_en_map.png"><figcaption>Figure 47 – On the full chart friendly units are sand-coloured rings (here the boats on their patrol line). Your own boat is a white blob with a heading line.</figcaption></figure>
+<figure><img src="img/v6_en_map.png"><figcaption>Figure 50 – On the full chart friendly units are sand-coloured rings (here the boats on their patrol line). Your own boat is a white blob with a heading line.</figcaption></figure>
 <h3>Working together</h3>
 <ul>
 <li>Your comrades only see the convoy from 8 km. If you find it first, report it at once (<kbd>1</kbd>), otherwise Force K stays in harbour.</li>
@@ -680,9 +734,9 @@ This way 10–20 hours of game time can be played in 15–60 minutes.</p>
 </ul>
 <p>The briefing marks <b>night missions</b> next to the start time ("START TIME: 22:00 - NIGHT"). These are career missions 5, 7, 8, 10, 16, 19, 20, 23, 25, 27, 28, 29 and 30, and in the long missions day also turns into night. There are no aircraft at night and you can close the convoy on the surface, but watch out for star shells.</p>
 <figure class="half"><img src="img/v8_en_nmalta.png"> <img src="img/v8_en_nconv.png">
-<figcaption>Figure 48 – The Maltese coast at night at X4: flickering town lights on the shore, and at the bottom right the flash of the Fort St Elmo lighthouse. Next to it a convoy lit by a star shell: a burning tanker, a freighter and the destroyer's gun flash on the left.</figcaption></figure>
+<figcaption>Figure 51 – The Maltese coast at night at X4: flickering town lights on the shore, and at the bottom right the flash of the Fort St Elmo lighthouse. Next to it a convoy lit by a star shell: a burning tanker, a freighter and the destroyer's gun flash on the left.</figcaption></figure>
 <figure class="half"><img src="img/v8_en_nflare.png"> <img src="img/v8_en_dfire.png">
-<figcaption>Figure 49 – A star shell lights up the convoy; the shell itself is in the upper part of the picture. A freighter burning by day, with flames and smoke.</figcaption></figure>
+<figcaption>Figure 52 – A star shell lights up the convoy; the shell itself is in the upper part of the picture. A freighter burning by day, with flames and smoke.</figcaption></figure>
 
 <h3>Weather: sea state and fog</h3>
 <p>The weather is drawn at the start of every mission (the first live patrol of the career always starts in a calm sea). The message line shows it in the first minute
@@ -696,7 +750,7 @@ The destroyers' ASDIC hears less well (three quarters of the range). Torpedoes s
 on the surface you make only three quarters speed.</td></tr>
 <tr><td>Fog</td><td>about 10% (only in quiet weather)</td><td>visibility at most 2.5 km even by day: the convoy is hard to find (listen to the hydrophone!), but you are harder to spot too, and no aircraft fly.</td></tr></table>
 <figure class="half"><img src="img/v13_en_fog.png"> <img src="img/v13_en_gale.png">
-<figcaption>Figure 50 – Fog by day: a grey-white sky and sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves have lifted the boat from 11 m to 6 m.</figcaption></figure>
+<figcaption>Figure 53 – Fog by day: a grey-white sky and sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves have lifted the boat from 11 m to 6 m.</figcaption></figure>
 <p><b>The sound of the storm.</b> In a rough sea and in a gale you hear the sea above 20 m: the roar of the waves washing over the boat, more often in a gale.
 On the surface in a gale the wind also howls in the bridge rails and the periscope standards. Below 20 m it is quiet.</p>
 <p>Tip: in a gale go below 25 m, where you no longer feel the sea and the destroyers can hardly find you. In fog you can attack from the surface even by day, as at night.</p>
@@ -706,10 +760,12 @@ On the surface in a gale the wind also howls in the bridge rails and the perisco
 How much cloud there is depends on the mission and the weather: in a calm sea the sky is sometimes perfectly clear, in a rough sea there are more clouds, and in a gale the sky is overcast and dark grey.
 By day you also see the <b>sun</b>: it rises in the east in the morning, stands highest in the south at noon and sets in the west in the evening (golden at dawn and dusk, and so are the clouds).
 At night, under a clear sky, you see the <b>moon</b> and the <b>stars</b>. The moon rises in the east at 18:00 and sets in the west at 06:00; its phase (crescent, half, gibbous, full) changes from mission to mission.
-In fog there are no clouds and no sun, moon or stars.</p>
+In fog there are no clouds and no sun, moon or stars.
+The clouds also show in the binoculars and at the periscope's X4 zoom, four times larger.</p>
 <p>Drawing the sky slows the game down a little (about 3% at the periscope, about 7% on the bridge), so you can turn it off with the <b>SKY GRAPHICS</b> item of the main menu.</p>
 <figure><img src="img/v18_en_sky_day.png" style="width:100%"><img src="img/v18_en_sky_dusk.png" style="width:100%"><img src="img/v18_en_sky_night.png" style="width:100%">
-<figcaption>Figure 51 – The sky: the sun and cumulus clouds in the afternoon (top), sunset in the west with a golden sun and cloud (middle), the gibbous moon and the stars at night (bottom).</figcaption></figure>
+<figcaption>Figure 54 – The sky: the sun and cumulus clouds in the afternoon (top), sunset in the west with a golden sun and cloud (middle), the gibbous moon and the stars at night (bottom).</figcaption></figure>
+<figure><img src="img/v19_hu_bino.png" style="width:60%"><figcaption>Figure 55 – A cumulus cloud in the binoculars.</figcaption></figure>
 
 <h2>18. Tactical tips</h2>
 <ul>

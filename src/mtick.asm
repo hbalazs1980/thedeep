@@ -4,6 +4,7 @@
 ; ---------------------------------------------------------------------
 ; called from the game loop: objectives, time limit, tutorial
 mission_tick:
+        call echo_tick
         ld a,(game_mode)
         cp GM_TUT
         call z,tut_tick
@@ -252,10 +253,14 @@ sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Hu
         db 162,106,3,25         ; 1: the airmen's dinghy
 
 ; ---------------------------------------------------------------------
-; tutorial: one prompt at a time, shown again every few seconds
+; tutorial: TUT_N steps.  Each shows its task (t_N) and, a few seconds
+; later, a hint (u_N), alternating.  '@'+letter in the texts is a game key
+; (action 'A'+n), written with the player's own key (keys.asm tut_fmt).
+TUT_N   equ 20
+TUT_SHIP equ 14                 ; the target ship turns up at this step
 tut_tick:
         ld a,(tut_step)
-        cp 12
+        cp TUT_N
         ret nc
         call tut_cond
         jr z,.notyet
@@ -264,12 +269,14 @@ tut_tick:
         xor a
         ld (tut_t),a
         ld (tut_flag),a
+        ld a,(map_scale)
+        ld (tut_val),a
         ld a,(tut_step)
-        cp 6
+        cp TUT_SHIP
         call z,tut_ship
         ld a,(tut_step)
-        cp 12
-        jr c,.show
+        cp TUT_N
+        jr c,.show0
         ld a,1
         ld (mis_result),a
         ld de,s_tutok
@@ -280,94 +287,120 @@ tut_tick:
         and 0x0F
         ret nz
         ld hl,tut_t
-        ld a,(hl)
         dec (hl)
-        and 0x1F
+        ld a,(hl)
+        and 0x0F
         ret nz
-.show:  ld a,(tut_step)
+        ld a,(hl)               ; every ~5 s: task and hint by turns
+        and 0x10
+        jr .show
+.show0: xor a
+.show:  ld b,0
+        jr z,.t
+        inc b
+.t:     ld a,(tut_step)
         add a,a
-        ld l,a
-        ld h,0
-        ld de,tut_strs
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
+        add a,b
+        call yc_tut_fmt         ; -> tut_buf, keys filled in
+        ld de,tut_buf
         ld a,3
         jp post_msg
-
-tut_strs:   dw t_0,t_1,t_2,t_3,t_4,t_5,t_6,t_7,t_8,t_9,t_10,t_11
 
 ; NZ when the current step is done
 tut_cond:
         ld a,(tut_step)
-        or a
-        jr nz,.s1
-        ld a,(rudder)
-        or a
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,tut_ctab
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        jp (hl)
+tut_ctab:   dw tc_rud, tc_tel, tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale
+            dw tc_flag, tc_perid, tc_elec, tc_dive, tc_periu, tc_zoom, tc_fire, tc_kill
+            dw tc_deep, tc_surf, tc_diesel, tc_dock
+tc_yes: or 1
         ret
-.s1:    dec a
-        jr nz,.s2
-        ld a,(telegraph)
-        cp 3
+tc_no:  xor a
         ret
-.s2:    dec a
-        jr nz,.s3
-        ld a,(tut_flag)         ; set when the chart was closed
-        or a
-        ret
-.s3:    dec a
-        jr nz,.s4
-        ld a,(engine)
-        xor 1
-        ret
-.s4:    dec a
-        jr nz,.s5
-        ld a,(sub_depth+1)
-        cp 7
-        jr nc,.y
-.n:     xor a
-        ret
-.y:     or 1
-        ret
-.s5:    dec a
-        jr nz,.s6
-        ld a,(peri_up)
-        or a
-        ret z
-        ld a,(zoom)
-        or a
-        ret
-.s6:    dec a
-        jr nz,.s7
-        ld a,(fired_t)          ; a torpedo was fired
-        or a
-        ret
-.s7:    dec a
-        jr nz,.s8
-        ld a,(kills+T_FREIGHTER)
-        or a
-        ret
-.s8:    dec a
-        jr nz,.s9
-        ld a,(tut_flag)         ; set when the outside view was used
-        or a
-        ret
-.s9:    dec a
-        jr nz,.s10
-        ld a,(sub_depth+1)
-        cp 40
-        jr nc,.y
-        jr .n
-.s10:   dec a
-        jr nz,.s11
-        ld a,(sub_depth+1)
-        cp 2
-        jr c,.y
-        jr .n
-.s11:   ld a,(docked)
-        or a
-        ret
+tc_rud:     ld a,(rudder)
+            or a
+            ret
+tc_tel:     ld a,(telegraph)    ; 0 back, 1 stop, 2 slow, 3 half, 4 full
+            cp 4
+            jp nc,tc_yes
+            jp tc_no
+tc_look:    ld hl,(peri_rel)
+            ld a,h
+            or l
+            ret
+tc_ahead:   ld hl,(peri_rel)
+            ld a,h
+            or l
+            jp z,tc_yes
+            jp tc_no
+tc_bino:    ld a,(bino)
+            or a
+            ret
+tc_nobino:  ld a,(bino)
+            or a
+            jp z,tc_yes
+            jp tc_no
+tc_flag:    ld a,(tut_flag)     ; chart closed / outside view used
+            or a
+            ret
+tc_scale:   ld a,(tut_val)
+            ld b,a
+            ld a,(map_scale)
+            cp b
+            ret
+tc_perid:   ld a,(peri_up)
+            or a
+            jp z,tc_yes
+            jp tc_no
+tc_elec:    ld a,(engine)       ; 0 electric
+            or a
+            jp z,tc_yes
+            jp tc_no
+tc_dive:    ld a,(sub_depth+1)
+            cp 8
+            jp nc,tc_yes
+            jp tc_no
+tc_periu:   ld a,(peri_up)
+            or a
+            ret z
+            ld a,(sub_depth+1)
+            cp 15
+            jp nc,tc_no
+            cp 2
+            jp nc,tc_yes
+            jp tc_no
+tc_zoom:    ld a,(zoom)
+            or a
+            ret
+tc_fire:    ld a,(fired_t)      ; a torpedo was fired
+            or a
+            ret
+tc_kill:    ld a,(kills+T_FREIGHTER)
+            or a
+            ret
+tc_deep:    ld a,(sub_depth+1)
+            cp 40
+            jp nc,tc_yes
+            jp tc_no
+tc_surf:    ld a,(sub_depth+1)
+            cp 2
+            jp c,tc_yes
+            jp tc_no
+tc_diesel:  ld a,(engine)
+            or a
+            ret
+tc_dock:    ld a,(docked)
+            or a
+            ret
 
 ; target ship for the tutorial: a slow lone freighter crossing ahead
 tut_ship:
@@ -376,3 +409,63 @@ tut_ship:
         ret
 
 ; ---------------------------------------------------------------------
+
+; ---------------------------------------------------------------------
+; echo sounder (Type 758N): while on, one sample every 8 game seconds into
+; echo_buf (seabed, own depth) and every 4th sample the water under the keel.
+echo_tick:
+        ld a,(echo_on)
+        or a
+        ret z
+        ld a,(clk_sec)
+        ld hl,echo_t
+        cp (hl)
+        ret z
+        and 7
+        ret nz
+        ld a,(clk_sec)
+        ld (hl),a
+        ; noisy trace: the stylus wanders a metre or two
+        ld a,(frame_cnt)
+        and 3
+        ld hl,floor_d
+        add a,(hl)
+        ld c,a
+        ld a,(echo_pos)
+        ld l,a
+        ld h,0
+        add hl,hl
+        ld de,echo_buf
+        add hl,de
+        ld (hl),c
+        inc hl
+        ld a,(sub_depth+1)
+        ld (hl),a
+        ld a,(echo_pos)
+        inc a
+        and ECHO_N-1
+        ld (echo_pos),a
+        ld a,(echo_n)
+        cp ECHO_N
+        jr nc,.full
+        inc a
+        ld (echo_n),a
+.full:  ld hl,echo_cnt
+        ld a,(hl)
+        inc (hl)
+        and 3
+        ret nz
+        ld de,m_keel
+        ld a,1
+        call post_msg
+        ld a,(sub_depth+1)
+        ld c,a
+        ld a,(floor_d)
+        sub c
+        jr nc,.p
+        xor a
+.p:     ld l,a
+        ld h,0
+        call pnum_a
+        ld de,s_spm
+        jp pstr
