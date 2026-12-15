@@ -1,0 +1,177 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes sub_depth+1 0
+pokes ballast 0
+w16 sub_vz 0
+pokes sea_state 0
+pokes fog 0
+w16 peri_rel 0
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+down 12
+wait 14
+up 12
+wait 14
+wait 30
+shot r_no.ppm
+pokes mis_no 24
+down 12
+wait 14
+up 12
+wait 14
+wait 40
+pokes ships+0 1 0 0 128 62 0 16 39 64 64 0 0 0 0 0 0 0
+pokes ships+17 0 0 0 0 0 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+34 2 0 0 172 63 0 200 50 64 64 0 0 0 0 0 0 0
+pokes ships+51 0 0 0 0 0 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+68 3 0 0 140 60 0 64 31 64 64 0 0 0 0 0 0 0
+pokes ships+85 0 0 0 0 0 0 0 0 0 0 0 0 0 50 0 5 0
+wait 60
+shot r_ships.ppm
+wait 4
+shot r_ships2.ppm
+w16 peri_rel 1536
+wait 40
+shot r_side.ppm
+w16 peri_rel 0
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+w16 sub_x 7000
+w16 sub_y 28500
+pokes sub_head+1 185
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+pokes air_st 1
+pokes air_seen 1
+pokes air_brg 185
+w16 air_dist 7000
+wait 1
+wait 40
+shot r_land.ppm
+peeks scl_tab 80
+peeks air_st 6
+peeks view_brg 2
+peeks sub_x 5
+pokes air_st 0
+pokes sub_depth+1 30
+wait 40
+shot r_deep.ppm
+pokes sub_depth+1 0
+down 12
+wait 14
+up 12
+wait 14
+wait 40
+shot r_off.ppm
+down 32
+wait 14
+up 32
+wait 14
+wait 60
+shot r_k.ppm
+down 32
+wait 14
+up 32
+wait 14
+wait 30

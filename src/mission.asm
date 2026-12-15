@@ -207,6 +207,7 @@ apply_mission:
         ld (air_st),a
         ld (air_seen),a
         ld (echo_on),a
+        ld (ext_view),a         ; outside view / radar off
         ld (echo_n),a
         ld (echo_pos),a
         ld (fl_rp),a

@@ -28,6 +28,13 @@ career_award:   push hl         ; award + service record page
                 ld hl,ca_award
         push af
         ld a,D_CARC
+        jr ov_go
+; D damage report (src/dmg.asm, DAT dmgc)
+dmg_show:       push hl
+                ld hl,dm_show
+        push af
+        ld a,D_DMGC
+        jr ov_go
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

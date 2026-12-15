@@ -1,11 +1,11 @@
 ; =====================================================================
-;  D = damage report page (code3, via yc_dmg_show; moved out of code2 to
-;  make room there).  The caller closes the full chart first.
+;  D = damage report page: DAT overlay over tx_block (dmgc), via the stub
+;  dmg_show in logst.asm.  The caller closes the full chart first.
 ; =====================================================================
 ; ---------------------------------------------------------------------
 ; D = damage report: side view with each section coloured by its state,
 ; list with condition %, effects and the dockyard repair time.  Frozen game.
-dmg_show:
+dm_show:
         xor a
         call scr_open
         ld hl,scr_pal+2*4       ; bands 2..8: navy, green, yellow, red
@@ -289,38 +289,4 @@ dpnum:  call utoa
         djnz .s
 .p:     jp pstr
 
-
-; K page (moved here from help.asm to free code2)
-help_keys:
-        call key_custom
-        jr z,.std
-        call keys_list_g        ; redefined: the real bindings
-        jr .e
-.std:   ld de,k_title
-        ld b,1
-        ld a,2
-        call scr_ctext
-        ld hl,k_tab
-        ld b,3
-.l:     ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        ld a,d
-        or e
-        jr z,.e
-        push hl
-        push bc
-        ld c,0
-        ld a,1
-        call scr_text
-        pop bc
-        pop hl
-        inc b
-        jr .l
-.e:     ld de,h_back
-        ld b,23
-        ld a,1
-        jp scr_ctext
-k_tab:  dw k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, 0
 

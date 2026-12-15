@@ -19,8 +19,8 @@ tour_check:
         jr nz,.cand
         inc b
         ld a,(ext_view)
-        or a
-        jr nz,.cand
+        dec a                   ; 1 = outside view (2, 3: radar)
+        jr z,.cand
         ld b,3
         ld a,(bino)
         or a

@@ -214,7 +214,11 @@ handle_input:
         ld a,(zoom)
         xor 1
         ld (zoom),a
-.nn:    KEYHIT K_V
+.nn:    KEYHIT K_Y
+        jr z,.ny
+        ld hl,rad_toggle        ; code3 radar.asm
+        call yc_hl
+.ny:    KEYHIT K_V
         jr z,.nv
         ld a,(ext_view)
         xor 1

@@ -409,6 +409,13 @@ render_ext:
         call sky_inval_all
         call view_shape_check
         call map_back
+        ld a,(ext_view)         ; bit 1: radar (code3 radar.asm)
+        and 2
+        jr z,.nrad
+        call rad_prof
+        ld hl,rad_render
+        jp yc_hl
+.nrad:
         ; the boat sinks in the picture for the first 48 m (surface row
         ; stays at 52), then the camera follows it down
         ld a,(sub_depth+1)
@@ -644,6 +651,39 @@ ext_palette:
         call set_view_palette
         xor a
         ld (need_pal),a
+        ret
+
+; radar: land class every RAD_STEP m along the view bearing -> rad_pf
+; (scl_tab is free scratch while the radar is shown)
+rad_prof:
+        ld hl,(sub_head)        ; antenna bearing = view bearing
+        ld de,(peri_rel)
+        add hl,de
+        ld (view_brg),hl
+        ld hl,sub_obj
+        ld de,rad_obj
+        ld bc,8
+        ldir
+        ld ix,rad_obj
+        ld iy,rad_pf
+        ld b,RAD_NP
+.l:     push bc
+        ld b,RAD_STEP/125       ; move_obj takes a signed 8.8 distance
+.m:     push bc
+        ld a,(view_brg+1)
+        ld hl,125*256
+        call move_obj
+        pop bc
+        djnz .m
+        call land_obj
+        ld (iy+0),a
+        inc iy
+        pop bc
+        djnz .l
+        ld hl,air_st            ; the patrol plane (code2 vars) for code3
+        ld de,rad_air
+        ld bc,6
+        ldir
         ret
 
 ; hull profile: dy, x0 (word), x1 (word), colour   (x relative to 0, centre 160)

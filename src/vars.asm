@@ -234,6 +234,11 @@ rs_type:    db 0
 rs_sink:    db 0
 rs_maxy:    db 0
 scl_tab:    ds 130
+rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes
+rad_obj     equ scl_tab+RAD_NP
+rad_air     equ scl_tab+RAD_NP+8 ; copy of air_st, air_seen, air_brg, air_alt, air_dist
+RAD_NP      equ 64
+RAD_STEP    equ 250
 
 ; career log and hall of fame (not in the game save; files THEDEEP.LOG / .HOF)
 car_cap:    ds 10           ; commander's name
@@ -250,12 +255,12 @@ str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ
 
 ; redefinable keys (menu: KEYS).  key_bind must follow key_def at KB_OFS.
-N_ACT       equ 31
+N_ACT       equ 32
 KB_OFS      equ N_ACT+2
 key_def:    db K_Q, K_A, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_W, K_S, K_E, K_C
             db K_SPACE, K_F, K_G, K_J, K_P, K_Z, K_X, K_R, K_N, K_B
             db K_V, K_TAB, K_M, K_T, K_H, K_K, K_D, K_1, K_2, K_3
-            db K_L
+            db K_L, K_Y
 key_magic:  dw 0
 key_bind:   ds N_ACT
             ASSERT key_bind == key_def+KB_OFS

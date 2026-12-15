@@ -351,7 +351,7 @@ kadd2:  ld c,a
         jr nz,.s
         ret
 
-; key bindings: THEDEEP.KEY (magic "K2" + N_ACT codes; K1 = 30 keys, before L)
+; key bindings: THEDEEP.KEY (magic "K3" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y)
 key_load:
         ld hl,key_magic
         ld de,key_fname
@@ -359,7 +359,7 @@ key_load:
         call file_read
         jr nz,key_reset
         ld hl,(key_magic)
-        ld de,'K'+'2'*256
+        ld de,'K'+'3'*256
         or a
         sbc hl,de
         jr z,key_prepare
@@ -368,7 +368,7 @@ key_reset:
         ld de,key_bind
         ld bc,N_ACT
         ldir
-        ld hl,'K'+'2'*256
+        ld hl,'K'+'3'*256
         ld (key_magic),hl
         jr key_prepare
 key_save:
@@ -441,6 +441,7 @@ K_K     equ 0x32
 K_SPACE equ 0x46
 K_P     equ 0x4C
 K_F     equ 0x0C
+K_Y     equ 0x12
 ; scr_xk values (kpress offset | bit<<8): the key that also closes its page
 KX_D    equ (K_D>>3) | ((1<<(K_D&7))<<8)
 KX_L    equ (K_L>>3) | ((1<<(K_L&7))<<8)
@@ -620,8 +621,10 @@ code3:
         INCLUDE "keys.asm"
         INCLUDE "echo.asm"
         INCLUDE "slots.asm"
-        INCLUDE "dmg.asm"
+        INCLUDE "helpk.asm"
         INCLUDE "train.asm"
+        INCLUDE "radio.asm"
+        INCLUDE "radar.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
@@ -659,3 +662,14 @@ carc:
 carc_end:
         SAVEBIN "../build/dat/carc.bin",carc,carc_end-carc
         ASSERT carc_end-carc <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  D damage report: overlay over tx_block (DAT entry dmgc), called
+;  through the stub dmg_show in src/logst.asm
+; ---------------------------------------------------------------------
+        ORG tx_block
+dmgc:
+        INCLUDE "dmg.asm"
+dmgc_end:
+        SAVEBIN "../build/dat/dmgc.bin",dmgc,dmgc_end-dmgc
+        ASSERT dmgc_end-dmgc <= TX_LEN
