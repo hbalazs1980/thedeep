@@ -9,6 +9,10 @@ DAT_BUFSZ   equ 640         ; also holds the DAT directory: 5 + 5*entries bytes 
 ; returns Z = ok, NZ = error
 dat_load:
         ld (dl_id),a
+        ld a,(dc_seg)           ; preloaded into RAM (more than 128 KB)?
+        or a
+        call nz,dc_go           ; carry: done from RAM
+        ret c
         ld a,b
         ld (dl_seg),a
         ld (dl_dst),hl
@@ -24,10 +28,8 @@ dat_load:
         ld bc,5
         call .rd
         jp nz,.errc
-        ld hl,(dat_buf)
-        ld de,'T'+256*'D'
-        or a
-        sbc hl,de
+        ld a,(dat_buf)
+        cp 'T'
         jp nz,.errc
         ld a,(dl_id)
         ld b,a
@@ -126,24 +128,23 @@ dat_load:
 
 ; next chunk size of the 24 bit counter dl_rem into BC (Z if nothing left)
 .chunk: ld hl,(dl_rem)
+        ld bc,DAT_BUFSZ
         ld a,(dl_rem+2)
         or a
         jr nz,.big
-        ld bc,DAT_BUFSZ
         push hl
         sbc hl,bc
         pop hl
         jr nc,.big
         ld b,h
         ld c,l
-        ld hl,0
+        ld h,a
+        ld l,a
         ld (dl_rem),hl
         ld a,b
         or c
         ret
-.big:   ld bc,DAT_BUFSZ
-        or a
-        sbc hl,bc
+.big:   sbc hl,bc               ; carry is clear here
         ld (dl_rem),hl
         ld a,(dl_rem+2)
         sbc a,0
@@ -156,6 +157,16 @@ dat_load:
         or a
         ret
 
+; the RAM copy of THEDEEP.DAT (src/dcinit.asm): its routine sits at WIN in
+; segment dc_seg; interrupts stay off while page 3 is not cur_p3
+dc_go:  di
+        out (0xB3),a
+        call WIN
+        ld a,(cur_p3)           ; flags are kept
+        out (0xB3),a
+        ei
+        ret
+dc_seg:     db 0
 dat_name:   db DATN_LEN
             db "THEDEEP.DAT"
 DATN_LEN equ $-dat_name-1

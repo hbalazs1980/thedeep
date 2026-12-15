@@ -1,0 +1,101 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+peeks dc_seg 1
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+pokes tut_step 14
+wait 50
+down 04
+wait 14
+up 04
+wait 200
+down 04
+wait 14
+up 04
+wait 300
+wait 100
+shot r0a.ppm
+down 12
+wait 14
+up 12
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot r1.ppm
+w16 peri_rel 40000
+wait 160
+shot r2.ppm
+peeks tut_step 1
+down 12
+wait 14
+up 12
+wait 200
+shot r3.ppm
+peeks tut_step 1
+peeks rad_tx 1
+down 10
+wait 14
+up 10
+wait 100
+peeks rad_tx 1
+w16 peri_rel 0
+wait 140
+shot r4.ppm
+down 34
+wait 14
+up 34
+wait 300
+shot echo.ppm
+peeks dc_seg 1
+down 34
+wait 14
+up 34
+wait 200
+wait 400
+shot done.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot back.ppm

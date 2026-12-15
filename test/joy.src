@@ -1,6 +1,8 @@
 wait 700
 type              load "file:thedeep.com"|
+wait 150
 wait 300
+pokes dc_seg 0
 down 74
 wait 10
 up 74

@@ -174,6 +174,9 @@ title_frame:
 
 ; ---------------------------------------------------------------------
 main_menu:
+        ld a,(dc_try)           ; once: copy THEDEEP.DAT into RAM if it fits
+        or a
+        call z,dc_init
         ld a,(tr_back)          ; after a lesson: straight back to KIKÉPZÉS
         or a
         jr z,.mm

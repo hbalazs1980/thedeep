@@ -2,7 +2,7 @@
 import sys
 def key(out,k,w=40,hold=14): out += [f'down {k}',f'wait {hold}',f'up {k}',f'wait {w}']
 def head(n, tours=False):
-    o=['wait 700','type              load "file:thedeep.com"|','wait 400','wait 30']
+    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','pokes dc_seg 0']
     key(o,46,60); key(o,46,100)
     o.append('shot menu.ppm')
     for i in range(n): key(o,39,30,20)
@@ -41,12 +41,12 @@ for i,o in enumerate(L): open(f'/tmp/sub/test/les{i}_hu.src','w').write('\n'.joi
 # guided tours per lesson, HU and EN, two shots 8 frames apart (the frame blinks)
 def head_en(n, tours):
     L=open('/tmp/sub/test/tut_en.src').read().split('\n')
-    o=L[:50]                      # boot + language switch in the main menu
+    o=L[:52]                      # boot + language switch in the main menu
     key(o,46,300); key(o,46,100)  # NEW GAME -> mode menu, KIKÉPZÉS -> lesson menu
     o.append('shot menu.ppm')
     for k in range(n): key(o,39,30,20)
     key(o,46,300); key(o,46,80); key(o,46,300); key(o,46,70)
-    if not tours: o.append('pokes tr_seen 255')
+    if not tours: o += ['pokes tr_seen 255','wait 30']*6
     o.append('wait 230')
     return o
 def tour(o,pfx,n,last=250):
@@ -77,3 +77,19 @@ key(o,12,200); o += ['shot r3.ppm','peeks tut_step 1','peeks rad_tx 1']; key(o,1
 open('/tmp/sub/test/les1_en.src','w').write('\n'.join(o)+'\n')
 o=head_en(4,False); o += ['pokes docked 1','wait 50']; done(o)
 open('/tmp/sub/test/les4_en.src','w').write('\n'.join(o)+'\n')
+
+# RAM copy of THEDEEP.DAT (1 MB): no 'pokes dc_seg 0'; screens come faster, so one SPACE less
+def head_c(n):
+    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','peeks dc_seg 1']
+    key(o,46,60); key(o,46,100)
+    for i in range(n): key(o,39,30,20)
+    o.append('shot menu2.ppm')
+    key(o,46,300); key(o,46,300); key(o,46,70)
+    o += ['pokes tr_seen 255','wait 30']*6
+    o.append('wait 230')
+    return o
+o=head_c(1); o += ['pokes tut_step 14','wait 50']; key(o,'04',200); key(o,'04',300)
+o += ['wait 100','shot r0a.ppm']; key(o,12,60); key(o,46,100); o += ['shot r1.ppm','w16 peri_rel 40000','wait 160','shot r2.ppm','peeks tut_step 1']
+key(o,12,200); o += ['shot r3.ppm','peeks tut_step 1','peeks rad_tx 1']; key(o,10,100); o += ['peeks rad_tx 1','w16 peri_rel 0','wait 140','shot r4.ppm']
+key(o,34,300); o += ['shot echo.ppm','peeks dc_seg 1']; key(o,34,200); done(o)
+open('/tmp/sub/test/cache_hu.src','w').write('\n'.join(o)+'\n')

@@ -1,5 +1,6 @@
 wait 700
 type              load "file:thedeep.com"|
+wait 150
 wait 30
 peeks exos_st 6
 peeks seg_got 4

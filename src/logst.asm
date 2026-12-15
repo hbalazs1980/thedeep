@@ -41,6 +41,13 @@ echo_show:      push hl
         push af
         ld a,D_ECHOC
         jr ov_go
+; preload THEDEEP.DAT into RAM if there is memory (src/dcinit.asm, DAT dcc)
+dc_init:        push hl
+                ld hl,dk_init
+        push af
+        ld a,D_DCC
+        jr ov_go
+dc_try:     db 0
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

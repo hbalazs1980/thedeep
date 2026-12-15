@@ -66,6 +66,7 @@ dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, spee
 
 <h2>2. Starting and requirements</h2>
 <p><b>Requirement: an Enterprise 128 (128 KB RAM)</b>; no expansion is needed, but it also runs on expanded machines (e.g. 1 MB). EXOS 2.x and IS-BASIC are needed. At start the game checks that it gets the memory it needs: the three video segments and two free 16 KB segments for the two alternating parts of the program. If not, it says “128 KB FREE RAM NEEDED”.</p>
+<p><b>More memory: everything goes into RAM.</b> If the machine has more than 128 KB (an expanded machine, e.g. 512 KB or 1 MB), the game copies the whole THEDEEP.DAT file into free memory at start, when the main menu first appears. After that it does not read the card or disk at all during play: pictures, texts, the language switch, the guided tours, the D and L pages and the mission screens come from memory, faster. This happens by itself; there is nothing to set. Start-up takes a little longer because of it. A full copy needs about 190 KB of free memory on top of the game's own parts (twelve 16 KB segments: one for the copy routine, ten for the file, and one the game leaves free for EXOS so that saving and the patrol log have room). With less free memory the start of the file goes into RAM and only the rest is read from disk. A 128 KB machine has no free segment, so there everything stays as before: the game reads the disk during play.</p>
 <p>The game consists of two files. Copy both into the same directory (SD card, disk):</p>
 <table><tr><th style="width:26%%">File</th><th>What it is</th></tr>
 <tr><td><b>THEDEEP.COM</b></td><td>The program (EXOS type 5 machine code).</td></tr>
@@ -882,6 +883,7 @@ The clouds also show in the binoculars and at the periscope's X4 zoom, four time
 <h2>19. Technical notes</h2>
 <ul>
 <li>128 KB is enough: two further parts of the program live in two separate RAM segments and take turns in page 2, and pictures, texts and music are loaded from THEDEEP.DAT.</li>
+<li>With more than 128 KB, THEDEEP.DAT is copied into memory at start (see chapter 2) and there are no disk reads during play.</li>
 <li>The periscope view is made of 32 bands, each with its own palette, so a smooth sky and sea gradient appears even with 4 colours.</li>
 <li>The full-screen pages (briefing, jacket, sunken boat) are built from 16-colour bands, each with its own palette.</li>
 <li>The rounded edge of the eyepiece and the binocular outline are drawn by the Nick video chip with margins that change line by line.</li>

@@ -681,6 +681,13 @@ dmgc_end:
 ;  through the stub echo_show in src/logst.asm (it uses no code3 texts)
 ; ---------------------------------------------------------------------
         ORG tx_block
+dcc:
+        INCLUDE "dcinit.asm"
+dcc_end:
+        SAVEBIN "../build/dat/dcc.bin",dcc,dcc_end-dcc
+        ASSERT dcc_end-dcc <= TX_LEN
+
+        ORG tx_block
 echoc:
         INCLUDE "echo.asm"
 echoc_end:

@@ -1,9 +1,11 @@
 wait 700
 type              load "file:thedeep.com"|
+wait 150
 wait 400
 peeks seg_x 1
 peeks start_err 1
 shot m1.ppm
+pokes dc_seg 0
 down 39
 wait 6
 up 39
