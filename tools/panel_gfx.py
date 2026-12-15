@@ -253,3 +253,36 @@ for y in range(PH):
         prev.putpixel((x, y), nick_rgb(PANEL_PAL[pimg[y][x]]))
 prev.resize((PW * 2, PH * 2), Image.NEAREST).save(os.path.join(OUT, 'panel_preview.png'))
 print('panel gfx: raw %d bytes, rle %d bytes' % (len(pbytes), len(prle)))
+
+# ---- extra panel row 13 (radar / echo sounder lamps) + the 2-line gaps between
+# text rows 7..12 (LPT entries, see gen.py).  Loaded into SEG_VA (FC) at 0x3C00
+# (= "panel row 24" when FC is mapped): 8 lines row 13, 2 lines chart gap,
+# 2 lines plain steel gap.  One file per language (labels).
+def _enc(img):
+    out = []
+    for row in img:
+        for bx in range(0, PW, 4):
+            b = 0
+            for p in range(4):
+                c = row[bx + p]
+                if c & 1: b |= 0x80 >> p
+                if c & 2: b |= 0x08 >> p
+            out.append(b)
+    return out
+PROW_LAMPS = (6, 25)        # lamp columns (radar.asm rad_lamps)
+for _tag, _lbl in (('hu', ((0, 'RADAR'), (13, 'MÉLYSÉGMÉRŐ'))), ('en', ((0, 'RADAR'), (12, 'ECHO SOUNDER')))):
+    _save, _saveh = pimg, PH
+    PH = 12
+    pimg = [[P_STEEL] * PW for _ in range(PH)]
+    for _c, _s in _lbl:
+        ptext(_c * 8, 0, _s, P_BLACK)
+    for _c in PROW_LAMPS:
+        pdisc(_c * 8 + 3.5, 3.5, 3.6, P_BLACK)
+    for _y in (8, 9):                       # chart gap: chart background continues
+        for _x in range(MAPX0, 320):
+            pimg[_y][_x] = P_CREAM
+        pimg[_y][MAPX0] = pimg[_y][319] = P_BLACK
+    for _gx in range(MAPX0 + 16, 319, 16):
+        pimg[8][_gx] = P_STEEL
+    wbin('prow_%s.bin' % _tag, _enc(pimg))
+    pimg, PH = _save, _saveh

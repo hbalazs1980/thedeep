@@ -24,6 +24,11 @@ panel_init:
         ld b,SEG_PN
         ld hl,WIN
         call dat_load
+        ld a,(lang)             ; row 13 (RADAR / ECHO lamps) and the row gaps
+        add a,D_PROW_HU
+        ld b,SEG_VA
+        ld hl,WIN+(NICK_PROW&0x3FFF)
+        call dat_load
         ld a,SEG_PN
         ld (cur_p3),a
         out (0xB3),a

@@ -998,18 +998,28 @@ ext_water = [nickf(0.02, 0.32 * (1 - l / 17.0), 0.75 * (1 - l / 19.0)) for l in 
 w('shapes.inc', ['bino_lm:'] + dbrow(bino_lm, 16) + ['bino_notch:'] + dbrow(bino_notch, 16) + ['ext_water:'] + dbrow(ext_water, 16))
 head = ent(10, MB4, LM, RM, NICK_STAT, STAT_PAL)
 rest = []
-for i in range(13):
+NICK_PROW = 0x3C00   # panel row 13 + gap lines (panel_gfx.py prow_*.bin, in SEG_VA)
+rest += ent(64, MB4, LM, RM, NICK_PANEL, PANEL_PAL)              # rows 0..7 in one entry
+rest += ent(2, MB4, LM, RM, NICK_PROW + 640, PANEL_PAL)
+for i in range(8, 13):
     rest += ent(8, MB4, LM, RM, NICK_PANEL + i * 640, PANEL_PAL)
+    if 8 <= i <= 11:     # 2-line gap under the text rows 7..11 (chart continues on the right)
+        rest += ent(2, MB4, LM, RM, NICK_PROW + 640, PANEL_PAL)
+rest += ent(2, MB4, LM, RM, NICK_PROW + 800, PANEL_PAL)     # plain gap under row 12
+rest += ent(8, MB4, LM, RM, NICK_PROW, PANEL_PAL)           # row 13: RADAR / ECHO lamps
+LPT_NPANEL = 13
 rest += ent(10, MB4, LM, RM, NICK_MSG, MSG_PAL)
 # border / sync part (as used by EXOS)
+# 20 lines fewer than EXOS's (the panel got 20 lines taller): top border 34 -> 14 lines,
+# so the picture ends on the same TV line as before and starts 26 lines after vsync
 tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0x3F),
-        (0xFF, 0x10, 0x3F, 0x20), (0xFC, 0x12, 0x06, 0x3F), (0xDE, 0x13, 0x3F, 0x00)]
+        (0xFF, 0x10, 0x3F, 0x20), (0xFC, 0x12, 0x06, 0x3F), (0xF2, 0x13, 0x3F, 0x00)]
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
 w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'RAD_C0 equ 0x%02X' % nick(0,1,0), 'RAD_C1 equ 0x%02X' % nick(0,3,0), 'RAD_C2 equ 0x%02X' % nick(1,5,1), 'RAD_C3 equ 0x%02X' % nick(5,7,2), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
-              'LPT_E_MSG equ LPT_E_PANEL+16*13', 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
+              'LPT_E_MSG equ LPT_E_PANEL+16*%d' % LPT_NPANEL, 'LPT_NREST equ %d' % (LPT_NPANEL + 1), 'NICK_PROW equ 0x%04X' % NICK_PROW, 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +
   ['LPT_REST_LEN equ %d' % len(rest), 'lpt_vplm:'] + dbrow(vp_lm, 16))
 # visual range per half-hour (metres)

@@ -101,8 +101,8 @@ scr_lpt:
         ret
 .n:     or 1
         ret
-.tail:  ld hl,lpt_rest+16*14    ; sync / border tail
-        ld bc,LPT_REST_LEN-16*14
+.tail:  ld hl,lpt_rest+16*LPT_NREST ; sync / border tail
+        ld bc,LPT_REST_LEN-16*LPT_NREST
         ldir
         ; fall through
 scr_ports:
@@ -121,7 +121,7 @@ scr_ports:
         ret
 
 ; 26 empty lines above / below the page (LD1 -> zero bytes at the end of FD)
-scr_fill:   db 256-26,0x22,LPT_LM0,LPT_LM0+40, 0x80,0x7E, 0,0, 0,0,0,0,0,0,0,0
+scr_fill:   db 256-46,0x22,LPT_LM0,LPT_LM0+40, 0x80,0x7E, 0,0, 0,0,0,0,0,0,0,0
 
 scr_pal_default:
         ld hl,scr_pal

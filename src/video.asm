@@ -108,12 +108,24 @@ nick_lpt_ports:
         ret
 
 ; A = segment: fill with zero
+; clearing the panel segment also blanks panel row 13 and the row gaps (SEG_VA
+; NICK_PROW..), so menus and the title show no lamps; panel_init loads them again
 clear_seg:
-        ld (cur_p3),a
-        out (0xB3),a
-        ld hl,WIN
-        ld de,WIN+1
+        cp SEG_PN
+        jr nz,.go
+        push af
+        ld a,SEG_VA
+        ld hl,WIN+(NICK_PROW&0x3FFF)
+        ld bc,0x3FF
+        call .clr
+        pop af
+.go:    ld hl,WIN
         ld bc,0x3FFF
+.clr:   ld (cur_p3),a
+        out (0xB3),a
+        ld e,l
+        ld d,h
+        inc de
         ld (hl),0
         ldir
         ret
