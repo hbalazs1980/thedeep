@@ -1368,3 +1368,641 @@ hosp_tick:
         ld hl,0x0C00
         call speed_toward
         jp ship_move
+
+; =====================================================================
+;  sky: clouds, sun, moon and stars in the periscope / bridge picture
+;  (draw_periscope calls draw_sky before land and ships).  Menu item
+;  SKY GRAPHICS (sky_on) turns it all off.
+;  - 16 clouds round the horizon (gen/clouds.inc); how many show depends
+;    on the sea state and the mission.  White with a grey underside
+;    (colours 3 and 2: golden at dawn and dusk), dark grey in a gale.
+;    They drift 2 units a game second.
+;  - the sun by day (not in a gale), from ESE at 06:00 through the south
+;    to WSW at 19:00, highest at noon (height squeezed into the picture).
+;  - at night the moon (18:00-06:00, phase per mission) when cover < 12,
+;    stars (gen/clouds.inc STARS) when cover < 8.  No clouds at night.
+;  - nothing in fog.  Everything stays in rows 20..HORIZON-1.
+;  Speed: the sky is drawn only when it changed for that back buffer (key
+;  = cloud and star screen offsets, clock minute and hour, zoom, weather,
+;  cover).  Otherwise only the rows the band clear wiped are redrawn.  The
+;  sky rows are kept out of the band (hl_ymin/hl_ymax) like the reticle;
+;  each buffer keeps its own sky extent to wipe on the next change.
+; =====================================================================
+SKY_KEY equ 8
+draw_sky:
+        ld hl,(hl_ymin)
+        push hl
+        call sky_key
+        ld a,(back_buf)
+        ld hl,sky_st
+        or a
+        jr z,.b0
+        ld hl,sky_st+SKY_KEY+2
+.b0:    ld (sky_ptr),hl
+        ld de,sky_new
+        ld b,SKY_KEY
+.cmp:   ld a,(de)
+        cp (hl)
+        jr nz,.chg
+        inc de
+        inc hl
+        djnz .cmp
+        ; same sky: redraw only the rows the band clear wiped
+        ld a,(back_buf)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,band_tab
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld c,(hl)
+        cp 12
+        jr nc,.l2
+        ld a,12
+.l2:    ld (sky_lo),a
+        ld a,c
+        ld (sky_hi),a
+        ld hl,(sky_ptr)         ; band misses this buffer's sky rows: done
+        ld de,SKY_KEY
+        add hl,de
+        ld a,(sky_lo)
+        inc hl
+        cp (hl)                 ; lo > y1?
+        jr z,.draw
+        jr nc,.r
+        dec hl
+        ld a,c
+        cp (hl)                 ; hi < y0?
+        jr c,.r
+        jr .draw
+.chg:   ; new sky: wipe this buffer's old sky rows, keep the new key
+        ld hl,(sky_ptr)
+        ld de,SKY_KEY
+        add hl,de
+        ld b,(hl)
+        inc hl
+        ld a,(hl)
+        sub b
+        jr c,.nw
+        inc a
+        ld c,a
+        call vclear_rows
+.nw:    ld hl,sky_new
+        ld de,(sky_ptr)
+        ld bc,SKY_KEY
+        ldir
+        xor a
+        ld (sky_lo),a
+        dec a
+        ld (sky_hi),a
+.draw:  ld a,255
+        ld (hl_ymin),a
+        xor a
+        ld (hl_ymax),a
+        call sky_draw
+        ld a,(sky_lo)
+        or a
+        jr nz,.r
+        ld hl,(sky_ptr)         ; full redraw: remember the extent
+        ld de,SKY_KEY
+        add hl,de
+        ld a,(hl_ymin)
+        ld (hl),a
+        inc hl
+        ld a,(hl_ymax)
+        ld (hl),a
+.r:     pop hl
+        ld (hl_ymin),hl
+        ret
+
+; the back buffer was cleared whole (render_view .full)
+sky_inval:
+        push af
+        push hl
+        ld a,(back_buf)
+        ld hl,sky_st+SKY_KEY-1
+        or a
+        jr z,.b
+        ld hl,sky_st+2*SKY_KEY+1
+.b:     ld (hl),0xFF            ; key: cover byte 0xFF never matches
+        inc hl
+        ld (hl),255             ; extent empty
+        inc hl
+        ld (hl),0
+        pop hl
+        pop af
+        ret
+
+; both buffers hold something else (external view): wipe all sky rows next time
+sky_inval_all:
+        ld hl,sky_st+SKY_KEY-1
+        call .one
+        ld hl,sky_st+2*SKY_KEY+1
+.one:   ld (hl),0xFF
+        inc hl
+        ld (hl),20
+        inc hl
+        ld (hl),HORIZON-1
+        ret
+
+; HL >>= sky_sh (arithmetic)
+sky_shr:
+        ld a,(sky_sh)
+        ld b,a
+.s:     sra h
+        rr l
+        djnz .s
+        ret
+
+sky_key:
+        ld a,(zoom)
+        or a
+        ld a,5
+        jr z,.z
+        ld a,3
+.z:     ld (sky_sh),a
+        cp 5
+        ld a,0x24               ; X1: 0x1400 + 120 px * 32
+        jr z,.z2
+        ld a,0x14               ; X4: 0x0500 + 480 px * 8
+.z2:    ld (sky_rej),a
+        call cld_count
+        ld (cld_n),a
+        ld b,a
+        ld a,(sky_on)
+        or a
+        ld a,b
+        jr nz,.on
+        ld a,0xFE               ; off: one last wipe, then nothing
+.on:    ld (sky_new+7),a
+        ; drift with the game clock
+        ld a,(clk_sec)
+        ld hl,cld_last
+        ld b,(hl)
+        ld (hl),a
+        sub b
+        jr nc,.d1
+        add a,60
+.d1:    ld e,a
+        ld d,0
+        ld hl,(cld_drift)
+        add hl,de
+        add hl,de
+        ld (cld_drift),hl
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        call sky_shr
+        ld (sky_new),hl
+        ld hl,0
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        call sky_shr
+        ld (sky_new+2),hl
+        ld a,(clk_min)
+        ld (sky_new+4),a
+        ld a,(clk_hour)
+        ld (sky_new+5),a
+        ld a,(sea_state)
+        add a,a
+        ld b,a
+        ld a,(fog)
+        add a,a
+        add a,a
+        add a,a
+        or b
+        ld b,a
+        ld a,(zoom)
+        or b
+        ld (sky_new+6),a
+        ret
+
+; how many clouds: cld_cnt[sea*4 + (mission bits & 3)]
+cld_count:
+        ld a,(mis_rec+9)
+        ld b,a
+        ld a,(mis_rec+10)
+        add a,b
+        ld b,a
+        ld a,(mis_no)
+        add a,b
+        and 3
+        ld b,a
+        ld a,(sea_state)
+        add a,a
+        add a,a
+        add a,b
+        ld e,a
+        ld d,0
+        ld hl,cld_cnt
+        add hl,de
+        ld a,(hl)
+        ret
+
+sky_draw:
+        ld a,(sky_on)
+        or a
+        ret z
+        ld a,(fog)
+        or a
+        ret nz
+        call is_night
+        jr c,.night
+        ld a,(sea_state)
+        cp 3
+        call nz,sun_draw
+        jp clouds_draw
+.night: ld a,(cld_n)
+        cp 8
+        call c,stars_draw
+        ld a,(cld_n)
+        cp 12
+        ret nc
+        jp moon_draw
+
+clouds_draw:
+        ld a,(sea_state)
+        cp 3
+        ld bc,0x0302            ; body 3, underside 2
+        jr nz,.c
+        ld bc,0x0202            ; gale: dark grey all over
+.c:     ld (cld_shade),bc       ; cld_shade = C, cld_body = B
+        ld a,(cld_n)
+        or a
+        ret z
+        ld b,a
+        ld ix,cld_tab
+.lp:    push bc
+        ld h,(ix+0)
+        ld l,0
+        ld de,(cld_drift)
+        add hl,de
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld c,(ix+1)
+        ld e,(ix+2)
+        ld d,(ix+3)
+        call sky_obj
+        pop bc
+        ld de,4
+        add ix,de
+        djnz .lp
+        ret
+
+; minutes since midnight -> HL
+sky_min:
+        ld a,(clk_hour)
+        ld e,a
+        ld d,0
+        ld a,60
+        call mul16x8
+        ld a,(clk_min)
+        ld e,a
+        ld d,0
+        add hl,de
+        ret
+
+; sun: up 06:00 (360) .. 19:00 (1140)
+sun_draw:
+        call sky_min
+        ld de,360
+        or a
+        sbc hl,de
+        ret c
+        ld de,780
+        sbc hl,de
+        ret nc
+        add hl,de               ; t = 0..779
+        ex de,hl
+        ld a,84                 ; f = t * 256/780
+        call mul16x8
+        ld a,h                  ; f 0..255
+        ld bc,0x0303
+        ld (cld_shade),bc
+        ld de,sun_shape
+        ld c,72                 ; azimuth 72 (ESE) .. 184 (WSW)
+        ld b,112
+        jr body_draw
+
+; moon: up 18:00 (1080) .. 06:00, phase from the mission
+moon_draw:
+        call sky_min
+        ld de,1080
+        or a
+        sbc hl,de
+        jr nc,.p
+        ld de,1440
+        add hl,de
+.p:     ld de,720
+        or a
+        sbc hl,de
+        ret nc
+        add hl,de
+        ex de,hl
+        ld a,91                 ; f = t * 256/720
+        call mul16x8
+        ld a,h
+        ld bc,0x0303
+        ld (cld_shade),bc
+        ld de,moon_shape
+        ld c,80
+        ld b,96
+        call body_draw
+        ; phase: dark part = the same disc in sky colour, shifted left
+        ld a,(mis_no)
+        ld b,a
+        ld a,(clk_day)
+        add a,b
+        and 3
+        ret z                   ; full moon
+        ld e,a
+        ld d,0
+        ld hl,moon_cut-1
+        add hl,de
+        ld a,(hl)
+        ld (sky_dx),a
+        xor a
+        ld (cld_shade),a
+        ld (cld_body),a
+        ld a,(sky_f)
+        ld de,moon_shape
+        ld c,80
+        ld b,96
+        call body_draw
+        xor a
+        ld (sky_dx),a
+        ret
+moon_cut:   db -3,-5,-7         ; crescent, half, gibbous
+
+; A = f (0..255 across the sky), C = azimuth hi at f=0, B = azimuth span,
+; DE = shape, (sky_dx) = x shift in pixels.  Height: sin(f/2), squeezed
+; into the picture: bottom row HORIZON-1 at f=0/255, HORIZON-26 at noon.
+body_draw:
+        ld (sky_f),a
+        push de
+        push bc
+        ld e,a
+        ld d,0
+        ld a,b
+        call mul16x8            ; HL = f * span
+        pop bc
+        ld a,c
+        add a,h
+        ld h,a                  ; azimuth
+        ld a,(sky_dx)
+        ld e,a
+        add a,a
+        sbc a,a
+        ld d,a
+        ex de,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; dx * 32
+        add hl,de
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        push hl
+        ld a,(sky_f)
+        srl a
+        call sin_a
+        ld e,a
+        ld d,0
+        ld a,51
+        call mul16x8            ; H = height 0..25
+        ld a,HORIZON-1
+        sub h
+        ld c,a
+        pop hl
+        pop de
+        ; fall into sky_obj
+
+; HL = bearing relative to the view, C = bottom row at X1,
+; DE = shape (half width, then x0,x1 per row bottom up, 0x80 ends)
+sky_obj:
+        ld (cld_sp),de
+        ld a,(sky_rej)          ; |rel| < half view + widest shape
+        ld b,a
+        add a,h
+        sla b
+        cp b
+        ret nc
+        call sky_shr
+        ld de,160
+        add hl,de
+        ld (cld_xc),hl
+        ld de,(cld_sp)
+        ld a,(de)
+        ld e,a
+        ld d,0
+        ld a,(zoom)
+        or a
+        jr z,.hw
+        ex de,hl
+        add hl,hl
+        add hl,hl
+        ex de,hl
+.hw:    push hl                 ; on screen?  xc+hw > 0 and xc-hw < 320
+        add hl,de
+        bit 7,h
+        pop hl
+        ret nz
+        or a
+        sbc hl,de
+        bit 7,h
+        jr nz,.on
+        ld de,320
+        sbc hl,de
+        ret nc
+.on:    ld a,(zoom)
+        or a
+        ld a,c
+        jr z,.y
+        ld a,HORIZON            ; X4: y = HORIZON - 4*(HORIZON - y)
+        sub c
+        add a,a
+        add a,a
+        ld c,a
+        ld a,HORIZON
+        sub c
+        ret c
+.y:     ld (cld_y),a
+        ld hl,sky_lo            ; all rows above the wiped band: nothing to do
+        cp (hl)
+        ret c
+        ld a,(cld_shade)
+        ld (cld_c),a
+        ld hl,(cld_sp)
+        inc hl
+.row:   ld a,(hl)
+        cp 0x80
+        ret z
+        push hl
+        call cld_x
+        ld (cld_x0),de
+        pop hl
+        inc hl
+        ld a,(hl)
+        inc hl
+        push hl
+        call cld_x
+        ld (cld_x1),de
+        ld a,(zoom)
+        or a
+        ld a,1
+        jr z,.r
+        ld a,4
+.r:     ld (cld_rep),a
+.rl:    ld a,(cld_y)
+        cp 20
+        jr c,.done
+        call sky_rowok
+        jr c,.skip
+        ld b,a
+        ld de,(cld_x0)
+        ld hl,(cld_x1)
+        ld a,(cld_c)
+        call hline
+.skip:  ld a,(cld_body)
+        ld (cld_c),a
+        ld hl,cld_y
+        dec (hl)
+        ld hl,cld_rep
+        dec (hl)
+        jr nz,.rl
+        pop hl
+        jr .row
+.done:  pop hl
+        ret
+
+; A = row: carry if it must not be drawn (outside 20..HORIZON-1 or outside
+; sky_lo..sky_hi).  Keeps A.
+sky_rowok:
+        cp 20
+        ret c
+        cp HORIZON
+        ccf
+        ret c
+        push hl
+        ld hl,sky_lo
+        cp (hl)
+        jr c,.x
+        inc hl
+        push bc
+        ld b,a
+        ld a,(hl)
+        cp b
+        ld a,b
+        pop bc
+.x:     pop hl
+        ret
+
+; A = signed offset in pixels (x4 when zoomed) -> DE = cld_xc + offset
+cld_x:  ld l,a
+        add a,a
+        sbc a,a
+        ld h,a
+        ld a,(zoom)
+        or a
+        jr z,.n
+        add hl,hl
+        add hl,hl
+.n:     ld de,(cld_xc)
+        add hl,de
+        ex de,hl
+        ret
+
+; stars: single pixels in colour 3
+stars_draw:
+        ld hl,stars
+        ld b,N_STARS
+.lp:    push bc
+        ld a,(hl)
+        inc hl
+        ld c,(hl)
+        inc hl
+        push hl
+        ld h,a
+        ld l,0
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld a,h                  ; |rel| < 0x1600
+        add a,0x16
+        cp 0x2C
+        jr nc,.nx
+        call sky_shr
+        ld de,160
+        add hl,de
+        bit 7,h
+        jr nz,.nx
+        ld de,320
+        or a
+        sbc hl,de
+        jr nc,.nx
+        add hl,de
+        ld a,(zoom)
+        or a
+        ld a,c
+        jr z,.y
+        ld a,HORIZON
+        sub c
+        add a,a
+        add a,a
+        ld c,a
+        ld a,HORIZON
+        sub c
+        jr c,.nx
+.y:     call sky_rowok
+        jr c,.nx
+        ld (sky_row),a
+        ld b,a
+        ex de,hl
+        ld a,3
+        call pset
+        ld a,(sky_row)          ; pset does not track the rows
+        ld hl,hl_ymin
+        cp (hl)
+        jr nc,.t1
+        ld (hl),a
+.t1:    inc hl
+        cp (hl)
+        jr c,.nx
+        ld (hl),a
+.nx:    pop hl
+        pop bc
+        djnz .lp
+        ret
+
+cld_cnt:    db 0,4,8,12, 4,8,12,16, 10,13,16,16, 16,16,16,16
+cld_drift:  dw 0
+cld_last:   db 0
+cld_n:      db 0
+cld_xc:     dw 0
+cld_x0:     dw 0
+cld_x1:     dw 0
+cld_sp:     dw 0
+cld_y:      db 0
+cld_rep:    db 0
+cld_c:      db 0
+cld_shade:  db 0
+cld_body:   db 0
+sky_sh:     db 5
+sky_rej:    db 0x24
+sky_lo:     db 0
+sky_hi:     db 0                ; must follow sky_lo
+sky_f:      db 0
+sky_dx:     db 0
+sky_row:    db 0
+sky_ptr:    dw sky_st
+sky_new:    ds SKY_KEY
+sky_st:     ds SKY_KEY
+            db 255,0
+            ds SKY_KEY
+            db 255,0
+        INCLUDE "gen/clouds.inc"

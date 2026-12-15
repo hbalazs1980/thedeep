@@ -223,6 +223,7 @@ log_name:   db 11,"THEDEEP.LOG"
 hof_name:   db 11,"THEDEEP.HOF"
 ctrl_mode:  db 1
 music_on:   db 1
+sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ

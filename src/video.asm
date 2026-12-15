@@ -376,8 +376,25 @@ hline_nc:                       ; entry without clipping: DE<HL valid
         ld a,(hl_n)
         dec a
         jr z,.right
-        ld b,a
+        ld b,a                  ; fill 4 bytes a turn
+        srl b
+        jr nc,.m1
+        ld (hl),e
+        inc hl
+.m1:    srl b
+        jr nc,.m2
+        ld (hl),e
+        inc hl
+        ld (hl),e
+        inc hl
+.m2:    jr z,.right             ; Z still from the last srl
 .mid:   ld (hl),e
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),e
         inc hl
         djnz .mid
 .right: push hl

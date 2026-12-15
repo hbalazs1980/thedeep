@@ -125,6 +125,7 @@ render_view:
 .ff:    dec a
         ld (force_full),a
 .full:  call lbl_inval
+        call sky_inval
         ld a,VIEW_H
         call vclear
         jr .cl
@@ -359,6 +360,7 @@ draw_periscope:
         ld hl,0
         ld (hp_new),hl
         ld (hp_new+2),hl
+        call draw_sky
         call draw_land
         call night_lights
         ; collect visible ships

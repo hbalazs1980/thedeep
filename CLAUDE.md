@@ -75,6 +75,8 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - Hospital ship (land.asm): `hosp_init` (new_game) may put one in slot 15 (`HOSP_SLOT`), `hosp_tick` sails it straight at 12 kn. `ship_vis` gives it 7 km visibility at night (lit), use it instead of `cur_vis` for ship visibility.
   Any torpedo hit sinks it (ships.asm torpedo hit) and `ship_sinking` sets `mis_result 4` → `hosp_page` (court martial, retry). Charts: TAB white box + red cross (view2), cabin red cross (panel `map_cross`). spr_table order: types 1..8, then Dido (index 9).
   The flags are `TF_ESCORT` and `TF_ALLY` (`ty_flag`). `is_target` (land.asm) tells whether a ship is a mission target.
+- Sky (land.asm `draw_sky`, called from draw_periscope before draw_land): clouds (gen/clouds.inc from tools/gen.py `_clouds`: 16 clouds, bit-reversed order so the first k spread round; `cld_cnt[sea*4 + mission bits]` = how many), sun (06:00-19:00, `sun_draw`), moon with phase + stars at night (`moon_draw`, `stars_draw`, cover < 12 / < 8). Shapes are rows of x0,x1 bottom up drawn by `sky_obj` (X4: x and height x4). Speed: per back buffer a key (`sky_key`: cloud/star screen offsets, clock min+hour, zoom, weather, cover; 0xFE when off) + extent (`sky_st`); unchanged key = redraw only rows inside the wiped band (band_tab), else wipe old extent and redraw. Sky rows are kept out of hl_ymin/hl_ymax. `sky_inval` (render_view .full), `sky_inval_all` (render_ext). Menu SKY GRAPHICS = `sky_on` (not saved). Test: test/sky_hu/en.src, test/menu_hu/en.src. Cost: periscope ~3%, bridge ~7% (test/perf.src).
+- hline's middle fill is unrolled x4 (video.asm).
 - Red crosses (view.asm): the hosp sprite (tools/gen.py) uses colour 2 only for the crosses. `render_ship` calls `hosp_mark` for T_HOSP, which sets band bits in `hp_new` for sprite rows 22-30 and 0-4; `hosp_pal` (before swap_view, skipped during flash_t) writes ALARM_COL or pv_c2 into pal_buf c2 of changed bands and sets pal_req. set_view_palette/flash_view_palette zero `hp_cur`. Side effect: another ship in the same bands gets reddish colour-2 pixels.
 - Wording (HU): the sub's patrol is 'őrjárat' (never 'járőr' = the person), the log is 'HADINAPLÓ'.
 - The ship sprites (`spr_table` in gen.py) are indexed by type. Type 6 switches to the Dido sprite from mission 20 on (view.asm `render_ship`).
@@ -118,7 +120,7 @@ The tests use ep128emu (github.com/istvan-v/ep128emu) as a library plus `test/ep
   Key down and up need about `wait 14` between them.
 - Key codes: 46 SPACE, 39 DOWN, 3B UP, 3E ENTER, 1F ESC, 17 TAB, 00 N, 4C P, 02 B, 08 H, 0C F. Letters: see `ne_keys` in log.asm.
   On the title screen SPACE leads to the mode menu, and career is 3× DOWN. A new career opens the name page: the scripts press ENTER (`down 3E`) there.
-  The main menu has 9 items (LANGUAGE is item 5, REDEFINE KEYS item 7): EN scripts press DOWN 5× and UP 5× around the language toggle.
+  The main menu has 10 items (LANGUAGE is item 5, REDEFINE KEYS item 7, SKY GRAPHICS item 8; menus with 6+ items start at text row 2): EN scripts press DOWN 5× and UP 5× around the language toggle.
 - To set up a scene, poke `ships+…`, `sub_x/sub_y` (w16), `conv_spd 0`, `conv_wait 30000`, `clk_hour` and so on after the briefing.
   Good examples are `test/fin_hu.src` (career end: poke `mis_no 30`, `mis_result 1`), `test/igs.src` (one ship per periscope shot), `test/col_hu.src` (charts with convoy and allies) and `test/night.src`.
 - Pitfalls:

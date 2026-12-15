@@ -4,6 +4,7 @@
 MS_CTRL     equ 1               ; special item: control mode text
 MS_MUS      equ 2               ; special item: music on/off
 MS_DIFF     equ 3               ; special item: difficulty
+MS_SKY      equ 4               ; special item: sky graphics on/off
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -81,11 +82,19 @@ menu_draw:
         inc hl
         ld d,(hl)
         jr .str
-.nm:    ld de,s_mus1
+.nm:    cp MS_SKY
+        jr z,.sky
+        ld de,s_mus1
         ld a,(music_on)
         or a
         jr nz,.str
         ld de,s_mus0
+        jr .str
+.sky:   ld de,s_sky1
+        ld a,(sky_on)
+        or a
+        jr nz,.str
+        ld de,s_sky0
 .str:   pop hl
         pop bc
         push bc
@@ -100,7 +109,7 @@ menu_draw:
         jr nc,.dense
         add a,a
         dec a
-.dense: add a,3
+.dense: add a,2
         ld b,a
         ld a,(mn_sel)
         cp c
@@ -164,7 +173,14 @@ main_menu:
         jr z,.mus
         dec a
         jr z,.keys
+        dec a
+        jr z,.sky
         jp game_exit
+.sky:   ld a,(sky_on)
+        xor 1
+        ld (sky_on),a
+        ld a,8
+        jr .again
 .keys:  call keys_menu
         call scr_close
         jp xj_title_screen
@@ -215,7 +231,7 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 9 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, s_mexit
+mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, MS_SKY, s_mexit
 
 mode_menu:
         xor a

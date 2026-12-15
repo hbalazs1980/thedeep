@@ -154,6 +154,7 @@ bridge_front:
 ; ---------------------------------------------------------------------
 ; outside view: the boat from the side, surface line by depth
 render_ext:
+        call sky_inval_all
         call view_shape_check
         call map_back
         ; surface row = 64 - depth
