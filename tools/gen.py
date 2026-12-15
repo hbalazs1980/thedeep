@@ -814,12 +814,12 @@ def ship_img(kind):
         d.rectangle([96, 18, 106, 23], fill=2); d.line([(106, 19), (114, 19)], fill=2)
         d.rectangle([76, 19, 88, 23], fill=2)
         for x in range(36, 49, 4): d.point((x, 15), fill=3)
-    elif kind == 'allysub':    # U-class on the surface: low hull, conning tower
-        d.polygon([(0, 26), (8, 31), (118, 31), (127, 27), (127, 26), (60, 25)], fill=1)
-        d.polygon([(46, 25), (50, 12), (74, 12), (78, 25)], fill=1)
-        d.rectangle([52, 14, 72, 16], fill=2)
-        d.line([(58, 2), (58, 12)], fill=1); d.line([(64, 5), (64, 12)], fill=1)
-        d.rectangle([30, 21, 36, 25], fill=2); d.line([(24, 22), (30, 22)], fill=2)
+    elif kind == 'allysub':    # U-class on the surface, drawn like our own boat in the
+        # outside view (view2.asm): long low hull, small conning tower behind the gun
+        d.polygon([(0, 27), (5, 25), (121, 25), (126, 26), (125, 31), (6, 31)], fill=1)
+        d.polygon([(37, 25), (40, 19), (69, 19), (71, 22), (75, 22), (76, 25)], fill=1)
+        d.line([(43, 9), (43, 19)], fill=1)                      # periscope standard
+        d.rectangle([30, 23, 35, 24], fill=2); d.line([(24, 23), (30, 23)], fill=2)   # 12-pdr gun
     elif kind == 'cruiser':    # Arethusa class light cruiser
         d.polygon([(0, 16), (12, 31), (122, 31), (127, 22), (127, 18), (70, 19), (20, 17)], fill=1)
         d.rectangle([24, 4, 44, 18], fill=2)

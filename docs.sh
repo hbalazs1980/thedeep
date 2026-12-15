@@ -16,9 +16,11 @@ python3 tools/shipsvg.py >/dev/null
 # promo poster + cassette J-card (HU/EN) into $OUT/promo; also renders docs/img/cover_*.png,
 # the manuals' title pages. Needs Pillow and img2pdf (pip install img2pdf).
 BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
-for x in manual.html:THEDEEP_hasznalati_utmutato.pdf \
-         manual_en.html:THEDEEP_user_manual.pdf \
-         cheat_hu.html:THEDEEP_puskalap.pdf \
+# manuals: clickable contents with page numbers, page numbers at the foot,
+# chapter bookmarks (tools/toc.py prints twice; needs pypdf + reportlab)
+python3 tools/toc.py "$BROWSER" docs/manual.html "$OUT/THEDEEP_hasznalati_utmutato.pdf" 2>/dev/null
+python3 tools/toc.py "$BROWSER" docs/manual_en.html "$OUT/THEDEEP_user_manual.pdf" 2>/dev/null
+for x in cheat_hu.html:THEDEEP_puskalap.pdf \
          cheat_en.html:THEDEEP_cheatsheet.pdf; do
   src=${x%%:*}; pdf=${x##*:}
   "$BROWSER" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \

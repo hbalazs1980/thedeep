@@ -150,11 +150,11 @@ Az eredmény a `build/` könyvtárban:
 ### Kézikönyvek és puskalapok (PDF)
 
 ```
-sudo pacman -S --needed chromium python-pillow python-img2pdf   # Chromium/Chrome, Pillow, img2pdf (vagy: pip install img2pdf)
+sudo pacman -S --needed chromium python-pillow python-img2pdf python-pypdf python-reportlab   # Chromium/Chrome, Pillow, img2pdf, pypdf, reportlab (vagy: pip install img2pdf pypdf reportlab)
 ./docs.sh
 ```
 
-A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is; ezeket a `tools/promo/` készíti. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
+A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárba kerül. A kézikönyvekben a tartalomjegyzék oldalszámos és kattintható, az oldalak alján oldalszám van, és a fejezetek könyvjelzőként is megjelennek (`tools/toc.py`, a `docs.sh` hívja). A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is; ezeket a `tools/promo/` készíti. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
 
 ### Zenék és hangeffektek MP3-ban
 
