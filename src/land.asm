@@ -1275,7 +1275,7 @@ son_tick:
         cp 10
         ret c
         call rnd
-        cp 3                    ; about every 85 game s (~10 s at X1)
+        cp 6                    ; about every 43 game s (~10 s at X1)
         ret nc
         call rnd
         and 1

@@ -332,9 +332,9 @@ game_loop:
         add a,(hl)
         ld (hl),a
 .tl:    ld a,(tick_acc)
-        cp 6                    ; one game second per 6 frames: X1 = ~8x real time
+        cp 12                   ; one game second per 12 frames: X1 = ~4x real time (was 6, ~8x)
         jr c,.rend
-        sub 6
+        sub 12
         ld (tick_acc),a
         ld a,(time_scale)
         ld e,a

@@ -82,7 +82,7 @@ wait 14
 up 46
 wait 500
 shot g0.ppm
-wait 600
+wait 1200
 shot g1.ppm
 peeks sub_obj 8
 peeks ships 272
