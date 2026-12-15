@@ -83,7 +83,7 @@ for i, page in enumerate(w.pages):
     buf.seek(0)
     page.merge_page(PdfReader(buf).pages[0])
 for cid, n, t in chapters:
-    w.add_outline_item('%d. %s' % (n, t), pages[cid] - 1)
+    w.add_outline_item(title='%d. %s' % (n, t), page_number=pages[cid] - 1)
 w.page_mode = '/UseOutlines'
 with open(out, 'wb') as f:
     w.write(f)
