@@ -17,8 +17,10 @@ menu_run:
         jr z,.nu
         ld a,(mn_sel)
         or a
-        jr z,.nu
-        dec a
+        jr nz,.up
+        ld hl,(mn_def)          ; top: wrap to the last item
+        ld a,(hl)
+.up:    dec a
         jr .mv
 .nu:    KEYHIT K_DOWN
         jr z,.nd
@@ -26,7 +28,8 @@ menu_run:
         ld a,(mn_sel)
         inc a
         cp (hl)
-        jr nc,.nd
+        jr c,.mv
+        xor a                   ; bottom: wrap to the first item
 .mv:    ld (mn_sel),a
         call xc_beep
         call menu_draw

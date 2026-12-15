@@ -208,15 +208,17 @@ slot_pick:
         jr z,.nu
         ld a,c
         or a
-        jr z,.lp
-        dec a
+        jr nz,.up
+        ld a,NSLOT              ; top: wrap to the last slot
+.up:    dec a
         jr .mv
 .nu:    KEYHIT K_DOWN
         jr z,.nd
         ld a,c
-        cp NSLOT-1
-        jr nc,.lp
         inc a
+        cp NSLOT
+        jr c,.mv
+        xor a                   ; bottom: wrap to the first slot
 .mv:    ld (sl_sel),a
         call xc_beep
         jp .draw

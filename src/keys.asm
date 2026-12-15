@@ -31,15 +31,17 @@ keys_menu:
         jr z,.nu
         ld a,c
         or a
-        jr z,.lp
-        dec a
+        jr nz,.up
+        ld a,N_ACT              ; top: wrap to the last one
+.up:    dec a
         jr .mv
 .nu:    KEYHIT K_DOWN
         jr z,.nd
         ld a,c
-        cp N_ACT-1
-        jr nc,.lp
         inc a
+        cp N_ACT
+        jr c,.mv
+        xor a                   ; bottom: wrap to the first one
         jr .mv
 .nd:    KEYHIT K_LEFT
         jr z,.nl
@@ -72,7 +74,7 @@ keys_menu:
         jr .lp
 .mv:    ld (km_sel),a
         call keys_list
-        jr .lp
+        jp .lp
 .out:   call xc_beep
         jp key_save
 
