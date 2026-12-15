@@ -3,7 +3,13 @@ type              load "file:thedeep.com"|
 wait 150
 wait 400
 wait 30
+wait 100
+shot splash.ppm
 peeks dc_seg 1
+down 46
+wait 14
+up 46
+wait 150
 down 46
 wait 14
 up 46

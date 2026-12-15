@@ -2,7 +2,7 @@
 import sys
 def key(out,k,w=40,hold=14): out += [f'down {k}',f'wait {hold}',f'up {k}',f'wait {w}']
 def head(n, tours=False):
-    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','pokes dc_seg 0']
+    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','wait 100','down 46','wait 14','up 46','wait 150','pokes dc_seg 0']
     key(o,46,60); key(o,46,100)
     o.append('shot menu.ppm')
     for i in range(n): key(o,39,30,20)
@@ -41,7 +41,7 @@ for i,o in enumerate(L): open(f'/tmp/sub/test/les{i}_hu.src','w').write('\n'.joi
 # guided tours per lesson, HU and EN, two shots 8 frames apart (the frame blinks)
 def head_en(n, tours):
     L=open('/tmp/sub/test/tut_en.src').read().split('\n')
-    o=L[:52]                      # boot + language switch in the main menu
+    o=L[:56]                      # boot, opening screen SPACE, language switch in the main menu
     key(o,46,300); key(o,46,100)  # NEW GAME -> mode menu, KIKÉPZÉS -> lesson menu
     o.append('shot menu.ppm')
     for k in range(n): key(o,39,30,20)
@@ -80,7 +80,8 @@ open('/tmp/sub/test/les4_en.src','w').write('\n'.join(o)+'\n')
 
 # RAM copy of THEDEEP.DAT (1 MB): no 'pokes dc_seg 0'; screens come faster, so one SPACE less
 def head_c(n):
-    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','peeks dc_seg 1']
+    o=['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 30','wait 100','shot splash.ppm','peeks dc_seg 1']
+    key(o,46,150)                       # opening screen -> title
     key(o,46,60); key(o,46,100)
     for i in range(n): key(o,39,30,20)
     o.append('shot menu2.ppm')

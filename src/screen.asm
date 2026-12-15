@@ -104,7 +104,8 @@ scr_lpt:
 .tail:  ld hl,lpt_rest+16*LPT_NREST ; sync / border tail
         ld bc,LPT_REST_LEN-16*LPT_NREST
         ldir
-        ; fall through
+        call scr_ports
+        jp lpt_restart
 scr_ports:
         xor a
         out (0x81),a            ; black border
@@ -112,11 +113,7 @@ scr_ports:
         out (0x80),a
         ld a,low (NICK_PLPT>>4)
         out (0x82),a
-        ld a,NICK_PLPT>>12
-        out (0x83),a
-        or 0x40
-        out (0x83),a
-        or 0x80
+        ld a,0xC0|(NICK_PLPT>>12)   ; next frame, no restart (see nick_lpt_ports)
         out (0x83),a
         ret
 

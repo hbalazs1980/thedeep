@@ -1,0 +1,4 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 900
+shot splash.ppm

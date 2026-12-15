@@ -29,39 +29,8 @@ ec_show:
         ld b,0
         ld e,2
         call ech_ctxt
-        ; state and the current soundings
-        ld a,(echo_on)
-        or a
-        ld a,2
-        ld e,1
-        jr z,.st
-        ld a,1
-        ld e,3
-.st:    ld b,2
-        call ech_ctxt
-        ld a,(echo_on)
-        or a
-        jr z,.nov
-        ld a,3
-        ld bc,3*256+2
-        ld e,1
-        call ech_txt
-        ld a,(floor_d)
-        ld bc,3*256+10
-        call ech_num
-        ld a,4
-        ld bc,3*256+18
-        ld e,1
-        call ech_txt
-        ld a,(sub_depth+1)
-        ld c,a
-        ld a,(floor_d)
-        sub c
-        jr nc,.kp
-        xor a
-.kp:    ld bc,3*256+34
-        call ech_num
-.nov:   ; legend
+        call ech_hdr
+        ; legend
         ld a,5
         ld bc,5*256+5
         ld e,1
@@ -219,14 +188,64 @@ ec_show:
         ld b,24
         ld e,1
         call ech_ctxt
-        call scr_wait
+.wt:    call scr_wait
         jp nz,scr_close         ; ESC
         ld a,(echo_on)          ; SPACE / ENTER: switch it
         xor 1
         ld (echo_on),a
         xor a
         ld (echo_cnt),a         ; first sample tells the water under the keel
-        jp ec_show
+        MAPSEG SEG_PN
+        call ech_hdr            ; only the two state rows change
+        jr .wt
+
+; rows 2-3: on/off state and the current soundings (cleared first)
+ech_hdr:
+        ld b,2
+        call .clr
+        ld b,3
+        call .clr
+        ld a,(echo_on)
+        or a
+        ld a,2
+        ld e,1
+        jr z,.st
+        ld a,1
+        ld e,3
+.st:    ld b,2
+        call ech_ctxt
+        ld a,(echo_on)
+        or a
+        jr z,.nov
+        ld a,3
+        ld bc,3*256+2
+        ld e,1
+        call ech_txt
+        ld a,(floor_d)
+        ld bc,3*256+10
+        call ech_num
+        ld a,4
+        ld bc,3*256+18
+        ld e,1
+        call ech_txt
+        ld a,(sub_depth+1)
+        ld c,a
+        ld a,(floor_d)
+        sub c
+        jr nc,.kp
+        xor a
+.kp:    ld bc,3*256+34
+        call ech_num
+        ret
+.nov:   ret
+.clr:   ld c,0
+        call at_panel
+        xor a
+        ld (txt_bg),a
+        ld de,ec_sp
+        jp pstr
+ec_sp:  ds 40,' '
+        db 0
 
 ; 2 pixels wide at (ec_x, B), colour A
 ech_dot:

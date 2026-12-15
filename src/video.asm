@@ -22,7 +22,17 @@ video_init:
         ld (border_col),a
         ld a,1
         ld (back_buf),a         ; A shown, draw into B
-        jr nick_lpt_ports
+        call lpt_soft
+; screen switch (video_init, also when a page closes; scr_lpt): clear_seg or
+; the rebuild has just changed the LPT on show, so Nick must restart at once
+lpt_restart:
+        and 0x3F
+        out (0x83),a
+        or 0x40
+        out (0x83),a
+        or 0xC0
+        out (0x83),a
+        ret
 
 ; build the LPT in the mapped segment; C = 0x00 / 0x80 added to view LD1
 build_lpt:
@@ -85,7 +95,9 @@ build_lpt:
 bl_or:  db 0
 
 ; program Nick with the LPT of the buffer currently shown
-nick_lpt_ports:
+; exos_leave: ports only, taken at the next frame reload (a restart after
+; every EXOS call rolled the picture: blue-green bars at start-up)
+lpt_soft:
         ld a,(pic_on)
         or a
         jp nz,scr_ports
@@ -97,14 +109,10 @@ nick_lpt_ports:
         out (0x82),a
         ld a,(back_buf)
         or a
-        ld a,NICK_LPT>>12
+        ld a,0xC0|(NICK_LPT>>12)
         jr nz,.p
-        ld a,NICK_LPTB>>12
-.p:     out (0x83),a
-        or 0x40
-        out (0x83),a
-        or 0x80
-        out (0x83),a
+        ld a,0xC0|(NICK_LPTB>>12)
+.p:     out (0x83),a            ; A = port 0x83 value, also for the caller
         ret
 
 ; A = segment: fill with zero
@@ -507,7 +515,7 @@ vfill:
         ld h,0
         add hl,de
         ld a,(vf_c)
-        jp fill_box
+        jr fill_box
 .xok:   ld a,b
         ld hl,hl_ymin
         cp (hl)

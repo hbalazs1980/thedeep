@@ -418,16 +418,37 @@ render_ext:
         ld hl,rad_render
         jp yc_hl
 .nrad:
-        ; the boat sinks in the picture for the first 48 m (surface row
-        ; stays at 52), then the camera follows it down
+        ; true scale: the sprite is ~2.8 px per metre, so the boat sinks
+        ; 3 rows per metre (offset 3*depth-8, 0 near the surface: the keel
+        ; row is then about at the real keel depth, the tower top at d-7.4 m);
+        ; after EXT_SINK rows the camera follows it down
         ld a,(sub_depth+1)
         ld c,a
+        ld l,a
+        ld h,0
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de               ; 3 * depth
+        ld de,-8
+        add hl,de
+        jr c,.p
+        ld hl,0
+.p:     ld a,h
+        or a
+        jr nz,.big
+        ld a,l
         cp EXT_SINK
         jr c,.sk
-        ld a,EXT_SINK
+.big:   ld a,EXT_SINK
 .sk:    add a,EXT_Y0
         ld (ext_by),a           ; boat centre row
-        sub c
+        ex de,hl                ; DE = offset
+        ld l,a
+        ld h,0
+        or a
+        sbc hl,de               ; surface row = boat row - offset
+        ld a,l
         jr nc,.ys
         ld a,0xFF               ; surface above the picture
 .ys:    ld (ext_ys),a
@@ -488,9 +509,11 @@ render_ext:
         or a
         jr z,.np2
         ld a,(ext_by)
-        sub 28
-        ld b,a
-        ld c,12
+        sub 36                  ; ~7 m above the tower: breaks the surface at 14 m
+        jr nc,.pt
+        xor a
+.pt:    ld b,a
+        ld c,20
         ld de,162
         ld hl,164
         ld a,1
@@ -729,7 +752,7 @@ ext_hull:
         db 0x80
 
 EXT_Y0      equ 52              ; boat row when surfaced (= surface row)
-EXT_SINK    equ 48              ; metres the boat sinks in the picture
+EXT_SINK    equ 60              ; rows the boat sinks in the picture (~22 m)
 ; wash per telegraph step (slow, half, full): x mask, y mask, dots
 wash_tab:   db 15, 3, 10,  31, 7, 24,  63, 11, 48
 wash_xm:    db 0

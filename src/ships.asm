@@ -557,7 +557,7 @@ convoy_tick:
 .spawn: ld hl,900
         ld (conv_wait),hl
         call convoy_spawn
-        jp msg_convoy
+        jr msg_convoy
 .alive: ; move centre
         ld ix,conv_obj
         ld hl,(conv_spd)
@@ -1547,7 +1547,7 @@ torp_one:
         sbc hl,de
         jr nc,.nx
         pop bc
-        jp torp_hit
+        jr torp_hit
 .nx:    pop bc
         ld de,SH_SIZE
         add iy,de

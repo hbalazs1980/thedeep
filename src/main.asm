@@ -52,9 +52,8 @@ start:
         ld a,(seg_y)
         or a
         jr nz,.memok
-        ld a,1
+        inc a                   ; A = 1, NZ
         ld (start_err),a
-        or a
         jr .daterr
 .memok:
         ld a,D_STR_HU
@@ -86,14 +85,14 @@ start:
         ld (0x0039),hl
         im 1
         call snd_init
-        call video_init
         ld a,0x30               ; video interrupt only
         out (0xB4),a
         ld a,1
         ld (isr_on),a
         ei
         pop af
-        jr z,.datok
+        jr z,.datok             ; EXOS' black screen until the opening screen
+        call video_init
         ld de,m_nodat
         ld a,(start_err)
         or a
@@ -102,9 +101,10 @@ start:
 .e1:    ld a,2
         call post_msg
         jr $
-.datok: call rnd_seed
-        call key_load
-        jp title_screen
+.datok: call key_load
+        call map_y              ; the opening screen is a DAT overlay in code3's segment
+        call dc_init            ; (it also seeds rnd_state)
+        jp xj_title_screen
 
 ; =====================================================================
 ;  interrupt: once per frame (VINT in LPT)

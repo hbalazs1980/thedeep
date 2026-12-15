@@ -779,11 +779,15 @@ def keyat(h):
             t = (h - KEY[i][0]) / (KEY[i + 1][0] - KEY[i][0])
             return [lerp(KEY[i][j], KEY[i + 1][j], t) for j in range(1, 8)]
     return list(KEY[-1][1:])
+def seaf(c):
+    # sea band colour: where blue rounds to 0 the band goes black, so dawn/dusk get no
+    # brown stripe (R only) far below the horizon that looks like a second horizon
+    return nickf(*c) if round(c[2] * 3) > 0 else 0
 pal = []
 for step in range(48):
     k = keyat(step / 2.0)
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
-    sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
+    sea = [seaf(lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
 # star shell over a night sea: 48 = bright, 49 = fading
 for k in (((0.12, 0.12, 0.16), (0.60, 0.60, 0.48), (0.40, 0.40, 0.34), (0.02, 0.04, 0.10), (0.0, 0.0, 0.0), (0.30, 0.30, 0.30), (1.0, 1.0, 0.8)),
@@ -967,6 +971,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trainpic.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'splashpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template

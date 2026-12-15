@@ -3,6 +3,11 @@ type              load "file:thedeep.com"|
 wait 150
 wait 400
 wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 150
 pokes dc_seg 0
 down 46
 wait 14
@@ -68,6 +73,8 @@ pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+w16 sub_x 32000
+w16 sub_y 32000
 pokes sub_depth+1 0
 w16 sub_vz 0
 pokes ballast 0

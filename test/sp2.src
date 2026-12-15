@@ -3,6 +3,11 @@ type              load "file:thedeep.com"|
 wait 150
 wait 400
 wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 400
 pokes dc_seg 0
 down 46
 wait 14

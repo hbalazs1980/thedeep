@@ -124,7 +124,7 @@ snd_amb:
         pop de
         pop hl
         ret nz                  ; busy: skip it
-        jp snd_play
+        jr snd_play
 
 ; called from ISR each frame
 snd_frame:

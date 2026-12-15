@@ -21,9 +21,82 @@ DC_MAX  equ 11                  ; 1 + 10 x 16 KB (the DAT is ~145 KB)
             call dt
         ENDM
 
+; opening screen (tools/splashpic.py): shown while THEDEEP.DAT is copied,
+; then SPACE / ENTER / fire goes on to the title and the main menu.
+; Test scripts press SPACE ~680 frames after the load line, then poke dc_seg 0.
 dk_init:
         ld a,1
         ld (dc_try),a
+        xor a                   ; the picture stands while the file is copied
+        call scr_open
+        ld hl,scr_pal           ; black until the picture's palettes are set
+        ld de,scr_pal+1
+        ld bc,SCR_BANDS*4-1
+        ld (hl),0
+        ldir
+        call scr_lpt            ; (restarts Nick: EXOS' LPT has no video interrupt)
+        ld a,D_SPLASHPIC
+        ld b,SEG_PN
+        ld hl,WIN
+        call dat_load
+        call scr_pal_default    ; text rows: page colours again
+        call pic_setup
+        call pic_clear_text
+        ld bc,0*256+20
+        ld a,2
+        call .tx
+        ld bc,1*256+21
+        ld a,1
+        call .tx
+        ld bc,2*256+22
+        ld a,1
+        call .tx
+        call dk_copy
+        ld bc,3*256+24          ; then the prompt
+        ld a,2
+        call .tx
+.w:     call wait_frame
+        call kbd_edges
+        KEYHIT K_SPACE
+        jr nz,.x
+        KEYHIT K_ENTER
+        jr z,.w
+        jr .x
+.x:     ld a,r                  ; random seed (was rnd_seed in start)
+        ld (rnd_state),a
+        call scr_close
+        or a                    ; carry clear: main_menu restarts the title
+        ret
+; text B (index) at row C, colour A, in the current language
+.tx:    push af
+        MAPSEG SEG_PN
+        ld a,(lang)
+        add a,b
+        add a,b
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,spl_tab
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld de,tut_buf           ; text output pages other segments in: copy to page 1
+        push de
+.cp:    ld a,(hl)
+        ld (de),a
+        inc hl
+        inc de
+        or a
+        jr nz,.cp
+        pop de
+        ld b,c
+        pop af
+        jp scr_ctext
+        INCLUDE "gen/splash.inc"
+
+dk_copy:
         ld hl,dk_tr
         ld de,dat_buf+512
         ld bc,dk_tr_end-dk_tr

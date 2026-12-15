@@ -15,8 +15,9 @@ def prepare_shots():
     from PIL import Image
     img = os.path.join(ROOT, 'docs', 'img')
     for n in ['v18_hu_attack', 'v18_en_attack', 'v8_hu_nflare', 'v8_en_nflare', 'v7_hu_peri', 'v7_en_peri',
-              'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro']:
-        Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, 86, 704, 590)).save(os.path.join(SH, n + '.png'))
+              'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon']:
+        top = 46 if n.startswith('v26') else 86     # taller picture since the panel got row 13
+        Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, top, 704, 590)).save(os.path.join(SH, n + '.png'))
     for n in ['hu_30', 'en_30']:
         Image.open(os.path.join(img, 'uni', n + '.png')).convert('RGB').save(os.path.join(SH, n + '.png'))
 
@@ -31,8 +32,8 @@ T = {
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
   feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a Force K',
-         'Málta, Szicília; felhők, nap, hold, csillagok', 'Akku, oxigén, ballaszt, sérülés: valós időben',
-         'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Hadinapló, dicsőséglista, saját billentyűk'],
+         '64 × 64 km: Málta, Szicília, felhők, csillagok', 'Radar, mélységmérő, akku, levegő, sérülés',
+         'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Kiképzés 5 leckében, hadinapló, dicsőséglista'],
   burst=['30', 'KÜLDETÉS!'],
   shots=[('v18_hu_attack', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
@@ -46,7 +47,7 @@ T = {
   ranks_h='RANGLÉTRA',
   ranks=['Tengerészkadét', 'Fregatthadnagy', 'Sorhajóhadnagy', 'Korvettkapitány', 'Fregattkapitány', 'Sorhajókapitány'],
   shots_h='KÉPEK A JÁTÉKBÓL',
-  shots2=[('v18_hu_attack', 'A hídról: romboló támad'), ('v7_hu_peri', 'Periszkóp, mögötte Szicília'), ('v5_hu_hydro', 'A hidrofon zöld képernyője')],
+  shots2=[('v18_hu_attack', 'A hídról: romboló támad'), ('v26_hu_radon', 'Type 291W radar, 1943-tól'), ('v5_hu_hydro', 'A hidrofon zöld képernyője')],
   load_h='BETÖLTÉS',
   load=['Másold a <b>THEDEEP.COM</b> és a <b>THEDEEP.DAT</b> fájlt az SD kártya (vagy lemez) ugyanazon könyvtárába.',
         'IS-BASIC-ben állj abba a könyvtárba, és írd be:', '<code>LOAD "THEDEEP.COM"</code>', 'majd nyomd meg az ENTER-t.',
@@ -57,12 +58,12 @@ T = {
   keys=[('Q / A', 'géptávíró előre / hátra'), ('← →', 'kormány'), ('W / S', 'ballaszt el / ki'), ('↑ ↓', 'mélységi kormány'),
         ('E', 'dízel / villanymotor'), ('C', 'kompresszor'), ('P', 'periszkóp fel / le'), ('Z / X', 'periszkóp forgatása'),
         ('SPACE', 'torpedó'), ('F', 'torpedó mélysége'), ('G', 'fedélzeti löveg'), ('J', 'Lewis-géppuska'), ('B', 'binokulár'), ('V', 'külső nézet'),
-        ('TAB', 'térkép'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('F1 / F2', 'mentés / betöltés'),
+        ('TAB', 'térkép'), ('Y / L', 'radar / mélységmérő'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('F1 / F2', 'mentés / betöltés'),
         ('H K D', 'feladat, billentyűk, sérülések'), ('ESC', 'szünet (M: főmenü)')],
   tips_h='JÓ TANÁCSOK A PARANCSNOKNAK',
   tips=['Nappal repülők járnak: merülj 15 m alá.', 'Találat után merülj 80 m alá, a termoklin alá. 100 m alatt recseg a test!',
         'Dízel csak a felszínen megy. Merülés előtt kapcsolj villanymotorra.', 'A torpedó 45 csomóval fut, 4,5 km-ig. Célozz a hajó elé!',
-        'Aknazár alatt (a mélysége alatt) biztonságban vagy.', 'A kórházhajót (piros kereszt) ne támadd: hadbíróság!'],
+        'Éles, csengő ping: egy romboló ASDIC-ja vadászik rád!', 'A kórházhajót (piros kereszt) ne támadd: hadbíróság!'],
   cred_h='A JÁTÉKRÓL',
   cred='Eredeti játék Enterprise 128-ra. A teljes leírás a használati útmutatóban (PDF).',
   copy='© 2026 · Minden jog fenntartva',
@@ -78,8 +79,8 @@ T = {
        'and survive the destroyers’ depth charges… if you dive deep enough.',
   feats=['30-mission career, 1940–44', 'From Midshipman to Captain, with medals',
          'Night attacks, star shells, total blackout', 'Fleet actions with allied subs and Force K',
-         'Malta, Sicily; clouds, sun, moon and stars', 'Battery, oxygen, ballast, damage: in real time',
-         'Minefields, fog, gales, hospital ship, commandos', 'Patrol log, hall of fame, your own keys'],
+         '64 × 64 km: Malta, Sicily, clouds and stars', 'Radar, echo sounder, battery, air, damage',
+         'Minefields, fog, gales, hospital ship, commandos', 'Training in 5 lessons, patrol log, hall of fame'],
   burst=['30', 'MISSIONS!'],
   shots=[('v18_en_attack', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
   band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
@@ -93,7 +94,7 @@ T = {
   ranks_h='RANKS',
   ranks=['Midshipman', 'Sub-Lieutenant', 'Lieutenant', 'Lieutenant-Commander', 'Commander', 'Captain'],
   shots_h='SCREENS FROM THE GAME',
-  shots2=[('v18_en_attack', 'From the bridge: a destroyer attacks'), ('v7_en_peri', 'Periscope, Sicily behind'), ('v5_en_hydro', 'The green hydrophone screen')],
+  shots2=[('v18_en_attack', 'From the bridge: a destroyer attacks'), ('v26_en_radon', 'Type 291W radar, from 1943'), ('v5_en_hydro', 'The green hydrophone screen')],
   load_h='LOADING',
   load=['Copy <b>THEDEEP.COM</b> and <b>THEDEEP.DAT</b> into the same directory of your SD card (or disk).',
         'In IS-BASIC, change to that directory and type:', '<code>LOAD "THEDEEP.COM"</code>', 'then press ENTER.',
@@ -104,12 +105,12 @@ T = {
   keys=[('Q / A', 'telegraph ahead / back'), ('← →', 'rudder'), ('W / S', 'flood / blow ballast'), ('↑ ↓', 'dive planes'),
         ('E', 'diesel / electric'), ('C', 'compressor'), ('P', 'periscope up / down'), ('Z / X', 'turn periscope'),
         ('SPACE', 'torpedo'), ('F', 'torpedo depth'), ('G', 'deck gun'), ('J', 'Lewis gun'), ('B', 'binoculars'), ('V', 'outside view'),
-        ('TAB', 'chart'), ('N', 'zoom'), ('T', 'time warp'), ('1 2 3', 'radio'), ('F1 / F2', 'save / load'),
+        ('TAB', 'chart'), ('Y / L', 'radar / echo sounder'), ('N', 'zoom'), ('T', 'time warp'), ('1 2 3', 'radio'), ('F1 / F2', 'save / load'),
         ('H K D', 'task, keys, damage'), ('ESC', 'pause (M: main menu)')],
   tips_h='ADVICE FOR THE CAPTAIN',
   tips=['Aircraft fly by day: dive below 15 m.', 'After a hit, go below 80 m, under the thermocline. Below 100 m the hull groans!',
         'The diesel only runs on the surface. Switch to electric before diving.', 'Torpedoes run at 45 knots for 4.5 km. Aim ahead of the ship!',
-        'Below a minefield\'s mine depth you are safe.', 'Never attack the hospital ship (red cross): court martial!'],
+        'A sharp, ringing ping: a destroyer\'s ASDIC is hunting you!', 'Never attack the hospital ship (red cross): court martial!'],
   cred_h='ABOUT THE GAME',
   cred='An original game written for the Enterprise 128. The full story is in the user manual (PDF).',
   copy='© 2026 · All rights reserved',

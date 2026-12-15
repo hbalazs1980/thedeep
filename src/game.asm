@@ -261,7 +261,7 @@ game_loop:
         call scr_close
         pop af
         or a
-        jp z,.hres
+        jr z,.hres
         ld (SAVE_SLOT),a
         ld a,(slot_mode)
         or a
@@ -269,7 +269,7 @@ game_loop:
         ld a,(slot_mode)
         or a
         call nz,load_game
-        jp .hres
+        jr .hres
 .nf2:
         KEYHIT K_TAB
         jr z,.ntab
@@ -546,7 +546,7 @@ exos_leave:
         ld (0x0038),a
         ld hl,isr
         ld (0x0039),hl
-        call nick_lpt_ports
+        call lpt_soft
         call snd_init
         ld a,0x30
         out (0xB4),a

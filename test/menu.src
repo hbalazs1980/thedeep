@@ -5,6 +5,11 @@ wait 400
 peeks seg_x 1
 peeks start_err 1
 shot m1.ppm
+wait 100
+down 46
+wait 14
+up 46
+wait 150
 pokes dc_seg 0
 down 39
 wait 6
