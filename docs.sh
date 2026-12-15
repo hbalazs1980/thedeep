@@ -18,8 +18,20 @@ python3 tools/shipsvg.py >/dev/null
 BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
 # manuals: clickable contents with page numbers, page numbers at the foot,
 # chapter bookmarks (tools/toc.py prints twice; needs pypdf + reportlab)
-python3 tools/toc.py "$BROWSER" docs/manual.html "$OUT/THEDEEP_hasznalati_utmutato.pdf" 2>/dev/null
-python3 tools/toc.py "$BROWSER" docs/manual_en.html "$OUT/THEDEEP_user_manual.pdf" 2>/dev/null
+# Without pypdf/reportlab the manuals are still printed, only without the TOC page numbers.
+if python3 -c "import pypdf, reportlab" 2>/dev/null; then
+  python3 tools/toc.py "$BROWSER" docs/manual.html "$OUT/THEDEEP_hasznalati_utmutato.pdf"
+  python3 tools/toc.py "$BROWSER" docs/manual_en.html "$OUT/THEDEEP_user_manual.pdf"
+else
+  echo "NOTE: python modules pypdf and/or reportlab are missing -> manuals without TOC page numbers."
+  echo "      Manjaro: sudo pacman -S python-pypdf python-reportlab   (or: pip install pypdf reportlab)"
+  for x in manual.html:THEDEEP_hasznalati_utmutato.pdf manual_en.html:THEDEEP_user_manual.pdf; do
+    src=${x%%:*}; pdf=${x##*:}
+    "$BROWSER" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
+      --print-to-pdf="$OUT/$pdf" "file://$PWD/docs/$src" 2>/dev/null
+    echo "$OUT/$pdf"
+  done
+fi
 for x in cheat_hu.html:THEDEEP_puskalap.pdf \
          cheat_en.html:THEDEEP_cheatsheet.pdf; do
   src=${x%%:*}; pdf=${x##*:}

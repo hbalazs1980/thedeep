@@ -12,7 +12,8 @@ usage: toc.py BROWSER docs/manual.html OUT.pdf
    pages do not move; checked), stamps the page number at the foot of every page
    but the cover, and adds the chapters as PDF bookmarks.
 """
-import html, io, os, re, subprocess, sys
+import html, io, logging, os, re, subprocess, sys
+logging.getLogger("pypdf").setLevel(logging.ERROR)   # harmless "Object count" warnings
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas
 

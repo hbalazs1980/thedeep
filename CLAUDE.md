@@ -54,6 +54,7 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - sjasmplus: build it from github.com/z00m128/sjasmplus (cmake), or use the AUR package `sjasmplus-z00m128`.
 - Watch the three ASSERTs: `prog_end <= 0x8000` (main program, loaded by EXOS), `code2_end <= 0xC000` (in-game page-2 code) and `code3_end <= 0xC000` (page-2 overlay: menus and mission screens).
   At the last check (2026-12-15 ~19:00, after settings/aiming aid/chart contacts): `code2_end` 0xBF8E (~110 bytes free), `code3_end` 0xBF2E (~210 bytes), `prog_end` 0x7FD6 (42 bytes), page 0/1 code ends 0x42FA (6 bytes before the ALIGN). Key names are packed (gen.py `key_noff` 80 offsets + `key_nstr`; keys.asm `key_name`) to save ~270 bytes of code3. Page 0/1: the code ends just before the `ALIGN 256` boundary 0x4300 (address of the `INCLUDE "gen/tables.inc"` line in build/m.lst; one byte past it pushes all data down by 256 and the prog_end ASSERT fails); `prog_end` 0x7F45 (~190 bytes to 0x8000). New menu/screen code goes to code3 or to a DAT overlay over tx_block (tours, patrol log); page-like in-game screens can also live in code3 behind a `yc_` trampoline.
+- docs.sh checks `import pypdf, reportlab`; if missing it prints a NOTE and prints the manuals plainly with Chrome (no TOC page numbers). Never hide toc.py errors with 2>/dev/null (a silent `set -e` exit hid the manuals on the owner's Manjaro, 2026-12-15).
 - After `./docs.sh`, check that each cheatsheet PDF is still 1 page, for example with `pypdf` or `pdfinfo`.
 
 ## Memory / architecture (important)
