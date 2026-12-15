@@ -185,6 +185,11 @@ Every DAT overlay that code refers to by its D_ id (D_DCC etc.) must be in mkdat
 - **Tests**: every script pokes `dc_seg 0` before the first key (old disk timing; loads from RAM are faster and shift the key timing). Startup scripts wait 150 more frames after the load line (the copy takes ~100 frames in the emulator). test/cache_hu.src (genles.py head_c) runs with the RAM copy (one SPACE less in the menu flow). 128 KB runs (help_hu, keys_hu, sp2) check the disk path.
 - Page 0/1 code now ends 0x42FE (2 bytes before the ALIGN 0x4300; space was won by jp->jr), prog_end 0x7FE5. code3_end 0xBFF4 (~12 bytes free). code2_end 0xBFDA.
 
+## Free patrol setup menu (2026-12-16)
+
+- mode_menu item 1 calls `fp_menu` (logst.asm stub) -> DAT overlay `fpm` (src/fpmenu.asm, strings src/gen/fpm.inc from the FPM table at the end of tools/splashpic.py). Choices persist in `fp_cfg` (5 bytes, logst.asm, code3): weather, time, convoy, hospital, friends. INDULÁS copies free_rec to mis_rec and sets MR_HOUR, MR_FLAGS (allies) and **MR_CFG = mis_rec+15** (was always 0 in mission records): bits 0-2 convoy size (ships.asm convoy_spawn sets conv_num = v-1 after its inc), bits 3-5 weather (land.asm wx_init, table `wx_cfgt`), bit 6 hospital always / bit 7 never (mission.asm hosp_init). mission_again no longer copies free_rec for GM_FREE (the menu filled mis_rec; retry keeps it). allies_init no longer checks GM_CAREER (non-career records have flags 0).
+- Tests: test/fp_hu.src, fp_en.src (manual fig 3/a: docs/img/v27_*_fpmenu.png = fp2.ppm).
+
 ## Opening screen and start-up video (2026-12-16)
 
 - Start: main.asm no longer calls `video_init` before `.datok` (only on the error path). Nick keeps EXOS' black LPT (which has NO video interrupt: `wait_frame` would hang) until `dk_init` (dcinit.asm, DAT overlay dcc) opens a page: scr_open, scr_pal all black, scr_lpt (which RESTARTS Nick), load `D_SPLASHPIC` (tools/splashpic.py, exec'd from gen.py after trainpic.py; local variables there must not be called `w`), `scr_pal_default` + pic_setup, texts from src/gen/splash.inc (`spl_tab`, copied to tut_buf before printing), `dk_copy` (the RAM copy), prompt row 24, wait SPACE/ENTER, seed `rnd_state` from R, scr_close. (main.asm order: key_load, map_y, dc_init, jp xj_title_screen).

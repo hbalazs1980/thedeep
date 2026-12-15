@@ -191,7 +191,7 @@ snd_voice:
         ld a,(hl)
         ex de,hl
         ld b,PAN_C
-        jp .out
+        jr .out
 .act:   ld a,(ix+V_LEFT)
         or a
         jr nz,.run

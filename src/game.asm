@@ -897,7 +897,7 @@ yc_slot_pick:   ld hl,slot_pick
 yc_echo_show:   ld hl,echo_show
 yc_hl:          call map_y
                 call .j
-                jp map_x
+                jr map_x
 .j:             jp (hl)
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
 ; SPACE released: torpedo; in the radar view the transmitter on / off
@@ -908,25 +908,25 @@ sp_fire:        ld a,(ext_view)
                 jr yc_hl
 xc_rad_dial:    call map_x
                 call rad_dial
-                jp map_y
+                jr map_y
 xc_beep:        call map_x
                 call beep
-                jp map_y
+                jr map_y
 xc_ships_tick:  call map_x
                 call ships_tick
-                jp map_y
+                jr map_y
 xc_render_view: call map_x
                 call render_view
-                jp map_y
+                jr map_y
 xc_new_game:    call map_x
                 call new_game
-                jp map_y
+                jr map_y
 xc_load_game:   call map_x
                 call load_game
-                jp map_y
+                jr map_y
 xc_clock_tod:   call map_x
                 call clock_tod
-                jp map_y
+                jr map_y
 xc_allies_init: call map_x
                 call allies_init
                 jp map_y

@@ -699,7 +699,7 @@ render_ship:
 .cl0:   ld de,320
         or a
         sbc hl,de
-        jp nc,.done             ; completely right of the view
+        jr nc,.done             ; completely right of the view
         add hl,de
         srl h
         rr l
@@ -711,7 +711,7 @@ render_ship:
         ld de,(rs_l)
         add hl,de
         bit 7,h
-        jp nz,.done             ; completely left
+        jr nz,.done             ; completely left
         ld de,320
         or a
         sbc hl,de

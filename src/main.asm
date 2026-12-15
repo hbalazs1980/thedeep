@@ -688,6 +688,13 @@ dcc_end:
         ASSERT dcc_end-dcc <= TX_LEN
 
         ORG tx_block
+fpm:
+        INCLUDE "fpmenu.asm"
+fpm_end:
+        SAVEBIN "../build/dat/fpm.bin",fpm,fpm_end-fpm
+        ASSERT fpm_end-fpm <= TX_LEN
+
+        ORG tx_block
 echoc:
         INCLUDE "echo.asm"
 echoc_end:

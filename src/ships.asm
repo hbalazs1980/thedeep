@@ -219,6 +219,12 @@ ship_move:
 convoy_spawn:
         ld hl,conv_num
         inc (hl)
+        ld a,(mis_rec+MR_CFG)   ; free patrol setup: fixed convoy size
+        and 7
+        jr z,.grow
+        dec a
+        ld (hl),a
+.grow:
         xor a
         ld (rep_on),a
         ld (atk_sig),a

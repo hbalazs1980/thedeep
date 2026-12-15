@@ -1132,7 +1132,24 @@ wx_init:
         ld a,(mis_no)           ; the first live patrol is always calm
         or a
         ret z
-.r:     call rnd
+.r:     ld a,(mis_rec+MR_CFG)   ; free patrol setup: weather 1..5 (bits 3-5)
+        and 0x38
+        jr z,.rr
+        rrca
+        rrca                    ; 2 * choice
+        ld hl,wx_cfgt-2
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        ld (sea_state),a
+        inc hl
+        ld a,(hl)
+        ld (fog),a
+        ret
+.rr:    call rnd
         ld b,0
         cp 100
         jr c,.s
@@ -1163,6 +1180,9 @@ wx_init:
 .f:     ld a,b
         ld (fog),a
         ret
+
+; clear, fog, overcast, rain, gale (sea state, fog)
+wx_cfgt:    db 0,0, 0,1, 1,2, 1,3, 3,3
 
 ; clock_tod: fog cuts visibility to 2.5 km, a gale to three quarters
 wx_vis:

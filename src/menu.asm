@@ -337,14 +337,20 @@ mode_menu:
 .again: ld hl,md_def
         ld de,s_mmode
         call menu_run
-        cp 0xFF
-        jp z,main_menu
         cp 4
-        jp z,main_menu
+        jp nc,main_menu         ; back or ESC (0xFF)
         cp 3
         jr z,career_menu
         or a
         jp z,train_menu
+        dec a
+        jr nz,.gm
+        call fp_menu            ; free patrol: setup first (fills mis_rec)
+        inc a
+        ld a,1
+        jr z,.again             ; back: the free patrol line stays selected
+        xor a
+.gm:    inc a
         ld (game_mode),a
         jr mission_start
 
@@ -355,10 +361,8 @@ career_menu:
 .again: ld hl,cm_def
         ld de,s_mcar
         call menu_run
-        cp 0xFF
-        jr z,mode_menu
         cp 2
-        jr z,mode_menu
+        jr nc,mode_menu         ; back or ESC
         or a
         jr nz,.cont
         call career_new

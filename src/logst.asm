@@ -41,6 +41,13 @@ echo_show:      push hl
         push af
         ld a,D_ECHOC
         jr ov_go
+; free patrol setup menu (src/fpmenu.asm, DAT fpm)
+fp_menu:        push hl
+                ld hl,fp_entry
+        push af
+        ld a,D_FPM
+        jr ov_go
+fp_cfg:     ds 5                ; weather, time, convoy, hospital, friends
 ; preload THEDEEP.DAT into RAM if there is memory (src/dcinit.asm, DAT dcc)
 dc_init:        push hl
                 ld hl,dk_init

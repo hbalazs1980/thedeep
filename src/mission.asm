@@ -31,6 +31,7 @@ MR_CWAIT    equ 11
 MR_CDIR     equ 12
 MR_CSPD     equ 13
 MR_TORP     equ 14
+MR_CFG      equ 15          ; free patrol setup (src/fpmenu.asm)
 
 TXT_ROW     equ 5
 
@@ -77,13 +78,8 @@ mission_again:
         ld bc,16
         ldir
         jr .brief
-.nt:    cp GM_FREE
-        jr nz,.rnd
-        ld hl,free_rec
-        ld de,mis_rec
-        ld bc,16
-        ldir
-        jr .brief
+.nt:    cp GM_FREE              ; free patrol: mis_rec comes from the setup menu
+        jr z,.brief
 .rnd:   ld a,(retry_f)
         or a
         call z,random_mission
@@ -516,8 +512,7 @@ debrief_page:
         ld b,23
         ld a,2
         call scr_ctext
-        call scr_wait
-        ret
+        jp scr_wait
 
 fail_page:
         call music_sad
@@ -699,8 +694,7 @@ brief_officer:
         ld b,23
         ld a,2
         call scr_ctext
-        call scr_wait
-        ret
+        jp scr_wait
 ; one typed character: A = the character; animate the mouth, SPACE skips
 bo_talk:
         ld c,a
@@ -758,8 +752,7 @@ pic_setup:
         ld (scr_p16),hl
         ld a,PIC_BANDS
         ld (scr_n16),a
-        call scr_lpt
-        ret
+        jp scr_lpt
 ; clear page rows from the end of the picture (B = first text row)
 pic_clear_text:
         MAPSEG SEG_PN
@@ -882,10 +875,15 @@ hosp_init:
         cp 3
         ret c                   ; not in the first career patrols
         ld c,100                ; career: ~40%
-.ch:    call rnd
+.ch:    ld a,(mis_rec+MR_CFG)   ; free patrol setup: bit 7 never, bit 6 always
+        rla
+        ret c
+        rla
+        jr c,.go
+        call rnd
         cp c
         ret nc
-        ld ix,ships+HOSP_SLOT*SH_SIZE
+.go:    ld ix,ships+HOSP_SLOT*SH_SIZE
         ld a,(ix+SH_TYPE)
         or a
         ret nz

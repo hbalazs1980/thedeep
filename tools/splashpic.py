@@ -186,3 +186,33 @@ for i, pair in enumerate(SPL):
     for j, s in enumerate(pair):
         _sl.append('spl_%d_%d: db %s,0' % (i, j, ','.join(str(c) for c in enc(s))))
 w('splash.inc', _sl)
+
+# free patrol setup menu (src/fpmenu.asm, DAT overlay fpm): labels and values, HU/EN
+FPM = [
+    (('IDŐJÁRÁS: ', 'WEATHER: '), [('VÉLETLEN', 'RANDOM'), ('DERÜLT', 'CLEAR'), ('KÖD', 'FOG'),
+                                     ('BORÚS', 'OVERCAST'), ('ESŐ', 'RAIN'), ('VIHAR', 'GALE')]),
+    (('NAPSZAK: ', 'TIME OF DAY: '), [('HAJNAL, 05:00', 'DAWN, 05:00'), ('NAPPAL, 10:00', 'DAY, 10:00'),
+                                       ('ALKONY, 18:00', 'DUSK, 18:00'), ('ÉJSZAKA, 23:00', 'NIGHT, 23:00'),
+                                       ('VÉLETLEN', 'RANDOM')]),
+    (('ELLENSÉGES HAJÓK: ', 'ENEMY SHIPS: '), [('EGYRE TÖBB', 'MORE AND MORE'), ('2', '2'), ('3', '3'),
+                                                ('5', '5'), ('6', '6'), ('8', '8')]),
+    (('KÓRHÁZHAJÓ: ', 'HOSPITAL SHIP: '), [('VÉLETLEN', 'RANDOM'), ('VAN', 'YES'), ('NINCS', 'NO')]),
+    (('BARÁTI HAJÓK: ', 'FRIENDLY SHIPS: '), [('NINCS', 'NONE'), ('1 TENGERALATTJÁRÓ', '1 SUBMARINE'),
+                                               ('2 TENGERALATTJÁRÓ', '2 SUBMARINES'), ('3 TENGERALATTJÁRÓ', '3 SUBMARINES'),
+                                               ('FORCE K', 'FORCE K'), ('3 TENG. + FORCE K', '3 SUBS + FORCE K')]),
+]
+_fl = ['FP_ITEMS equ %d' % len(FPM), 'fp_n: db ' + ','.join(str(len(v)) for _, v in FPM),
+       'fp_lt: dw ' + ', '.join('fpl_%d_%d' % (i, j) for i in range(len(FPM)) for j in range(2)),
+       'fp_vt: dw ' + ', '.join('fpv_%d' % i for i in range(len(FPM)))]
+for i, (lab, vals) in enumerate(FPM):
+    for j in range(2):
+        assert len(lab[j]) + max(len(v[j]) for v in vals) <= 39, lab
+        _fl.append('fpl_%d_%d: db %s,0' % (i, j, ','.join(str(c) for c in enc(lab[j]))))
+    _fl.append('fpv_%d: dw ' % i + ', '.join('fpv_%d_%d_%d' % (i, k, j) for k in range(len(vals)) for j in range(2)))
+    for k, v in enumerate(vals):
+        for j in range(2):
+            _fl.append('fpv_%d_%d_%d: db %s,0' % (i, k, j, ','.join(str(c) for c in enc(v[j]))))
+_fl.append('fp_st: dw fps_0, fps_1')
+for j, s in enumerate(('INDULÁS', 'START')):
+    _fl.append('fps_%d: db %s,0' % (j, ','.join(str(c) for c in enc(s))))
+w('fpm.inc', _fl)

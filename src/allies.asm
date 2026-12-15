@@ -29,10 +29,7 @@ MF_FORCEK   equ 0x08
 allies_init:
         xor a
         ld (fk_eng),a
-        ld (fk_out),a
-        ld a,(game_mode)
-        cp GM_CAREER
-        ret nz
+        ld (fk_out),a           ; career and free patrol set MR_FLAGS
         ld ix,ships+ALLY_SLOT*SH_SIZE
         ld a,(mis_rec+MR_FLAGS)
         and MF_SUBS

@@ -146,10 +146,20 @@ THEDEEP.SAV files of earlier versions cannot be loaded by this version.</p>
 <h2 class="brk">4. Game modes and the career</h2>
 <table><tr><th style="width:32%%">Game mode</th><th>What it is</th></tr>
 <tr><td>TRAINING</td><td>Five short lessons on handling the boat, chosen in their own menu. For every step the message line says <b>which key</b> does what, and the game waits until you do it (see below).</td></tr>
-<tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another and get bigger.</td></tr>
+<tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another. Before you sail, you set up the patrol in a menu (see below).</td></tr>
 <tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit).</td></tr>
 <tr><td>CAREER (30 MISSIONS)</td><td>The story: 30 linked missions of rising difficulty, from November 1940 to 1944. Early missions take about 30–120 minutes of real time; the big fleet missions at the end of the campaign can take 2–4 hours (the 64 km area means more sailing). Game time is much longer (time acceleration).</td></tr>
 </table>
+<h3>Setting up the free patrol</h3>
+<p>In the game mode menu, <b>FREE PATROL</b> first opens a setup menu. <kbd>↑</kbd> <kbd>↓</kbd> select a line, <kbd>SPACE</kbd> (or <kbd>ENTER</kbd>, fire) steps the value of the selected line round. <b>START</b> begins the patrol (after the briefing), <b>BACK</b> or <kbd>ESC</kbd> returns to the game mode menu. The settings are kept until you exit the game; the defaults give the free patrol as it was before.</p>
+<table><tr><th style="width:26%%">Line</th><th>Values and their effect</th></tr>
+<tr><td>WEATHER</td><td><b>RANDOM</b> (default, as before) · <b>CLEAR</b>: calm sea, clear sky · <b>FOG</b>: 2.5 km visibility · <b>OVERCAST</b>: slight sea, grey sky · <b>RAIN</b>: moderate sea, rain, three quarters of the visibility · <b>GALE</b>: rough sea and rain, no aircraft, the boat is slower on the surface (chapter 9).</td></tr>
+<tr><td>TIME OF DAY</td><td>The time you sail: <b>DAWN, 05:00</b> (default) · <b>DAY, 10:00</b> · <b>DUSK, 18:00</b> · <b>NIGHT, 23:00</b> · <b>RANDOM</b> (one of the four). Then time runs as usual.</td></tr>
+<tr><td>ENEMY SHIPS</td><td>The size of a convoy: <b>MORE AND MORE</b> (default: the first convoy is 2 merchants and 1 escort, then each is bigger, up to 5 + 3) · or fixed: <b>2</b> (1 + 1) · <b>3</b> (2 + 1) · <b>5</b> (3 + 2) · <b>6</b> (4 + 2) · <b>8</b> (5 merchants + 3 escorts) in every convoy.</td></tr>
+<tr><td>HOSPITAL SHIP</td><td><b>RANDOM</b> (default: one sails in half of the patrols) · <b>YES</b> · <b>NO</b>. The hospital ship must not be attacked (chapter 13).</td></tr>
+<tr><td>FRIENDLY SHIPS</td><td><b>NONE</b> (default) · <b>1</b>, <b>2</b> or <b>3 SUBMARINES</b> of the 10th Flotilla, in a patrol line across the convoy route · <b>FORCE K</b> (a light cruiser and a destroyer in Grand Harbour) · <b>3 SUBS + FORCE K</b>. They work with you by radio just as in the career's fleet missions (chapter 14).</td></tr>
+</table>
+<figure><img src="img/v27_en_fpmenu.png" style="width:60%"><figcaption>Figure 3/a – The free patrol setup menu: rain, night (23:00), 8 ships per convoy, a hospital ship, friendly ships: 3 submarines and Force K.</figcaption></figure>
 <h3>Training: the five lessons</h3>
 <p>The <b>TRAINING</b> item opens another menu: choose a lesson here, or go back to the main menu. Every lesson starts off Malta with its own briefing; its OBJECTIVE line shows the goal of the lesson (e.g. "USE THE VIEWS, THE CHART AND RADAR"), with no time limit and no tonnage goal. In a lesson the <kbd>H</kbd> page only says "TRAINING: FOLLOW THE PROMPTS!" and shows the weather. The message line always starts the <b>task</b> with its key (e.g. "Q: TELEGRAPH AHEAD: SLOW!") and, if you do not do it at once, alternates every few seconds with an <b>explanation</b>. If you have redefined the keys, it names your own keys. As soon as you have done it, the next step follows. Every step checks the <b>state</b> of the boat: if you wander off meanwhile (say down to 70 m) and then return to what was asked, the lesson carries on from there.</p>
 <figure class="half"><img src="img/v22_en_trainmenu.png"> <img src="img/v22_en_traindone.png">

@@ -46,7 +46,7 @@ mulsin:
         rl c
         ld l,h
         ld h,c
-        jp neg_hl
+        jr neg_hl
 .pos:   ex de,hl
         call mul16x8
         add hl,hl
