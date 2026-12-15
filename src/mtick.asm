@@ -93,6 +93,8 @@ objective_done:
         jr z,.fleet
         cp MT_RECON
         jr z,.recon
+        cp MT_LAND
+        jr nc,.spec
         ; run: reach the harbour
         ld a,(docked)
         or a
@@ -151,6 +153,103 @@ objective_done:
         ld a,3
         call post_msg
         jr .yes
+.spec:  ; special: lie stopped on the surface at the point (at night if asked)
+        call sp_point
+        push de
+        ld de,(sub_x)
+        or a
+        sbc hl,de
+        pop de
+        push hl
+        ld hl,(sub_y)
+        ex de,hl
+        or a
+        sbc hl,de
+        ex de,hl
+        pop hl
+        call approx_dist
+        push hl
+        call sp_point
+        pop hl
+        ld e,(iy+3)
+        ld d,0
+        ex de,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ex de,hl
+        or a
+        sbc hl,de
+        jp nc,.no               ; not at the point yet
+        ld de,t_spsurf
+        ld a,(sub_depth+1)
+        cp 2
+        jr nc,.sph
+        ld a,(sub_spd+1)
+        or a
+        jr z,.sst
+        inc a
+        jr nz,.sph
+.sst:   bit 7,(iy+2)
+        jr z,.snt
+        call is_night
+        ld de,t_spdark
+        jr nc,.sph
+.snt:   ld a,(mis_rcn)
+        or a
+        jr nz,.sp1
+        ld de,m_landgo
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_LAND
+        jr z,.sg
+        ld de,m_rescgo
+.sg:    ld a,1
+        call post_msg
+.sp1:   ld hl,mis_rcn
+        inc (hl)
+        ld b,(hl)
+        push bc
+        call sp_point
+        pop bc
+        ld a,(iy+2)
+        and 0x7F
+        dec a
+        cp b
+        jp nc,.no
+        ld de,m_landok
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_LAND
+        jr z,.so
+        ld de,m_rescok
+.so:    ld a,3
+        call post_msg
+        jp .yes
+.sph:   ld a,2
+        call post_msg
+        jp .no
+
+; special mission point (MR_GOAL indexes sp_tab) -> HL = x, DE = y (m), IY -> record
+sp_point:
+        ld a,(mis_rec+MR_GOAL)
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        ld iy,sp_tab
+        add iy,de
+        ld h,(iy+0)
+        ld l,0
+        srl h
+        rr l
+        ld d,(iy+1)
+        ld e,0
+        srl d
+        rr e
+        ret
+; x, y (128 m), minutes (+0x80: only at night), radius (16 m)
+sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Husky)
+        db 162,106,3,25         ; 1: the airmen's dinghy
 
 ; ---------------------------------------------------------------------
 ; tutorial: one prompt at a time, shown again every few seconds

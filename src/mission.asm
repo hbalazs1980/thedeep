@@ -13,6 +13,8 @@ MT_DEST     equ 2
 MT_RECON    equ 3
 MT_RUN      equ 4
 MT_FLEET    equ 5
+MT_LAND     equ 6
+MT_RESC     equ 7
 
 MR_TYPE     equ 0
 MR_GOAL     equ 1
@@ -394,6 +396,12 @@ objective_line:
         jr z,.cnt
         ld de,o_recon
         cp MT_RECON
+        jp z,pstr
+        ld de,o_land
+        cp MT_LAND
+        jp z,pstr
+        ld de,o_resc
+        cp MT_RESC
         jp z,pstr
         ld de,o_run
         jp pstr

@@ -51,7 +51,7 @@ ph_str:
         inc hl
         ld d,(hl)
         ret
-ph_tab: dw p_srch, p_atk, p_shad, p_home, p_run
+ph_tab: dw p_srch, p_atk, p_shad, p_home, p_run, p_land, p_resc
 
 ; A = 0 search, 1 attack, 2 shadow, 3 return to harbour, 4 reach the harbour (run)
 ; (clobbers IX)
@@ -67,6 +67,11 @@ mis_phase:
         cp MT_RUN
         ld a,4
         ret z
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_LAND
+        jr c,.scan
+        dec a                   ; 5 landing, 6 rescue
+        ret
 .scan:  ld ix,ships
         ld b,MAX_SHIPS
 .l:     ld a,(ix+SH_TYPE)
@@ -231,7 +236,7 @@ help_task:
         ld b,23
         ld a,1
         jp scr_ctext
-h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5
+h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7
 
 help_prog:
         ld a,(mis_rec+MR_TYPE)
@@ -245,6 +250,8 @@ help_prog:
         jr z,.dest
         cp MT_RECON
         jr z,.rcn
+        cp MT_LAND
+        jr nc,.spc
         ld a,'-'
         jp pchar
 .fleet: ld hl,(score_t)
@@ -277,13 +284,21 @@ help_prog:
         ld l,a
         ld h,0
         jp pnum_a
-.rcn:   ld a,(mis_rcn)
+.spc:   call sp_point
+        ld a,(iy+2)
+        and 0x7F
+        jr .rc1
+.rcn:   ld a,15
+.rc1:   push af
+        ld a,(mis_rcn)
         ld l,a
         ld h,0
         call pnum_a
         ld de,h_of
         call pstr
-        ld hl,15
+        pop af
+        ld l,a
+        ld h,0
         call pnum_a
         ld de,h_min
         jp pstr
@@ -374,6 +389,12 @@ help_hint:
         ret z
         ld de,t_home1
         ld hl,t_home2
+        dec a
+        ret z
+        dec a
+        ret z
+        ld de,t_spc1
+        ld hl,t_spc2
         ret
 
 help_keys:

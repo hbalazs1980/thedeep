@@ -891,6 +891,8 @@ is_target:
         jr z,.dd
         cp MT_RUN
         jr z,.no
+        cp MT_LAND
+        jr nc,.no               ; run, landing, rescue: no targets
         ; tonnage, reconnaissance, fleet: the merchants of the convoy
         ld a,TF_ESCORT
         call ty_flag

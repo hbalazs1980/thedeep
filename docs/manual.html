@@ -53,7 +53,7 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 1. A játékról<br>2. Indítás és rendszerkövetelmény<br>3. Menük, nehézség, mentés<br>4. Játékmódok és karrier<br>
 5. A kabin: a játékképernyő<br>6. A hidrofon<br>7. Nézetek és a térkép<br>8. Irányítás: billentyűzet és joystick<br>
 9. A tengeralattjáró kezelése<br>10. Fegyverek<br>11. Saját hajónk: a HMS UNDERTOW<br>12. Brit egységek: a társaink<br>13. Az ellenség: olasz és német hajók<br>
-14. Flottás küldetések és rádió<br>15. A hadjárat: a 30 küldetés története<br>16. Kikötő, utánpótlás<br>17. Napszakok és időgyorsítás<br>18. Taktikai tanácsok<br>19. Technikai megjegyzések
+14. Flottás küldetések és rádió<br>15. A hadjárat: a 30 küldetés története<br>16. Kikötő, utánpótlás<br>17. Napszakok, időjárás, időgyorsítás<br>18. Taktikai tanácsok<br>19. Technikai megjegyzések
 </div>
 
 <h2>1. A játékról</h2>
@@ -601,7 +601,7 @@ A rangot a 2., 7., 14., 22. és 30. küldetés után kapod. A küldetések nehé
 900 m-en belül: a legénység feltölti a torpedókat, az üzemanyagot, az akkut és a sűrített levegőt. A <b>sérülések javítása lassú</b>: szakaszonként 4 percenként 1% (lásd a 9. fejezetet), a hátralévő időt a <kbd>D</kbd> mutatja. Időgyorsítással (<kbd>T</kbd>) hamarabb végez.
 Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!” A karrier legtöbb küldetése akkor teljesül, ha a feladat után ide visszatérsz.</p>
 
-<h2>17. Napszakok és időgyorsítás</h2>
+<h2>17. Napszakok, időjárás, időgyorsítás</h2>
 <p>A játékbeli idő folyamatosan telik. Az indulás ideje a küldetéstől függ. Nappal kb. 11 km-re látsz,
 hajnalban és alkonyatkor kevésbé, éjszaka csak kb. 2,5 km-re. Nappal repülőgépek is járnak.</p>
 <p>Az <b>időgyorsítás</b> (<kbd>T</kbd>) X1, X4, X8, X16 és X32 lehet. Nagy gyorsításnál a kép ritkábban frissül, hogy a gép a szimulációra koncentráljon.
@@ -623,6 +623,21 @@ Egy küldetés így a játékbeli 10–20 órát is 15–60 perc alatt lejátszh
 <figcaption>37. ábra – Éjjel Málta partja X4 nagyítással: a parton pislákoló városfények, jobbra lent a Fort St Elmo világítótornyának villanása. Mellette éjszakai konvoj: égő tanker, egy teherhajó és balra a romboló torkolattüze.</figcaption></figure>
 <figure class="half"><img src="img/v8_hu_nflare.png"> <img src="img/v8_hu_dfire.png">
 <figcaption>38. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
+
+<h3>Időjárás: hullámzás és köd</h3>
+<p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles járőre mindig sima tengeren indul). Az üzenetsor az első percben kiírja
+(pl. „IDŐJÁRÁS: ERŐS HULLÁMZÁS”), és a <kbd>H</kbd> oldalán is látszik. A Földközi-tenger télen is tud viharos lenni, a köd viszont ritka.</p>
+<table><tr><th style="width:22%">Időjárás</th><th>Esély</th><th>Hatás</th></tr>
+<tr><td>Sima tenger</td><td>kb. 40%</td><td>nincs</td></tr>
+<tr><td>Enyhe hullámzás</td><td>kb. 30%</td><td>nincs számottevő hatás</td></tr>
+<tr><td>Erős hullámzás</td><td>kb. 20%</td><td>a hullámok periszkópmélységben dobálják a hajót: figyeld a mélységet, mert a periszkóp a víz alá bukhat, vagy a torony kibukkanhat.
+A rombolók ASDIC-ja rosszabbul hall (háromnegyed távolság). Sekélyre állított torpedó gyakrabban fut rendellenesen.</td></tr>
+<tr><td>Vihar</td><td>kb. 10%</td><td>még erősebb dobálás; borult, szürke ég; a látótávolság háromnegyedére esik; az ASDIC fele olyan messzire hall; repülők nem szállnak fel;
+a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
+<tr><td>Köd</td><td>kb. 10% (csak nyugodt időben)</td><td>a látótávolság legfeljebb 2,5 km, nappal is: a konvojt nehéz megtalálni (hallgass a hidrofonra!), de téged is nehezebb észrevenni, és repülők sincsenek.</td></tr></table>
+<figure class="half"><img src="img/v13_hu_fog.png"> <img src="img/v13_hu_gale.png">
+<figcaption>0. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámok 11 m-ről 6 m-re dobták fel a hajót.</figcaption></figure>
+<p>Tanács: viharban menj 25 m alá, ott már nem érzed a hullámzást, és a rombolók is nehezen találnak meg. Ködben nappal is támadhatsz a felszínről, mint éjszaka.</p>
 
 <h2>18. Taktikai tanácsok</h2>
 <ul>

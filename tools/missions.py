@@ -4,7 +4,9 @@
 # flags: 1 = return to harbour after the objective, bits 1-2 friendly subs, bit 3 Force K
 # type 5 fleet: goal = 1000 GRT sunk by us AND the friendly forces together
 # start position in units of 128 m; harbour (Malta) = (16, 238); cdir 0 W->E 1 E->W 2 N->S 3 S->N
-MT_TONS, MT_TANK, MT_DEST, MT_RECON, MT_RUN, MT_FLEET = range(6)
+MT_TONS, MT_TANK, MT_DEST, MT_RECON, MT_RUN, MT_FLEET, MT_LAND, MT_RESC = range(8)
+# types 6 landing / 7 rescue: goal = point in sp_tab (src/mtick.asm); lie stopped on the
+# surface at the point for its minutes (landing: only at night)
 RET = 1
 FK = 8                  # Force K sails from Malta
 def SUBS(n): return n << 1   # friendly U-class boats on the patrol line
@@ -166,19 +168,25 @@ mis((MT_TANK, 2, RET | FK | SUBS(1), 5, 3, 2, 6, 16, 94, 156, 0, 60, 1, 9, 8),
   'BENGHAZI WITH THREE DESTROYERS.',
   'SINKING ITS TWO TANKERS COULD',
   'CRIPPLE THE AXIS OVER CHRISTMAS.'])
-mis((MT_TONS, 15, RET, 5, 3, 2, 5, 18, PX, PY, 0, 90, 2, 8, 8),
- ['OSTROMLOTT SZIGET', '1942. JANUÁR',
-  'MÁLTA ÉHEZIK, A KIKÖTŐT ÉJJEL-NAPPAL',
-  'BOMBÁZZÁK. A HAJÓKAT NAPPAL A',
-  'TENGERFENÉKEN KELL TARTANI. MÉGIS:',
-  'A KONVOJOKAT TOVÁBBRA IS TÁMADNI',
-  'KELL. SOK SIKERT, KAPITÁNY.'],
- ['ISLAND UNDER SIEGE', 'JANUARY 1942',
+mis((MT_RESC, 1, RET, 0, 3, 2, 5, 18, PX, PY, 0, 90, 2, 8, 8),
+ ['EMBER A VÍZBEN', '1942. JANUÁR',
+  'MÁLTÁT ÉJJEL-NAPPAL BOMBÁZZÁK. AZ',
+  'ÉJJEL EGY BEAUFORT BOMBÁZÓ A TENGERRE',
+  'SZÁLLT, NÉGY EMBERE GUMICSÓNAKBAN',
+  'SODRÓDIK (FEHÉR JEL A TÉRKÉPEN).',
+  'AZ OLASZ MAS-NASZÁDOK IS KERESIK',
+  'ŐKET. ÉRJEN ODA ELŐBB, ÁLLJON MEG A',
+  'FELSZÍNEN, VEGYE FEDÉLZETRE ŐKET, ÉS',
+  'HOZZA HAZA MINDNYÁJUKAT.'],
+ ['MEN IN THE WATER', 'JANUARY 1942',
   'MALTA IS STARVING, THE HARBOUR IS',
-  'BOMBED DAY AND NIGHT. BOATS MUST LIE',
-  'ON THE BOTTOM BY DAY. STILL, THE',
-  'CONVOYS MUST BE ATTACKED.',
-  'GOOD HUNTING, CAPTAIN.'])
+  'BOMBED DAY AND NIGHT. LAST NIGHT A',
+  'BEAUFORT DITCHED - HER CREW OF FOUR',
+  'IS ADRIFT IN A DINGHY (WHITE MARK',
+  'ON THE CHART). ITALIAN MAS BOATS ARE',
+  'SEARCHING TOO. GET THERE FIRST, STOP',
+  'ON THE SURFACE, TAKE THEM ON BOARD',
+  'AND BRING THEM ALL HOME.'])
 mis((MT_RECON, 0, RET, 5, 4, 2, 9, 12, 125, 109, 64, 40, 1, 10, 8),
  ['A FLOTTA NYOMÁBAN', '1942. FEBRUÁR',
   'AZ OLASZ FLOTTA ERŐS KÍSÉRETTEL',
@@ -332,17 +340,25 @@ mis((MT_TONS, 15, RET, 4, 4, 3, 22, 14, 125, 78, 0, 30, 3, 12, 8),
   'AXIS TROOPS TRY TO ESCAPE FROM',
   'TUNISIA. FAST SHIPS HEADING NORTH AT',
   'NIGHT - LET NONE REACH SICILY.'])
-mis((MT_RECON, 0, RET | SUBS(3), 5, 4, 3, 23, 12, 141, 78, 64, 30, 1, 10, 8),
+mis((MT_LAND, 0, RET, 0, 3, 3, 23, 12, 141, 78, 192, 30, 1, 10, 8),
  ['HUSKY', '1943. JÚLIUS',
   'A SZICÍLIAI PARTRASZÁLLÁS ELŐTT A',
-  'PARTI FORGALMAT KELL FELDERÍTENI.',
-  'KÖVESSE A KONVOJT, JELENTSEN, ÉS NE',
-  'FEDJE FEL MAGÁT.'],
+  'COPP PARTFELDERÍTŐ CSAPATNAK MEG KELL',
+  'MÉRNIE A PART MÉLYSÉGÉT ÉS HOMOKJÁT.',
+  'VIGYE A KAJAKOKAT A PART ELÉ (FEHÉR',
+  'JEL), ÉJJEL ÁLLJON MEG A FELSZÍNEN,',
+  'AMÍG VÍZRE SZÁLLNAK. A PART ELŐTT',
+  'AKNAZÁR VAN, A VIZET E-NASZÁDOK',
+  'JÁRŐRÖZIK. UTÁNA TÉRJEN HAZA.'],
  ['HUSKY', 'JULY 1943',
-  'BEFORE THE SICILY LANDINGS THE',
-  'COASTAL TRAFFIC MUST BE SCOUTED.',
-  'SHADOW THE CONVOY, REPORT, AND DO',
-  'NOT GIVE YOURSELF AWAY.'])
+  'BEFORE THE SICILY LANDINGS A COPP',
+  'BEACH PARTY MUST SURVEY THE DEPTH',
+  'AND SAND OFF THE BEACHES. TAKE THEIR',
+  'CANOES OFF THE BEACH (WHITE MARK),',
+  'STOP ON THE SURFACE AT NIGHT WHILE',
+  'THEY PADDLE AWAY. A MINEFIELD LIES',
+  'OFF THE COAST AND E-BOATS PATROL.',
+  'THEN RETURN TO MALTA.'])
 mis((MT_FLEET, 40, RET | FK | SUBS(2), 5, 4, 3, 4, 24, 125, 125, 0, 30, 1, 9, 8),
  ['FEGYVERSZÜNET UTÁN', '1943. SZEPTEMBER',
   'OLASZORSZÁG LETETTE A FEGYVERT, DE A',
@@ -402,6 +418,7 @@ EXTRA_TXT = [
 recs = []
 for i, (rec, hu, en) in enumerate(M):
     assert len(rec) == 15
+    assert len(hu) <= 10 and len(en) <= 10, ('briefing too long', hu[0])
     recs += list(rec) + [0]
 recs += list(TUT_REC) + [0]
 wbin('missions.bin', recs)

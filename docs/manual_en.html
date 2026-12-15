@@ -52,7 +52,7 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
 5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Controls: keyboard and joystick<br>
 9. Handling the submarine<br>10. Weapons<br>11. Our boat: HMS UNDERTOW<br>12. British units: our comrades<br>13. The enemy: Italian and German ships<br>
-14. Fleet missions and the radio<br>15. The campaign: the story of the 30 missions<br>16. Harbour and resupply<br>17. Time of day and time acceleration<br>18. Tactical tips<br>19. Technical notes
+14. Fleet missions and the radio<br>15. The campaign: the story of the 30 missions<br>16. Harbour and resupply<br>17. Time of day, weather, time acceleration<br>18. Tactical tips<br>19. Technical notes
 </div>
 
 <h2>1. About the game</h2>
@@ -596,7 +596,7 @@ You are promoted after missions 2, 7, 14, 22 and 30. The difficulty (enemy skill
 900 m of the harbour: the crew reloads the torpedoes, refuels, charges the battery, refills the compressed air. <b>Repairing damage is slow</b>: 1% per section every 4 minutes (see chapter 9), and <kbd>D</kbd> shows the time left. Time warp (<kbd>T</kbd>) gets it done sooner.
 When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most career missions are completed when you return here after the task.</p>
 
-<h2>17. Time of day and time acceleration</h2>
+<h2>17. Time of day, weather, time acceleration</h2>
 <p>Game time passes continuously. The start time depends on the mission. In daylight you can see about 11 km,
 less at dawn and dusk, and only about 2.5 km at night. Aircraft fly by day.</p>
 <p><b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16 and X32. At high acceleration the picture is updated less often so the machine can concentrate on the simulation.
@@ -618,6 +618,21 @@ This way 10–20 hours of game time can be played in 15–60 minutes.</p>
 <figcaption>Figure 37 – The Maltese coast at night at X4: flickering town lights on the shore, and at the bottom right the flash of the Fort St Elmo lighthouse. Next to it a convoy lit by a star shell: a burning tanker, a freighter and the destroyer's gun flash on the left.</figcaption></figure>
 <figure class="half"><img src="img/v8_en_nflare.png"> <img src="img/v8_en_dfire.png">
 <figcaption>Figure 38 – A star shell lights up the convoy; the shell itself is in the upper part of the picture. A freighter burning by day, with flames and smoke.</figcaption></figure>
+
+<h3>Weather: sea state and fog</h3>
+<p>The weather is drawn at the start of every mission (the first live patrol of the career always starts in a calm sea). The message line shows it in the first minute
+(for example "WEATHER: ROUGH SEA"), and so does the <kbd>H</kbd> page. The Mediterranean can be stormy, especially in winter; fog is rare.</p>
+<table><tr><th style="width:22%">Weather</th><th>Chance</th><th>Effect</th></tr>
+<tr><td>Calm sea</td><td>about 40%</td><td>none</td></tr>
+<tr><td>Slight sea</td><td>about 30%</td><td>nothing noticeable</td></tr>
+<tr><td>Rough sea</td><td>about 20%</td><td>the waves throw the boat about at periscope depth: watch the depth gauge, as the periscope may dip under or the tower break surface.
+The destroyers' ASDIC hears less well (three quarters of the range). Torpedoes set shallow run erratically more often.</td></tr>
+<tr><td>Gale</td><td>about 10%</td><td>even more heaving; an overcast grey sky; visibility falls to three quarters; ASDIC hears only half as far; no aircraft fly;
+on the surface you make only three quarters speed.</td></tr>
+<tr><td>Fog</td><td>about 10% (only in quiet weather)</td><td>visibility at most 2.5 km even by day: the convoy is hard to find (listen to the hydrophone!), but you are harder to spot too, and no aircraft fly.</td></tr></table>
+<figure class="half"><img src="img/v13_en_fog.png"> <img src="img/v13_en_gale.png">
+<figcaption>Figure 0 – Fog by day: a grey-white sky and sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves have lifted the boat from 11 m to 6 m.</figcaption></figure>
+<p>Tip: in a gale go below 25 m, where you no longer feel the sea and the destroyers can hardly find you. In fog you can attack from the surface even by day, as at night.</p>
 
 <h2>18. Tactical tips</h2>
 <ul>
