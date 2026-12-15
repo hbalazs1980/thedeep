@@ -262,6 +262,7 @@ tut_tick:
         ld a,(tut_step)
         cp TUT_N
         ret nc
+        call tour_check         ; tour of a view seen for the first time
         call tut_cond
         jr z,.notyet
         ld hl,tut_step

@@ -322,8 +322,10 @@ draw_hydro:
         ld a,(ix+1)
         sub 2
         cp 22                   ; below the label row (kept between frames)
-        jr nc,.bok
-        call rnd
+        jr c,.bnew
+        cp 121                  ; and inside the view (the outside view's
+        jr c,.bok               ; bubbles share the table: they reached the LPT)
+.bnew:  call rnd
         ld (ix+0),a
         ld a,120
 .bok:   ld (ix+1),a

@@ -13,7 +13,9 @@ shot u0.ppm
 down 46
 wait 14
 up 46
-wait 200
+wait 70
+pokes tr_seen 255
+wait 130
 wait 25
 peeks frame_cnt 1
 peeks tut_step 1

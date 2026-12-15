@@ -198,6 +198,7 @@ STRINGS = [
  ('m_dc', 'MÉLYSÉGI BOMBÁK!', 'DEPTH CHARGES!'),
  ('m_dcdmg', 'SÉRÜLÉS! VÍZBETÖRÉS!', 'DAMAGE! WE ARE TAKING WATER!'),
  ('m_crush', 'VIGYÁZAT! A HAJÓTEST RECSEG!', 'CAREFUL! THE HULL IS CREAKING!'),
+ ('m_edge', 'AZ ŐRJÁRATI KÖRZET HATÁRA: FORDULUNK!', 'EDGE OF THE PATROL AREA: TURNING BACK!'),
  ('m_nodiesel', 'A DÍZEL CSAK A FELSZÍNEN MŰKÖDIK!', 'THE DIESELS ONLY RUN ON THE SURFACE!'),
  ('m_battlow', 'AZ AKKUMULÁTOR LEMERÜLT!', 'THE BATTERY IS FLAT!'),
  ('m_bat20', 'AKKU 20% ALATT! TÖLTSD A FELSZÍNEN!', 'BATTERY BELOW 20%! CHARGE ON SURFACE!'),
@@ -575,7 +576,7 @@ STRINGS = [
  ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
  ('s_vbino', 'TÁVCSŐ', 'BINOCULARS'),
  ('s_map', 'TENGERÉSZETI TÉRKÉP', 'NAVIGATION CHART'),
- ('s_maph', 'TAB: VISSZA  N: NAGYÍTÁS  T: GYORSÍTÁS', 'TAB: BACK   N: ZOOM   T: TIME WARP'),
+ ('s_maph', 'TAB: VISSZA N: X1/X2/X4 T: IDŐGYORSÍTÁS', 'TAB: BACK N: ZOOM X1/X2/X4 T: TIME WARP'),
  ('s_port', 'KIKÖTŐ', 'HARBOUR'),
  ('s_kn', ' CSOMÓ', ' KNOTS'),
  ('s_mzoom', 'NAGYÍTÁS X', 'ZOOM X'),
@@ -886,6 +887,7 @@ print('generated', len(CHARS), 'glyphs,', len(STRINGS), 'strings')
 
 # ---------------------------------------------------------------- cabin panel graphics
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_gfx.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tours.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())

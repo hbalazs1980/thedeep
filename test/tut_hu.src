@@ -21,7 +21,9 @@ wait 300
 down 46
 wait 14
 up 46
-wait 300
+wait 70
+pokes tr_seen 255
+wait 230
 shot tu00.ppm
 peeks tut_step 1
 down 3D

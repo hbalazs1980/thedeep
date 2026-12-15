@@ -514,13 +514,25 @@ sub_tick:
         call land_obj
         or a
         call nz,aground
-        ; clamp to map
+        ; clamp to the patrol area; at its edge the boat turns back
+        xor a
+        ld (edge_f),a
         ld hl,(sub_x)
         call clamp_map
         ld (sub_x),hl
         ld hl,(sub_y)
         call clamp_map
         ld (sub_y),hl
+        ld a,(edge_f)
+        or a
+        jr z,.nedge
+        ld a,(sub_head+1)       ; about turn
+        xor 0x80
+        ld (sub_head+1),a
+        ld de,m_edge
+        ld a,2
+        call post_msg
+.nedge:
         ; --- depth ---
         ; target vz = (ballast-128)*2 + planes*|spd|/16
         ld a,(ballast)
@@ -638,8 +650,10 @@ clamp_map:
         add hl,de
         ret
 .lo:    ld hl,300
-        ret
+        jr .e
 .hi:    ld hl,32400
+.e:     ld a,1
+        ld (edge_f),a
         ret
 
 resources:

@@ -13,7 +13,9 @@ shot u0.ppm
 down 46
 wait 14
 up 46
-wait 200
+wait 70
+pokes tr_seen 255
+wait 130
 pokes sub_depth+1 9
 pokes tut_step 5
 wait 50

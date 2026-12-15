@@ -117,6 +117,7 @@ map_scale:  db 0            ; 0,1,2
 view_brg:   dw 0            ; absolute view bearing
 docked:     db 0
 warn_flags: db 0
+edge_f:     db 0
 score_t:    dw 0            ; hundreds of BRT
 score_n:    db 0
 creak_t:    db 0

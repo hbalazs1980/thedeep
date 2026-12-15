@@ -564,6 +564,7 @@ rnd:
         INCLUDE "dat.asm"
         INCLUDE "screen.asm"
         INCLUDE "music.asm"
+        INCLUDE "tour.asm"
 
 ; =====================================================================
 ;  data
@@ -620,3 +621,13 @@ code3:
 code3_end:
         ASSERT code3_end <= 0xC000
         SAVEBIN "../build/dat/code3.bin",code3,code3_end-code3
+
+; ---------------------------------------------------------------------
+;  tutorial tour engine: overlay over tx_block (DAT entry tourc), see
+;  src/tour.asm.  Its texts (DAT tourN_hu/en) follow at TOUR_TXT.
+; ---------------------------------------------------------------------
+        ORG tx_block
+        INCLUDE "tourc.asm"
+        SAVEBIN "../build/dat/tourc.bin",tx_block,TOUR_TXT-tx_block
+        INCLUDE "gen/tours.inc"
+        ASSERT TOUR_TXT-tx_block+TOUR_MAX <= TX_LEN

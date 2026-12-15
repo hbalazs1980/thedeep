@@ -241,8 +241,7 @@ draw_land:
         ld l,(ix+4)
         ld h,(ix+5)
         ld de,(dl_d)
-        call div16
-        call .zm
+        call div16              ; kept at X1 scale (x4 when drawn zoomed)
         ld de,170
         call .clamp
         ld (dl_w),hl
@@ -295,6 +294,7 @@ draw_land:
         call abs_hl
         ex de,hl
         ld hl,(dl_w)
+        call .zm
         ld bc,170
         add hl,bc               ; limit = w + 170
         or a
@@ -314,18 +314,18 @@ draw_land:
         ld c,a
 .row:   push bc
         ld a,(dl_hw+1)
-        ld e,a
-        ld d,0
-        ld hl,(dl_xc)
-        or a
-        sbc hl,de
-        ex de,hl                ; x0
-        ld a,(dl_hw+1)
         ld l,a
         ld h,0
-        add hl,hl
-        inc hl
-        add hl,de               ; x1
+        call .zm                ; half width in pixels
+        ex de,hl
+        ld hl,(dl_xc)
+        push hl
+        or a
+        sbc hl,de
+        ex (sp),hl              ; x0 on the stack
+        add hl,de
+        inc hl                  ; x1
+        pop de
         ld a,2
         call hline
         ld hl,(dl_hw)

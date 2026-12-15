@@ -219,6 +219,7 @@ apply_mission:
         ret nz
         xor a
         ld (tut_step),a
+        ld (tr_seen),a
         ld (conv_wait+1),a
         ld a,8                  ; first prompt ~2 s after the start message
         ld (tut_t),a

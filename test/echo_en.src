@@ -71,7 +71,9 @@ wait 300
 down 46
 wait 14
 up 46
-wait 300
+wait 70
+pokes tr_seen 255
+wait 230
 pokes tut_step 20
 w16 sub_x 19500
 w16 sub_y 19500
