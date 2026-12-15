@@ -18,23 +18,62 @@ RAD_BEAM    equ 8           ; half beam width, 1/256 turns (~11 degrees)
 RAD_ESM     equ 9000        ; escorts that can intercept it
 RAD_AIR     equ 15000
 
-; Y: radar on / off
+; every tick (sim.asm): Y radar view, U transmitter, ; echo sounder
+rad_keys:                       ; A = map_on
+        push af
+        KEYHIT K_Y
+        call nz,rad_toggle
+        pop af                  ; on the chart U picks a friendly ship
+        or a
+        ret nz
+        KEYHIT K_U
+        jr z,.ne
+        ld a,(rad_tx)           ; switching on needs a radar fitted
+        or a
+        jp nz,rad_txt
+        call rad_fitted
+        jp z,rad_txt
+        ld de,y_rno
+        ld a,2
+        jp rad_msg
+.ne:    KEYHIT K_SEMI
+        ret z
+        ld a,(echo_on)
+        xor 1
+        ld (echo_on),a
+        ld de,y_eon
+        ld a,2
+        jr nz,rad_msg
+        ld (echo_cnt),a
+        ld de,y_eoff
+        ld a,1
+        jr rad_msg
+; Z: a radar is fitted (career: only from 1943, mission 25)
+rad_fitted:
+        ld a,(game_mode)
+        cp GM_CAREER
+        jr nz,.y
+        ld a,(mis_no)
+        cp 24
+        sbc a,a                 ; FF (NZ) if mis_no < 24
+        ret
+.y:     xor a
+        ret
+; Y: radar view on / off
 rad_toggle:
         ld a,(ext_view)
         xor 2
         ld b,a
         and 2
         jr z,.set               ; switching off
-        ld a,(game_mode)        ; career: only from 1943 (mission 25)
-        cp GM_CAREER
-        jr nz,.ok
-        ld a,(mis_no)
-        cp 24
-        jr nc,.ok
+        push bc
+        call rad_fitted
+        pop bc
+        jr z,.ok
         ld de,y_rno
         ld a,2
         jr rad_msg
-.ok:    ld de,y_ron
+.ok:    ld de,y_ropen
 .set:   ld a,b
         ld (ext_view),a
         ld a,2                  ; both view buffers redrawn in full
@@ -45,6 +84,20 @@ rad_toggle:
         ld (rad_hit),a
         ld a,b
         and 2
+        ld a,1
+        jr nz,rad_msg           ; opened: "SPACE = transmit on / off"
+        ld a,(rad_tx)           ; closed: a reminder if it still transmits
+        or a
+        ret z
+        ld de,y_ron
+        ld a,2
+        jr rad_msg
+; SPACE in the radar view (sp_fire, game.asm): transmitter on / off
+rad_txt:
+        ld a,(rad_tx)
+        xor 1
+        ld (rad_tx),a
+        ld de,y_ron
         ld a,2
         jr nz,rad_msg
         ld de,y_roff
@@ -141,7 +194,11 @@ rad_render:
         ld de,y_rdmg
         ld a,(sec_cond+1)       ; tower (antenna mast) below 50%
         cp 50
-        jr nc,.live
+        jr c,.dead
+        ld de,y_ropen           ; not transmitting: flat trace
+        ld a,(rad_tx)
+        or a
+        jr nz,.live
 .dead:  push de
         ld bc,(RAD_Y-40)*256+9
         call at_rowcol
@@ -153,7 +210,7 @@ rad_render:
         ld a,2
         call hline
         jp swap_view
-.live:  call rad_esm
+.live:
         ld de,0                 ; the transmitter pulse ("main bang")
         ld c,RAD_HMAX-10
         ld a,3
@@ -382,6 +439,9 @@ rad_peak:
 ; escorts may intercept the transmissions: once a game second each
 ; escort within RAD_ESM gets a fix on the boat with a 2/16 chance
 rad_esm:
+        ld a,(sub_depth+1)      ; aerial under water: nothing to hear
+        cp 15
+        ret nc
         ld a,(clk_sec)
         ld hl,rad_sec
         cp (hl)

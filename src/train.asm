@@ -188,8 +188,11 @@ tc_diesel:  ld a,(engine)
 tc_radar:   ld a,(rad_hit)      ; radar on, an echo in the beam
             or a
             ret
-tc_radoff:  ld a,(ext_view)
+tc_radoff:  ld a,(ext_view)     ; view closed and not transmitting
             and 2
+            ld b,a
+            ld a,(rad_tx)
+            or b
             jp z,tc_yes
             jp tc_no
 tc_dock:    ld a,(docked)

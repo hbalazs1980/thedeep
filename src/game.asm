@@ -341,9 +341,9 @@ game_loop:
         add a,(hl)
         ld (hl),a
 .tl:    ld a,(tick_acc)
-        cp 4
+        cp 6                    ; one game second per 6 frames: X1 = ~8x real time
         jr c,.rend
-        sub 4
+        sub 6
         ld (tick_acc),a
         ld a,(time_scale)
         ld e,a
@@ -918,6 +918,12 @@ yc_hl:          call map_y
                 jp map_x
 .j:             jp (hl)
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
+; SPACE released: torpedo; in the radar view the transmitter on / off
+sp_fire:        ld a,(ext_view)
+                and 2
+                jp z,fire_torpedo
+                ld hl,rad_txt
+                jr yc_hl
 xc_rad_dial:    call map_x
                 call rad_dial
                 jp map_y

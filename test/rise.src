@@ -1,0 +1,98 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+w16 conv_spd 0
+w16 conv_wait 30000
+w16 sub_vz 0
+pokes sea_state 0
+pokes fog 0
+pokes engine 0
+w16 peri_rel 0
+pokes mis_no 24
+pokes peri_up 0
+pokes sub_depth+1 50
+pokes ballast 255
+w16 sub_vz 0
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 100
+peeks sub_depth+1 1
+wait 100
+peeks sub_depth+1 1
+pokes ballast 0
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 50
+peeks sub_depth+1 1
+wait 100
+peeks sub_depth+1 1
+wait 100
+peeks sub_depth+1 1
+wait 100
+peeks sub_depth+1 1

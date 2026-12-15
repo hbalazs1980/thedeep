@@ -114,8 +114,10 @@ pokes peri_up 0
 down 12
 wait 14
 up 12
+pokes rad_tx 1
 wait 80
 shot m0.ppm
+pokes rad_tx 0
 down 12
 wait 14
 up 12

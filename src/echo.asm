@@ -9,7 +9,7 @@ ECH_Y0  equ 52                  ; 0 m: middle of text row 6
 ECH_X0  equ 32
 ECH_X1  equ 288
 
-echo_show:
+ec_show:
         xor a
         call scr_open
         ld hl,scr_pal+4*5
@@ -226,7 +226,7 @@ echo_show:
         ld (echo_on),a
         xor a
         ld (echo_cnt),a         ; first sample tells the water under the keel
-        jp echo_show
+        jp ec_show
 
 ; 2 pixels wide at (ec_x, B), colour A
 ech_dot:

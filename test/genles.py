@@ -26,8 +26,8 @@ for i in range(4): key(o,14,40)
 done(o); L.append(o)
 # lesson 1: skip to the end: poke step 10 (outside view) and press V twice
 o=head(1); o += ['pokes tut_step 14','wait 50']; key(o,'04',200); key(o,'04',300)
-o += ['wait 100','shot r0a.ppm','wait 140','shot r0b.ppm']; key(o,12,100); o += ['shot r1.ppm','w16 peri_rel 40000','wait 160','shot r2.ppm','peeks tut_step 1']
-key(o,12,200); o += ['shot r3.ppm','w16 peri_rel 0','wait 140','shot r4.ppm']; done(o); L.append(o)
+o += ['wait 100','shot r0a.ppm','wait 140','shot r0b.ppm']; key(o,12,60); key(o,46,100); o += ['shot r1.ppm','w16 peri_rel 40000','wait 160','shot r2.ppm','peeks tut_step 1']
+key(o,46,60); key(o,12,200); o += ['shot r3.ppm','w16 peri_rel 0','wait 140','shot r4.ppm']; done(o); L.append(o)
 # lesson 2: echo on/off steps: poke step 14, L, SPACE (on), ESC; then poke 16, L SPACE ESC; then poke 18 and E
 o=head(2); o += ['pokes tut_step 21','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
 o += ['shot e2.ppm','pokes tut_step 23','wait 50']; key(o,34,100); key(o,46,60); key(o,'1F',200); o.append('shot e3.ppm'); o += ['pokes sub_depth+1 0','w16 sub_vz 0','pokes tut_step 25','pokes engine 1','wait 10']
@@ -72,8 +72,8 @@ for lang in ('hu','en'):
 # EN: lesson 2 (echo step) and lesson 4 (end page)
 o=head_en(2,False); o += ['pokes tut_step 21','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
 open('/tmp/sub/test/les2_en.src','w').write('\n'.join(o)+'\n')
-o=head_en(1,False); o += ['pokes tut_step 15','wait 100','shot r0a.ppm','wait 140','shot r0b.ppm']; key(o,12,100); o += ['shot r1.ppm','w16 peri_rel 40000','wait 160','shot r2.ppm']
-key(o,12,200); o += ['shot r3.ppm','w16 peri_rel 0','wait 140','shot r4.ppm']; done(o)
+o=head_en(1,False); o += ['pokes tut_step 15','wait 100','shot r0a.ppm','wait 140','shot r0b.ppm']; key(o,12,60); key(o,46,100); o += ['shot r1.ppm','w16 peri_rel 40000','wait 160','shot r2.ppm']
+key(o,46,60); key(o,12,200); o += ['shot r3.ppm','w16 peri_rel 0','wait 140','shot r4.ppm']; done(o)
 open('/tmp/sub/test/les1_en.src','w').write('\n'.join(o)+'\n')
 o=head_en(4,False); o += ['pokes docked 1','wait 50']; done(o)
 open('/tmp/sub/test/les4_en.src','w').write('\n'.join(o)+'\n')

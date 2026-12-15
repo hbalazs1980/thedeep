@@ -218,11 +218,10 @@ handle_input:
         ld a,(zoom)
         xor 1
         ld (zoom),a
-.nn:    KEYHIT K_Y
-        jr z,.ny
-        ld hl,rad_toggle        ; code3 radar.asm
+.nn:    ld a,(map_on)           ; (a code2 variable: passed in A)
+        ld hl,rad_keys          ; Y / U / ; (code3 radar.asm)
         call yc_hl
-.ny:    KEYHIT K_V
+        KEYHIT K_V
         jr z,.nv
         ld a,(ext_view)
         xor 1
@@ -302,7 +301,7 @@ handle_input:
         or a
         ld a,1
         ld (sp_used),a
-        call z,fire_torpedo
+        call z,sp_fire          ; torpedo, or radar transmitter in its view
 .nsp:   KEYHIT K_W
         jr z,.nwk
         ld a,(sub_depth+1)
@@ -542,17 +541,21 @@ sub_tick:
         call post_msg
 .nedge:
         ; --- depth ---
-        ; target vz = (ballast-128)*2 + planes*|spd|/16
+        ; target vz = (ballast-128)/2 + planes*|spd|/32  (a quarter of the
+        ; old rates: 50 m in about 20 s real time at X1, Balazs 2026-12-15)
         ld a,(ballast)
         sub 128
         ld l,a
         rla
         sbc a,a
         ld h,a
-        add hl,hl
+        sra h
+        rr l
         push hl
         ld hl,(sub_spd)
         call abs_hl
+        srl h
+        rr l
         srl h
         rr l
         srl h
@@ -565,10 +568,7 @@ sub_tick:
         or a
         jr z,.p0
         bit 7,a
-        jr nz,.pneg
-        add hl,hl
-        jr .padd
-.pneg:  add hl,hl
+        jr z,.padd
         call neg_hl
         jr .padd
 .p0:    ld hl,0

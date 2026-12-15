@@ -5,6 +5,10 @@
 ; called from the game loop: objectives, time limit, tutorial
 mission_tick:
         call echo_tick
+        ld a,(rad_tx)           ; radar transmitting (also with its view
+        or a                    ; closed): escorts may take a bearing
+        ld hl,rad_esm
+        call nz,yc_hl
         ld a,(game_mode)
         cp GM_TUT
         call z,tut_go

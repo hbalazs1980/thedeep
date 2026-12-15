@@ -87,6 +87,10 @@ shot r0b.ppm
 down 12
 wait 14
 up 12
+wait 60
+down 46
+wait 14
+up 46
 wait 100
 shot r1.ppm
 shot z0.ppm
@@ -102,6 +106,10 @@ shot z4.ppm
 up 06
 wait 60
 shot r2.ppm
+down 46
+wait 14
+up 46
+wait 60
 down 12
 wait 14
 up 12

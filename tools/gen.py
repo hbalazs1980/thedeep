@@ -466,8 +466,8 @@ STRINGS = [
  ('k_7', 'V         KÜLSŐ NÉZET   M   KIS TÉRKÉP', 'V         OUTSIDE VIEW  M   SMALL CHART'),
  ('k_8', 'TAB       NAGY TÉRKÉP   T   IDŐGYORSÍTÁS', 'TAB       FULL CHART    T   TIME WARP'),
  ('k_9', '1 2 3     RÁDIÓ: JELENT, TÁMAD, HELYZET', '1 2 3     RADIO: REPORT, ATTACK, STATUS'),
- ('k_10', 'F1/F2 F3  MENTÉS, ZENE  Y   RADAR', 'F1/F2 F3  SAVE, MUSIC   Y   RADAR'),
- ('k_11', 'H/K/D     TIPP/BILL/SÉR L   MÉLYSÉGMÉRŐ', 'H/K/D     HINT/KEYS/DMG L   ECHO SOUNDER'),
+ ('k_10', 'F1/F2 F3  MENTÉS, ZENE  Y/U RADAR/ADÁS', 'F1/F2 F3  SAVE, MUSIC   Y/U RADAR/TX'),
+ ('k_11', 'H/K/D     TIPP/BILL/SÉR L/; MÉLYSÉGMÉRŐ', 'H/K/D     HINT/KEYS/DMG L/; ECHO SOUNDER'),
  ('k_12', 'STOP/ESC  SZÜNET (SZÜNETBEN M: FŐMENÜ)', 'STOP/ESC  PAUSE (THEN M: MAIN MENU)'),
  ('k_13', 'JOYSTICK  TŰZ + FEL/LE: BALLASZT', 'JOYSTICK  FIRE + UP/DOWN: BALLAST'),
  ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
@@ -539,9 +539,9 @@ STRINGS = [
  ('u_13', 'KIS TÉRKÉP: 3 KM / 12 KM / TELJES', 'SMALL CHART: 3 KM / 12 KM / ALL'),
  ('t_14', '@U: KÜLSŐ NÉZET, @U ÚJRA: VISSZA', '@U: OUTSIDE VIEW, @U AGAIN: BACK'),
  ('u_14', 'KÍVÜLRŐL LÁTOD A HAJÓDAT.', 'YOUR BOAT FROM OUTSIDE.'),
- ('t_15', '@|: RADAR! @P @Q: FORGASD DNY-RA (MÁLTA)', '@|: RADAR! @P @Q: TURN IT SW, TO MALTA'),
- ('u_15', 'MÁLTA PARTJA: CSÚCS 4 ÉS 8 KM KÖZÖTT', 'MALTA: AN ECHO PEAK BETWEEN 4 AND 8 KM'),
- ('t_16', '@|: RADAR KI! AZ ELLENSÉG IS BEMÉRI.', '@|: RADAR OFF! THE ENEMY CAN DETECT IT.'),
+ ('t_15', '@|: RADAR, SPACE: ADÁS, @P @Q: DNY-RA', '@|: RADAR, SPACE: TRANSMIT, @P @Q: SW'),
+ ('u_15', 'MÁLTA: CSÚCS 4 ÉS 8 KM KÖZÖTT', 'MALTA: A PEAK AT 4 TO 8 KM'),
+ ('t_16', 'SPACE: ADÁS KI, @|: VISSZA A HÍDRA', 'SPACE: TRANSMITTER OFF, @|: CLOSE'),
  ('u_16', 'CSAK RÖVIDEN SUGÁROZZ!', 'TRANSMIT ONLY BRIEFLY!'),
  ('t_17', '@O: PERISZKÓP LE, MERÜLÉS ELŐTT!', '@O: LOWER THE PERISCOPE TO DIVE!'),
  ('u_17', 'A PERI LÁMPA MUTATJA, HA FENT VAN.', 'THE PERI LAMP SHOWS WHEN IT IS UP.'),
@@ -578,8 +578,11 @@ STRINGS = [
  ('y_rdeep', 'AZ ANTENNA A VÍZ ALATT', 'ANTENNA UNDER WATER'),
  ('y_rdmg', 'A RADAR MEGSÉRÜLT', 'RADAR DAMAGED'),
  ('y_rno', 'NINCS RADAR: CSAK 1943-TÓL', 'NO RADAR FITTED UNTIL 1943'),
- ('y_ron', 'RADAR BE: AZ ELLENSÉG IS BEMÉRHETI!', 'RADAR ON: THE ENEMY MAY DETECT IT!'),
- ('y_roff', 'RADAR KI', 'RADAR OFF'),
+ ('y_ron', 'RADARADÁS: AZ ELLENSÉG BEMÉRHETI!', 'TRANSMITTING: ENEMY MAY DETECT IT!'),
+ ('y_ropen', 'SPACE: RADARADÁS BE / KI', 'SPACE: TRANSMIT ON / OFF'),
+ ('y_eon', 'MÉLYSÉGMÉRŐ BE: A KÍSÉRŐK MEGHALLJÁK!', 'ECHO SOUNDER ON: ESCORTS CAN HEAR IT!'),
+ ('y_eoff', 'MÉLYSÉGMÉRŐ KI', 'ECHO SOUNDER OFF'),
+ ('y_roff', 'RADARADÁS KI', 'TRANSMITTER OFF'),
  ('y_rm', ' M', ' M'),
  ('y_sky0', 'ÉGBOLT RAJZA: KI', 'SKY GRAPHICS: OFF'),
  ('y_sky1', 'ÉGBOLT RAJZA: BE', 'SKY GRAPHICS: ON'),
@@ -705,7 +708,7 @@ KEY_ACTS = [
  ('KÜLSŐ NÉZET', 'OUTSIDE VIEW'), ('TELJES TÉRKÉP', 'FULL CHART'), ('KIS TÉRKÉP', 'SMALL CHART'), ('IDŐGYORSÍTÁS', 'TIME WARP'),
  ('FELADAT, TIPP', 'TASK, HINT'), ('BILLENTYŰK', 'KEYS'), ('SÉRÜLÉSEK', 'DAMAGE'), ('RÁDIÓ: KONVOJ', 'RADIO: CONVOY'),
  ('RÁDIÓ: TÁMADÁS', 'RADIO: ATTACK'), ('RÁDIÓ: HELYZET', 'RADIO: STATUS'), ('MÉLYSÉGMÉRŐ', 'ECHO SOUNDER'),
- ('RADAR', 'RADAR')]
+ ('RADAR', 'RADAR'), ('RADARADÁS', 'RADAR TX'), ('MÉLYSM. BE/KI', 'ECHO ON/OFF')]
 # Enterprise matrix (row<<3 | bit); '' = cannot be bound (missing, or kept fixed: ESC STOP F-keys ENTER ...)
 KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              'H', '', 'G', 'D', 'F', 'S', 'A', '',
@@ -717,7 +720,7 @@ KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              '', '▼', '►', '▲', '', '◄', '', '',
              'M', 'DEL', ',', '/', '.', 'RSHFT', 'SPACE', 'INS',
              'I', '', 'O', '@', 'P', '', '', '']
-assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 32
+assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 34
 # packed: key_noff[code] = offset of the name in key_nstr (0 = empty name)
 _ks, _ko = [0], []
 for n in KEY_NAMES:

@@ -258,12 +258,12 @@ str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ
 
 ; redefinable keys (menu: KEYS).  key_bind must follow key_def at KB_OFS.
-N_ACT       equ 32
+N_ACT       equ 34
 KB_OFS      equ N_ACT+2
 key_def:    db K_Q, K_A, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_W, K_S, K_E, K_C
             db K_SPACE, K_F, K_G, K_J, K_P, K_Z, K_X, K_R, K_N, K_B
             db K_V, K_TAB, K_M, K_T, K_H, K_K, K_D, K_1, K_2, K_3
-            db K_L, K_Y
+            db K_L, K_Y, K_U, K_SEMI
 key_magic:  dw 0
 key_bind:   ds N_ACT
             ASSERT key_bind == key_def+KB_OFS
@@ -275,6 +275,7 @@ kmap_list:  ds 2*N_ACT
 
 ; periscope label row cache, one per view buffer (view.asm draw_reticle)
 lbl_on:     db 0
+rad_tx:     db 0            ; radar transmitting (SPACE in the radar view)
 lbl_tr:     db 0            ; 1 = label row cleared this frame (see-through labels)
 lbl_col:    db 0
 lbl_ptr:    dw lbl_sh

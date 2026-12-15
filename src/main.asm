@@ -351,7 +351,7 @@ kadd2:  ld c,a
         jr nz,.s
         ret
 
-; key bindings: THEDEEP.KEY (magic "K3" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y)
+; key bindings: THEDEEP.KEY (magic "K4" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y; K3 = 32, before U and ;)
 key_load:
         ld hl,key_magic
         ld de,key_fname
@@ -359,7 +359,7 @@ key_load:
         call file_read
         jr nz,key_reset
         ld hl,(key_magic)
-        ld de,'K'+'3'*256
+        ld de,'K'+'4'*256
         or a
         sbc hl,de
         jr z,key_prepare
@@ -368,7 +368,7 @@ key_reset:
         ld de,key_bind
         ld bc,N_ACT
         ldir
-        ld hl,'K'+'3'*256
+        ld hl,'K'+'4'*256
         ld (key_magic),hl
         jr key_prepare
 key_save:
@@ -442,6 +442,7 @@ K_SPACE equ 0x46
 K_P     equ 0x4C
 K_F     equ 0x0C
 K_Y     equ 0x12
+K_SEMI  equ 0x33
 ; scr_xk values (kpress offset | bit<<8): the key that also closes its page
 KX_D    equ (K_D>>3) | ((1<<(K_D&7))<<8)
 KX_L    equ (K_L>>3) | ((1<<(K_L&7))<<8)
@@ -619,7 +620,6 @@ code3:
         INCLUDE "mission.asm"
         INCLUDE "logst.asm"
         INCLUDE "keys.asm"
-        INCLUDE "echo.asm"
         INCLUDE "slots.asm"
         INCLUDE "helpk.asm"
         INCLUDE "train.asm"
@@ -675,3 +675,14 @@ dmgc:
 dmgc_end:
         SAVEBIN "../build/dat/dmgc.bin",dmgc,dmgc_end-dmgc
         ASSERT dmgc_end-dmgc <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  L echo sounder page: overlay over tx_block (DAT entry echoc), called
+;  through the stub echo_show in src/logst.asm (it uses no code3 texts)
+; ---------------------------------------------------------------------
+        ORG tx_block
+echoc:
+        INCLUDE "echo.asm"
+echoc_end:
+        SAVEBIN "../build/dat/echoc.bin",echoc,echoc_end-echoc
+        ASSERT echoc_end-echoc <= TX_LEN

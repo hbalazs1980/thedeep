@@ -35,6 +35,12 @@ dmg_show:       push hl
         push af
         ld a,D_DMGC
         jr ov_go
+; L echo sounder page (src/echo.asm, DAT echoc)
+echo_show:      push hl
+                ld hl,ec_show
+        push af
+        ld a,D_ECHOC
+        jr ov_go
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

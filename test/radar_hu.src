@@ -81,6 +81,7 @@ pokes mis_no 24
 down 12
 wait 14
 up 12
+pokes rad_tx 1
 wait 14
 wait 40
 pokes ships+0 1 0 0 128 62 0 16 39 64 64 0 0 0 0 0 0 0
@@ -158,6 +159,7 @@ pokes sub_depth+1 30
 wait 40
 shot r_deep.ppm
 pokes sub_depth+1 0
+pokes rad_tx 0
 down 12
 wait 14
 up 12

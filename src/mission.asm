@@ -208,6 +208,7 @@ apply_mission:
         ld (air_seen),a
         ld (echo_on),a
         ld (ext_view),a         ; outside view / radar off
+        ld (rad_tx),a
         ld hl,rad_plot
         ld b,MAX_SHIPS
 .rpc:   ld (hl),a

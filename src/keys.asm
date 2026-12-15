@@ -3,7 +3,7 @@
 ;  live in page 0/1 (the remap runs in the interrupt).  The list is also
 ;  shown by the in-game K page when keys are redefined (help_keys in dmg.asm).
 ; =====================================================================
-KL_ROWS equ 16                  ; actions in the left column
+KL_ROWS equ 17                  ; actions in the left column
 keys_menu:
         xor a
         ld (km_sel),a
@@ -12,15 +12,15 @@ keys_menu:
         MAPSEG SEG_PN
         call keys_list
         ld de,s_kt4
-        ld b,19
+        ld b,20
         ld a,1
         call scr_ctext
         ld de,s_kt1
-        ld b,21
+        ld b,22
         ld a,2
         call scr_ctext
         ld de,s_kt2
-        ld b,22
+        ld b,23
         ld a,2
         call scr_ctext
 .lp:    call wait_frame
@@ -81,11 +81,11 @@ keys_menu:
 ; ask for the new key of km_sel; ESC keeps the old one
 keys_define:
         ld de,km_blank
-        ld b,19
+        ld b,20
         ld a,1
         call scr_ctext
         ld de,s_kt3
-        ld b,19
+        ld b,20
         ld a,3
         call scr_ctext
 .rel:   call wait_frame         ; let go of ENTER first
@@ -150,11 +150,11 @@ keys_define:
         jr nz,.rl2
         call kbd_edges
 .done:  ld de,km_blank
-        ld b,19
+        ld b,20
         ld a,1
         call scr_ctext
         ld de,s_kt4
-        ld b,19
+        ld b,20
         ld a,1
         jp scr_ctext
 
