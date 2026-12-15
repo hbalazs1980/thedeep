@@ -896,6 +896,9 @@ radio_key:
         ld a,(ix+SH_TYPE)
         or a
         jr z,.sn
+        ld a,TF_ALLY
+        call ty_flag
+        jr z,.sn
         ld a,(ix+SH_STATE)
         cp ST_SINK
         jr z,.sn

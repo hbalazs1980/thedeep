@@ -210,7 +210,7 @@ draw_periscope:
         ; in visual range?
         ld e,(ix+SH_DIST)
         ld d,(ix+SH_DIST+1)
-        ld hl,(cur_vis)
+        call ship_vis
         or a
         sbc hl,de
         jr c,.nx
@@ -483,7 +483,7 @@ render_ship:
         cp 20
         ld a,6
         jr c,.nd
-        ld a,8
+        ld a,9                  ; spr_table: types 1..8, then the Dido sprite
 .nd:    dec a
         add a,a
         ld l,a

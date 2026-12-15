@@ -6,7 +6,7 @@ A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos 
 
 ## Rendszerkövetelmény
 
-* **Enterprise 128 (128 KB RAM)**, bővítés nem kell (bővített gépen is fut). Induláskor a játék ellenőrzi, hogy megkapja-e a három videoszegmenst és két szabad szegmenst; ha nem, kiírja: „128 KB RAM KELL”.
+* **Enterprise 128 (128 KB RAM)**, bővítés nem kell (bővített gépen is fut). Induláskor a játék ellenőrzi, hogy megkapja-e a három videoszegmenst és két szabad szegmenst; ha nem, kiírja: „128 KB SZABAD RAM KELL”.
 * EXOS 2.x, IS-BASIC, és egy háttértár, ahonnan a két fájl betölthető (SD kártya / SDEXT, lemez).
 
 ## Mit kell kimásolni az SD kártyára

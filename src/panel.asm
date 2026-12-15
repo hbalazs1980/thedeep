@@ -867,6 +867,9 @@ draw_map:
         call ty_flag
         ld a,C_STEEL            ; friendly: grey-green
         jr nz,.sp
+        ld a,(ix+SH_TYPE)
+        cp T_HOSP
+        jr z,.hosp
         call is_target
         jr z,.nt
         push hl
@@ -887,6 +890,14 @@ draw_map:
         ld de,SH_SIZE
         add ix,de
         djnz .sl
+        jr .torps
+.hosp:  ; hospital ship: red cross (a red 5x5 square with cream corners)
+        ld a,C_RED
+        ld c,5
+        call map_plot
+        call map_cross
+        jr .sn
+.torps:
         ; torpedoes
         ld ix,torps
         ld b,MAX_TORP
@@ -1015,6 +1026,49 @@ map_plot:
         add hl,de
         ld a,(mp_col)
         jp fill_box
+
+; after map_plot of a 5x5 box: cut its corners in cream -> a cross (skipped if clipped)
+map_cross:
+        ld hl,(mp_px)
+        ld de,228
+        or a
+        sbc hl,de
+        ret c
+        ld de,314-228
+        or a
+        sbc hl,de
+        ret nc
+        ld hl,(mp_py)
+        ld a,h
+        or a
+        ret nz
+        ld a,l
+        cp 4
+        ret c
+        cp 91
+        ret nc
+        sub 2
+        ld b,a
+        call .pair
+        ld a,(mp_py)
+        inc a
+        ld b,a
+.pair:  ld hl,(mp_px)
+        dec hl
+        dec hl
+        call .c
+        ld hl,(mp_px)
+        inc hl
+.c:     push bc
+        ld d,h
+        ld e,l
+        inc hl
+        inc hl
+        ld c,2
+        ld a,C_CREAM
+        call fill_box
+        pop bc
+        ret
 
 ; remember mark B=y, DE=x0, C=size for erasing (keeps A, regs)
 mp_record:

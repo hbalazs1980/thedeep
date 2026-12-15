@@ -31,7 +31,8 @@ T_TORPBOAT  equ 4       ; Italian Spica-class torpedo boat (escort)
 T_ALLYSUB   equ 5       ; own: U-class submarine of the 10th Flotilla
 T_CRUISER   equ 6       ; own: Force K light cruiser
 T_ALLYDD    equ 7       ; own: Force K destroyer
-NTYPES      equ 7
+T_HOSP      equ 8       ; Italian hospital ship: protected, lit, sails alone
+NTYPES      equ 8
 
 ; per-type data (8 bytes): turn/tick, accel (kn/256 per tick), hunt speed kn,
 ; depth-charge pattern, gun range (100 m), size (16 = destroyer-ish), hit points, flags
@@ -45,6 +46,7 @@ TY_HP       equ 6
 TY_FLAGS    equ 7
 TF_ESCORT   equ 1
 TF_ALLY     equ 2
+TF_HOSP     equ 4
 ty_tab:
         db 2,0x10, 0,0,  0,16,1,0                 ; freighter (6-8000 GRT, ~9 kn)
         db 1,0x0C, 0,0,  0,18,2,0                 ; tanker (slow to turn and to speed up)
@@ -53,6 +55,7 @@ ty_tab:
         db 2,0x20,10,0,  0, 7,1,TF_ALLY           ; U-class submarine
         db 3,0x30,30,0,110,19,3,TF_ALLY           ; Arethusa-class light cruiser
         db 5,0x40,32,0, 60,13,2,TF_ALLY           ; L-class destroyer
+        db 2,0x10, 0,0,  0,20,2,TF_HOSP           ; hospital ship (converted liner, ~12 kn)
 
 ; IY = ship -> A = shell hits (12-pounder equivalents) that sink it
 gun_limit:
@@ -660,6 +663,9 @@ ship_tick:
         ld a,TF_ALLY
         call ty_flag
         jp nz,ally_tick
+        ld a,(ix+SH_TYPE)
+        cp T_HOSP
+        jp z,hosp_tick
         call enemy_gun
         ld a,TF_ESCORT
         call ty_flag
@@ -686,7 +692,7 @@ ship_seen_check:
         ; visual?
         call can_see
         jr z,.hyd
-        ld hl,(cur_vis)
+        call ship_vis
         or a
         sbc hl,de
         jr c,.hyd
@@ -730,6 +736,9 @@ ship_sinking:
         ld a,(ix+SH_LOST)
         cp 0xA5                 ; sunk by a friendly unit
         jr z,.team
+        ld a,(ix+SH_TYPE)
+        cp T_HOSP
+        jr z,.hosp
         ld e,(ix+SH_TYPE)
         ld d,0
         ld hl,kills
@@ -748,6 +757,12 @@ ship_sinking:
         add hl,de
         ld (team_t),hl
         ret
+.hosp:  ld (ix+SH_TYPE),0       ; a hospital ship sunk: court martial
+        ld a,4
+        ld (mis_result),a
+        ld de,m_hosp
+        ld a,2
+        jp game_msg
 .ally:  ld (ix+SH_TYPE),0
         ld de,m_fsunk
         ld a,2
@@ -1464,7 +1479,7 @@ torp_one:
 .sl:    push bc
         ld a,(iy+SH_TYPE)
         or a
-        jr z,.nx
+        jp z,.nx
         ld a,(iy+SH_STATE)
         cp ST_SINK
         jr z,.nx
@@ -1485,6 +1500,8 @@ torp_one:
         call approx_dist
         ld de,70
         ld a,(iy+SH_TYPE)
+        cp T_HOSP               ; a protected ship: hit like a merchant
+        jr z,.dp
         cp T_ALLYSUB            ; own torpedoes pass friendly units
         jr nc,.nx
         cp T_DESTROYER          ; set deep: runs under the shallow escorts
@@ -1510,6 +1527,8 @@ torp_one:
         ld a,(iy+SH_TYPE)
         cp T_DESTROYER
         jr c,.r
+        cp T_HOSP
+        jr z,.r
         ld de,45
         jr z,.r
         ld de,35                ; torpedo boat
@@ -1554,6 +1573,9 @@ torp_hit:
         ld (conv_alert),a
         ld a,30
         ld (fired_t),a
+        ld a,(iy+SH_TYPE)
+        cp T_HOSP               ; a hospital ship: any hit is the end of the patrol
+        jr z,.sunk
         ld c,(ix+11)            ; deep hit under a merchant's keel: breaks its back
         dec (iy+SH_HP)
         jr z,.sunk

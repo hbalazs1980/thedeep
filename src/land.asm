@@ -970,6 +970,12 @@ mine_tick:
         call rnd                ; below the mines: a cable now and then
         cp 2
         ret nc
+        ld a,FX_RASP
+        ld b,PAN_C
+        call snd_play
+        ld a,FX_SQUEAL
+        ld b,PAN_C
+        call snd_play
         ld de,m_cable
         ld a,1
         jp post_msg
@@ -1149,6 +1155,7 @@ wx_heave:
         ld a,(sea_state)
         cp 2
         ret c
+        call wx_sound
         ld a,(sub_depth+1)
         cp 2
         ret c
@@ -1173,6 +1180,43 @@ wx_heave:
         ld (sub_vz),hl
         ret
 
+; storm sounds: breaking seas (louder the shallower), gale howl on the surface
+wx_sound:
+        ld a,(sub_depth+1)
+        cp 20
+        ret nc
+        call rnd
+        and 3
+        ld b,a                  ; pan 0..2 (3 = centre too)
+        cp 3
+        jr c,.pn
+        ld b,PAN_C
+.pn:    call rnd
+        ld c,a
+        ld a,(sea_state)
+        cp 3
+        ld a,c
+        jr z,.g
+        cp 64                   ; rough: a sea every 4 s or so
+        jr nc,.w
+.s:     ld a,FX_WAVE
+        call snd_amb
+.w:     ld a,(sea_state)
+        cp 3
+        ret nz
+        ld a,(sub_depth+1)
+        cp 3
+        ret nc                  ; the wind only on the surface
+        call rnd
+        cp 80
+        ret nc
+        ld a,FX_WIND
+        ld b,PAN_C
+        jp snd_amb
+.g:     cp 140                  ; gale: every other second
+        jr c,.s
+        jr .w
+
 ; H page / minute 1: "WEATHER: ROUGH SEA, FOG"
 wx_msg:
         ld de,h_wx
@@ -1195,3 +1239,86 @@ wx_text:
         ld de,w_fog
         jp pstr
 wx_tab: dw w_0, w_1, w_2, w_3
+
+; =====================================================================
+;  hospital ship: protected by the Geneva Convention, fully lit at night,
+;  sails alone straight across the area (slot 15). Sinking it = court martial.
+; =====================================================================
+HOSP_SLOT   equ MAX_SHIPS-1
+
+; IX = ship -> HL = its visual range (preserves BC, DE, IX)
+ship_vis:
+        ld hl,(cur_vis)
+        ld a,(ix+SH_TYPE)
+        cp T_HOSP
+        ret nz
+        ld a,(fog)
+        or a
+        ret nz
+        call is_night
+        ret nc
+        ld hl,7000              ; lit up: seen from far at night
+        ret
+
+; new game: sometimes a hospital ship crosses the area
+hosp_init:
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        ld c,128                ; free patrol / random mission: 50%
+        cp GM_CAREER
+        jr nz,.ch
+        ld a,(mis_no)
+        cp 3
+        ret c                   ; not in the first career patrols
+        ld c,100                ; career: ~40%
+.ch:    call rnd
+        cp c
+        ret nc
+        ld ix,ships+HOSP_SLOT*SH_SIZE
+        ld a,(ix+SH_TYPE)
+        or a
+        ret nz
+        ld a,T_HOSP
+        ld (ix+SH_TYPE),a
+        ld (ix+SH_STATE),ST_CRUISE
+        ld (ix+SH_HP),2
+        ld (ix+SH_TONS),0       ; no tonnage credit for it
+        ld (ix+SH_SPD),0
+        ld (ix+SH_SPD+1),12
+        xor a
+        ld (ix+2),a
+        ld (ix+5),a
+        ; across the middle: y = 12000..20160
+        call rnd
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,12000
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        call rnd
+        rrca
+        ld hl,600
+        ld a,64                 ; west -> east (Tripoli -> Messina)
+        jr nc,.d
+        ld hl,32100
+        ld a,192
+.d:     ld (ix+SH_HEAD),a
+        ld (ix+3),l
+        ld (ix+4),h
+        call rnd
+        and 31
+        ld (ix+SH_PING),a
+        ret
+
+; IX = hospital ship: steady course and speed
+hosp_tick:
+        ld hl,0x0C00
+        call speed_toward
+        jp ship_move

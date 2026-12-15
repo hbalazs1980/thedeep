@@ -1,0 +1,71 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes telegraph 1
+w16 sub_spd 0
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+pokes sub_depth+1 0
+w16 sub_vz 0
+pokes peri_up 0
+pokes damage 0
+pokes sea_state 0
+wait 100
+clearaudio
+wait 500
+wav calm.wav
+pokes sea_state 3
+wait 50
+clearaudio
+wait 500
+wav gale.wav
+pokes sea_state 2
+pokes sub_depth+1 12
+wait 50
+clearaudio
+wait 500
+wav rough.wav
+peeks voices 27

@@ -434,6 +434,8 @@ mission_end:
         jp z,lost_page
         cp 2
         jp z,fail_page
+        cp 4
+        jp z,hosp_page
         ; success
         call music_victory
         call debrief_page
@@ -517,6 +519,27 @@ fail_page:
         ld a,3
         call scr_ctext
         ld de,s_tout
+        ld b,4
+        ld a,1
+        call scr_ctext
+        call debrief_stats
+        jr retry_ask
+
+; a hospital ship was sunk: court martial, the patrol does not count
+hosp_page:
+        call music_sad
+        xor a
+        call scr_open
+        MAPSEG SEG_PN
+        ld de,s_hosp1
+        ld b,1
+        ld a,3
+        call scr_ctext
+        ld de,s_hosp2
+        ld b,3
+        ld a,1
+        call scr_ctext
+        ld de,s_hosp3
         ld b,4
         ld a,1
         call scr_ctext

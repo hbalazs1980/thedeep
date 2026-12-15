@@ -469,6 +469,10 @@ STRINGS = [
  ('m_objok', 'FELADAT TELJESÍTVE! VISSZA A KIKÖTŐBE!', 'OBJECTIVE DONE! RETURN TO HARBOUR!'),
  ('m_misok', 'KÜLDETÉS TELJESÍTVE!', 'MISSION ACCOMPLISHED!'),
  ('m_timeup', 'LEJÁRT AZ IDŐ!', 'TIME IS UP!'),
+ ('m_hosp', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL!', 'YOU SANK A HOSPITAL SHIP!'),
+ ('s_hosp1', 'HADBÍRÓSÁG', 'COURT MARTIAL'),
+ ('s_hosp2', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL EL.', 'YOU SANK A HOSPITAL SHIP.'),
+ ('s_hosp3', 'A JÁRŐR NEM SZÁMÍT, ISMÉTELD MEG.', 'THE PATROL DOES NOT COUNT. TRY AGAIN.'),
  ('m_recon', 'KONVOJ FELDERÍTVE, JELENTÉS LEADVA', 'CONVOY LOCATED, REPORT SENT'),
  ('m_landgo', 'KAJAKOK A VÍZEN, A CSAPAT EVEZ', 'CANOES AWAY, THE PARTY IS PADDLING'),
  ('m_landok', 'A FELDERÍTŐK PARTRA SZÁLLTAK!', 'THE BEACH PARTY IS ASHORE!'),
@@ -536,7 +540,7 @@ for lab, hu, en in STRINGS:
     blk_en += e_en + [0] * (n - len(e_en))
 w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
   ['m_nodat: db ' + ','.join(str(x) for x in enc('THEDEEP.DAT HIBA / MISSING') + [0]),
-   'm_nomem: db ' + ','.join(str(x) for x in enc('128 KB RAM KELL / 128 KB RAM NEEDED') + [0])])
+   'm_nomem: db ' + ','.join(str(x) for x in enc('128 KB SZABAD RAM KELL / 128 KB FREE RAM NEEDED') + [0])])
 wbin('str_hu.bin', blk_hu)
 wbin('str_en.bin', blk_en)
 
@@ -691,6 +695,21 @@ def ship_img(kind):
         d.rectangle([88, 16, 98, 21], fill=2)
         d.rectangle([104, 15, 112, 21], fill=2); d.line([(112, 16), (119, 16)], fill=2)
         for x in range(32, 43, 4): d.point((x, 10), fill=3)
+    elif kind == 'hosp':       # Italian hospital ship (converted liner, e.g. ARNO, PO): white, green band, red crosses
+        # 4-colour view: hull and upperworks white (colour 3, lit up at night), band and crosses dark
+        d.polygon([(0, 13), (8, 31), (121, 31), (127, 20), (127, 15), (90, 16), (30, 16), (12, 15)], fill=3)
+        d.rectangle([40, 7, 100, 16], fill=3)
+        d.rectangle([48, 3, 92, 7], fill=3)
+        d.polygon([(62, 0), (72, 0), (73, 4), (61, 4)], fill=3)        # funnel
+        d.line([(22, 0), (22, 15)], fill=1); d.line([(110, 1), (110, 15)], fill=1)
+        d.line([(3, 23), (124, 23)], fill=1)                             # the green band
+        d.line([(9, 30), (120, 30)], fill=1); d.line([(8, 31), (121, 31)], fill=1)   # boot topping
+        for cx, cy in ((28, 26), (100, 26)):                             # red crosses on the hull sides
+            d.rectangle([cx - 4, cy - 1, cx + 4, cy + 1], fill=1)
+            d.rectangle([cx - 1, cy - 4, cx + 1, cy + 4], fill=1)
+        d.rectangle([66, 1, 68, 3], fill=1)                              # cross on the funnel
+        for x in range(44, 98, 4): d.point((x, 11), fill=2)              # promenade windows
+        d.line([(14, 16), (120, 16)], fill=2)                           # deck edge
     else:  # Italian destroyer (Soldati class): one big funnel, twin turrets fore and aft
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)
@@ -706,7 +725,7 @@ def ship_img(kind):
     return im
 
 ship_lines = []
-for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido'):
+for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp'):
     im = ship_img(kind)
     px = im.load()
     rows = []
@@ -733,7 +752,7 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_dido')
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_dido')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x

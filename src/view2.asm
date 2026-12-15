@@ -678,7 +678,21 @@ map_redraw:
         xor a
         call mk_box
         jr .sn
-.en:    call is_target
+.en:    ld a,(ix+SH_TYPE)
+        cp T_HOSP
+        jr nz,.nh2
+        ; hospital ship: white square with a red cross
+        ld bc,0x0303
+        ld a,2
+        call mk_box
+        ld bc,0x0200
+        ld a,3
+        call mk_box
+        ld bc,0x0002
+        ld a,3
+        call mk_box
+        jp .sn
+.nh2:   call is_target
         jr z,.nt
         ; mission target: white frame around the red mark
         ld a,TF_ESCORT

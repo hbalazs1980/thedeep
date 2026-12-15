@@ -176,7 +176,7 @@ mis_result: db 0            ; 1 success, 2 out of time, 3 lost
 mis_elapsed: dw 0           ; game minutes
 mis_rcn:    db 0
 prev_min:   db 0
-kills:      ds 8            ; by ship type (own kills)
+kills:      ds 9            ; by ship type (own kills)
 team_t:     dw 0            ; tonnage sunk by friendly units (hundreds)
 rep_on:     db 0            ; convoy position reported to Malta
 rep_x:      dw 0

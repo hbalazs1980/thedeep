@@ -16,6 +16,10 @@ FX_GUN      equ 10
 FX_MG       equ 11
 FX_PLANE    equ 12
 FX_BOMB     equ 13
+FX_WAVE     equ 14
+FX_WIND     equ 15
+FX_RASP     equ 16
+FX_SQUEAL   equ 17
 
 PAN_C       equ 0
 PAN_L       equ 1
@@ -88,6 +92,38 @@ snd_play:
         pop de
         pop hl
         ret
+
+; ambient sound: like snd_play, but only if the effect's voice is free
+snd_amb:
+        push hl
+        push de
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        ld de,fx_table
+        add hl,de
+        ld e,a
+        ld a,(hl)               ; voice
+        ld l,a
+        add a,a
+        add a,a
+        add a,a
+        add a,l                 ; *V_SIZE (9)
+        ld l,a
+        ld h,0
+        ld a,e
+        ld de,voices
+        add hl,de
+        ld e,a
+        ld a,(hl)
+        inc hl
+        or (hl)
+        ld a,e
+        pop de
+        pop hl
+        ret nz                  ; busy: skip it
+        jp snd_play
 
 ; called from ISR each frame
 snd_frame:
@@ -275,6 +311,10 @@ fx_table:
         db 2 : dw sc_mg : db 0
         db 2 : dw sc_plane : db 0
         db 2 : dw sc_boom : db 0
+        db 2 : dw sc_wave : db 0
+        db 1 : dw sc_wind : db 0
+        db 2 : dw sc_rasp : db 0
+        db 1 : dw sc_squeal : db 0
 
 ; step: frames, freq(2), vol, decay, slide
 sc_ping:    db 3 : dw 104 : db 44,0,0
@@ -330,4 +370,28 @@ sc_splash:  db 25 : dw 20 : db 40,2,1
             db 0
 sc_far:     db 4 : dw 400 : db 30,0,0
             db 60 : dw 700 : db 30,0,6
+            db 0
+; storm: a breaking sea swells up and washes over the boat
+sc_wave:    db 8 : dw 900 : db 8,0,0
+            db 8 : dw 800 : db 16,0,0
+            db 8 : dw 700 : db 24,0,0
+            db 10 : dw 600 : db 32,0,0
+            db 50 : dw 600 : db 34,0,12
+            db 0
+; gale: the wind howls in the bridge rails and the periscope standards
+sc_wind:    db 25 : dw 150 : db 8,0,-1
+            db 30 : dw 125 : db 12,0,1
+            db 20 : dw 155 : db 10,0,-1
+            db 30 : dw 135 : db 6,0,1
+            db 0
+; a mine mooring cable grinds along the hull
+sc_rasp:
+        REPT 18
+            db 2 : dw 18 : db 38,4,0
+            db 1 : dw 18 : db 6,0,0
+        ENDR
+            db 0
+sc_squeal:  db 20 : dw 90 : db 16,0,1
+            db 18 : dw 110 : db 20,0,-2
+            db 16 : dw 80 : db 12,0,1
             db 0
