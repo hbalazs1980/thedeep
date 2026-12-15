@@ -756,7 +756,7 @@ rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
 rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
 ts_chars:   db 'X1X4X81632'
-ms_km:      db 3,12,49
+ms_km:      db 3,12,98
 
 nd_ang:     db 0
 nd_x0:      db 0
@@ -846,10 +846,10 @@ draw_map:
         ld hl,(sub_y)
         ld (mp_oy),hl
         jr .org
-.whole: ld hl,16384
+.whole: ld hl,32000
         ld (mp_ox),hl
         ld (mp_oy),hl
-        ; area border (32 km = 64 px)
+        ; area border (64 km = 64 px)
         ld b,16
         ld de,MAP_CX-32
         ld hl,MAP_CX+32
@@ -975,7 +975,7 @@ draw_map:
         djnz .hd
         ret
 
-map_shifts: db 5,7,9
+map_shifts: db 5,7,10
 
 ; HL = world x, DE = world y, A = colour, C = size (1..3)
 map_plot:
@@ -984,16 +984,14 @@ map_plot:
         ld (mp_size),a
         push de
         ld de,(mp_ox)
-        or a
-        sbc hl,de
+        call dsub
         call mp_shift_hl
         ld de,MAP_CX
         add hl,de
         ld (mp_px),hl
         pop hl
         ld de,(mp_oy)
-        or a
-        sbc hl,de
+        call dsub
         call mp_shift_hl
         ld de,MAP_CY
         add hl,de

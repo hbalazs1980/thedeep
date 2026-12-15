@@ -74,12 +74,10 @@ radio_show:
         pop hl
         push de
         ld de,(sub_x)
-        or a
-        sbc hl,de
+        call dsub
         ex (sp),hl
         ld de,(sub_y)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         push de
         push hl

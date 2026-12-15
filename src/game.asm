@@ -12,7 +12,7 @@ title_screen:
         ld a,40
         ld (clk_min),a
         call clock_tod
-        ld hl,16000
+        ld hl,32000
         ld (sub_x),hl
         ld (sub_y),hl
         call convoy_spawn
@@ -45,8 +45,8 @@ title_screen:
         jp yj_main_menu
 
 demo_pos:
-        dw 16900,13200, 14200,12800, 19500,15000, 12500,17500
-        dw 17800,18900, 15100,19800, 11800,14300, 20500,17000
+        dw 32900,29200, 30200,28800, 35500,31000, 28500,33500
+        dw 33800,34900, 31100,35800, 27800,30300, 36500,33000
 
 title_panel:
         ld a,SEG_PN
@@ -79,16 +79,6 @@ title_panel:
         call pstr
         pop hl
         jr .lp
-; switch Hungarian <-> English: swap the active string block with the other one
-lang_toggle:
-        ld a,(lang)
-        xor 1
-        ld (lang),a
-        add a,D_STR_HU
-        ld b,0
-        ld hl,str_block
-        call dat_load
-        ; fall through: the code3 texts of the language too
 ; code3 texts (tutorial, echo sounder, save slots) of the current language
 tx_load:
         ld a,(seg_y)
@@ -194,9 +184,9 @@ new_game_state:
         ld (sub_head),hl
         ld hl,0x800
         ld (sub_spd),hl
-        ld hl,4500
+        ld hl,9000
         ld (sub_x),hl
-        ld hl,28000
+        ld hl,56000
         ld (sub_y),hl
         ld a,5
         ld (clk_hour),a
@@ -222,7 +212,8 @@ new_game:
         or c
         jr nz,.c
         call wx_init
-        call hosp_init
+        ld hl,hosp_init
+        call yc_hl
         call panel_init
         call status_bar
         ld de,m_start
@@ -515,16 +506,7 @@ CHAN    equ 0x55
 ; ---------------------------------------------------------------------
 ; leave the game: hand the machine back to EXOS and start IS-BASIC
 ; (the program was loaded from BASIC); a cold reset if that fails
-game_exit:
-        di
-        xor a
-        ld (isr_on),a
-        ld b,8
-        ld c,0xA8
-.v:     out (c),a
-        inc c
-        djnz .v
-        out (0x81),a            ; black border
+game_exit:                      ; from menu.asm (code3) after the sound is off
         call exos_enter
         di
         ld a,low (0xF900>>4)    ; EXOS' own line parameter table

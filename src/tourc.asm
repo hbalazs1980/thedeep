@@ -10,6 +10,15 @@
 ;  removes them, so nothing has to be saved.
 ; =====================================================================
 tour_main:                      ; -> A = 1 if skipped with ESC
+        ld a,(cur_p3)           ; blank panel row 13 and the row gaps (scr_close
+        push af                 ; -> panel_init loads them again)
+        ld a,SEG_VA
+        ld hl,WIN+(NICK_PROW&0x3FFF)
+        ld bc,0x3FF
+        call clear_seg.clr
+        pop af
+        ld (cur_p3),a
+        out (0xB3),a
         ld a,(TOUR_TXT+8)       ; number of the first unit
         ld (tc_n),a
         ld hl,TOUR_TXT+9

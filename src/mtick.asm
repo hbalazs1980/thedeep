@@ -162,14 +162,12 @@ objective_done:
         call sp_point
         push de
         ld de,(sub_x)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         push hl
         ld hl,(sub_y)
         ex de,hl
-        or a
-        sbc hl,de
+        call dsub
         ex de,hl
         pop hl
         call approx_dist
@@ -245,14 +243,10 @@ sp_point:
         add iy,de
         ld h,(iy+0)
         ld l,0
-        srl h
-        rr l
         ld d,(iy+1)
-        ld e,0
-        srl d
-        rr e
+        ld e,l
         ret
-; x, y (128 m), minutes (+0x80: only at night), radius (16 m)
+; x, y (256 m; 64 km area), minutes (+0x80: only at night), radius (16 m)
 sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Husky)
         db 162,106,3,25         ; 1: the airmen's dinghy
 

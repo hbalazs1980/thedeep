@@ -50,16 +50,16 @@ allies_init:
         ld (ix+SH_DROPS),8      ; torpedoes on board
         ld a,c
         ld (ix+SH_TONS),a       ; name index
-        ; patrol line across the convoy route, 7 km apart, centred on the map
+        ; patrol line across the convoy route, 10 km apart, centred on the map
         ld a,c
         ld l,a
         ld h,0
-        ld de,7000
+        ld de,10000
         call mul_hl_de
-        ld de,9000
-        add hl,de               ; across: 9000, 16000, 23000
+        ld de,22000
+        add hl,de               ; across: 22000, 32000, 42000
         ex de,hl
-        ld hl,16000             ; along: middle of the area
+        ld hl,32000             ; along: middle of the area
         ld a,(mis_rec+MR_CDIR)
         cp 2
         jr c,.ew
@@ -97,14 +97,14 @@ allies_init:
         call ty_get
         ld (ix+SH_HP),a
         ld (ix+SH_STATE),AS_WAIT
-        ld hl,PORT_X+600
+        ld hl,PORT_X+1200
         ld a,c
         cp 4
         jr nz,.fx
-        ld hl,PORT_X+1100
+        ld hl,PORT_X+2200
 .fx:    ld (ix+3),l
         ld (ix+4),h
-        ld hl,PORT_Y-300
+        ld hl,PORT_Y-600
         ld (ix+6),l
         ld (ix+7),h
         ld (ix+SH_HEAD),64
@@ -193,7 +193,7 @@ sub_ally:
         ld de,(rep_y)
         call set_tgt
         call tgt_dist
-        ld de,20000
+        ld de,40000
         or a
         sbc hl,de
         ret nc
@@ -545,14 +545,12 @@ d_conv:
         ld hl,(conv_obj+3)
         ld e,(ix+3)
         ld d,(ix+4)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld hl,(conv_obj+6)
         ld e,(ix+6)
         ld d,(ix+7)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         jp approx_dist
 ; NZ if any convoy ship is afloat
@@ -578,15 +576,13 @@ d_iy:
         ld h,(iy+4)
         ld e,(ix+3)
         ld d,(ix+4)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(iy+6)
         ld h,(iy+7)
         ld e,(ix+6)
         ld d,(ix+7)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         jp approx_dist
 ; nearest afloat convoy ship (A = 0: any, TF_ESCORT: escorts only) -> IY, al_d, carry

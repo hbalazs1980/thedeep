@@ -991,7 +991,7 @@ map_redraw:
         ld hl,196
         ld a,1
         call hline
-        ; grid crosses every 4 km
+        ; grid crosses every 8 km
         ld c,0
 .gy:    ld b,0
 .gx:    push bc
@@ -1005,15 +1005,13 @@ map_redraw:
         call pset
 .gn:    pop bc
         ld a,b
-        add a,16                ; 4096 m
+        add a,32                ; 8192 m
         ld b,a
-        cp 128
-        jr c,.gx
+        jr nc,.gx
         ld a,c
-        add a,16
+        add a,32
         ld c,a
-        cp 128
-        jr c,.gy
+        jr nc,.gy
         ; harbour
         ld hl,PORT_X
         ld de,PORT_Y
@@ -1320,6 +1318,7 @@ nd_c:   db 0
 
 ; world HL = x, DE = y -> DE = px x, B = px y
 map_xy:                         ; HL = x, DE = y (m) -> DE = px, B = py; carry: off the chart
+        call half_hd            ; the chart works in 2 m units (64 km = 32768)
         push de
         ld de,(map_ox)
         or a
@@ -1381,6 +1380,7 @@ map_origin:
         or a
         jr z,.nf
         call sel_pos            ; following: centre on the selected ship
+        call half_hd
         ld (map_cx),hl
         ld (map_cy),de
 .nf:    ld hl,(map_cx)
@@ -1668,7 +1668,7 @@ map_ox:     dw 0
 map_oy:     dw 0
 map_span:   dw 32768
 map_zs:     db 0
-map_cx:     dw 16384            ; chart centre (m)
+map_cx:     dw 16384            ; chart centre (2 m units)
 map_cy:     dw 16384
 map_sel:    db 0xFF             ; selected ship slot, FF = own boat
 map_fol:    db 1                ; 1: the chart follows the selected ship
@@ -1691,6 +1691,13 @@ sel_ix:
         dec a
         ld (map_sel),a
         xor a
+        ret
+; HL, DE: world metres -> chart units of 2 m
+half_hd:
+        srl h
+        rr l
+        srl d
+        rr e
         ret
 ; HL = x, DE = y of the selected ship
 sel_pos:
@@ -1942,7 +1949,7 @@ map_spot:
 map_mines:
         ld a,(map_zs)
         ld b,a
-        ld hl,1024
+        ld hl,2048              ; dot spacing (m) at X1
         or a
         jr z,.s0
 .sl:    srl h
@@ -2021,11 +2028,12 @@ map_mines:
         dec b
         jp nz,.f
         ret
-.m512:  ld d,a                  ; A cells -> DE = A * 512 (max 32767)
-        ld e,0
+.m512:  ld d,a                  ; A cells -> DE = A * 1024 m (64 cells = 64000: the
+        ld e,0                  ; loops add a step to it, so it must not wrap past 65535)
+        sla d
         sla d
         ret nc
-        ld de,32767
+        ld de,64000
         ret
 mm_st:  dw 0
 mm_x0:  dw 0

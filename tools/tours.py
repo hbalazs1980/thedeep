@@ -107,8 +107,8 @@ TOURS = [
     ('FEHÉR FOLT: A HAJÓD,', 'WHITE BLOB: YOUR BOAT,'),
     ('PIROS: ELLENSÉG, FEHÉR', 'RED: ENEMY, WHITE BOX:'),
     ('KERET: CÉLPONT, HOMOK-', 'TARGET, SAND RING:'),
-    ('GYŰRŰ: TÁRS. 32 KM-ES', 'FRIENDLY. 32 KM AREA,'),
-    ('TERÜLET, 4 KM-ES RÁCS.', '4 KM GRID.')]),
+    ('GYŰRŰ: TÁRS. 64 KM-ES', 'FRIENDLY. 64 KM AREA,'),
+    ('TERÜLET, 8 KM-ES RÁCS.', '8 KM GRID.')]),
   ((50, 30, 0, 102), ('IRÁNYTŰ', 'COMPASS'), [
     ('A TŰ A HAJÓ ORRIRÁNYA.', 'NEEDLE: YOUR HEADING.'),
     ('É = ÉSZAK, FELÜL.', 'N = NORTH, AT THE TOP.')]),

@@ -209,6 +209,15 @@ main_menu:
         jr z,.keys
         dec a
         jr z,.sky
+        di
+        xor a
+        ld (isr_on),a
+        ld b,8
+        ld c,0xA8
+.v:     out (c),a
+        inc c
+        djnz .v
+        out (0x81),a            ; black border
         jp game_exit
 .sky:   jp set_menu
 .keys:  call keys_menu
@@ -242,7 +251,7 @@ main_menu:
 .lang:  call lang_toggle
         call status_bar
         ld a,5
-        jr .again
+        jp .again
 .log:   call log_view
         call scr_close
         jp xj_title_screen
@@ -345,3 +354,15 @@ cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
 mn_def:     dw 0
 mn_title:   dw 0
 mn_sel:     db 0
+
+; switch Hungarian <-> English: swap the active string block with the other one,
+; then the code3 texts of the language (moved from game.asm: page 0/1 is full)
+lang_toggle:
+        ld a,(lang)
+        xor 1
+        ld (lang),a
+        add a,D_STR_HU
+        ld b,0
+        ld hl,str_block
+        call dat_load
+        jp tx_load

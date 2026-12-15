@@ -8,7 +8,7 @@ def head(n, tours=False):
     for i in range(n): key(o,39,30,20)
     o.append('shot menu2.ppm')
     key(o,46,300); key(o,46,80); key(o,46,300); key(o,46,70)
-    if not tours: o.append('pokes tr_seen 255')
+    if not tours: o += ['pokes tr_seen 255','wait 30']*6
     o.append('wait 230')
     return o
 def done(o):

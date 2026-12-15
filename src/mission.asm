@@ -166,7 +166,7 @@ random_mission:
         and 15
         add a,2
         ld (mis_rec+MR_HOUR),a  ; 2..17 h
-        ld a,14
+        ld a,21                 ; 64 km area: 14 h -> 21 h
         ld (mis_rec+MR_LIMIT),a
         ld a,30
         ld (mis_rec+MR_CWAIT),a
@@ -181,14 +181,9 @@ apply_mission:
         ld (clk_min),a
         ld (prev_min),a
         ld l,a
-        ld h,(ix+MR_SX)
-        srl h
-        rr l                    ; *128
+        ld h,(ix+MR_SX)         ; *256 (64 km area; was *128)
         ld (sub_x),hl
-        ld l,0
         ld h,(ix+MR_SY)
-        srl h
-        rr l
         ld (sub_y),hl
         ld a,(ix+MR_HEAD)
         ld (sub_head+1),a
@@ -873,3 +868,63 @@ mis_tab:    ds 31*16
 txt_buf:    ds 512
 pal16:      ds PIC_BANDS*8
 spr_buf:    ds 4*70
+
+; (code3, called through yc_hl from game.asm; moved from land.asm for space)
+; new game: sometimes a hospital ship crosses the area
+hosp_init:
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        ld c,128                ; free patrol / random mission: 50%
+        cp GM_CAREER
+        jr nz,.ch
+        ld a,(mis_no)
+        cp 3
+        ret c                   ; not in the first career patrols
+        ld c,100                ; career: ~40%
+.ch:    call rnd
+        cp c
+        ret nc
+        ld ix,ships+HOSP_SLOT*SH_SIZE
+        ld a,(ix+SH_TYPE)
+        or a
+        ret nz
+        ld a,T_HOSP
+        ld (ix+SH_TYPE),a
+        ld (ix+SH_STATE),ST_CRUISE
+        ld (ix+SH_HP),2
+        ld (ix+SH_TONS),0       ; no tonnage credit for it
+        ld (ix+SH_SPD),0
+        ld (ix+SH_SPD+1),12
+        xor a
+        ld (ix+2),a
+        ld (ix+5),a
+        ; across the middle: y = 24000..40320
+        call rnd
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,24000
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        call rnd
+        rrca
+        ld hl,1200
+        ld a,64                 ; west -> east (Tripoli -> Messina)
+        jr nc,.d
+        ld hl,62800
+        ld a,192
+.d:     ld (ix+SH_HEAD),a
+        ld (ix+3),l
+        ld (ix+4),h
+        call rnd
+        and 31
+        ld (ix+SH_PING),a
+        ret
+

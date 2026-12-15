@@ -170,7 +170,7 @@ wait 40
 down 17
 wait 14
 up 17
-wait 120
+wait 140
 shot m1.ppm
 down 17
 wait 14
@@ -180,7 +180,7 @@ pokes aid_map 0
 down 17
 wait 14
 up 17
-wait 120
+wait 140
 shot m2.ppm
 down 17
 wait 14

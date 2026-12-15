@@ -42,7 +42,7 @@ wait 200
 pokes clk_hour 11
 wait 100
 w16 sub_x 330
-w16 sub_y 16000
+w16 sub_y 32000
 pokes sub_head+1 192
 pokes telegraph 3
 pokes engine 1

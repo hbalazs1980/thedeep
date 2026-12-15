@@ -78,6 +78,17 @@ wait 14
 up 46
 wait 70
 pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
 wait 230
 pokes tut_step 15
 wait 100

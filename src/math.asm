@@ -64,6 +64,25 @@ neg_hl:
         ld h,a
         ret
 
+; HL = HL - DE (dsub) or HL - BC (dsub_bc) for map coordinates (metres 0..64000):
+; a difference beyond +-32767 is clamped to +-32767, so distances stay large and
+; bearings keep their direction (the patrol area is 64 km since 2026-12)
+dsub_bc:
+        or a
+        sbc hl,bc
+        jr dsub.chk
+dsub:   or a
+        sbc hl,de
+.chk:   jr c,.neg               ; the inputs are UNSIGNED: the borrow is the sign,
+        bit 7,h                 ; the 17-bit difference must fit in 16 signed bits
+        ret z
+        ld hl,0x7FFF
+        ret
+.neg:   bit 7,h
+        ret nz
+        ld hl,0x8001
+        ret
+
 ; HL = |HL|
 abs_hl:
         bit 7,h

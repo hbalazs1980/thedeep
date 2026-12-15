@@ -48,8 +48,8 @@ pokes peri_up 1
 pokes engine 0
 pokes telegraph 4
 w16 sub_spd 2304
-w16 sub_x 8000
-w16 sub_y 6000
+w16 sub_x 16000
+w16 sub_y 12000
 wait 60
 shot mine_a.ppm
 pokes damage 0

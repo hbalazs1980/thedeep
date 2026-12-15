@@ -146,7 +146,7 @@ A korábbi változatok THEDEEP.SAV mentései ezzel a változattal nem tölthető
 <tr><td>KIKÉPZÉS</td><td>Öt rövid lecke a hajó kezeléséről, külön menüben választhatók. Az üzenetsor minden lépésnél kiírja, <b>melyik billentyűvel</b> mit kell tenned, és a játék megvárja, amíg végrehajtod (lásd lent).</td></tr>
 <tr><td>SZABAD ŐRJÁRAT</td><td>Nincs parancs és nincs időkorlát. A konvojok egymás után érkeznek, és egyre nagyobbak.</td></tr>
 <tr><td>VÉLETLEN KÜLDETÉS</td><td>Egy véletlenszerűen összeállított feladat (célpont, kíséret, napszak, időkeret).</td></tr>
-<tr><td>KARRIER (30 KÜLDETÉS)</td><td>A történet: 30 egymásra épülő, egyre nehezebb küldetés 1940 novemberétől 1944-ig. Az első küldetések kb. 20–90 perc valós játékidőt kérnek, a hadjárat végén a nagy flottás küldetések 90–180 percet is. A játékbeli idő ennél sokkal több (időgyorsítás).</td></tr>
+<tr><td>KARRIER (30 KÜLDETÉS)</td><td>A történet: 30 egymásra épülő, egyre nehezebb küldetés 1940 novemberétől 1944-ig. Az első küldetések kb. 30–120 perc valós játékidőt kérnek, a hadjárat végén a nagy flottás küldetések 2–4 órát is (a 64 km-es körzetben többet kell hajózni). A játékbeli idő ennél sokkal több (időgyorsítás).</td></tr>
 </table>
 <h3>Kiképzés: az öt lecke</h3>
 <p>A <b>KIKÉPZÉS</b> menüpont egy újabb menüt nyit: itt választhatod ki a leckét, vagy visszaléphetsz a főmenübe. Minden lecke Málta előtt indul, saját eligazítással; ennek FELADAT sora a lecke célját mutatja (pl. „NÉZETEK, TÉRKÉP ÉS RADAR HASZNÁLATA”), időkorlát és tonnacél nincs. A <kbd>H</kbd> lap a leckében csak annyit ír: „KIKÉPZÉS: KÖVESD AZ UTASÍTÁSOKAT!”, és az időjárást. Az üzenetsor a <b>feladatot</b> mindig a hozzá tartozó billentyűvel kezdi (pl. „Q: GÉPTÁVÍRÓ ELŐRE: LASSÚ!”), és ha nem csinálod meg rögtön, néhány másodpercenként egy <b>magyarázattal</b> váltakozik. Ha átdefiniáltad a billentyűket, a saját billentyűidet írja ki. Amint végrehajtottad, jön a következő lépés. Minden lépés a hajó <b>állapotát</b> nézi: ha közben elkalandozol (például lemész 70 m-re), és utána visszaállsz a kért helyzetbe, a lecke onnan folytatódik.</p>
@@ -291,7 +291,7 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <tr><td class="n">16</td><td>RADAR és MÉLYSÉGMÉRŐ lámpa</td><td>Pirosan ég, amíg a radar sugároz (<kbd>SPACE</kbd> a radarnézetben vagy <kbd>U</kbd>), illetve amíg a mélységmérő be van kapcsolva (<kbd>SPACE</kbd> a lapján vagy <kbd>;</kbd>), akkor is, ha éppen nem azt nézed. Mindkettő elárulhat: ha nem kell, kapcsold ki őket.</td></tr>
 <tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. <b>Piros</b>: ellenséges hajó (a nagyobb piros négyzet hadihajó). <b>Fekete keretben piros</b>: a küldetés célpontja.
 <b>Zöldesszürke</b>: szövetséges egység. Kis szürke pont: süllyedő hajó. Apró piros pont: torpedó. Kis fekete négyzet: kikötő. A színek összefoglalója a 7. fejezetben van. A piros nyíl az északot mutatja. Csak a látott vagy hallott hajók jelennek meg.</td></tr>
-<tr><td class="n">14</td><td>Méretarány</td><td>A térkép méretaránya: 3 km, 12 km vagy a teljes körzet (49 km). Az <kbd>M</kbd> billentyű váltja.</td></tr>
+<tr><td class="n">14</td><td>Méretarány</td><td>A térkép méretaránya: 3 km, 12 km vagy a teljes körzet (a kis térkép ekkor kb. 98 km széles, így az egész 64 km-es körzet belefér). Az <kbd>M</kbd> billentyű váltja.</td></tr>
 <tr><td class="n">15</td><td>Üzenetsor</td><td>Rádióüzenetek, a legénység jelentései és figyelmeztetések.</td></tr>
 </table>
 
@@ -358,8 +358,8 @@ A 291W nem a filmekből ismert, magától körbeforgó, kör alakú képernyős 
 <figcaption>19/d. ábra – Balra: a radarnézet (<kbd>Y</kbd>) adás nélkül: lapos vonal, „SPACE: RADARADÁS BE / KI”. Jobbra: a <kbd>SPACE</kbd> után visszaléptünk a hídra (<kbd>Y</kbd>), de a radar tovább sugároz: a műszerfal alsó sorában ég a piros RADAR lámpa, az üzenetsor figyelmeztet. A piros MÉLYSÉGMÉRŐ lámpa szerint a mélységmérő is be van kapcsolva. Az <kbd>U</kbd> és a <kbd>;</kbd> a hídról is kikapcsolja őket.</figcaption></figure>
 
 <h3>A teljes képernyős térkép</h3>
-<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 4 km-es rácsosztással: a saját hajó (fehér folt és orrirány-vonal), a 9 km-en belüli ellenséges hajók, a szövetséges egységek, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (fehér négyzet homokszínű közepével). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
-<p>Az <kbd>N</kbd> billentyű a térképen <b>nagyít</b>: X1 (az egész 32 × 32 km-es terület), X2 (16 km) és X4 (8 km), majd újra X1. Nagyításkor a térkép a saját hajódra áll, a terület szélén megáll. A térkép másodpercenként frissül.
+<p>A <kbd>TAB</kbd> a teljes képernyős tengerészeti térképet nyitja meg. Bal oldalon a térkép 8 km-es rácsosztással: a saját hajó (fehér folt és orrirány-vonal), a 9 km-en belüli ellenséges hajók, a szövetséges egységek, a <b>szárazföld és a szigetek</b>, valamint a máltai kikötő (fehér négyzet homokszínű közepével). Jobb oldalon az <b>iránytű</b> (É, K, D, NY) a hajó irányát mutató tűvel, alatta az idő és az időgyorsítás, a sebesség csomóban, a mélység és az irány fokban.</p>
+<p>Az <kbd>N</kbd> billentyű a térképen <b>nagyít</b>: X1 (az egész 64 × 64 km-es terület), X2 (32 km) és X4 (16 km), majd újra X1. Nagyításkor a térkép a saját hajódra áll, a terület szélén megáll. A térkép másodpercenként frissül.
 Az aktuális nagyítás az iránytű alatt olvasható (<b>NAGYÍTÁS X1 / X2 / X4</b>).</p>
 <h3>Kontaktok és a minket bemérő hajók a térképen</h3>
 <p>Ha a főmenü BEÁLLÍTÁSOK almenüjében a <b>TÉRKÉPJELÖLÉSEK</b> be vannak kapcsolva (alapállapot), a teljes térkép a következőket is mutatja:</p>
@@ -372,7 +372,7 @@ Az aktuális nagyítás az iránytű alatt olvasható (<b>NAGYÍTÁS X1 / X2 / X
 <figure class="half"><img src="img/v26_hu_mapaid.png"> <img src="img/v26_hu_mapreal.png">
 <figcaption>21/b. ábra – Balra: térképjelölések bekapcsolva. Fent a radar 12 km-es kontaktja (teherhajó), a saját hajó (fehér keretben) mellett a ránk vadászó romboló piros csíkja <b>piros gyűrűben</b>, balra a tanker. Jobbra ugyanez kikapcsolt jelölésekkel: a távoli radarkontakt és a gyűrű eltűnt, csak a látott hajók maradtak.</figcaption></figure>
 <h3>A körzet határa</h3>
-<p>Az őrjárati körzet <b>32 × 32 km</b> (a térképen 8 × 8 rácsnégyzet, egy négyzet 4 km). A hajó nem hagyhatja el: 300 m-re a szélétől megáll, az üzenetsorban megjelenik „<b>AZ ŐRJÁRATI KÖRZET HATÁRA: FORDULUNK!</b>”, és a hajó magától <b>megfordul</b> (180°), majd a körzet belseje felé halad tovább.</p>
+<p>Az őrjárati körzet <b>64 × 64 km</b> (a térképen 8 × 8 rácsnégyzet, egy négyzet 8 km). Ekkora területen már valódi keresés folyik: a konvojt meg kell találni, és a hazaút is hosszabb, ezért a küldetések időkerete másfélszeres lett. A hajó nem hagyhatja el a körzetet: 600 m-re a szélétől megáll, az üzenetsorban megjelenik „<b>AZ ŐRJÁRATI KÖRZET HATÁRA: FORDULUNK!</b>”, és a hajó magától <b>megfordul</b> (180°), majd a körzet belseje felé halad tovább.</p>
 <figure><img src="img/v21_hu_edge.png" style="width:72%"><figcaption>20. ábra – A körzet nyugati szélén: a hajó megfordult (iránya 270°-ról 90°), lent az üzenet.</figcaption></figure>
 <h3>Mozgatás, kiválasztás, középre tevés</h3>
 <p>A teljes térképen a jobb alsó sarokban a térkép billentyűi is fel vannak sorolva:</p>
@@ -772,36 +772,36 @@ hajói 1941–1942-ben az olasz szállítóhajók tucatjait süllyesztették el.
 és a Pedestal konvoj. Utána El Alamein, a Fáklya-partraszállás és a tunéziai „halál útja” következik, végül 1943-ban Szicília és Olaszország fegyverletétele.
 Az utolsó küldetés 1944-ben a német konvojok ellen vezet.</p>
 <table><tr><th>#</th><th>Küldetés</th><th>Időpont</th><th>Feladat</th><th>Időkeret</th><th>Velünk</th><th>Jutalom</th></tr>
-<tr><td>1</td><td>Első őrjárat</td><td>1940. november, Málta</td><td>4000 BRT</td><td>10 óra</td><td>–</td><td>–</td></tr>
-<tr class="rk"><td>2</td><td>Tripoli felé</td><td>1940. december</td><td>8000 BRT</td><td>12 óra</td><td>–</td><td><b>Fregatthadnagy</b></td></tr>
-<tr class="md"><td>3</td><td>Szemek a tengeren</td><td>1941. január</td><td>felderítés</td><td>12 óra</td><td>–</td><td>1939–45 Csillag</td></tr>
-<tr><td>4</td><td>Megérkezik az afrika korps</td><td>1941. február</td><td>9000 BRT</td><td>14 óra</td><td>–</td><td>–</td></tr>
-<tr class="md"><td>5</td><td>Éjszakai támadás</td><td>1941. március</td><td>1 tartályhajó</td><td>12 óra</td><td>–</td><td>DSC</td></tr>
-<tr><td>6</td><td>Vadász és vad</td><td>1941. április</td><td>1 hadihajó</td><td>12 óra</td><td>–</td><td>–</td></tr>
-<tr class="rk"><td>7</td><td>Csapatszállítók</td><td>1941. május</td><td>12000 BRT</td><td>16 óra</td><td>–</td><td><b>Sorhajóhadnagy</b></td></tr>
-<tr><td>8</td><td>Át a blokádon</td><td>1941. június</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td><td>–</td></tr>
-<tr class="md"><td>9</td><td>A 10. flottilla</td><td>1941. augusztus</td><td>14000 BRT</td><td>16 óra</td><td>–</td><td>Afrika Csillag</td></tr>
-<tr><td>10</td><td>Gyors konvoj</td><td>1941. szeptember</td><td>12000 BRT</td><td>12 óra</td><td>–</td><td>–</td></tr>
-<tr><td>11</td><td>A duisburg-konvoj</td><td>1941. november</td><td>25000 BRT a flottával</td><td>18 óra</td><td>1 tengeralattjáró + Force K</td><td>–</td></tr>
-<tr class="md"><td>12</td><td>Karácsonyi konvoj</td><td>1941. december</td><td>2 tartályhajó</td><td>16 óra</td><td>1 tengeralattjáró + Force K</td><td>DSC másodszor</td></tr>
-<tr><td>13</td><td>Ember a vízben</td><td>1942. január</td><td>pilóták mentése</td><td>18 óra</td><td>–</td><td>–</td></tr>
-<tr class="rk"><td>14</td><td>A flotta nyomában</td><td>1942. február</td><td>felderítés</td><td>12 óra</td><td>–</td><td><b>Korvettkapitány</b></td></tr>
-<tr><td>15</td><td>Szirti vizeken</td><td>1942. március</td><td>1 hadihajó</td><td>12 óra</td><td>–</td><td>–</td></tr>
-<tr><td>16</td><td>Búcsú máltától</td><td>1942. április</td><td>áttörés a kikötőbe</td><td>10 óra</td><td>–</td><td>–</td></tr>
-<tr class="md"><td>17</td><td>Bengázi konvojok</td><td>1942. május</td><td>16000 BRT</td><td>18 óra</td><td>–</td><td>DSO</td></tr>
-<tr><td>18</td><td>Vigorous hadművelet</td><td>1942. június</td><td>felderítés</td><td>14 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
-<tr><td>19</td><td>Varázsszőnyeg</td><td>1942. július</td><td>áttörés a kikötőbe</td><td>12 óra</td><td>–</td><td>–</td></tr>
-<tr class="md"><td>20</td><td>Pedestal</td><td>1942. augusztus</td><td>2 hadihajó</td><td>16 óra</td><td>2 tengeralattjáró</td><td>Említés a hadijelentésben (legkésőbb)</td></tr>
-<tr><td>21</td><td>El alamein előtt</td><td>1942. szeptember</td><td>2 tartályhajó</td><td>16 óra</td><td>–</td><td>–</td></tr>
-<tr class="rk"><td>22</td><td>El alamein</td><td>1942. október</td><td>18000 BRT</td><td>18 óra</td><td>–</td><td><b>Fregattkapitány</b></td></tr>
-<tr><td>23</td><td>Fáklya</td><td>1942. november</td><td>30000 BRT a flottával</td><td>20 óra</td><td>2 tengeralattjáró + Force K</td><td>–</td></tr>
-<tr><td>24</td><td>A halál útja</td><td>1942. december</td><td>30000 BRT a flottával</td><td>20 óra</td><td>1 tengeralattjáró + Force K</td><td>–</td></tr>
-<tr class="md"><td>25</td><td>Aknazár</td><td>1943. január</td><td>áttörés a kikötőbe</td><td>8 óra</td><td>–</td><td>DSO másodszor</td></tr>
-<tr><td>26</td><td>Bizerta</td><td>1943. március</td><td>35000 BRT a flottával</td><td>22 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
-<tr><td>27</td><td>Tunézia eleste</td><td>1943. május</td><td>15000 BRT</td><td>14 óra</td><td>–</td><td>–</td></tr>
-<tr><td>28</td><td>Husky</td><td>1943. július</td><td>partfelderítők partra tétele (éjjel)</td><td>12 óra</td><td>–</td><td>–</td></tr>
-<tr><td>29</td><td>Fegyverszünet után</td><td>1943. szeptember</td><td>40000 BRT a flottával</td><td>24 óra</td><td>2 tengeralattjáró + Force K</td><td>–</td></tr>
-<tr class="rm"><td>30</td><td>Az utolsó konvoj</td><td>1944</td><td>50000 BRT a flottával</td><td>30 óra</td><td>3 tengeralattjáró + Force K</td><td><b>Sorhajókapitány</b>, Viktória-kereszt</td></tr>
+<tr><td>1</td><td>Első őrjárat</td><td>1940. november, Málta</td><td>4000 BRT</td><td>15 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>2</td><td>Tripoli felé</td><td>1940. december</td><td>8000 BRT</td><td>18 óra</td><td>–</td><td><b>Fregatthadnagy</b></td></tr>
+<tr class="md"><td>3</td><td>Szemek a tengeren</td><td>1941. január</td><td>felderítés</td><td>18 óra</td><td>–</td><td>1939–45 Csillag</td></tr>
+<tr><td>4</td><td>Megérkezik az afrika korps</td><td>1941. február</td><td>9000 BRT</td><td>21 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>5</td><td>Éjszakai támadás</td><td>1941. március</td><td>1 tartályhajó</td><td>18 óra</td><td>–</td><td>DSC</td></tr>
+<tr><td>6</td><td>Vadász és vad</td><td>1941. április</td><td>1 hadihajó</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>7</td><td>Csapatszállítók</td><td>1941. május</td><td>12000 BRT</td><td>24 óra</td><td>–</td><td><b>Sorhajóhadnagy</b></td></tr>
+<tr><td>8</td><td>Át a blokádon</td><td>1941. június</td><td>áttörés a kikötőbe</td><td>15 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>9</td><td>A 10. flottilla</td><td>1941. augusztus</td><td>14000 BRT</td><td>24 óra</td><td>–</td><td>Afrika Csillag</td></tr>
+<tr><td>10</td><td>Gyors konvoj</td><td>1941. szeptember</td><td>12000 BRT</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr><td>11</td><td>A duisburg-konvoj</td><td>1941. november</td><td>25000 BRT a flottával</td><td>27 óra</td><td>1 tengeralattjáró + Force K</td><td>–</td></tr>
+<tr class="md"><td>12</td><td>Karácsonyi konvoj</td><td>1941. december</td><td>2 tartályhajó</td><td>24 óra</td><td>1 tengeralattjáró + Force K</td><td>DSC másodszor</td></tr>
+<tr><td>13</td><td>Ember a vízben</td><td>1942. január</td><td>pilóták mentése</td><td>27 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>14</td><td>A flotta nyomában</td><td>1942. február</td><td>felderítés</td><td>18 óra</td><td>–</td><td><b>Korvettkapitány</b></td></tr>
+<tr><td>15</td><td>Szirti vizeken</td><td>1942. március</td><td>1 hadihajó</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr><td>16</td><td>Búcsú máltától</td><td>1942. április</td><td>áttörés a kikötőbe</td><td>15 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>17</td><td>Bengázi konvojok</td><td>1942. május</td><td>16000 BRT</td><td>27 óra</td><td>–</td><td>DSO</td></tr>
+<tr><td>18</td><td>Vigorous hadművelet</td><td>1942. június</td><td>felderítés</td><td>21 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
+<tr><td>19</td><td>Varázsszőnyeg</td><td>1942. július</td><td>áttörés a kikötőbe</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr class="md"><td>20</td><td>Pedestal</td><td>1942. augusztus</td><td>2 hadihajó</td><td>24 óra</td><td>2 tengeralattjáró</td><td>Említés a hadijelentésben (legkésőbb)</td></tr>
+<tr><td>21</td><td>El alamein előtt</td><td>1942. szeptember</td><td>2 tartályhajó</td><td>24 óra</td><td>–</td><td>–</td></tr>
+<tr class="rk"><td>22</td><td>El alamein</td><td>1942. október</td><td>18000 BRT</td><td>27 óra</td><td>–</td><td><b>Fregattkapitány</b></td></tr>
+<tr><td>23</td><td>Fáklya</td><td>1942. november</td><td>30000 BRT a flottával</td><td>30 óra</td><td>2 tengeralattjáró + Force K</td><td>–</td></tr>
+<tr><td>24</td><td>A halál útja</td><td>1942. december</td><td>30000 BRT a flottával</td><td>30 óra</td><td>1 tengeralattjáró + Force K</td><td>–</td></tr>
+<tr class="md"><td>25</td><td>Aknazár</td><td>1943. január</td><td>áttörés a kikötőbe</td><td>12 óra</td><td>–</td><td>DSO másodszor</td></tr>
+<tr><td>26</td><td>Bizerta</td><td>1943. március</td><td>35000 BRT a flottával</td><td>33 óra</td><td>2 tengeralattjáró</td><td>–</td></tr>
+<tr><td>27</td><td>Tunézia eleste</td><td>1943. május</td><td>15000 BRT</td><td>21 óra</td><td>–</td><td>–</td></tr>
+<tr><td>28</td><td>Husky</td><td>1943. július</td><td>partfelderítők partra tétele (éjjel)</td><td>18 óra</td><td>–</td><td>–</td></tr>
+<tr><td>29</td><td>Fegyverszünet után</td><td>1943. szeptember</td><td>40000 BRT a flottával</td><td>36 óra</td><td>2 tengeralattjáró + Force K</td><td>–</td></tr>
+<tr class="rm"><td>30</td><td>Az utolsó konvoj</td><td>1944</td><td>50000 BRT a flottával</td><td>45 óra</td><td>3 tengeralattjáró + Force K</td><td><b>Sorhajókapitány</b>, Viktória-kereszt</td></tr>
 </table>
 <p><span class="rk">Sárga sor</span>: ezután előléptetnek (vastagon az új rang). <span class="md">Kék sor</span>: ezután kitüntetést kapsz. A 30. küldetés után mindkettő jár. Az Említés a hadijelentésben korábban is jöhet, ha a kért tonnatartalom kétszeresét süllyeszted el (lásd a 4. fejezetet).
 A rangot a 2., 7., 14., 22. és 30. küldetés után kapod. A küldetések nehézsége (az ellenség ügyessége, a kíséret és a konvoj mérete) a hadjárat során nő.</p>
@@ -816,7 +816,7 @@ Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!” A karr
 hajnalban és alkonyatkor kevésbé, éjszaka csak kb. 2,5 km-re. Nappal repülőgépek is járnak.</p>
 <p>A játékbeli idő már X1-en is gyorsabban telik a valóságosnál: <b>egy játékbeli másodperc kb. 0,12 valós másodperc</b>, vagyis X1-en a játék kb. 8-szor gyorsabb a valós időnél (egy játékbeli óra kb. 7 perc). Az <b>időgyorsítás</b> (<kbd>T</kbd>) X1, X4, X8, X16 és X32 lehet, ezek az X1 többszörösei. Nagy gyorsításnál a kép ritkábban frissül, hogy a gép a szimulációra koncentráljon.
 Ha valami fontos történik (konvoj érkezik, felfedeznek, repülőgép közeledik, találat ér), a gyorsítás magától X1-re áll vissza.
-Egy küldetés így a játékbeli 10–20 órát is 20–90 perc alatt lejátszhatod.</p>
+Egy küldetés így a játékbeli 15–30 órát is 30–120 perc alatt lejátszhatod.</p>
 
 <h3>Éjszaka: elsötétítés és fények</h3>
 <p>A háborúban a tengeren és Máltán is <b>elsötétítés</b> volt, és a játék is így mutatja az éjszakát. A hajók sötét sziluettek a valamivel világosabb ég előtt, a hídról és a periszkópból is csak kb. 2,5 km-ig látszanak.</p>

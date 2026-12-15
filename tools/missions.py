@@ -3,7 +3,8 @@
 # types: 0 tonnage (goal = 1000 GRT), 1 tankers, 2 destroyers, 3 recon, 4 run to harbour
 # flags: 1 = return to harbour after the objective, bits 1-2 friendly subs, bit 3 Force K
 # type 5 fleet: goal = 1000 GRT sunk by us AND the friendly forces together
-# start position in units of 128 m; harbour (Malta) = (16, 238); cdir 0 W->E 1 E->W 2 N->S 3 S->N
+# start position in units of 256 m (64 km area since 2026-12; the old 128 m values now land on the same
+# spot of the twice-as-big map); harbour (Malta) = (16, 238); cdir 0 W->E 1 E->W 2 N->S 3 S->N
 MT_TONS, MT_TANK, MT_DEST, MT_RECON, MT_RUN, MT_FLEET, MT_LAND, MT_RESC = range(8)
 # types 6 landing / 7 rescue: goal = point in sp_tab (src/mtick.asm); lie stopped on the
 # surface at the point for its minutes (landing: only at night)
@@ -386,7 +387,7 @@ mis((MT_FLEET, 50, RET | FK | SUBS(3), 5, 4, 3, 20, 30, PX, PY, 0, 60, 2, 9, 8),
 assert len(M) == 30
 
 # 30: tutorial, 31: free patrol, 32: random mission
-TUT_REC = (MT_TONS, 4, RET, 1, 0, 0, 9, 24, PX + 30, PY - 40, 32, 0, 0, 6, 8)
+TUT_REC = (MT_TONS, 4, RET, 1, 0, 0, 9, 24, 40, 200, 32, 0, 0, 6, 8)   # 64 km map: Malta coast 5-7 km SW
 EXTRA_TXT = [
  (['GYAKORLÁS', 'MÁLTA, KIKÖTŐ ELŐTT',
    'A MÁLTAI KIKÖTŐ ELŐTT GYAKOROLJUK A',
@@ -473,7 +474,10 @@ recs = []
 for i, (rec, hu, en) in enumerate(M):
     assert len(rec) == 15
     assert len(hu) <= 10 and len(en) <= 10, ('briefing too long', hu[0])
-    recs += list(rec) + [0]
+    rec = list(rec)
+    if rec[7]:          # time limit: x1.5 since the area is 64 km (2026-12)
+        rec[7] = min(255, (rec[7] * 3 + 1) // 2)
+    recs += rec + [0]
 recs += list(TUT_REC) + [0]
 wbin('missions.bin', recs)
 

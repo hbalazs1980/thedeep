@@ -25,8 +25,8 @@ wait 40
 down 46
 wait 14
 up 46
+wait 100
 wait 80
-shot lang.ppm
 down 3B
 wait 14
 up 3B
@@ -51,6 +51,7 @@ wait 30
 down 46
 wait 14
 up 46
+wait 300
 wait 30
 down 39
 wait 14
@@ -87,8 +88,8 @@ up 46
 wait 300
 pokes clk_hour 11
 wait 100
-w16 sub_x 5200
-w16 sub_y 26500
+w16 sub_x 10400
+w16 sub_y 53000
 w16 sub_head 0
 pokes sub_head+1 0
 wait 60
@@ -116,13 +117,13 @@ down 17
 wait 14
 up 17
 wait 60
-w16 sub_x 9000
-w16 sub_y 7000
+w16 sub_x 18000
+w16 sub_y 14000
 pokes sub_head+1 224
 wait 100
 shot en_sicily.ppm
-w16 sub_x 6500
-w16 sub_y 28500
+w16 sub_x 13000
+w16 sub_y 57000
 pokes sub_head+1 200
 pokes engine 0
 pokes telegraph 1

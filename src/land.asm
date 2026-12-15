@@ -5,19 +5,25 @@
 
 ; HL = x, DE = y (m) -> A = land class (0 sea); outside the area: sea.
 ; Preserves BC, DE, HL.
-land_at:
-        bit 7,h
-        jr nz,.sea
-        bit 7,d
-        jr nz,.sea
+land_at:                        ; cells of 1024 m (64 km area)
+        ld a,h
+        cp 0xFA                 ; >= 64000: outside (or wrapped below 0)
+        jr nc,.sea
+        ld a,d
+        cp 0xFA
+        jr nc,.sea
         push hl
         push de
         push bc
         ld a,h
-        srl a                   ; cx = x >> 9 (0..63)
+        rrca
+        rrca
+        and 63                  ; cx = x >> 10 (0..62)
         ld c,a
         ld a,d
-        srl a                   ; cy
+        rrca
+        rrca
+        and 63                  ; cy
         ld l,a
         ld h,0
         add hl,hl
@@ -196,14 +202,12 @@ draw_land:
         ld l,(ix+0)
         ld h,(ix+1)
         ld de,(sub_x)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(ix+2)
         ld h,(ix+3)
         ld de,(sub_y)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         push de
         push hl
@@ -502,12 +506,10 @@ fl_vis:
 ; HL = x, DE = y (m) -> carry if off the view, else HL = screen x, (nl_d) = dist
 nl_proj:
         ld bc,(sub_x)
-        or a
-        sbc hl,bc
+        call dsub_bc
         ex de,hl
         ld bc,(sub_y)
-        or a
-        sbc hl,bc               ; DE = dx, HL = dy
+        call dsub_bc ; DE = dx, HL = dy
         push de
         push hl
         call approx_dist
@@ -617,15 +619,15 @@ night_lights:
         and 16
         ret nz
         ld hl,(sub_x)
-        ld de,12000
+        ld de,24000
         or a
         sbc hl,de
         ret nc
         call rnd
         cp 50
         ret nc
-        ld hl,1500
-        ld de,30000
+        ld hl,3000
+        ld de,60000
         call nl_proj
         ret c
         push hl
@@ -733,13 +735,11 @@ night_lights:
         ; ours: lit for us when we are coming home (within 9 km of the harbour)
         ld hl,(sub_x)
         ld de,PORT_X
-        or a
-        sbc hl,de
+        call dsub
         ex de,hl
         ld hl,(sub_y)
         ld bc,PORT_Y
-        or a
-        sbc hl,bc
+        call dsub_bc
         call approx_dist
         ld de,9000
         or a
@@ -1065,8 +1065,10 @@ mine_tick:
 mine_at:
         ld a,(sub_x+1)
         srl a
+        srl a
         ld d,a
         ld a,(sub_y+1)
+        srl a
         srl a
         ld e,a
         ld hl,mine_tab
@@ -1447,63 +1449,6 @@ ship_vis:
         call is_night
         ret nc
         ld hl,7000              ; lit up: seen from far at night
-        ret
-
-; new game: sometimes a hospital ship crosses the area
-hosp_init:
-        ld a,(game_mode)
-        cp GM_TUT
-        ret z
-        ld c,128                ; free patrol / random mission: 50%
-        cp GM_CAREER
-        jr nz,.ch
-        ld a,(mis_no)
-        cp 3
-        ret c                   ; not in the first career patrols
-        ld c,100                ; career: ~40%
-.ch:    call rnd
-        cp c
-        ret nc
-        ld ix,ships+HOSP_SLOT*SH_SIZE
-        ld a,(ix+SH_TYPE)
-        or a
-        ret nz
-        ld a,T_HOSP
-        ld (ix+SH_TYPE),a
-        ld (ix+SH_STATE),ST_CRUISE
-        ld (ix+SH_HP),2
-        ld (ix+SH_TONS),0       ; no tonnage credit for it
-        ld (ix+SH_SPD),0
-        ld (ix+SH_SPD+1),12
-        xor a
-        ld (ix+2),a
-        ld (ix+5),a
-        ; across the middle: y = 12000..20160
-        call rnd
-        ld l,a
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld de,12000
-        add hl,de
-        ld (ix+6),l
-        ld (ix+7),h
-        call rnd
-        rrca
-        ld hl,600
-        ld a,64                 ; west -> east (Tripoli -> Messina)
-        jr nc,.d
-        ld hl,32100
-        ld a,192
-.d:     ld (ix+SH_HEAD),a
-        ld (ix+3),l
-        ld (ix+4),h
-        call rnd
-        and 31
-        ld (ix+SH_PING),a
         ret
 
 ; IX = hospital ship: steady course and speed
@@ -2170,8 +2115,10 @@ FLOOR_R equ 8
 floor_tick:
         ld a,(sub_x+1)
         srl a
+        srl a
         ld b,a                  ; cx
         ld a,(sub_y+1)
+        srl a
         srl a
         ld c,a                  ; cy
         ld hl,(fl_cell)

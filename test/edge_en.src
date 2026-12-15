@@ -52,15 +52,32 @@ down 46
 wait 14
 up 46
 wait 300
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
 down 46
 wait 14
 up 46
-wait 100
-shot menu.ppm
+wait 30
 down 46
 wait 14
 up 46
-wait 300
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
 down 46
 wait 14
 up 46
@@ -68,16 +85,11 @@ wait 80
 down 46
 wait 14
 up 46
-wait 300
-down 46
-wait 14
-up 46
-wait 70
-pokes tr_seen 255
-pokes tut_step 21
 wait 200
+pokes clk_hour 11
+wait 100
 w16 sub_x 330
-w16 sub_y 16000
+w16 sub_y 32000
 pokes sub_head+1 192
 pokes telegraph 3
 pokes engine 1
@@ -99,4 +111,3 @@ shot e3.ppm
 wait 200
 peeks sub_x 2
 peeks sub_head+1 1
-

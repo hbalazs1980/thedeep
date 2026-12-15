@@ -47,8 +47,8 @@ pokes peri_up 1
 pokes engine 0
 pokes telegraph 2
 w16 sub_spd 768
-w16 sub_x 9000
-w16 sub_y 5800
+w16 sub_x 18000
+w16 sub_y 11600
 pokes sub_head+1 200
 wait 70
 shot mdoc_cab.ppm

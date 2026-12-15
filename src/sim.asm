@@ -642,24 +642,25 @@ sub_tick:
         call dock_check
         ret
 
-; HL -> clamped to 300..32400
+; HL -> clamped to 600..63400 (64 km area; 64000.. = wrapped below 0)
 clamp_map:
-        bit 7,h
-        jr nz,.lo
-        ld de,300
+        ld a,h
+        cp 0xFA
+        jr nc,.lo
+        ld de,600
         or a
         sbc hl,de
         jr c,.lo
         add hl,de
-        ld de,32400
+        ld de,63400
         or a
         sbc hl,de
         jr nc,.hi
         add hl,de
         ret
-.lo:    ld hl,300
+.lo:    ld hl,600
         jr .e
-.hi:    ld hl,32400
+.hi:    ld hl,63400
 .e:     ld a,1
         ld (edge_f),a
         ret
@@ -925,13 +926,11 @@ dock_check:
         jp nz,.no
         ld hl,(sub_x)
         ld de,PORT_X
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld hl,(sub_y)
         ld de,PORT_Y
-        or a
-        sbc hl,de
+        call dsub
         pop de
         call approx_dist
         ld de,900

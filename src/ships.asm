@@ -107,9 +107,9 @@ ST_CRUISE   equ 0
 ST_HUNT     equ 1
 ST_SINK     equ 2
 
-PORT_X      equ 2000
-PORT_Y      equ 30500
-MAP_MAX     equ 32500
+; patrol area: 64 x 64 km since 2026-12 (metres 0..64000, deltas via dsub)
+PORT_X      equ 4000
+PORT_Y      equ 61000
 
 
 ; ---------------------------------------------------------------------
@@ -119,14 +119,12 @@ obj_delta:
         ld l,(ix+3)
         ld h,(ix+4)
         ld de,(sub_x)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(ix+6)
         ld h,(ix+7)
         ld de,(sub_y)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         ret
 
@@ -136,15 +134,13 @@ tgt_delta:
         ld h,(ix+SH_TX+1)
         ld e,(ix+3)
         ld d,(ix+4)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(ix+SH_TY)
         ld h,(ix+SH_TY+1)
         ld e,(ix+6)
         ld d,(ix+7)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         ret
 
@@ -258,9 +254,10 @@ convoy_spawn:
         add hl,hl
         add hl,hl
         add hl,hl
-        add hl,hl               ; 0..16320
-        ld de,8000
-        add hl,de               ; cross position 8000..24320
+        add hl,hl
+        add hl,hl               ; 0..32640
+        ld de,16000
+        add hl,de               ; cross position 16000..48640
         ex de,hl
         ld ix,conv_obj
         xor a
@@ -270,7 +267,7 @@ convoy_spawn:
         or a
         jr nz,.d1
         ; W -> E
-        ld hl,1200
+        ld hl,2400
         ld (ix+3),l
         ld (ix+4),h
         ld (ix+6),e
@@ -280,7 +277,7 @@ convoy_spawn:
 .d1:    dec a
         jr nz,.d2
         ; E -> W
-        ld hl,31300
+        ld hl,62600
         ld (ix+3),l
         ld (ix+4),h
         ld (ix+6),e
@@ -290,7 +287,7 @@ convoy_spawn:
 .d2:    dec a
         jr nz,.d3
         ; N -> S
-        ld hl,1200
+        ld hl,2400
         ld (ix+6),l
         ld (ix+7),h
         ld (ix+3),e
@@ -298,7 +295,7 @@ convoy_spawn:
         ld a,128
         jr .dset
 .d3:    ; S -> N
-        ld hl,31300
+        ld hl,62600
         ld (ix+6),l
         ld (ix+7),h
         ld (ix+3),e
@@ -686,12 +683,12 @@ ship_tick:
 .gone:  ld (ix+SH_TYPE),0
         ; last ship leaving?
         ret
-.outchk: ; carry if HL outside 300..32700
-        ld de,300
+.outchk: ; carry if HL outside 600..65400
+        ld de,600
         or a
         sbc hl,de
         ret c
-        ld de,32700-300
+        ld de,65400-600
         or a
         sbc hl,de
         ccf
@@ -1272,14 +1269,12 @@ dc_one:
         ld l,(iy+1)
         ld h,(iy+2)
         ld de,(sub_x)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(iy+3)
         ld h,(iy+4)
         ld de,(sub_y)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         push de
         push hl
@@ -1505,15 +1500,13 @@ torp_one:
         ld h,(iy+4)
         ld e,(ix+3)
         ld d,(ix+4)
-        or a
-        sbc hl,de
+        call dsub
         push hl
         ld l,(iy+6)
         ld h,(iy+7)
         ld e,(ix+6)
         ld d,(ix+7)
-        or a
-        sbc hl,de
+        call dsub
         pop de
         call approx_dist
         ld de,70
