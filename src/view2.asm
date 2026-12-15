@@ -157,25 +157,27 @@ render_ext:
         call sky_inval_all
         call view_shape_check
         call map_back
-        ; surface row = 64 - depth
+        ; the boat sinks in the picture for the first 48 m (surface row
+        ; stays at 52), then the camera follows it down
         ld a,(sub_depth+1)
-        cp 65
-        ld b,0xFF
+        ld c,a
+        cp EXT_SINK
+        jr c,.sk
+        ld a,EXT_SINK
+.sk:    add a,EXT_Y0
+        ld (ext_by),a           ; boat centre row
+        sub c
         jr nc,.ys
-        ld b,a
-        ld a,64
-        sub b
-        ld b,a
-.ys:    ld a,b
-        ld (ext_ys),a
+        ld a,0xFF               ; surface above the picture
+.ys:    ld (ext_ys),a
         ld hl,ext_ys_old
+        ld a,c
         cp (hl)
         jr nz,.np
         ld a,(need_pal)
         or a
         jr z,.pok
-.np:    ld a,(ext_ys)
-        ld (hl),a
+.np:    ld (hl),c
         call ext_palette
 .pok:   ld a,VIEW_H
         call vclear
@@ -197,7 +199,9 @@ render_ext:
 .hl:    ld a,(hl)
         cp 0x80
         jr z,.hd
-        add a,64
+        ld b,a
+        ld a,(ext_by)
+        add a,b
         ld b,a
         inc hl
         ld e,(hl)
@@ -222,32 +226,68 @@ render_ext:
         ld a,(peri_up)
         or a
         jr z,.np2
-        ld b,64-28
+        ld a,(ext_by)
+        sub 28
+        ld b,a
         ld c,12
         ld de,162
         ld hl,164
         ld a,1
         call fill_box
-.np2:   ; bubbles: wake behind the stern, air when blowing
-        ld a,(sub_spd+1)
-        or a
+.np2:   ; propeller wash by the telegraph: none at stop, more and longer
+        ; with each step (astern counts as slow)
+        ld a,(telegraph)
+        sub 1
         jr z,.nb
-        ld b,6
+        jr nc,.tl
+        ld a,1
+.tl:    ld e,a
+        ld d,0
+        ld hl,wash_tab-3
+        add hl,de
+        add hl,de
+        add hl,de
+        ld a,(hl)
+        ld (wash_xm),a          ; x spread mask
+        inc hl
+        ld a,(hl)
+        ld (wash_ym),a          ; y spread mask
+        inc hl
+        ld b,(hl)               ; dots
 .bl:    push bc
         call rnd
-        and 15
+        ld hl,wash_xm
+        and (hl)
         ld e,a
         ld d,0
-        ld hl,62
-        add hl,de
-        ex de,hl
+        ld hl,77
+        or a
+        sbc hl,de
+        ex de,hl                ; x = 77 - r (behind the screws)
         call rnd
-        and 15
-        add a,58
+        ld hl,wash_ym
+        and (hl)
+        ld c,a
+        ld a,(hl)
+        srl a
         ld b,a
+        ld a,(ext_by)
+        sub b
+        add a,c                 ; y = boat row +- spread/2
+        ld b,a
+        ld a,(ext_ys)           ; surfaced: the foam stays on the water
+        inc a
+        jr z,.wd
+        dec a
+        cp b
+        jr c,.wd
+        ld b,a
+.wd:    ld a,b
+        cp VIEW_H
+        jr nc,.wn
         ld a,3
         call pset
-        pop bc
+.wn:    pop bc
         djnz .bl
 .nb:    ld a,(bl_blow)
         or a
@@ -263,7 +303,12 @@ render_ext:
         ex de,hl
         call rnd
         and 31
-        add a,24
+        ld b,a
+        ld a,(ext_by)
+        sub 40
+        jr nc,.ay
+        xor a
+.ay:    add a,b
         ld b,a
         ld a,3
         call pset
@@ -315,16 +360,17 @@ ext_palette:
         ld a,(hl)
         pop bc
         jr .set
-.water: ; depth of this band = depth + y - 64
+.water: ; depth of this band = depth + y - boat row
         push bc
+        ld hl,ext_by
         ld a,(sub_depth+1)
         add a,c
         jr c,.dp
-        sub 64
+        sub (hl)
         jr nc,.d0
         xor a
         jr .d0
-.dp:    sub 64
+.dp:    sub (hl)
 .d0:    srl a
         srl a
         srl a
@@ -388,6 +434,13 @@ ext_hull:
         HROW -3, 70, 78, 2          ; bow planes
         db 0x80
 
+EXT_Y0      equ 52              ; boat row when surfaced (= surface row)
+EXT_SINK    equ 48              ; metres the boat sinks in the picture
+; wash per telegraph step (slow, half, full): x mask, y mask, dots
+wash_tab:   db 15, 3, 10,  31, 7, 24,  63, 11, 48
+wash_xm:    db 0
+wash_ym:    db 0
+ext_by:     db EXT_Y0
 ext_shared: db EXT_C1, EXT_C2, EXT_C3
 ext_ys:     db 0
 ext_ys_old: db 0xFE
@@ -461,6 +514,27 @@ map_open:
         ld b,24
         ld a,2
         call scr_ctext
+        ld hl,map_leg           ; chart key legend
+        ld b,19
+.lg:    ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        push bc
+        ld c,27
+        ld a,1
+        call scr_text
+        pop bc
+        pop hl
+        inc b
+        ld a,b
+        cp 24
+        jr c,.lg
+        ld a,0xFF
+        ld (map_sel),a
+        ld a,1
+        ld (map_fol),a
         ld a,1
         ld (map_on),a
         xor a
@@ -468,6 +542,7 @@ map_open:
         ld (rose_old),a
         jp map_draw
 
+map_leg:    dw s_ml1, s_ml2, s_ml3, s_ml4, s_ml5
 rose_txt:   db 0,32 : dw s_rn
             db 12,32 : dw s_rs
             db 6,25 : dw s_rw
@@ -770,6 +845,7 @@ map_redraw:
         call pset
         pop bc
         djnz .hdl
+        call sel_frame
         ; compass needle: erase old, draw new
         ld a,(rose_old)
         ld c,0
@@ -778,14 +854,30 @@ map_redraw:
         ld (rose_old),a
         ld c,2
         call needle
-        ; info: time, warp, speed, depth
-        ld b,15
+        ; info: zoom, time, warp, speed, depth
+        ld b,13
+        ld c,27
+        call at_panel
+        ld a,2
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld de,s_mzoom
+        call pstr
+        ld a,(map_zs)
+        ld b,a
+        or a
+        ld a,1
+        jr z,.zl
+.zm:    add a,a
+        djnz .zm
+.zl:    add a,'0'
+        call pchar
+        ld b,14
         ld c,27
         call at_panel
         ld a,1
         ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
         ld a,(clk_hour)
         ld l,a
         ld h,0
@@ -801,7 +893,7 @@ map_redraw:
         ld a,' '
         call pchar
         call ts_print
-        ld b,17
+        ld b,15
         ld c,27
         call at_panel
         ld a,(sub_spd+1)
@@ -814,7 +906,7 @@ map_redraw:
         call pnum
         ld de,s_kn
         call pstr
-        ld b,19
+        ld b,16
         ld c,27
         call at_panel
         ld a,(sub_depth+1)
@@ -826,7 +918,7 @@ map_redraw:
         call pchar
         ld a,'M'
         call pchar
-        ld b,21
+        ld b,17
         ld c,27
         call at_panel
         ld a,(sub_head+1)
@@ -914,12 +1006,18 @@ map_origin:
         dec a
         jr nz,.sp
 .s0:    ld (map_span),hl
-        ld hl,(sub_x)
+        ld a,(map_fol)
+        or a
+        jr z,.nf
+        call sel_pos            ; following: centre on the selected ship
+        ld (map_cx),hl
+        ld (map_cy),de
+.nf:    ld hl,(map_cx)
         call .o
         ld l,0
         res 0,h                 ; whole 512 m cells
         ld (map_ox),hl
-        ld hl,(sub_y)
+        ld hl,(map_cy)
         call .o
         ld l,0
         res 0,h
@@ -1199,6 +1297,217 @@ map_ox:     dw 0
 map_oy:     dw 0
 map_span:   dw 32768
 map_zs:     db 0
+map_cx:     dw 16384            ; chart centre (m)
+map_cy:     dw 16384
+map_sel:    db 0xFF             ; selected ship slot, FF = own boat
+map_fol:    db 1                ; 1: the chart follows the selected ship
+
+; selected ship -> IX, NZ; own boat (or a ship that has gone) -> Z
+sel_ix:
+        ld a,(map_sel)
+        cp 0xFF
+        ret z
+        ld ix,ships
+        ld de,SH_SIZE
+        or a
+        jr z,.g
+        ld b,a
+.m:     add ix,de
+        djnz .m
+.g:     ld a,(ix+SH_TYPE)
+        or a
+        ret nz
+        dec a
+        ld (map_sel),a
+        xor a
+        ret
+; HL = x, DE = y of the selected ship
+sel_pos:
+        call sel_ix
+        jr z,.own
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        ret
+.own:   ld hl,(sub_x)
+        ld de,(sub_y)
+        ret
+; white 13 x 13 frame around the selected ship
+sel_frame:
+        call sel_pos
+        call map_xy
+        ret c
+        ld a,b
+        cp 6
+        ret c
+        cp 186
+        ret nc
+        ld a,e
+        cp MAP_PX+6
+        ret c
+        cp MAP_PX+186
+        ret nc
+        ld (mk_x),de
+        ld a,b
+        ld (mk_y),a
+        sub 6
+        ld c,13
+        call ml_mark
+        ld a,(mk_y)
+        sub 6
+        ld b,a
+        call .h                 ; top
+        ld a,(mk_y)
+        add a,6
+        ld b,a
+        call .h                 ; bottom
+        ld hl,(mk_x)
+        ld de,-6
+        add hl,de
+        call .v                 ; left
+        ld hl,(mk_x)
+        ld de,6
+        add hl,de
+.v:     ex de,hl
+        ld hl,1
+        add hl,de
+        ld a,(mk_y)
+        sub 6
+        ld b,a
+        ld c,13
+        ld a,2
+        jp fill_box
+.h:     ld c,1
+        ld hl,(mk_x)
+        ld de,-6
+        add hl,de
+        ex de,hl
+        ld hl,13
+        add hl,de
+        ld a,2
+        jp fill_box
+
+; chart keys: arrows scroll, O own boat, I next enemy, U next friendly,
+; ENTER centre on the selection and follow it
+map_keys:
+        ld hl,(map_span)
+        srl h
+        rr l
+        srl h
+        rr l                    ; step = span/4
+        ld (mk_step),hl
+        KEYHIT K_LEFT
+        ld hl,map_cx
+        jr nz,.neg
+        KEYHIT K_UP
+        ld hl,map_cy
+        jr nz,.neg
+        KEYHIT K_RIGHT
+        ld hl,map_cx
+        jr nz,.pos
+        KEYHIT K_DOWN
+        ld hl,map_cy
+        jr nz,.pos
+        KEYHIT K_O
+        jr z,.no
+        ld a,0xFF
+        jp .pick
+.no:    KEYHIT K_I
+        ld c,0
+        jp nz,.cyc
+        KEYHIT K_U
+        ld c,1
+        jp nz,.cyc
+        KEYHIT K_ENTER
+        ret z
+        ld a,1
+        ld (map_fol),a
+        jp map_draw
+.neg:   call .ld
+        or a
+        sbc hl,de
+        jr nc,.st
+        ld hl,0
+        jr .st
+.pos:   call .ld
+        add hl,de
+        bit 7,h
+        jr z,.st
+        ld hl,32767
+.st:    ex de,hl
+        pop hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        xor a
+        ld (map_fol),a
+        call map_origin         ; keep the centre where the origin can follow
+        ld hl,(map_span)
+        srl h
+        rr l
+        push hl
+        ld de,(map_ox)
+        add hl,de
+        ld (map_cx),hl
+        pop hl
+        ld de,(map_oy)
+        add hl,de
+        ld (map_cy),hl
+        jp map_draw
+.ld:    pop bc                  ; HL = variable -> DE = step, HL = value
+        push hl
+        push bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        ld de,(mk_step)
+        ret
+        ; C = 0 enemies shown on the chart, 1 friendly units
+.cyc:   ld a,(map_sel)
+        ld (cyc_old),a
+        ld b,MAX_SHIPS
+.cl:    inc a
+        cp MAX_SHIPS
+        jr c,.ci
+        xor a
+.ci:    push af
+        push bc
+        ld (map_sel),a
+        call sel_ix
+        jr z,.cn
+        ld a,TF_ALLY
+        call ty_flag
+        ld a,0
+        jr z,.ce
+        inc a
+.ce:    cp c
+        jr nz,.cn
+        or a
+        jr nz,.ok               ; friendly: always on the chart
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld de,9000
+        or a
+        sbc hl,de
+        jr c,.ok
+.cn:    pop bc
+        pop af
+        djnz .cl
+        ld a,(cyc_old)
+        jr .pick
+.ok:    pop bc
+        pop af
+.pick:  ld (map_sel),a
+        call sel_pos            ; off the chart: centre on it, else stay put
+        call map_xy
+        sbc a,a
+        and 1
+        ld (map_fol),a
+        jp map_draw
+mk_step:    dw 0
+cyc_old:    db 0xFF
 
 ; time warp as text (X1 .. X32)
 ts_print:

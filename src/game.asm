@@ -248,7 +248,10 @@ game_loop:
 .nesc:
         KEYHIT K_D
         jr z,.ndmg
-        call dmg_show
+        ld a,(map_on)
+        or a
+        call nz,map_close
+        call yc_dmg_show
         jr .hres
 .ndmg:  KEYHIT K_L
         jr z,.necho
@@ -309,6 +312,7 @@ game_loop:
 .ntab:  ld a,(map_on)
         or a
         jr z,.nmesc
+        call map_keys
         KEYHIT K_N
         jr z,.nmz
         ld a,(map_zs)
@@ -925,6 +929,9 @@ yc_keys_list:   call map_y
                 jp map_x
 yc_tut_fmt:     call map_y
                 call tut_fmt
+                jp map_x
+yc_dmg_show:    call map_y
+                call dmg_show
                 jp map_x
 yc_slot_pick:   call map_y
                 call slot_pick

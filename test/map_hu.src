@@ -1,0 +1,144 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes telegraph 1
+w16 sub_spd 0
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+pokes sub_head+1 20
+pokes ships+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+64 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+96 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+160 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+192 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+224 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+256 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+320 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+384 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+448 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+480 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+pokes ships+0 1 0 0 164 56 0 200 50 64 64 0 0 0 0 0 0 0
+pokes ships+17 0 0 0 40 10 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+34 2 0 0 116 64 0 212 48 64 64 0 0 0 0 0 0 0
+pokes ships+51 0 0 0 40 10 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+68 1 0 0 68 72 0 32 53 64 64 0 0 0 0 0 0 0
+pokes ships+85 0 0 0 84 11 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+102 3 0 0 56 74 0 224 46 64 64 0 0 0 0 0 0 0
+pokes ships+119 0 0 0 72 13 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+136 4 0 0 200 50 0 120 55 64 64 0 0 0 0 0 0 0
+pokes ships+153 0 0 0 152 8 0 0 0 0 0 0 0 0 50 0 5 0
+pokes ships+340 5 0 0 248 42 0 92 68 0 0 0 0 0 0 0 0 0
+pokes ships+357 0 0 0 136 19 0 0 0 0 0 0 0 0 0 0 5 0
+pokes ships+374 5 0 0 20 80 0 56 74 0 0 0 0 0 0 0 0 0
+pokes ships+391 0 0 0 168 22 0 0 0 0 0 0 0 0 1 0 5 0
+w16 conv_obj+3 16200
+w16 conv_obj+6 13400
+pokes conv_head 64
+pokes cs_base 64
+pokes sub_depth+1 11
+w16 sub_vz 0
+pokes ballast 128
+pokes planes 0
+pokes peri_up 1
+pokes damage 0
+wait 250
+down 17
+wait 14
+up 17
+wait 150
+down 00
+wait 14
+up 00
+wait 120
+shot m_x2.ppm
+down 00
+wait 14
+up 00
+wait 120
+down 48
+wait 14
+up 48
+wait 120
+shot m_i1.ppm
+down 48
+wait 14
+up 48
+wait 120
+shot m_i2.ppm
+down 3A
+wait 14
+up 3A
+wait 60
+down 3A
+wait 14
+up 3A
+wait 120
+shot m_r2.ppm
+down 3E
+wait 14
+up 3E
+wait 120
+shot m_ent.ppm
+down 10
+wait 14
+up 10
+wait 120
+shot m_u.ppm
+down 4A
+wait 14
+up 4A
+wait 30
+down 3E
+wait 14
+up 3E
+wait 120
+shot m_own.ppm

@@ -46,6 +46,13 @@ handle_input:
         ld (planes),a
         ld (bl_flood),a
         ld (bl_blow),a
+        ld a,(map_on)           ; full chart: arrows scroll the chart
+        or a
+        jr z,.nmap
+        xor a
+        ld (rudder),a
+        jr .nd
+.nmap:
         KEYTEST K_SPACE
         jr z,.pl
         KEYTEST K_UP

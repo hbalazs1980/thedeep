@@ -84,7 +84,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
   * apró piros pont: torpedó, apró szürke pont: süllyedő hajó
   * kis fekete négyzet: kikötő
 
-  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4). Rajta a saját hajó fehér, az ellenség piros (hadihajó: csík), a célpont fehér keretes, a szövetséges homokszínű gyűrű, az aknazár sűrű piros pontozás, a különleges küldetés találkozási pontja fehér keret fehér ponttal.
+  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4). Rajta a saját hajó fehér, az ellenség piros (hadihajó: csík), a célpont fehér keretes, a szövetséges homokszínű gyűrű, az aknazár sűrű piros pontozás, a különleges küldetés találkozási pontja fehér keret fehér ponttal. Az iránytű alatt látszik a nagyítás (NAGYÍTÁS X2). A nyilakkal a térkép görgethető; **O** a saját hajót, **I** a következő látható ellenséges hajót, **U** a következő baráti hajót választja ki (fehér keret), az **ENTER** középre teszi és követi a kiválasztott hajót. Nyitott térképnél a nyilak nem kormányoznak.
+* **Külső nézet** (<kbd>V</kbd>): a csavar mögötti habzás a géptávírótól függ (ÁLLJ: semmi, TELJES: hosszú csík), merüléskor a hajó a képen lesüllyed a vízfelszín alá (48 m alatt a kép követi).
 
   Alatta a méretarány látható.
 

@@ -434,6 +434,9 @@ K_LEFT  equ 0x3D
 K_ENTER equ 0x3E
 K_M     equ 0x40
 K_L     equ 0x34
+K_O     equ 0x4A
+K_I     equ 0x48
+K_U     equ 0x10
 K_K     equ 0x32
 K_SPACE equ 0x46
 K_P     equ 0x4C
@@ -611,6 +614,7 @@ code3:
         INCLUDE "keys.asm"
         INCLUDE "echo.asm"
         INCLUDE "slots.asm"
+        INCLUDE "dmg.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
