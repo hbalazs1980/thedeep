@@ -300,6 +300,7 @@ sim_tick:
         call ships_tick
         call radio_tick
         call night_tick
+        call mine_tick
         jp air_tick
 
 clock_tick:

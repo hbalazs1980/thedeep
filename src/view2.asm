@@ -635,7 +635,7 @@ map_redraw:
         dec de
         ld a,1
         call fill_box
-.nh:
+.nh:    call map_mines
         ; ships: enemy red (warships a bar), mission targets framed in white,
         ; friendly units a sand-coloured ring (only enemies within 9 km)
         ld ix,ships
@@ -1203,3 +1203,100 @@ map_t:      db 0
 rose_old:   db 0
 mp_sx:      dw 0
 mp_sy:      db 0
+
+; minefields: red checker dots, about 6 px apart at every zoom
+map_mines:
+        ld a,(map_zs)
+        ld b,a
+        ld hl,1024
+        or a
+        jr z,.s0
+.sl:    srl h
+        rr l
+        djnz .sl
+.s0:    ld (mm_st),hl
+        ld hl,mine_tab
+        ld b,MINE_N
+.f:     push bc
+        push hl
+        ld de,5
+        add hl,de
+        call mine_on
+        pop hl
+        push hl
+        jp c,.next
+        ld a,(hl)               ; x0 * 512
+        call .m512
+        ld (mm_x0),de
+        inc hl
+        ld a,(hl)
+        call .m512
+        ld (mm_y),de
+        inc hl
+        ld a,(hl)
+        inc a
+        call .m512
+        ld (mm_x1),de
+        inc hl
+        ld a,(hl)
+        inc a
+        call .m512
+        ld (mm_y1),de
+        xor a
+        ld (mm_odd),a
+.row:   ld hl,(mm_x0)
+        ld a,(mm_odd)
+        or a
+        jr z,.ev
+        ld de,(mm_st)
+        srl d
+        rr e
+        add hl,de
+.ev:    ld (mm_x),hl
+.pt:    ld hl,(mm_x)
+        ld de,(mm_y)
+        call map_xy
+        jr c,.off
+        ld a,3
+        call pset
+.off:   ld hl,(mm_x)
+        ld de,(mm_st)
+        add hl,de
+        ld (mm_x),hl
+        ld de,(mm_x1)
+        or a
+        sbc hl,de
+        jr c,.pt
+        ld a,(mm_odd)
+        xor 1
+        ld (mm_odd),a
+        ld hl,(mm_st)
+        srl h
+        rr l
+        ld de,(mm_y)
+        add hl,de
+        ld (mm_y),hl
+        ld de,(mm_y1)
+        or a
+        sbc hl,de
+        jr c,.row
+.next:  pop hl
+        ld de,6
+        add hl,de
+        pop bc
+        dec b
+        jp nz,.f
+        ret
+.m512:  ld d,a                  ; A cells -> DE = A * 512 (max 32767)
+        ld e,0
+        sla d
+        ret nc
+        ld de,32767
+        ret
+mm_st:  dw 0
+mm_x0:  dw 0
+mm_x1:  dw 0
+mm_x:   dw 0
+mm_y:   dw 0
+mm_y1:  dw 0
+mm_odd: db 0

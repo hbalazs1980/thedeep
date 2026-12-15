@@ -915,3 +915,132 @@ mul8x8_de:
 rs_ship:    dw 0
 
         INCLUDE "gen/land.inc"
+
+; ---------------------------------------------------------------------
+; minefields (tools/land.py MINES): once a game second from sim_tick.
+; Above the mines' depth each second risks a hit: chance 7*knots/65536,
+; about one in three for 2 km of minefield whatever the speed.
+mine_tick:
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        call mine_at
+        ld hl,mine_in
+        or a
+        jr nz,.in
+        ld (hl),a
+        ret
+.in:    ld c,a
+        ld a,(hl)
+        or a
+        jr nz,.was
+        ld (hl),1
+        push bc
+        ld de,m_minein
+        ld a,2
+        call post_msg
+        pop bc
+        push bc
+        ld l,c
+        ld h,0
+        call pnum_a
+        ld de,m_minem
+        call pstr
+        pop bc
+.was:   ld a,(sub_depth+1)
+        cp c
+        jr c,.danger
+        call rnd                ; below the mines: a cable now and then
+        cp 2
+        ret nc
+        ld de,m_cable
+        ld a,1
+        jp post_msg
+.danger:
+        ld a,(sub_spd+1)
+        bit 7,a
+        jr z,.p
+        neg
+.p:     or a
+        ret z
+        ld l,a
+        ld h,0
+        ld de,7
+        call mul_hl_de
+        ex de,hl
+        call rnd
+        ld h,a
+        call rnd
+        ld l,a
+        or a
+        sbc hl,de
+        ret nc
+        ld a,FX_BOOM
+        ld b,PAN_C
+        call snd_play
+        ld a,COL_RED
+        ld (flash_col),a
+        ld a,8
+        ld (flash_t),a
+        ld a,1
+        ld (shake),a
+        ld a,30
+        call add_damage
+        ld de,m_mine
+        ld a,2
+        jp post_msg
+
+; -> A = mine depth (m) of the active minefield the boat is in, 0 = none
+mine_at:
+        ld a,(sub_x+1)
+        srl a
+        ld d,a
+        ld a,(sub_y+1)
+        srl a
+        ld e,a
+        ld hl,mine_tab
+        ld b,MINE_N
+.l:     ld a,d
+        cp (hl)
+        jr c,.n0
+        inc hl
+        ld a,e
+        cp (hl)
+        jr c,.n1
+        inc hl
+        ld a,(hl)
+        cp d
+        jr c,.n2
+        inc hl
+        ld a,(hl)
+        cp e
+        jr c,.n3
+        inc hl
+        ld c,(hl)
+        inc hl
+        call mine_on
+        jr c,.n5
+        ld a,c
+        ret
+.n0:    inc hl
+.n1:    inc hl
+.n2:    inc hl
+.n3:    inc hl
+        inc hl
+.n5:    inc hl
+        djnz .l
+        xor a
+        ret
+
+; HL -> field's first mission: carry if the field is not laid yet
+mine_on:
+        ld a,(game_mode)
+        cp GM_CAREER
+        jr z,.c
+        or a
+        ret
+.c:     ld a,(mis_no)
+        cp (hl)
+        ret
+
+mine_in:    db 0
