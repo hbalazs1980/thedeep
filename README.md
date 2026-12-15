@@ -24,7 +24,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 |---|---|
 | `THEDEEP.SAV` | játékállás (F1 ment, F2 tölt) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
-| `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier járőrnaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
+| `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
 | `THEDEEP.KEY` | az átdefiniált billentyűk (főmenü: BILLENTYŰK ÁTDEFINIÁLÁSA) |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
@@ -41,9 +41,9 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 * **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, billentyűk átdefiniálása, kilépés.
 * **Billentyűk átdefiniálása:** a játék 30 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük és a joystick nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
-* **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad járőr, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
+* **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad őrjárat, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
-* **Járőrnapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
+* **Hadinapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
 * Játék közben **ESC / STOP** = szünet; szünetben **M** = vissza a főmenübe, bármely más billentyű = folytatás.
 
@@ -104,7 +104,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Flottás küldetések és rádió** (a karrier 11., 12., 18., 20., 23., 24., 26., 29. és 30. küldetése): a tengeren vannak a 10. flottilla U-osztályú társhajói, és Máltán vár a K-erő (cirkáló + romboló). Rádió csak 14 m-nél sekélyebben működik: <kbd>1</kbd> konvojjelentés (erre fut ki a K-erő), <kbd>2</kbd> támadási jel a társaknak, <kbd>3</kbd> helyzetjelentés. A társak jelentik a konvojt, követik és torpedóval támadják, a K-erő éjszakai tűzharcot vív, a kísérők feléjük fordulnak. A flotta típusú feladatnál a közösen elsüllyesztett tonna számít. A hadjárat végén a küldetések hosszabbak (60–120 perc), több konvojjal.
 * **Aknazárak:** négy aknamező (Szicília előtt 60 m-ig, Lampedusa előtt 25 m-ig, Málta előtt 1942-től 40 m-ig), a térképen piros pontozás. Az aknák mélysége alatt biztonságban vagy, felette minden megtett méter kockázat.
 * **Időjárás:** küldetésenként változik: sima tenger, enyhe hullámzás, erős hullámzás, vihar, nyugodt időben néha köd. Viharban rövidebb a látótávolság és a hidrofon hallótávolsága, periszkópmélységben dobálnak a hullámok, a felszínen lassabb vagy, repülők nem jönnek. Ködben 2,5 km a látótávolság. A H oldal kiírja az időjárást.
-* **Kórházhajó:** néha egy kivilágított olasz kórházhajó halad át a körzeten (fehér test, keresztek; a térképen piros kereszt). Ha eltalálod, hadbíróság: a járőr nem számít, újra kell kezdeni.
+* **Kórházhajó:** néha egy kivilágított olasz kórházhajó halad át a körzeten (fehér test, piros keresztek; a térképen piros kereszt). Ha eltalálod, hadbíróság: az őrjárat nem számít, újra kell kezdeni.
 * **Hangok:** viharban és erős hullámzásban 20 m felett hallod a hajón átcsapó hullámokat, viharban a felszínen a szél süvítését is; az aknakábel csikorogva súrolja a hajótestet. Az összes zene és hangeffekt MP3-ban is meghallgatható (`hangok.zip`, `tools/jukebox.py` készíti az emulátorból).
 * **Különleges küldetések:** a 13. küldetésben (Ember a vízben) egy lelőtt Beaufort személyzetét kell kimenteni a gumicsónakból, a 28.-ban (Husky) partfelderítőket kell éjjel kajakkal a szicíliai strand elé vinni. A ponton (fehér jel a térképen) a felszínen kell állni néhány percig.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.

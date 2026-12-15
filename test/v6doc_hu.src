@@ -25,12 +25,15 @@ wait 30
 down 46
 wait 14
 up 46
+wait 30
+down 3E
 wait 14
-wait 300
+up 3E
+wait 4
 pokes mis_no 29
-pokes mis_rec 5 50 15 5 4 3 20 30 16 238 0 60 2 9 8 0
 wait 700
 shot v6_hu_officer.ppm
+pokes mis_rec 5 50 15 5 4 3 20 30 16 238 0 60 2 9 8 0
 down 46
 wait 14
 up 46

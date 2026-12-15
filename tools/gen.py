@@ -184,7 +184,7 @@ STRINGS = [
  ('s_sunk', 'SÜLLYESZTVE:', 'TONS SUNK:  '),
  ('s_km', 'KM', 'KM'),
  ('s_pause', 'SZÜNET - SPACE: TOVÁBB  M: FŐMENÜ', 'PAUSED - SPACE: RESUME  M: MAIN MENU'),
- ('m_start', 'JÁRŐR INDUL. SOK SZERENCSÉT, KAPITÁNY!', 'PATROL STARTS. GOOD LUCK, CAPTAIN!'),
+ ('m_start', 'ŐRJÁRAT INDUL. SOK SZERENCSÉT, KAPITÁNY!', 'PATROL STARTS. GOOD LUCK, CAPTAIN!'),
  ('m_convoy', 'RÁDIÓ: KONVOJ A KÖRZETBEN, IRÁNY', 'RADIO: CONVOY IN THE AREA, BEARING'),
  ('m_hit', 'TALÁLAT!', 'HIT!'),
  ('m_dud', 'A TORPEDÓ NEM ROBBANT!', 'THE TORPEDO DID NOT EXPLODE!'),
@@ -248,7 +248,7 @@ STRINGS = [
  ('s_over1', 'A TENGERALATTJÁRÓ ELVESZETT', 'THE SUBMARINE IS LOST'),
  ('s_over2', 'ELSÜLLYESZTETT HAJÓK:', 'SHIPS SUNK:'),
  ('s_over3', 'ELSÜLLYESZTETT TONNATARTALOM:', 'TONNAGE SUNK:'),
- ('s_over4', 'SPACE: ÚJ JÁRŐR', 'SPACE: NEW PATROL'),
+ ('s_over4', 'SPACE: ÚJ ŐRJÁRAT', 'SPACE: NEW PATROL'),
  ('m_saved', 'JÁTÉKÁLLÁS ELMENTVE.', 'GAME SAVED.'),
  ('m_saveerr', 'HIBA A MENTÉSNÉL!', 'SAVE FAILED!'),
  ('m_loaded', 'JÁTÉKÁLLÁS BETÖLTVE.', 'GAME LOADED.'),
@@ -291,7 +291,7 @@ STRINGS = [
  ('s_kt2', 'F1: ALAPHELYZET   ESC: MENTÉS, VISSZA', 'F1: DEFAULTS   ESC: SAVE AND BACK'),
  ('s_kt3', 'NYOMD MEG AZ ÚJ BILLENTYŰT!', 'PRESS THE NEW KEY!'),
  ('s_kt4', 'A JOYSTICK ÉS A MENÜK NEM VÁLTOZNAK.', 'JOYSTICK AND MENUS ARE NOT CHANGED.'),
- ('l_title', 'JÁRŐRNAPLÓ', 'PATROL LOG'),
+ ('l_title', 'HADINAPLÓ', 'PATROL LOG'),
  ('l_cap', 'PARANCSNOK: ', 'COMMANDER: '),
  ('l_comma', ', ', ', '),
  ('l_head', '#  IDŐPONT              BRT HAJÓ PRÓBA', '#  DATE                 GRT SHIPS TRIES'),
@@ -359,7 +359,7 @@ STRINGS = [
  ('s_mus0', 'ZENE: KI', 'MUSIC: OFF'),
  ('s_mmode', 'JÁTÉKMÓD', 'GAME MODE'),
  ('s_mtut', 'GYAKORLÁS (TUTORIAL)', 'TRAINING (TUTORIAL)'),
- ('s_mfree', 'SZABAD JÁRŐR', 'FREE PATROL'),
+ ('s_mfree', 'SZABAD ŐRJÁRAT', 'FREE PATROL'),
  ('s_mrand', 'VÉLETLEN KÜLDETÉS', 'RANDOM MISSION'),
  ('s_mcar', 'KARRIER (30 KÜLDETÉS)', 'CAREER (30 MISSIONS)'),
  ('s_mback', 'VISSZA', 'BACK'),
@@ -414,7 +414,7 @@ STRINGS = [
  ('h_o5', 'A FLOTTÁVAL SÜLLYESSZÉTEK EL A KONVOJT!', 'SINK THE CONVOY WITH THE FLEET!'),
  ('h_o6', 'TEDD PARTRA A FELDERÍTŐKET ÉJJEL!', 'LAND THE BEACH PARTY AT NIGHT!'),
  ('h_o7', 'MENTSD KI A GUMICSÓNAK PILÓTÁIT!', 'RESCUE THE AIRMEN IN THEIR DINGHY!'),
- ('h_ofree', 'SZABAD JÁRŐR: SÜLLYESSZ EL, AMIT TUDSZ!', 'FREE PATROL: SINK WHAT YOU CAN!'),
+ ('h_ofree', 'SZABAD ŐRJÁRAT: SÜLLYESSZ EL MINDENT!', 'FREE PATROL: SINK WHAT YOU CAN!'),
  ('h_ret', 'UTÁNA TÉRJ VISSZA A KIKÖTŐBE.', 'THEN RETURN TO THE HARBOUR.'),
  ('h_prog', 'ÁLLÁS: ', 'PROGRESS: '),
  ('h_brt', ' BRT', ' GRT'),
@@ -477,7 +477,7 @@ STRINGS = [
  ('m_hosp', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL!', 'YOU SANK A HOSPITAL SHIP!'),
  ('s_hosp1', 'HADBÍRÓSÁG', 'COURT MARTIAL'),
  ('s_hosp2', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL EL.', 'YOU SANK A HOSPITAL SHIP.'),
- ('s_hosp3', 'A JÁRŐR NEM SZÁMÍT, ISMÉTELD MEG.', 'THE PATROL DOES NOT COUNT. TRY AGAIN.'),
+ ('s_hosp3', 'AZ ŐRJÁRAT NEM SZÁMÍT, ISMÉTELD MEG.', 'THE PATROL DOES NOT COUNT. TRY AGAIN.'),
  ('m_recon', 'KONVOJ FELDERÍTVE, JELENTÉS LEADVA', 'CONVOY LOCATED, REPORT SENT'),
  ('m_landgo', 'KAJAKOK A VÍZEN, A CSAPAT EVEZ', 'CANOES AWAY, THE PARTY IS PADDLING'),
  ('m_landok', 'A FELDERÍTŐK PARTRA SZÁLLTAK!', 'THE BEACH PARTY IS ASHORE!'),
@@ -742,12 +742,14 @@ def ship_img(kind):
         d.line([(22, 0), (22, 15)], fill=1); d.line([(110, 1), (110, 15)], fill=1)
         d.line([(3, 23), (124, 23)], fill=1)                             # the green band
         d.line([(9, 30), (120, 30)], fill=1); d.line([(8, 31), (121, 31)], fill=1)   # boot topping
-        for cx, cy in ((28, 26), (100, 26)):                             # red crosses on the hull sides
-            d.rectangle([cx - 4, cy - 1, cx + 4, cy + 1], fill=1)
-            d.rectangle([cx - 1, cy - 4, cx + 1, cy + 4], fill=1)
-        d.rectangle([66, 1, 68, 3], fill=1)                              # cross on the funnel
-        for x in range(44, 98, 4): d.point((x, 11), fill=2)              # promenade windows
-        d.line([(14, 16), (120, 16)], fill=2)                           # deck edge
+        for x in range(44, 98, 4): d.point((x, 11), fill=1)              # promenade windows
+        d.line([(14, 16), (120, 16)], fill=1)                           # deck edge
+        # red crosses: colour 2, the only colour-2 pixels of this ship.  view.asm
+        # turns colour 2 red in the 4-line bands of rows 22..30 and 0..4 (hosp_mark)
+        for cx, cy in ((28, 26), (100, 26)):                             # crosses on the hull sides
+            d.rectangle([cx - 4, cy - 1, cx + 4, cy + 1], fill=2)
+            d.rectangle([cx - 1, cy - 4, cx + 1, cy + 4], fill=2)
+        d.rectangle([66, 1, 68, 3], fill=2)                              # cross on the funnel
     else:  # Italian destroyer (Soldati class): one big funnel, twin turrets fore and aft
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)

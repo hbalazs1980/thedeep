@@ -74,7 +74,7 @@ A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli
 <tr><td><b>THEDEEP.DAT</b></td><td>Adatfájl: képek, szövegek, küldetések, zenék és a program második fele. Játék közben is olvassa a gép, ezért a COM mellett kell lennie.</td></tr>
 <tr><td>THEDEEP.SAV</td><td>A mentett játékállás. Az első mentéskor jön létre.</td></tr>
 <tr><td>THEDEEP.CAR</td><td>A karrier állása (rang, kitüntetések, következő küldetés). Minden sikeres küldetés után magától mentődik.</td></tr>
-<tr><td>THEDEEP.LOG, THEDEEP.HOF</td><td>A karrier járőrnaplója és a dicsőséglista (öt legjobb karrier). Maguktól mentődnek.</td></tr>
+<tr><td>THEDEEP.LOG, THEDEEP.HOF</td><td>A karrier hadinaplója és a dicsőséglista (öt legjobb karrier). Maguktól mentődnek.</td></tr>
 <tr><td>THEDEEP.KEY</td><td>Az átdefiniált billentyűk (3. fejezet). Akkor jön létre, amikor kilépsz a billentyűk oldaláról.</td></tr>
 </table>
 <p>Betöltés IS-BASIC-ből, abban a könyvtárban állva, ahol a fájlok vannak:</p>
@@ -90,7 +90,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <table><tr><th style="width:32%%">Főmenü</th><th>Funkció</th></tr>
 <tr><td>ÚJ JÁTÉK</td><td>A játékmód választása (4. fejezet).</td></tr>
 <tr><td>JÁTÉKÁLLÁS BETÖLTÉSE</td><td>A THEDEEP.SAV-ba mentett játék folytatása.</td></tr>
-<tr><td>NAPLÓ ÉS DICSŐSÉGLISTA</td><td>A karrier járőrnaplója és az öt legjobb karrier (4. fejezet).</td></tr>
+<tr><td>NAPLÓ ÉS DICSŐSÉGLISTA</td><td>A karrier hadinaplója és az öt legjobb karrier (4. fejezet).</td></tr>
 <tr><td>IRÁNYÍTÁS</td><td>Csak billentyűzet / billentyűzet + belső joystick / billentyűzet + külső joystick.</td></tr>
 <tr><td>NEHÉZSÉG</td><td>Könnyű / normál / nehéz (lásd lent).</td></tr>
 <tr><td>NYELV</td><td>Magyar / angol. Minden szöveg, a küldetések és az eligazítások is átváltanak.</td></tr>
@@ -124,7 +124,7 @@ Mentés közben a játék egy pillanatra visszaadja a gépet az EXOS-nak, ezért
 <h2 class="brk">4. Játékmódok és karrier</h2>
 <table><tr><th style="width:32%%">Játékmód</th><th>Mi ez</th></tr>
 <tr><td>GYAKORLÁS (TUTORIAL)</td><td>Lépésről lépésre megtanít a hajó kezelésére: kormány, géptávíró, térkép, villanymotor, merülés, periszkóp, torpedó, külső nézet, hidrofon, emelkedés, időgyorsítás. Az üzenetsor mindig kiírja a következő feladatot, és a játék megvárja, amíg végrehajtod.</td></tr>
-<tr><td>SZABAD JÁRŐR</td><td>Nincs parancs és nincs időkorlát. A konvojok egymás után érkeznek, és egyre nagyobbak.</td></tr>
+<tr><td>SZABAD ŐRJÁRAT</td><td>Nincs parancs és nincs időkorlát. A konvojok egymás után érkeznek, és egyre nagyobbak.</td></tr>
 <tr><td>VÉLETLEN KÜLDETÉS</td><td>Egy véletlenszerűen összeállított feladat (célpont, kíséret, napszak, időkeret).</td></tr>
 <tr><td>KARRIER (30 KÜLDETÉS)</td><td>A történet: 30 egymásra épülő, egyre nehezebb küldetés 1940 novemberétől 1944-ig. Az első küldetések kb. 15–60 perc valós játékidőt kérnek, a hadjárat végén a nagy flottás küldetések 60–120 percet is. A játékbeli idő ennél sokkal több (időgyorsítás).</td></tr>
 </table>
@@ -155,7 +155,7 @@ partraszállás strandjait), és kimentették a tengerre szállt repülők szem�
 <p>A találkozási pontot a teljes térképen (<kbd>TAB</kbd>) <b>fehér keret, közepén fehér pont</b> jelöli. A pont kb. 800 m (a csónaknál 400 m) sugarú körében
 a hajónak <b>a felszínen</b> (2 m-nél sekélyebben) és <b>állva</b> (géptávíró: ÁLLJ) kell lennie; a percek összeadódnak, ha közben el kell merülnöd.
 Ha valami nem stimmel, az üzenetsor szól: „ÁLLJ MEG A FELSZÍNEN!” vagy „VÁRD MEG A SÖTÉTET!”. A <kbd>H</kbd> oldalon az ÁLLÁS sor mutatja, hány perc telt el.
-Megállni a felszínen veszélyes: nappal repülők, éjjel a járőrhajók figyelnek. Nézz körül a hidrofonnal, mielőtt felbukkansz.</p>
+Megállni a felszínen veszélyes: nappal repülők, éjjel a őrhajók figyelnek. Nézz körül a hidrofonnal, mielőtt felbukkansz.</p>
 <figure class="half"><img src="img/v14_hu_spmap.png"> <img src="img/v14_hu_land.png">
 <figcaption>4. ábra – Balra: a 13. küldetés térképe, középen a gumicsónak fehér jele. Jobbra: a HUSKY küldetés a szicíliai part előtt, éjjel; a hajó áll, a kajakok úton vannak.</figcaption></figure>
 <h3>A küldetés vége</h3>
@@ -212,20 +212,20 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 
 <h3>A hadjárat vége</h3>
 <p>A 30. küldetés és a végső előléptetés után saját induló szól, és megjelenik a záróképünk: a HMS UNDERTOW este hazatér a máltai Grand Harbourba.
-Az árbocon a kalózlobogó (a brit tengeralattjárók valóban ezzel futottak be sikeres járőr után, a fehér csíkok az elsüllyesztett hajókat jelzik), a tatján a hadilobogó.
+Az árbocon a kalózlobogó (a brit tengeralattjárók valóban ezzel futottak be sikeres őrjárat után, a fehér csíkok az elsüllyesztett hajókat jelzik), a tatján a hadilobogó.
 A legénység a fedélzeten, a parton ünneplő tömeg, Valletta bástyái és kupolája felett tűzijáték. Alul az összes elsüllyesztett tonna. A <kbd>SPACE</kbd> visszavisz a főmenübe.</p>
 <figure><img src="img/v10_hu_finale.png" style="width:72%"><figcaption>7. ábra – A győzelmi zárókép a 30. küldetés után.</figcaption></figure>
 
-<h3>A parancsnok neve, járőrnapló, dicsőséglista</h3>
+<h3>A parancsnok neve, hadinapló, dicsőséglista</h3>
 <p><b>Új karrier</b> indításakor a játék megkérdezi a parancsnok nevét (legfeljebb 10 betű). A betűket <b>be is gépelheted</b>, vagy a <kbd>↑</kbd> <kbd>↓</kbd>
 (joystick fel/le) lépteti az aktuális betűt (szóköz, A–Z, ékezetes betűk, számjegyek). A <kbd>→</kbd> vagy a tűzgomb a következő betűre lép, a <kbd>←</kbd> vissza, az <kbd>ENTER</kbd> befejezi.</p>
-<p>A főmenü <b>NAPLÓ ÉS DICSŐSÉGLISTA</b> pontja először a <b>járőrnaplót</b> mutatja: a karrier minden küldetését az időponttal, az elsüllyesztett tonnával, a hajók számával és
+<p>A főmenü <b>NAPLÓ ÉS DICSŐSÉGLISTA</b> pontja először a <b>hadinaplót</b> mutatja: a karrier minden küldetését az időponttal, az elsüllyesztett tonnával, a hajók számával és
 azzal, hányadik próbálkozásra sikerült. A folyamatban lévő küldetésnél „FOLYAMATBAN” áll és az eddigi próbálkozások száma. Alul az összesítés. 15-nél több küldetésnél a <kbd>SPACE</kbd> a következő lapra lapoz.</p>
 <p>Utána a <b>dicsőséglista</b> következik: az öt legtöbb tonnát elsüllyesztő karrier, a parancsnok nevével, rangjával és a teljesített küldetések számával.
 A lista minden sikeres karrierküldetés után frissül, és a hadjárat végén, a zárókép után is megjelenik. A napló a <b>THEDEEP.LOG</b>, a lista a <b>THEDEEP.HOF</b> fájlba kerül
 (a karrier állása továbbra is a THEDEEP.CAR-ba). Egyszerre egy karrier fut: új karrier indításakor a napló újraindul, de a dicsőséglista megmarad.</p>
 <figure class="half"><img src="img/v15_hu_log.png"> <img src="img/v15_hu_hof.png">
-<figcaption>8. ábra – A járőrnapló és a dicsőséglista.</figcaption></figure>
+<figcaption>8. ábra – A hadinapló és a dicsőséglista.</figcaption></figure>
 <figure><img src="img/v15_hu_name.png" style="width:48%"><figcaption>9. ábra – A parancsnok nevének megadása új karrier indításakor.</figcaption></figure>
 
 <h2>5. A kabin: a játékképernyő</h2>
@@ -554,18 +554,18 @@ a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új j
 egykori utasszállítókat (például az ARNO, a PO, a CALIFORNIA, a GRADISCA) alakított át: ezek sebesülteket hoztak haza Észak-Afrikából. A genfi egyezmény
 szerint fehérre festett hajótest, széles zöld sáv és nagy vörös keresztek jelezték őket, éjjel pedig – minden más hajóval ellentétben – <b>teljes kivilágítással</b>
 haladtak, hogy a tengeralattjárók felismerjék őket. Megtámadni háborús bűn volt.</p>
-<p>A játékban a kórházhajó egyedül, kíséret nélkül, 12 csomóval egyenesen áthalad a területen. Fehér hajótest, két sötét kereszt az oldalán és egy a kéményen
-(a periszkópkép csak 4 színt tud, ezért a kereszt sötét, nem vörös). Éjjel kivilágítva meleg sárga fényben látszik, <b>7 km-ről is</b>, ködben azonban nem.
+<p>A játékban a kórházhajó egyedül, kíséret nélkül, 12 csomóval egyenesen áthalad a területen. Fehér hajótest, két <b>vörös kereszt</b> az oldalán és egy a kéményen.
+A periszkópkép soronként csak 4 színt tud, ezért a játék a keresztek soraiban menet közben átszínezi a palettát: ha egy másik hajó ugyanazokban a sorokban látszik, annak a felépítménye is vöröses lesz. Éjjel kivilágítva meleg sárga fényben látszik, <b>7 km-ről is</b>, ködben azonban nem.
 A térképen más színe van, mint minden más hajónak: a teljes térképen fehér négyzet piros kereszttel, a kabin térképasztalán piros kereszt.
-Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság</b> következik: a járőr nem számít, újra kell kezdeni.</p>
+Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság</b> következik: az őrjárat nem számít, újra kell kezdeni.</p>
 <figure class="ship"><img src="img/ships/hospital.svg" style="width:85%">
 <figcaption>41. ábra – <b>Olasz kórházhajó</b> (egykori utasszállító, kb. 8000 BRT): fehér hajótest zöld sávval, vörös keresztek az oldalon és a kéményen, mentőcsónakok sora.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_hu.png">
-<figcaption>42. ábra – <b>Olasz kórházhajó a játékban</b> nappal, 3 km-ről, X4 nagyítással: fehér hajótest, sötét keresztek.</figcaption></figure>
+<figcaption>42. ábra – <b>Olasz kórházhajó a játékban</b> nappal, 3 km-ről, X4 nagyítással: fehér hajótest, vörös keresztek.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/hospital_night_hu.png">
 <figcaption>43. ábra – <b>Ugyanez éjjel</b>: a kórházhajó teljes kivilágítással halad, míg a többi hajó elsötétít.</figcaption></figure>
 <figure><img src="img/v17_hu_hospmap.png" style="width:72%"><figcaption>44. ábra – A teljes térképen a fehér négyzet piros kereszttel a kórházhajó.</figcaption></figure>
-<figure><img src="img/v17_hu_court.png" style="width:60%"><figcaption>45. ábra – Hadbíróság: kórházhajót süllyesztettél el, a járőrt újra kell kezdeni.</figcaption></figure>
+<figure><img src="img/v17_hu_court.png" style="width:60%"><figcaption>45. ábra – Hadbíróság: kórházhajót süllyesztettél el, az őrjáratot újra kell kezdeni.</figcaption></figure>
 <h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
@@ -627,7 +627,7 @@ hajói 1941–1942-ben az olasz szállítóhajók tucatjait süllyesztették el.
 és a Pedestal konvoj. Utána El Alamein, a Fáklya-partraszállás és a tunéziai „halál útja” következik, végül 1943-ban Szicília és Olaszország fegyverletétele.
 Az utolsó küldetés 1944-ben a német konvojok ellen vezet.</p>
 <table><tr><th>#</th><th>Küldetés</th><th>Időpont</th><th>Feladat</th><th>Időkeret</th><th>Velünk</th><th>Jutalom</th></tr>
-<tr><td>1</td><td>Első járőr</td><td>1940. november, Málta</td><td>4000 BRT</td><td>10 óra</td><td>–</td><td>–</td></tr>
+<tr><td>1</td><td>Első őrjárat</td><td>1940. november, Málta</td><td>4000 BRT</td><td>10 óra</td><td>–</td><td>–</td></tr>
 <tr class="rk"><td>2</td><td>Tripoli felé</td><td>1940. december</td><td>8000 BRT</td><td>12 óra</td><td>–</td><td><b>Fregatthadnagy</b></td></tr>
 <tr class="md"><td>3</td><td>Szemek a tengeren</td><td>1941. január</td><td>felderítés</td><td>12 óra</td><td>–</td><td>1939–45 Csillag</td></tr>
 <tr><td>4</td><td>Megérkezik az afrika korps</td><td>1941. február</td><td>10000 BRT</td><td>14 óra</td><td>–</td><td>–</td></tr>
@@ -690,7 +690,7 @@ Egy küldetés így a játékbeli 10–20 órát is 15–60 perc alatt lejátszh
 <figcaption>49. ábra – Világítólövedék világítja be a konvojt, a kép felső részén maga a lövedék. Nappal égő teherhajó lángokkal és füsttel.</figcaption></figure>
 
 <h3>Időjárás: hullámzás és köd</h3>
-<p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles járőre mindig sima tengeren indul). Az üzenetsor az első percben kiírja
+<p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles őrjárata mindig sima tengeren indul). Az üzenetsor az első percben kiírja
 (pl. „IDŐJÁRÁS: ERŐS HULLÁMZÁS”), és a <kbd>H</kbd> oldalán is látszik. A Földközi-tenger télen is tud viharos lenni, a köd viszont ritka.</p>
 <table><tr><th style="width:22%">Időjárás</th><th>Esély</th><th>Hatás</th></tr>
 <tr><td>Sima tenger</td><td>kb. 40%</td><td>nincs</td></tr>

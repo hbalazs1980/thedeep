@@ -110,6 +110,7 @@ pokes clk_hour 11
 pokes need_pal 1
 wait 60
 pokes ships+512 0 197 61 0 196 59
+wait 3
 down 46
 wait 14
 up 46
@@ -119,5 +120,7 @@ wait 1400
 shot hs_sink.ppm
 peeks ships+510 34
 peeks mis_result 1
-wait 600
+wait 300
+shot hs_e1.ppm
+wait 300
 shot hs_end.ppm

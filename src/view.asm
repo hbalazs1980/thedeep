@@ -188,9 +188,145 @@ render_view:
         inc hl
         ld a,(hl_ymax)
         ld (hl),a
+        ld a,(view_mode)
+        or a
+        jr z,.hp
+        ld hl,0                 ; hydrophone: no crosses
+        ld (hp_new),hl
+        ld (hp_new+2),hl
+.hp:    call hosp_pal
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
+
+; ---------------------------------------------------------------------
+; Red crosses of the hospital ship.  The view has only 4 colours and 1..3 are
+; shared by all bands, but each 4-line band has its own palette entry: in the
+; bands of the cross rows colour 2 becomes red.  hp_new: bands wanted this
+; frame (bit mask, 32 bands), hp_cur: bands now red in pal_buf.
+hosp_mark:                      ; rs_y = y0, rs_h = H (sprite rows 0..31)
+        ld c,22
+        ld b,30
+        call .rng
+        ld c,0
+        ld b,4
+.rng:   ; screen rows y0 + r*H/32 for r = C..B -> set the band bits
+        ld a,c
+        call .row
+        push af
+        ld a,b
+        call .row
+        ld d,a
+        pop af
+        ld e,a                  ; E = first row, D = last row (signed, clipped below)
+        ld a,e
+        bit 7,a
+        jr z,.r0
+        xor a
+.r0:    ld e,a
+        ld a,d
+        bit 7,a
+        ret nz
+        cp VIEW_H
+        jr c,.r1
+        ld a,VIEW_H-1
+.r1:    ld d,a
+        ld a,e
+        cp VIEW_H
+        ret nc
+.bl:    ld a,e
+        cp d
+        jr z,.b1
+        ret nc
+.b1:    push de
+        srl a
+        srl a                   ; band
+        ld c,a
+        and 7
+        ld b,a
+        ld a,1
+        jr z,.b3
+.b2:    add a,a
+        djnz .b2
+.b3:    ld e,a
+        ld a,c
+        rrca
+        rrca
+        rrca
+        and 3
+        ld hl,hp_new
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        or e
+        ld (hl),a
+        pop de
+        ld a,e
+        add a,4
+        and 0xFC                ; next band start
+        ld e,a
+        jr .bl
+.row:   ; A = sprite row -> A = y0 + A*H/32
+        push bc
+        ld e,a
+        ld d,0
+        ld a,(rs_h)
+        call mul16x8            ; HL = r*H
+        ld b,5
+.rs:    srl h
+        rr l
+        djnz .rs
+        ld a,(rs_y)
+        add a,l
+        pop bc
+        ret
+
+; after the ships: make pal_buf follow hp_new (only if it changed)
+hosp_pal:
+        ld a,(flash_t)
+        or a
+        ret nz                  ; the flash owns the palette
+        ld hl,hp_new
+        ld de,hp_cur
+        ld b,4
+.cmp:   ld a,(de)
+        cp (hl)
+        jr nz,.chg
+        inc hl
+        inc de
+        djnz .cmp
+        ret
+.chg:   ld hl,hp_new
+        ld de,hp_cur
+        ld bc,4
+        ldir
+        ld ix,pal_buf+2
+        ld hl,hp_cur
+        ld c,4
+.byte:  ld e,(hl)
+        ld b,8
+.bit:   ld a,(pv_c2)
+        rr e
+        jr nc,.n
+        ld a,ALARM_COL
+.n:     ld (ix+0),a
+        inc ix
+        inc ix
+        inc ix
+        inc ix
+        djnz .bit
+        inc hl
+        dec c
+        jr nz,.byte
+        ld a,1
+        ld (pal_req),a
+        ret
+
+hp_new:     ds 4
+hp_cur:     ds 4
 
 ; 8192 / h for the ship row step (h = 0..90)
 tbl_rcp:    dw 0
@@ -220,6 +356,9 @@ mul_hl_de:
 
 ; ---------------------------------------------------------------------
 draw_periscope:
+        ld hl,0
+        ld (hp_new),hl
+        ld (hp_new+2),hl
         call draw_land
         call night_lights
         ; collect visible ships
@@ -541,6 +680,9 @@ render_ship:
         ld hl,rs_off
         add a,(hl)
         ld (rs_y),a             ; may wrap negative (signed)
+        ld a,(rs_type)
+        cp T_HOSP
+        call z,hosp_mark
         ld hl,0
         ld (rs_racc),hl
         ld a,(rs_h)

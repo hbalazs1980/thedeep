@@ -32,7 +32,7 @@ T = {
   feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a K-erő',
          'Valódi térkép: Málta, Szicília, Lampedusa', 'Akku, oxigén, ballaszt, sérülés: valós időben',
-         'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Járőrnapló, dicsőséglista, saját billentyűk'],
+         'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Hadinapló, dicsőséglista, saját billentyűk'],
   burst=['30', 'KÜLDETÉS!'],
   shots=[('v8_hu_dfire', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
@@ -41,7 +41,7 @@ T = {
   story=['1940 ősze. Málta, a „elsüllyeszthetetlen repülőgép-anyahajó” ostrom alatt áll. Szicília és Líbia között '
          'naponta futnak a tengely konvojai: tank, üzemanyag, lőszer Rommel csapatainak.',
          'A 10. tengeralattjáró-flottilla kis U-osztályú hajói az egyetlenek, akik megállíthatják őket. '
-         'Tengerészkadétként lépsz a HMS UNDERTOW fedélzetére. Harminc járőr vár rád a hadjárat végéig.',
+         'Tengerészkadétként lépsz a HMS UNDERTOW fedélzetére. Harminc őrjárat vár rád a hadjárat végéig.',
          'Periszkópmélység. Csend a hajóban. A hidrofonban egy romboló csavarzaja erősödik…'],
   ranks_h='RANGLÉTRA',
   ranks=['Tengerészkadét', 'Fregatthadnagy', 'Sorhajóhadnagy', 'Korvettkapitány', 'Fregattkapitány', 'Sorhajókapitány'],

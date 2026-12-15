@@ -29,6 +29,11 @@ down 46
 wait 14
 up 46
 wait 14
+wait 16
+down 3E
+wait 14
+up 3E
+wait 14
 wait 300
 shot hu_brief1.ppm
 wait 700

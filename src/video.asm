@@ -616,12 +616,18 @@ set_view_palette:
         ld (de),a
         inc de
         djnz .lp
+        ld hl,0                 ; colour 2 is grey everywhere again
+        ld (hp_cur),hl
+        ld (hp_cur+2),hl
         ld a,1
         ld (pal_req),a
         ret
 
 ; whole view one colour (flash): A = colour
 flash_view_palette:
+        ld hl,0
+        ld (hp_cur),hl
+        ld (hp_cur+2),hl
         ld hl,pal_buf
         ld b,NB_VIEW*4
 .lp:    ld (hl),a

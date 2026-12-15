@@ -75,6 +75,8 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - Hospital ship (land.asm): `hosp_init` (new_game) may put one in slot 15 (`HOSP_SLOT`), `hosp_tick` sails it straight at 12 kn. `ship_vis` gives it 7 km visibility at night (lit), use it instead of `cur_vis` for ship visibility.
   Any torpedo hit sinks it (ships.asm torpedo hit) and `ship_sinking` sets `mis_result 4` → `hosp_page` (court martial, retry). Charts: TAB white box + red cross (view2), cabin red cross (panel `map_cross`). spr_table order: types 1..8, then Dido (index 9).
   The flags are `TF_ESCORT` and `TF_ALLY` (`ty_flag`). `is_target` (land.asm) tells whether a ship is a mission target.
+- Red crosses (view.asm): the hosp sprite (tools/gen.py) uses colour 2 only for the crosses. `render_ship` calls `hosp_mark` for T_HOSP, which sets band bits in `hp_new` for sprite rows 22-30 and 0-4; `hosp_pal` (before swap_view, skipped during flash_t) writes ALARM_COL or pv_c2 into pal_buf c2 of changed bands and sets pal_req. set_view_palette/flash_view_palette zero `hp_cur`. Side effect: another ship in the same bands gets reddish colour-2 pixels.
+- Wording (HU): the sub's patrol is 'őrjárat' (never 'járőr' = the person), the log is 'HADINAPLÓ'.
 - The ship sprites (`spr_table` in gen.py) are indexed by type. Type 6 switches to the Dido sprite from mission 20 on (view.asm `render_ship`).
 - The world is 32×32 km. The sub starts in the area, and Malta's harbour is in the SW corner (`PORT_X/PORT_Y`).
 - Night: `is_night` and `night_tick` (star shells) live in land.asm. Palettes 48 and 49 are the star-shell palettes.
