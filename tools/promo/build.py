@@ -30,7 +30,7 @@ T = {
        'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
   feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
-         'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a K-erő',
+         'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a Force K',
          'Málta, Szicília; felhők, nap, hold, csillagok', 'Akku, oxigén, ballaszt, sérülés: valós időben',
          'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Hadinapló, dicsőséglista, saját billentyűk'],
   burst=['30', 'KÜLDETÉS!'],
