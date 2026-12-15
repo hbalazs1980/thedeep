@@ -918,6 +918,9 @@ yc_hl:          call map_y
                 jp map_x
 .j:             jp (hl)
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
+xc_rad_dial:    call map_x
+                call rad_dial
+                jp map_y
 xc_beep:        call map_x
                 call beep
                 jp map_y

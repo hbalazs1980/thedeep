@@ -855,7 +855,7 @@ rose_pt:
         ld l,a
         ld a,(rp_r)
         call smul8
-        ld de,ROSE_CX
+        ld de,(rp_cx)
         add hl,de
         push hl
         ld a,(rp_a)
@@ -864,7 +864,7 @@ rose_pt:
         ld a,(rp_r)
         call smul8
         ex de,hl
-        ld hl,ROSE_CY
+        ld hl,(rp_cy)
         or a
         sbc hl,de
         ld b,l
@@ -898,6 +898,43 @@ smul8:
         ret
 rp_a:   db 0
 rp_r:   db 0
+rp_cx:  dw ROSE_CX          ; circle centre (radar dial moves it for a moment)
+rp_cy:  dw ROSE_CY
+
+; radar view: small dial top right, north up; the needle is the aerial
+RD_CX       equ 292
+RD_CY       equ 22
+rad_dial:
+        ld hl,RD_CX
+        ld (rp_cx),hl
+        ld hl,RD_CY
+        ld (rp_cy),hl
+        xor a
+.r:     push af                 ; ring
+        ld b,13
+        call rose_pt
+        ld a,2
+        call pset
+        pop af
+        add a,8
+        jr nz,.r
+        ld b,16                 ; north tick
+        call rose_pt
+        ld a,3
+        call pset
+        ld b,11                 ; aerial
+.n:     push bc
+        ld a,(view_brg+1)
+        call rose_pt
+        ld a,3
+        call pset
+        pop bc
+        djnz .n
+        ld hl,ROSE_CX
+        ld (rp_cx),hl
+        ld hl,ROSE_CY
+        ld (rp_cy),hl
+        ret
 
 map_close:
         xor a

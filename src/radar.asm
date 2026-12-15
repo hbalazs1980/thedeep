@@ -198,7 +198,13 @@ rad_render:
         add a,c
         ld c,a
         ld (rad_hit),a
-        ld a,2
+        ld a,(rad_bh)           ; nearest coast = the range readout, unless
+        or a                    ; a ship or plane echo (height >= 3) wins
+        jr nz,.lr
+        inc a
+        ld (rad_bh),a
+        ld (rad_best),de
+.lr:    ld a,2
         call rad_peak
         pop hl
         pop de
@@ -278,6 +284,7 @@ rad_render:
         call pnum
         ld de,y_rm
 .rp:    call pstr
+        call xc_rad_dial        ; aerial dial (code2, via page 0/1)
         jp swap_view
 
 ; A = absolute bearing (byte) of a target -> Z: outside the beam,

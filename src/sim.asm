@@ -121,7 +121,11 @@ handle_input:
         ld de,160
         jr z,.zr
         ld de,40
-.zr:    KEYTEST K_Z
+.zr:    ld a,(ext_view)
+        and 2
+        jr z,.zr2
+        ld de,768               ; radar: the aerial is trained faster (~4 deg)
+.zr2:   KEYTEST K_Z
         jr z,.nzk
         ld hl,(peri_rel)
         or a
