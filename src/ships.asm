@@ -1418,7 +1418,23 @@ torps_tick:
 
 ; torpedo: +0 active, +2..+7 pos, +8 heading, +9,10 range, +11 dud
 torp_one:
-        ld hl,5933              ; Mk VIII: 45 kn
+        bit 1,(ix+11)           ; erratic runner: the course wanders
+        jr z,.str
+        call rnd
+        and 15
+        sub 7
+        add a,(ix+8)
+        ld (ix+8),a
+        bit 3,(ix+11)
+        jr nz,.str
+        ld a,(ix+9+1)
+        cp 4570/256-1
+        jr nc,.str              ; tell after about 250 m
+        set 3,(ix+11)
+        ld de,m_errat
+        ld a,3
+        call post_msg
+.str:   ld hl,5933              ; Mk VIII: 45 kn
         ld a,(ix+8)
         call move_obj
         call land_obj
@@ -1470,6 +1486,27 @@ torp_one:
         ld a,(iy+SH_TYPE)
         cp T_ALLYSUB            ; own torpedoes pass friendly units
         jr nc,.nx
+        cp T_DESTROYER          ; set deep: runs under the shallow escorts
+        jr c,.dp
+        bit 2,(ix+11)
+        jr z,.dp
+        push hl
+        ld de,60
+        or a
+        sbc hl,de
+        pop hl
+        jr nc,.nx
+        bit 4,(ix+11)
+        jr nz,.nx
+        set 4,(ix+11)
+        push bc
+        ld de,m_under
+        ld a,3
+        call post_msg
+        pop bc
+        jr .nx
+.dp:    ld de,70
+        ld a,(iy+SH_TYPE)
         cp T_DESTROYER
         jr c,.r
         ld de,45
@@ -1483,14 +1520,14 @@ torp_one:
 .nx:    pop bc
         ld de,SH_SIZE
         add iy,de
-        djnz .sl
+        dec b
+        jp nz,.sl
         ret
 
 ; IX = torpedo, IY = ship
 torp_hit:
         ld (ix+0),0
-        ld a,(ix+11)
-        or a
+        bit 0,(ix+11)
         jr z,.boom
         ld de,m_dud
         ld a,3
@@ -1516,9 +1553,17 @@ torp_hit:
         ld (conv_alert),a
         ld a,30
         ld (fired_t),a
+        ld c,(ix+11)            ; deep hit under a merchant's keel: breaks its back
+        dec (iy+SH_HP)
+        jr z,.sunk
+        bit 2,c
+        ret z
+        ld a,(iy+SH_TYPE)
+        cp T_DESTROYER
+        ret nc
         dec (iy+SH_HP)
         ret nz
-        ld (iy+SH_STATE),ST_SINK
+.sunk:  ld (iy+SH_STATE),ST_SINK
         ld (iy+SH_SINK),0
         ld e,(iy+SH_TONS)
         ld d,0
@@ -1581,12 +1626,29 @@ fire_torpedo:
         ld hl,4570              ; 5000 yards
         ld (ix+9),l
         ld (ix+10),h
+        ; flags: bit0 dud (10%), bit1 erratic (3%, + 3% per sea state if shallow), bit2 deep
+        ld c,0
         call rnd
         cp 26
-        ld a,0
         jr nc,.nd
-        inc a
-.nd:    ld (ix+11),a
+        set 0,c
+.nd:    ld a,(tdepth)
+        or a
+        ld b,8
+        jr z,.sh
+        set 2,c
+        jr .er
+.sh:    ld a,(sea_state)
+        add a,a
+        add a,a
+        add a,a
+        add a,b
+        ld b,a
+.er:    call rnd
+        cp b
+        jr nc,.ne
+        set 1,c
+.ne:    ld (ix+11),c
         ld a,60
         ld (fired_t),a
         ld de,m_fire

@@ -184,7 +184,18 @@ handle_input:
         xor 1
         ld (peri_up),a
         call beep
-.np:    KEYHIT K_R
+.np:    KEYHIT K_F
+        jr z,.nf
+        ld a,(tdepth)
+        xor 1
+        ld (tdepth),a
+        ld de,m_tds
+        jr z,.tdm
+        ld de,m_tdd
+.tdm:   ld a,1
+        call post_msg
+        call beep
+.nf:    KEYHIT K_R
         jr z,.nrk
         ld hl,0
         ld (peri_rel),hl

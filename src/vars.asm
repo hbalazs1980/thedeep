@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDP7"
+save_magic: db "TDP8"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -107,6 +107,9 @@ damage:     db 0            ; overall 0..100 = sum(100-sec_cond)/3
 sec_cond:   ds 6            ; condition % per section: bow, tower, battery, engine, stern, hull
 tubes:      ds 4            ; 255 ready, 1..n loading, 0 empty
 reserve:    db 0
+tdepth:     db 0            ; torpedo depth: 0 shallow (2 m), 1 deep (5 m)
+sea_state:  db 0            ; 0 calm .. 3 gale
+fog:        db 0            ; 1 = fog (visibility ~2 km)
 peri_up:    db 0
 peri_rel:   dw 0            ; periscope bearing relative to bow (16-bit)
 zoom:       db 0            ; 0 = x1, 1 = x4

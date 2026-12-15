@@ -636,10 +636,17 @@ ps_torp:
         call at_panel
         ld a,C_CREAM
         ld (txt_fg),a
+        ld a,(tdepth)
+        ld e,a
+        ld d,0
+        ld hl,s_tdep
+        add hl,de
+        ld a,(hl)
+        call pchar
         ld a,(reserve)
         ld l,a
         ld h,0
-        ld b,2
+        ld b,1
         jp pnum
 
 ps_lamps:

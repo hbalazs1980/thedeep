@@ -300,6 +300,7 @@ K_L     equ 0x34
 K_K     equ 0x32
 K_SPACE equ 0x46
 K_P     equ 0x4C
+K_F     equ 0x0C
 K_F1    equ 0x27
 
 ; edge detection: call once per frame; kpress = newly pressed bits
