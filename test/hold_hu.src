@@ -40,7 +40,7 @@ pokes tr_seen 255
 wait 230
 pokes peri_up 0
 pokes engine 0
-pokes tut_step 18
+pokes tut_step 19
 pokes sub_depth+1 10
 pokes ballast 200
 wait 150

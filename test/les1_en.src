@@ -96,15 +96,18 @@ shot r1.ppm
 w16 peri_rel 40000
 wait 160
 shot r2.ppm
-down 46
-wait 14
-up 46
-wait 60
 down 12
 wait 14
 up 12
 wait 200
 shot r3.ppm
+peeks tut_step 1
+peeks rad_tx 1
+down 10
+wait 14
+up 10
+wait 100
+peeks rad_tx 1
 w16 peri_rel 0
 wait 140
 shot r4.ppm
