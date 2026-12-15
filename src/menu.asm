@@ -4,7 +4,9 @@
 MS_CTRL     equ 1               ; special item: control mode text
 MS_MUS      equ 2               ; special item: music on/off
 MS_DIFF     equ 3               ; special item: difficulty
-MS_SKY      equ 4               ; special item: sky graphics on/off
+MS_SKY      equ 4               ; special items 4..6: on/off settings (ms_tab)
+MS_AIM      equ 5
+MS_MAP      equ 6
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -86,18 +88,34 @@ menu_draw:
         ld d,(hl)
         jr .str
 .nm:    cp MS_SKY
-        jr z,.sky
+        jr nc,.tg
         ld de,s_mus1
         ld a,(music_on)
         or a
         jr nz,.str
         ld de,s_mus0
         jr .str
-.sky:   ld de,s_sky1
-        ld a,(sky_on)
+.tg:    sub MS_SKY              ; on/off setting: var, text off, text on
+        ld l,a
+        add a,a
+        add a,l
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,ms_tab
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld a,(de)
         or a
-        jr nz,.str
-        ld de,s_sky0
+        jr z,.off
+        inc hl
+        inc hl
+.off:   ld e,(hl)
+        inc hl
+        ld d,(hl)
 .str:   pop hl
         pop bc
         push bc
@@ -128,6 +146,9 @@ menu_draw:
         ld a,2
         jp scr_ctext
 
+ms_tab:     dw sky_on, y_sky0, y_sky1
+            dw aid_aim, y_aim0, y_aim1
+            dw aid_map, y_map0, y_map1
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
 diff_strs:  dw s_diff0, s_diff1, s_diff2
 
@@ -189,11 +210,7 @@ main_menu:
         dec a
         jr z,.sky
         jp game_exit
-.sky:   ld a,(sky_on)
-        xor 1
-        ld (sky_on),a
-        ld a,8
-        jr .again
+.sky:   jp set_menu
 .keys:  call keys_menu
         call scr_close
         jp xj_title_screen
@@ -252,7 +269,34 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, MS_SKY, s_mexit
+mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, y_mset, s_mexit
+
+; SETTINGS: aiming aid, chart contacts, sky graphics (on/off), back
+set_menu:
+        xor a
+.again: ld hl,st_def
+        ld de,y_mset
+        call menu_run
+        cp 3
+        jr nc,.back             ; BACK or ESC
+        push af
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,st_vars
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,(de)
+        xor 1
+        ld (de),a
+        pop af
+        jr .again
+.back:  ld a,8
+        jp main_menu.again
+st_def:     db 4 : dw MS_AIM, MS_MAP, MS_SKY, s_mback
+st_vars:    dw aid_aim, aid_map, sky_on
 
 mode_menu:
         xor a

@@ -250,6 +250,9 @@ hof_name:   db 11,"THEDEEP.HOF"
 ctrl_mode:  db 1
 music_on:   db 1
 sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
+aid_aim:    db 1            ; SETTINGS: aiming aid (aim.asm) - not in reality
+aid_map:    db 1            ; SETTINGS: chart contacts + who detected us
+rad_plot:   ds MAX_SHIPS    ; radar fix per ship slot: game minute + 1 (0 = none)
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ

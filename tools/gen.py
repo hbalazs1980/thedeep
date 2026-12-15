@@ -362,8 +362,6 @@ STRINGS = [
  ('s_re', 'K', 'E'),
  ('s_mtomain', 'VISSZA A FŐMENÜBE', 'BACK TO MAIN MENU'),
  ('s_mus0', 'ZENE: KI', 'MUSIC: OFF'),
- ('s_sky0', 'ÉGBOLT RAJZA: KI', 'SKY GRAPHICS: OFF'),
- ('s_sky1', 'ÉGBOLT RAJZA: BE', 'SKY GRAPHICS: ON'),
  ('s_mmode', 'JÁTÉKMÓD', 'GAME MODE'),
  ('s_mtut', 'KIKÉPZÉS', 'TRAINING'),
  ('s_mfree', 'SZABAD ŐRJÁRAT', 'FREE PATROL'),
@@ -568,7 +566,7 @@ STRINGS = [
  ('t_27', '@P @Q: FORGASD, @S: NAGYÍTÁS X4', '@P @Q: TURN IT, @S: ZOOM X4'),
  ('u_27', 'KERESD A HAJÓKAT A LÁTÓHATÁRON.', 'SEARCH THE HORIZON FOR SHIPS.'),
  ('t_28', 'HAJÓ JÖN! CÉLOZZ ELÉ, @K: TORPEDÓ', 'A SHIP! AIM AHEAD OF IT, @K: TORPEDO'),
- ('u_28', 'A TORPEDÓ A PERISZKÓP FELÉ MEGY.', 'TORPEDOES RUN WHERE YOU LOOK.'),
+ ('u_28', 'CÉLZÁSI SEGÉD: A VONALAT A ▼ ALÁ!', 'AIMING AID: PUT THE LINE UNDER ▼'),
  ('t_29', 'TALÁLAT? VÁRJ, AMÍG ELSÜLLYED!', 'A HIT? WAIT UNTIL IT SINKS!'),
  ('u_29', 'HA ELMENT MELLETTE, LŐJ ÚJRA (@K)!', 'IF IT MISSED, FIRE AGAIN (@K)!'),
  ('t_30', '@X: GYORSÍTS! IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
@@ -583,6 +581,13 @@ STRINGS = [
  ('y_ron', 'RADAR BE: AZ ELLENSÉG IS BEMÉRHETI!', 'RADAR ON: THE ENEMY MAY DETECT IT!'),
  ('y_roff', 'RADAR KI', 'RADAR OFF'),
  ('y_rm', ' M', ' M'),
+ ('y_sky0', 'ÉGBOLT RAJZA: KI', 'SKY GRAPHICS: OFF'),
+ ('y_sky1', 'ÉGBOLT RAJZA: BE', 'SKY GRAPHICS: ON'),
+ ('y_aim0', 'CÉLZÁSI SEGÉD: KI', 'AIMING AID: OFF'),
+ ('y_aim1', 'CÉLZÁSI SEGÉD: BE', 'AIMING AID: ON'),
+ ('y_map0', 'TÉRKÉPJELÖLÉSEK: KI', 'CHART CONTACTS: OFF'),
+ ('y_map1', 'TÉRKÉPJELÖLÉSEK: BE', 'CHART CONTACTS: ON'),
+ ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
  ('y_les1', 'TÁJÉKOZÓDÁS: NÉZETEK, TÉRKÉP, RADAR', 'NAVIGATION: VIEWS, CHART, RADAR'),
  ('y_les2', 'MERÜLÉS ÉS MÉLYSÉGMÉRŐ', 'DIVING, ECHO SOUNDER'),
@@ -713,10 +718,16 @@ KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              'M', 'DEL', ',', '/', '.', 'RSHFT', 'SPACE', 'INS',
              'I', '', 'O', '@', 'P', '', '', '']
 assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 32
-kl = ['key_names:']
+# packed: key_noff[code] = offset of the name in key_nstr (0 = empty name)
+_ks, _ko = [0], []
 for n in KEY_NAMES:
     assert len(n) <= 5
-    kl.append('    db ' + ','.join(str(x) for x in enc(n) + [0] * (6 - len(n))))
+    if n:
+        _ko.append(len(_ks)); _ks += enc(n) + [0]
+    else:
+        _ko.append(0)
+assert len(_ks) <= 256
+kl = ['key_noff:'] + dbrow(_ko) + ['key_nstr:'] + dbrow(_ks)
 for li, tag in ((0, 'hu'), (1, 'en')):
     kl.append('ka_%s:' % tag)
     for a in KEY_ACTS:

@@ -625,6 +625,7 @@ code3:
         INCLUDE "train.asm"
         INCLUDE "radio.asm"
         INCLUDE "radar.asm"
+        INCLUDE "aim.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:

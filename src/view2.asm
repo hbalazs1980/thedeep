@@ -82,6 +82,8 @@ set_shape:
 
 ; drawn over the periscope / bridge picture
 view_overlay:
+        ld hl,aim_draw          ; code3 aim.asm: aiming aid mark
+        call yc_hl
         ld a,(cur_shape)
         cp VS_RECT
         jr z,bridge_front
@@ -1015,11 +1017,39 @@ map_redraw:
         ld a,TF_ALLY
         call ty_flag            ; friendly units: positions known by radio
         jr nz,.sk
-        ld l,(ix+SH_DIST)
+        ld a,(aid_map)
+        or a
+        jr nz,.am
+        ld a,(ix+SH_SEEN)       ; realistic: only what is seen or heard now
+        or a
+        jp z,.sn
+.am:    ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,9000
         or a
         sbc hl,de
+        jr c,.sk
+        ld a,(aid_map)          ; farther: a radar fix of the last 3 minutes
+        or a
+        jp z,.sn
+        pop bc
+        push bc
+        ld a,MAX_SHIPS
+        sub b
+        ld e,a
+        ld d,0
+        ld hl,rad_plot
+        add hl,de
+        ld a,(hl)
+        or a
+        jp z,.sn
+        ld b,a
+        ld a,(clk_min)
+        inc a
+        sub b
+        jr nc,.rp
+        add a,60
+.rp:    cp 3
         jp nc,.sn
 .sk:    ld l,(ix+3)
         ld h,(ix+4)
@@ -1060,7 +1090,19 @@ map_redraw:
         ld a,3
         call mk_box
         jp .sn
-.nh2:   call is_target
+.nh2:   ld a,(aid_map)          ; it has detected us: red ring 9 x 9
+        or a
+        jr z,.nhu
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        jr nz,.nhu
+        ld bc,0x0404
+        ld a,3
+        call mk_box
+        ld bc,0x0303
+        xor a
+        call mk_box
+.nhu:   call is_target
         jr z,.nt
         ; mission target: white frame around the red mark
         ld a,TF_ESCORT

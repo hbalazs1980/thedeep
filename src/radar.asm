@@ -232,7 +232,23 @@ rad_render:
         ld l,0
         ld e,(ix+SH_DIST)
         ld d,(ix+SH_DIST+1)
+        xor a
+        ld (rad_got),a
         call rad_tgt
+        ld a,(rad_got)
+        or a
+        jr z,.sn
+        pop bc                  ; radar fix for the chart: minute + 1
+        push bc
+        ld a,MAX_SHIPS
+        sub b
+        ld e,a
+        ld d,0
+        ld hl,rad_plot
+        add hl,de
+        ld a,(clk_min)
+        inc a
+        ld (hl),a
 .sn:    pop bc
         ld de,SH_SIZE
         add ix,de
@@ -288,6 +304,8 @@ rad_tgt:
         or a
         sbc hl,de
         ret c
+        ld a,1
+        ld (rad_got),a
         push de
         add hl,hl
         ld e,h                  ; (limit - d) / 128
@@ -399,3 +417,4 @@ rad_bh:     db 0            ; height of the strongest ship/plane echo
 rad_best:   dw 0            ; its range
 rad_hit:    db 0            ; something echoed this frame (training)
 rad_sec:    db 0
+rad_got:    db 0

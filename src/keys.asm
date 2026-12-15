@@ -160,14 +160,12 @@ keys_define:
 
 ; A = key code -> DE = its name (empty: not bindable)
 key_name:
-        ld l,a
-        ld h,0
-        add hl,hl
-        ld e,l
-        ld d,h
-        add hl,hl
-        add hl,de               ; *6
-        ld de,key_names
+        ld e,a
+        ld d,0
+        ld hl,key_noff
+        add hl,de
+        ld e,(hl)
+        ld hl,key_nstr
         add hl,de
         ex de,hl
         ret
