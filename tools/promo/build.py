@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(SH, exist_ok=True)
 def prepare_shots():
     from PIL import Image
     img = os.path.join(ROOT, 'docs', 'img')
-    for n in ['v8_hu_dfire', 'v8_en_dfire', 'v8_hu_nflare', 'v8_en_nflare', 'v7_hu_peri', 'v7_en_peri',
+    for n in ['v18_hu_attack', 'v18_en_attack', 'v8_hu_nflare', 'v8_en_nflare', 'v7_hu_peri', 'v7_en_peri',
               'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro']:
         Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, 86, 704, 590)).save(os.path.join(SH, n + '.png'))
     for n in ['hu_30', 'en_30']:
@@ -34,7 +34,7 @@ T = {
          'Málta, Szicília; felhők, nap, hold, csillagok', 'Akku, oxigén, ballaszt, sérülés: valós időben',
          'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Hadinapló, dicsőséglista, saját billentyűk'],
   burst=['30', 'KÜLDETÉS!'],
-  shots=[('v8_hu_dfire', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
+  shots=[('v18_hu_attack', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
   story_h='A KÜLDETÉS',
@@ -46,7 +46,7 @@ T = {
   ranks_h='RANGLÉTRA',
   ranks=['Tengerészkadét', 'Fregatthadnagy', 'Sorhajóhadnagy', 'Korvettkapitány', 'Fregattkapitány', 'Sorhajókapitány'],
   shots_h='KÉPEK A JÁTÉKBÓL',
-  shots2=[('v8_hu_dfire', 'A hídról: rombolók a láthatáron'), ('v7_hu_peri', 'Periszkóp, mögötte Szicília'), ('v5_hu_hydro', 'A hidrofon zöld képernyője')],
+  shots2=[('v18_hu_attack', 'A hídról: romboló támad'), ('v7_hu_peri', 'Periszkóp, mögötte Szicília'), ('v5_hu_hydro', 'A hidrofon zöld képernyője')],
   load_h='BETÖLTÉS',
   load=['Másold a <b>THEDEEP.COM</b> és a <b>THEDEEP.DAT</b> fájlt az SD kártya (vagy lemez) ugyanazon könyvtárába.',
         'IS-BASIC-ben állj abba a könyvtárba, és írd be:', '<code>LOAD "THEDEEP.COM"</code>', 'majd nyomd meg az ENTER-t.',
@@ -81,7 +81,7 @@ T = {
          'Malta, Sicily; clouds, sun, moon and stars', 'Battery, oxygen, ballast, damage: in real time',
          'Minefields, fog, gales, hospital ship, commandos', 'Patrol log, hall of fame, your own keys'],
   burst=['30', 'MISSIONS!'],
-  shots=[('v8_en_dfire', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
+  shots=[('v18_en_attack', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
   band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
   story_h='THE MISSION',
@@ -93,7 +93,7 @@ T = {
   ranks_h='RANKS',
   ranks=['Midshipman', 'Sub-Lieutenant', 'Lieutenant', 'Lieutenant-Commander', 'Commander', 'Captain'],
   shots_h='SCREENS FROM THE GAME',
-  shots2=[('v8_en_dfire', 'From the bridge: destroyers ahead'), ('v7_en_peri', 'Periscope, Sicily behind'), ('v5_en_hydro', 'The green hydrophone screen')],
+  shots2=[('v18_en_attack', 'From the bridge: a destroyer attacks'), ('v7_en_peri', 'Periscope, Sicily behind'), ('v5_en_hydro', 'The green hydrophone screen')],
   load_h='LOADING',
   load=['Copy <b>THEDEEP.COM</b> and <b>THEDEEP.DAT</b> into the same directory of your SD card (or disk).',
         'In IS-BASIC, change to that directory and type:', '<code>LOAD "THEDEEP.COM"</code>', 'then press ENTER.',
