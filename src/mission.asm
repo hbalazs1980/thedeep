@@ -452,7 +452,7 @@ mission_end:
         call debrief_page
         ld a,(game_mode)
         cp GM_CAREER
-        jp nz,.menu
+        jr nz,.menu
         call career_award       ; + service record page
         call career_save
         call hof_update

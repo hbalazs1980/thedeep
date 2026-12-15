@@ -475,8 +475,9 @@ for i, (rec, hu, en) in enumerate(M):
     assert len(rec) == 15
     assert len(hu) <= 10 and len(en) <= 10, ('briefing too long', hu[0])
     rec = list(rec)
-    if rec[7]:          # time limit: x1.5 since the area is 64 km (2026-12)
-        rec[7] = min(255, (rec[7] * 3 + 1) // 2)
+    if rec[7]:          # time limit: x1.5 since the area is 64 km (2026-12); breakthrough
+        # (RUN) missions x2, because their route to Grand Harbour is twice as long
+        rec[7] = min(255, rec[7] * 2 if rec[0] == 4 else (rec[7] * 3 + 1) // 2)
     recs += rec + [0]
 recs += list(TUT_REC) + [0]
 wbin('missions.bin', recs)

@@ -321,7 +321,7 @@ mode_menu:
         or a
         jp z,train_menu
         ld (game_mode),a
-        jp mission_start
+        jr mission_start
 
 md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mtomain
 
@@ -347,7 +347,7 @@ career_menu:
         jr .again
 .go:    ld a,GM_CAREER
         ld (game_mode),a
-        jp mission_start
+        jr mission_start
 
 cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
 

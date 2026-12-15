@@ -48,7 +48,7 @@ dat_load:
         ld de,dat_buf+5
         call .rd
         pop bc                  ; BC = count*5
-        jp nz,.errc
+        jr nz,.errc
         ; entry address
         ld a,(dl_id)
         ld l,a
@@ -87,7 +87,7 @@ dat_load:
         jr z,.skd
         ld de,dat_buf
         call .rd
-        jp nz,.errc
+        jr nz,.errc
         jr .sk
 .skd:   ld hl,(dl_len)
         ld (dl_rem),hl
@@ -99,7 +99,7 @@ dat_load:
         ld de,dat_buf
         call .rd
         pop bc
-        jp nz,.errc
+        jr nz,.errc
         ld a,(dl_seg)
         or a
         jr z,.nos

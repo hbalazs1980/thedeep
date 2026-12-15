@@ -83,34 +83,34 @@ tc_rud:     ld a,(rudder)
             ret
 tc_tel:     ld a,(telegraph)    ; 0 back, 1 stop, 2 slow, 3 half, 4 full
             cp 4
-            jp nc,tc_yes
-            jp tc_no
+            jr nc,tc_yes
+            jr tc_no
 tc_slow:    ld a,(telegraph)
             cp 2
-            jp nc,tc_yes
-            jp tc_no
+            jr nc,tc_yes
+            jr tc_no
 tc_stop:    ld a,(telegraph)
             cp 1
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_back:    ld a,(telegraph)
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_warp:    ld a,(time_scale)
             or a
             ret
 tc_warp0:   ld a,(time_scale)
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_echo:    ld a,(echo_on)
             or a
             ret
 tc_echo0:   ld a,(echo_on)
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_look:    ld hl,(peri_rel)
             ld a,h
             or l
@@ -118,15 +118,15 @@ tc_look:    ld hl,(peri_rel)
 tc_ahead:   ld hl,(peri_rel)
             ld a,h
             or l
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_bino:    ld a,(bino)
             or a
             ret
 tc_nobino:  ld a,(bino)
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_flag:    ld a,(tut_flag)     ; chart closed / outside view used
             or a
             ret
@@ -137,12 +137,12 @@ tc_scale:   ld a,(tut_val)
             ret
 tc_perid:   ld a,(peri_up)
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_elec:    ld a,(engine)       ; 0 electric
             or a
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_dive:    ld a,(sub_depth+1)
             cp 8
             jp nc,tc_yes

@@ -9,19 +9,20 @@ SUBV=10*0.5144   # m/s, 10 kn
 print("no type goal  nm ne sk lim  start      dir cspd wait | lat_avg lat_max  sub_t(min) conv_arr(min) passes  1pass_GRT goal_GRT ratio torps")
 for i,(r,hu,en) in enumerate(g['M']):
     t,goal,fl,nm,ne,sk,hr,lim,sx,sy,hd,cw,cd,cs,tp=r[:15]
-    x,y=sx*128,sy*128
+    x,y=sx*256,sy*256
+    lim=(lim*2 if t==4 else (lim*3+1)//2) if lim else lim   # as at emit (64 km area)
     # lateral = coordinate across the path, along = coordinate on path
     if cd in (0,1): lat,al=y,x
     else: lat,al=x,y
-    # convoy lateral uniform 8000..24320
-    lats=[8000+k*64 for k in range(256)]
+    # convoy lateral uniform 16000..48640 (64 km area)
+    lats=[16000+k*128 for k in range(256)]
     lat_avg=sum(abs(lat-l) for l in lats)/256; lat_max=max(abs(lat-l) for l in lats)
-    start=1200 if cd in (0,2) else 31300
+    start=2400 if cd in (0,2) else 62600
     v=cs*0.5144*132/256*1.944  # conv_spd*132/256 m/s ~ kn*0.5144
     v=cs*132/256
     arr=cw*60+abs(al-start)/v
     subt=lat_avg/SUBV
-    cross=30100/v
+    cross=60200/v
     passes=(lim*3600-cw*60)/(cross+900)
     avg=0.31*85.5+0.69*49.5
     one=nm*avg*100
@@ -30,16 +31,16 @@ for i,(r,hu,en) in enumerate(g['M']):
 
 def frac(r, vs_kn, R=3000):
     t,goal,fl,nm,ne,sk,hr,lim,sx,sy,hd,cw,cd,cs,tp=r[:15]
-    P=(sx*128,sy*128); vs=vs_kn*0.5144; vc=cs*132/256
+    P=(sx*256,sy*256); vs=vs_kn*0.5144; vc=cs*132/256
     ok=0; N=64
     for k in range(N):
-        L=8000+k*255
-        if cd==0: C=(1200,L);u=(1,0)
-        elif cd==1: C=(31300,L);u=(-1,0)
-        elif cd==2: C=(L,1200);u=(0,1)
-        else: C=(L,31300);u=(0,-1)
+        L=16000+k*510
+        if cd==0: C=(2400,L);u=(1,0)
+        elif cd==1: C=(62600,L);u=(-1,0)
+        elif cd==2: C=(L,2400);u=(0,1)
+        else: C=(L,62600);u=(0,-1)
         good=False
-        for st in range(0,int(30100/vc),30):
+        for st in range(0,int(60200/vc),30):
             T=cw*60+st
             X=(C[0]+u[0]*vc*st, C[1]+u[1]*vc*st)
             d=max(0,math.hypot(X[0]-P[0],X[1]-P[1])-R)
