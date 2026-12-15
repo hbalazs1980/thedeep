@@ -536,7 +536,7 @@ for lab, hu, en in STRINGS:
     blk_en += e_en + [0] * (n - len(e_en))
 w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
   ['m_nodat: db ' + ','.join(str(x) for x in enc('THEDEEP.DAT HIBA / MISSING') + [0]),
-   'm_nomem: db ' + ','.join(str(x) for x in enc('1 MB RAM KELL / 1 MB RAM NEEDED') + [0])])
+   'm_nomem: db ' + ','.join(str(x) for x in enc('128 KB RAM KELL / 128 KB RAM NEEDED') + [0])])
 wbin('str_hu.bin', blk_hu)
 wbin('str_en.bin', blk_en)
 

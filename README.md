@@ -6,7 +6,7 @@ A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos 
 
 ## Rendszerkövetelmény
 
-* **Enterprise 128, legalább 1 MB RAM-mal** (bővített gép). Kevesebb memóriánál a játék kiírja: „1 MB RAM KELL”.
+* **Enterprise 128 (128 KB RAM)**, bővítés nem kell (bővített gépen is fut). Induláskor a játék ellenőrzi, hogy megkapja-e a három videoszegmenst és két szabad szegmenst; ha nem, kiírja: „128 KB RAM KELL”.
 * EXOS 2.x, IS-BASIC, és egy háttértár, ahonnan a két fájl betölthető (SD kártya / SDEXT, lemez).
 
 ## Mit kell kimásolni az SD kártyára
@@ -114,7 +114,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Dupla pufferelés két LPT-vel:** két képpuffer váltja egymást, mindegyikhez saját LPT tartozik. A csere egyetlen portírás (83h) a képváltási megszakításban, ezért nincs villogás, és gyorsabb, mint az első változatban.
 * **Előre megrajzolt műszerfal:** a számlapok, szegecsek, csövek és a térképasztal tömörítve (RLE) van a programban. A mutatók és jelek alól a háttér egy tiszta másolatból kerül vissza.
 * **Dave:** sztereó hangok (a pingek és robbanások a forrásuk irányából szólnak), zajcsatornás dízel-, illetve villanymotor-hang, burkológörbés effektek (merülési sziréna, torpedóindítás, robbanások, hajótest-recsegés).
-* **1 MB és EXOS:** a program két további része két külön RAM-szegmensben van, és felváltva kerül a 2. lapra (küldetés alatti kód, illetve menük és küldetésképernyők), a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
+* **128 KB és EXOS:** a program két további része két külön RAM-szegmensben van, és felváltva kerül a 2. lapra (küldetés alatti kód, illetve menük és küldetésképernyők), a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
 * Saját, ékezetes 8×8-as betűkészlet; a hajók méretezhető, tükrözhető vektoros (sávos) sziluettjei látószög szerint rövidülnek.
 
 ## Fordítás mai Linuxon (pl. Manjaro)
@@ -172,4 +172,4 @@ A `CLAUDE.md` minden fejlesztői tudnivalót tartalmaz (fordítás, memóriatér
 
 * A szárazföld 512 m-es cellákból áll, a partvonal ezért lépcsős. Sekély vizet (mélységet a part mellett) a játék nem számol: a tengerfenék mindenhol 250 m.
 * Az időgyorsítás flottás küldetésben kb. 30%-kal lassabb (több hajót számol a gép).
-* Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.
+* Valódi gépen még nincs kipróbálva, csak ep128emu-ban (EXOS 2.4, 128 KB és 1 MB). A fájlműveleteket a FILE: eszközzel teszteltem.

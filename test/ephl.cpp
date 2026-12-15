@@ -1,3 +1,4 @@
+#include <cstdlib>
 // Headless Enterprise 128 runner on top of ep128emu libs.
 // usage: ephl romdir workdir script [outprefix]
 #include "ep128emu.hpp"
@@ -79,7 +80,7 @@ int main(int argc, char **argv) {
   Disp disp; Audio audio;
   audio.setParameters(0, 44100.0f);
   Ep128::Ep128VM vm(disp, audio);
-  vm.resetMemoryConfiguration(1024);
+  { const char *er = std::getenv("EP_RAM"); vm.resetMemoryConfiguration(er ? std::atoi(er) : 1024); }
   std::string exos = romdir + "/exos24uk.rom";
   for (int i=0;i<4;i++) vm.loadROMSegment(i, exos.c_str(), i*16384);
   std::string basic = romdir + "/basic21.rom"; vm.loadROMSegment(4, basic.c_str(), 0);

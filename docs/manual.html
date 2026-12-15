@@ -67,7 +67,7 @@ tengeralattjáró-kabinra emlékeztetnek: mutatós órák, üvegcsöves szintjel
 A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli valós adatokat követi.</p>
 
 <h2>2. Indítás és rendszerkövetelmény</h2>
-<p><b>Rendszerkövetelmény: Enterprise legalább 1 MB RAM-mal</b> (bővített gép), EXOS 2.x és IS-BASIC. Kevesebb memóriánál a játék ezt írja ki: „1 MB RAM KELL”.</p>
+<p><b>Rendszerkövetelmény: Enterprise 128 (128 KB RAM)</b>, bővítés nem kell, de bővített gépen (pl. 1 MB) is fut. EXOS 2.x és IS-BASIC kell. A játék induláskor ellenőrzi, hogy megkapja-e a szükséges memóriát: a három videoszegmenst és két szabad 16 KB-os szegmenst a program két váltakozó részének. Ha nem, ezt írja ki: „128 KB RAM KELL”.</p>
 <p>A játék két fájlból áll. Mindkettőt ugyanabba a könyvtárba kell másolni (SD kártya, lemez):</p>
 <table><tr><th style="width:26%%">Fájl</th><th>Mi ez</th></tr>
 <tr><td><b>THEDEEP.COM</b></td><td>A program (EXOS 5-ös típusú, gépi kódú).</td></tr>
@@ -691,7 +691,7 @@ a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
 
 <h2>19. Technikai megjegyzések</h2>
 <ul>
-<li>A játék 1 MB-os gépet használ: a program második fele egy külön RAM-szegmensben fut, a képek, szövegek és zenék a THEDEEP.DAT-ból töltődnek be.</li>
+<li>A játéknak 128 KB elég: a program két további része két külön RAM-szegmensben van, és felváltva kerül a 2. lapra, a képek, szövegek és zenék a THEDEEP.DAT-ból töltődnek be.</li>
 <li>A periszkópkép 32 sávban, sávonként külön palettával készül, így 4 színnel is folytonos égbolt- és tengerszínátmenet látszik.</li>
 <li>A teljes képernyős lapok (eligazítás, zubbony, elsüllyedt hajó) 16 színű sávokból állnak, sávonként saját palettával.</li>
 <li>A kémlelőnyílás lekerekített szélét és a binokulár körvonalát a Nick videochip rajzolja soronként változó margókkal.</li>

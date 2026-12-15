@@ -47,6 +47,8 @@ start:
         ld bc,3
         ldir
         call alloc_segments
+        ; real requirement: 2 free segments for the page-2 overlays besides the
+        ; program and the video RAM (an unexpanded 128 KB Enterprise has them)
         ld a,(seg_y)
         or a
         jr nz,.memok
@@ -444,7 +446,7 @@ prog_end:
         SAVEBIN "../build/thedeep.com",0x00F0,prog_end-0x00F0
 
 ; =====================================================================
-;  page 2 extension (1 MB machines): loaded from THEDEEP.DAT into seg_x
+;  page 2 extension: loaded from THEDEEP.DAT into seg_x
 ; =====================================================================
         ORG 0x8000
 code2:

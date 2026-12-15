@@ -35,7 +35,7 @@ T = {
          'Aknazárak, köd, vihar, kommandós és mentőakciók', 'Járőrnapló és dicsőséglista'],
   burst=['30', 'KÜLDETÉS!'],
   shots=[('v8_hu_dfire', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
-  band='ENTERPRISE 128 · 1 MB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
+  band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
   story_h='A KÜLDETÉS',
   story=['1940 ősze. Málta, a „elsüllyeszthetetlen repülőgép-anyahajó” ostrom alatt áll. Szicília és Líbia között '
@@ -52,7 +52,7 @@ T = {
         'IS-BASIC-ben állj abba a könyvtárba, és írd be:', '<code>LOAD "THEDEEP.COM"</code>', 'majd nyomd meg az ENTER-t.',
         'A játék a mentéseit (THEDEEP.SAV, .CAR, .LOG, .HOF) ugyanide írja, ezért a kártya legyen írható.'],
   req_h='RENDSZERKÖVETELMÉNY',
-  req='Enterprise 128, legalább <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick nem kötelező.',
+  req='Enterprise 128, <b>128 KB RAM</b> (bővítés nem kell), EXOS 2.x, IS-BASIC. Joystick nem kötelező.',
   keys_h='IRÁNYÍTÁS',
   keys=[('Q / A', 'géptávíró előre / hátra'), ('← →', 'kormány'), ('W / S', 'ballaszt el / ki'), ('↑ ↓', 'mélységi kormány'),
         ('E', 'dízel / villanymotor'), ('C', 'kompresszor'), ('P', 'periszkóp fel / le'), ('Z / X', 'periszkóp forgatása'),
@@ -82,7 +82,7 @@ T = {
          'Minefields, fog, gales, commando and rescue missions', 'Patrol log and hall of fame'],
   burst=['30', 'MISSIONS!'],
   shots=[('v8_en_dfire', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
-  band='ENTERPRISE 128 · 1 MB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
+  band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
   story_h='THE MISSION',
   story=['Autumn 1940. Malta, the “unsinkable aircraft carrier”, is under siege. Every day Axis convoys run between Sicily '
@@ -99,7 +99,7 @@ T = {
         'In IS-BASIC, change to that directory and type:', '<code>LOAD "THEDEEP.COM"</code>', 'then press ENTER.',
         'The game writes its saves (THEDEEP.SAV, .CAR, .LOG, .HOF) there too, so the card must be writable.'],
   req_h='REQUIREMENTS',
-  req='Enterprise 128 with at least <b>1 MB RAM</b>, EXOS 2.x, IS-BASIC. Joystick optional.',
+  req='Enterprise 128 with <b>128 KB RAM</b> (no expansion needed), EXOS 2.x, IS-BASIC. Joystick optional.',
   keys_h='CONTROLS',
   keys=[('Q / A', 'telegraph ahead / back'), ('← →', 'rudder'), ('W / S', 'flood / blow ballast'), ('↑ ↓', 'dive planes'),
         ('E', 'diesel / electric'), ('C', 'compressor'), ('P', 'periscope up / down'), ('Z / X', 'turn periscope'),
@@ -274,7 +274,7 @@ def jc_outside(t, p):
  <div class="abs" style="left:0;top:0;width:3.2mm;height:{JH}mm">{stripes(6,100,True)}</div>
  <div class="abs" style="left:{FLAP/2+1.4}mm;top:{JH/2}mm;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;text-align:center">
   <div style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:5.4mm;color:#9fdcff;letter-spacing:.4mm">THE DEEP</div>
-  <div class="pix" style="font-size:2.4mm;color:#ffd65a;letter-spacing:.2mm">ENTERPRISE 128 · 1 MB · {t['lang2']}</div>
+  <div class="pix" style="font-size:2.4mm;color:#ffd65a;letter-spacing:.2mm">ENTERPRISE 128 · {t['lang2']}</div>
   <div style="font-size:1.9mm;color:#aaa;margin-top:.4mm">{t['copy']}</div></div></div>''')
     x += FLAP
     # spine
@@ -298,7 +298,7 @@ def jc_outside(t, p):
  <div class="abs" style="right:2mm;top:47mm">{burst(t['burst'], 14)}</div>
  <div class="abs" style="left:0;bottom:0;width:{FRONT}mm;height:6.4mm;background:#07061c"></div>
  <div class="abs" style="left:0;bottom:6.4mm;width:{FRONT}mm;height:1.6mm;transform:scaleY(-1)">{stripes(100,6)}</div>
- <div class="abs pix" style="left:0;width:{FRONT}mm;bottom:1.5mm;text-align:center;font-size:2.7mm;color:#9fdcff;letter-spacing:.2mm">1 MB RAM · {t['lang2']}</div></div>''')
+ <div class="abs pix" style="left:0;width:{FRONT}mm;bottom:1.5mm;text-align:center;font-size:2.7mm;color:#9fdcff;letter-spacing:.2mm">128 KB RAM · {t['lang2']}</div></div>''')
     x += FRONT
     # P4: story + ranks
     ranks = ''.join(f'<div style="display:flex;align-items:center;gap:1.4mm;margin:.55mm 0"><span style="display:inline-block;width:{6+i*1.6}mm;height:1.3mm;background:{PAL[min(5,i)]}"></span><span>{r}</span></div>' for i, r in enumerate(t['ranks']))

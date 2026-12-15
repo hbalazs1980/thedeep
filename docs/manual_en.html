@@ -64,7 +64,7 @@ and on the hydrophone, and attack with torpedoes or, on the surface, with the de
 dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, speeds and depth limits of your boat and of the enemy follow the real figures of the period.</p>
 
 <h2>2. Starting and requirements</h2>
-<p><b>Requirement: an Enterprise with at least 1 MB of RAM</b> (expanded machine), EXOS 2.x and IS-BASIC. With less memory the game says “1 MB RAM NEEDED”.</p>
+<p><b>Requirement: an Enterprise 128 (128 KB RAM)</b>; no expansion is needed, but it also runs on expanded machines (e.g. 1 MB). EXOS 2.x and IS-BASIC are needed. At start the game checks that it gets the memory it needs: the three video segments and two free 16 KB segments for the two alternating parts of the program. If not, it says “128 KB RAM NEEDED”.</p>
 <p>The game consists of two files. Copy both into the same directory (SD card, disk):</p>
 <table><tr><th style="width:26%%">File</th><th>What it is</th></tr>
 <tr><td><b>THEDEEP.COM</b></td><td>The program (EXOS type 5 machine code).</td></tr>
@@ -686,7 +686,7 @@ on the surface you make only three quarters speed.</td></tr>
 
 <h2>19. Technical notes</h2>
 <ul>
-<li>The game uses a 1 MB machine: the second half of the program runs in a separate RAM segment, and pictures, texts and music are loaded from THEDEEP.DAT.</li>
+<li>128 KB is enough: two further parts of the program live in two separate RAM segments and take turns in page 2, and pictures, texts and music are loaded from THEDEEP.DAT.</li>
 <li>The periscope view is made of 32 bands, each with its own palette, so a smooth sky and sea gradient appears even with 4 colours.</li>
 <li>The full-screen pages (briefing, jacket, sunken boat) are built from 16-colour bands, each with its own palette.</li>
 <li>The rounded edge of the eyepiece and the binocular outline are drawn by the Nick video chip with margins that change line by line.</li>

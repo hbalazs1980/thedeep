@@ -10,7 +10,7 @@ Read this first. With this file and the git bundle you can build, test and exten
   There is a 30-mission career with ranks and medals, plus allied submarines and Force K in fleet missions.
 - The game is fully bilingual (Hungarian and English): a menu option chooses the language at runtime.
   Every user-visible string exists in both languages.
-- The owner (Balázs) plays it on a **real EP128 with 1 MB RAM from an SD card** (SD/IDE EXOS). 1 MB is the minimum requirement.
+- The owner (Balázs) plays it on a **real EP128 with 1 MB RAM from an SD card** (SD/IDE EXOS). The real minimum is **128 KB** (unexpanded EP128): page 0/1, `seg_x`, `seg_y` and the video segments FC–FE. `start` (main.asm) checks `seg_y != 0` (`seg_got` does not reach 3 even on 1 MB, do not test it), else it shows `m_nomem` (128 KB RAM NEEDED). Tested in ep128emu at 128 KB (`EP_RAM=128` env var of the runner) and 1 MB. Keep it that way: a new segment would raise the requirement.
 - Talk to the owner in **Hungarian**. Code comments and this file are English.
 - The game, art and names are original. Do not copy assets from existing games.
 
