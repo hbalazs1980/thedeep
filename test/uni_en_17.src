@@ -18,6 +18,10 @@ down 39
 wait 14
 up 39
 wait 40
+down 39
+wait 14
+up 39
+wait 40
 down 46
 wait 14
 up 46
@@ -39,6 +43,10 @@ down 3B
 wait 14
 up 3B
 wait 40
+down 3B
+wait 14
+up 3B
+wait 40
 wait 30
 down 46
 wait 14
@@ -64,7 +72,11 @@ down 46
 wait 14
 up 46
 wait 14
-wait 1000
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
 down 46
 wait 14
 up 46

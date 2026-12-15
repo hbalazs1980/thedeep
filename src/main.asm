@@ -470,6 +470,8 @@ code2_end:
 code3:
         INCLUDE "menu.asm"
         INCLUDE "mission.asm"
+        INCLUDE "log.asm"
+        INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
         ASSERT code3_end <= 0xC000

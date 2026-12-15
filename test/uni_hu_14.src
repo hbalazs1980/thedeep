@@ -26,7 +26,11 @@ down 46
 wait 14
 up 46
 wait 14
-wait 1000
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
 down 46
 wait 14
 up 46

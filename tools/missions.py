@@ -433,3 +433,15 @@ allt = [(hu, en) for _, hu, en in M] + EXTRA_TXT
 for i, (hu, en) in enumerate(allt):
     wbin('br_hu_%02d.bin' % i, textblock(hu))
     wbin('br_en_%02d.bin' % i, textblock(en))
+
+# dates for the patrol log (src/gen/mdates.inc, code3)
+def _mdates():
+    out = []
+    for lab, k in (('md_hu', 1), ('md_en', 2)):
+        out.append(lab + ':')
+        for m in M:
+            d = m[k][1].split(',')[0]
+            assert len(d) <= 16, d
+            out.append('        db ' + ','.join(str(c) for c in enc(d)) + ',0')
+    w('mdates.inc', out)
+_mdates()

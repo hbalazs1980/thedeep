@@ -214,6 +214,13 @@ rs_sink:    db 0
 rs_maxy:    db 0
 scl_tab:    ds 130
 
+; career log and hall of fame (not in the game save; files THEDEEP.LOG / .HOF)
+car_cap:    ds 10           ; commander's name
+car_id:     dw 0            ; career id (random)
+car_log:    ds 30*4         ; per mission: tons (x100 GRT), ships, tries
+hof:        ds 5*16
+log_name:   db 11,"THEDEEP.LOG"
+hof_name:   db 11,"THEDEEP.HOF"
 ctrl_mode:  db 1
 music_on:   db 1
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard

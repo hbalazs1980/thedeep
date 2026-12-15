@@ -151,6 +151,8 @@ main_menu:
         dec a
         jr z,.load
         dec a
+        jr z,.log
+        dec a
         jr z,.ctrl
         dec a
         jr z,.diff
@@ -163,7 +165,7 @@ main_menu:
         xor 1
         ld (music_on),a
         call music_title
-        ld a,5
+        ld a,6
         jr .again
 .again0:
         xor a
@@ -174,7 +176,7 @@ main_menu:
         jr c,.d
         xor a
 .d:     ld (difficulty),a
-        ld a,3
+        ld a,4
         jr .again
 .ctrl:  ld a,(ctrl_mode)
         inc a
@@ -182,12 +184,15 @@ main_menu:
         jr c,.c
         xor a
 .c:     ld (ctrl_mode),a
-        ld a,2
+        ld a,3
         jr .again
 .lang:  call lang_toggle
         call status_bar
-        ld a,4
+        ld a,5
         jr .again
+.log:   call log_view
+        call scr_close
+        jp xj_title_screen
 .load:  xor a
         ld (title_mode),a
         call xc_new_game
@@ -195,12 +200,15 @@ main_menu:
         ld a,(game_over)
         or a
         jp nz,xj_title_screen
+        ld a,(game_mode)
+        cp GM_CAREER
+        call z,log_load
         call music_game
         ld a,1
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 7 : dw s_mnew, s_mload, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mexit
+mm_def:     db 8 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mexit
 
 mode_menu:
         xor a

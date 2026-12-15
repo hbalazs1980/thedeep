@@ -428,6 +428,7 @@ mission_end:
         call panel_step
         pop bc
         djnz .w
+        call log_mission
         ld a,(mis_result)
         cp 3
         jp z,lost_page
@@ -441,6 +442,7 @@ mission_end:
         jp nz,.menu
         call career_award
         call career_save
+        call hof_update
         call uniform_page
         ld a,(mis_no)
         cp 30
@@ -738,6 +740,7 @@ pic_clear_text:
 ; ---------------------------------------------------------------------
 ; career
 career_new:
+        call log_new
         xor a
         ld (mis_no),a
         ld (car_rank),a
@@ -884,6 +887,7 @@ career_done:
         ld a,1
         call scr_ctext
         call scr_wait
+        call hof_show
         call scr_close
         jp xj_title_screen
 
