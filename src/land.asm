@@ -1749,6 +1749,9 @@ cld_count:
         ret
 
 sky_draw:
+        ld a,(title_mode)       ; no sun/clouds over the title lettering
+        or a
+        ret nz
         ld a,(sky_on)
         or a
         ret z
