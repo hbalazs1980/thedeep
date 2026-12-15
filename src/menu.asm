@@ -154,7 +154,18 @@ title_frame:
 
 ; ---------------------------------------------------------------------
 main_menu:
+        ld a,(tr_back)          ; after a lesson: straight back to KIKÉPZÉS
+        or a
+        jr z,.mm
         xor a
+        ld (tr_back),a
+        ld a,(tut_les)          ; the next lesson is highlighted
+        inc a
+        cp 5
+        jp c,train_menu.again
+        xor a
+        jp train_menu.again
+.mm:    xor a
 .again: ld hl,mm_def
         ld de,s_mmain
         call menu_run
@@ -255,6 +266,8 @@ mode_menu:
         jp z,main_menu
         cp 3
         jr z,career_menu
+        or a
+        jp z,train_menu
         ld (game_mode),a
         jp mission_start
 

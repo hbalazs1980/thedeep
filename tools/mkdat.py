@@ -5,7 +5,7 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc']
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc']
 extra = sorted(f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES)
 ENTRIES += extra
 def write_inc():
@@ -28,4 +28,5 @@ for d in datas:
 for d in datas:
     out += d
 open(os.path.join(ROOT, 'build', 'THEDEEP.DAT'), 'wb').write(out)
+assert 5 + 5 * len(ENTRIES) <= 640, 'DAT directory larger than dat_buf (src/dat.asm DAT_BUFSZ)'
 print('THEDEEP.DAT: %d entries, %d bytes' % (len(ENTRIES), len(out)))

@@ -363,7 +363,7 @@ STRINGS = [
  ('s_sky0', 'ÉGBOLT RAJZA: KI', 'SKY GRAPHICS: OFF'),
  ('s_sky1', 'ÉGBOLT RAJZA: BE', 'SKY GRAPHICS: ON'),
  ('s_mmode', 'JÁTÉKMÓD', 'GAME MODE'),
- ('s_mtut', 'GYAKORLÁS (TUTORIAL)', 'TRAINING (TUTORIAL)'),
+ ('s_mtut', 'KIKÉPZÉS', 'TRAINING'),
  ('s_mfree', 'SZABAD ŐRJÁRAT', 'FREE PATROL'),
  ('s_mrand', 'VÉLETLEN KÜLDETÉS', 'RANDOM MISSION'),
  ('s_mcar', 'KARRIER (30 KÜLDETÉS)', 'CAREER (30 MISSIONS)'),
@@ -512,43 +512,58 @@ STRINGS = [
  ('u_0', 'A KORM. MUTATJA A KORMÁNY ÁLLÁSÁT.', 'HELM ON THE PANEL SHOWS THE RUDDER.'),
  ('t_1', '@A: GÉPTÁVÍRÓ ELŐRE: TELJES GŐZ!', '@A: TELEGRAPH AHEAD: FULL SPEED!'),
  ('u_1', '@B: HÁTRA. LENT: ÁLLJ/LASSÚ/FÉL/TELJES', '@B: BACK. BELOW: STOP/SLOW/HALF/FULL'),
- ('t_2', '@P @Q: NÉZZ KÖRÜL A HÍDRÓL!', '@P @Q: LOOK AROUND FROM THE BRIDGE!'),
- ('u_2', 'FENT LÁTOD, MERRE NÉZEL (FOKBAN).', 'THE BEARING IS SHOWN AT THE TOP.'),
- ('t_3', '@R: NÉZZ ÚJRA ELŐRE!', '@R: LOOK AHEAD AGAIN!'),
- ('u_3', 'ELŐRE NÉZEL, HA FENT A HAJÓ IRÁNYA ÁLL.', 'AHEAD = THE BEARING IS YOUR COURSE.'),
- ('t_4', '@T: BINOKULÁR (CSAK A FELSZÍNEN)', '@T: BINOCULARS (ON THE SURFACE ONLY)'),
- ('u_4', 'A BINOKULÁRRAL NAGYÍTVA LÁTSZ.', 'BINOCULARS MAGNIFY THE VIEW.'),
- ('t_5', '@T: TEDD LE A BINOKULÁRT!', '@T: PUT THE BINOCULARS DOWN!'),
- ('u_5', '@T ÚJRA: VISSZA A SZABAD SZEMES NÉZETRE.', '@T AGAIN: BACK TO THE NAKED EYE.'),
- ('t_6', '@V: TELJES TÉRKÉP. NÉZD MEG!', '@V: FULL CHART. HAVE A LOOK!'),
- ('u_6', '@V VAGY ESC: VISSZA. @S: NAGYÍTÁS', '@V OR ESC: BACK. @S: ZOOM'),
- ('t_7', '@W: A KIS TÉRKÉP LÉPTÉKE', '@W: SCALE OF THE SMALL CHART'),
- ('u_7', 'A KIS TÉRKÉP JOBBRA LENT: 3/12 KM/TELJES', 'SMALL CHART, LOWER RIGHT: 3/12 KM/ALL'),
- ('t_8', '@U: KÜLSŐ NÉZET, @U ÚJRA: VISSZA', '@U: OUTSIDE VIEW, @U AGAIN: BACK'),
- ('u_8', 'KÍVÜLRŐL LÁTOD A HAJÓDAT.', 'YOU SEE YOUR BOAT FROM OUTSIDE.'),
- ('t_9', '@O: PERISZKÓP LE, MERÜLÉS ELŐTT!', '@O: LOWER THE PERISCOPE BEFORE DIVING!'),
- ('u_9', 'A PERI LÁMPA MUTATJA, HA FENT VAN.', 'THE PERI LAMP SHOWS WHEN IT IS UP.'),
- ('t_10', '@I: VILLANYMOTOR! DÍZEL CSAK FENT MEGY', '@I: ELECTRIC MOTOR! DIESEL: SURFACE ONLY'),
- ('u_10', 'A DÍZEL ÉS A VILL LÁMPA MUTATJA.', 'THE DIESEL AND ELEC LAMPS SHOW IT.'),
- ('t_11', '@G: ELÁRASZTÁS. MERÜLJ 10 M-RE!', '@G: FLOOD. DIVE TO 10 M!'),
- ('u_11', '@E @F: MÉLYSÉGI KORMÁNY, @H: KIFÚVÁS', '@E @F: DIVE PLANES, @H: BLOW'),
- ('t_12', '@O: PERISZKÓP FEL (14 M FÖLÖTT)', '@O: RAISE THE PERISCOPE (ABOVE 14 M)'),
- ('u_12', 'HA MÉLYEBBEN VAGY: @H VAGY @E, EMELKEDJ', 'IF DEEPER: @H OR @E TO RISE.'),
- ('t_13', '@P @Q: FORGASD, @S: NAGYÍTÁS X4', '@P @Q: TURN IT, @S: ZOOM X4'),
- ('u_13', 'KERESD A HAJÓKAT A LÁTÓHATÁRON.', 'SEARCH THE HORIZON FOR SHIPS.'),
- ('t_14', 'HAJÓ JÖN! CÉLOZZ ELÉ, @K: TORPEDÓ', 'A SHIP! AIM AHEAD OF IT, @K: TORPEDO'),
- ('u_14', 'A TORPEDÓ A PERISZKÓP IRÁNYÁBA MEGY.', 'TORPEDOES RUN WHERE THE PERISCOPE LOOKS.'),
- ('t_15', 'TALÁLAT? VÁRD MEG, AMÍG ELSÜLLYED!', 'A HIT? WAIT UNTIL IT SINKS!'),
- ('u_15', 'HA ELMENT MELLETTE, LŐJ ÚJRA (@K)!', 'IF IT MISSED, FIRE AGAIN (@K)!'),
- ('t_16', 'MERÜLJ 40 M ALÁ: HIDROFON NÉZET', 'DIVE BELOW 40 M: HYDROPHONE VIEW'),
- ('u_16', '@G: ELÁRASZT, @F: MÉLYSÉGI KORMÁNY LE', '@G: FLOOD, @F: DIVE PLANES DOWN'),
+ ('t_2', '@X: IDŐGYORSÍTÁS: X1/4/8/16/32', '@X: TIME WARP: X1/4/8/16/32'),
+ ('u_2', 'JOBBRA LENT AZ IDŐ ÉS A GYORSÍTÁS.', 'LOWER RIGHT: TIME AND THE WARP.'),
+ ('t_3', '@X: VISSZA X1-RE (NORMÁL IDŐ)!', '@X: BACK TO X1 (NORMAL TIME)!'),
+ ('u_3', 'VESZÉLYBEN MINDIG X1-EN JÁTSSZ.', 'IN DANGER ALWAYS PLAY AT X1.'),
+ ('t_4', '@P @Q: NÉZZ KÖRÜL A HÍDRÓL!', '@P @Q: LOOK AROUND FROM THE BRIDGE!'),
+ ('u_4', 'FENT LÁTOD, MERRE NÉZEL (FOKBAN).', 'THE BEARING IS SHOWN AT THE TOP.'),
+ ('t_5', '@R: NÉZZ ÚJRA ELŐRE!', '@R: LOOK AHEAD AGAIN!'),
+ ('u_5', 'ELŐRE NÉZEL, HA FENT A HAJÓ IRÁNYA ÁLL.', 'AHEAD = THE BEARING IS YOUR COURSE.'),
+ ('t_6', '@T: BINOKULÁR (CSAK A FELSZÍNEN)', '@T: BINOCULARS (ON THE SURFACE ONLY)'),
+ ('u_6', 'A BINOKULÁRRAL NAGYÍTVA LÁTSZ.', 'BINOCULARS MAGNIFY THE VIEW.'),
+ ('t_7', '@T: TEDD LE A BINOKULÁRT!', '@T: PUT THE BINOCULARS DOWN!'),
+ ('u_7', '@T ÚJRA: VISSZA A SZABAD SZEMES NÉZETRE.', '@T AGAIN: BACK TO THE NAKED EYE.'),
+ ('t_8', '@V: TELJES TÉRKÉP. NÉZD MEG!', '@V: FULL CHART. HAVE A LOOK!'),
+ ('u_8', '@V VAGY ESC: VISSZA. @S: NAGYÍTÁS', '@V OR ESC: BACK. @S: ZOOM'),
+ ('t_9', '@W: A KIS TÉRKÉP LÉPTÉKE', '@W: SCALE OF THE SMALL CHART'),
+ ('u_9', 'A KIS TÉRKÉP JOBBRA LENT: 3/12 KM/TELJES', 'SMALL CHART, LOWER RIGHT: 3/12 KM/ALL'),
+ ('t_10', '@U: KÜLSŐ NÉZET, @U ÚJRA: VISSZA', '@U: OUTSIDE VIEW, @U AGAIN: BACK'),
+ ('u_10', 'KÍVÜLRŐL LÁTOD A HAJÓDAT.', 'YOU SEE YOUR BOAT FROM OUTSIDE.'),
+ ('t_11', '@O: PERISZKÓP LE, MERÜLÉS ELŐTT!', '@O: LOWER THE PERISCOPE BEFORE DIVING!'),
+ ('u_11', 'A PERI LÁMPA MUTATJA, HA FENT VAN.', 'THE PERI LAMP SHOWS WHEN IT IS UP.'),
+ ('t_12', '@I: VILLANYMOTOR! DÍZEL CSAK FENT MEGY', '@I: ELECTRIC MOTOR! DIESEL: SURFACE ONLY'),
+ ('u_12', 'A DÍZEL ÉS A VILL LÁMPA MUTATJA.', 'THE DIESEL AND ELEC LAMPS SHOW IT.'),
+ ('t_13', '@G: ELÁRASZTÁS. MERÜLJ 10 M-RE!', '@G: FLOOD. DIVE TO 10 M!'),
+ ('u_13', '@E @F: MÉLYSÉGI KORMÁNY, @H: KIFÚVÁS', '@E @F: DIVE PLANES, @H: BLOW'),
+ ('t_14', '@_: MÉLYSÉGMÉRŐ, SPACE: KAPCSOLD BE!', '@_: ECHO SOUNDER, SPACE: SWITCH IT ON!'),
+ ('u_14', 'PAPÍRSZALAG: A FENÉK ÉS A MÉLYSÉGED.', 'PAPER TRACE: THE SEABED AND YOUR DEPTH.'),
+ ('t_15', 'MERÜLJ 40 M ALÁ: HIDROFON NÉZET', 'DIVE BELOW 40 M: HYDROPHONE VIEW'),
+ ('u_15', '@_: A SZALAGON LÁTOD, MILYEN MÉLY A VÍZ.', '@_: THE TRACE SHOWS HOW DEEP IT IS.'),
+ ('t_16', '@_, SPACE: KAPCSOLD KI A MÉLYSÉGMÉRŐT!', '@_, SPACE: SWITCH THE SOUNDER OFF!'),
+ ('u_16', 'BEKAPCSOLVA A KÍSÉRŐK MEGHALLJÁK!', 'WHILE ON, ESCORTS CAN HEAR IT!'),
  ('t_17', '@H: KIFÚVÁS. EMELKEDJ A FELSZÍNRE!', '@H: BLOW. SURFACE THE BOAT!'),
  ('u_17', 'A KIFÚVÁS SŰRÍTETT LEVEGŐT FOGYASZT.', 'BLOWING USES COMPRESSED AIR.'),
  ('t_18', '@I: DÍZEL. A FELSZÍNEN TÖLTI AZ AKKUT', '@I: DIESEL. CHARGES THE BATTERY'),
  ('u_18', '@J: KOMPRESSZOR, TÖLTI A LEVEGŐT.', '@J: COMPRESSOR, REFILLS THE AIR.'),
- ('t_19', '@X: IDŐGYORSÍTÁS. IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
- ('u_19', 'ÁLLJ MEG 900 M-EN BELÜL. @V: TÉRKÉP', 'STOP WITHIN 900 M OF IT. @V: CHART'),
- ('s_tutok', 'A GYAKORLÁS SIKERES', 'TRAINING COMPLETE'),
+ ('t_19', '@O: PERISZKÓP FEL (14 M FÖLÖTT)', '@O: RAISE THE PERISCOPE (ABOVE 14 M)'),
+ ('u_19', 'HA MÉLYEBBEN VAGY: @H VAGY @E, EMELKEDJ', 'IF DEEPER: @H OR @E TO RISE.'),
+ ('t_20', '@P @Q: FORGASD, @S: NAGYÍTÁS X4', '@P @Q: TURN IT, @S: ZOOM X4'),
+ ('u_20', 'KERESD A HAJÓKAT A LÁTÓHATÁRON.', 'SEARCH THE HORIZON FOR SHIPS.'),
+ ('t_21', 'HAJÓ JÖN! CÉLOZZ ELÉ, @K: TORPEDÓ', 'A SHIP! AIM AHEAD OF IT, @K: TORPEDO'),
+ ('u_21', 'A TORPEDÓ A PERISZKÓP IRÁNYÁBA MEGY.', 'TORPEDOES RUN WHERE THE PERISCOPE LOOKS.'),
+ ('t_22', 'TALÁLAT? VÁRD MEG, AMÍG ELSÜLLYED!', 'A HIT? WAIT UNTIL IT SINKS!'),
+ ('u_22', 'HA ELMENT MELLETTE, LŐJ ÚJRA (@K)!', 'IF IT MISSED, FIRE AGAIN (@K)!'),
+ ('t_23', '@X: IDŐGYORSÍTÁS. IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
+ ('u_23', 'ÁLLJ MEG 900 M-EN BELÜL. @V: TÉRKÉP', 'STOP WITHIN 900 M OF IT. @V: CHART'),
+ ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
+ ('y_les1', 'TÁJÉKOZÓDÁS: NÉZETEK, TÉRKÉP', 'FINDING YOUR WAY: VIEWS, CHART'),
+ ('y_les2', 'MERÜLÉS ÉS MÉLYSÉGMÉRŐ', 'DIVING, ECHO SOUNDER'),
+ ('y_les3', 'TÁMADÁS: PERISZKÓP, TORPEDÓ', 'ATTACK: PERISCOPE, TORPEDO'),
+ ('y_les4', 'HAZATÉRÉS A KIKÖTŐBE', 'RETURN TO HARBOUR'),
+ ('y_tback', 'SPACE: VISSZA A KIKÉPZÉS MENÜBE', 'SPACE: BACK TO THE TRAINING MENU'),
+ ('y_tdone', 'A LECKE TELJESÍTVE, KAPITÁNY!', 'LESSON COMPLETED, CAPTAIN!'),
+ ('s_tutok', 'KIKÉPZÉS BEFEJEZVE', 'TRAINING COMPLETE'),
  # ---- echo sounder page (code3, like the tutorial prompts: e_N after them in tut.inc)
  ('e_0', 'MÉLYSÉGMÉRŐ (TYPE 758N ECHOLOT)', 'ECHO SOUNDER (TYPE 758N)'),
  ('e_1', 'BEKAPCSOLVA: A KÍSÉRŐK MEGHALLHATJÁK!', 'ON: THE ESCORTS CAN HEAR THE PINGS!'),
@@ -608,9 +623,14 @@ YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
 STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
 order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + sorted(ECH, key=lambda x: int(x[0][2:])) + YS
 _tx_hu, _tx_en, _offs = [], [], {}
+def _keyfix(e):   # '@_' = action 30 (L, echo sounder): tut_fmt wants the byte 'A'+30
+    for k in range(len(e) - 1):
+        if e[k] == CODE['@'] and e[k + 1] == CODE['_']:
+            e[k + 1] = ord('A') + 30
+    return e
 for lab, hu, en in order:
     assert len(hu) <= 40 and len(en) <= 40, lab
-    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    e_hu, e_en = _keyfix(enc(hu)) + [0], _keyfix(enc(en)) + [0]
     n = max(len(e_hu), len(e_en))
     _offs[lab] = len(_tx_hu)
     _tx_hu += e_hu + [0] * (n - len(e_hu))
@@ -891,6 +911,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tours.py'), 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trainpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template

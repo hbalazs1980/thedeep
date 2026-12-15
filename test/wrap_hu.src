@@ -23,6 +23,10 @@ wait 300
 down 46
 wait 14
 up 46
+wait 300
+down 46
+wait 14
+up 46
 wait 80
 down 46
 wait 14

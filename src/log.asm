@@ -21,7 +21,7 @@ log_clear:
         ldir
         ret
 
-log_load:
+lo_load:
         ld hl,car_cap
         ld de,log_name
         ld bc,LOG_LEN
@@ -50,7 +50,7 @@ log_ent:
         ret
 
 ; end of a career mission (before career_award): count the try, keep the result
-log_mission:
+lo_mission:
         ld a,(game_mode)
         cp GM_CAREER
         ret nz
@@ -76,7 +76,7 @@ log_mission:
 .sv:    jp log_save
 
 ; new career: ask the name, new id, empty log
-log_new:
+lo_new:
         call log_clear
         call name_entry
         call rnd
@@ -107,7 +107,7 @@ hof_save:
         jp file_write
 
 ; after a successful career mission (after career_award)
-hof_update:
+lo_hofupdate:
         call hof_load
         ld ix,hof
         ld b,5
@@ -369,7 +369,7 @@ ne_keys: db 0x0E,0x02,0x03,0x0B,0x15,0x0C,0x0A,0x08,0x48,0x30,0x32,0x34,0x40
 
 ; ---------------------------------------------------------------------
 ; main menu: patrol log pages, then the hall of fame
-log_view:
+lo_view:
         call career_load
         jr z,.have
         xor a
@@ -389,8 +389,8 @@ log_view:
         call scr_ctext
         call scr_wait
         ret nz
-        jp hof_show
-.have:  call log_load
+        jp lo_hofshow
+.have:  call lo_load
         xor a
 .pg:    ld (lg_first),a
         xor a
@@ -472,7 +472,7 @@ log_view:
         ld a,(lg_next)
         ld c,a
         call lg_has
-        jp z,hof_show
+        jp z,lo_hofshow
         ld a,c
         jp .pg
 
@@ -661,7 +661,7 @@ prank_a:
         ld d,(hl)
         jp pstr
 
-hof_show:
+lo_hofshow:
         call hof_load
         xor a
         call scr_open

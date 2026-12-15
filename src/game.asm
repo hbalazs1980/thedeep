@@ -924,21 +924,20 @@ yj_main_menu:   call map_y
                 jp main_menu
 yj_mission_end: call map_y
                 jp mission_end
-yc_tut_fmt:     call map_y
-                call tut_fmt
+; HL is not kept
+yc_tut_tick:    ld hl,tut_tick
+                jr yc_hl
+yc_help_keys:   ld hl,help_keys
+                jr yc_hl
+yc_dmg_show:    ld hl,dmg_show
+                jr yc_hl
+yc_slot_pick:   ld hl,slot_pick
+                jr yc_hl
+yc_echo_show:   ld hl,echo_show
+yc_hl:          call map_y
+                call .j
                 jp map_x
-yc_help_keys:   call map_y
-                call help_keys
-                jp map_x
-yc_dmg_show:    call map_y
-                call dmg_show
-                jp map_x
-yc_slot_pick:   call map_y
-                call slot_pick
-                jp map_x
-yc_echo_show:   call map_y
-                call echo_show
-                jp map_x
+.j:             jp (hl)
 ; from code3 into in-game code (code2, or page-0/1 code that uses it)
 xc_beep:        call map_x
                 call beep

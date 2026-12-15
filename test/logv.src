@@ -5,30 +5,36 @@ wait 30
 down 46
 wait 14
 up 46
-wait 60
+wait 100
+down 3B
+wait 20
+up 3B
+wait 40
+down 46
+wait 14
+up 46
+wait 100
+shot m.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
 down 46
 wait 14
 up 46
 wait 300
-down 46
-wait 14
-up 46
-wait 80
+shot l1.ppm
 down 46
 wait 14
 up 46
 wait 300
+shot l2.ppm
 down 46
 wait 14
 up 46
-wait 70
-pokes tr_seen 255
-wait 200
-pokes telegraph 1
-pokes engine 1
-pokes sub_depth+1 40
-w16 sub_vz 0
 wait 300
-shot h1.ppm
-wait 16
-shot h2.ppm
+shot l3.ppm

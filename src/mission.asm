@@ -217,32 +217,20 @@ apply_mission:
         ld a,(game_mode)
         cp GM_TUT
         ret nz
-        xor a
-        ld (tut_step),a
-        ld (tr_seen),a
-        ld (conv_wait+1),a
-        ld a,8                  ; first prompt ~2 s after the start message
-        ld (tut_t),a
-        xor a
-        inc a
-        ld (peri_up),a          ; periscope up: the tutorial asks to lower it
-        xor a
-        dec a
-        ld (conv_wait),a        ; tutorial ship only when asked for
-        ld hl,0xFFFF
-        ld (conv_wait),hl
-        ret
+        jp les_init
 
 ; ---------------------------------------------------------------------
 ; briefing page
 briefing:
         call music_brief
         ; text: career 0..29, tutorial 30, free 31, random 32
+        ld a,(tut_les)          ; training: lesson briefings 33..37
+        add a,33
+        ld b,a
         ld a,(game_mode)
-        ld b,30
         cp GM_TUT
         jr z,.id
-        inc b
+        ld b,31
         cp GM_FREE
         jr z,.id
         inc b
@@ -451,6 +439,9 @@ mission_end:
         jp z,hosp_page
         ; success
         call music_victory
+        ld a,(game_mode)
+        or a                    ; GM_TUT
+        jp z,train_done
         call debrief_page
         ld a,(game_mode)
         cp GM_CAREER

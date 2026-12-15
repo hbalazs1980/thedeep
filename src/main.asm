@@ -611,11 +611,12 @@ code2_end:
 code3:
         INCLUDE "menu.asm"
         INCLUDE "mission.asm"
-        INCLUDE "log.asm"
+        INCLUDE "logst.asm"
         INCLUDE "keys.asm"
         INCLUDE "echo.asm"
         INCLUDE "slots.asm"
         INCLUDE "dmg.asm"
+        INCLUDE "train.asm"
         INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
@@ -631,3 +632,14 @@ code3_end:
         SAVEBIN "../build/dat/tourc.bin",tx_block,TOUR_TXT-tx_block
         INCLUDE "gen/tours.inc"
         ASSERT TOUR_TXT-tx_block+TOUR_MAX <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  patrol log + hall of fame: overlay over tx_block (DAT entry logc),
+;  called through the stubs in src/logst.asm
+; ---------------------------------------------------------------------
+        ORG tx_block
+logc:
+        INCLUDE "log.asm"
+logc_end:
+        SAVEBIN "../build/dat/logc.bin",logc,logc_end-logc
+        ASSERT logc_end-logc <= TX_LEN

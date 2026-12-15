@@ -192,6 +192,7 @@ tut_step:   db 0
 tut_t:      db 0
 tut_flag:   db 0
 tut_val:    db 0
+tut_end:    db 0            ; the lesson ends when tut_step reaches it
 tut_buf:    ds 48
 ; seabed and echo sounder (land.asm floor_tick, mtick.asm echo_tick, keys.asm echo_show)
 floor_d:    db 250          ; seabed under the boat (m)
@@ -213,6 +214,9 @@ gun_ammo:   db 0
 alarm_t:    db 0
 GS_END:
 SAVE_END:
+; not saved, kept by new_game_state
+tut_les:    db 0            ; KIKÉPZÉS lesson 0..4
+tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu
 
 ; ship renderer work
 rs_xc:      dw 0

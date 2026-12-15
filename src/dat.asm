@@ -3,7 +3,7 @@
 ;  format: 'TDAT', count, count x (offset 24 bit, length 16 bit), data
 ; =====================================================================
 DAT_CHAN    equ 0x56
-DAT_BUFSZ   equ 512
+DAT_BUFSZ   equ 640         ; also holds the DAT directory: 5 + 5*entries bytes (tools/mkdat.py checks)
 
 ; A = entry id, B = destination segment (0: plain Z80 address), HL = dest
 ; returns Z = ok, NZ = error

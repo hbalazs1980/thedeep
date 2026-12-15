@@ -7,7 +7,7 @@ mission_tick:
         call echo_tick
         ld a,(game_mode)
         cp GM_TUT
-        call z,tut_tick
+        call z,tut_go
         ld a,(clk_min)
         ld hl,prev_min
         cp (hl)
@@ -253,161 +253,14 @@ sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Hu
         db 162,106,3,25         ; 1: the airmen's dinghy
 
 ; ---------------------------------------------------------------------
-; tutorial: TUT_N steps.  Each shows its task (t_N) and, a few seconds
-; later, a hint (u_N), alternating.  '@'+letter in the texts is a game key
-; (action 'A'+n), written with the player's own key (keys.asm tut_fmt).
-TUT_N   equ 20
-TUT_SHIP equ 14                 ; the target ship turns up at this step
-tut_tick:
-        ld a,(tut_step)
-        cp TUT_N
+; training (KIKÉPZÉS): the step logic is in code3 (src/train.asm); the tour
+; of a view seen for the first time starts here, as it needs code2 (map_open)
+tut_go: ld a,(tut_step)
+        ld hl,tut_end
+        cp (hl)
         ret nc
-        call tour_check         ; tour of a view seen for the first time
-        call tut_cond
-        jr z,.notyet
-        ld hl,tut_step
-        inc (hl)
-        xor a
-        ld (tut_t),a
-        ld (tut_flag),a
-        ld a,(map_scale)
-        ld (tut_val),a
-        ld a,(tut_step)
-        cp TUT_SHIP
-        call z,tut_ship
-        ld a,(tut_step)
-        cp TUT_N
-        jr c,.show0
-        ld a,1
-        ld (mis_result),a
-        ld de,s_tutok
-        ld a,3
-        jp post_msg
-.notyet:
-        ld a,(frame_cnt)
-        and 0x0F
-        ret nz
-        ld hl,tut_t
-        dec (hl)
-        ld a,(hl)
-        and 0x0F
-        ret nz
-        ld a,(hl)               ; every ~5 s: task and hint by turns
-        and 0x10
-        jr .show
-.show0: xor a
-.show:  ld b,0
-        jr z,.t
-        inc b
-.t:     ld a,(tut_step)
-        add a,a
-        add a,b
-        call yc_tut_fmt         ; -> tut_buf, keys filled in
-        ld de,tut_buf
-        ld a,3
-        jp post_msg
-
-; NZ when the current step is done
-tut_cond:
-        ld a,(tut_step)
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,tut_ctab
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        ex de,hl
-        jp (hl)
-tut_ctab:   dw tc_rud, tc_tel, tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale
-            dw tc_flag, tc_perid, tc_elec, tc_dive, tc_periu, tc_zoom, tc_fire, tc_kill
-            dw tc_deep, tc_surf, tc_diesel, tc_dock
-tc_yes: or 1
-        ret
-tc_no:  xor a
-        ret
-tc_rud:     ld a,(rudder)
-            or a
-            ret
-tc_tel:     ld a,(telegraph)    ; 0 back, 1 stop, 2 slow, 3 half, 4 full
-            cp 4
-            jp nc,tc_yes
-            jp tc_no
-tc_look:    ld hl,(peri_rel)
-            ld a,h
-            or l
-            ret
-tc_ahead:   ld hl,(peri_rel)
-            ld a,h
-            or l
-            jp z,tc_yes
-            jp tc_no
-tc_bino:    ld a,(bino)
-            or a
-            ret
-tc_nobino:  ld a,(bino)
-            or a
-            jp z,tc_yes
-            jp tc_no
-tc_flag:    ld a,(tut_flag)     ; chart closed / outside view used
-            or a
-            ret
-tc_scale:   ld a,(tut_val)
-            ld b,a
-            ld a,(map_scale)
-            cp b
-            ret
-tc_perid:   ld a,(peri_up)
-            or a
-            jp z,tc_yes
-            jp tc_no
-tc_elec:    ld a,(engine)       ; 0 electric
-            or a
-            jp z,tc_yes
-            jp tc_no
-tc_dive:    ld a,(sub_depth+1)
-            cp 8
-            jp nc,tc_yes
-            jp tc_no
-tc_periu:   ld a,(peri_up)
-            or a
-            ret z
-            ld a,(sub_depth+1)
-            cp 15
-            jp nc,tc_no
-            cp 2
-            jp nc,tc_yes
-            jp tc_no
-tc_zoom:    ld a,(zoom)
-            or a
-            ret
-tc_fire:    ld a,(fired_t)      ; a torpedo was fired
-            or a
-            ret
-tc_kill:    ld a,(kills+T_FREIGHTER)
-            or a
-            ret
-tc_deep:    ld a,(sub_depth+1)
-            cp 40
-            jp nc,tc_yes
-            jp tc_no
-tc_surf:    ld a,(sub_depth+1)
-            cp 2
-            jp c,tc_yes
-            jp tc_no
-tc_diesel:  ld a,(engine)
-            or a
-            ret
-tc_dock:    ld a,(docked)
-            or a
-            ret
-
-; target ship for the tutorial: a slow lone freighter crossing ahead
-tut_ship:
-        ld hl,0
-        ld (conv_wait),hl
-        ret
+        call tour_check
+        jp yc_tut_tick
 
 ; ---------------------------------------------------------------------
 

@@ -1,0 +1,58 @@
+; =====================================================================
+;  patrol log + hall of fame: the code (src/log.asm) is an overlay over
+;  tx_block (DAT entry logc), loaded for each call; the code3 texts are
+;  loaded back afterwards (tx_load).  Registers in and out are kept.
+; =====================================================================
+log_load:       push hl
+                ld hl,lo_load
+                jr lg_ov
+log_mission:    push hl
+                ld hl,lo_mission
+                jr lg_ov
+log_new:        push hl
+                ld hl,lo_new
+                jr lg_ov
+hof_update:     push hl
+                ld hl,lo_hofupdate
+                jr lg_ov
+log_view:       push hl
+                ld hl,lo_view
+                jr lg_ov
+hof_show:       push hl
+                ld hl,lo_hofshow
+lg_ov:  ld (.j+1),hl
+        pop hl
+        push af
+        push bc
+        push de
+        push hl
+        ld a,(cur_p3)
+        push af
+        ld a,(seg_y)
+        ld b,a
+        ld a,D_LOGC
+        ld hl,WIN+(tx_block-0x8000)
+        call dat_load
+        pop af
+        ld (cur_p3),a
+        out (0xB3),a
+        pop hl
+        pop de
+        pop bc
+        pop af
+.j:     call 0
+        push af
+        push bc
+        push de
+        push hl
+        ld a,(cur_p3)
+        push af
+        call tx_load
+        pop af
+        ld (cur_p3),a
+        out (0xB3),a
+        pop hl
+        pop de
+        pop bc
+        pop af
+        ret

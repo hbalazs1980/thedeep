@@ -225,7 +225,7 @@ handle_input:
         ld a,0xFE
         ld (ext_ys_old),a
         ld a,(tut_step)
-        cp 8
+        cp TUT_EXT              ; training step: outside view
         jr nz,.nv
         ld a,1
         ld (tut_flag),a
