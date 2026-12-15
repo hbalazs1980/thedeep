@@ -245,29 +245,8 @@ game_loop:
         jr nz,.nesc
         KEYHIT K_ESC
         jp nz,.pause
-.nesc:
-        KEYHIT K_D
-        jr z,.ndmg
-        ld a,(map_on)
-        or a
-        call nz,map_close
-        call yc_dmg_show
-        jr .hres
-.ndmg:  KEYHIT K_L
-        jr z,.necho
-        ld a,(map_on)
-        or a
-        call nz,map_close
-        call yc_echo_show
-        jr .hres
-.necho: KEYHIT K_H
-        jr z,.nhlp
-        xor a
-        jr .hlp
-.nhlp:  KEYHIT K_K
+.nesc:  call page_keys           ; D L H K pages (help.asm, code2)
         jr z,.nkey
-        ld a,1
-.hlp:   call help_show
 .hres:  ld a,(frame_cnt)
         ld (last_frame),a
         ld a,1

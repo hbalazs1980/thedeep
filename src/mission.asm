@@ -291,7 +291,12 @@ briefing:
         ld c,1
         ld a,2
         call scr_text
-        call objective_line
+        ld a,(game_mode)
+        or a                    ; GM_TUT: the goal of the lesson
+        jr nz,.ob
+        call les_goal
+        jr .wait
+.ob:    call objective_line
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr

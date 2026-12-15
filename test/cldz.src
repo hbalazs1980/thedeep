@@ -1,0 +1,88 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes sub_depth+1 11
+pokes ballast 128
+pokes planes 0
+w16 sub_vz 0
+pokes peri_up 1
+pokes zoom 0
+pokes sea_state 0
+pokes fog 0
+pokes cld_cnt 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12
+pokes clk_hour 11
+w16 peri_rel 32256
+pokes zoom 0
+wait 80
+shot c32256_1.ppm
+pokes zoom 1
+wait 80
+shot c32256_4.ppm
+w16 peri_rel 50432
+pokes zoom 0
+wait 80
+shot c50432_1.ppm
+pokes zoom 1
+wait 80
+shot c50432_4.ppm
+w16 peri_rel 39936
+pokes zoom 0
+wait 80
+shot c39936_1.ppm
+pokes zoom 1
+wait 80
+shot c39936_4.ppm
+w16 peri_rel 24320
+pokes zoom 0
+wait 80
+shot c24320_1.ppm
+pokes zoom 1
+wait 80
+shot c24320_4.ppm

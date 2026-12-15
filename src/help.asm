@@ -122,6 +122,42 @@ hunted:
         ret
 
 ; ---------------------------------------------------------------------
+; from the game loop: D / L / H / K open their page (game frozen); the same
+; key closes it again (scr_xk, checked by scr_wait).  NZ if a page was shown.
+page_keys:
+        KEYHIT K_D
+        ld hl,KX_D
+        ld de,yc_dmg_show
+        jr nz,.go
+        KEYHIT K_L
+        ld hl,KX_L
+        ld de,yc_echo_show
+        jr nz,.go
+        KEYHIT K_H
+        ld hl,KX_H
+        ld de,help_show0
+        jr nz,.go
+        KEYHIT K_K
+        ret z
+        ld hl,KX_K
+        ld de,help_show1
+.go:    ld (scr_xk),hl
+        push de
+        ld a,(map_on)
+        or a
+        call nz,map_close
+        pop hl
+        call .jp
+        ld a,0xFF
+        ld (scr_xk),a
+        or a
+        ret
+.jp:    jp (hl)
+help_show0:
+        xor a
+        jr help_show
+help_show1:
+        ld a,1
 ; A = first page (0 task and hint, 1 keys). The game is frozen meanwhile.
 help_show:
         ld (hp_pg),a
@@ -158,6 +194,9 @@ help_task:
         ld a,(game_mode)
         cp GM_FREE
         jr z,.o
+        ld de,h_otut
+        or a                    ; GM_TUT
+        jr z,.o
         ld a,(mis_rec+MR_TYPE)
         add a,a
         ld l,a
@@ -174,6 +213,8 @@ help_task:
         ld a,(game_mode)
         cp GM_FREE
         jr z,.np
+        or a                    ; GM_TUT: only the weather below
+        jp z,.wx
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
@@ -224,6 +265,7 @@ help_task:
         ld c,1
         ld a,1
         call scr_text
+.wx:
         ld de,h_wx
         ld b,15
         ld c,1

@@ -34,7 +34,7 @@ up 46
 wait 70
 pokes tr_seen 255
 wait 230
-pokes tut_step 10
+pokes tut_step 14
 wait 50
 down 04
 wait 14

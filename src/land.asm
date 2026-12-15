@@ -1819,8 +1819,19 @@ sky_obj:
         ld de,320
         sbc hl,de
         ret nc
-.on:    ld a,c                  ; X4 too: the base stays where it is (the sky band
-.y:     ld (cld_y),a            ; is rows 20..55); the shape is drawn 4x wide and tall
+.on:    ld a,(zoom)             ; X4: the height above the horizon is 4x as well,
+        or a                    ; like the width (a cloud 9+ rows up at X1 leaves
+        ld a,c                  ; the picture: the sky band is rows 20..55)
+        jr z,.y
+        ld a,HORIZON
+        sub c
+        add a,a
+        add a,a                 ; 4 * height of the base
+        cp HORIZON-20-11
+        ret nc                  ; base (nearly) above the picture: leave it out
+        neg
+        add a,HORIZON
+.y:     ld (cld_y),a            ; the shape is drawn 4x wide and tall at X4
         ld hl,sky_lo            ; all rows above the wiped band: nothing to do
         cp (hl)
         ret c

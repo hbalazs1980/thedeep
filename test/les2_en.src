@@ -83,7 +83,7 @@ up 46
 wait 70
 pokes tr_seen 255
 wait 230
-pokes tut_step 14
+pokes tut_step 19
 wait 100
 shot e0a.ppm
 wait 100

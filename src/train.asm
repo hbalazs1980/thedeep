@@ -5,9 +5,9 @@
 ;  in the texts is a game key (action 'A'+n), written with the player's own
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
-TUT_N   equ 24
-TUT_SHIP equ 21                 ; the target ship turns up at this step
-TUT_EXT equ 10                  ; the outside-view step (sim.asm sets tut_flag)
+TUT_N   equ 29
+TUT_SHIP equ 26                 ; the target ship turns up at this step
+TUT_EXT equ 14                  ; the outside-view step (sim.asm sets tut_flag)
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
 tut_tick:
         call tut_cond
@@ -38,10 +38,10 @@ tut_tick:
         ld hl,tut_t
         dec (hl)
         ld a,(hl)
-        and 0x0F
+        and 0x07
         ret nz
-        ld a,(hl)               ; every ~5 s: task and hint by turns
-        and 0x10
+        ld a,(hl)               ; every ~2.5 s: task and hint by turns, so
+        and 0x08                ; the line is never left empty for long
         jr .show
 .show0: xor a
 .show:  ld b,0
@@ -68,9 +68,9 @@ tut_cond:
         ld d,(hl)
         ex de,hl
         jp (hl)
-tut_ctab:   dw tc_rud, tc_tel, tc_warp, tc_warp0                                  ; lesson 0
+tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0                                 ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag   ; 1
-            dw tc_perid, tc_elec, tc_dive, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
+            dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
             dw tc_periu, tc_zoom, tc_fire, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
             ASSERT ($-tut_ctab)/2 == TUT_N
@@ -84,6 +84,18 @@ tc_rud:     ld a,(rudder)
 tc_tel:     ld a,(telegraph)    ; 0 back, 1 stop, 2 slow, 3 half, 4 full
             cp 4
             jp nc,tc_yes
+            jp tc_no
+tc_slow:    ld a,(telegraph)
+            cp 2
+            jp nc,tc_yes
+            jp tc_no
+tc_stop:    ld a,(telegraph)
+            cp 1
+            jp z,tc_yes
+            jp tc_no
+tc_back:    ld a,(telegraph)
+            or a
+            jp z,tc_yes
             jp tc_no
 tc_warp:    ld a,(time_scale)
             or a
@@ -135,6 +147,15 @@ tc_dive:    ld a,(sub_depth+1)
             cp 8
             jp nc,tc_yes
             jp tc_no
+tc_hold:    ld a,(sub_depth+1)  ; 6..16 m with the tanks near the red mark
+            sub 6
+            cp 11
+            jp nc,tc_no
+            ld a,(ballast)
+            sub 116
+            cp 25
+            jp nc,tc_no
+            jp tc_yes
 tc_periu:   ld a,(peri_up)
             or a
             ret z
@@ -177,7 +198,10 @@ tut_ship:
 
 ; ---------------------------------------------------------------------
 ; lessons: first step, end step (exclusive)
-les_tab:    db 0,4, 4,11, 11,19, 19,23, 23,24
+; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
+; chart, outside view, 3 hydrophone, 4 periscope, 5 none
+les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF
+les_tab:    db 0,8, 8,15, 15,24, 24,28, 28,29
             ASSERT ($-les_tab) == 2*5
 
 ; KIKÉPZÉS menu: the five lessons and back to the main menu
@@ -196,6 +220,23 @@ train_menu:
         jp mission_start
 tm_def:     db 6 : dw y_les0, y_les1, y_les2, y_les3, y_les4, s_mtomain
 
+; briefing objective of the lesson (rows 9-10)
+les_goal:
+        ld a,(tut_les)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,lg_tab
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld b,9
+        ld c,2
+        ld a,1
+        jp scr_text
+lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4
+
 ; start of a lesson (end of apply_mission, training only)
 les_init:
         ld a,(tut_les)
@@ -209,12 +250,21 @@ les_init:
         inc hl
         ld a,(hl)
         ld (tut_end),a
-        ld a,(tut_les)          ; lesson 1: only the panel tour, the others:
-        or a                    ; the tours of the views
-        ld a,0xFC
-        jr z,.tr
-        ld a,3
-.tr:    ld (tr_seen),a
+        ld a,(tut_les)          ; each lesson shows only its own new tours
+        ld e,a
+        ld d,0
+        ld hl,les_seen
+        add hl,de
+        ld a,(hl)
+        ld (tr_seen),a
+        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps)
+        or a
+        jr nz,.n0
+        inc a
+        ld (telegraph),a
+        ld hl,0
+        ld (sub_spd),hl
+.n0:
         ld a,8                  ; first prompt ~2 s after the start message
         ld (tut_t),a
         ld a,1

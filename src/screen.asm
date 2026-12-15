@@ -201,7 +201,17 @@ scr_wait:
         call music_tick
         KEYHIT K_ESC
         jr nz,.esc
-        KEYHIT K_SPACE
+        ld a,(scr_xk)           ; the key that opened the page (L, D, H, K)
+        cp 10
+        jr nc,.nx
+        ld e,a
+        ld d,0
+        ld hl,kpress
+        add hl,de
+        ld a,(scr_xk+1)
+        and (hl)
+        jr nz,.esc
+.nx:    KEYHIT K_SPACE
         jr nz,.ok
         KEYHIT K_ENTER
         jr z,scr_wait
@@ -210,6 +220,7 @@ scr_wait:
 .esc:   or 1
         ret
 
+scr_xk:     db 0xFF,0       ; kpress offset + bit of the closing key, FF = none
 pic_on:     db 0
 scr_n16:    db 0
 scr_bias:   db 0

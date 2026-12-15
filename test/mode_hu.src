@@ -1,0 +1,13 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 600
+down 46
+wait 14
+up 46
+wait 80
+shot mode1.ppm
+down 46
+wait 14
+up 46
+wait 80
+shot mode2.ppm

@@ -441,6 +441,11 @@ K_K     equ 0x32
 K_SPACE equ 0x46
 K_P     equ 0x4C
 K_F     equ 0x0C
+; scr_xk values (kpress offset | bit<<8): the key that also closes its page
+KX_D    equ (K_D>>3) | ((1<<(K_D&7))<<8)
+KX_L    equ (K_L>>3) | ((1<<(K_L&7))<<8)
+KX_H    equ (K_H>>3) | ((1<<(K_H&7))<<8)
+KX_K    equ (K_K>>3) | ((1<<(K_K&7))<<8)
 K_F1    equ 0x27
 
 ; edge detection: call once per frame; kpress = newly pressed bits

@@ -1,0 +1,66 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 230
+pokes peri_up 0
+pokes engine 0
+pokes tut_step 18
+pokes sub_depth+1 70
+pokes ballast 128
+w16 sub_vz 0
+wait 200
+shot w1.ppm
+peeks tut_step 1
+pokes sub_depth+1 10
+w16 sub_vz 0
+wait 200
+shot w2.ppm
+peeks tut_step 1
+wait 50
+shot m0.ppm
+wait 50
+shot m1.ppm
+wait 50
+shot m2.ppm
+wait 50
+shot m3.ppm
+wait 50
+shot m4.ppm
+wait 50
+shot m5.ppm

@@ -102,7 +102,7 @@ menu_draw:
         pop bc
         push bc
         push hl
-        ; row = 2 + 2 * index (up to 5 items), 3 + index for longer menus
+        ; row = 2 + 2 * index (up to 5 items), 2 + index for longer menus (row 1 stays blank)
         push hl
         ld hl,(mn_def)
         ld a,(hl)
@@ -111,7 +111,6 @@ menu_draw:
         ld a,c
         jr nc,.dense
         add a,a
-        dec a
 .dense: add a,2
         ld b,a
         ld a,(mn_sel)

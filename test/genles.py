@@ -16,18 +16,22 @@ def done(o):
 L=[]
 # lesson 0: tours on (ESC skips), rudder, telegraph x3 to full, T, T x4
 o=head(0,True); o.append('shot t0.ppm'); key(o,'1F',200); o.append('shot t1.ppm')
-key(o,'3D',60,40); key(o,11,40); key(o,11,40); key(o,11,40); key(o,11,60)
+key(o,'3D',60,40); key(o,11,60); o.append('shot q1.ppm'); key(o,11,40); key(o,11,60); o.append('shot q2.ppm')
+for i in range(3): key(o,'0E',40)
+o.append('shot q3.ppm'); key(o,'0E',60); o.append('shot q4.ppm')
+for i in range(4): key(o,11,40)
+o.append('shot q5.ppm')
 o.append('shot s2.ppm'); key(o,14,60); o.append('shot s3.ppm')
 for i in range(4): key(o,14,40)
 done(o); L.append(o)
 # lesson 1: skip to the end: poke step 10 (outside view) and press V twice
-o=head(1); o += ['pokes tut_step 10','wait 50']; key(o,'04',200); key(o,'04',300); done(o); L.append(o)
+o=head(1); o += ['pokes tut_step 14','wait 50']; key(o,'04',200); key(o,'04',300); done(o); L.append(o)
 # lesson 2: echo on/off steps: poke step 14, L, SPACE (on), ESC; then poke 16, L SPACE ESC; then poke 18 and E
-o=head(2); o += ['pokes tut_step 14','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
-o += ['shot e2.ppm','pokes tut_step 16','wait 50']; key(o,34,100); key(o,46,60); key(o,'1F',200); o.append('shot e3.ppm'); o += ['pokes sub_depth+1 0','w16 sub_vz 0','pokes tut_step 18','pokes engine 1','wait 10']
+o=head(2); o += ['pokes tut_step 19','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
+o += ['shot e2.ppm','pokes tut_step 21','wait 50']; key(o,34,100); key(o,46,60); key(o,'1F',200); o.append('shot e3.ppm'); o += ['pokes sub_depth+1 0','w16 sub_vz 0','pokes tut_step 23','pokes engine 1','wait 10']
 done(o); L.append(o)
 # lesson 3: attack start state
-o=head(3); o += ['wait 200','shot a1.ppm','peeks sub_depth+1 1','peeks engine 1','peeks tut_step 1','peeks tut_les 1','peeks tut_end 1','peeks game_mode 1','peeks tr_seen 1']; o += ['pokes tut_step 22','pokes kills+1 1','wait 50']; done(o); L.append(o)
+o=head(3); o += ['wait 200','shot a1.ppm','peeks sub_depth+1 1','peeks engine 1','peeks tut_step 1','peeks tut_les 1','peeks tut_end 1','peeks game_mode 1','peeks tr_seen 1']; o += ['pokes tut_step 27','pokes kills+1 1','wait 50']; done(o); L.append(o)
 # lesson 4: dock -> poke docked
 o=head(4); o += ['shot d1.ppm','pokes docked 1','wait 50']; done(o); L.append(o)
 for i,o in enumerate(L): open(f'/tmp/sub/test/les{i}_hu.src','w').write('\n'.join(o)+'\n')
@@ -57,12 +61,14 @@ for lang in ('hu','en'):
     key(o,17,300); tour(o,'ch',5); key(o,17,100)
     key(o,'04',300); tour(o,'ex',3); key(o,'04',100); o.append('shot end.ppm')
     open(f'/tmp/sub/test/tour1_{lang}.src','w').write('\n'.join(o)+'\n')
-    o=H(3); o.append('wait 100'); tour(o,'hy',3)
+    o=H(2); o += ['pokes peri_up 0','pokes engine 0','pokes sub_depth+1 30','w16 sub_vz 0','pokes ballast 128','wait 300']; tour(o,'hy',3); o.append('shot end.ppm')
+    open(f'/tmp/sub/test/tour2_{lang}.src','w').write('\n'.join(o)+'\n')
+    o=H(3); o.append('wait 300'); o.append('shot nohy.ppm')
     key(o,'4C',300); tour(o,'pe',2); o.append('shot end.ppm')
     open(f'/tmp/sub/test/tour3_{lang}.src','w').write('\n'.join(o)+'\n')
 
 # EN: lesson 2 (echo step) and lesson 4 (end page)
-o=head_en(2,False); o += ['pokes tut_step 14','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
+o=head_en(2,False); o += ['pokes tut_step 19','wait 100','shot e0a.ppm','wait 100','shot e0b.ppm','wait 100','shot e0c.ppm','wait 100','shot e0d.ppm','wait 100','shot e0e.ppm','wait 100','shot e0f.ppm','wait 100','shot e0g.ppm','wait 100','shot e0h.ppm']; key(o,34,100); key(o,46,60); o.append('shot e1.ppm'); key(o,'1F',200)
 open('/tmp/sub/test/les2_en.src','w').write('\n'.join(o)+'\n')
 o=head_en(4,False); o += ['pokes docked 1','wait 50']; done(o)
 open('/tmp/sub/test/les4_en.src','w').write('\n'.join(o)+'\n')

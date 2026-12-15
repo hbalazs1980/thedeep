@@ -38,7 +38,7 @@ up 46
 wait 70
 pokes tr_seen 255
 wait 230
-pokes tut_step 14
+pokes tut_step 19
 wait 100
 shot e0a.ppm
 wait 100
@@ -69,7 +69,7 @@ wait 14
 up 1F
 wait 200
 shot e2.ppm
-pokes tut_step 16
+pokes tut_step 21
 wait 50
 down 34
 wait 14
@@ -86,7 +86,7 @@ wait 200
 shot e3.ppm
 pokes sub_depth+1 0
 w16 sub_vz 0
-pokes tut_step 18
+pokes tut_step 23
 pokes engine 1
 wait 10
 wait 400

@@ -514,7 +514,13 @@ ps_ball:    ld a,(ballast)
             ld b,9
             ld hl,164
             ld c,C_CREAM
-            jr draw_tube
+            call draw_tube
+            ld b,9*8+2              ; red mark: neutral trim (ballast 128)
+            ld c,4
+            ld de,164+28
+            ld hl,164+30
+            ld a,C_RED
+            jp fill_box
 ps_dmg:     ld a,(damage)
             ld c,a
             add a,a
@@ -662,7 +668,19 @@ ps_lamps:
         jp p,.p
         ld de,rud_l
 .p:     call pstr
-        ; engine lamps
+        ld a,(planes)           ; dive planes held: arrow in the middle
+        or a
+        jr z,.np
+        ld b,11
+        ld c,19
+        call at_panel
+        ld a,(planes)
+        add a,a
+        ld a,CH_UP              ; -2 = rise
+        jr c,.pu
+        ld a,CH_DOWN
+.pu:    call pchar
+.np:    ; engine lamps
         ld a,(engine)
         or a
         ld a,C_RED
