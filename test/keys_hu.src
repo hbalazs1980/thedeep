@@ -30,6 +30,7 @@ down 39
 wait 14
 up 39
 wait 40
+shot k_main.ppm
 down 46
 wait 14
 up 46

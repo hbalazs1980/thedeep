@@ -71,11 +71,25 @@ SJASMPLUS=/path/to/sjasmplus ./build.sh   # -> build/thedeep.com, build/THEDEEP.
 - `pset` and `hline` must guard y < 200.
 - The interrupt routine latches key presses (`klatch`, which expires after 25 frames). This is needed because slow screens such as the chart redraw would otherwise miss keys.
 - Ship slots are **34 bytes** (`SH_SIZE`). The fields are: type +0, state +1, x +3/+4 (m), y +6/+7, heading +8/+9, `SH_SEEN` 19, `SH_DIST` 20, `SH_BRG` 22, `SH_TONS` 30 (for allies this is the name index 0..4), `SH_GUN` 31, `SH_HP` 32 and `SH_FLASH` 33.
-  The types are: 1 freighter, 2 tanker, 3 destroyer, 4 torpedo boat, 5 allied sub, 6 cruiser, 7 allied destroyer.
+  The types are: 1 freighter, 2 tanker, 3 destroyer, 4 torpedo boat, 5 allied sub, 6 cruiser, 7 allied destroyer, 8 hospital ship (`T_HOSP`, flag `TF_HOSP`).
+- Hospital ship (land.asm): `hosp_init` (new_game) may put one in slot 15 (`HOSP_SLOT`), `hosp_tick` sails it straight at 12 kn. `ship_vis` gives it 7 km visibility at night (lit), use it instead of `cur_vis` for ship visibility.
+  Any torpedo hit sinks it (ships.asm torpedo hit) and `ship_sinking` sets `mis_result 4` → `hosp_page` (court martial, retry). Charts: TAB white box + red cross (view2), cabin red cross (panel `map_cross`). spr_table order: types 1..8, then Dido (index 9).
   The flags are `TF_ESCORT` and `TF_ALLY` (`ty_flag`). `is_target` (land.asm) tells whether a ship is a mission target.
 - The ship sprites (`spr_table` in gen.py) are indexed by type. Type 6 switches to the Dido sprite from mission 20 on (view.asm `render_ship`).
 - The world is 32×32 km. The sub starts in the area, and Malta's harbour is in the SW corner (`PORT_X/PORT_Y`).
 - Night: `is_night` and `night_tick` (star shells) live in land.asm. Palettes 48 and 49 are the star-shell palettes.
+- Sound (sound.asm): `snd_play` (A = FX_*, B = pan) restarts the effect's voice; `snd_amb` plays only if that voice is free (ambient sounds). Storm: `wx_sound` (from `wx_heave`, once a game second) plays FX_WAVE / FX_WIND; mine cable: FX_RASP + FX_SQUEAL where `m_cable` is posted.
+  `tools/jukebox.py` writes a harness script that pokes `mus_ch` / `voices` and records each tune/effect with the runner's `wav` command (then ffmpeg → MP3, see README).
+- Redefinable keys: `key_def` (30 default codes, order = the keys page) and `key_bind` (at `key_def+KB_OFS`) in vars.asm, file THEDEEP.KEY (magic "K1"), `key_load/key_save/key_reset/key_prepare` in main.asm.
+  `kbd_scan` (ISR) calls `kbd_remap` when `kmap_on`: it turns `kbd` into the logical matrix using `kmap_list` (only the changed pairs). `game_loop` sets `kmap_on` every loop; `scr_open` and `title_frame` clear it, so menus and pages read the real keys.
+  Game code keeps testing the default codes (KEYTEST/KEYHIT). The menu page is src/keys.asm (code3, names in gen `keys.inc`); the in-game K page calls `yc_keys_list` when `key_custom` is NZ.
+- Speed (render): the periscope label row (rows 12..19) and the status line are cached per character (`lbl_on`, `lbl_ptr`, `lbl_col`; shadows `lbl_sh` per view buffer and `stat_sh`). pchar skips a character that is already on screen.
+  Anything that may overwrite those rows must invalidate (`lbl_inval`, `stat_inval`/`stat_inv_b`); `render_view` does it on a full clear, when the last band reached row < 20, and every 32 frames.
+  `draw_reticle` saves/restores `hl_ymin/hl_ymax`, so the reticle does not widen the band to clear; marks are at rows 10/11 (`rt_mark`), the top clear is 12 rows, the vertical line starts at row 20.
+  The hydrophone keeps rows 12..19 (bubbles stop at 22) and draws bars/ticks with `vfill` (video.asm). `draw_land` caches per-feature bearing/size (`dl_cache`, refreshed every 8 frames or on zoom change).
+  `render_ship` uses `tbl_rcp` (8192/h) and an unrolled scale table. Far ships (>4 km) refresh SH_DIST/SH_BRG every other second.
+  Measured loops per 500 frames (test/perf.src, peek `loop_cnt`): periscope 236, bridge 166, hydrophone 179 (before: 117, 85, 77).
+- Profiling: the runner's `bt` command prints PC, page-2 segment and 12 stack words. test/prof*.src take 3000 samples; `python3 tools/prof3.py <out> [func…]` shows inclusive time and callers.
 
 ## Strings and text
 - All strings are in `tools/gen.py` `STRINGS` as `(label, 'HUNGARIAN', 'ENGLISH')`. Use upper case.
@@ -96,13 +110,13 @@ The tests use ep128emu (github.com/istvan-v/ep128emu) as a library plus `test/ep
    mkdir -p /tmp/run && cp build/thedeep.com build/THEDEEP.DAT /tmp/run/
    cd /tmp/run && ephl <romdir> /tmp/run /tmp/X.txt # screenshots (.ppm, 768x600) land in the CURRENT directory
    ```
-- The script commands are `wait N` (frames), `type text|` (the `|` means ENTER), `down XX`/`up XX` (key code in hex), `shot f.ppm`, `peek A N`, `poke A v…`, `pages`, `regs` and `dump`.
+- The script commands are `wait N` (frames), `bt` (PC + stack sample), `wav f.wav` / `clearaudio` (record the sound output), `type text|` (the `|` means ENTER), `down XX`/`up XX` (key code in hex), `shot f.ppm`, `peek A N`, `poke A v…`, `pages`, `regs` and `dump`.
   The `.src` files also allow `pokes sym+off v…`, `w16 sym value` and `peeks sym N` (N is hex); mk.py translates them.
 - Boot sequence: `wait 700`, then `type              load "file:thedeep.com"|` (with the leading spaces), then `wait 400`.
   Key down and up need about `wait 14` between them.
 - Key codes: 46 SPACE, 39 DOWN, 3B UP, 3E ENTER, 1F ESC, 17 TAB, 00 N, 4C P, 02 B, 08 H, 0C F. Letters: see `ne_keys` in log.asm.
   On the title screen SPACE leads to the mode menu, and career is 3× DOWN. A new career opens the name page: the scripts press ENTER (`down 3E`) there.
-  The main menu has 8 items (LANGUAGE is item 5): EN scripts press DOWN 5× and UP 5× around the language toggle.
+  The main menu has 9 items (LANGUAGE is item 5, REDEFINE KEYS item 7): EN scripts press DOWN 5× and UP 5× around the language toggle.
 - To set up a scene, poke `ships+…`, `sub_x/sub_y` (w16), `conv_spd 0`, `conv_wait 30000`, `clk_hour` and so on after the briefing.
   Good examples are `test/fin_hu.src` (career end: poke `mis_no 30`, `mis_result 1`), `test/igs.src` (one ship per periscope shot), `test/col_hu.src` (charts with convoy and allies) and `test/night.src`.
 - Pitfalls:

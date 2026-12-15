@@ -15,7 +15,7 @@ class Ship:
         self.items = []
 
     def hull(self, bow_rake=4.0, stern_over=2.0, sheer_bow=2.0, sheer_stern=0.5,
-             fc_len=0.0, fc_h=0.0, cruiser_stern=True):
+             fc_len=0.0, fc_h=0.0, cruiser_stern=True, col=HULL):
         L, fb, dr = self.L, self.fb, self.dr
         top_b = fb + sheer_bow
         pts = [(0 - stern_over, fb + sheer_stern)]
@@ -31,7 +31,7 @@ class Ship:
             pts += [(0, -dr * 0.4), (0 - stern_over, 0.3)]
         else:
             pts += [(2, -dr * 0.3), (0 - stern_over, fb * 0.5)]
-        self.items.append(('poly', pts, HULL))
+        self.items.append(('poly', pts, col))
         self.deck = lambda x: fb + (fc_h if fc_len and x > L - fc_len else 0)
         return self
 
@@ -215,7 +215,32 @@ def tanker():
     s.svg('tanker', 200)
 
 
-for f in (uclass, arethusa, dido, ldestroyer, spica, freighter, tanker):
+def cross(s, x, y, a, col='#c8102e'):
+    t = a / 3
+    s.items.append(('poly', [(x - t / 2, y - a / 2), (x - t / 2, y + a / 2), (x + t / 2, y + a / 2), (x + t / 2, y - a / 2)], col))
+    s.items.append(('poly', [(x - a / 2, y - t / 2), (x - a / 2, y + t / 2), (x + a / 2, y + t / 2), (x + a / 2, y - t / 2)], col))
+
+
+def hospital():
+    # Italian hospital ship (ex-liner, Arno / Po / California type): white
+    # hull with the green band and red crosses of the Geneva Convention
+    L = 135
+    W = '#f4f4f0'
+    s = Ship(L, 7.0, 6.5).hull(bow_rake=6, stern_over=4, sheer_bow=2.5, sheer_stern=1.0, cruiser_stern=True, col=W)
+    s.items.append(('poly', [(-3.2, 1.8), (L + 3.0, 2.2), (L + 3.4, 3.4), (-3.6, 3.0)], '#2e8b3a'))   # green band
+    s.box(14, 112, 2.8, col=W); s.box(24, 100, 2.6, base=9.8, col=W); s.box(40, 86, 2.4, base=12.4, col=W)
+    s.box(84, 92, 2.2, base=14.8, col=W)                      # bridge
+    for x in range(28, 98, 6):                                # boats
+        s.items.append(('poly', [(x - 2.2, 12.6), (x - 1.8, 13.5), (x + 1.8, 13.5), (x + 2.2, 12.6)], '#d8d8d0'))
+    s.funnel(64, 8, 8, base=14.8, rake=1.5, col=W)
+    cross(s, 63.3, 19.2, 4.2)
+    for x in (30, 102):
+        cross(s, x, 5.2, 4.4)                                 # hull crosses
+    s.mast(20, 22, rake=0.4); s.mast(110, 24, base=s.deck(110), rake=0.4)
+    s.svg('hospital', 200)
+
+
+for f in (uclass, arethusa, dido, ldestroyer, spica, freighter, tanker, hospital):
     f()
 ldestroyer('soldati', italian=True)
 print('ok')

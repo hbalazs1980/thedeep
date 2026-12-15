@@ -78,6 +78,9 @@ w16 conv_obj+6 30000
 pokes damage 0
 wait 120
 shot hs_day.ppm
+pokes ships+512 0 128 62 0 200 50
+wait 24
+shot hs_ig.ppm
 peeks ships+510 4
 down 17
 wait 14
@@ -95,6 +98,9 @@ pokes ships+512 0 8 62 0 196 59
 pokes need_pal 1
 wait 120
 shot hs_night.ppm
+pokes ships+512 0 128 62 0 200 50
+wait 24
+shot hs_ign.ppm
 peeks ships+510 34
 peeks cur_vis 2
 peeks fog 1

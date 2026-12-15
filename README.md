@@ -25,6 +25,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 | `THEDEEP.SAV` | játékállás (F1 ment, F2 tölt) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
 | `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier járőrnaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
+| `THEDEEP.KEY` | az átdefiniált billentyűk (főmenü: BILLENTYŰK ÁTDEFINIÁLÁSA) |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
 
@@ -38,7 +39,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 ## Menük
 
-* **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, kilépés.
+* **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, billentyűk átdefiniálása, kilépés.
+* **Billentyűk átdefiniálása:** a játék 30 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük és a joystick nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
 * **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad járőr, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
 * **Járőrnapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
@@ -102,6 +104,8 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Flottás küldetések és rádió** (a karrier 11., 12., 18., 20., 23., 24., 26., 29. és 30. küldetése): a tengeren vannak a 10. flottilla U-osztályú társhajói, és Máltán vár a K-erő (cirkáló + romboló). Rádió csak 14 m-nél sekélyebben működik: <kbd>1</kbd> konvojjelentés (erre fut ki a K-erő), <kbd>2</kbd> támadási jel a társaknak, <kbd>3</kbd> helyzetjelentés. A társak jelentik a konvojt, követik és torpedóval támadják, a K-erő éjszakai tűzharcot vív, a kísérők feléjük fordulnak. A flotta típusú feladatnál a közösen elsüllyesztett tonna számít. A hadjárat végén a küldetések hosszabbak (60–120 perc), több konvojjal.
 * **Aknazárak:** négy aknamező (Szicília előtt 60 m-ig, Lampedusa előtt 25 m-ig, Málta előtt 1942-től 40 m-ig), a térképen piros pontozás. Az aknák mélysége alatt biztonságban vagy, felette minden megtett méter kockázat.
 * **Időjárás:** küldetésenként változik: sima tenger, enyhe hullámzás, erős hullámzás, vihar, nyugodt időben néha köd. Viharban rövidebb a látótávolság és a hidrofon hallótávolsága, periszkópmélységben dobálnak a hullámok, a felszínen lassabb vagy, repülők nem jönnek. Ködben 2,5 km a látótávolság. A H oldal kiírja az időjárást.
+* **Kórházhajó:** néha egy kivilágított olasz kórházhajó halad át a körzeten (fehér test, keresztek; a térképen piros kereszt). Ha eltalálod, hadbíróság: a járőr nem számít, újra kell kezdeni.
+* **Hangok:** viharban és erős hullámzásban 20 m felett hallod a hajón átcsapó hullámokat, viharban a felszínen a szél süvítését is; az aknakábel csikorogva súrolja a hajótestet. Az összes zene és hangeffekt MP3-ban is meghallgatható (`hangok.zip`, `tools/jukebox.py` készíti az emulátorból).
 * **Különleges küldetések:** a 13. küldetésben (Ember a vízben) egy lelőtt Beaufort személyzetét kell kimenteni a gumicsónakból, a 28.-ban (Husky) partfelderítőket kell éjjel kajakkal a szicíliai strand elé vinni. A ponton (fehér jel a térképen) a felszínen kell állni néhány percig.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
@@ -113,6 +117,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Kerek kémlelőnyílás ingyen:** a periszkópkép soronként külön LPT-bejegyzés (128 db). A bal és jobb margó soronként változik, így a kép lekerekített szélét és a körülötte lévő acélkeretet maga a Nick rajzolja, a processzornak ez nem kerül semmibe.
 * **Dupla pufferelés két LPT-vel:** két képpuffer váltja egymást, mindegyikhez saját LPT tartozik. A csere egyetlen portírás (83h) a képváltási megszakításban, ezért nincs villogás, és gyorsabb, mint az első változatban.
 * **Előre megrajzolt műszerfal:** a számlapok, szegecsek, csövek és a térképasztal tömörítve (RLE) van a programban. A mutatók és jelek alól a háttér egy tiszta másolatból kerül vissza.
+* **Gyors képfrissítés:** a periszkópkép kb. 24, a híd kb. 17, a hidrofon kb. 18 képet rajzol másodpercenként (korábban 12, 8,5 és 8). A feliratokból és az állapotsorból csak a megváltozott betűk rajzolódnak újra, csak az a sáv törlődik, ahol hajó vagy part volt, a szárazföld adatai gyorsítótárból jönnek, a hidrofon csíkjai gyors függőleges kitöltéssel készülnek.
 * **Dave:** sztereó hangok (a pingek és robbanások a forrásuk irányából szólnak), zajcsatornás dízel-, illetve villanymotor-hang, burkológörbés effektek (merülési sziréna, torpedóindítás, robbanások, hajótest-recsegés).
 * **128 KB és EXOS:** a program két további része két külön RAM-szegmensben van, és felváltva kerül a 2. lapra (küldetés alatti kód, illetve menük és küldetésképernyők), a képek, szövegek és zenék az adatfájlból töltődnek be, amikor kellenek. A játék saját megszakításkezelővel fut. Mentéskor rövid időre visszaadja a gépet az EXOS-nak, és EXOS-csatornán ír, ezért SD kártyával és lemezzel is működik.
 * Saját, ékezetes 8×8-as betűkészlet; a hajók méretezhető, tükrözhető vektoros (sávos) sziluettjei látószög szerint rövidülnek.
@@ -161,6 +166,8 @@ A forrás felépítése:
 * `tools/promo/` – a plakát és a kazettaborító (a `docs.sh` hívja).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
+* `tools/jukebox.py` – emulátorszkriptet ír, amely felveszi a zenéket és a hangeffekteket (WAV, utána ffmpeg-gel MP3).
+* `tools/prof.py`, `tools/prof3.py` – profilozó: az emulátor `bt` mintáiból függvényenkénti időt számol (lásd CLAUDE.md).
 * `src/` – Z80 forrás. A 0. és 1. lapon futó rész a COM-ban van, a 2. lapra töltött két bővítés a DAT-ban: `code2` (szimuláció, nézetek, fegyverek, társak, súgó) és `code3` (menük, eligazítás, küldetés vége, finálé). A memóriatérkép és a lapváltás szabályai a `CLAUDE.md`-ben.
 * `test/` – fej nélküli ep128emu-futtató (`ephl.cpp`) és tesztszkriptek.
 

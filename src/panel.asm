@@ -1134,6 +1134,14 @@ map_pset:
 ; full redraw (after the screen was rebuilt)
 status_bar:
         call stat_inval
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN+(NICK_STAT&0x3FFF)
+        ld de,WIN+(NICK_STAT&0x3FFF)+1
+        ld bc,10*ROWB-1
+        ld (hl),0
+        ldir
 ; redraw only the characters that changed (panel_step, every 16th loop)
 status_bar_c:
         ld hl,stat_sh
