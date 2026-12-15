@@ -23,7 +23,8 @@ def tune_len(a):
             t+=rd(p+1)[0]; p+=2
         best=max(best,t)
     return best
-L=['wait 700','type              load "file:thedeep.com"|','wait 500']
+# past the opening screen (SPACE): sound only plays from the title on
+L=['wait 700','type              load "file:thedeep.com"|','wait 700','down 46','wait 14','up 46','wait 300']
 MC=9
 tunes=['title','game','brief','victory','sad','funeral','finale']
 info=[]
@@ -37,7 +38,7 @@ for t in tunes:
     info.append((t,n))
 fx=[('ping',0,'sc_ping'),('torp',2,'sc_torp'),('boom',2,'sc_boom'),('klaxon',1,'sc_klaxon'),('beep',1,'sc_beep'),
 ('dchg',2,'sc_dchg'),('creak',1,'sc_creak'),('splash',2,'sc_splash'),('far',2,'sc_far'),('bell',1,'sc_bell'),
-('gun',2,'sc_gun'),('mg',2,'sc_mg'),('plane',2,'sc_plane'),('wave',2,'sc_wave'),('wind',1,'sc_wind'),('rasp',2,'sc_rasp'),('squeal',1,'sc_squeal')]
+('gun',2,'sc_gun'),('mg',2,'sc_mg'),('plane',2,'sc_plane'),('wave',2,'sc_wave'),('wind',1,'sc_wind'),('rasp',2,'sc_rasp'),('squeal',1,'sc_squeal'),('sonar',1,'sc_sonar')]
 L+=['pokes mus_act 0','pokes mus_ch+7 0','pokes mus_ch+16 0','wait 10']
 for name,v,sc in fx:
     a=sym[sc]

@@ -188,6 +188,7 @@ Every DAT overlay that code refers to by its D_ id (D_DCC etc.) must be in mkdat
 ## Free patrol setup menu (2026-12-16)
 
 - mode_menu item 1 calls `fp_menu` (logst.asm stub) -> DAT overlay `fpm` (src/fpmenu.asm, strings src/gen/fpm.inc from the FPM table at the end of tools/splashpic.py). Choices persist in `fp_cfg` (5 bytes, logst.asm, code3): weather, time, convoy, hospital, friends. INDULÁS copies free_rec to mis_rec and sets MR_HOUR, MR_FLAGS (allies) and **MR_CFG = mis_rec+15** (was always 0 in mission records): bits 0-2 convoy size (ships.asm convoy_spawn sets conv_num = v-1 after its inc), bits 3-5 weather (land.asm wx_init, table `wx_cfgt`), bit 6 hospital always / bit 7 never (mission.asm hosp_init). mission_again no longer copies free_rec for GM_FREE (the menu filled mis_rec; retry keeps it). allies_init no longer checks GM_CAREER (non-career records have flags 0).
+- tools/jukebox.py (used by tools/hangok.sh) now presses SPACE past the opening screen first (before it, all recordings were silent); it also records the sonar ping (f_sonar -> fx_20_szonar_csippanas.mp3).
 - Tests: test/fp_hu.src, fp_en.src (manual fig 3/a: docs/img/v27_*_fpmenu.png = fp2.ppm).
 
 ## Opening screen and start-up video (2026-12-16)

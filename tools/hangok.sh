@@ -115,6 +115,7 @@ f_wind fx_15_vihar_szelsuvitas
 f_rasp fx_16_aknakabel_surlodas
 f_squeal fx_17_aknakabel_csikorgas
 f_cable fx_18_aknakabel_egyutt
+f_sonar fx_20_szonar_csippanas
 LIST
 (cd "$(dirname "$OUT")" && rm -f "$(basename "$OUT").zip" && zip -q -r "$(basename "$OUT").zip" "$(basename "$OUT")")
 echo
