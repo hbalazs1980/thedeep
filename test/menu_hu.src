@@ -1,0 +1,5 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 400
+wait 30
+shot hu_menu.ppm

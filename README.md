@@ -24,6 +24,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 |---|---|
 | `THEDEEP.SAV` | játékállás (F1 ment, F2 tölt) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
+| `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier járőrnaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
 
@@ -37,9 +38,10 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 
 ## Menük
 
-* **Főmenü:** új játék, játékállás betöltése, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, kilépés.
+* **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), zene be/ki, kilépés.
 * **Játékmód:** gyakorlás (tutorial, lépésről lépésre), szabad járőr, véletlen küldetés, karrier (30 küldetés), vissza a főmenübe.
-* **Karrier:** új karrier vagy a mentett folytatása. A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd vissza a főmenübe.
+* **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 30. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
+* **Járőrnapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
 * Játék közben **ESC / STOP** = szünet; szünetben **M** = vissza a főmenübe, bármely más billentyű = folytatás.
 
@@ -79,7 +81,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
   * apró piros pont: torpedó, apró szürke pont: süllyedő hajó
   * kis fekete négyzet: kikötő
 
-  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4). Rajta a saját hajó fehér, az ellenség piros (hadihajó: csík), a célpont fehér keretes, a szövetséges homokszínű gyűrű.
+  A **teljes képernyős térkép** (<kbd>TAB</kbd>) a szárazföldet is mutatja, és az <kbd>N</kbd> billentyűvel nagyítható (X1, X2, X4). Rajta a saját hajó fehér, az ellenség piros (hadihajó: csík), a célpont fehér keretes, a szövetséges homokszínű gyűrű, az aknazár sűrű piros pontozás, a különleges küldetés találkozási pontja fehér keret fehér ponttal.
 
   Alatta a méretarány látható.
 
@@ -94,10 +96,13 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.
 * A hajó egy brit **U-osztályú** tengeralattjáró: a felszínen dízellel legfeljebb kb. 11 csomó, víz alatt villanymotorral kb. 9 csomó (az U-osztály valós adatai).
-* **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 10%-uk nem robban), újratöltés 3 perc játékidő. A felszínen 12 fontos fedélzeti löveg (120 lövés) és Lewis-géppuska a repülők ellen.
+* **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 10%-uk nem robban, néhány rendellenesen fut, viharban többször), újratöltés 3 perc játékidő. Az **F** a futási mélységet váltja: sekély (3 m, minden hajót talál) vagy mély (5 m, átfut a rombolók és naszádok alatt, a teherhajókat középen töri ketté). A felszínen 12 fontos fedélzeti löveg (120 lövés) és Lewis-géppuska a repülők ellen.
 * **Ellenség:** a rombolók mélységi bombát dobnak, és ha a felszínen vagy 4,5 km-en belül, ágyúval lőnek. Egyes felfegyverzett teherhajók is visszalőnek. Nappal repülőgépek járőröznek, a felszínen vagy sekély mélységben bombáznak.
 * **Hajótípusok:** teherhajó (egy torpedó), tartályhajó (két torpedó), romboló (Soldati/Navigatori: 32 csomóval vadászik, 6-os bombasorozat), torpedónaszád (Spica: kisebb, fordulékonyabb, 4-es sorozat). Minden típus a saját fordulóképességével, gyorsulásával és fegyverzetével mozog.
 * **Flottás küldetések és rádió** (a karrier 11., 12., 18., 20., 23., 24., 26., 29. és 30. küldetése): a tengeren vannak a 10. flottilla U-osztályú társhajói, és Máltán vár a K-erő (cirkáló + romboló). Rádió csak 14 m-nél sekélyebben működik: <kbd>1</kbd> konvojjelentés (erre fut ki a K-erő), <kbd>2</kbd> támadási jel a társaknak, <kbd>3</kbd> helyzetjelentés. A társak jelentik a konvojt, követik és torpedóval támadják, a K-erő éjszakai tűzharcot vív, a kísérők feléjük fordulnak. A flotta típusú feladatnál a közösen elsüllyesztett tonna számít. A hadjárat végén a küldetések hosszabbak (60–120 perc), több konvojjal.
+* **Aknazárak:** négy aknamező (Szicília előtt 60 m-ig, Lampedusa előtt 25 m-ig, Málta előtt 1942-től 40 m-ig), a térképen piros pontozás. Az aknák mélysége alatt biztonságban vagy, felette minden megtett méter kockázat.
+* **Időjárás:** küldetésenként változik: sima tenger, enyhe hullámzás, erős hullámzás, vihar, nyugodt időben néha köd. Viharban rövidebb a látótávolság és a hidrofon hallótávolsága, periszkópmélységben dobálnak a hullámok, a felszínen lassabb vagy, repülők nem jönnek. Ködben 2,5 km a látótávolság. A H oldal kiírja az időjárást.
+* **Különleges küldetések:** a 13. küldetésben (Ember a vízben) egy lelőtt Beaufort személyzetét kell kimenteni a gumicsónakból, a 28.-ban (Husky) partfelderítőket kell éjjel kajakkal a szicíliai strand elé vinni. A ponton (fehér jel a térképen) a felszínen kell állni néhány percig.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
