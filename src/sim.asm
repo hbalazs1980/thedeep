@@ -327,6 +327,7 @@ sim_tick:
         call night_tick
         call mine_tick
         call wx_heave
+        call son_tick
         jp air_tick
 
 clock_tick:

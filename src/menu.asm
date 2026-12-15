@@ -4,9 +4,10 @@
 MS_CTRL     equ 1               ; special item: control mode text
 MS_MUS      equ 2               ; special item: music on/off
 MS_DIFF     equ 3               ; special item: difficulty
-MS_SKY      equ 4               ; special items 4..6: on/off settings (ms_tab)
+MS_SKY      equ 4               ; special items 4..7: on/off settings (ms_tab)
 MS_AIM      equ 5
 MS_MAP      equ 6
+MS_SON      equ 7
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -95,10 +96,8 @@ menu_draw:
         jr nz,.str
         ld de,s_mus0
         jr .str
-.tg:    sub MS_SKY              ; on/off setting: var, text off, text on
-        ld l,a
+.tg:    sub MS_SKY              ; on/off setting: var, label; + KI/BE in tut_buf
         add a,a
-        add a,l
         add a,a
         ld e,a
         ld d,0
@@ -109,13 +108,17 @@ menu_draw:
         ld d,(hl)
         inc hl
         ld a,(de)
-        or a
-        jr z,.off
-        inc hl
-        inc hl
-.off:   ld e,(hl)
+        ld e,(hl)
         inc hl
         ld d,(hl)
+        ld hl,tut_buf
+        call .cp
+        ld de,y_off
+        or a
+        jr z,.off
+        ld de,y_on
+.off:   call .cp
+        ld de,tut_buf
 .str:   pop hl
         pop bc
         push bc
@@ -140,15 +143,28 @@ menu_draw:
         pop hl
         pop bc
         inc c
-        djnz .it
+        dec b
+        jp nz,.it
         ld de,s_mhint
         ld b,12
         ld a,2
         jp scr_ctext
 
-ms_tab:     dw sky_on, y_sky0, y_sky1
-            dw aid_aim, y_aim0, y_aim1
-            dw aid_map, y_map0, y_map1
+; copy the string DE to HL (HL ends on its 0), A kept
+.cp:    ld c,a
+.c1:    ld a,(de)
+        ld (hl),a
+        inc de
+        inc hl
+        or a
+        jr nz,.c1
+        dec hl
+        ld a,c
+        ret
+ms_tab:     dw sky_on, y_sky
+            dw aid_aim, y_aim
+            dw aid_map, y_map
+            dw son_on, y_son
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
 diff_strs:  dw s_diff0, s_diff1, s_diff2
 
@@ -168,9 +184,19 @@ title_frame:
         call z,xc_ships_tick
         call xc_render_view
         ld a,(frame_cnt)
-        and 63
+        and 7
         ret nz
-        jp status_bar
+; the game's status line is in view above the title picture: keep it blank
+stat_blank:
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld hl,WIN+(NICK_STAT&0x3FFF)
+        ld de,WIN+(NICK_STAT&0x3FFF)+1
+        ld bc,10*ROWB-1
+        ld (hl),0
+        ldir
+        ret
 
 ; ---------------------------------------------------------------------
 main_menu:
@@ -252,7 +278,6 @@ main_menu:
         ld a,3
         jr .again
 .lang:  call lang_toggle
-        call status_bar
         ld a,5
         jp .again
 .log:   call log_view
@@ -289,7 +314,7 @@ set_menu:
 .again: ld hl,st_def
         ld de,y_mset
         call menu_run
-        cp 3
+        cp 4
         jr nc,.back             ; BACK or ESC
         push af
         add a,a
@@ -307,8 +332,8 @@ set_menu:
         jr .again
 .back:  ld a,8
         jp main_menu.again
-st_def:     db 4 : dw MS_AIM, MS_MAP, MS_SKY, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on
+st_def:     db 5 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, s_mback
+st_vars:    dw aid_aim, aid_map, sky_on, son_on
 
 mode_menu:
         xor a

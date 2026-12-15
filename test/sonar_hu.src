@@ -1,0 +1,183 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+pokes clk_hour 11
+wait 100
+w16 sub_x 16000
+w16 sub_y 16000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+w16 conv_spd 0
+w16 conv_wait 30000
+pokes clk_hour 11
+pokes sub_depth+1 40
+w16 sub_vz 0
+pokes ballast 128
+pokes peri_up 0
+pokes engine 1
+w16 sub_x 32000
+w16 sub_y 32000
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+shot son.ppm
+pokes son_on 0
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2
+wait 25
+peeks voices 2

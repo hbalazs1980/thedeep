@@ -657,7 +657,7 @@ save_name:  db SVN_LEN
             db SAVE_NAME
 SVN_LEN equ $-save_name-1
 SAVE_SLOT equ save_name+8           ; the digit of THEDEEPn.SAV
-load_buf:   ds 4
+load_buf    equ dat_buf+600 ; 4 bytes: the save magic (dat_buf is free then)
 slot_mode:  db 0            ; 0 save, 1 load (F1 / F2)
 
 ; ask EXOS for the video segments we draw into (so EXOS never puts
@@ -738,7 +738,7 @@ seg_y:      db 0
 cur_p2:     db 0
 seg_got:    db 0
 seg_fp:     dw 0
-seg_free:   ds 16
+seg_free    equ dat_buf     ; 16 bytes, only at start-up (before any dat_load)
 exos_irq:   ds 3
 exos_st:    ds 8
 loop_cnt:   dw 0

@@ -20,6 +20,7 @@ FX_WAVE     equ 14
 FX_WIND     equ 15
 FX_RASP     equ 16
 FX_SQUEAL   equ 17
+FX_SONAR    equ 18
 
 PAN_C       equ 0
 PAN_L       equ 1
@@ -315,8 +316,15 @@ fx_table:
         db 1 : dw sc_wind : db 0
         db 2 : dw sc_rasp : db 0
         db 1 : dw sc_squeal : db 0
+        db 0 : dw sc_sonar : db 0
 
 ; step: frames, freq(2), vol, decay, slide
+; distant sonar through the hull (SETTINGS: SONAR PING): the ping dies away
+; after 14 frames, then its faint echo
+sc_sonar:   db 22 : dw 124 : db 28,2,0
+            db 20 : dw 124 : db 9,1,0
+            db 0
+son_on:     db 1
 sc_ping:    db 3 : dw 104 : db 44,0,0
             db 30 : dw 104 : db 44,1,0
             db 20 : dw 104 : db 0,0,0

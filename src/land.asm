@@ -1242,6 +1242,28 @@ wx_heave:
         ld (sub_vz),hl
         ret
 
+; ambient sonar (SETTINGS: SONAR PING, son_on): now and then, at X1 and
+; deeper than 10 m, a distant ping and its echo through the hull
+son_tick:
+        ld a,(son_on)
+        or a
+        ret z
+        ld a,(time_scale)
+        or a
+        ret nz
+        ld a,(sub_depth+1)
+        cp 10
+        ret c
+        call rnd
+        cp 3                    ; about every 85 game s (~10 s at X1)
+        ret nc
+        call rnd
+        and 1
+        inc a                   ; PAN_L / PAN_R
+        ld b,a
+        ld a,FX_SONAR
+        jp snd_amb
+
 ; storm sounds: breaking seas (louder the shallower), gale howl on the surface
 wx_sound:
         ld a,(sub_depth+1)

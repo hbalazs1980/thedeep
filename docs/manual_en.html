@@ -53,7 +53,7 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
 5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Controls: keyboard and joystick<br>
 9. Handling the submarine<br>10. Weapons<br>11. Our boat: HMS UNDERTOW<br>12. British units: our comrades<br>13. The enemy: Italian and German ships<br>
-14. Fleet missions and the radio<br>15. The campaign: the story of the 30 missions<br>16. Harbour and resupply<br>17. Time of day, weather, time acceleration<br>18. Tactical tips<br>19. Technical notes
+14. Fleet missions and the radio<br>15. The campaign: the story of the 30 missions<br>16. Harbour and resupply<br>17. Time of day, weather, time acceleration<br>18. Tactical tips<br>19. Technical notes<br>20. Sounds
 </div>
 
 <h2>1. About the game</h2>
@@ -95,7 +95,7 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>LANGUAGE</td><td>English / Hungarian. All texts switch, including missions and briefings.</td></tr>
 <tr><td>MUSIC</td><td>Background music on/off (in the game: <kbd>F3</kbd>).</td></tr>
 <tr><td>REDEFINE KEYS</td><td>Put any game function on any key (see below).</td></tr>
-<tr><td>SETTINGS</td><td>Submenu: aiming aid, chart contacts and sky graphics on or off (see below).</td></tr>
+<tr><td>SETTINGS</td><td>Submenu: aiming aid, chart contacts, sky graphics and sonar ping on or off (see below).</td></tr>
 <tr><td>EXIT GAME</td><td>Back to IS-BASIC.</td></tr>
 </table>
 <h3>Settings: convenience aids and realistic play</h3>
@@ -104,9 +104,10 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>AIMING AID: ON / OFF</td><td>A small yellow ▼ mark in the periscope shows where to aim so that the torpedo hits the ship (chapter 10).</td></tr>
 <tr><td>CHART CONTACTS: ON / OFF</td><td>On the full chart (<kbd>TAB</kbd>): fresh radar contacts beyond 9 km, ships within 9 km even when you neither see nor hear them, and a <b>red ring</b> round ships that have detected you and are hunting you (chapter 7).</td></tr>
 <tr><td>SKY GRAPHICS: ON / OFF</td><td>Clouds, sun, moon and stars (off makes the game a little faster, see chapter 17).</td></tr>
+<tr><td>SONAR PING: ON / OFF</td><td>Under water (below 10 m) a soft, eerie sonar ping sounds now and then, from the left or the right: atmosphere only, it marks no ship. The ASDIC ping of hunting destroyers always sounds regardless (chapter 20).</td></tr>
 </table>
-<div class="note"><b>Realistic play:</b> the aiming aid and the chart contacts are <b>convenience aids</b> that did not exist in reality: the captain judged the target's speed and course by eye through the periscope, and nobody told him which destroyer had picked him up. For a realistic game switch both off: you then estimate the lead yourself, and the chart shows only the ships you can see or hear right now. Both are on by default. Sky graphics is not an aid, only looks.</div>
-<figure><img src="img/v26_en_settings.png" style="width:60%"><figcaption>Figure 1b – The SETTINGS submenu: the aiming aid selected (red), below it chart contacts, sky graphics and BACK.</figcaption></figure>
+<div class="note"><b>Realistic play:</b> the aiming aid and the chart contacts are <b>convenience aids</b> that did not exist in reality: the captain judged the target's speed and course by eye through the periscope, and nobody told him which destroyer had picked him up. For a realistic game switch both off: you then estimate the lead yourself, and the chart shows only the ships you can see or hear right now. Both are on by default. Sky graphics and the sonar ping are not aids, only looks and atmosphere.</div>
+<figure><img src="img/v26_en_settings.png" style="width:60%"><figcaption>Figure 1b – The SETTINGS submenu: the aiming aid selected (red), below it chart contacts, sky graphics, sonar ping and BACK.</figcaption></figure>
 <h3>Redefining the keys</h3>
 <p>The <b>REDEFINE KEYS</b> item of the main menu lists the 34 game functions in two columns with their keys. <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> select,
 and after <kbd>ENTER</kbd> (or <kbd>SPACE</kbd>) the game asks: <b>“PRESS THE NEW KEY!”</b>. The key you press now belongs to the selected function.
@@ -152,7 +153,7 @@ THEDEEP.SAV files of earlier versions cannot be loaded by this version.</p>
 <figcaption>Figure 4 – Left: the TRAINING menu with the five lessons. Right: at the end of a lesson the "TRAINING COMPLETE" picture (morning off Malta, the "BZ" (well done) flag hoist on the periscope standard); SPACE takes you back to the TRAINING menu with the next lesson highlighted.</figcaption></figure>
 <p><b>1. Controls and steering.</b> First the game stops and shows you the panel (see below). Then: <kbd>←</kbd> <kbd>→</kbd> rudder; you start stopped and move the telegraph one step at a time: <kbd>Q</kbd> slow ahead, <kbd>Q</kbd> <kbd>Q</kbd> half, then full speed; <kbd>A</kbd> slow down all the way to STOP (the boat does not stop at once, she slows down gradually), <kbd>A</kbd> once more: astern; finally <kbd>Q</kbd> a few times: full speed ahead again; <kbd>T</kbd> time warp (X1/4/8/16/32); <kbd>T</kbd> again until X1.</p>
 <p><b>2. Navigation: views, chart, radar.</b> <kbd>Z</kbd> <kbd>X</kbd> look around from the bridge, <kbd>R</kbd> ahead again; <kbd>B</kbd> binoculars, <kbd>B</kbd> again: down; <kbd>TAB</kbd> full chart (<kbd>TAB</kbd>/<kbd>ESC</kbd>: back); <kbd>M</kbd> scale of the small chart; <kbd>V</kbd> outside view, <kbd>V</kbd> again: back; finally <kbd>Y</kbd> <b>radar</b>, <kbd>SPACE</kbd>: start transmitting and turn the aerial (<kbd>Z</kbd> <kbd>X</kbd>; the dial top right shows where it points) south-west towards Malta until the coast echo appears at 4–8 km; <kbd>Y</kbd>: back to the bridge (the set keeps transmitting, the red RADAR lamp on the panel is lit); last, <kbd>U</kbd>: switch the transmitter off from the bridge (chapter 7). Each view is shown to you the first time you open it.</p>
-<p><b>3. Diving, echo sounder.</b> <kbd>P</kbd> periscope down; <kbd>E</kbd> electric motor; <kbd>W</kbd> flood: dive; at about 10 m blow the TANKS back to the red mark with <kbd>S</kbd>, so the boat stops and holds her depth (<kbd>↑</kbd> <kbd>↓</kbd> dive planes: fine-tuning while moving); <kbd>L</kbd> the <b>echo sounder</b> (paper trace), <kbd>SPACE</kbd>: switch it on; dive below 40 m (the hydrophone picture replaces the periscope, the trace shows the seabed); <kbd>;</kbd> (semicolon): switch it off from any view, as escorts can hear it (the ECHO SOUNDER lamp goes out); <kbd>S</kbd> blow: surface; <kbd>E</kbd> diesel: charges the battery.</p>
+<p><b>3. Diving, echo sounder.</b> <kbd>P</kbd> periscope down; <kbd>E</kbd> electric motor; <kbd>W</kbd> flood: dive; at about 10 m blow the TANKS back to the red mark with <kbd>S</kbd>, so the boat stops and holds her depth (<kbd>↑</kbd> <kbd>↓</kbd> dive planes: fine-tuning while moving); <kbd>L</kbd> the <b>echo sounder</b> (paper trace), <kbd>SPACE</kbd>: switch it on; dive below 40 m (the hydrophone picture replaces the periscope, the trace shows the seabed, and down there a soft sonar ping sounds now and then, chapter 20); <kbd>;</kbd> (semicolon): switch it off from any view, as escorts can hear it (the ECHO SOUNDER lamp goes out); <kbd>S</kbd> blow: surface; <kbd>E</kbd> diesel: charges the battery.</p>
 <figure><img src="img/v22_en_echostep.png" style="width:72%"><figcaption>Figure 5 – Lesson 3: the message line asks you to switch on the echo sounder ("L: ECHO SOUNDER, SPACE: SWITCH IT ON!").</figcaption></figure>
 <p><b>4. Attack: periscope, torpedo.</b> You start at 10 m on the electric motor. <kbd>P</kbd> raise the periscope; <kbd>Z</kbd> <kbd>X</kbd> turn it, <kbd>N</kbd> zoom X4; a target ship comes: aim ahead of it (with the aiming aid on, the message line reminds you: "AIMING AID: PUT THE LINE UNDER ▼", i.e. turn the periscope line under the yellow ▼, chapter 10), <kbd>SPACE</kbd> torpedo (it runs where the periscope looks); wait until it sinks, and if the torpedo missed, fire again.</p>
 <p><b>5. Return to harbour.</b> <kbd>T</kbd> time warp, find the harbour to the south-west on the chart (<kbd>TAB</kbd>) and stop within 900 m of it.</p>
@@ -895,4 +896,31 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <li>Music plays on two tone channels, sound effects on the third and the noise channel. Pings and explosions are stereo, coming from the direction of their source.</li>
 <li>Saving goes through an EXOS channel, so it works with SD cards and disks.</li>
 </ul>
+
+<h2 class="brk">20. Sounds: what you hear and what causes it</h2>
+<p>A submarine captain often had only his ears to go by. In the game every sound has a cause; sounds are stereo and come from the direction of their source (left or right), so your ears help you find your way too.</p>
+<table><tr><th style="width:30%">Sound</th><th>What causes it, what it means</th></tr>
+<tr><td><b>Sharp, ringing “ping”</b> (from the ship's direction)</td><td>The <b>ASDIC</b> (active sonar) of a <b>destroyer or escort hunting you</b> within 7 km. It stays and cannot be switched off: if you hear it, they are looking for you. Go deeper (below the thermocline if you can), slow down, turn away.</td></tr>
+<tr><td><b>Soft, drawn-out, eerie ping</b> (now left, now right)</td><td>The <b>atmospheric sonar ping</b>: below 10 m, at X1, about every 10 seconds, for the feeling of the silent deep. It means no danger and does not mark any ship. Switch it off with <b>SETTINGS → SONAR PING: OFF</b> in the main menu.</td></tr>
+<tr><td><b>Deep, rumbling, throbbing engine</b></td><td>The <b>diesels</b> (surface only). The faster you go, the louder and quicker the throb.</td></tr>
+<tr><td><b>Quiet, steady hum</b></td><td>The <b>electric motors</b>. The pitch rises with speed; stopped, it is silent.</td></tr>
+<tr><td><b>Klaxon</b> (honking)</td><td>You flood the tanks (<kbd>W</kbd>): <b>diving</b>.</td></tr>
+<tr><td><b>Alarm bell</b>, the ALARM lamp flashing</td><td>The enemy has seen you and is depth-charging, shooting or ramming: <b>action stations</b>.</td></tr>
+<tr><td><b>Short beep</b></td><td>An important message in the message line: e.g. convoy sighted, edge of the patrol area, battery or fuel running low, damage, the diesels only run on the surface, torpedo running depth (<kbd>F</kbd>).</td></tr>
+<tr><td><b>Hissing whoosh</b></td><td>Our <b>torpedo leaves the tube</b>.</td></tr>
+<tr><td><b>Splash</b></td><td>The destroyer <b>drops depth charges</b> (“DEPTH CHARGES!”).</td></tr>
+<tr><td><b>Huge close explosion</b></td><td><b>Depth charge within 500 m</b>: damage is likely. It also sounds when the mission is lost.</td></tr>
+<tr><td><b>Dull distant boom</b></td><td>A depth charge further away, or an enemy ship's <b>gun firing at you</b> on the surface (from the ship's direction).</td></tr>
+<tr><td><b>Explosion</b></td><td>Torpedo hit, ship sinking, ramming, striking a mine, aircraft shot down; our comrades' hits too.</td></tr>
+<tr><td><b>Gunshot</b></td><td>Our <b>deck gun</b> (<kbd>G</kbd>), or our comrades' guns in the distance.</td></tr>
+<tr><td><b>Rattling burst</b></td><td>The <b>Lewis gun</b> (<kbd>J</kbd>).</td></tr>
+<tr><td><b>Growing aircraft drone</b></td><td>An enemy <b>aircraft</b> is coming: dive!</td></tr>
+<tr><td><b>Whistle and explosion overhead</b></td><td>The aircraft <b>drops a bomb</b>.</td></tr>
+<tr><td><b>Creaking, groaning</b></td><td>The hull creaks under pressure <b>below 100 m</b>: the boat is taking damage, go up!</td></tr>
+<tr><td><b>Scraping, sharp squeal</b></td><td>A <b>mine mooring cable</b> is scraping the hull: you are under a minefield, careful!</td></tr>
+<tr><td><b>Roaring breakers</b></td><td>Rough sea: the waves can be heard <b>shallower than 20 m</b>.</td></tr>
+<tr><td><b>Howling wind</b></td><td>A gale, on the <b>surface</b> only.</td></tr>
+</table>
+<p><b>Music.</b> A march plays on the title screen; a stirring tune at the briefing; a quiet repeating theme during the mission; victory music after a successful mission, a sad tune after a failure, the motif of Chopin's funeral march when the boat is lost; a festive march at the end of the campaign.</p>
+<p>The echo sounder (<kbd>L</kbd>) and the radar (<kbd>Y</kbd>) are silent in the game: you read the sounder on its paper trace and the radar on its A-scope.</p>
 </body></html>
