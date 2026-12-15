@@ -432,7 +432,6 @@ rnd:
         INCLUDE "gen/strings.inc"
         INCLUDE "gen/palettes.inc"
         INCLUDE "gen/lpt.inc"
-        INCLUDE "gen/ships.inc"
         INCLUDE "gen/vis.inc"
         INCLUDE "gen/panelgfx.inc"
         INCLUDE "gen/dat.inc"
@@ -470,6 +469,7 @@ code2_end:
 code3:
         INCLUDE "menu.asm"
         INCLUDE "mission.asm"
+        INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
         ASSERT code3_end <= 0xC000
         SAVEBIN "../build/dat/code3.bin",code3,code3_end-code3

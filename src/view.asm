@@ -488,6 +488,7 @@ render_ship:
         add a,a
         ld l,a
         ld h,0
+        call map_y              ; ship sprites live in code3 (seg_y)
         ld de,spr_table
         add hl,de
         ld a,(hl)
@@ -573,7 +574,8 @@ render_ship:
         ld hl,rs_dy
         dec (hl)
         jr nz,.row
-.done:  call ship_lights
+.done:  call map_x              ; back to the in-game code
+        call ship_lights
         ; smoke/fire for sinking ships
         ld a,(rs_sinking)
         or a
