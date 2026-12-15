@@ -149,16 +149,50 @@ draw_land:
         ld a,(sub_depth+1)
         cp 15
         ret nc                  ; only at periscope depth or on the surface
+        ; distances, sizes: recomputed every 8th frame or on a zoom change
+        ld a,(zoom)
+        ld hl,dl_zoom
+        cp (hl)
+        ld (hl),a
+        ld a,1
+        jr nz,.u
+        ld a,(frame_cnt)
+        and 7
+        ld a,1
+        jr z,.u
+        xor a
+.u:     ld (dl_upd),a
+        ld hl,dl_cache
+        ld (dl_cp),hl
         ld ix,land_feat
         ld b,LAND_NF
 .f:     push bc
         call .one
+        ld hl,(dl_cp)
+        ld de,8
+        add hl,de
+        ld (dl_cp),hl
         pop bc
         ld de,9
         add ix,de
         djnz .f
         ret
-.one:   ; delta from our boat
+.one:   ld a,(dl_upd)
+        or a
+        call nz,.calc
+        ld hl,(dl_cp)
+        ld a,(hl)
+        or a
+        ret z                   ; out of sight
+        inc hl
+        ld de,dl_brg
+        ld bc,7
+        ldir                    ; dl_brg, dl_w, dl_h, dl_step
+        jp .draw
+.inv:   ld hl,(dl_cp)
+        ld (hl),0
+        ret
+.calc:  ; delta from our boat
         ld l,(ix+0)
         ld h,(ix+1)
         ld de,(sub_x)
@@ -188,7 +222,7 @@ draw_land:
         ld de,(dl_d)
         or a
         sbc hl,de
-        ret c
+        jr c,.inv
 .vok:   ; d / 64 (at least 4: closer than 256 m we are on the beach)
         ld hl,(dl_d)
         ld b,6
@@ -224,7 +258,26 @@ draw_land:
         jr nz,.h1
         inc a                   ; at least one line
 .h1:    ld (dl_h),a
-        ; centre x
+        ; narrowing per line (8.8): w * shape / h
+        ld a,(ix+8)
+        ld e,a
+        ld d,0
+        ld a,(dl_w)
+        call mul16x8            ; HL = w * shape
+        ld a,(dl_h)
+        ld e,a
+        ld d,0
+        call div16
+        ld (dl_step),hl
+        ld hl,(dl_cp)
+        ld (hl),1
+        inc hl
+        ex de,hl
+        ld hl,dl_brg
+        ld bc,7
+        ldir
+        ret
+.draw:  ; centre x
         ld hl,(dl_brg)
         ld de,(view_brg)
         or a
@@ -252,17 +305,6 @@ draw_land:
         ld de,160
         add hl,de
         ld (dl_xc),hl
-        ; narrowing per line (8.8): w * shape / h
-        ld a,(ix+8)
-        ld e,a
-        ld d,0
-        ld a,(dl_w)
-        call mul16x8            ; HL = w * shape
-        ld a,(dl_h)
-        ld e,a
-        ld d,0
-        call div16
-        ld (dl_step),hl
         ld hl,(dl_w)
         ld h,l
         ld l,0
@@ -312,11 +354,15 @@ draw_land:
         ret
 
 dl_d:       dw 0
-dl_brg:     dw 0
+dl_brg:     dw 0                ; dl_brg .. dl_step: copied to/from dl_cache
 dl_w:       dw 0
 dl_h:       db 0
-dl_xc:      dw 0
 dl_step:    dw 0
+dl_xc:      dw 0
+dl_upd:     db 0
+dl_zoom:    db 0xFF
+dl_cp:      dw 0
+dl_cache:   ds 8*LAND_NF,0      ; per feature: visible, brg, w, h, step
 dl_hw:      dw 0
 
 ; =====================================================================

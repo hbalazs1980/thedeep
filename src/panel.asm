@@ -119,7 +119,7 @@ ps_table:
         dw ps_depth, ps_speed, ps_compass, ps_tele
         dw ps_bat, ps_air, ps_oxy, ps_fuel
         dw ps_ball, ps_dmg, ps_torp, ps_lamps
-        dw draw_map, status_bar, msg_tick, engine_sound
+        dw draw_map, status_bar_c, msg_tick, engine_sound
 
 ; ---------------------------------------------------------------------
 ; dials. struct: +0 valid, +1 angle, +2 cx, +3 counter col,
@@ -1131,8 +1131,20 @@ map_pset:
         jp pset
 
 ; ---------------------------------------------------------------------
+; full redraw (after the screen was rebuilt)
 status_bar:
-        ld a,SEG_VA
+        call stat_inval
+; redraw only the characters that changed (panel_step, every 16th loop)
+status_bar_c:
+        ld hl,stat_sh
+        ld (lbl_ptr),hl
+        ld a,1
+        ld (lbl_on),a
+        call .draw
+        xor a
+        ld (lbl_on),a
+        ret
+.draw:  ld a,SEG_VA
         ld (cur_p3),a
         out (0xB3),a
         xor a
@@ -1191,6 +1203,17 @@ status_bar:
         add hl,de
         ld (txt_ptr),hl
         ret
+
+; forget the status line shadow (first B = 40 columns, or 8 from stat_inval8)
+stat_inval:
+        ld b,40
+stat_inv_b:
+        ld hl,stat_sh
+.l:     ld (hl),0xFF
+        inc hl
+        djnz .l
+        ret
+stat_sh:    ds 40,0xFF
 
 ; ---------------------------------------------------------------------
 ; DE = message, A = colour (1 yellow, 2 red, 3 cyan)

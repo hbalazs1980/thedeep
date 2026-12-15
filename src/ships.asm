@@ -631,9 +631,21 @@ ship_tick:
         ; under strong time warp only every 4th second (saves CPU time)
         ld a,(time_scale)
         cp 3
-        jr c,.full
+        jr c,.ts
         ld a,(clk_sec)
         and 3
+        jr nz,.cached
+        jr .full
+.ts:    ; ships beyond 4 km: every other second (odd/even slots alternate)
+        ld a,(ix+SH_DIST+1)
+        cp 16
+        jr c,.full
+        ld a,ixl
+        rrca
+        ld b,a
+        ld a,(clk_sec)
+        xor b
+        and 1
         jr nz,.cached
 .full:  call obj_delta
         push de

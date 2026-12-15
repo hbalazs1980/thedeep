@@ -111,19 +111,34 @@ render_view:
         jr nz,.part
         ld a,(view_mode)
         or a
-        jr nz,.full
-        ld a,(title_mode)
+        jr z,.pm
+        ld a,(force_full)
+        or a
+        jr z,.hyc
+        jr .ff
+.pm:    ld a,(title_mode)
         or a
         jr nz,.full
         ld a,(force_full)
         or a
         jr z,.part
-        dec a
+.ff:    dec a
         ld (force_full),a
-.full:  ld a,VIEW_H
+.full:  call lbl_inval
+        ld a,VIEW_H
         call vclear
         jr .cl
-.part:  ld a,14
+.hyc:   ; hydrophone: all but the label row (rows 12..19)
+        ld a,12
+        call vclear
+        ld b,20
+        ld c,VIEW_H-20
+        call vclear_rows
+        jr .cl
+.part:  ld a,(frame_cnt)
+        and 31
+        call z,lbl_inval        ; now and then repaint the labels anyway
+        ld a,12
         call vclear
         ; band drawn last time into this buffer
         ld a,(back_buf)
@@ -135,9 +150,11 @@ render_view:
         ld a,(hl)               ; lo
         inc hl
         ld c,(hl)               ; hi
-        cp 14
+        cp 20
+        call c,lbl_inval        ; something was drawn over the label row
+        cp 12
         jr nc,.lo
-        ld a,14
+        ld a,12
 .lo:    ld b,a
         ld a,c
         sub b
@@ -174,6 +191,14 @@ render_view:
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
+
+; 8192 / h for the ship row step (h = 0..90)
+tbl_rcp:    dw 0
+rcp_n = 1
+        DUP 90
+        dw 8192/rcp_n
+rcp_n = rcp_n+1
+        EDUP
 force_full: db 2
 
 uw_shared:  db HYD_C1, HYD_C2, HYD_C3
@@ -457,24 +482,37 @@ render_ship:
         add hl,de
         ld a,1
         jp hline
-.big:   ; row step = 8192 / H
+.big:   ; row step = 8192 / H (table)
         ld a,(rs_h)
-        ld e,a
-        ld d,0
-        ld hl,8192
-        call div16
+        ld l,a
+        ld h,0
+        add hl,hl
+        ld de,tbl_rcp
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
         ld (rs_rowstep),hl
-        ; scale table
+        ; scale table: entry i = i * 2L / 256, 129 entries (unrolled x8)
         ld hl,(rs_l)
         add hl,hl
-        ex de,hl                ; step
-        ld hl,0
-        ld ix,scl_tab
-        ld b,129
-.st:    ld (ix+0),h
-        inc ix
-        add hl,de
-        djnz .st
+        ld b,h
+        ld c,l                  ; step
+        ld de,0
+        ld hl,scl_tab
+        ld a,16
+.st:
+        DUP 8
+        ld (hl),d
+        inc hl
+        ex de,hl
+        add hl,bc
+        ex de,hl
+        EDUP
+        dec a
+        jr nz,.st
+        ld (hl),d
         ; sprite
         ld a,(rs_type)
         cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
@@ -767,9 +805,17 @@ draw_torp_wakes:
 
 ; ---------------------------------------------------------------------
 draw_reticle:
-        ; vertical line (pixels 159,160: byte 39 pixel 3, byte 40 pixel 0)
-        ld hl,WIN+16*ROWB+39
-        ld b,30
+        ; the reticle is redrawn in place every frame: keep it out of the
+        ; band of rows to clear (only ships, land and effects count)
+        ld hl,(hl_ymin)
+        push hl
+        call .draw
+        pop hl
+        ld (hl_ymin),hl
+        ret
+.draw:  ; vertical line (pixels 159,160: byte 39 pixel 3, byte 40 pixel 0)
+        ld hl,WIN+20*ROWB+39
+        ld b,26
         call vbar
         ld hl,WIN+(HORIZON+14)*ROWB+39
         ld b,40
@@ -810,22 +856,7 @@ draw_reticle:
         sbc hl,de
         jr nc,.back
         add hl,de
-.mk:    push hl
-        ld b,11
-        ex de,hl
-        ld hl,2
-        add hl,de
-        ld a,3
-        call hline
-        pop hl
-        push hl
-        ld b,12
-        ex de,hl
-        ld hl,2
-        add hl,de
-        ld a,3
-        call hline
-        pop hl
+.mk:    call rt_mark
         ld de,(rt_step)
         add hl,de
         ld de,320
@@ -833,7 +864,20 @@ draw_reticle:
         sbc hl,de
         add hl,de
         jr c,.mk
-        ; labels
+        ; labels: only the characters that changed are drawn (lbl_on)
+        ld a,(back_buf)
+        ld hl,lbl_sh
+        or a
+        jr z,.lb0
+        ld hl,lbl_sh+40
+.lb0:   ld (lbl_ptr),hl
+        ld a,1
+        ld (lbl_on),a
+        call .labels
+        xor a
+        ld (lbl_on),a
+        ret
+.labels:
         ld a,3
         ld (txt_fg),a
         xor a
@@ -890,9 +934,93 @@ draw_reticle:
         ld a,'4'
 .zz:    jp pchar
 
+; bearing mark: 2 pixels of colour 3 at x = HL (0..319), rows 10 and 11 (keeps HL)
+rt_mark:
+        push hl
+        ld a,l
+        and 3
+        ld c,a
+        srl h
+        rr l
+        srl l
+        ld de,WIN+10*ROWB
+        add hl,de
+        ld de,ROWB
+        ld a,c
+        cp 3
+        jr z,.two
+        push hl
+        ld hl,rt_m
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld c,(hl)
+        pop hl
+        ld a,(hl)
+        or c
+        ld (hl),a
+        add hl,de
+        ld a,(hl)
+        or c
+        ld (hl),a
+        pop hl
+        ret
+.two:   ld a,(hl)
+        or 0x11
+        ld (hl),a
+        inc hl
+        ld a,(hl)
+        or 0x88
+        ld (hl),a
+        dec hl
+        add hl,de
+        ld a,(hl)
+        or 0x11
+        ld (hl),a
+        inc hl
+        ld a,(hl)
+        or 0x88
+        ld (hl),a
+        pop hl
+        ret
+rt_m:   db 0xCC,0x66,0x33
+
+; forget what the label row of the back buffer shows (keeps A)
+lbl_inval:
+        push af
+        push hl
+        push bc
+        ld a,(back_buf)
+        ld hl,lbl_sh
+        or a
+        jr z,.b0
+        ld hl,lbl_sh+40
+.b0:    ld b,40
+.l:     ld (hl),0xFF
+        inc hl
+        djnz .l
+        pop bc
+        pop hl
+        pop af
+        ret
+
 ; ---------------------------------------------------------------------
 draw_hydro:
-        ld a,3
+        ld a,(back_buf)
+        ld hl,lbl_sh
+        or a
+        jr z,.hb0
+        ld hl,lbl_sh+40
+.hb0:   ld (lbl_ptr),hl
+        ld a,1
+        ld (lbl_on),a
+        call .lab
+        xor a
+        ld (lbl_on),a
+        jr .gfx
+.lab:   ld a,3
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
@@ -912,8 +1040,8 @@ draw_hydro:
         ld b,3
         call pnum
         ld de,s_m
-        call pstr
-        ; baseline + ticks
+        jp pstr
+.gfx:   ; baseline + ticks
         ld b,104
         ld de,0
         ld hl,320
@@ -923,10 +1051,9 @@ draw_hydro:
 .tk:    push de
         ld b,105
         ld c,4
-        ld hl,2
-        add hl,de
+        ld l,2
         ld a,2
-        call fill_box
+        call vfill
         pop de
         ld hl,40
         add hl,de
@@ -938,9 +1065,9 @@ draw_hydro:
         ld b,96
         ld c,16
         ld de,159
-        ld hl,161
+        ld l,2
         ld a,3
-        call fill_box
+        call vfill
         ; contacts
         ld ix,ships
         ld b,MAX_SHIPS
@@ -995,8 +1122,6 @@ draw_hydro:
         add hl,de
         ex de,hl
         dec de
-        ld hl,3
-        add hl,de
         ld a,103
         sub c
         ld b,a
@@ -1009,7 +1134,8 @@ draw_hydro:
         ld a,2
         jr nz,.cc
         ld a,1
-.cc:    call fill_box
+.cc:    ld l,3
+        call vfill
 .cn:    pop bc
         ld de,SH_SIZE
         add ix,de
@@ -1020,7 +1146,7 @@ draw_hydro:
 .bl:    push bc
         ld a,(ix+1)
         sub 2
-        cp 14
+        cp 22                   ; below the label row (kept between frames)
         jr nc,.bok
         call rnd
         ld (ix+0),a

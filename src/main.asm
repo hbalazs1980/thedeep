@@ -264,27 +264,27 @@ kbd_scan:
 ; pressed again if the key bound to it is down on the real keyboard.
 ; Bindings are unique (the menu swaps), so no key does two things.
 kbd_remap:
+        ld a,(kmap_n)
+        or a
+        ret z
         ld hl,kbd
         ld de,kphys
         ld bc,10
         ldir
-        ld ix,key_def
-        ld b,N_ACT
-.p1:    ld a,(ix+KB_OFS)
-        cp (ix+0)
-        jr z,.n1
-        ld a,(ix+0)
+        ld ix,kmap_list
+        ld b,a
+.p1:    ld a,(ix+0)
         call kaddr
         ld a,(hl)
         or c
         ld (hl),a
-.n1:    inc ix
+        inc ix
+        inc ix
         djnz .p1
-        ld ix,key_def
-        ld b,N_ACT
-.p2:    ld a,(ix+KB_OFS)
-        cp (ix+0)
-        jr z,.n2
+        ld ix,kmap_list
+        ld a,(kmap_n)
+        ld b,a
+.p2:    ld a,(ix+1)
         ld hl,kphys
         call kadd2
         ld a,(hl)
@@ -297,7 +297,37 @@ kbd_remap:
         and (hl)
         ld (hl),a
 .n2:    inc ix
+        inc ix
         djnz .p2
+        ret
+; list the redefined actions (default, bound key) for kbd_remap
+key_prepare:
+        ld hl,key_def
+        ld de,kmap_list
+        ld c,0
+        ld b,N_ACT
+.l:     push bc
+        ld a,(hl)
+        ld bc,KB_OFS
+        push hl
+        add hl,bc
+        cp (hl)
+        jr z,.s
+        ld (de),a
+        inc de
+        ld a,(hl)
+        ld (de),a
+        inc de
+        pop hl
+        pop bc
+        inc c
+        jr .n
+.s:     pop hl
+        pop bc
+.n:     inc hl
+        djnz .l
+        ld a,c
+        ld (kmap_n),a
         ret
 ; A = key code -> HL = its kbd byte, C = bit mask (keeps B)
 kaddr:  ld hl,kbd
@@ -331,7 +361,7 @@ key_load:
         ld de,'K'+'1'*256
         or a
         sbc hl,de
-        ret z
+        jr z,key_prepare
 key_reset:
         ld hl,key_def
         ld de,key_bind
@@ -339,8 +369,9 @@ key_reset:
         ldir
         ld hl,'K'+'1'*256
         ld (key_magic),hl
-        ret
+        jr key_prepare
 key_save:
+        call key_prepare
         ld hl,key_magic
         ld de,key_fname
         ld bc,N_ACT+2

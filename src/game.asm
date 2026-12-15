@@ -802,7 +802,8 @@ alarm_tick:
         call pstr
         xor a
         ld (txt_bg),a
-        ret
+        ld b,8                  ; the lamp covers the name: redraw it later
+        jp stat_inv_b
 alarm_shown: db 0
 bell_t:     db 0
 

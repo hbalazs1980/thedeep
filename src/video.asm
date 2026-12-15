@@ -459,6 +459,137 @@ fill_box:
         jr nz,.lp
         ret
 
+; fast narrow box (hydrophone bars, ticks): DE = x0, L = width 1..4,
+; B = y0, C = rows (>0), A = colour.  Same result as fill_box, row range tracked.
+vfill:
+        ld (vf_c),a
+        ld a,l
+        ld (vf_w),a
+        ld a,d
+        or a
+        jr z,.xok
+        dec a
+        jr nz,.slow             ; negative or too far right
+        ld a,e
+        cp 61
+        jr c,.xok
+.slow:  ld a,(vf_w)
+        ld l,a
+        ld h,0
+        add hl,de
+        ld a,(vf_c)
+        jp fill_box
+.xok:   ld a,b
+        ld hl,hl_ymin
+        cp (hl)
+        jr nc,.t1
+        ld (hl),a
+.t1:    add a,c
+        dec a
+        inc hl
+        cp (hl)
+        jr c,.t2
+        ld (hl),a
+.t2:    ; pixel run (pixel k = bit 7-k), moved right by x0 & 3
+        ld a,(vf_w)
+        ld hl,vf_run-1
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld h,(hl)
+        ld a,e
+        and 3
+        jr z,.ns
+.sh:    srl h
+        dec a
+        jr nz,.sh
+.ns:    ld a,h
+        and 0xF0
+        ld l,a
+        ld a,h
+        rrca
+        rrca
+        rrca
+        rrca
+        and 0x0F
+        or l
+        ld (vf_m1),a
+        ld a,h
+        and 0x0F
+        ld l,a
+        rlca
+        rlca
+        rlca
+        rlca
+        or l
+        ld (vf_m2),a
+        ; address WIN + y0*80 + x0/4
+        push bc
+        ld l,b
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld b,h
+        ld c,l
+        add hl,hl
+        add hl,hl
+        add hl,bc
+        srl d
+        rr e
+        srl e
+        add hl,de
+        ld de,WIN
+        add hl,de
+        pop bc
+        ld b,c
+        push hl
+        push bc
+        ld a,(vf_m1)
+        call .col
+        pop bc
+        pop hl
+        ld a,(vf_m2)
+        or a
+        ret z
+        inc hl
+.col:   ; A = byte mask, HL = top byte, B = rows
+        ld d,a
+        ld a,(vf_c)
+        push hl
+        ld hl,tbl_colpat
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        pop hl
+        and d
+        ld e,a                  ; pattern
+        ld a,d
+        cpl
+        ld d,a                  ; keep mask
+.row:   ld a,(hl)
+        and d
+        or e
+        ld (hl),a
+        ld a,l
+        add a,ROWB
+        ld l,a
+        jr nc,.nc
+        inc h
+.nc:    djnz .row
+        ret
+vf_run: db 0x80,0xC0,0xE0,0xF0
+vf_c:   db 0
+vf_w:   db 0
+vf_m1:  db 0
+vf_m2:  db 0
+
 ; HL -> NB_VIEW colour-0 values, DE -> 3 shared colours (1..3); ISR copies
 set_view_palette:
         ld a,(de)

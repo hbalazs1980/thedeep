@@ -239,3 +239,11 @@ key_bind:   ds N_ACT
 key_fname:  db 11,"THEDEEP.KEY"
 kmap_on:    db 0
 kphys:      ds 10
+kmap_n:     db 0
+kmap_list:  ds 2*N_ACT
+
+; periscope label row cache, one per view buffer (view.asm draw_reticle)
+lbl_on:     db 0
+lbl_col:    db 0
+lbl_ptr:    dw lbl_sh
+lbl_sh:     ds 80,0xFF

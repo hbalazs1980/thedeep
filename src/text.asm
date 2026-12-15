@@ -31,6 +31,8 @@ at_panel:
 
 ; B = pixel row in a view/status bitmap, C = column
 at_rowcol:
+        ld a,c
+        ld (lbl_col),a
         ld a,b
         ld l,a
         ld h,0
@@ -57,6 +59,8 @@ at_status:
 at_msg:
         ld hl,WIN+(NICK_MSG&0x3FFF)
 at_col: ld a,c
+        ld (lbl_col),a
+        ld a,c
         add a,a
         ld e,a
         ld d,0
@@ -94,6 +98,32 @@ pspaces:
 
 ; print character A at txt_ptr, advance
 pchar:
+        ld c,a
+        ld a,(lbl_on)
+        or a
+        jr z,.go
+        ; label cache: skip a character that is already on screen
+        push hl
+        ld hl,lbl_col
+        ld a,(hl)
+        inc (hl)
+        ld hl,(lbl_ptr)
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,c
+        cp (hl)
+        ld (hl),a
+        pop hl
+        jr nz,.go
+        ld hl,(txt_ptr)
+        inc hl
+        inc hl
+        ld (txt_ptr),hl
+        ret
+.go:    ld a,c
         sub 32
         ld l,a
         ld h,0
