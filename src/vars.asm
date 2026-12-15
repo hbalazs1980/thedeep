@@ -109,7 +109,7 @@ tubes:      ds 4            ; 255 ready, 1..n loading, 0 empty
 reserve:    db 0
 tdepth:     db 0            ; torpedo depth: 0 shallow (2 m), 1 deep (5 m)
 sea_state:  db 0            ; 0 calm .. 3 gale
-fog:        db 0            ; 1 = fog (visibility ~2 km)
+fog:        db 0            ; 1 = fog (visibility ~2 km), 2 = overcast, 3 = rain
 peri_up:    db 0
 peri_rel:   dw 0            ; periscope bearing relative to bow (16-bit)
 zoom:       db 0            ; 0 = x1, 1 = x4
@@ -270,3 +270,10 @@ lbl_on:     db 0
 lbl_col:    db 0
 lbl_ptr:    dw lbl_sh
 lbl_sh:     ds 80,0xFF
+RAIN_N      equ 12
+RAIN_SZ     equ 1+3*RAIN_N
+rain_buf:   ds 2*RAIN_SZ    ; land.asm rain_erase/rain_draw, per view buffer
+; weather tables used by land.asm (here to save page-2 space)
+wx_tab:     dw w_0, w_1, w_2, w_3
+wx_ftab:    dw w_fog, w_ovc, w_rain
+cld_cnt:    db 0,4,8,12, 4,8,12,16, 10,13,16,16, 16,16,16,16

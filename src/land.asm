@@ -395,17 +395,19 @@ view_tod:
         ld a,49                 ; fading
         ret
 .n:     ld a,(fog)
-        or a
-        jr z,.ng
+        cp 1
+        jr nz,.ng
         call is_night
         ld a,51
         ret c
         dec a
         ret
-.ng:    ld a,(sea_state)
+.ng:    cp 2                    ; overcast / rain: the grey sky of the gale
+        jr nc,.ov
+        ld a,(sea_state)
         cp 3
         jr nz,.nt
-        call is_night
+.ov:    call is_night
         jr c,.nt
         ld a,52
         ret
@@ -1141,20 +1143,32 @@ wx_init:
         inc b
 .s:     ld a,b
         ld (sea_state),a
+        ld c,a
+        call rnd
+        ld b,3                  ; fog value: 1 fog, 2 overcast, 3 rain
+        cp 50
+        jr c,.f
+        dec b
+        cp 90
+        jr c,.f
+        ld a,c
         cp 2
         ret nc                  ; no fog in a blow
         call rnd
         cp 26
         ret nc
-        ld a,1
+        ld b,1
+.f:     ld a,b
         ld (fog),a
         ret
 
 ; clock_tod: fog cuts visibility to 2.5 km, a gale to three quarters
 wx_vis:
         ld a,(fog)
-        or a
-        jr z,.g
+        cp 3
+        jr z,.q                 ; rain: three quarters
+        dec a
+        jr nz,.g
         ld hl,(cur_vis)
         ld de,2500
         or a
@@ -1165,7 +1179,7 @@ wx_vis:
 .g:     ld a,(sea_state)
         cp 3
         ret nz
-        ld hl,(cur_vis)
+.q:     ld hl,(cur_vis)
         ld d,h
         ld e,l
         srl d
@@ -1280,11 +1294,140 @@ wx_text:
         ld d,(hl)
         call pstr
         ld a,(fog)
+        add a,a
+        ret z
+        ld e,a
+        ld d,0
+        ld hl,wx_ftab-2
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        jp pstr
+
+; rain (fog = 3): RAIN_N short streaks XORed into the view each frame. The old
+; ones of this buffer are XORed away first (before anything is cleared), so
+; whatever is under them comes back exactly.  rain_buf: per buffer a count and
+; x lo, x hi, y per streak.
+rain_erase:
+        call rain_ptr
+        ld a,(need_pal)         ; full redraw follows: just forget them
+        ld b,a
+        ld a,(force_full)
+        or b
+        jr z,.e
+        xor a
+        ld (rain_buf),a
+        ld (rain_buf+RAIN_SZ),a
+        ret
+.e:     ld b,(hl)
+        ld (hl),a
+        inc b
+.l:     dec b
+        ret z
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld a,(hl)
+        push bc
+        push hl
+        call rain_streak
+        pop hl
+        pop bc
+        jr .l
+rain_draw:
+        ld a,(fog)
+        cp 3
+        ret nz
+        ld a,(title_mode)
+        or a
+        ret nz
+        call rain_ptr
+        ld (hl),RAIN_N
+        ld b,RAIN_N
+.l:     push bc
+        push hl
+        call rnd
+        ld e,a
+        call rnd
+        and 61
+        add a,e
+        ld e,a
+        ld a,0
+        adc a,a
+        ld d,a                  ; x 0..316
+        call rnd
+        and 0x7F
+        cp VIEW_H-5
+        jr c,.y
+        sub 100
+.y:     pop hl
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),a
+        push hl
+        call rain_streak
+        pop hl
+        pop bc
+        djnz .l
+        ret
+rain_ptr:                       ; HL = this buffer's list, A = 0
+        ld hl,rain_buf
+        ld a,(back_buf)
         or a
         ret z
-        ld de,w_fog
-        jp pstr
-wx_tab: dw w_0, w_1, w_2, w_3
+        ld hl,rain_buf+RAIN_SZ
+        xor a
+        ret
+; A = y, DE = x: 4 pixels down to the left, colour XOR 3
+rain_streak:
+        ld b,a
+        inc de
+        inc de
+        inc de
+        ld c,4
+.p:     push bc
+        push de
+        ld a,e
+        and 3
+        ld c,a
+        srl d
+        rr e
+        srl d
+        rr e
+        ld l,b
+        ld h,0
+        add hl,hl
+        ld a,c
+        ld bc,view_rowaddr
+        add hl,bc
+        ld c,a
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        add hl,de
+        ld a,0x88               ; both bits of pixel 0..3 (XOR 3)
+        inc c
+.s:     dec c
+        jr z,.m
+        rrca
+        and 0x77
+        jr .s
+.m:     xor (hl)
+        ld (hl),a
+        pop de
+        pop bc
+        dec de
+        inc b
+        dec c
+        jr nz,.p
+        ret
 
 ; =====================================================================
 ;  hospital ship: protected by the Geneva Convention, fully lit at night,
@@ -1299,8 +1442,8 @@ ship_vis:
         cp T_HOSP
         ret nz
         ld a,(fog)
-        or a
-        ret nz
+        dec a
+        ret z
         call is_night
         ret nc
         ld hl,7000              ; lit up: seen from far at night
@@ -1581,6 +1724,10 @@ sky_key:
 
 ; how many clouds: cld_cnt[sea*4 + (mission bits & 3)]
 cld_count:
+        ld a,(fog)              ; overcast / rain: the whole sky
+        cp 2
+        ld a,16
+        ret nc
         ld a,(mis_rec+9)
         ld b,a
         ld a,(mis_rec+10)
@@ -1606,14 +1753,17 @@ sky_draw:
         or a
         ret z
         ld a,(fog)
-        or a
-        ret nz
+        dec a
+        ret z
         call is_night
         jr c,.night
         ld a,(sea_state)
         cp 3
-        call nz,sun_draw
-        jp clouds_draw
+        jr z,.ns
+        ld a,(fog)
+        cp 2
+        call c,sun_draw
+.ns:    jp clouds_draw
 .night: ld a,(cld_n)
         cp 8
         call c,stars_draw
@@ -1623,11 +1773,14 @@ sky_draw:
         jp moon_draw
 
 clouds_draw:
+        ld bc,0x0202            ; gale, overcast, rain: dark grey all over
+        ld a,(fog)
+        cp 2
+        jr nc,.c
         ld a,(sea_state)
         cp 3
+        jr z,.c
         ld bc,0x0302            ; body 3, underside 2
-        jr nz,.c
-        ld bc,0x0202            ; gale: dark grey all over
 .c:     ld (cld_shade),bc       ; cld_shade = C, cld_body = B
         ld a,(cld_n)
         or a
@@ -1979,7 +2132,6 @@ stars_draw:
         djnz .lp
         ret
 
-cld_cnt:    db 0,4,8,12, 4,8,12,16, 10,13,16,16, 16,16,16,16
 cld_drift:  dw 0
 cld_last:   db 0
 cld_n:      db 0

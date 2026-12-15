@@ -102,6 +102,7 @@ render_view:
         call set_view_palette
 .palok:
         call map_back
+        call rain_erase         ; land.asm: rain streaks of this buffer off
         ; what to clear
         ld a,(need_pal)
         or a
@@ -167,6 +168,7 @@ render_view:
         jr nz,.hy
         call draw_periscope
         call view_overlay
+        call rain_draw
         jr .ov
 .hy:    call draw_hydro
 .ov:    ld a,(title_mode)
