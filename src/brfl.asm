@@ -291,3 +291,211 @@ wx_entry:          ; weather at new_game (moved from land.asm, code2 room)
 
 ; clear, fog, overcast, rain, gale (sea state, fog)
 wx_cfgt2:    db 0,0, 0,1, 1,2, 1,3, 3,3
+
+; briefing page (moved from mission.asm for code3 room): stub briefing
+br_entry:
+        call music_brief
+        ; text: career 0..NMIS-1, free BR_FREE, random BR_RAND, lessons BR_LES+
+        ld a,(tut_les)
+        add a,BR_LES
+        ld b,a
+        ld a,(game_mode)
+        cp GM_TUT
+        jr z,.id
+        ld b,BR_FREE
+        cp GM_FREE
+        jr z,.id
+        inc b
+        cp GM_RAND
+        jr z,.id
+        ld a,(mis_no)
+        ld b,a
+.id:    ld a,(lang)
+        or a
+        ld a,D_BR_HU_00
+        jr z,.l
+        ld a,D_BR_EN_00
+.l:     add a,b
+        ld hl,txt_buf
+        call dat_p2
+        call bo_entry
+        ld a,(game_mode)
+        cp GM_FREE
+        ret z                   ; free patrol: no orders page
+        xor a
+        call scr_open
+        MAPSEG SEG_PN
+        ld de,s_brief
+        ld b,1
+        ld a,2
+        call scr_ctext
+        ; mission number (career)
+        ld a,(game_mode)
+        cp GM_CAREER
+        jr nz,.nn
+        ld b,3
+        ld c,15
+        call at_panel
+        ld a,1
+        ld (txt_fg),a
+        ld a,(mis_no)
+        inc a
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum
+        ld de,s_misn
+        call pstr
+.nn:    ld de,txt_buf
+        ld b,4
+        ld a,3
+        call scr_ctext          ; title
+        inc de
+        ld b,5
+        ld a,2
+        call scr_ctext          ; date / place
+        ; objective
+        ld a,(game_mode)
+        cp GM_FREE
+        jp z,.wait
+        ld de,s_obj
+        ld b,8
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,(game_mode)
+        or a                    ; GM_TUT: the goal of the lesson
+        jr nz,.ob
+        jr .wait
+.ob:    call ob_entry
+        ld a,(mis_rec+MR_FLAGS)
+        and 1
+        jr z,.nr
+        ld de,o_ret
+        ld b,10
+        ld c,2
+        ld a,1
+        call scr_text
+.nr:    ld a,(game_mode)
+        cp GM_TUT
+        jr z,.wait
+        ld de,o_limit
+        ld b,12
+        ld c,2
+        ld a,1
+        call scr_text
+        ld a,(mis_rec+MR_LIMIT)
+        call .num
+        ld de,o_esc
+        ld b,13
+        ld c,2
+        ld a,1
+        call scr_text
+        ld a,(mis_rec+MR_NE)
+        call .num
+        ld de,o_start
+        ld b,14
+        ld c,2
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,' '
+        call pchar
+        ld a,(mis_rec+MR_HOUR)
+        ld l,a
+        ld h,0
+        ld b,2
+        call pnum0
+        ld de,s_hm00
+        call pstr
+        ld a,(mis_rec+MR_HOUR)
+        cp 5
+        jr c,.ngt
+        cp 20
+        jr c,.nnt
+.ngt:   ld de,s_night
+        call pstr
+.nnt:   call al_entry
+.wait:  or 1                    ; NZ: the stub adds the lesson goal and waits
+        ret
+.num:   ld l,a
+        ld h,0
+        ld a,3
+        ld (txt_fg),a
+        ld a,' '
+        push hl
+        call pchar
+        pop hl
+        ld b,2
+        jp pnum
+
+s_hm00: db ":",0x30,0x30,0
+
+        INCLUDE "brief.asm"
+
+; apply mis_rec to a fresh game state (moved from mission.asm for code3 room)
+am_entry:
+        call subc_load
+        ld ix,mis_rec
+        ld a,(ix+MR_HOUR)
+        ld (clk_hour),a
+        xor a
+        ld (clk_min),a
+        ld (prev_min),a
+        ld l,a
+        ld h,(ix+MR_SX)         ; *256 (64 km area; was *128)
+        ld (sub_x),hl
+        ld h,(ix+MR_SY)
+        ld (sub_y),hl
+        ld a,(ix+MR_HEAD)
+        ld (sub_head+1),a
+        ld a,(ix+MR_TORP)
+        sub 4
+        ld (reserve),a
+        ; convoy delay in game seconds
+        ld l,(ix+MR_CWAIT)
+        ld h,0
+        ld de,60
+        call mul_hl_de
+        ld a,(game_mode)        ; career: alongside in Malta, k hours of
+        cp GM_CAREER            ; passage to the patrol point (MR_CFG = k,
+        jr nz,.nd               ; missions.py): the convoy k hours later
+        ld a,(ix+MR_CFG)
+        or a
+        jr z,.nd
+        push hl
+        ld l,a
+        ld h,0
+        ld de,3600
+        call mul_hl_de
+        pop de
+        add hl,de
+        ld de,16*256
+        ld (sub_x),de
+        ld de,238*256
+        ld (sub_y),de
+.nd:    ld (conv_wait),hl
+        ld a,120
+        ld (gun_ammo),a
+        xor a
+        ld (echo_on),a
+        ld (ext_view),a         ; outside view / radar off
+        ld (rad_tx),a
+        ld hl,rad_plot
+        ld b,MAX_SHIPS
+.rpc:   ld (hl),a
+        inc hl
+        djnz .rpc
+        ld (echo_n),a
+        ld (echo_pos),a
+        ld (fl_rp),a
+        ld hl,0xFFFF
+        ld (fl_cell),hl         ; floor_d recomputed at once
+        call xc_clock_tod
+        call xc_allies_init
+        ld a,(game_mode)
+        cp GM_TUT
+        ret nz
+        jp li_entry
+

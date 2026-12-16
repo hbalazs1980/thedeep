@@ -29,10 +29,20 @@ fire_gun:
         jr c,.tg
         ld hl,0
         ld (sh_tgt),hl
-        ld hl,3000              ; no ship there: it falls ~3 km out
         xor a
+        ld (gs_res),a
+        ld hl,(gs_rng)          ; no ship there: it falls at the set range
         jr .fly
 .tg:    ld (sh_tgt),iy
+        ld hl,gs_chk            ; gun.asm: set range against her range
+        call yc_hl
+        ld a,(gs_res)
+        or a
+        jr z,.rok
+        ld hl,(gs_rng)          ; short / over: it falls at the set range
+        xor a
+        jr .fly
+.rok:
         ; hit chance falls with range
         ld l,(iy+SH_DIST)
         ld h,(iy+SH_DIST+1)
@@ -69,7 +79,13 @@ fire_gun:
         ld (sh_lf),a
         ret
 .hit:   ld (iy+SH_FLASH),8      ; hit (on arrival): flash on the hull, then it burns
-        inc (iy+SH_GUN)
+        ld a,(iy+SH_TYPE)       ; merchants burn where the shell struck: the aim
+        cp T_DESTROYER          ; bearing goes to SH_PING, fire.asm imp_x turns it
+        jr nc,.he               ; into a hull fraction on the first frame (40)
+        ld a,(sh_tb+1)
+        ld (iy+SH_PING),a
+        ld (iy+SH_FLASH),40
+.he:        inc (iy+SH_GUN)
         call gun_limit
         cp (iy+SH_GUN)
         jr z,.sink

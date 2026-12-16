@@ -324,3 +324,13 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 
 ## Title music on the opening screen (2026-12-16 ~21:45, Balázs)
 - dk_init (dcinit.asm, dcc overlay) calls music_title when "NYOMD MEG A SPACE-T!" appears. title_screen (game.asm) restarts the title tune only if mus_tune is not already tune_title, so it plays on without a break into the main menu. Settings are not loaded yet at that point (music_on default 1); F3 mutes it. Test test/mus1.src (mus_act 1 at the prompt, mus_ch pointer continues in the menu).
+
+## Gun sight, gun hit fire placement (2026-12-16 ~22:00, Balázs: fire where we hit, change the gun's vertical angle, "valami más célzó"; he chose "Löveg-irányzék nézet")
+- G (surface, depth < 6) toggles the GUN SIGHT: gs_on=1 + forward bridge view at X4 (zoom=1, bino/ext_view off). Exits on G, dive, zoom 0, bino/ext_view/view_mode. Under water: m_gsurf.
+- In the sight: Z/X aim (view turns), UP/DOWN = range gs_rng (200..5500, step 25; = barrel elevation), SPACE fires (sv_fire -> fire_gun when gs_on). Planes/ballast keys are blocked while gs_on (sim.asm guard). Bridge view without the sight no longer fires the gun.
+- Code (code3 gun.asm): gs_keys (called from sim instead of rad_keys, chains to rad_keys), gs_draw (horizon hair + y_gsight + range text, called from gun_draw via yc_hl), gs_chk (tolerance 60 + dist/16 -> gs_res 0 ok / 1 short / 2 over), gs_miss (splash foot gs_sb: short HORIZON+2, over HORIZON-3 or -10 at zoom; messages y_gsho / y_gove / m_gmiss). shell.asm splash at ship SH_BRG, foot = gs_sb.
+- Hit fire: fire_gun .hit sets SH_PING = shell bearing, SH_FLASH 40 (non-warships); fire.asm imp_x cp 39 path converts it with flash_x, so fire burns where the shell struck. Test: test/gunfire_pos.src.
+- Room made: briefing + apply_mission bodies moved into brfc overlay (br_entry, am_entry; brief.asm included there, boc entry kept empty for DAT order); ps_ts moved to code3 (callers use yc_hl). HU m_shelled shortened to 'ÁGYÚTŰZ - TALÁLAT ÉRT!' (prog_end). Mission start now loads brfc twice: tests need longer waits (train(5); k(46,300); w(2100)).
+- KIKÉPZÉS lesson 6 texts t_34/u_34/t_35/u_35 teach the sight; K page k_1/k_3 updated.
+- Manual: lesson 6 + fig 5/a (v41 gsight/gfire), keys table G/↑↓/SPACE, gun section rewritten with steps + tolerance + short/over, fig 33/f = v41 gshort/gover (old v38 shell figure dropped), cheatsheets G line. Screens: test/doc/gen15.py (dg22_hu/en).
+- LIMITS: code2 0xBFCA, code3 0xBFFF FULL, prog_end 0x7FE1.

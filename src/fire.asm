@@ -399,13 +399,17 @@ sf_band:    ds 17
 ; ---------------------------------------------------------------------
 imp_x:
         ld a,(ix+SH_FLASH)
-        cp 29
+        cp 39                   ; shell hit on a merchant (weapons.asm fire_gun)
+        jr nz,.tp
+        ld (ix+SH_FLASH),8      ; the usual short flash from now on
+        jr .cv
+.tp:    cp 29
         jr nz,.fr
         inc (ix+SH_GUN)
         ld a,(ix+SH_TYPE)
         cp T_DESTROYER
         jr nc,.fr
-        call flash_x            ; screen x of the torpedo's bearing
+.cv:    call flash_x            ; screen x of the torpedo's bearing
         ld de,(rs_left)
         or a
         sbc hl,de

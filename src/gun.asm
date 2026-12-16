@@ -67,3 +67,211 @@ gun_tick:
         ret
 
 gd_lf:  db 0
+
+; ---- panel lamps, rudder box, time scale, chart scale, gun rounds (code3 since 2026-12-16; callers go through yc_hl)
+ps_ts:  ld b,11
+        ld c,26
+        call at_panel
+        ld a,(time_scale)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,ts_chars
+        add hl,de
+        ld a,(hl)
+        push hl
+        call pchar
+        pop hl
+        inc hl
+        ld a,(hl)
+        call pchar
+        ; map scale under the chart
+        ld b,12
+        ld c,31
+        call at_panel
+        ld a,(map_scale)
+        ld e,a
+        ld d,0
+        ld hl,ms_km
+        add hl,de
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum
+        ld de,s_km              ; " KM"
+        call pstr
+        ; deck gun rounds under the chart table (Balázs 2026-12-16)
+        ; (panel row 13 = SEG_VA row NICK_PROW, beside the ECHO lamp)
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld b,(NICK_PROW&0x3FFF)/640
+        ld c,29
+        call at_panel
+        ld de,d_gun
+        call pstr
+        ld a,(gun_ammo)
+        ld l,a
+        ld h,0
+        ld b,3
+        call pnum
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ret
+
+; ---------------------------------------------------------------------
+; Gun sight (Balázs 2026-12-16, his choice: a separate gun-sight view).
+; G opens it on the surface: the bridge picture at X4 with a reticle; Z / X
+; train it, up / down set the range on the sight (gs_rng, 25 m a step),
+; SPACE fires (allies.asm sv_fire -> fire_gun).  G again, another view
+; key, the chart or diving closes it.  The gun crew still corrects about
+; 4 degrees of bearing; the range is the gunlayer's job now: a round set
+; more than 60 m + range/16 off her range falls short or over, and the
+; water column shows which (in front of her / behind her).
+; ---------------------------------------------------------------------
+; every game loop, A = map_on (code2); then radar.asm rad_keys with A
+gs_keys:
+        push af
+        or a
+        jp nz,.done
+        ld a,(gs_on)
+        or a
+        jr z,.g
+        ld a,(zoom)             ; left by another view key, or dived
+        or a
+        jr z,.x
+        ld a,(sub_depth+1)
+        cp 6
+        jr nc,.x
+        ld a,(bino)
+        ld hl,ext_view
+        or (hl)
+        ld hl,view_mode
+        or (hl)
+        jr nz,.x
+        ld hl,(gs_rng)          ; range on the sight: up / down
+        ld de,25
+        KEYTEST K_UP
+        jr z,.nu
+        add hl,de
+.nu:    KEYTEST K_DOWN
+        jr z,.nd
+        or a
+        sbc hl,de
+.nd:    ld de,200               ; 200 .. 5500 m
+        or a
+        sbc hl,de
+        jr nc,.n1
+        ld hl,0
+.n1:    add hl,de
+        ld de,GUN_RANGE+1
+        or a
+        sbc hl,de
+        jr c,.n2
+        ld hl,-1
+.n2:    add hl,de
+        ld (gs_rng),hl
+.g:     KEYHIT K_G
+        jr z,.done
+        ld a,(gs_on)
+        or a
+        jr nz,.x                ; G again: back to the bridge
+        ld a,(sub_depth+1)
+        cp 6
+        jr c,.on
+        ld de,m_gsurf
+        ld a,3
+        call post_msg
+        jr .done
+.on:    ld a,1
+        ld (gs_on),a
+        ld (zoom),a
+        xor a
+        ld (bino),a
+        ld (ext_view),a
+        jr .ff
+.x:     xor a
+        ld (gs_on),a
+        ld (zoom),a
+.ff:    ld a,2
+        ld (force_full),a
+        ld a,1
+        ld (need_pal),a
+.done:  pop af
+        jp rad_keys
+
+; reticle and the set range (code2 gun_draw, page 3 = the drawing buffer)
+gs_draw:
+        ld b,HORIZON-6          ; horizontal hair across the centre line
+        ld de,128
+        ld hl,192
+        ld a,3
+        call hline
+        ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld b,12
+        ld c,4
+        call at_rowcol
+        ld de,y_gsight
+        call pstr
+        ld b,12
+        ld c,24
+        call at_rowcol
+        ld hl,(gs_rng)
+        ld b,4
+        call pnum
+        ld a,' '
+        call pchar
+        ld a,'M'
+        jp pchar
+
+; IY = the target ship: gs_res 0 the set range is right, 1 short, 2 over
+gs_chk: ld c,(iy+SH_DIST)
+        ld b,(iy+SH_DIST+1)
+        ld h,b
+        ld l,c
+        ld a,4
+.d:     srl h
+        rr l
+        dec a
+        jr nz,.d
+        ld de,60
+        add hl,de
+        ex de,hl                ; DE = 60 m + range/16
+        ld hl,(gs_rng)
+        or a
+        sbc hl,bc
+        ld a,2
+        jr nc,.p
+        call neg_hl
+        ld a,1
+.p:     or a
+        sbc hl,de
+        jr nc,.st
+        xor a
+.st:    ld (gs_res),a
+        ret
+
+; a miss lands (shell.asm sh_land): message, and where the column stands
+gs_miss:
+        ld a,(gs_res)
+        ld b,HORIZON+2          ; in front of her (short, or no ship there)
+        ld de,m_gmiss
+        or a
+        jr z,.s
+        ld de,y_gsho
+        dec a
+        jr z,.s
+        ld b,HORIZON-3          ; over: it rises behind her (above her deck)
+        ld de,y_gove
+        ld a,(zoom)
+        or a
+        jr z,.s
+        ld b,HORIZON-10
+.s:     ld a,b
+        ld (gs_sb),a
+        ld a,3
+        jp post_msg

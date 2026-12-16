@@ -756,8 +756,7 @@ endc_end:
         ASSERT endc_end-endc <= TX_LEN
 
         ORG tx_block
-boc:
-        INCLUDE "brief.asm"
+boc:    db 0                    ; brief.asm is now in brfc (entry kept for the DAT order)
 boc_end:
         SAVEBIN "../build/dat/boc.bin",boc,boc_end-boc
         ASSERT boc_end-boc <= TX_LEN

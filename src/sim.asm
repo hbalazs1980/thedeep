@@ -35,7 +35,8 @@ ts_show:
         ld (txt_fg),a
         ld a,C_BLACK
         ld (txt_bg),a
-        jp ps_ts
+        ld hl,ps_ts             ; code3 (gun.asm)
+        jp yc_hl
 ; call when (re)entering the game loop: a SPACE still held does not fire
 input_reset:
         ld a,1
@@ -84,7 +85,8 @@ handle_input:
         ld (sub_head),hl
 .nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
         ld a,(map_on)
-        or a
+        ld hl,gs_on             ; gun sight: up/down set the range (gun.asm)
+        or (hl)
         jr nz,.nd
 .nmap:
         KEYTEST K_SPACE
@@ -253,7 +255,7 @@ handle_input:
         xor 1
         ld (zoom),a
 .nn:    ld a,(map_on)           ; (a code2 variable: passed in A)
-        ld hl,rad_keys          ; Y / U / ; (code3 radar.asm)
+        ld hl,gs_keys           ; G sight, range (gun.asm), then Y / U / ; (radar.asm)
         call yc_hl
         KEYHIT K_V
         jr z,.nv
@@ -281,9 +283,7 @@ handle_input:
         ld (zoom),a
         ld a,1
         ld (need_pal),a
-.nb:    KEYHIT K_G
-        call nz,fire_gun
-        KEYHIT K_J
+.nb:    KEYHIT K_J
         call nz,fire_mg
 .nn2:   KEYHIT K_M
         jr z,.nm

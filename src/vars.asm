@@ -302,3 +302,7 @@ hp_ph:      db 0            ; H page: mission phase, hunted, special point (help
 hp_hu:      db 0
 hp_sp:      db 0
 gr_hint:    db 0            ; game minutes the H page still gives the aground hint
+gs_on:      db 0            ; gun sight view on (gun.asm gs_keys)
+gs_res:     db 0            ; last round: 0 range right, 1 short, 2 over
+gs_sb:      db HORIZON+2    ; foot row of the splash column (shell.asm)
+gs_rng:     dw 2000         ; range set on the gun sight (m)

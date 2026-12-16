@@ -8,6 +8,10 @@ gun_draw:
         ld a,(cur_shape)
         cp VS_RECT
         ret nz
+        ld a,(gs_on)            ; the gun sight (X4): reticle and range, no gun
+        or a
+        ld hl,gs_draw
+        jp nz,yc_hl
         ld a,(zoom)
         or a
         ret nz
@@ -164,58 +168,7 @@ gd_lew: db 100,10,17, 101,8,15, 102,6,13, 103,-5,7, 104,-6,11
         db 109,0,2, 110,0,2, 111,0,2, 112,0,2, 113,0,2, 114,0,2
         db 115,0,2, 116,0,2, 117,-1,3, 118,-1,3, 119,-2,4, 0
 gd_gx:  dw 0
-gd_fl:  db 0
-gd_sk:  db 0                    ; muzzle flash frames left
+gd_fl:  db 0                    ; muzzle flash frames left
+gd_sk:  db 0                    ; barrel lean (-6..6)
 gd_old: ds 6
 
-; ---- panel lamps, rudder box, time scale, chart scale, gun rounds (from panel.asm)
-ps_ts:  ld b,11
-        ld c,26
-        call at_panel
-        ld a,(time_scale)
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,ts_chars
-        add hl,de
-        ld a,(hl)
-        push hl
-        call pchar
-        pop hl
-        inc hl
-        ld a,(hl)
-        call pchar
-        ; map scale under the chart
-        ld b,12
-        ld c,31
-        call at_panel
-        ld a,(map_scale)
-        ld e,a
-        ld d,0
-        ld hl,ms_km
-        add hl,de
-        ld l,(hl)
-        ld h,0
-        ld b,2
-        call pnum
-        ld de,s_km              ; " KM"
-        call pstr
-        ; deck gun rounds under the chart table (Balázs 2026-12-16)
-        ; (panel row 13 = SEG_VA row NICK_PROW, beside the ECHO lamp)
-        ld a,SEG_VA
-        ld (cur_p3),a
-        out (0xB3),a
-        ld b,(NICK_PROW&0x3FFF)/640
-        ld c,29
-        call at_panel
-        ld de,d_gun
-        call pstr
-        ld a,(gun_ammo)
-        ld l,a
-        ld h,0
-        ld b,3
-        call pnum
-        ld a,SEG_PN
-        ld (cur_p3),a
-        out (0xB3),a
-        ret

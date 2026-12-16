@@ -718,7 +718,8 @@ ps_lamps:
         ld c,25
         call lamp
         ; time scale (sim.asm ts_show: at once when T or M is pressed)
-        jp ps_ts                ; code2 (gund.asm) since 2026-12-16
+        ld hl,ps_ts             ; code3 (gun.asm)
+        jp yc_hl
 ; data for code2 ps_ts / gun_draw (kept in page 0/1 for code2 room)
 rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0

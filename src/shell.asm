@@ -46,16 +46,13 @@ sh_land:
         ld a,(sh_hit)
         or a
         jp nz,fire_gun.hit
-        ld l,(iy+SH_BRG)        ; a miss: the column just beyond her bow
-        ld h,(iy+SH_BRG+1)
-        ld de,120
-        add hl,de
+        ld l,(iy+SH_BRG)        ; a miss: the column at her (short: in front,
+        ld h,(iy+SH_BRG+1)      ; over: behind her, gs_sb)
         ld (sh_tb),hl
 .nm:    ld a,40
         ld (sh_spl),a
-        ld de,m_gmiss
-        ld a,3
-        jp post_msg
+        ld hl,gs_miss           ; gun.asm: message, splash foot
+        jp yc_hl
 
 ; from gun_draw (every bridge frame, before its own checks)
 sh_draw:
@@ -99,7 +96,7 @@ sh_draw:
         ret c
         ld a,(sh_q)
         ld c,a
-        ld a,HORIZON
+        ld a,(gs_sb)            ; foot of the column (gun.asm gs_miss)
         sub c
         ld b,a
         jp .put

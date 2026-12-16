@@ -51,12 +51,6 @@ fp_menu:        push hl
         ld a,D_FPM
         jr ov_go
 ; briefing orders lines (src/brfl.asm, DAT brfc)
-objective_line: push hl
-                ld hl,ob_entry
-                jr bf_ov
-ally_lines:     push hl
-                ld hl,al_entry
-                jr bf_ov
 wx_init:        push hl         ; weather at new_game (brfl.asm)
                 ld hl,wx_entry
                 jr bf_ov
@@ -88,12 +82,6 @@ end_page:       push hl
                 ld hl,en_entry
         push af
         ld a,D_ENDC
-        jr ov_go
-; briefing officer page (src/brief.asm, DAT boc)
-brief_officer:  push hl
-                ld hl,bo_entry
-        push af
-        ld a,D_BOC
         jr ov_go
 ; in-game K page (src/helpk.asm, in the keyc overlay)
 help_keys:      push hl

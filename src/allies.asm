@@ -73,6 +73,9 @@ es_hid: call es_sub
 ; SPACE released: the radar transmitter in its view, else a torpedo salvo of
 ; salvo_n+1 torpedoes fanned 1 byte-unit (1.4 deg) apart round the aim
 sv_fire:
+        ld a,(gs_on)            ; in the gun sight SPACE fires the deck gun
+        or a
+        jp nz,fire_gun
         ld a,(ext_view)
         and 2
         jp nz,sp_fire
