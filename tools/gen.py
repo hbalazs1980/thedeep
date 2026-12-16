@@ -723,6 +723,7 @@ STRINGS = [
  ('m_gmiss', 'LÖVEG: MELLÉ', 'GUN: MISSED'),
  ('y_gsight', 'IRÁNYZÉK', 'GUN SIGHT'),
  ('y_gdist', 'CÉL TÁVJA', 'TARGET AT'),
+ ('y_gsink', 'CÉLPONT SÜLLYED', 'TARGET SINKING'),
  ('y_gsho', 'LÖVEG: RÖVID!', 'GUN: SHORT!'),
  ('y_gove', 'LÖVEG: HOSSZÚ!', 'GUN: OVER!'),
  ('m_gsurf', 'A FEGYVEREK CSAK A FELSZÍNEN!', 'GUNS ONLY ON THE SURFACE!'),

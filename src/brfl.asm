@@ -228,7 +228,10 @@ li_entry:
         ret
 
 
-wx_entry:          ; weather at new_game (moved from land.asm, code2 room)
+wx_entry:          ; new_game: weather, then maybe a hospital ship
+        call wx_w
+        jp hi_entry
+wx_w:
         xor a
         ld (sea_state),a
         ld (fog),a
@@ -498,4 +501,68 @@ am_entry:
         cp GM_TUT
         ret nz
         jp li_entry
+
+; (brfc overlay since 2026-12-16 22:30, run after wx_entry at new_game)
+; new game: sometimes a hospital ship crosses the area
+hi_entry:
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        ld c,128                ; free patrol / random mission: 50%
+        cp GM_CAREER
+        jr nz,.ch
+        ld a,(mis_no)
+        cp 3
+        ret c                   ; not in the first career patrols
+        ld c,100                ; career: ~40%
+.ch:    ld a,(mis_rec+MR_CFG)   ; free patrol setup: bit 7 never, bit 6 always
+        rla
+        ret c
+        rla
+        jr c,.go
+        call rnd
+        cp c
+        ret nc
+.go:    ld ix,ships+HOSP_SLOT*SH_SIZE
+        ld a,(ix+SH_TYPE)
+        or a
+        ret nz
+        ld a,T_HOSP
+        ld (ix+SH_TYPE),a
+        ld (ix+SH_STATE),ST_CRUISE
+        ld (ix+SH_HP),2
+        ld (ix+SH_TONS),0       ; no tonnage credit for it
+        ld (ix+SH_SPD),0
+        ld (ix+SH_SPD+1),12
+        xor a
+        ld (ix+2),a
+        ld (ix+5),a
+        ; across the middle: y = 24000..40320
+        call rnd
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld de,24000
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        call rnd
+        rrca
+        ld hl,1200
+        ld a,64                 ; west -> east (Tripoli -> Messina)
+        jr nc,.d
+        ld hl,62800
+        ld a,192
+.d:     ld (ix+SH_HEAD),a
+        ld (ix+3),l
+        ld (ix+4),h
+        call rnd
+        and 31
+        ld (ix+SH_PING),a
+        ret
 

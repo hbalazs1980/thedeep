@@ -347,3 +347,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - gs_lk: set to 40 game loops (~2 s) when the sight closes (gun.asm .x), counted down in gs_keys; sv_fire (allies.asm) returns while nonzero, so a reflex SPACE after G launches no torpedo. Test showed tubes FF after exit+SPACE, then a later SPACE fired.
 - Room: gs_chk and gs_miss moved from code3 to the subc overlay (called from code2 via zc_hl; gs_miss ends jp zmsg). LIMITS: code2 0xBFE8, code3 0xBFE9, subc_end 0xEFEA (< 0xF000), prog_end 0x7FE2.
 - Manual: fig 5/a caption, gun section (range question, gun in sight, SPACE lock), settings row, keys SPACE row, new fig 33/i (v41_*_gflash). gen15.py takes a 'flash' shot. HU cheatsheet is at the 1-page limit.
+
+## Gun sight frame, two fires, target sinking (2026-12-16 ~23:00, Balázs)
+- Sight view gets a thick white frame (gun.asm gs_fr table, 4 fill_box bars, colour GS_FRC 3) so it never looks like the bridge. In fire bands colour 3 turns orange (fire_pal), accepted.
+- "CÉLPONT SÜLLYED"/"TARGET SINKING" (y_gsink) replaces the CÉL TÁVJA line when the ship last ranged (gs_last, set while aim_best is valid) is ST_SINK and seen. Only with AIMING AID on (like the range line).
+- Two fires: code2 weapons.asm set_ping (used by fire_gun .hit and torp.asm .boom): a ship already hit (SH_GUN != 0) keeps the old impact in SH_DROPS (unused on merchants), first hit clears it. fire.asm ship_fire draws the cluster at SH_DROPS too (swaps SH_PING, calls sf_one). Bearing resolution is the high byte (1.4 deg), so at 2 km a hull has ~3 impact spots.
+- Room: hosp_init moved into the brfc overlay (hi_entry, run from wx_entry; game.asm call removed). LIMITS: code2 0xBFF9, code3 0xBFF5, prog_end 0x7FE2.
+- Screens: test/doc/gen16.py (dg23: frame, two, sink; pokes ships+31 to sink fast). gen15 takes several frames for flash/short/over: pick by eye (comment in file). EN fig 33/j left uses the HU image. Manual HU 94 / EN 92.

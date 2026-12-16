@@ -215,6 +215,29 @@ gs_draw:
         ld hl,192
         ld a,3
         call hline
+        ld hl,gs_fr             ; a thick frame: this is the gun sight, not
+        ld b,4                  ; the bridge (Balázs)
+.fr:    push bc
+        ld b,(hl)
+        inc hl
+        ld c,(hl)
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld a,GS_FRC
+        call fill_box
+        pop hl
+        inc hl
+        inc hl
+        pop bc
+        djnz .fr
         ld a,3
         ld (txt_fg),a
         xor a
@@ -231,13 +254,14 @@ gs_draw:
         ld b,4
         call pnum
         call .m
-        ld a,(aid_aim)          ; aiming aid on: the range of the ship on the
+.ns:    ld a,(aid_aim)          ; aiming aid on: the range of the ship on the
         or a                    ; hair (aim.asm picks it, within 5 km)
         ret z
         ld a,(aim_best)
         inc a
-        ret z
+        jr z,.sk
         ld ix,(aim_ix)
+        ld (gs_last),ix
         ld b,24
         ld c,4
         call at_rowcol
@@ -251,4 +275,29 @@ gs_draw:
         call pchar
         ld a,'M'
         jp pchar
+.sk:    ld ix,(gs_last)         ; no range: that ship is sinking (Balázs)
+        ld a,ixh
+        or ixl
+        ret z
+        ld a,(ix+SH_TYPE)
+        or a
+        ret z
+        ld a,(ix+SH_SEEN)
+        dec a
+        ret nz
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        ret nz
+        ld b,24
+        ld c,4
+        call at_rowcol
+        ld de,y_gsink
+        jp pstr
+gs_last: dw 0                   ; the ship last ranged in the sight
+GS_FRC  equ 3
+; frame of the gun sight: y, height, x0, x1 (fill_box)
+gs_fr:  db 0,4 : dw 0,320
+        db VIEW_H-4,4 : dw 0,320
+        db 4,VIEW_H-8 : dw 0,8
+        db 4,VIEW_H-8 : dw 312,320
 

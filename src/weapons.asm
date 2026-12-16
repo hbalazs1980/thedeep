@@ -83,7 +83,7 @@ fire_gun:
         cp T_DESTROYER          ; bearing goes to SH_PING, fire.asm imp_x turns it
         jr nc,.he               ; into a hull fraction on the first frame (40)
         ld a,(sh_tb+1)
-        ld (iy+SH_PING),a
+        call set_ping
         ld (iy+SH_FLASH),40
 .he:        inc (iy+SH_GUN)
         call gun_limit
@@ -344,3 +344,15 @@ air_seen:   db 0
 air_brg:    db 0
 air_alt:    db 0
 air_dist:   dw 0
+
+; IY = ship hit, A = new impact (SH_PING): a ship already hit keeps the
+; old impact in SH_DROPS (unused on merchants), so both fires burn
+set_ping:
+        ld c,a
+        ld a,(iy+SH_GUN)
+        or a
+        jr z,.f
+        ld a,(iy+SH_PING)
+.f:     ld (iy+SH_DROPS),a
+        ld (iy+SH_PING),c
+        ret

@@ -185,7 +185,7 @@ torp_hit:
         pop ix
         ld (iy+SH_FLASH),30     ; flash + water column at the ship (land.asm ship_lights)
         ld a,(ix+8)
-        ld (iy+SH_PING),a       ; torpedo heading = bearing of the impact (flash_x)
+        call set_ping           ; torpedo heading = bearing of the impact (flash_x)
         xor a
         ld (time_scale),a
         ld de,m_hit

@@ -215,8 +215,6 @@ new_game:
         jr nz,.c
         ld hl,wx_init           ; code3 stub -> brfc overlay
         call yc_hl
-        ld hl,hosp_init
-        call yc_hl
         call panel_init
         call status_bar
         ld de,m_start

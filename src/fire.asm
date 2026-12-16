@@ -12,6 +12,19 @@
 ; IX = ship; rs_left, rs_l, rs_h, rs_wl describe the drawn sprite.
 ; ---------------------------------------------------------------------
 ship_fire:
+        ld a,(ix+SH_TYPE)       ; a merchant hit again: the older fire too
+        cp T_DESTROYER          ; (SH_DROPS = the older impact, set_ping)
+        jr nc,sf_one
+        ld a,(ix+SH_DROPS)
+        or a
+        jr z,sf_one
+        ld c,(ix+SH_PING)
+        push bc
+        ld (ix+SH_PING),a
+        call sf_one
+        pop bc
+        ld (ix+SH_PING),c
+sf_one:
         ld a,(ix+SH_SINK)
         or a
         ld b,3                  ; sinking: three fires
