@@ -423,9 +423,11 @@ gs_bx:  ld a,(hl)
         inc hl
         jr gs_bx
 ; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
-gs_gbx: db 100,28,140,180,1,  114,14,116,204,1,  100,5,114,140,2,  0
+; (each table first marks the text rows 24..31 as drawn, colour 0 at the
+; left edge, so the view clears an old "CÉL TÁVJA" line)
+gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1,  100,5,114,140,2,  0
 ; the Lewis from behind: drum magazine, receiver, the two spade grips
-gs_lbx: db 94,6,132,188,1,  100,12,150,170,1
+gs_lbx: db 24,8,0,2,0,  94,6,132,188,1,  100,12,150,170,1
         db 110,8,140,146,1,  110,8,174,180,1,  0
 ; the ring sight, radius 11 round (160, gs_rb + 13), and its bead
 gs_ring: db 2,1,154,166,3,  24,1,154,166,3,  8,11,148,150,3,  8,11,170,172,3

@@ -483,10 +483,10 @@ dp3:
         ld hl,(pa_dist)         ; height above the horizon: grows closer
         ld de,250
         call div16
-        ld a,l                  ; (rows 22 .. 52: clear of the label row
-        cp 30                   ; 12 .. 19 at Lewis range, 2026-12-17)
+        ld a,l                  ; (rows 32 .. 52: at Lewis range clear of
+        cp 20                   ; the sight's text rows 12 .. 31, 2026-12-17)
         jr c,.y
-        ld a,30
+        ld a,20
 .y:     ld b,a
         ld a,(pa_alt)
         cp 60
@@ -497,7 +497,7 @@ dp3:
         srl a
         add a,b
         ld b,a
-.al:    ld a,HORIZON-4-30
+.al:    ld a,HORIZON-4-20
         add a,b
         cp HORIZON-1
         jr c,.y2

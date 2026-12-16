@@ -483,7 +483,7 @@ am_entry:
         ld (gun_ammo),a
         ld hl,MG_RNDS
         ld (mg_rnd),hl
-        ld a,30                 ; the Lewis ring sight a little above the horizon
+        ld a,36                 ; the Lewis ring sight a little above the horizon
         ld (mg_ay),a
         xor a
         ld (echo_on),a
