@@ -15,10 +15,10 @@ def prepare_shots():
     from PIL import Image
     img = os.path.join(ROOT, 'docs', 'img')
     for n in ['v18_hu_attack', 'v18_en_attack', 'v8_hu_nflare', 'v8_en_nflare', 'v7_hu_peri', 'v7_en_peri',
-              'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon']:
-        top = 46 if n.startswith('v26') else 86     # taller picture since the panel got row 13
+              'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon', 'v37_hu_fan', 'v37_en_fan']:
+        top = 46 if n.startswith(('v26', 'v37')) else 86     # taller picture since the panel got row 13
         Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, top, 704, 590)).save(os.path.join(SH, n + '.png'))
-    for n in ['hu_30', 'en_30']:
+    for n in ['hu_35', 'en_35']:
         Image.open(os.path.join(img, 'uni', n + '.png')).convert('RGB').save(os.path.join(SH, n + '.png'))
 
 PAL = ['#2b1a7a', '#6a2a8a', '#b03a6a', '#e0604a', '#ff9a1a', '#ffd65a']  # title-screen sunset
@@ -30,11 +30,11 @@ T = {
   body='Átveszed a <b>HMS UNDERTOW</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
        'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
-  feats=['30 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
+  feats=['35 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a Force K',
-         '64 × 64 km: Málta, Szicília, felhők, csillagok', 'Radar, mélységmérő, akku, levegő, sérülés',
-         'Aknazárak, köd, vihar, kórházhajó, kommandósok', 'Kiképzés 5 leckében, hadinapló, dicsőséglista'],
-  burst=['30', 'KÜLDETÉS!'],
+         'ÚJ: olasz tengeralattjárók vadásznak rád', 'ÚJ: sortűz, olajcsel, vészjavítás a tengeren',
+         'Radar, aknazárak, köd, vihar, repülők, kórházhajó', 'Kiképzés 10 leckében, hadinapló, dicsőséglista'],
+  burst=['35', 'KÜLDETÉS!'],
   shots=[('v18_hu_attack', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
@@ -42,12 +42,12 @@ T = {
   story=['1940 ősze. Málta, a „elsüllyeszthetetlen repülőgép-anyahajó” ostrom alatt áll. Szicília és Líbia között '
          'naponta futnak a tengely konvojai: tank, üzemanyag, lőszer Rommel csapatainak.',
          'A 10. tengeralattjáró-flottilla kis U-osztályú hajói az egyetlenek, akik megállíthatják őket. '
-         'Tengerészkadétként lépsz a HMS UNDERTOW fedélzetére. Harminc őrjárat vár rád a hadjárat végéig.',
+         'Tengerészkadétként lépsz a HMS UNDERTOW fedélzetére. Harmincöt őrjárat vár rád a hadjárat végéig.',
          'Periszkópmélység. Csend a hajóban. A hidrofonban egy romboló csavarzaja erősödik…'],
   ranks_h='RANGLÉTRA',
   ranks=['Tengerészkadét', 'Fregatthadnagy', 'Sorhajóhadnagy', 'Korvettkapitány', 'Fregattkapitány', 'Sorhajókapitány'],
   shots_h='KÉPEK A JÁTÉKBÓL',
-  shots2=[('v18_hu_attack', 'A hídról: romboló támad'), ('v26_hu_radon', 'Type 291W radar, 1943-tól'), ('v5_hu_hydro', 'A hidrofon zöld képernyője')],
+  shots2=[('v18_hu_attack', 'A hídról: romboló támad'), ('v37_hu_fan', 'Sortűz: három torpedó legyezőben'), ('v26_hu_radon', 'Type 291W radar, 1943-tól')],
   load_h='BETÖLTÉS',
   load=['Másold a <b>THEDEEP.COM</b> és a <b>THEDEEP.DAT</b> fájlt az SD kártya (vagy lemez) ugyanazon könyvtárába.',
         'IS-BASIC-ben állj abba a könyvtárba, és írd be:', '<code>LOAD "THEDEEP.COM"</code>', 'majd nyomd meg az ENTER-t.',
@@ -58,7 +58,7 @@ T = {
   keys=[('Q / A', 'géptávíró előre / hátra'), ('← →', 'kormány'), ('W / S', 'ballaszt el / ki'), ('↑ ↓', 'mélységi kormány'),
         ('E', 'dízel / villanymotor'), ('C', 'kompresszor'), ('P', 'periszkóp fel / le'), ('Z / X', 'periszkóp forgatása'),
         ('SPACE', 'torpedó'), ('F', 'torpedó mélysége'), ('G', 'fedélzeti löveg'), ('J', 'Lewis-géppuska'), ('B', 'binokulár'), ('V', 'külső nézet'),
-        ('TAB', 'térkép'), ('Y / L', 'radar / mélységmérő'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('F1 / F2', 'mentés / betöltés'),
+        ('TAB', 'térkép'), ('Y / L', 'radar / mélységmérő'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('4 5 6', 'sortűz, olajcsel, javítás'), ('F1 / F2', 'mentés / betöltés'),
         ('H K D', 'feladat, billentyűk, sérülések'), ('ESC', 'szünet (M: főmenü)')],
   tips_h='JÓ TANÁCSOK A PARANCSNOKNAK',
   tips=['Nappal repülők járnak: merülj 15 m alá.', 'Találat után merülj 80 m alá, a termoklin alá. 100 m alatt recseg a test!',
@@ -77,11 +77,11 @@ T = {
   body='Take command of <b>HMS UNDERTOW</b>, a small U-class submarine of the 10th Flotilla at Malta. '
        'Find Italian and German convoys by periscope and hydrophone, attack them with Mk VIII torpedoes, '
        'and survive the destroyers’ depth charges… if you dive deep enough.',
-  feats=['30-mission career, 1940–44', 'From Midshipman to Captain, with medals',
+  feats=['35-mission career, 1940–44', 'From Midshipman to Captain, with medals',
          'Night attacks, star shells, total blackout', 'Fleet actions with allied subs and Force K',
-         '64 × 64 km: Malta, Sicily, clouds and stars', 'Radar, echo sounder, battery, air, damage',
-         'Minefields, fog, gales, hospital ship, commandos', 'Training in 5 lessons, patrol log, hall of fame'],
-  burst=['30', 'MISSIONS!'],
+         'NEW: Italian submarines hunt you', 'NEW: salvoes, oil decoy, repairs at sea',
+         'Radar, minefields, fog, gales, aircraft, hospital ship', 'Training in 10 lessons, patrol log, hall of fame'],
+  burst=['35', 'MISSIONS!'],
   shots=[('v18_en_attack', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
   band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
@@ -89,12 +89,12 @@ T = {
   story=['Autumn 1940. Malta, the “unsinkable aircraft carrier”, is under siege. Every day Axis convoys run between Sicily '
          'and Libya: tanks, fuel and ammunition for Rommel’s army.',
          'Only the small U-class boats of the 10th Submarine Flotilla can stop them. You join HMS UNDERTOW as a '
-         'Midshipman. Thirty patrols lie ahead before the campaign is over.',
+         'Midshipman. Thirty-five patrols lie ahead before the campaign is over.',
          'Periscope depth. Silence on board. In the hydrophone, a destroyer’s screws grow louder…'],
   ranks_h='RANKS',
   ranks=['Midshipman', 'Sub-Lieutenant', 'Lieutenant', 'Lieutenant-Commander', 'Commander', 'Captain'],
   shots_h='SCREENS FROM THE GAME',
-  shots2=[('v18_en_attack', 'From the bridge: a destroyer attacks'), ('v26_en_radon', 'Type 291W radar, from 1943'), ('v5_en_hydro', 'The green hydrophone screen')],
+  shots2=[('v18_en_attack', 'From the bridge: a destroyer attacks'), ('v37_en_fan', 'A salvo: three torpedoes in a fan'), ('v26_en_radon', 'Type 291W radar, from 1943')],
   load_h='LOADING',
   load=['Copy <b>THEDEEP.COM</b> and <b>THEDEEP.DAT</b> into the same directory of your SD card (or disk).',
         'In IS-BASIC, change to that directory and type:', '<code>LOAD "THEDEEP.COM"</code>', 'then press ENTER.',
@@ -105,7 +105,7 @@ T = {
   keys=[('Q / A', 'telegraph ahead / back'), ('← →', 'rudder'), ('W / S', 'flood / blow ballast'), ('↑ ↓', 'dive planes'),
         ('E', 'diesel / electric'), ('C', 'compressor'), ('P', 'periscope up / down'), ('Z / X', 'turn periscope'),
         ('SPACE', 'torpedo'), ('F', 'torpedo depth'), ('G', 'deck gun'), ('J', 'Lewis gun'), ('B', 'binoculars'), ('V', 'outside view'),
-        ('TAB', 'chart'), ('Y / L', 'radar / echo sounder'), ('N', 'zoom'), ('T', 'time warp'), ('1 2 3', 'radio'), ('F1 / F2', 'save / load'),
+        ('TAB', 'chart'), ('Y / L', 'radar / echo sounder'), ('N', 'zoom'), ('T', 'time warp'), ('1 2 3', 'radio'), ('4 5 6', 'salvo, decoy, repair'), ('F1 / F2', 'save / load'),
         ('H K D', 'task, keys, damage'), ('ESC', 'pause (M: main menu)')],
   tips_h='ADVICE FOR THE CAPTAIN',
   tips=['Aircraft fly by day: dive below 15 m.', 'After a hit, go below 80 m, under the thermocline. Below 100 m the hull groans!',
@@ -346,7 +346,7 @@ def jc_inside(t, lang):
  <div class="abs" style="left:0;top:0;width:{FRONT}mm;height:2.2mm">{stripes(100,6)}</div>
  {hd(t['tips_h'])}<div style="font-size:2.5mm;line-height:1.36">{tips}</div>
  <div style="margin-top:3mm;font-size:2.4mm;line-height:1.36">
- <img src="file://{SH}/{lang}_30.png" class="shot" style="width:53mm;height:auto;border:.8mm solid #140626;border-radius:1mm">
+ <img src="file://{SH}/{lang}_35.png" class="shot" style="width:53mm;height:auto;border:.8mm solid #140626;border-radius:1mm">
  <div class="pix" style="font-size:2.5mm;color:#b03a6a;text-align:center;margin-top:1mm">{t['goal']}</div></div></div>''')
     x += FRONT
     parts.append(f'<div class="abs" style="left:{x}mm;top:0;width:{SPINE+FLAP}mm;height:{JH}mm;background:#fbf6ea"></div>')

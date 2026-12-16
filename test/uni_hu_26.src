@@ -46,20 +46,31 @@ down 46
 wait 14
 up 46
 wait 300
-pokes mis_no 16
-pokes car_rank 3
-pokes car_medals 15
-w16 car_tons 2040
-pokes game_mode 3
-pokes mis_rec 0 4 1 1 0 0 8 10 47 203 32 20 0 7 8 0
-w16 mis_elapsed 0
-pokes mis_result 1
-pokes score_n 2
-w16 score_t 10
 wait 300
 shot dbg.ppm
 down 46
 wait 14
 up 46
 wait 250
-shot u_hu_17.ppm
+wait 300
+wait 500
+shot m0.ppm
+pokes mis_no 25
+pokes car_rank 3
+pokes car_medals 159
+w16 car_tons 2640
+pokes game_mode 3
+pokes mis_rec 0 4 1 1 0 0 8 10 47 203 32 20 0 7 8 0
+w16 mis_elapsed 0
+pokes mis_result 1
+pokes score_n 2
+w16 score_t 10
+wait 200
+shot m1.ppm
+wait 300
+shot m2.ppm
+down 46
+wait 14
+up 46
+wait 700
+shot u_hu_26.ppm

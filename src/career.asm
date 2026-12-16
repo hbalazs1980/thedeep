@@ -69,7 +69,7 @@ ca_aw:
         sbc hl,de
         jr nc,.mid
         ld a,c
-.late:  cp 20
+.late:  cp 23                   ; Pedestal (was 20)
         ret c
 .mid:   ld a,0x80
 .give:  ld e,a
@@ -81,8 +81,8 @@ ca_aw:
         ld (new_medals),a
         ret
 
-promo_at:   db 2, 7, 14, 22, 30
-medal_at:   db 3, 9, 5, 12, 17, 25, NMIS     ; bits 0..6
+promo_at:   db 2, 7, 16, 26, NMIS   ; old 2,7,14,22,30 shifted by the 5 new missions
+medal_at:   db 3, 9, 5, 13, 20, 29, NMIS     ; bits 0..6
 ; ---------------------------------------------------------------------
 ; service record: uniform with rank rings and medals
 ca_uniform:
@@ -192,7 +192,7 @@ medal_strs: dw d_0, d_1, d_2, d_3, d_4, d_5, d_6, d_7
 ; 16-colour box: B = y, C = h, D = x byte, E = width bytes, A = colour index
 fill16:
         push hl
-        ld hl,tbl_c16
+        ld hl,car_c16           ; own copy: gen/pics.inc tbl_c16 is in code2, this overlay runs with seg_y
         add a,l
         ld l,a
         jr nc,.n
@@ -297,6 +297,9 @@ draw_rank:
         ld e,2
         ld a,2
         jp fill16
+
+; 16-colour pixel byte per colour (same as tbl_c16)
+car_c16:    db 0x00,0xC0,0x0C,0xCC,0x30,0xF0,0x3C,0xFC,0x03,0xC3,0x0F,0xCF,0x33,0xF3,0x3F,0xFF
 
 ; ring y positions per rank 1..5 (0 = none)
 ring_tab:

@@ -46,7 +46,16 @@ down 46
 wait 14
 up 46
 wait 300
-pokes mis_no 11
+wait 300
+shot dbg.ppm
+down 46
+wait 14
+up 46
+wait 250
+wait 300
+wait 500
+shot m0.ppm
+pokes mis_no 12
 pokes car_rank 2
 pokes car_medals 7
 w16 car_tons 1440
@@ -56,10 +65,12 @@ w16 mis_elapsed 0
 pokes mis_result 1
 pokes score_n 2
 w16 score_t 10
+wait 200
+shot m1.ppm
 wait 300
-shot dbg.ppm
+shot m2.ppm
 down 46
 wait 14
 up 46
-wait 250
-shot u_hu_12.ppm
+wait 700
+shot u_hu_13.ppm

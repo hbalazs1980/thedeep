@@ -32,7 +32,7 @@ wait 40
 down 46
 wait 14
 up 46
-wait 80
+wait 300
 shot lang.ppm
 down 3B
 wait 14
@@ -92,20 +92,31 @@ down 46
 wait 14
 up 46
 wait 300
-pokes mis_no 29
-pokes car_rank 4
-pokes car_medals 191
-w16 car_tons 3600
-pokes game_mode 3
-pokes mis_rec 0 4 1 1 0 0 8 10 47 203 32 20 0 7 8 0
-w16 mis_elapsed 0
-pokes mis_result 1
-pokes score_n 2
-w16 score_t 10
 wait 300
 shot dbg.ppm
 down 46
 wait 14
 up 46
 wait 250
-shot u_en_30.ppm
+wait 300
+wait 500
+shot m0.ppm
+pokes mis_no 15
+pokes car_rank 2
+pokes car_medals 15
+w16 car_tons 1680
+pokes game_mode 3
+pokes mis_rec 0 4 1 1 0 0 8 10 47 203 32 20 0 7 8 0
+w16 mis_elapsed 0
+pokes mis_result 1
+pokes score_n 2
+w16 score_t 10
+wait 200
+shot m1.ppm
+wait 300
+shot m2.ppm
+down 46
+wait 14
+up 46
+wait 700
+shot u_en_16.ppm
