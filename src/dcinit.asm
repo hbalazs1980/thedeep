@@ -55,6 +55,7 @@ dk_init:
         ld bc,3*256+24          ; then the prompt
         ld a,2
         call .tx
+        call music_title        ; Balázs: the music starts with the prompt
 .w:     call wait_frame
         call kbd_edges
         KEYHIT K_SPACE

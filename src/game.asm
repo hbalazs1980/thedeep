@@ -41,7 +41,9 @@ title_screen:
         xor a
         ld (msg_timer),a
         ld (msg_timer+1),a
-        call music_title
+        ld a,(mus_tune)         ; the title tune may already play (opening screen)
+        cp low tune_title
+        call nz,music_title
         jp yj_main_menu
 
 demo_pos:

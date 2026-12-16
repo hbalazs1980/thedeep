@@ -1,0 +1,16 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 850
+shot sp.ppm
+peeks mus_act 1
+peeks mus_tune 1
+peeks mus_ch 8
+wait 100
+peeks mus_ch 8
+down 46
+wait 14
+up 46
+wait 150
+peeks mus_act 1
+peeks mus_ch 8
+shot menu.ppm
