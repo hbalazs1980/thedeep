@@ -1,0 +1,106 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+wait 900
+w16 peri_rel 61896
+wait 30
+shot b80.ppm
+w16 peri_rel 63716
+wait 30
+shot b90.ppm
+w16 peri_rel 0
+wait 30
+shot b100.ppm
+w16 peri_rel 1820
+wait 30
+shot b110.ppm
+w16 peri_rel 3640
+wait 30
+shot b120.ppm
+w16 peri_rel 5461
+wait 30
+shot b130.ppm
+w16 peri_rel 3640
+wait 30
+down 0A
+wait 4
+up 0A
+wait 3
+wait 2
+shot fl.ppm
+wait 1
+shot fl2.ppm

@@ -1057,6 +1057,62 @@ map_redraw:
         ld hl,(map_oy)
         ld (ml_loy),hl
         call map_land
+        ; own boat and the selection frame first: they blink least
+        ; own boat: yellow with a heading line
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        call map_xy
+        ld (mp_sx),de
+        ld a,b
+        ld (mp_sy),a
+        sub 17
+        jr nc,.bm
+        xor a
+.bm:    ld c,35
+        call ml_mark
+        ld a,(mp_sy)
+        ld b,a
+        ld c,4
+        dec b
+        dec b
+        ld hl,4
+        add hl,de
+        dec de
+        dec de
+        ld a,2
+        call fill_box
+        ld b,4
+.hdl:   push bc
+        ld a,b
+        add a,a
+        add a,a
+        ld (rp_r),a
+        ld a,(sub_head+1)
+        call sin_a
+        ld l,a
+        ld a,(rp_r)
+        call smul8
+        ld de,(mp_sx)
+        add hl,de
+        push hl
+        ld a,(sub_head+1)
+        call cos_a
+        ld l,a
+        ld a,(rp_r)
+        call smul8
+        ex de,hl
+        ld a,(mp_sy)
+        ld l,a
+        ld h,0
+        or a
+        sbc hl,de
+        ld b,l
+        pop de
+        ld a,2
+        call pset
+        pop bc
+        djnz .hdl
+        call sel_frame
         ; frame
         ld b,0
         ld de,0
@@ -1117,7 +1173,7 @@ map_redraw:
         dec de
         ld a,1
         call fill_box
-.nh:    call map_mines
+.nh:
         ; ships: enemy red (warships a bar), mission targets framed in white,
         ; friendly units a sand-coloured ring (only enemies within 9 km)
         ld ix,ships
@@ -1241,61 +1297,7 @@ map_redraw:
         call map_air            ; weapons.asm: the plane, once spotted
         call map_wp
         call map_spot
-        ; own boat: yellow with a heading line
-        ld hl,(sub_x)
-        ld de,(sub_y)
-        call map_xy
-        ld (mp_sx),de
-        ld a,b
-        ld (mp_sy),a
-        sub 17
-        jr nc,.bm
-        xor a
-.bm:    ld c,35
-        call ml_mark
-        ld a,(mp_sy)
-        ld b,a
-        ld c,4
-        dec b
-        dec b
-        ld hl,4
-        add hl,de
-        dec de
-        dec de
-        ld a,2
-        call fill_box
-        ld b,4
-.hdl:   push bc
-        ld a,b
-        add a,a
-        add a,a
-        ld (rp_r),a
-        ld a,(sub_head+1)
-        call sin_a
-        ld l,a
-        ld a,(rp_r)
-        call smul8
-        ld de,(mp_sx)
-        add hl,de
-        push hl
-        ld a,(sub_head+1)
-        call cos_a
-        ld l,a
-        ld a,(rp_r)
-        call smul8
-        ex de,hl
-        ld a,(mp_sy)
-        ld l,a
-        ld h,0
-        or a
-        sbc hl,de
-        ld b,l
-        pop de
-        ld a,2
-        call pset
-        pop bc
-        djnz .hdl
-        call sel_frame
+        call map_mines          ; slow (every dot): after the moving marks
         call map_ndl            ; compass needles: heading + view direction
         ; info: zoom, time, warp, speed, depth
         ld b,13
@@ -1532,6 +1534,7 @@ map_land:
 .row:   ; only marked rows, unless everything is redrawn
         ld a,(ml_full)
         or a
+        ld a,0xFB               ; all 12 column groups
         jr nz,.rdo
         ld a,(ml_r)
         ld e,a
@@ -1542,7 +1545,7 @@ map_land:
         or a
         jp z,.rnext
         ld (hl),0
-.rdo:   ; row pointer = land_map + cy*16
+.rdo:   ld (ml_rng),a   ; row pointer = land_map + cy*16
         ld a,(ml_cy)
         ld l,a
         ld h,0
@@ -1614,19 +1617,19 @@ map_land:
         dec (hl)
         jr nz,.cell
         call .flush
-        ; margins of this row
+        ld a,(ml_full)          ; margins of this row: only on a full redraw
+        or a
+        jr z,.rnext
         ld a,(ml_py)
         ld b,a
         ld a,(ml_s)
         ld c,a
+        push bc
         ld de,0
         ld hl,1
         xor a
         call fill_box
-        ld a,(ml_py)
-        ld b,a
-        ld a,(ml_s)
-        ld c,a
+        pop bc
         ld de,MAP_PX+192
         ld hl,196
         xor a
@@ -1651,8 +1654,29 @@ map_land:
         ld c,a
         ld de,(ml_x0)
         ld hl,(ml_px)
+        ; only the marked 16 px column groups: [lo*16, (hi+1)*16)
+        ld a,(ml_rng)
+        and 0xF0
+        xor 0xF0
+        add a,MAP_PX
+        cp e
+        jr c,.f1
+        ld e,a
+.f1:    ld a,(ml_rng)
+        add a,a
+        add a,a
+        add a,a
+        add a,a
+        add a,MAP_PX+16
+        cp l
+        jr nc,.f2
+        ld l,a
+.f2:    ld a,e
+        cp l
+        ret nc
         ld a,(ml_col)
         jp fill_box
+ml_rng:     db 0
 
 ml_s:       db 0
 ml_n:       db 0
@@ -1669,16 +1693,41 @@ ml_x0:      dw 0
 ml_full:    db 1
 ml_lox:     dw 0xFFFF
 ml_loy:     dw 0
-ml_dirty:   ds 65,0             ; by remaining-row count (1..64)
+ml_dirty    equ WIN+0x3E80      ; SEG_PN below the 200 shown lines, by remaining-row count (1..64)
 
 ; A = top pixel row, C = height: redraw those chart rows next second
 ml_mark:
         push bc
         push de
         push hl
+        push af                 ; columns: E = x, +-(C/2 + 2) px
+        ld a,c
+        srl a
+        add a,2
+        ld l,a
+        ld a,e
+        sub MAP_PX
+        sub l
+        jr nc,.x0
+        xor a
+.x0:    and 0xF0
+        xor 0xF0
+        ld d,a                  ; (15 - first group) << 4
+        ld a,e
+        sub MAP_PX
+        add a,l
+        rrca
+        rrca
+        rrca
+        rrca
+        and 0x0F
+        or d
+        ld h,a                  ; ((15 - first) << 4) | last; 0 = clean
+        pop af
         ld e,a
         add a,c
         dec a
+        ld c,h
         call .row
         ld b,a                  ; last cell row
         ld a,e
@@ -1696,7 +1745,24 @@ ml_mark:
         ld e,a                  ; remaining count = n - row
         ld hl,ml_dirty
         add hl,de
-        ld (hl),1
+        push bc                 ; merge: lower first, higher last group
+        ld a,(hl)               ; the bigger byte has the lower first group
+        cp c
+        jr nc,.m1
+        ld a,c
+.m1:    and 0xF0
+        ld b,a
+        ld a,(hl)
+        and 0x0F
+        ld e,a
+        ld a,c
+        and 0x0F
+        cp e
+        jr nc,.m2
+        ld a,e
+.m2:    or b
+        ld (hl),a
+        pop bc
 .sk:    pop af
         inc a
         jr .lp

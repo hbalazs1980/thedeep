@@ -101,28 +101,149 @@ down 17
 wait 14
 up 17
 wait 300
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-wait 53
-peeks dbg_ml 1
-peeks dbg_mt 1
-shot m.ppm
+down 00
+wait 14
+up 00
+wait 100
+down 00
+wait 14
+up 00
+wait 100
+down 00
+wait 14
+up 00
+wait 200
+wait 1
+shot f00.ppm
+wait 1
+shot f01.ppm
+wait 1
+shot f02.ppm
+wait 1
+shot f03.ppm
+wait 1
+shot f04.ppm
+wait 1
+shot f05.ppm
+wait 1
+shot f06.ppm
+wait 1
+shot f07.ppm
+wait 1
+shot f08.ppm
+wait 1
+shot f09.ppm
+wait 1
+shot f10.ppm
+wait 1
+shot f11.ppm
+wait 1
+shot f12.ppm
+wait 1
+shot f13.ppm
+wait 1
+shot f14.ppm
+wait 1
+shot f15.ppm
+wait 1
+shot f16.ppm
+wait 1
+shot f17.ppm
+wait 1
+shot f18.ppm
+wait 1
+shot f19.ppm
+wait 1
+shot f20.ppm
+wait 1
+shot f21.ppm
+wait 1
+shot f22.ppm
+wait 1
+shot f23.ppm
+wait 1
+shot f24.ppm
+wait 1
+shot f25.ppm
+wait 1
+shot f26.ppm
+wait 1
+shot f27.ppm
+wait 1
+shot f28.ppm
+wait 1
+shot f29.ppm
+wait 1
+shot f30.ppm
+wait 1
+shot f31.ppm
+wait 1
+shot f32.ppm
+wait 1
+shot f33.ppm
+wait 1
+shot f34.ppm
+wait 1
+shot f35.ppm
+wait 1
+shot f36.ppm
+wait 1
+shot f37.ppm
+wait 1
+shot f38.ppm
+wait 1
+shot f39.ppm
+wait 1
+shot f40.ppm
+wait 1
+shot f41.ppm
+wait 1
+shot f42.ppm
+wait 1
+shot f43.ppm
+wait 1
+shot f44.ppm
+wait 1
+shot f45.ppm
+wait 1
+shot f46.ppm
+wait 1
+shot f47.ppm
+wait 1
+shot f48.ppm
+wait 1
+shot f49.ppm
+wait 1
+shot f50.ppm
+wait 1
+shot f51.ppm
+wait 1
+shot f52.ppm
+wait 1
+shot f53.ppm
+wait 1
+shot f54.ppm
+wait 1
+shot f55.ppm
+wait 1
+shot f56.ppm
+wait 1
+shot f57.ppm
+wait 1
+shot f58.ppm
+wait 1
+shot f59.ppm
+down 14
+wait 14
+up 14
+wait 30
+down 14
+wait 14
+up 14
+wait 30
+down 14
+wait 14
+up 14
+wait 30
+wait 1500
+shot late.ppm

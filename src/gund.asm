@@ -41,6 +41,16 @@ gun_draw:
         add hl,de
         ld (gd_gx),hl
         ex de,hl                ; DE = gun x
+        ld a,(peri_rel+1)       ; barrel lean = (160 - gun x) / 8, -6..6
+        add a,6
+        cp 13
+        jr c,.k0
+        rlca
+        sbc a,a
+        cpl
+        and 12
+.k0:    sub 6
+        ld (gd_sk),a
         ld ix,gd_old            ; per view buffer: old x, old Lewis flag
         ld a,(back_buf)
         or a
@@ -77,9 +87,9 @@ gun_draw:
         bit 1,c                 ; muzzle flash above the muzzle (in the wiped box)
         jr z,.nfl
         push bc
-        ld hl,(gd_gx)
-        ld de,-4
-        add hl,de
+        ld a,(gd_sk)            ; over the leaning muzzle
+        sub 4
+        call .sx
         ex de,hl
         ld hl,10
         add hl,de
@@ -103,10 +113,30 @@ gun_draw:
         or a
         ret z
         ld b,a
+        sub 108                 ; rows above 108 (the barrel) lean towards
+        ld e,0                  ; the centre: (108 - y) * gd_sk / 4
+        jr nc,.n0
+        push bc
+        neg
+        ld b,a
+        ld a,(gd_sk)
+        ld c,a
+        xor a
+.ml:    add a,c
+        djnz .ml
+        sra a
+        sra a
+        ld e,a
+        pop bc
+.n0:    inc hl
+        ld a,(hl)
+        add a,e
+        ld d,a
         inc hl
         ld a,(hl)
-        inc hl
-        ld c,(hl)
+        add a,e
+        ld c,a
+        ld a,d
         inc hl
         push hl
         push bc
@@ -134,7 +164,8 @@ gd_lew: db 100,10,17, 101,8,15, 102,6,13, 103,-5,7, 104,-6,11
         db 109,0,2, 110,0,2, 111,0,2, 112,0,2, 113,0,2, 114,0,2
         db 115,0,2, 116,0,2, 117,-1,3, 118,-1,3, 119,-2,4, 0
 gd_gx:  dw 0
-gd_fl:  db 0                    ; muzzle flash frames left
+gd_fl:  db 0
+gd_sk:  db 0                    ; muzzle flash frames left
 gd_old: ds 6
 
 ; ---- panel lamps, rudder box, time scale, chart scale, gun rounds (from panel.asm)
