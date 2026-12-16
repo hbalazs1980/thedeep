@@ -605,6 +605,7 @@ code2:
         INCLUDE "allies.asm"
         INCLUDE "land.asm"
         INCLUDE "help.asm"
+        INCLUDE "lbl.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:
@@ -630,7 +631,6 @@ code3:
         INCLUDE "coast.asm"
         INCLUDE "gun.asm"
         INCLUDE "plane.asm"
-        INCLUDE "lbl.asm"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
         ASSERT code3_end <= 0xC000
@@ -746,6 +746,17 @@ fpm:
 fpm_end:
         SAVEBIN "../build/dat/fpm.bin",fpm,fpm_end-fpm
         ASSERT fpm_end-fpm <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  enemy aircraft: in-game overlay over mis_tab .. spr_buf (only used
+;  before a mission starts), DAT entry airc, loaded by air_load
+; ---------------------------------------------------------------------
+        ORG mis_tab
+airc:
+        INCLUDE "air.asm"
+airc_end:
+        SAVEBIN "../build/dat/airc.bin",airc,airc_end-airc
+        ASSERT airc_end <= spr_buf+4*70
 
         ORG tx_block
 echoc:

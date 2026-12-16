@@ -51,10 +51,10 @@ ph_str:
         inc hl
         ld d,(hl)
         ret
-ph_tab: dw p_srch, p_atk, p_shad, p_home, p_run, p_land, p_resc
+ph_tab: dw p_srch, p_atk, p_shad, p_home, p_run, p_land, p_resc, p_patr
 
-; A = 0 search, 1 attack, 2 shadow, 3 return to harbour, 4 reach the harbour (run)
-; (clobbers IX)
+; A = 0 search, 1 attack, 2 shadow, 3 return to harbour, 4 reach the harbour (run),
+; 5 landing, 6 rescue, 7 sail from Malta to the patrol point (clobbers IX)
 mis_phase:
         ld a,(mis_state)
         or a
@@ -97,7 +97,47 @@ mis_phase:
 .n:     ld de,SH_SIZE
         add ix,de
         djnz .l
+        call wp_pos             ; on the way to the patrol point?
+        ld a,0
+        ret c
+        ld bc,(sub_x)           ; there (within 2 km): it is done
+        call .nr
+        jr nc,.far
+        ex de,hl
+        ld bc,(sub_y)
+        call .nr
+        jr nc,.far
         xor a
+        ld (mis_rec+MR_CFG),a
+        ret
+.far:   ld a,7
+        ret
+.nr:    or a                    ; carry: |HL - BC| < 2000
+        sbc hl,bc
+        call abs_hl
+        ld bc,2000
+        or a
+        sbc hl,bc
+        ret
+
+; career, on the way from Malta: HL = x, DE = y of the patrol point
+; (MR_SX/SY); carry: none (reached, or not a career patrol)
+wp_pos:
+        ld a,(game_mode)
+        cp GM_CAREER
+        scf
+        ret nz
+        ld a,(mis_rec+MR_CFG)
+        or a
+        scf
+        ret z
+        ld a,(mis_rec+MR_SY)
+        ld d,a
+        ld e,0
+        ld a,(mis_rec+MR_SX)
+        ld h,a
+        ld l,0
+        or a
         ret
 
 ; NZ if an enemy is hunting us (clobbers IX)
@@ -420,6 +460,8 @@ help_hint:
         ld de,t_src1
         ld hl,t_src2
         or a
+        ret z
+        cp 7                    ; to the patrol point: look out on the way
         ret z
         ld de,t_atk1
         ld hl,t_atk2

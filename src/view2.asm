@@ -1236,6 +1236,7 @@ map_redraw:
         dec b
         jp nz,.sl
         call map_air            ; weapons.asm: the plane, once spotted
+        call map_wp
         call map_spot
         ; own boat: yellow with a heading line
         ld hl,(sub_x)
@@ -1996,6 +1997,27 @@ mp_sx:      dw 0
 mp_sy:      db 0
 
 ; minefields: red checker dots, about 6 px apart at every zoom
+; career, on the way from Malta: the patrol point, a white ring
+map_wp:
+        call wp_pos
+        ret c
+        call map_xy
+        ret c
+        ld (mk_x),de
+        ld a,b
+        ld (mk_y),a
+        sub 5
+        jr nc,.m0
+        xor a
+.m0:    ld c,11
+        call ml_mark
+        ld bc,0x0404
+        ld a,2
+        call mk_box
+        ld bc,0x0303
+        xor a
+        jp mk_box
+
 ; special mission: white ring with a dot at the meeting point
 map_spot:
         ld a,(game_mode)

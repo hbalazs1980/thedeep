@@ -1008,10 +1008,9 @@ draw_reticle:
         sbc hl,de
         add hl,de
         jr c,.mk
-        ; labels (code3 lbl_draw: changed characters only, or see-through
+        ; labels (code2 lbl_draw: changed characters only, or see-through
         ; over land when the label row was cleared this frame)
-        ld hl,lbl_draw
-        jp yc_hl
+        jp lbl_draw
 
 ; bearing mark: 2 pixels of colour 3 at x = HL (0..319), rows 10 and 11 (keeps HL)
 rt_mark:

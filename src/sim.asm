@@ -344,7 +344,8 @@ sim_tick:
         call mine_tick
         call wx_heave
         call son_tick
-        jp air_tick
+        ld hl,air3              ; enemy aircraft (air.asm overlay)
+        jp yc_hl
 
 clock_tick:
         ld hl,clk_sec

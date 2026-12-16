@@ -21,14 +21,16 @@ key_name:
 ; A = tutorial text (step*2, +1 for the hint) -> tut_buf in the current
 ; language, '@'+letter (game key, action 'A'+n) replaced by the player's key
 tut_fmt:
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,tut_tab
-        add hl,de
-        ld e,(hl)
+        ld b,a                  ; text A: the texts follow one another in
+        inc b                   ; tx_block, each ends with a 0
+        ld hl,tx_block
+        jr .n
+.s:     ld a,(hl)
         inc hl
-        ld d,(hl)
+        or a
+        jr nz,.s
+.n:     djnz .s
+        ex de,hl
         ld hl,tut_buf
 .lp:    ld a,(de)
         inc de

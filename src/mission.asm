@@ -90,12 +90,20 @@ mission_again:
         call scr_close
         call xc_new_game
         call apply_mission
+        call air_load
         call music_game
         ld a,1
         ld (in_reset),a
         jp xj_game_loop
 
 free_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0
+
+; the aircraft code (src/air.asm) over mis_tab for the game; it starts
+; with no plane in the air
+air_load:
+        ld a,D_AIRC
+        ld hl,mis_tab
+        jp dat_p2
 
 ; random_mission: DAT overlay rndc (src/rndm.asm), stub in logst.asm
 
@@ -122,19 +130,26 @@ apply_mission:
         ld h,0
         ld de,60
         call mul_hl_de
-        ld (conv_wait),hl
+        ld a,(game_mode)        ; career: alongside in Malta, k hours of
+        cp GM_CAREER            ; passage to the patrol point (MR_CFG = k,
+        jr nz,.nd               ; missions.py): the convoy k hours later
+        ld a,(ix+MR_CFG)
+        or a
+        jr z,.nd
+        push hl
+        ld l,a
+        ld h,0
+        ld de,3600
+        call mul_hl_de
+        pop de
+        add hl,de
+        ld de,16*256
+        ld (sub_x),de
+        ld de,238*256
+        ld (sub_y),de
+.nd:    ld (conv_wait),hl
         ld a,120
         ld (gun_ammo),a
-        xor a
-        di                      ; no plane: air_st / air_seen are code2
-        ld a,(seg_x)            ; variables (the old direct write hit
-        out (0xB3),a            ; code3's texts at the same address)
-        xor a
-        ld (air_st+0x4000),a
-        ld (air_seen+0x4000),a
-        ld a,(cur_p3)
-        out (0xB3),a
-        ei
         xor a
         ld (echo_on),a
         ld (ext_view),a         ; outside view / radar off
@@ -161,9 +176,12 @@ apply_mission:
 briefing:
         call music_brief
         ; text: career 0..29, tutorial 30, free 31, random 32
-        ld a,(tut_les)          ; training: lesson briefings 33..39
-        add a,33
-        ld b,a
+        ld a,(tut_les)          ; training: lesson briefings 33..39, lesson 8 in
+        add a,33                ; the old tutorial's slot 30 (DAT has no room)
+        cp 40
+        jr nz,.tb
+        ld a,30
+.tb:    ld b,a
         ld a,(game_mode)
         cp GM_TUT
         jr z,.id

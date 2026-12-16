@@ -3,7 +3,7 @@
 ;  format: 'TDAT', count, count x (offset 24 bit, length 16 bit), data
 ; =====================================================================
 DAT_CHAN    equ 0x56
-DAT_BUFSZ   equ 640         ; also holds the DAT directory: 5 + 5*entries bytes (tools/mkdat.py checks)
+DAT_BUFSZ   equ 640         ; read buffer (the DAT directory is not read whole: any number of entries)
 
 ; A = entry id, B = destination segment (0: plain Z80 address), HL = dest
 ; returns Z = ok, NZ = error
@@ -34,35 +34,30 @@ dat_load:
         ld a,(dl_id)
         ld b,a
         ld a,(dat_buf+4)        ; count
+        dec a
         cp b
-        jp c,.errc
-        jp z,.errc
-        ld l,a
-        ld h,0
+        jp c,.errc              ; id >= count
+        ld l,b                  ; skip the directory up to this entry
+                                ; (only its 5 bytes are read: the
+        ld h,0                  ; directory may be bigger than dat_buf)
         ld d,h
         ld e,l
         add hl,hl
         add hl,hl
-        add hl,de               ; count*5
-        push hl
-        ld b,h
-        ld c,l
-        ld de,dat_buf+5
-        call .rd
-        pop bc                  ; BC = count*5
+        add hl,de               ; id*5
+        ld (dl_len),hl
+        ld (dl_rem),hl
+        xor a
+        ld (dl_rem+2),a
+        call .skip
         jr nz,.errc
-        ; entry address
-        ld a,(dl_id)
-        ld l,a
-        ld h,0
-        ld d,h
-        ld e,l
-        add hl,hl
-        add hl,hl
-        add hl,de
-        ld de,dat_buf+5
-        add hl,de
-        ; skip = offset - (5 + count*5)
+        ld de,dat_buf
+        ld bc,5
+        call .rd
+        jr nz,.errc
+        ld bc,(dl_len)
+        ld hl,dat_buf
+        ; skip = offset - (5 + id*5 + 5)
         ld e,(hl)
         inc hl
         ld d,(hl)
@@ -74,7 +69,7 @@ dat_load:
         or a
         sbc hl,bc
         sbc a,0
-        ld bc,5
+        ld bc,10
         sbc hl,bc
         sbc a,0
         ld (dl_rem),hl
@@ -84,14 +79,9 @@ dat_load:
         inc hl
         ld d,(hl)
         ld (dl_len),de
-        ; skip
-.sk:    call .chunk
-        jr z,.skd
-        ld de,dat_buf
-        call .rd
+        call .skip
         jr nz,.errc
-        jr .sk
-.skd:   ld hl,(dl_len)
+        ld hl,(dl_len)
         ld (dl_rem),hl
         xor a
         ld (dl_rem+2),a
@@ -151,6 +141,13 @@ dat_load:
         ld (dl_rem+2),a
         or 1                    ; NZ
         ret
+; skip dl_rem bytes: Z ok, NZ error
+.skip:  call .chunk
+        ret z
+        ld de,dat_buf
+        call .rd
+        ret nz
+        jr .skip
 ; read BC bytes to DE, NZ on error
 .rd:    ld a,DAT_CHAN
         EXOS 6

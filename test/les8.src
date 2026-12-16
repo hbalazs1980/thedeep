@@ -1,0 +1,196 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+shot s0.ppm
+peeks tut_step 1
+peeks stat_i 1
+down 1D
+wait 14
+up 1D
+wait 200
+shot s1.ppm
+peeks tut_step 1
+peeks stat_i 1
+wait 600
+shot s2.ppm
+down 19
+wait 14
+up 19
+wait 100
+shot s3.ppm
+peeks tut_step 1
+peeks rep_on 1
+down 1E
+wait 14
+up 1E
+wait 100
+shot s4.ppm
+peeks tut_step 1
+peeks atk_sig 1
+down 14
+wait 14
+up 14
+wait 20
+down 14
+wait 14
+up 14
+wait 20
+down 14
+wait 14
+up 14
+wait 20
+wait 400
+shot s5.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s6.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s7.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s8.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s9.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s10.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s11.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s12.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s13.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s14.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s15.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s16.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s17.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s18.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s19.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s20.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s21.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s22.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s23.ppm
+peeks tut_step 1
+peeks ships+33 1
+wait 400
+shot s24.ppm
+peeks tut_step 1
+peeks ships+33 1

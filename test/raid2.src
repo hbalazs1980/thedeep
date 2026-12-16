@@ -1,0 +1,174 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 39
+wait 14
+up 39
+wait 14
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 14
+wait 60
+down 3E
+wait 14
+up 3E
+wait 926
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+wait 100
+wait 300
+wait 400
+down 46
+wait 300
+pokes mis_no 14
+pokes mis_result 2
+wait 400
+shot f0.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot f1.ppm
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+wait 100
+wait 300
+wait 400
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+shot r0.ppm
+peeks dbg_air 24
+down 0E
+wait 14
+up 0E
+wait 20
+down 0E
+wait 14
+up 0E
+wait 20
+down 0E
+wait 14
+up 0E
+wait 20
+down 06
+wait 760
+up 06
+wait 20
+pokes sub_x 88 27
+pokes sub_y 156 224
+wait 20
+wait 400
+shot r1.ppm
+peeks dbg_air 24
+wait 400
+shot r2.ppm
+peeks dbg_air 24
+wait 400
+shot r3.ppm
+peeks dbg_air 24
+wait 400
+shot r4.ppm
+peeks dbg_air 24
+wait 400
+shot r5.ppm
+peeks dbg_air 24
+wait 400
+shot r6.ppm
+peeks dbg_air 24
+wait 400
+shot r7.ppm
+peeks dbg_air 24
+wait 400
+shot r8.ppm
+peeks dbg_air 24
+wait 400
+shot r9.ppm
+peeks dbg_air 24
+wait 400
+shot r10.ppm
+peeks dbg_air 24
+wait 400
+shot r11.ppm
+peeks dbg_air 24
+wait 400
+shot r12.ppm
+peeks dbg_air 24
+wait 400
+shot r13.ppm
+peeks dbg_air 24
+wait 400
+shot r14.ppm
+peeks dbg_air 24
+wait 400
+shot r15.ppm
+peeks dbg_air 24
+wait 400
+shot r16.ppm
+peeks dbg_air 24
+wait 400
+shot r17.ppm
+peeks dbg_air 24
+wait 400
+shot r18.ppm
+peeks dbg_air 24
+wait 400
+shot r19.ppm
+peeks dbg_air 24
+wait 400
+shot r20.ppm
+peeks dbg_air 24
+wait 400
+shot r21.ppm
+peeks dbg_air 24
+wait 400
+shot r22.ppm
+peeks dbg_air 24
+wait 400
+shot r23.ppm
+peeks dbg_air 24
+wait 400
+shot r24.ppm
+peeks dbg_air 24

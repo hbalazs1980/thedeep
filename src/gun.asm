@@ -56,8 +56,8 @@ gun_tick:
         out (0xB3),a
         ld a,b
         ld (ext_lew+0x4000),a
-        ld hl,air_st+0x4000     ; the plane for plane.asm (code3)
-        ld de,pa_st
+        ld hl,pa_st             ; the plane (air.asm) for code2's charts
+        ld de,air_st+0x4000     ; and radar
         ld bc,6
         ldir
         ld a,(cur_p3)

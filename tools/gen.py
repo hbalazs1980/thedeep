@@ -147,6 +147,9 @@ w('font.inc', ['FONT_FIRST equ 32', 'FONT_COUNT equ %d' % len(CHARS), 'font_data
 def enc(s):
     out = []
     for ch in s.upper().replace('Ô', 'Ő').replace('Û', 'Ű'):
+        if out and out[-1] == CODE['@'] and 'A' <= ch <= chr(ord('A') + 33):
+            out.append(ord(ch))     # '@' + action letter: raw 'A'+n (keys.asm tut_fmt)
+            continue
         if ch not in CODE:
             raise KeyError('no glyph for %r in %r' % (ch, s))
         out.append(CODE[ch])
@@ -409,6 +412,7 @@ STRINGS = [
  ('p_run', 'JUSS BE A MÁLTAI KIKÖTŐBE!', 'REACH THE HARBOUR AT MALTA!'),
  ('p_land', 'TEDD PARTRA A FELDERÍTŐKET!', 'LAND THE BEACH PARTY!'),
  ('p_resc', 'VEDD FEDÉLZETRE A PILÓTÁKAT!', 'PICK UP THE AIRMEN!'),
+ ('p_patr', 'IRÁNY AZ ŐRJÁRATI PONT!', 'GO TO THE PATROL POINT!'),
  ('p_hkey', 'H: FELADAT ÉS TIPP   K: BILLENTYŰK', 'H: TASK AND HINT   K: KEYS'),
  ('h_title', 'FELADAT ÉS TIPP', 'TASK AND HINT'),
  ('h_o0', 'SÜLLYESZD EL A KONVOJ TEHERHAJÓIT!', "SINK THE CONVOY'S MERCHANT SHIPS!"),
@@ -587,8 +591,20 @@ STRINGS = [
  ('u_37', 'NE EMELKEDJ, A GÉP MÉG A KÖZELBEN VAN.', 'DO NOT RISE: THE PLANE IS STILL NEAR.'),
  ('t_38', '@H: EMELKEDJ A FELSZÍNRE!', '@H: SURFACE AGAIN!'),
  ('u_38', 'NAPPAL BÁRMIKOR JÖHET ÚJABB GÉP.', 'BY DAY ANOTHER PLANE MAY COME ANY TIME.'),
- ('t_39', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
- ('u_39', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
+ ('t_39', 'JU 88 JÖN, GYORS! @G + @F: AZONNAL LE!', 'A JU 88, IT IS FAST! @G + @F: DIVE NOW!'),
+ ('u_39', 'FELE ANNYI IDŐ ALATT ÉR IDE.', 'IT GETS HERE IN HALF THE TIME.'),
+ ('t_40', 'MARADJ 15 M ALATT, AMÍG ELHÚZ!', 'STAY BELOW 15 M TILL IT HAS PASSED!'),
+ ('u_40', 'A GÉPET A SZILUETTJÉRŐL ISMERED FEL.', 'YOU KNOW A TYPE BY ITS SILHOUETTE.'),
+ ('t_41', '@^: RÁDIÓ, KÉRJ HELYZETJELENTÉST!', '@^: RADIO, ASK FOR A STATUS REPORT!'),
+ ('u_41', 'A TÁRSAK CSAK 15 M FELETT HALLANAK.', 'THEY HEAR YOU ONLY ABOVE 15 M.'),
+ ('t_42', 'KERESD MEG A HAJÓT, @\\: JELENTSD!', 'FIND THE SHIP, @\\: REPORT IT!'),
+ ('u_42', 'ELŐTTÜNK ÉSZAKRA, 2 KM. @V: TÉRKÉP.', 'AHEAD TO THE NORTH, 2 KM. @V: CHART.'),
+ ('t_43', '@]: ADJ TÁMADÁSJELET A TÁRSAKNAK!', '@]: GIVE THE OTHERS THE ATTACK SIGNAL!'),
+ ('u_43', 'ERRE A TÁRSAK IS TÁMADNAK.', 'THEN THE FRIENDLY FORCES ATTACK TOO.'),
+ ('t_44', 'SÜLLYESSZÉTEK EL A HAJÓT EGYÜTT!', 'SINK THE SHIP TOGETHER!'),
+ ('u_44', 'TORPEDÓ VAGY LÖVEG, AHOGY TANULTAD.', 'TORPEDO OR GUN, AS YOU HAVE LEARNT.'),
+ ('t_45', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
+ ('u_45', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
  ('y_radar', 'RADAR 291W', 'RADAR 291W'),
  ('y_rkm', '0      4       8       12      16 KM', '0      4       8       12      16 KM'),
  ('y_rtgt', 'VISSZHANG:', 'ECHO RANGE:'),
@@ -601,6 +617,15 @@ STRINGS = [
  ('y_eon', 'MÉLYSÉGMÉRŐ BE: A KÍSÉRŐK MEGHALLJÁK!', 'ECHO SOUNDER ON: ESCORTS CAN HEAR IT!'),
  ('y_eoff', 'MÉLYSÉGMÉRŐ KI', 'ECHO SOUNDER OFF'),
  ('y_roff', 'RADARADÁS KI', 'TRANSMITTER OFF'),
+ ('y_apl0', 'CANT Z.506 HIDROPLÁN! GYORSMERÜLÉS?', 'CANT Z.506 FLOATPLANE! CRASH DIVE?'),
+ ('y_apl1', 'SM.79 BOMBÁZÓ! GYORSMERÜLÉS?', 'SM.79 BOMBER! CRASH DIVE?'),
+ ('y_apl2', 'JU 88 BOMBÁZÓ! GYORSMERÜLÉS?', 'JU 88 BOMBER! CRASH DIVE?'),
+ ('y_apl3', 'STUKA (JU 87)! GYORSMERÜLÉS?', 'STUKA (JU 87)! CRASH DIVE?'),
+ ('y_ahrb', 'LÉGITÁMADÁS: BOMBÁK A KIKÖTŐRE!', 'AIR RAID: BOMBS ON THE HARBOUR!'),
+ ('y_abomb', 'BOMBATALÁLAT ÉRTE A TÁRSHAJÓT!', 'A FRIENDLY SHIP WAS BOMBED!'),
+ ('y_asunk', 'A TÁRSHAJÓ ELSÜLLYEDT!', 'THE FRIENDLY SHIP WAS SUNK!'),
+ ('y_aturn', 'A HIDROPLÁN VISSZAFORDUL!', 'THE FLOATPLANE IS TURNING BACK!'),
+ ('y_afk', 'A FORCE K LELŐTTE A GÉPET!', 'FORCE K SHOT THE PLANE DOWN!'),
  ('y_rm', ' M', ' M'),
  ('y_sky', 'ÉGBOLT RAJZA: ', 'SKY GRAPHICS: '),     # settings: label + y_off / y_on (menu.asm .tg)
  ('y_aim', 'CÉLZÁSI SEGÉD: ', 'AIMING AID: '),
@@ -617,6 +642,7 @@ STRINGS = [
  ('y_les4', 'HAZATÉRÉS A KIKÖTŐBE', 'RETURN TO HARBOUR'),
  ('y_les5', 'FEGYVEREK: LÖVEG, GÉPPUSKA', 'WEAPONS: DECK GUN, MACHINE GUN'),
  ('y_les6', 'REJTŐZÉS A REPÜLŐ ELŐL', 'HIDING FROM AIRCRAFT'),
+ ('y_les7', 'TÁRSAS KÜLDETÉS: RÁDIÓ', 'FLEET MISSION: RADIO'),
  ('y_lg0', 'ISMERD MEG A KEZELŐSZERVEKET', 'LEARN THE CONTROLS'),
  ('y_lg1', 'NÉZETEK, TÉRKÉP ÉS RADAR HASZNÁLATA', 'USE THE VIEWS, THE CHART AND RADAR'),
  ('y_lg2', 'MERÜLÉS, A MÉLYSÉGMÉRŐ HASZNÁLATA', 'DIVE AND USE THE ECHO SOUNDER'),
@@ -624,6 +650,7 @@ STRINGS = [
  ('y_lg4', 'TÉRJ VISSZA A KIKÖTŐBE', 'RETURN TO THE HARBOUR'),
  ('y_lg5', 'LÖVEGGEL ÉS GÉPPUSKÁVAL HARCOLJ', 'FIGHT WITH THE GUN AND THE MACHINE GUN'),
  ('y_lg6', 'MERÜLJ EL A REPÜLŐGÉP ELŐL', 'DIVE AWAY FROM THE AIRCRAFT'),
+ ('y_lg7', 'EGYÜTT SÜLLYESSZÉTEK EL A HAJÓT', 'SINK THE SHIP WITH THE FRIENDLY FORCES'),
  ('y_tback', 'SPACE: VISSZA A KIKÉPZÉS MENÜBE', 'SPACE: BACK TO THE TRAINING MENU'),
  ('y_tdone', 'A LECKE TELJESÍTVE, KAPITÁNY!', 'LESSON COMPLETED, CAPTAIN!'),
  ('s_tutok', 'KIKÉPZÉS BEFEJEZVE', 'TRAINING COMPLETE'),
@@ -669,7 +696,6 @@ STRINGS = [
  ('m_gsurf', 'A FEGYVEREK CSAK A FELSZÍNEN!', 'GUNS ONLY ON THE SURFACE!'),
  ('m_gammo', 'NINCS TÖBB LÖVEDÉK', 'NO MORE SHELLS'),
  ('m_airdown', 'A REPÜLŐGÉPET LELŐTTÜK!', 'AIRCRAFT SHOT DOWN!'),
- ('m_plane', 'REPÜLŐGÉP! GYORSMERÜLÉS?', 'AIRCRAFT! CRASH DIVE?'),
  ('m_bombed', 'BOMBATALÁLAT A REPÜLŐGÉPTŐL!', 'BOMBED BY THE AIRCRAFT!'),
  ('m_shelled', 'ÁGYÚTŰZ - TALÁLATOT KAPTUNK!', 'SHELLFIRE - WE ARE HIT!'),
  ('m_splash', 'ÁGYÚTŰZ - BECSAPÓDÁS A KÖZELBEN', 'SHELLFIRE - NEAR MISS'),
@@ -700,15 +726,24 @@ def _keyfix(e):   # '@_' = action 30 (L, echo sounder), '@|' = 31 (Y, radar): tu
         if e[k] == CODE['@'] and e[k + 1] == CODE['·']:   # ;, echo sounder on/off
             e[k + 1] = ord('A') + 33
     return e
+# t_/u_/e_ texts: one after the other, unpadded (tut_fmt counts the zeros);
+# then both languages padded to the same length, so the y_* labels match
 for lab, hu, en in order:
     assert len(hu) <= 40 and len(en) <= 40, lab
     e_hu, e_en = _keyfix(enc(hu)) + [0], _keyfix(enc(en)) + [0]
+    if not lab.startswith('y_'):
+        _tx_hu += e_hu
+        _tx_en += e_en
+        continue
+    if len(_tx_hu) != len(_tx_en):
+        n = max(len(_tx_hu), len(_tx_en))
+        _tx_hu += [0] * (n - len(_tx_hu))
+        _tx_en += [0] * (n - len(_tx_en))
     n = max(len(e_hu), len(e_en))
     _offs[lab] = len(_tx_hu)
     _tx_hu += e_hu + [0] * (n - len(e_hu))
     _tx_en += e_en + [0] * (n - len(e_en))
-_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu), 'tut_tab:']
-_tl += ['        dw tx_block+%d' % _offs[x[0]] for x in order if not x[0].startswith('y_')]
+_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu)]
 _tl += ['%s equ tx_block+%d' % (x[0], _offs[x[0]]) for x in YS]
 w('tut.inc', _tl)
 _sh, _se, _sl = [], [], []

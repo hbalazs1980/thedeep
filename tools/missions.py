@@ -9,6 +9,7 @@ MT_TONS, MT_TANK, MT_DEST, MT_RECON, MT_RUN, MT_FLEET, MT_LAND, MT_RESC = range(
 # types 6 landing / 7 rescue: goal = point in sp_tab (src/mtick.asm); lie stopped on the
 # surface at the point for its minutes (landing: only at night)
 RET = 1
+AIR = 16                # heavy air attacks (src/air.asm F_AIR): planes every 2 game minutes
 FK = 8                  # Force K sails from Malta
 def SUBS(n): return n << 1   # friendly U-class boats on the patrol line
 PX, PY = 16, 238
@@ -199,17 +200,23 @@ mis((MT_RECON, 0, RET, 5, 4, 2, 9, 12, 125, 109, 64, 40, 1, 10, 8),
   'CONVOY WITH A STRONG SCREEN. SHADOW',
   'THEM AND REPORT - A HASTY ATTACK NOW',
   'WOULD GIVE THE BOAT AWAY.'])
-mis((MT_DEST, 1, RET, 0, 3, 2, 15, 12, 125, 78, 0, 30, 1, 12, 8),
+mis((MT_DEST, 1, RET | AIR, 0, 3, 2, 15, 12, 125, 78, 0, 30, 1, 12, 8),
  ['SZIRTI VIZEKEN', '1942. MÁRCIUS',
   'A SZIRTI CSATA UTÁN SÉRÜLT OLASZ',
-  'ROMBOLÓK TÉRNEK HAZA. HÁROM HAJÓ,',
-  'KERESKEDELMI HAJÓK NÉLKÜL. EGYET',
-  'SÜLLYESSZEN EL KÖZÜLÜK.'],
+  'ROMBOLÓK TÉRNEK HAZA. EGYET SÜLLYES-',
+  'SZEN EL KÖZÜLÜK. MÁLTÁT A LEGJOBBAN',
+  'BOMBÁZZÁK: NAPPAL JU 88-ASOK, STUKÁK',
+  'ÉS SM.79-ESEK JÖNNEK. LÉGITÁMADÁSKOR',
+  'A KIKÖTŐBEN MERÜLJÖN LE, A TENGEREN',
+  '15 M ALÁ!'],
  ['AFTER SIRTE', 'MARCH 1942',
   'AFTER THE BATTLE OF SIRTE DAMAGED',
   'ITALIAN DESTROYERS ARE HEADING HOME.',
-  'THREE WARSHIPS, NO MERCHANTS.',
-  'SINK ONE OF THEM.'])
+  'SINK ONE OF THEM. MALTA IS BOMBED',
+  'HARDER THAN EVER: JU 88S, STUKAS AND',
+  'SM.79S COME ALL DAY. IN AN AIR RAID',
+  'DIVE IN THE HARBOUR; AT SEA GO BELOW',
+  '15 M!'])
 mis((MT_RUN, 0, 0, 0, 4, 2, 20, 10, 234, 20, 160, 10, 3, 16, 8),
  ['BÚCSÚ MÁLTÁTÓL', '1942. ÁPRILIS',
   'A BOMBÁZÁS MIATT A FLOTTILLA ALEXAND-',
@@ -389,17 +396,21 @@ assert len(M) == 30
 # 30: tutorial, 31: free patrol, 32: random mission
 TUT_REC = (MT_TONS, 4, RET, 1, 0, 0, 9, 24, 40, 200, 32, 0, 0, 6, 8)   # 64 km map: Malta coast 5-7 km SW
 EXTRA_TXT = [
- (['GYAKORLÁS', 'MÁLTA, KIKÖTŐ ELŐTT',
-   'A MÁLTAI KIKÖTŐ ELŐTT GYAKOROLJUK A',
-   'HAJÓ KEZELÉSÉT. AZ ALSÓ SORBAN MINDIG',
-   'MEGJELENIK A KÖVETKEZŐ FELADAT.',
-   'A VÉGÉN EGY CÉLHAJÓT IS',
-   'ELSÜLLYESZTÜNK.'],
-  ['TRAINING', 'OFF MALTA HARBOUR',
-   'WE PRACTISE HANDLING THE BOAT OFF',
-   'MALTA. THE NEXT TASK ALWAYS APPEARS',
-   'IN THE BOTTOM LINE. AT THE END WE',
-   'SINK A TARGET SHIP TOO.']),
+ # 30: the old guided tutorial's slot, now KIKÉPZÉS lesson 8 (DAT has no room for a 41st briefing)
+ (['KIKÉPZÉS 8: TÁRSAS KÜLDETÉS', 'MÁLTA, KIKÖTŐ ELŐTT',
+   'EGY U-OSZTÁLYÚ TÁRSHAJÓ ÉS A FORCE K',
+   'IS VELÜNK VAN. RÁDIÓN HELYZETJELEN-',
+   'TÉST KÉRSZ TŐLÜK, JELENTED A CÉLHAJÓT,',
+   'TÁMADÁSJELET ADSZ, AZTÁN EGYÜTT',
+   'ELSÜLLYESZTITEK. A RÁDIÓ CSAK 15 M',
+   'FELETT MŰKÖDIK.'],
+  ['TRAINING 8: FLEET MISSION', 'OFF MALTA HARBOUR',
+   'A FRIENDLY U-CLASS BOAT AND FORCE K',
+   'ARE WITH US. YOU ASK THEM FOR A',
+   'STATUS REPORT BY RADIO, REPORT THE',
+   'TARGET, GIVE THE ATTACK SIGNAL, THEN',
+   'YOU SINK HER TOGETHER. THE RADIO',
+   'WORKS ONLY ABOVE 15 M.']),
  (['SZABAD ŐRJÁRAT', 'FÖLDKÖZI-TENGER',
    'NINCS IDŐKORLÁT ÉS NINCS PARANCS:',
    'A KONVOJOK EGYMÁS UTÁN ÉRKEZNEK',
@@ -485,13 +496,15 @@ EXTRA_TXT = [
    'NEK. EGY FELDERÍTŐ GÉP KÖZELEDIK:',
    'MERÜLJ 15 M ALÁ, MIELŐTT IDEÉR, VÁRD',
    'MEG, AMÍG ELREPÜL, AZTÁN EMELKEDJ A',
-   'FELSZÍNRE.'],
+   'FELSZÍNRE. UTÁNA EGY GYORS NÉMET JU 88',
+   'JÖN: ELŐLE MÉG GYORSABBAN MERÜLJ!'],
   ['TRAINING 7: HIDING FROM AIRCRAFT', 'OFF MALTA HARBOUR',
    'BY DAY ITALIAN AND GERMAN AIRCRAFT',
    'PATROL THE SEA. A PATROL PLANE IS',
    'COMING: DIVE BELOW 15 M BEFORE IT',
    'ARRIVES, WAIT TILL IT HAS FLOWN OVER,',
-   'THEN SURFACE AGAIN.']),
+   'THEN SURFACE AGAIN. THEN A FAST GERMAN',
+   'JU 88 COMES: DIVE EVEN FASTER!']),
 ]
 
 recs = []
@@ -502,7 +515,22 @@ for i, (rec, hu, en) in enumerate(M):
     if rec[7]:          # time limit: x1.5 since the area is 64 km (2026-12); breakthrough
         # (RUN) missions x2, because their route to Grand Harbour is twice as long
         rec[7] = min(255, rec[7] * 2 if rec[0] == 4 else (rec[7] * 3 + 1) // 2)
-    recs += rec + [0]
+    # career missions start alongside in Malta (Balázs, 2026-12-16): the boat
+    # sails from the harbour to the old start point (the patrol point,
+    # MR_SX/SY, shown on the chart); she leaves k hours earlier (10 kn with
+    # a margin), the convoy keeps its clock time (apply_mission adds
+    # k * 3600 s to its delay), the time limit grows by k. Byte 15 = k.
+    # Breakthrough (RUN) missions end in Malta, they keep their start.
+    k = 0
+    if rec[0] != MT_RUN and (rec[8], rec[9]) != (PX, PY):
+        import math
+        dx, dy = rec[8] - PX, rec[9] - PY
+        d = math.hypot(dx, dy) * 0.256
+        k = math.ceil(d / 18.5 * 1.15 + 0.25)
+        rec[6] = (rec[6] - k) % 24
+        rec[7] += k
+        rec[10] = round(math.degrees(math.atan2(dx, -dy)) % 360 * 256 / 360) & 255
+    recs += rec + [k]
 recs += list(TUT_REC) + [0]
 wbin('missions.bin', recs)
 

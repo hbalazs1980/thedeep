@@ -1,0 +1,703 @@
+; =====================================================================
+;  enemy aircraft (in-game overlay, DAT entry airc, ORG mis_tab in code3)
+;  mis_tab / txt_buf / pal16 / spr_buf are only used before a mission
+;  starts (mission table, briefing), so air_load (mission.asm) loads this
+;  code over them for the game.  Called from code2 through yc_hl:
+;  air3 (sim_tick, once a game second), mg3 (J burst hit), dp3 (the plane
+;  and the harbour bomb bursts in the bridge / binocular / periscope view).
+;  Four types (Balázs, 2026-12-16): CANT Z.506B floatplane, SM.79
+;  Sparviero, Ju 88, Ju 87 Stuka; the Germans from January 1941 (career
+;  mission 3).  A plane goes for us, for a friendly ship (fleet missions)
+;  or, near Malta, for the harbour.  gun_tick (gun.asm) copies pa_st ..
+;  pa_dist to code2 air_st .. air_dist every loop for the charts / radar.
+; =====================================================================
+F_AIR       equ 16              ; mission flag: heavy air attacks (missions.py AIR)
+AIR_SEE     equ 6000            ; lookouts spot a plane
+HB_COL      equ 1               ; bursts / smoke: dark, they show over sky and land
+HB_TIME     equ 200             ; harbour raid: 20 s of bursts, then smoke
+
+air3:
+        ld hl,hb_t
+        ld a,(hl)
+        or a
+        jr z,.h0
+        dec (hl)
+.h0:    ld a,(tut_air)          ; a lesson's plane comes at once
+        rra
+        jr c,.ns
+        ld a,(pa_st)
+        or a
+        jp nz,ar_act
+        ; ---- a new plane?
+.ns:    ld a,(game_mode)
+        cp GM_TUT
+        jr nz,.nt
+        ld hl,tut_air           ; KIKÉPZÉS: bit 0 = send one, bits 1-2 = type
+        ld a,(hl)
+        srl a
+        ret nc
+        ld (hl),0
+        and 3
+        ld (pa_typ),a
+        jp ar_us
+.nt:    ld a,(clk_sec)
+        or a
+        ret nz
+        ld a,(sea_state)
+        cp 3
+        ret z
+        ld hl,(cur_vis)         ; by day in good visibility only
+        ld de,8000
+        or a
+        sbc hl,de
+        ret c
+        ld a,(mis_rec+MR_FLAGS)
+        and F_AIR
+        ld c,3                  ; a chance every 4 game minutes,
+        jr z,.m
+        ld c,1                  ; every 2 in an air-raid mission
+.m:     ld a,(clk_min)
+        and c
+        ret nz
+        call eff_skill
+        add a,a
+        add a,a
+        add a,6
+        ld b,a                  ; 6..26 of 64
+        call ar_near            ; Malta is raided all day
+        jr nc,.far
+        ld a,b
+        add a,16
+        ld b,a
+.far:   ld a,(mis_rec+MR_FLAGS)
+        and F_AIR
+        jr z,.r
+        sla b
+.r:     call rnd
+        and 63
+        cp b
+        ret nc
+        call rnd                ; the type: Italians only in 1940
+        and 3
+        ld c,a
+        ld a,(game_mode)
+        cp GM_CAREER
+        jr nz,.ty
+        ld a,(mis_no)
+        cp 2
+        jr nc,.ty
+        res 1,c
+.ty:    ld a,c
+        ld (pa_typ),a
+        call ar_near            ; target: the harbour (when we are near it),
+        jr nc,.nh
+        call rnd
+        cp 128
+        jr nc,.nh
+        ld a,0xFF
+        ld (pa_tgt),a
+        call ar_tpos
+        call rnd                ; from the north: the airfields of Sicily
+        and 63
+        sub 32
+        jr ar_spawn
+.nh:    call rnd                ; a friendly ship,
+        cp 100
+        jr nc,ar_us
+        call ar_pick
+        jr z,ar_us
+        ld (pa_tgt),a
+        call ar_tpos
+        call rnd
+        jr ar_spawn
+ar_us:  xor a                   ; or us
+        ld (pa_tgt),a
+        call ar_tpos
+        call rnd
+; A = bearing from the target where the plane appears, 9 km out
+ar_spawn:
+        push af
+        call sin_a
+        ld hl,9000
+        call mulsin
+        ld de,(pa_tx)
+        add hl,de
+        ld (pa_x),hl
+        pop af
+        call cos_a
+        ld hl,9000
+        call mulsin
+        ex de,hl
+        ld hl,(pa_ty)
+        or a
+        sbc hl,de
+        ld (pa_y),hl
+        xor a
+        ld (pa_seen),a
+        ld (pa_lt),a
+        ld a,(game_mode)        ; the floatplane circles back once
+        or a                    ; (not in the lesson)
+        jr z,.p
+        ld a,(pa_typ)
+        or a
+        ld a,1
+        jr z,.p
+        xor a
+.p:     ld (pa_pass),a
+        ld a,1
+        ld (pa_st),a
+        jp ar_rel
+
+; ---- a plane in the air
+ar_act:
+        cp 4
+        jr nz,.fly
+        ld a,(pa_alt)           ; shot down: falling into the sea
+        sub 4
+        ld (pa_alt),a
+        ret nc
+        xor a
+        ld (pa_st),a
+        ret
+.fly:   ld a,60
+        ld (pa_alt),a
+        ld a,(pa_st)
+        cp 3
+        jr z,.lv
+        call ar_tpos            ; approach: steer for the target's position
+        jr c,.gone              ; (the ship is gone: fly on)
+        ld hl,(pa_tx)
+        ld de,(pa_x)
+        or a
+        sbc hl,de
+        push hl
+        ld hl,(pa_ty)
+        ld de,(pa_y)
+        or a
+        sbc hl,de
+        pop de
+        push de
+        push hl
+        call approx_dist
+        ld (ar_d),hl
+        pop hl
+        pop de
+        call atan2
+        ld a,h
+        ld (pa_hd),a
+        call ar_spd
+        ld hl,(ar_d)
+        or a
+        sbc hl,de
+        jr nc,ar_mv
+        ld a,3                  ; over the target: bombs away
+        ld (pa_st),a
+        call ar_bomb
+        jr ar_rel
+.gone:  ld a,3
+        ld (pa_st),a
+.lv:    ld hl,pa_lt             ; flying away
+        inc (hl)
+        ld a,(hl)
+        cp 50
+        jr nz,.l2
+        ld a,(pa_pass)          ; the floatplane turns back after ~3.5 km
+        or a
+        jr z,.l2
+        xor a
+        ld (pa_pass),a
+        ld (pa_lt),a
+        inc a
+        ld (pa_st),a
+        ld a,(pa_seen)
+        or a
+        jr z,ar_mv
+        ld de,y_aturn
+        ld a,2
+        call rad_msg
+        jr ar_mv
+.l2:    cp 130                  ; ~9 km off its target: gone
+        jr c,ar_mv
+        ld hl,(pa_dist)
+        ld a,h
+        cp 9000/256
+        jr c,ar_mv              ; still near us: keep flying
+        xor a
+        ld (pa_st),a
+        ld (pa_seen),a
+        ret
+ar_mv:  call ar_spd             ; one game second along pa_hd
+        push de
+        ld a,(pa_hd)
+        call sin_a
+        ex de,hl
+        call mulsin
+        ld de,(pa_x)
+        add hl,de
+        ld (pa_x),hl
+        ld a,(pa_hd)
+        call cos_a              ; (sin_a / cos_a use HL)
+        pop hl
+        call mulsin
+        ex de,hl
+        ld hl,(pa_y)
+        or a
+        sbc hl,de
+        ld (pa_y),hl
+; distance and bearing from us (pa_dist, pa_brg); the lookouts' alarm
+ar_rel:
+        ld hl,(pa_x)
+        ld de,(sub_x)
+        or a
+        sbc hl,de
+        push hl
+        ld hl,(pa_y)
+        ld de,(sub_y)
+        or a
+        sbc hl,de
+        pop de
+        push de
+        push hl
+        call approx_dist
+        ld (pa_dist),hl
+        pop hl
+        pop de
+        call atan2
+        ld a,h
+        ld (pa_brg),a
+        ld a,(pa_seen)
+        or a
+        ret nz
+        ld a,(pa_st)
+        cp 3
+        ret nc
+        ld hl,(pa_dist)
+        ld de,AIR_SEE
+        or a
+        sbc hl,de
+        ret nc
+        ld a,1                  ; spotted
+        ld (pa_seen),a
+        xor a
+        ld (time_scale),a
+        ld a,ALARM_T
+        ld (alarm_t),a
+        ld a,FX_PLANE
+        ld b,PAN_C
+        call snd_play
+        ld a,(pa_typ)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,ar_msgs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,2
+        jp rad_msg
+
+; ---- bombs on the target
+ar_bomb:
+        ld a,(pa_tgt)
+        or a
+        jr z,.us
+        inc a
+        jr z,.harb
+        call ar_ship            ; a friendly ship
+        ld a,(ix+SH_TYPE)
+        cp T_ALLYSUB
+        jr z,.hit
+        call rnd                ; Force K's anti-aircraft guns
+        cp 50
+        jr nc,.hit
+        ld a,4
+        ld (pa_st),a
+        ld de,y_afk
+        ld a,1
+        jp rad_msg
+.hit:   ld a,(pa_typ)
+        ld e,a
+        ld d,0
+        ld hl,ar_hitc
+        add hl,de
+        ld b,(hl)
+        ld a,(ix+SH_TYPE)
+        cp T_ALLYSUB            ; a submarine may get under in time
+        jr nz,.h1
+        srl b
+.h1:    call rnd
+        cp b
+        ret nc
+        call ar_shit
+        ld a,(ix+SH_GUN)
+        cp (ix+SH_HP)
+        ld de,y_abomb
+        jr c,.msg
+        ld a,(ix+SH_TYPE)
+        cp T_CRUISER            ; a cruiser limps home, others sink
+        jr nz,.sk
+        ld (ix+SH_STATE),AS_HOME
+        jr .msg
+.sk:    ld (ix+SH_STATE),ST_SINK
+        ld (ix+SH_SINK),0
+        ld (ix+SH_LOST),0xA5
+        ld de,y_asunk
+.msg:   ld a,2
+        jp rad_msg
+.us:    ld a,(sub_depth+1)      ; it sees us above 15 m keel depth
+        cp 15
+        ret nc
+        jp ar_dmg
+.harb:  ld a,HB_TIME            ; bursts and smoke over the harbour
+        ld (hb_t),a
+        ld a,FX_BOMB
+        ld b,PAN_C
+        call snd_play
+        ld hl,15000
+        call ar_pd
+        jr nc,.hm
+        ld de,y_ahrb
+        ld a,2
+        call rad_msg
+.hm:    ld hl,1500              ; our boat in the harbour: dived (keel 8 m
+        call ar_pd              ; or more) the bombers do not see her
+        ret nc
+        ld a,(sub_depth+1)
+        cp 8
+        ret nc
+        call rnd
+        cp 150
+        ret nc
+        jp ar_dmg
+
+; a bomb hit on ship IX: flash, explosion (the big bombers' 2 hits)
+ar_shit:
+        ld (ix+SH_FLASH),20
+        inc (ix+SH_GUN)
+        ld a,(pa_typ)
+        cp 2
+        jr c,.s
+        inc (ix+SH_GUN)
+.s:     call pan_of_ship
+        ld a,FX_BOMB
+        jp snd_play
+
+; our boat bombed: damage by type, half as much below 12 m
+ar_dmg:
+        ld a,FX_BOMB
+        ld b,PAN_C
+        call snd_play
+        ld a,COL_RED
+        ld (flash_col),a
+        ld a,6
+        ld (flash_t),a
+        call rnd
+        and 15
+        ld b,a
+        ld a,(pa_typ)
+        ld e,a
+        ld d,0
+        ld hl,ar_dmgb
+        add hl,de
+        ld a,b
+        add a,(hl)
+        ld b,a
+        ld a,(sub_depth+1)
+        cp 12
+        ld a,b
+        jr c,.s
+        srl a
+.s:     call add_damage
+        ld de,m_bombed
+        ld a,2
+        jp game_msg
+
+; DE = speed of the type (m per game second)
+ar_spd:
+        ld a,(pa_typ)
+        ld e,a
+        ld d,0
+        ld hl,ar_spds
+        add hl,de
+        ld e,(hl)
+        ret
+
+; pa_tx / pa_ty = the target's position now; carry: the ship is gone
+ar_tpos:
+        ld a,(pa_tgt)
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        or a
+        jr z,.s
+        inc a
+        ld hl,PORT_X
+        ld de,PORT_Y
+        jr z,.s
+        call ar_ship
+        ld a,(ix+SH_TYPE)
+        cp T_ALLYSUB
+        ret c                   ; carry: empty slot or not a friend any more
+        cp T_ALLYDD+1
+        ccf
+        ret c
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        scf
+        ret z
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+.s:     ld (pa_tx),hl
+        ld (pa_ty),de
+        or a
+        ret
+
+; IX = ship slot pa_tgt - 1
+ar_ship:
+        ld a,(pa_tgt)
+        dec a
+        ld ix,ships
+        ld de,SH_SIZE
+        or a
+.l:     ret z
+        add ix,de
+        dec a
+        jr .l
+
+; a friendly ship at sea within 20 km of us -> A = slot + 1 (NZ), Z: none.
+; Force K waiting in the harbour is left to the harbour raids.
+ar_pick:
+        call rnd
+        and 15
+        ld c,a                  ; start the search at a random slot
+        ld b,MAX_SHIPS
+.l:     push bc
+        ld a,c
+        inc a
+        ld (pa_tgt),a
+        call .ok
+        pop bc
+        jr c,.y
+        inc c
+        res 4,c                 ; MAX_SHIPS = 16
+        djnz .l
+        xor a
+        ret
+.y:     ld a,(pa_tgt)
+        or a
+        ret
+.ok:    call ar_ship            ; carry: a friend at sea within 20 km
+        ld a,(ix+SH_TYPE)
+        cp T_ALLYSUB
+        jr c,.no
+        cp T_ALLYDD+1
+        jr nc,.no
+        cp T_ALLYSUB
+        jr z,.s
+        ld a,(ix+SH_STATE)      ; Force K: not while in harbour
+        cp AS_WAIT
+        jr z,.no
+.s:     ld a,(ix+SH_STATE)
+        cp ST_SINK
+        jr z,.no
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld de,(sub_x)
+        call ar_n20
+        ret nc
+        ld l,(ix+6)
+        ld h,(ix+7)
+        ld de,(sub_y)
+        jr ar_n20
+.no:    or a
+        ret
+ar_n20: ld bc,20000             ; carry: |HL - DE| < BC
+        jr ar_nb
+ar_nb:  or a
+        sbc hl,de
+        call abs_hl
+        or a
+        sbc hl,bc
+        ret
+
+; carry: we are within 8 km of the harbour
+ar_near:
+        ld hl,8000
+; carry: we are within HL metres of the harbour
+ar_pd:  push hl
+        ld hl,(sub_x)
+        ld de,PORT_X
+        or a
+        sbc hl,de
+        push hl
+        ld hl,(sub_y)
+        ld de,PORT_Y
+        or a
+        sbc hl,de
+        pop de
+        call approx_dist
+        pop de
+        or a
+        sbc hl,de
+        ret
+
+; J burst: a hit within 1.5 km brings it down (60 / 256)
+mg3:
+        ld a,(pa_st)
+        or a
+        ret z
+        cp 3
+        ret nc
+        ld hl,(pa_dist)
+        ld de,1500
+        or a
+        sbc hl,de
+        ret nc
+        call rnd
+        cp 60
+        ret nc
+        ld a,4
+        ld (pa_st),a
+        ld a,FX_BOOM
+        ld b,PAN_C
+        call snd_play
+        ld de,m_airdown
+        ld a,1
+        jp post_msg
+
+; bomb bursts (first 20 s), then a smoke column over the harbour
+hb_draw:
+        ld a,(hb_t)
+        or a
+        ret z
+        ld a,(title_mode)
+        or a
+        ret nz
+        ld hl,PORT_X
+        ld de,(sub_x)
+        or a
+        sbc hl,de
+        push hl
+        ld hl,PORT_Y
+        ld de,(sub_y)
+        or a
+        sbc hl,de
+        pop de
+        push de
+        push hl
+        call approx_dist
+        ld (ar_d),hl
+        ld de,300
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        ret c                   ; we are in it
+        push de
+        push hl
+        ld hl,(ar_d)
+        ld de,(cur_vis)
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        ret nc                  ; too far to see
+        call atan2
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld a,h
+        add a,0x30
+        cp 0x60
+        ret nc                  ; not within +-67 degrees
+        ld b,5                  ; X1: >> 5, X4: >> 3
+        ld a,(zoom)
+        or a
+        jr z,.sh
+        ld b,3
+.sh:    sra h
+        rr l
+        djnz .sh
+        ld de,160
+        add hl,de
+        ld (pl_x),hl
+        ld hl,(ar_d)            ; height: 200 m seen from d, x4 zoomed
+        ld b,3
+.s8:    srl h
+        rr l
+        djnz .s8
+        ex de,hl
+        ld hl,6250              ; 200 m of smoke and dust
+        ld a,(zoom)
+        or a
+        jr z,.z
+        ld hl,25000
+.z:     call div16
+        ld a,h
+        or a
+        ld a,l
+        jr z,.h
+        ld a,60
+.h:     cp 60
+        jr c,.h1
+        ld a,60
+.h1:    cp 3
+        jr nc,.h2
+        ld a,3
+.h2:    ld (pl_w),a             ; full height
+        ld a,(hb_t)             ; first 20 s: bursts flicker up to it
+        cp HB_TIME-20
+        ld a,(pl_w)
+        jr c,.s
+        ld c,a
+        srl c
+        call rnd
+        and c
+        ld c,a
+        ld a,(pl_w)
+        sub c
+.s:     ld c,a                  ; height
+        ld a,(pl_w)             ; half width a quarter of it
+        srl a
+        srl a
+        ld hl,(pl_x)
+        jp hb_col               ; plane.asm
+
+; ---- tables, by type: 0 CANT Z.506B, 1 SM.79, 2 Ju 88, 3 Ju 87
+ar_msgs:    dw y_apl0, y_apl1, y_apl2, y_apl3
+ar_spds:    db 70, 105, 125, 95         ; m per game second (250/380/450/340 km/h)
+ar_dmgb:    db 4, 6, 9, 12              ; bomb damage % = this + 0..15
+ar_hitc:    db 77, 102, 115, 140        ; hit chance on a friendly ship (/256)
+ar_span:    dw 541, 431, 409, 281       ; half span px at X1 * 8 (26.5/21.2/20.1/13.8 m)
+; outline seen nose on: rows (dy, inner, outer in eighths of the half
+; span; inner 0 = one bar), 0x80 ends; 16 bytes per type
+ar_shape:
+        db 0,0,8,  1,0,1,  2,2,2,  3,1,3, -1,0,0,  0x80   ; CANT: wings, nose, struts, floats, fin
+        db 0,0,8,  1,0,1,  1,3,4, -1,0,1, -2,0,0,  0x80   ; SM.79: three engines, hump, fin
+        db 0,0,8,  1,2,3,  1,0,1, -1,0,0, -2,0,0,  0x80   ; Ju 88: two engines, fin
+        db -1,0,1, 0,1,3, -1,4,8,  1,3,3, -2,0,0,  0x80   ; Ju 87: inverted gull wings, spats
+pl_x:   dw 0
+pl_y:   db 0
+pl_w:   db 0
+pl_in:  db 0
+pl_col: db 1
+pl_out: db 0
+ar_d:   dw 0
+; the plane: pa_st .. pa_dist are copied to code2 (gun_tick)
+pa_st:  db 0                    ; 0 none, 1 approaching, 3 leaving, 4 falling
+pa_seen: db 0
+pa_brg: db 0                    ; bearing from us
+pa_alt: db 0
+pa_dist: dw 0                   ; distance from us (m)
+pa_typ: db 0
+pa_tgt: db 0                    ; 0 us, 0xFF the harbour, else ship slot + 1
+pa_hd:  db 0                    ; its course
+pa_pass: db 0
+pa_lt:  db 0                    ; seconds since it bombed
+pa_x:   dw 0
+pa_y:   dw 0
+pa_tx:  dw 0
+pa_ty:  dw 0
+hb_t:   db 0                    ; harbour raid: bursts / smoke seconds left

@@ -1,6 +1,5 @@
 ; =====================================================================
-;  Periscope / bridge label row (code3, called from view.asm draw_reticle
-;  through yc_hl).  Normally only the characters that changed are drawn,
+;  Periscope / bridge label row (code2, called from view.asm draw_reticle).  Normally only the characters that changed are drawn,
 ;  with the sky colour behind them (lbl_on 1, cache lbl_sh).  When land
 ;  or a ship reached into the label row, view.asm clears rows 12-19 and
 ;  sets lbl_tr: then every character is drawn see-through (lbl_on 2,
