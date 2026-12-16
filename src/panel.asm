@@ -158,8 +158,8 @@ ps_speed:
         call abs_hl
         push hl
         ex de,hl
-        ld a,39
-        call mul16x8            ; C:HL = spd*39 ; >>10
+        ld a,52
+        call mul16x8            ; C:HL = spd*52 ; >>10 = 13 units/kn (dial 0..15 kn)
         ld a,h
         srl c
         rra

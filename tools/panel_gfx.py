@@ -123,11 +123,11 @@ for d in range(100, 251, 2):
 dial(DIAL_X[0], {'ticks': depth_ticks,
                   'labels': [(depth_ang(d), str(d // 10), P_RED if d >= 100 else P_BLACK, 12.5)
                              for d in range(0, 251, 50)]})
-# speed: 0..20 kn, a = 160 + kn*9.75
-def spd_ang(k): return (160 + k * 9.75) % 256
-spd_ticks = [(spd_ang(k), 5 if k % 5 == 0 else 2, P_BLACK) for k in range(0, 21)]
+# speed: 0..15 kn (U-class max ~11 kn; Balázs 2026-12-16), a = 160 + kn*13 (panel.asm ps_speed)
+def spd_ang(k): return (160 + k * 13) % 256
+spd_ticks = [(spd_ang(k), 5 if k % 5 == 0 else 2, P_BLACK) for k in range(0, 16)]
 dial(DIAL_X[1], {'ticks': spd_ticks,
-                  'labels': [(spd_ang(k), str(k), P_BLACK, 12.5) for k in (0, 5, 10, 15, 20)]})
+                  'labels': [(spd_ang(k), str(k), P_BLACK, 12.5) for k in (0, 5, 10, 15)]})
 # compass
 cmp_ticks = [(a * 256 / 36.0, 5 if a % 9 == 0 else (3 if a % 3 == 0 else 1), P_RED if a == 0 else P_BLACK)
              for a in range(36)]

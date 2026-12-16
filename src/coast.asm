@@ -75,6 +75,7 @@ cd_cell:
         jr nz,.r
 .m:     and 3
         ret z                   ; sea
+        ld (cd_t),a             ; 1 low land, 2 hills, 3 mountains
         ; centre of the cell relative to the boat
         ld a,(cd_cy)
         ld de,(sub_y)
@@ -130,13 +131,21 @@ cd_cell:
         call .zm
         ld (cd_w),hl
         pop de
-        ld hl,750               ; height: 6000 m / d
+        ld a,(cd_t)             ; height by terrain (Balázs: the coast grows as we close it)
+        add a,a
+        add a,low cd_kt-2
+        ld l,a
+        ld h,high cd_kt
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
         call div16
         call .zm
         ld a,l
-        cp 40
+        cp 34
         jr c,.h1
-        ld a,40
+        ld a,34
 .h1:    ld c,a                  ; at least 2 (d < 2600)
         ld a,HORIZON
         sub c
@@ -162,7 +171,7 @@ cd_cell:
         ret c
         ret z                   ; nothing on screen
         add hl,de
-        ld a,1                  ; dark, like the hulls
+        ld a,2                  ; land grey, like the far silhouettes (black read as a wall)
         jp fill_box
 .rel:   add a,a                 ; A = cell -> HL = cell centre - DE (m)
         add a,a
@@ -178,6 +187,9 @@ cd_cell:
         add hl,hl
         add hl,hl
         ret
+        ASSERT high (cd_kt) == high (cd_kt+5)
+cd_kt:  dw 1200, 2250, 3750      ; low land / hills / mountains: rows = K / (d/8)
+cd_t:   db 0
 cd_cx:  db 0
 cd_cy:  db 0
 cd_d:   dw 0

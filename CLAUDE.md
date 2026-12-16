@@ -257,3 +257,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - **Uniform page bug fixed**: career.asm (carc overlay, runs with seg_y) read `tbl_c16` from gen/pics.inc in code2 → wrong ring/ribbon colours; it has its own `car_c16` now. Tests uni_hu/en_13,16,20,23,26,29,35 (pokes after the mission has started, then SPACE through the debrief; EN scripts wait 300 after the language SPACE). Manual gallery docs/img/uni/{hu,en}_NN.png.
 - Docs: screenshots v37_{hu,en}_* (tests doc37_hu/en, doc37oil_hu/en, car11/_en, les10). Manual ch.9 "Vészjavítás", ch.10 "Sortűz", ch.13 "Olasz tengeralattjárók" + "Olaj- és roncscsel", ch.15 table generated once by /tmp script from missions.py (limits computed like missions.py: ×1.5 or RUN ×2, plus dock hours k).
 - LIMITS after v37: code2_end ≈ 0xBF49, code3_end ≈ 0xBFE1, prog_end ≈ 0x7F92 (≤ 0x7FE5), subd_end 0xFFF4 (< 0x10000), subc_end 0xEF94.
+
+## Speed dial 0-15, near coast grey and by terrain (2026-12-16 evening, Balázs)
+- CSOMÓ dial now 0..15 kn (U-class max ~11): tools/panel_gfx.py spd_ang = 160 + kn*13, panel.asm ps_speed spd*52>>10 (cap 196 unchanged).
+- coast.asm: near-coast cells are drawn in colour 2 (the grey of the far silhouettes; black blocks were unreadable) and their height depends on the cell type (cd_t: 1 low / 2 hills / 3 mountains, K = 1200/2250/3750 in cd_kt, rows = K/(d/8), cap 34). He saw "aground" with only a thin black strip. Test test/coast2.src (heading 270 from x 9800 to 5500 at y 59200, shots c0..c5).
