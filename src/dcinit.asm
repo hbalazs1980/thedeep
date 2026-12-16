@@ -64,8 +64,15 @@ dk_init:
         jr .x
 .x:     ld a,r                  ; random seed (was rnd_seed in start)
         ld (rnd_state),a
-        call scr_close
-        or a                    ; carry clear: main_menu restarts the title
+        ; not scr_close: its panel_init + status_bar showed the game's panel
+        ; for ~0.5 s between the opening screen and the main menu (Balázs)
+        xor a
+        ld (pic_on),a
+        call video_init
+        ld a,2
+        ld (force_full),a
+        xor a
+        ld (map_frame),a        ; carry clear: main_menu restarts the title
         ret
 ; text B (index) at row C, colour A, in the current language
 .tx:    push af
