@@ -12,9 +12,8 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld a,(game_mode)
         cp GM_FREE
         jr z,.o
-        ld de,h_otut
-        or a                    ; GM_TUT
-        jr z,.o
+        or a                    ; GM_TUT: "KIKÉPZÉS, LECKE: n" (the number is
+        jr z,.ln                ; written into the string, offset 17)
         ld a,(mis_rec+MR_TYPE)
         add a,a
         ld l,a
@@ -24,6 +23,20 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld e,(hl)
         inc hl
         ld d,(hl)
+        jr .o
+.ln:    ld a,(tut_les)
+        inc a
+        ld hl,h_otut+17
+        cp 10
+        jr c,.l1
+        ld (hl),'1'
+        inc hl
+        sub 10
+.l1:    add a,'0'
+        ld (hl),a
+        inc hl
+        ld (hl),0
+        ld de,h_otut
 .o:     ld b,3
         ld c,1
         ld a,1

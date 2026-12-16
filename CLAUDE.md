@@ -362,3 +362,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 
 ## Lesson 6 machine-gun part reached (2026-12-16 ~00:10, Balázs: "csak löveg van, tegyük bele a géppuskát is")
 - The step after the gun waited for tc_kill (score_n), which only counts when the ship has fully gone under: minutes of "SPACE: LŐJ, AMÍG EL NEM SÜLLYED!" on a sinking ship. Now tut_ctab lesson 5 uses tut_sink: the plane step (TUT_AIR, tut_plane) starts as soon as the target sinks. Tested: plane step text, lesson ends with KIKÉPZÉS BEFEJEZVE. Manual lesson 6 text says leave the sight with G and turn to the plane.
+
+## Rapid gun fire, H page lesson number (2026-12-17 ~00:10, Balázs)
+- In the gun sight SPACE fires on the latched press (sim.asm: KEYHIT K_SPACE -> fire_gun, skips the torpedo release logic); sv_fire no longer checks gs_on. Taps ~2/s all count (tested 5 of 5 at 24-frame spacing); presses inside one slow game loop merge.
+- H page first line in training: "KIKÉPZÉS, LECKE: n" / "TRAINING LESSON: n" (he said "A MOSTANI LÉPÉS" made no sense): helpo.asm writes tut_les+1 into h_otut at offset 17 (both languages 17 chars before the number). Fig 27/b retaken (test rf*: /tmp/w/rf.py style, H page needs ~700 frames for the text reload).

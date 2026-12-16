@@ -318,7 +318,14 @@ handle_input:
         KEYHIT K_3
         ld a,3
         call nz,radio_key
-        ; torpedo: on release of SPACE / fire, unless it was used for ballast
+        ; gun sight: every SPACE press fires (latched, so quick taps count)
+        ld a,(gs_on)
+        or a
+        jr z,.ngs
+        KEYHIT K_SPACE
+        call nz,fire_gun
+        jr .nsp
+.ngs:   ; torpedo: on release of SPACE / fire, unless it was used for ballast
         KEYTEST K_SPACE
         ld a,0
         jr z,.su
