@@ -1,0 +1,42 @@
+import sys; sys.path.insert(0,'/tmp/sub/test/doc')
+from lib import S
+T,SP,ESC,ENT,DN,UP,TAB='14','46','1F','3E','39','3B','17'
+for l in ('hu','en'):
+    # G1 menus, keys, K page with redefined keys
+    s=S(l).boot()
+    for i in range(7): s.k(DN,30)
+    s.shot('menu').k(SP,60).shot('settings').k(ESC,60)
+    for i in range(7): s.k(UP,30)
+    s.k(SP,60).shot('mode').k(ESC,60)
+    for i in range(6): s.k(DN,30)
+    s.k(SP,100).shot('keys')
+    for i in range(10): s.k(DN,20)
+    s.k(ENT,60).shot('keyask').k(T,60)
+    s.shot('keys1')
+    for i in range(12): s.k(DN,20)
+    s.shot('keys1b').k(ENT,60).k(SP,60).shot('keys2').k(ESC,300).shot('keys3')
+    for i in range(6): s.k(UP,30)
+    s.free((1,1,0,2,0,0,0,0)).k('32',100).shot('kpage').k('32',60)
+    s.save('dg1_'+l)
+    # G2 training lesson 1: panel tour, H step, end picture
+    s=S(l).boot()
+    s.k(SP,60); s.k(SP,300); s.k(SP,300); s.k(SP,80); s.k(SP,300); s.k(SP,70); s.w(500)
+    s.shot('tour0')
+    for i in range(5): s.k(SP,80); s.shot('tour%d'%(i+1))
+    s.k(ESC,100).noTour().w(100).shot('t0')
+    s.p('pokes tut_flag 0','pokes tut_step 8').w(150).k('08',150).shot('h8').k('08',150).w(600).shot('done1').w(400).shot('done2')
+    s.save('dg2_'+l)
+    # G3 lesson 2: chart tour
+    s=S(l).boot()
+    s.k(SP,60); s.k(SP,300); s.k(DN,30); s.k(SP,300); s.k(SP,80); s.k(SP,300); s.k(SP,70); s.w(200)
+    s.w(300).shot('l2a').k(ESC,100).w(100).shot('l2b').k(TAB,200).shot('ct0')
+    for i in range(7): s.k(SP,80); s.shot('ct%d'%(i+1))
+    s.save('dg3_'+l)
+    # G4 lesson 3: first step, tank/planes, echo step
+    s=S(l).train(2) if False else S(l).boot().train(2)
+    s.shot('l3a').w(60).shot('l3b').w(60).shot('l3c')
+    s.p('pokes tr_seen 255','pokes tut_step 22','pokes tr_seen 255','pokes sub_depth+1 20','pokes tr_seen 255').w(30).p('pokes tr_seen 255').w(100)
+    for i in range(4): s.k('16',20)
+    s.p('down 39').w(40).shot('tank1').w(30).shot('tank2').w(30).shot('tank3').p('up 39').w(40)
+    s.p('pokes tut_step 23').w(60).shot('echo1').w(60).shot('echo2').w(60).shot('echo3')
+    s.save('dg4_'+l)

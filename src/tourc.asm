@@ -12,9 +12,9 @@
 tour_main:                      ; -> A = 1 if skipped with ESC
         ld a,(cur_p3)           ; blank panel row 13 and the row gaps (scr_close
         push af                 ; -> panel_init loads them again)
-        ld a,SEG_VA
-        ld hl,WIN+(NICK_PROW&0x3FFF)
-        ld bc,0x3FF
+        ld a,SEG_VA             ; from +16: the screen-page LPT (NICK_PLPT,
+        ld hl,WIN+(NICK_PROW&0x3FFF)+16 ; used by the TAB chart) ends 16
+        ld bc,0x3FF-16          ; bytes into NICK_PROW (chart tour was black)
         call clear_seg.clr
         pop af
         ld (cur_p3),a
