@@ -525,8 +525,7 @@ es_fire:
         call dsub
         pop de
         call atan2
-        ld a,h
-        dec a
+        ld a,h                  ; the first on the aim, the second 1.4 deg off
         call .tp
         ld a,h
         inc a
@@ -584,8 +583,11 @@ es_d:   db 0
 
 ; enemy torpedo hit us / ran out (code2 etorp_one)
 et_hit3:
-        ld a,60
-        call add_damage
+        call rnd                ; bow, tower, battery or engine room
+        and 3
+        ld c,a
+        ld a,40
+        call add_damage_z
         ld a,FX_BOOM
         ld b,PAN_C
         call snd_play

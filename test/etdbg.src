@@ -1,0 +1,182 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+shot s0.ppm
+pokes telegraph 1
+pokes sub_spd 0 0
+w16 peri_rel 62700
+pokes zoom 1
+wait 100
+shot d_sub.ppm
+down 1B
+wait 14
+up 1B
+wait 14
+down 1B
+wait 14
+up 1B
+wait 20
+shot d_salvo.ppm
+down 46
+wait 14
+up 46
+wait 160
+shot d_fan.ppm
+wait 100
+shot d_fan2.ppm
+pokes ships+442 9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 9 0 1 0
+pokes zoom 0
+
+w16 ships+445 10991
+w16 ships+448 49848
+w16 ships+455 10991
+w16 ships+457 44848
+wait 150
+shot d_es1.ppm
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6
+wait 100
+peeks torps 30
+peeks sub_x 5
+peeks sec_cond 6

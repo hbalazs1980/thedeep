@@ -1,0 +1,231 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 100
+wait 80
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+shot s0.ppm
+pokes telegraph 1
+pokes sub_spd 0 0
+w16 peri_rel 62700
+pokes zoom 1
+wait 100
+shot d_sub.ppm
+down 1B
+wait 14
+up 1B
+wait 14
+down 1B
+wait 14
+up 1B
+wait 20
+shot d_salvo.ppm
+down 46
+wait 14
+up 46
+wait 160
+shot d_fan.ppm
+wait 100
+shot d_fan2.ppm
+pokes ships+442 9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 9 0 1 0
+pokes zoom 0
+
+w16 ships+445 10991
+w16 ships+448 49848
+w16 ships+455 10991
+w16 ships+457 44848
+wait 150
+shot d_es1.ppm
+wait 60
+shot d_es2.ppm
+wait 60
+shot d_es3.ppm
+wait 400
+shot d_et1.ppm
+wait 400
+shot d_et2.ppm
+wait 400
+shot d_et3.ppm
+wait 400
+shot d_et4.ppm
+peeks sec_cond 6
+wait 600
+peeks sec_cond 6
+shot d_et5.ppm
+down 0B
+wait 14
+up 0B
+wait 150
+shot d_dmg1.ppm
+down 0B
+wait 14
+up 0B
+wait 250
+down 1A
+wait 14
+up 1A
+wait 30
+shot d_rep.ppm
+wait 100
+down 0B
+wait 14
+up 0B
+wait 150
+shot d_dmg2.ppm
+down 0B
+wait 14
+up 0B
+wait 100
+down 32
+wait 14
+up 32
+wait 150
+shot d_keys.ppm
+down 1F
+wait 14
+up 1F
+wait 200
+pokes difficulty 0
+pokes sub_depth+1 30
+pokes ships 3 1 0 0 0x29 0 0 0xC7 0 0 0 0 0 0 0x29 0 0xC7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+
+w16 ships+3 9491
+w16 ships+6 51748
+w16 ships+13 10291
+w16 ships+15 51148
+wait 100
+down 1C
+wait 14
+up 1C
+wait 30
+shot d_oil1.ppm
+wait 260
+shot d_oil2.ppm
+wait 100
+shot d_oil3.ppm
+peeks ships 34
