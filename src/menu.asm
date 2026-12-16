@@ -124,23 +124,37 @@ menu_draw:
         pop bc
         push bc
         push hl
-        ; row = 2 + 2 * index (up to 5 items), 2 + index for longer menus (row 1 stays blank)
+        ; Y in half rows (4 lines): 4 + 4 * index up to 5 items, 3 + 3 * index
+        ; for 6-7 items (1.5 row spacing), 4 + 2 * index for longer menus
+        ; (row 1 stays blank; the hint is on row 12)
         push hl
         ld hl,(mn_def)
-        ld a,(hl)
-        pop hl
-        cp 6
+        ld l,(hl)               ; L = number of items
         ld a,c
-        jr nc,.dense
         add a,a
-.dense: add a,2
+        ld h,a                  ; 2i
+        ld a,l
+        cp 8
+        ld a,h
+        jr nc,.y
+        add a,c                 ; 3i
+        ld h,a
+        ld a,l
+        cp 6
+        ld a,h
+        jr c,.y4
+        dec a                   ; 6-7 items: 3 + 3i
+        jr .y
+.y4:    add a,c                 ; 4i
+.y:     add a,4
         ld b,a
+        pop hl
         ld a,(mn_sel)
         cp c
         ld a,1
         jr nz,.nsel
         ld a,3
-.nsel:  call scr_ctext
+.nsel:  call .mt
         pop hl
         pop bc
         inc c
@@ -150,6 +164,36 @@ menu_draw:
         ld b,12
         ld a,2
         jp scr_ctext
+
+; centred text DE in colour A at half row B (4-line units) of the page
+.mt:
+        push af
+        push bc
+        push de
+        call strlen
+        pop de
+        pop bc
+        ld c,a
+        ld a,40
+        sub c
+        srl a
+        ld c,a
+        pop af
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        srl b                   ; row, carry = half a row lower
+        push af
+        push de
+        call at_panel
+        pop de
+        pop af
+        jp nc,pstr
+        ld hl,(txt_ptr)
+        ld bc,320               ; 4 lines of 80 bytes
+        add hl,bc
+        ld (txt_ptr),hl
+        jp pstr
 
 ; copy the string DE to HL (HL ends on its 0), A kept
 .cp:    ld c,a

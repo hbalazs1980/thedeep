@@ -629,7 +629,6 @@ code3:
         INCLUDE "radar.asm"
         INCLUDE "aim.asm"
         INCLUDE "lbl.asm"
-        INCLUDE "gen/mdates.inc"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
         ASSERT code3_end <= 0xC000
@@ -652,6 +651,7 @@ code3_end:
         ORG tx_block
 logc:
         INCLUDE "log.asm"
+        INCLUDE "gen/mdates.inc"   ; patrol log dates (only log.asm uses them)
 logc_end:
         SAVEBIN "../build/dat/logc.bin",logc,logc_end-logc
         ASSERT logc_end-logc <= TX_LEN

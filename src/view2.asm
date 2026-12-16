@@ -1238,14 +1238,9 @@ map_redraw:
         pop bc
         djnz .hdl
         call sel_frame
-        ; compass needle: erase old, draw new
-        ld a,(rose_old)
-        ld c,0
-        call needle
-        ld a,(sub_head+1)
-        ld (rose_old),a
-        ld c,2
-        call needle
+        ; compass needles: heading + view direction (code3 lbl.asm map_ndl)
+        ld hl,map_ndl
+        call yc_hl
         ; info: zoom, time, warp, speed, depth
         ld b,13
         ld c,27
@@ -1321,23 +1316,6 @@ map_redraw:
         jp pchar
 
 ; needle of the compass: A = heading, C = colour
-needle:
-        ld (nd_h),a
-        ld a,c
-        ld (nd_c),a
-        ld b,32
-.l:     push bc
-        ld a,(nd_h)
-        call rose_pt
-        ld a,(nd_c)
-        call pset
-        pop bc
-        dec b
-        dec b
-        jr nz,.l
-        ret
-nd_h:   db 0
-nd_c:   db 0
 
 ; world HL = x, DE = y -> DE = px x, B = px y
 map_xy:                         ; HL = x, DE = y (m) -> DE = px, B = py; carry: off the chart

@@ -71,7 +71,7 @@ tut_cond:
 tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0                                 ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag, tc_radar, tc_radcl, tc_radoff ; 1
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
-            dw tc_periu, tc_zoom, tc_fire, tc_kill                                ; 3
+            dw tc_periu, tc_zoom, tc_ship, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
             ASSERT ($-tut_ctab)/2 == TUT_N
 tc_rud:     ld a,(rudder)
@@ -203,11 +203,52 @@ tc_dock:    ld a,(docked)
             or a
             ret
 
+; step TUT_SHIP: once the target has been spawned (at the patrol-area edge,
+; far away since the 64 km chart), put it north of us heading south-east:
+; it crosses 2 km ahead of us (we head north-east) from left to right
+tc_ship:    ld a,(tut_moved)
+            or a
+            jp nz,tc_fire
+            ld a,(ships+SH_TYPE)
+            or a
+            jp z,tc_fire
+            ld (tut_moved),a
+            ld hl,(sub_x)
+            ld de,707
+            add hl,de
+            ld (ships+3),hl
+            ld (ships+13),hl
+            ld (conv_obj+3),hl
+            ld hl,(sub_y)
+            ld de,-2121
+            add hl,de
+            ld (ships+6),hl
+            ld (ships+15),hl
+            ld (conv_obj+6),hl
+            ld a,96             ; 135 degrees
+            ld (ships+8),a
+            ld (conv_head),a
+            ld (cs_base),a
+            ld de,m_convoy      ; the spawn message gave the old bearing
+            ld a,1
+            call game_msg
+            ld a,' '
+            call pchar
+            ld hl,18            ; atan(707 / 2121)
+            ld b,3
+            call pnum0
+            ld a,CH_DEG
+            call pchar
+            jp tc_fire
+
 ; target ship for the tutorial: a slow lone freighter crossing ahead
 tut_ship:
         ld hl,0
         ld (conv_wait),hl
+        xor a
+        ld (tut_moved),a
         ret
+tut_moved:  db 0
 
 
 ; ---------------------------------------------------------------------
