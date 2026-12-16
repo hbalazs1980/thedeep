@@ -1421,7 +1421,16 @@ HOSP_SLOT   equ MAX_SHIPS-1
 ship_vis:
         ld hl,(cur_vis)
         ld a,(ix+SH_TYPE)
-        cp T_HOSP
+        cp T_ESUB               ; enemy submarine: low silhouette, unseen submerged
+        jr nz,.nes
+        srl h
+        rr l
+        ld a,(ix+SH_LOST)
+        or a
+        ret z
+        ld hl,0
+        ret
+.nes:   cp T_HOSP
         ret nz
         ld a,(fog)
         dec a

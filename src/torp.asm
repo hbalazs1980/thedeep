@@ -19,6 +19,8 @@ torps_tick:
 
 ; torpedo: +0 active, +2..+7 pos, +8 heading, +9,10 range, +11 dud
 torp_one:
+        bit 7,(ix+11)           ; an enemy submarine's torpedo
+        jp nz,etorp_one
         bit 1,(ix+11)           ; erratic runner: the course wanders
         jr z,.str
         call rnd
@@ -67,7 +69,7 @@ torp_one:
         jp z,.nx
         ld a,(iy+SH_STATE)
         cp ST_SINK
-        jr z,.nx
+        jp z,.nx
         ld l,(iy+3)
         ld h,(iy+4)
         ld e,(ix+3)
@@ -85,7 +87,13 @@ torp_one:
         ld a,(iy+SH_TYPE)
         cp T_HOSP               ; a protected ship: hit like a merchant
         jr z,.dp
-        cp T_ALLYSUB            ; own torpedoes pass friendly units
+        cp T_ESUB               ; an enemy submarine: only when surfaced
+        jr nz,.ne
+        ld a,(iy+SH_LOST)
+        or a
+        jr nz,.nx
+        jr .dp
+.ne:    cp T_ALLYSUB            ; own torpedoes pass friendly units
         jr nc,.nx
         cp T_DESTROYER          ; set deep: runs under the shallow escorts
         jr c,.dp
@@ -126,6 +134,39 @@ torp_one:
         dec b
         jp nz,.sl
         ret
+
+; enemy torpedo (subd.asm es_fire): runs at 45 kn, hits us within 40 m
+; if the keel is shallower than 15 m; the overlay tells what happened
+etorp_one:
+        ld hl,5933
+        ld a,(ix+8)
+        call move_obj
+        call land_obj
+        or a
+        jr nz,.end
+        ld l,(ix+9)
+        ld h,(ix+10)
+        ld de,23
+        or a
+        sbc hl,de
+        jr c,.end
+        ld (ix+9),l
+        ld (ix+10),h
+        call obj_delta
+        call approx_dist
+        ld de,40
+        or a
+        sbc hl,de
+        ret nc
+        ld a,(sub_depth+1)
+        cp 15
+        ret nc                  ; deep enough: it runs over the boat
+        ld (ix+0),0
+        ld hl,et_hit3
+        jp zc_hl
+.end:   ld (ix+0),0
+        ld hl,et_pass3
+        jp zc_hl
 
 ; IX = torpedo, IY = ship
 torp_hit:

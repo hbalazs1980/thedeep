@@ -285,7 +285,10 @@ handle_input:
         xor a
 .ts:    ld (time_scale),a
         call ts_show
-.nt:    ; radio: 1 contact report, 2 attack signal, 3 status
+.nt:    ; fixed keys 4 salvo, 5 decoy, 6 repair (subd.asm)
+        ld hl,nf_keys
+        call zc_hl
+        ; radio: 1 contact report, 2 attack signal, 3 status
         KEYHIT K_1
         ld a,1
         call nz,radio_key
@@ -317,7 +320,7 @@ handle_input:
         or a
         ld a,1
         ld (sp_used),a
-        call z,sp_fire          ; torpedo, or radar transmitter in its view
+        call z,sv_fire          ; torpedo salvo, or radar transmitter in its view
 .nsp:   KEYHIT K_W
         jr z,.nwk
         ld a,(sub_depth+1)
@@ -344,6 +347,8 @@ sim_tick:
         call mine_tick
         call wx_heave
         call son_tick
+        ld hl,nf_tick           ; decoy, repair, (subd.asm)
+        call zc_hl
         ld hl,air3              ; enemy aircraft (air.asm overlay)
         jp yc_hl
 

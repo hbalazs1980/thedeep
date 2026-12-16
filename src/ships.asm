@@ -32,7 +32,8 @@ T_ALLYSUB   equ 5       ; own: U-class submarine of the 10th Flotilla
 T_CRUISER   equ 6       ; own: Force K light cruiser
 T_ALLYDD    equ 7       ; own: Force K destroyer
 T_HOSP      equ 8       ; Italian hospital ship: protected, lit, sails alone
-NTYPES      equ 8
+T_ESUB      equ 9       ; Italian submarine (subd.asm): SH_LOST = 1 submerged
+NTYPES      equ 9
 
 ; per-type data (8 bytes): turn/tick, accel (kn/256 per tick), hunt speed kn,
 ; depth-charge pattern, gun range (100 m), size (16 = destroyer-ish), hit points, flags
@@ -56,9 +57,14 @@ ty_tab:
         db 3,0x30,30,0,110,19,3,TF_ALLY           ; Arethusa-class light cruiser
         db 5,0x40,32,0, 60,13,2,TF_ALLY           ; L-class destroyer
         db 2,0x10, 0,0,  0,20,2,TF_HOSP           ; hospital ship (converted liner, ~12 kn)
+        db 3,0x20, 0,0,  0, 7,1,0                 ; Italian submarine (Adua / Marcello class)
 
 ; IY = ship -> A = shell hits (12-pounder equivalents) that sink it
 gun_limit:
+        ld a,(iy+SH_TYPE)
+        cp T_ESUB               ; a submarine: the pressure hull is holed
+        ld a,3
+        ret z
         ld a,(iy+SH_TYPE)
         cp T_TORPBOAT
         ld a,3
@@ -680,6 +686,8 @@ ship_tick:
         ld a,(ix+SH_TYPE)
         cp T_HOSP
         jp z,hosp_tick
+        cp T_ESUB
+        jp z,esub_tick
         call enemy_gun
         ld a,TF_ESCORT
         call ty_flag
@@ -862,7 +870,12 @@ destroyer_tick:
         add a,(ix+SH_PING)
         and 3
         jr nz,.nodet
-        call detect_range       ; HL = range
+        ld a,(ix+SH_LOST)       ; fooled by our oil decoy: deaf for a while
+        cp 100
+        jr c,.det
+        dec (ix+SH_LOST)
+        jr .nodet
+.det:   call detect_range       ; HL = range
         ld e,(ix+SH_DIST)
         ld d,(ix+SH_DIST+1)
         or a

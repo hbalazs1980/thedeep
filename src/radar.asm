@@ -306,7 +306,12 @@ rad_render:
         ld a,(ix+SH_TYPE)
         or a
         jr z,.sn
-        ld a,(ix+SH_STATE)
+        cp T_ESUB               ; a submerged submarine gives no echo
+        jr nz,.re
+        ld a,(ix+SH_LOST)
+        or a
+        jr nz,.sn
+.re:    ld a,(ix+SH_STATE)
         cp ST_SINK
         jr z,.sn
         ld a,(ix+SH_BRG+1)

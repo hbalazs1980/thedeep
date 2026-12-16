@@ -29,6 +29,11 @@ MF_FORCEK   equ 0x08
 ; = SEG_VB 0x2800): these stubs run it through zc_hl
 allies_init:
         ld hl,al_init3
+        call zc_hl
+        ld hl,es_init           ; and the Italian submarines (subd.asm)
+        jr zc_hl
+esub_tick:                      ; IX = Italian submarine (subd.asm)
+        ld hl,es_tick3
         jr zc_hl
 ally_tick:                      ; IX = friendly ship
         ld hl,al_tick3
@@ -45,6 +50,118 @@ zc_hl:  ld a,(cur_p3)
         out (0xB3),a
         ret
 .j:     jp (hl)
+; IX = ship: NZ if it is a submerged enemy submarine (A only)
+es_sub: ld a,(ix+SH_TYPE)
+        cp T_ESUB
+        jr nz,.no
+        ld a,(ix+SH_LOST)
+        or a
+        ret
+.no:    xor a
+        ret
+; NZ if a submerged enemy submarine nobody hears (hidden on charts / hydrophone)
+es_hid: call es_sub
+        ret z
+        ld a,(ix+SH_SEEN)
+        or a
+        jr z,.h
+        xor a
+        ret
+.h:     inc a
+        ret
+
+; SPACE released: the radar transmitter in its view, else a torpedo salvo of
+; salvo_n+1 torpedoes fanned 2 byte-units (2.8 deg) apart round the aim
+sv_fire:
+        ld a,(ext_view)
+        and 2
+        jp nz,sp_fire
+        ld a,(salvo_n)
+        or a
+        jp z,fire_torpedo
+        ld b,a
+        inc b                   ; B = torpedoes
+        neg                     ; first offset -(n-1)
+        ld hl,(view_brg)
+        push hl
+        ld hl,(sub_head)
+        push hl
+        call .add
+.l:     push bc
+        call fire_torpedo
+        pop bc
+        ld a,2
+        call .add
+        djnz .l
+        pop hl
+        ld (sub_head),hl
+        pop hl
+        ld (view_brg),hl
+        ret
+.add:   ld c,a
+        ld hl,view_brg+1
+        add a,(hl)
+        ld (hl),a
+        ld hl,sub_head+1
+        ld a,c
+        add a,(hl)
+        ld (hl),a
+        ret
+
+; overlay messages (subd.asm): runs in code2 with page 3 = SEG_VB
+; DE = text (Hungarian block), A = colour, C = digit for '#', HL = number for '$'
+xmsg:   push af
+        ld a,(lang)
+        or a
+        jr z,.h
+        push hl
+        ld hl,x_en-x_salvo
+        add hl,de
+        ex de,hl
+        pop hl
+.h:     ld (xm_n),hl
+        ld hl,tut_buf
+.l:     ld a,(de)
+        inc de
+        cp '$'
+        jr z,.n3
+        cp '#'
+        jr nz,.c
+        ld a,c
+        add a,'0'
+.c:     ld (hl),a
+        inc hl
+        or a
+        jr nz,.l
+        pop af
+        ld de,tut_buf
+        jp zmsg
+.n3:    push de
+        push bc
+        ex de,hl
+        ld hl,(xm_n)
+        ld bc,-100
+        call .dg
+        ld bc,-10
+        call .dg
+        ld a,l
+        add a,'0'
+        ld (de),a
+        inc de
+        ex de,hl
+        pop bc
+        pop de
+        jr .l
+.dg:    ld a,'0'-1
+.d1:    inc a
+        add hl,bc
+        jr c,.d1
+        sbc hl,bc
+        ld (de),a
+        inc de
+        ret
+xm_n:   dw 0
+
 ; post_msg from the overlay: it maps the message line (SEG_VA) into page 3,
 ; so page 3 goes back to the overlay before returning into it
 zmsg:   call post_msg

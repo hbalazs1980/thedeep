@@ -1,0 +1,239 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+shot fp0.ppm
+down 46
+wait 14
+up 46
+wait 60
+shot fp1.ppm
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+shot fp2.ppm
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+shot fp3.ppm
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+shot fp4.ppm
+pokes tr_seen 255
+pokes clk_hour 12
+wait 50
+down 1B
+wait 14
+up 1B
+wait 14
+down 1B
+wait 14
+up 1B
+wait 10
+pokes ships+476 9 0 0 0x29 0x27 0 0xD6 0xD6 0x40 0x40 0 0 0 0x00 0x30 0x00 0xC0 0 4 0 0 0 0 0 200 0 0 0 0 0 9 0 1 0
+pokes ships+442 9 0 0 0x00 0x23 0 0xF8 0xD3 0 0 0 0 0 0x00 0x23 0x00 0xC0 0 4 0 0 0 0 0 0 0 0 0 0 0 9 0 1 0
+wait 100
+shot s0.ppm
+down 46
+wait 14
+up 46
+wait 30
+shot s1.ppm
+peeks torps 48
+
+wait 100
+shot e00.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e01.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e02.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e03.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e04.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e05.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e06.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e07.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e08.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e09.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e10.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e11.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e12.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+wait 100
+shot e13.ppm
+peeks ships+442 68
+peeks torps 48
+peeks sec_cond 6
+pokes sub_depth+1 30
+wait 50
+down 1C
+wait 14
+up 1C
+wait 30
+shot o1.ppm
+down 1A
+wait 14
+up 1A
+wait 10
+shot r1.ppm
+wait 3000
+peeks sec_cond 6
+shot r2.ppm

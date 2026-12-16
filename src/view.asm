@@ -662,7 +662,7 @@ render_ship:
         cp 20
         ld a,6
         jr c,.nd
-        ld a,9                  ; spr_table: types 1..8, then the Dido sprite
+        ld a,10                 ; spr_table: types 1..9, then the Dido sprite
 .nd:    dec a
         add a,a
         ld l,a

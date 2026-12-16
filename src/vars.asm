@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDP9"
+save_magic: db "TDPA"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -178,7 +178,7 @@ mis_result: db 0            ; 1 success, 2 out of time, 3 lost
 mis_elapsed: dw 0           ; game minutes
 mis_rcn:    db 0
 prev_min:   db 0
-kills:      ds 9            ; by ship type (own kills)
+kills:      ds 10           ; by ship type (own kills)
 team_t:     dw 0            ; tonnage sunk by friendly units (hundreds)
 rep_on:     db 0            ; convoy position reported to Malta
 rep_x:      dw 0
@@ -213,6 +213,12 @@ ext_view:   db 0
 bino:       db 0
 gun_ammo:   db 0
 alarm_t:    db 0
+salvo_n:    db 0            ; torpedoes per salvo - 1 (key 4, subd.asm)
+oil_used:   db 0            ; oil / debris decoys used (key 5), refilled in the dock
+oil_t:      db 0            ; seconds until the oil reaches the surface
+rp_on:      db 0            ; repair party at work (key 6)
+rp_acc:     db 0            ; seconds toward the next 1 %
+rp_p:       db 0            ; 1: paused (enemy close)
 GS_END:
 SAVE_END:
 ; not saved, kept by new_game_state

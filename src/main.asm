@@ -415,6 +415,9 @@ K_F3    equ 0x22
 K_1     equ 0x19
 K_2     equ 0x1E
 K_3     equ 0x1D
+K_4     equ 0x1B            ; fixed keys (not remappable): 4 salvo size
+K_5     equ 0x1C            ; 5 oil / debris decoy
+K_6     equ 0x1A            ; 6 repair party at sea
 K_X     equ 0x05
 K_Z     equ 0x06
 K_LSH   equ 0x07
@@ -769,6 +772,18 @@ subc:
 subc_end:
         SAVEBIN "../build/dat/subc.bin",subc,subc_end-subc
         ASSERT subc_end <= WIN+(NICK_LPTB&0x3FFF)
+
+; ---------------------------------------------------------------------
+;  subd: second in-game overlay in SEG_VB, above LPT B (0x3960-0x3FFF):
+;  torpedo salvo, oil decoy, repair at sea, Italian submarine (2026-12-16)
+; ---------------------------------------------------------------------
+        ORG WIN+0x3960
+subd:
+        INCLUDE "subd.asm"
+subd_end:
+        SAVEBIN "../build/dat/subd.bin",subd,subd_end-subd
+        ASSERT subd_end <= WIN+0x4000
+        ASSERT WIN+(NICK_LPTB&0x3FFF)+LPT_SIZE <= subd
 
         ORG tx_block
 echoc:

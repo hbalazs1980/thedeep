@@ -244,6 +244,8 @@ draw_hydro:
         ld a,(ix+SH_TYPE)
         or a
         jr z,.cn
+        call es_hid             ; a quiet submerged submarine
+        jr nz,.cn
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ex de,hl
@@ -1134,7 +1136,9 @@ map_redraw:
         ld a,(ix+SH_SEEN)       ; realistic: only what is seen or heard now
         or a
         jp z,.sn
-.am:    ld l,(ix+SH_DIST)
+.am:    call es_hid             ; a submerged submarine only when heard
+        jp nz,.sn
+        ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,9000
         or a

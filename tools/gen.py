@@ -772,6 +772,38 @@ w('strings.inc', ['STR_LEN equ %d' % len(blk_hu)] + labs +
 wbin('str_hu.bin', blk_hu)
 wbin('str_en.bin', blk_en)
 
+# ---------------------------------------------------------------- subd overlay texts (both languages)
+# '#' = one digit (C), '$' = three digits (HL) - filled in by subd.asm xmsg
+SUBD_TXT = [
+ ('x_salvo', 'SORTŰZ: # TORPEDÓ', 'SALVO: # TORPEDOES'),
+ ('x_oil', 'OLAJ ÉS RONCSOK KILÖKVE (MARADT: #)', 'OIL AND DEBRIS RELEASED (LEFT: #)'),
+ ('x_oilsurf', 'OLAJCSEL CSAK MERÜLÉSBEN!', 'DECOY ONLY WHEN SUBMERGED!'),
+ ('x_oilnone', 'NINCS TÖBB OLAJCSEL (DOKK TÖLTI)', 'NO DECOYS LEFT (REFILLED IN DOCK)'),
+ ('x_oilok', 'BEDŐLTEK: A KÍSÉRŐK ELVONULNAK!', 'FOOLED: THE ESCORTS MOVE OFF!'),
+ ('x_oilno', 'A KÍSÉRŐK NEM DŐLTEK BE A CSELNEK!', 'THE ESCORTS WERE NOT FOOLED!'),
+ ('x_repon', 'JAVÍTÓCSAPAT MUNKÁBAN', 'REPAIR PARTY AT WORK'),
+ ('x_repoff', 'JAVÍTÁS LEÁLLÍTVA', 'REPAIRS STOPPED'),
+ ('x_repnone', 'NINCS 60% ALATTI SZAKASZ', 'NO SECTION BELOW 60%'),
+ ('x_repp', 'JAVÍTÁS SZÜNETEL: ELLENSÉG KÖZEL', 'REPAIRS PAUSED: ENEMY CLOSE'),
+ ('x_repdone', 'VÉSZJAVÍTÁS KÉSZ (60%)', 'EMERGENCY REPAIRS DONE (60%)'),
+ ('x_repdock', 'A DOKKBAN MAGÁTÓL MEGY A JAVÍTÁS', 'IN DOCK REPAIRS GO ON BY THEMSELVES'),
+ ('x_eshear', 'HIDROFON: TENGERALATTJÁRÓ $°', 'HYDROPHONE: SUBMARINE $°'),
+ ('x_essee', 'TENGERALATTJÁRÓ A FELSZÍNEN $°!', 'SUBMARINE ON THE SURFACE $°!'),
+ ('x_etorp', 'TORPEDÓZAJ $°! MERÜLJ VAGY FORDULJ!', 'TORPEDO $°! DIVE OR TURN AWAY!'),
+ ('x_ehit', 'TORPEDÓTALÁLAT ÉRT MINKET!', 'WE ARE HIT BY A TORPEDO!'),
+ ('x_epass', 'AZ ELLENSÉGES TORPEDÓ ELHALADT', 'THE ENEMY TORPEDO MISSED'),
+]
+_xh, _xe, _xl = [], [], []
+for lab, hu, en in SUBD_TXT:
+    e_hu = enc(hu) + [0]
+    e_en = enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    assert n <= 40, lab
+    _xl.append('%s: db %s' % (lab, ','.join(str(x) for x in e_hu + [0] * (n - len(e_hu)))))
+    _xe += e_en + [0] * (n - len(e_en))
+_xl += ['x_en:'] + dbrow(_xe)
+w('subdtxt.inc', _xl)
+
 # ---------------------------------------------------------------- redefinable keys (code3)
 KEY_ACTS = [
  ('GYORSABB', 'FASTER'), ('LASSABB', 'SLOWER'), ('KORMÁNY BALRA', 'RUDDER LEFT'), ('KORMÁNY JOBBRA', 'RUDDER RIGHT'),
@@ -1029,7 +1061,7 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_dido')
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_allysub, spr_dido')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x

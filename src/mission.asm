@@ -107,6 +107,10 @@ air_load:
 ; the subc overlay into SEG_VB 0x2800 (video_init keeps it; mission start
 ; and game load, before allies_init)
 subc_load:
+        ld a,D_SUBD
+        ld b,SEG_VB
+        ld hl,WIN+0x3960
+        call dat_load
         ld a,D_SUBC
         ld b,SEG_VB
         ld hl,WIN+0x2800
