@@ -37,10 +37,6 @@ down 39
 wait 14
 up 39
 wait 40
-down 39
-wait 14
-up 39
-wait 40
 wait 20
 shot mn.ppm
 down 46
@@ -48,6 +44,16 @@ wait 14
 up 46
 wait 60
 shot set1.ppm
+down 46
+wait 14
+up 46
+wait 60
+shot set2.ppm
+peeks music_on 1
+down 39
+wait 14
+up 39
+wait 40
 down 39
 wait 14
 up 39
@@ -70,12 +76,3 @@ up 46
 wait 60
 shot gm1.ppm
 peeks mus_game 1
-down 39
-wait 14
-up 39
-wait 40
-down 46
-wait 14
-up 46
-wait 60
-shot gm2.ppm

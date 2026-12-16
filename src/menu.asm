@@ -232,8 +232,6 @@ main_menu:
         dec a
         jr z,.lang
         dec a
-        jr z,.mus
-        dec a
         jr z,.keys
         dec a
         jr z,.sky
@@ -251,12 +249,6 @@ main_menu:
 .keys:  call keys_menu
         call scr_close
         jp xj_title_screen
-.mus:   ld a,(music_on)
-        xor 1
-        ld (music_on),a
-        call music_title
-        ld a,6
-        jr .again
 .again0:
         xor a
         jr .again
@@ -305,7 +297,7 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, MS_MUS, s_mkeys, y_mset, s_mexit
+mm_def:     db 9 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, s_mkeys, y_mset, s_mexit
 
 ; SETTINGS: aiming aid, chart contacts, sky graphics (on/off), back
 set_menu:
@@ -313,7 +305,7 @@ set_menu:
 .again: ld hl,st_def
         ld de,y_mset
         call menu_run
-        cp 5
+        cp 6
         jr nc,.back             ; BACK or ESC
         push af
         add a,a
@@ -328,11 +320,15 @@ set_menu:
         xor 1
         ld (de),a
         pop af
+        push af
+        or a
+        call z,music_title      ; ZENE (music_on): restart / stop the menu tune
+        pop af
         jr .again
-.back:  ld a,8
+.back:  ld a,7
         jp main_menu.again
-st_def:     db 6 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game
+st_def:     db 7 : dw MS_MUS, MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, s_mback
+st_vars:    dw music_on, aid_aim, aid_map, sky_on, son_on, mus_game
 
 mode_menu:
         xor a

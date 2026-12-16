@@ -37,10 +37,6 @@ down 39
 wait 14
 up 39
 wait 40
-down 39
-wait 14
-up 39
-wait 40
 wait 20
 shot mn.ppm
 down 46
