@@ -1,0 +1,155 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+pokes tr_seen 255
+pokes clk_hour 12
+pokes difficulty 0
+pokes sub_depth+1 30
+wait 100
+pokes ships 3 1 0 0 0x1F 0 0 0xDD 0 0 0 0 0 0 0x05 0x23 0xFA 0xDA 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+wait 50
+down 1C
+wait 14
+up 1C
+wait 20
+shot o_a.ppm
+wait 250
+shot o_b.ppm
+wait 40
+shot o_c.ppm
+peeks ships 34
+wait 100
+down 17
+wait 14
+up 17
+wait 100
+shot o_tab.ppm
+wait 100
+down 17
+wait 14
+up 17
+wait 100
+down 32
+wait 14
+up 32
+wait 200
+shot o_keys.ppm
+

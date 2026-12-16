@@ -85,12 +85,16 @@ wait 14
 up 16
 wait 20
 down 39
-wait 40
+wait 30
+pokes tut_step 22
+wait 8
 shot tank1.ppm
-wait 30
+wait 8
 shot tank2.ppm
-wait 30
+wait 8
 shot tank3.ppm
+wait 8
+shot tank4.ppm
 up 39
 wait 40
 pokes tut_step 23

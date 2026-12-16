@@ -28,15 +28,18 @@ for l in ('hu','en'):
     s.save('dg2_'+l)
     # G3 lesson 2: chart tour
     s=S(l).boot()
-    s.k(SP,60); s.k(SP,300); s.k(DN,30); s.k(SP,300); s.k(SP,80); s.k(SP,300); s.k(SP,70); s.w(200)
-    s.w(300).shot('l2a').k(ESC,100).w(100).shot('l2b').k(TAB,200).shot('ct0')
-    for i in range(7): s.k(SP,80); s.shot('ct%d'%(i+1))
+    s.k(SP,60); s.k(SP,300); s.k(DN,30); s.k(SP,300); s.k(SP,80); s.k(SP,300); s.k(SP,70)
+    s.w(600)
+    for i in range(6): s.k(SP,60)
+    s.w(200).k(TAB,200)
+    for u in range(4):
+        s.shot('ct%da'%u).w(9).shot('ct%db'%u).k(SP,60)
     s.save('dg3_'+l)
     # G4 lesson 3: first step, tank/planes, echo step
     s=S(l).train(2) if False else S(l).boot().train(2)
     s.shot('l3a').w(60).shot('l3b').w(60).shot('l3c')
     s.p('pokes tr_seen 255','pokes tut_step 22','pokes tr_seen 255','pokes sub_depth+1 20','pokes tr_seen 255').w(30).p('pokes tr_seen 255').w(100)
     for i in range(4): s.k('16',20)
-    s.p('down 39').w(40).shot('tank1').w(30).shot('tank2').w(30).shot('tank3').p('up 39').w(40)
+    s.p('down 39').w(30).p('pokes tut_step 22').w(8).shot('tank1').w(8).shot('tank2').w(8).shot('tank3').w(8).shot('tank4').p('up 39').w(40)
     s.p('pokes tut_step 23').w(60).shot('echo1').w(60).shot('echo2').w(60).shot('echo3')
     s.save('dg4_'+l)

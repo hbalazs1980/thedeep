@@ -1,0 +1,266 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+pokes clk_hour 10
+w16 sub_x 20000
+w16 sub_y 40000
+pokes sub_head+1 0
+wait 200
+shot bridge.ppm
+down 02
+wait 14
+up 02
+wait 100
+shot bino.ppm
+down 02
+wait 14
+up 02
+wait 60
+down 04
+wait 14
+up 04
+wait 150
+shot ext.ppm
+down 04
+wait 14
+up 04
+wait 60
+down 11
+wait 14
+up 11
+wait 30
+down 11
+wait 14
+up 11
+wait 30
+down 11
+wait 14
+up 11
+wait 30
+wait 500
+down 04
+wait 14
+up 04
+wait 150
+shot extfull.ppm
+down 04
+wait 14
+up 04
+wait 60
+down 0E
+wait 14
+up 0E
+wait 30
+pokes sub_depth+1 30
+wait 300
+down 04
+wait 14
+up 04
+wait 150
+shot extdive.ppm
+down 04
+wait 14
+up 04
+wait 60
+pokes sub_depth+1 12
+wait 200
+down 4C
+wait 14
+up 4C
+wait 150
+shot peri.ppm
+down 4C
+wait 14
+up 4C
+wait 60
+pokes sub_depth+1 0
+wait 200
+pokes clk_hour 15
+pokes clk_min 29
+pokes clk_sec 50
+pokes sub_head+1 160
+wait 500
+shot sky_day.ppm
+down 02
+wait 14
+up 02
+wait 100
+shot sky_daybino.ppm
+down 02
+wait 14
+up 02
+wait 60
+pokes clk_hour 18
+pokes clk_min 29
+pokes clk_sec 50
+pokes sub_head+1 188
+wait 500
+shot sky_dusk.ppm
+pokes clk_hour 23
+pokes clk_min 29
+pokes clk_sec 50
+pokes sub_head+1 128
+wait 500
+shot sky_night.ppm

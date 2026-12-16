@@ -1,0 +1,212 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+pokes clk_hour 10
+pokes fog 0
+pokes sub_head 0 0
+pokes telegraph 1
+w16 sub_spd 0
+w16 sub_x 5500
+w16 sub_y 59200
+pokes hb_t 150
+pokes peri_rel 77 156
+wait 100
+down 02
+wait 14
+up 02
+wait 100
+pokes hb_t 150
+pokes peri_rel 77 156
+wait 60
+shot rn5.ppm
+pokes hb_t 150
+pokes peri_rel 185 157
+wait 60
+shot rn7.ppm
+pokes hb_t 150
+pokes peri_rel 111 158
+wait 60
+shot rn8.ppm
+pokes hb_t 150
+pokes peri_rel 37 159
+wait 60
+shot rn9.ppm
+pokes hb_t 150
+pokes peri_rel 43 154
+wait 60
+shot rn2.ppm
+down 02
+wait 14
+up 02
+wait 60
+w16 sub_x 6050
+w16 sub_y 58540
+pokes hb_t 150
+pokes peri_rel 77 156
+wait 100
+down 02
+wait 14
+up 02
+wait 100
+pokes hb_t 150
+pokes peri_rel 77 156
+wait 60
+shot rm5.ppm
+pokes hb_t 150
+pokes peri_rel 185 157
+wait 60
+shot rm7.ppm
+pokes hb_t 150
+pokes peri_rel 111 158
+wait 60
+shot rm8.ppm
+pokes hb_t 150
+pokes peri_rel 37 159
+wait 60
+shot rm9.ppm
+pokes hb_t 150
+pokes peri_rel 43 154
+wait 60
+shot rm2.ppm
+down 02
+wait 14
+up 02
+wait 60
