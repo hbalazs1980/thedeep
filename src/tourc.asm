@@ -195,8 +195,8 @@ tc_text:
         jr .ll
 .ft:    ld a,(ix+3)             ; footer: number + text
         add a,(ix+5)
-        sub 10
-        ld b,a
+        sub 16                  ; panel box: pixel row 88 = panel text row 11
+        ld b,a                  ; (rows 8..12 have LPT gaps: no straddling)
         ld a,(ix+2)
         srl a
         ld c,a
