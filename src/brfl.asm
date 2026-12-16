@@ -36,7 +36,12 @@ ob_entry:
         ld de,o_dest
         cp MT_DEST
         jr z,.cnt
-        ld de,o_recon
+        cp MT_SUB
+        jr nz,.ns
+        ld de,bo_sub
+        call bo_str
+        jr .cnt
+.ns:    ld de,o_recon
         cp MT_RECON
         jp z,pstr
         ld de,o_land
@@ -58,9 +63,29 @@ ob_entry:
         ld b,1
         jp pnum
 
+; DE = Hungarian text, the English one follows it -> DE for the language
+bo_str: ld a,(lang)
+        or a
+        ret z
+.s:     ld a,(de)
+        inc de
+        or a
+        jr nz,.s
+        ret
+        INCLUDE "gen/brfltxt.inc"
+
 ; friendly forces and radio keys on the orders page
 al_entry:
-        ld a,(mis_rec+MR_FLAGS)
+        ld a,(mis_rec+MR_FLAGS) ; an Italian submarine in the area (subd.asm)
+        and F_ESUB|F_ESUB2
+        jr z,.ne
+        ld de,bo_esb
+        call bo_str
+        ld b,11
+        ld c,2
+        ld a,2
+        call scr_text
+.ne:    ld a,(mis_rec+MR_FLAGS)
         and MF_SUBS|MF_FORCEK
         ret z
         ld de,o_ally

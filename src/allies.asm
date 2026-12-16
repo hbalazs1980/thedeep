@@ -71,7 +71,7 @@ es_hid: call es_sub
         ret
 
 ; SPACE released: the radar transmitter in its view, else a torpedo salvo of
-; salvo_n+1 torpedoes fanned 2 byte-units (2.8 deg) apart round the aim
+; salvo_n+1 torpedoes fanned 1 byte-unit (1.4 deg) apart round the aim
 sv_fire:
         ld a,(ext_view)
         and 2
@@ -81,7 +81,8 @@ sv_fire:
         jp z,fire_torpedo
         ld b,a
         inc b                   ; B = torpedoes
-        neg                     ; first offset -(n-1)
+        srl a
+        neg                     ; first offset -((n-1)/2), then +1 each
         ld hl,(view_brg)
         push hl
         ld hl,(sub_head)
@@ -90,7 +91,7 @@ sv_fire:
 .l:     push bc
         call fire_torpedo
         pop bc
-        ld a,2
+        ld a,1
         call .add
         djnz .l
         pop hl

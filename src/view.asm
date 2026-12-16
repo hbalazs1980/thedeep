@@ -659,7 +659,7 @@ render_ship:
         cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
         jr nz,.nd
         ld a,(mis_no)
-        cp 20
+        cp 24                   ; (mission 25 on)
         ld a,6
         jr c,.nd
         ld a,10                 ; spr_table: types 1..9, then the Dido sprite

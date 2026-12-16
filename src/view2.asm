@@ -82,8 +82,7 @@ set_shape:
 
 ; drawn over the periscope / bridge picture
 view_overlay:
-        ld hl,aim_draw          ; code3 aim.asm: aiming aid mark
-        call yc_hl
+        call aim_draw           ; aim.asm (page 0/1): aiming aid mark, gun
         ld a,(cur_shape)
         cp VS_RECT
         jr z,bridge_front
@@ -2033,6 +2032,8 @@ map_spot:
         ld a,(mis_rec+MR_TYPE)
         cp MT_LAND
         ret c
+        cp MT_SUB
+        ret z
         call sp_point
         call map_xy
         ret c

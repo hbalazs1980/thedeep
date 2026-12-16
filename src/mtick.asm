@@ -94,7 +94,10 @@ objective_done:
         ld hl,kills+T_TORPBOAT
         add a,(hl)
         jr .cnt1
-.nd:    cp MT_FLEET
+.nd:    ld hl,kills+T_ESUB
+        cp MT_SUB
+        jr z,.cnt
+        cp MT_FLEET
         jr z,.fleet
         cp MT_RECON
         jr z,.recon

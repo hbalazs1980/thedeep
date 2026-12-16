@@ -875,6 +875,8 @@ is_target:
         jr z,.tk
         cp MT_DEST
         jr z,.dd
+        cp MT_SUB
+        jr z,.sb
         cp MT_RUN
         jr z,.no
         cp MT_LAND
@@ -885,6 +887,10 @@ is_target:
         jr nz,.no
 .yes:   or 1
         ret
+.sb:    ld a,(ix+SH_TYPE)
+        cp T_ESUB
+        jr z,.yes
+        jr .no
 .tk:    ld a,(ix+SH_TYPE)
         cp T_TANKER
         jr z,.yes

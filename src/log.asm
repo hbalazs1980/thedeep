@@ -3,7 +3,7 @@
 ;  car_cap (name), car_id, car_log and hof live in page 0/1 (vars.asm):
 ;  EXOS maps its own segment into page 2 while it reads or writes.
 ; =====================================================================
-LOG_LEN     equ car_log+30*4-car_cap
+LOG_LEN     equ car_log+NMIS*4-car_cap
 HE_SIZE     equ 16                  ; name 10, id 2, tons 2 (x100 GRT), rank 1, missions 1
 HOF_LEN     equ 5*HE_SIZE
 
@@ -38,9 +38,9 @@ log_save:
 ; HL -> log entry of the current mission
 log_ent:
         ld a,(mis_no)
-        cp 30
+        cp NMIS
         jr c,.ok
-        ld a,29
+        ld a,NMIS-1
 .ok:    add a,a
         add a,a
         ld l,a
@@ -483,7 +483,7 @@ lg_has:
         cp (hl)
         jr c,.y
         jr nz,.n
-        cp 30
+        cp NMIS
         jr nc,.n
         call lg_entry
         inc hl

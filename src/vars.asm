@@ -195,6 +195,7 @@ tut_flag:   db 0
 tut_val:    db 0
 tut_end:    db 0            ; the lesson ends when tut_step reaches it
 tut_buf:    ds 48
+gd_mt:      dw 0            ; Lewis gun on the bridge: frames left (gun.asm / gund.asm)
 ; seabed and echo sounder (land.asm floor_tick, mtick.asm echo_tick, keys.asm echo_show)
 floor_d:    db 250          ; seabed under the boat (m)
 fl_cell:    dw 0xFFFF       ; cell of the last floor_d (cx, cy)
@@ -251,7 +252,7 @@ RAD_STEP    equ 250
 ; career log and hall of fame (not in the game save; files THEDEEP.LOG / .HOF)
 car_cap:    ds 10           ; commander's name
 car_id:     dw 0            ; career id (random)
-car_log:    ds 30*4         ; per mission: tons (x100 GRT), ships, tries
+car_log:    ds NMIS*4        ; per mission: tons (x100 GRT), ships, tries
 hof:        ds 5*16
 log_name:   db 11,"THEDEEP.LOG"
 hof_name:   db 11,"THEDEEP.HOF"

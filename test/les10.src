@@ -1,0 +1,144 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 30
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+shot s0.ppm
+peeks tut_step 1
+pokes telegraph 1
+pokes sub_spd 0 0
+shot b0.ppm
+peeks ships+476 34
+peeks sub_head 2
+peeks peri_rel 2
+wait 100
+shot v1.ppm
+peeks tut_step 1
+w16 peri_rel 63100
+pokes zoom 1
+wait 60
+shot v2.ppm
+down 1B
+wait 14
+up 1B
+wait 14
+down 1B
+wait 14
+up 1B
+wait 14
+down 46
+wait 14
+up 46
+wait 60
+shot v3.ppm
+peeks torps 48
+wait 1200
+shot v4.ppm
+pokes ships+477 2
+pokes ships+488 0
+wait 1300
+shot v5.ppm
+peeks tut_step 1
+peeks ships+476 34
+wait 1000
+shot v6.ppm
+peeks tut_step 1
+wait 1500
+peeks tut_step 1
+shot v6b.ppm
+pokes sub_depth+1 25
+wait 200
+peeks tut_step 1
+down 1C
+wait 14
+up 1C
+wait 200
+shot v7.ppm
+peeks tut_step 1
+wait 300
+shot v8.ppm
+
+wait 600
+shot v9.ppm
+peeks tut_step 1

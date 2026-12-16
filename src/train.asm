@@ -5,7 +5,7 @@
 ;  in the texts is a game key (action 'A'+n), written with the player's own
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
-TUT_N   equ 45
+TUT_N   equ 52
 TUT_HOME equ 31                 ; return to harbour (navigator's distance)
 TUT_GUN equ 33                  ; weapons lesson: gun target, then the aircraft
 TUT_AIR equ 35
@@ -251,7 +251,36 @@ tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_wa
             dw tc_tdep, tc_gunf, tc_kill, tc_air                                  ; 5
             dw tc_d15, tc_air, tc_surf, tc_d15, tc_air                            ; 6
             dw tc_stat, tc_rep, tc_atk, tut_sink                                  ; 7
+            dw tc_flag, tc_rp, tc_rpok                                            ; 8
+            dw tc_esee, tc_kill, tc_d20, tc_oil                                   ; 9
             ASSERT ($-tut_ctab)/2 == TUT_N
+tc_rp:      ld a,(rp_on)        ; repair lesson: key 6
+            or a
+            ret
+tc_rpok:    ld hl,sec_cond      ; every section at 60 % or more
+            ld b,6
+.l:         ld a,(hl)
+            cp 60
+            jr c,.n
+            inc hl
+            djnz .l
+            or 1
+            ret
+.n:         xor a
+            ret
+tc_esee:    ld a,(ships+(MAX_SHIPS-2)*SH_SIZE+SH_SEEN)  ; the submarine in sight
+            dec a
+            sub 1
+            sbc a,a
+            ret
+tc_d20:     ld a,(sub_depth+1)
+            cp 20
+            ccf
+            sbc a,a
+            ret
+tc_oil:     ld a,(oil_used)
+            or a
+            ret
 tc_stat:    ld a,(stat_i)       ; fleet lesson: status asked (les_init sets 0xFF)
             inc a
             ret
@@ -471,11 +500,11 @@ tut_pl: ld (tut_air),a
 ; lessons: first step, end step (exclusive)
 ; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
 ; chart, outside view, 3 hydrophone, 4 periscope, 5 none
-les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF
-les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36, 36,41, 41,45
-            ASSERT ($-les_tab) == 2*8
+les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36, 36,41, 41,45, 45,48, 48,52
+            ASSERT ($-les_tab) == 2*10
 
-; KIKÉPZÉS menu: the five lessons and back to the main menu
+; KIKÉPZÉS menu: the ten lessons (ESC: back to the main menu, said in the hint row)
 train_menu:
         xor a
 .again: ld hl,tm_def
@@ -483,13 +512,11 @@ train_menu:
         call menu_run
         cp 0xFF
         jp z,main_menu
-        cp 8
-        jp z,main_menu
         ld (tut_les),a
         xor a                   ; GM_TUT
         ld (game_mode),a
         jp mission_start
-tm_def:     db 9 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, y_les6, y_les7, s_mtomain
+tm_def:     db 10 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, y_les6, y_les7, y_les8, y_les9 ; ESC: main menu
 
 ; briefing objective of the lesson (rows 9-10)
 les_goal:
@@ -506,7 +533,7 @@ les_goal:
         ld c,2
         ld a,1
         jp scr_text
-lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5, y_lg6, y_lg7
+lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5, y_lg6, y_lg7, y_lg8, y_lg9
 
 ; start of a lesson (end of apply_mission, training only)
 les_init:
@@ -562,7 +589,37 @@ les_init:
         ld hl,0
         ld (sub_spd),hl
         ret
-.n7:    cp 3
+.n7:    cp 8                    ; repair lesson: depth-charged (subd.asm DMG)
+        jr nz,.n8
+        ld a,128
+        ld (mis_rec+MR_FLAGS),a
+        jp xc_allies_init
+.n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
+        jr nz,.n9               ; no torpedoes left, keeps up for a while
+        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+        ld (ix+SH_TYPE),T_ESUB
+        ld (ix+SH_HP),1
+        ld (ix+SH_TONS),9
+        ld (ix+SH_OFFX),255
+        ld (ix+SH_OFFY),255
+        ld hl,(sub_x)
+        ld de,1200
+        add hl,de
+        ld (ix+3),l
+        ld (ix+4),h
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(sub_y)
+        ld de,-2200
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        ld de,-8000
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        ret
+.n9:    cp 3
         ret nz
         ; attack: at 10 m on the electric motor, slow ahead, periscope down
         xor a

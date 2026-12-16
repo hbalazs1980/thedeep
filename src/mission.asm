@@ -15,6 +15,7 @@ MT_RUN      equ 4
 MT_FLEET    equ 5
 MT_LAND     equ 6
 MT_RESC     equ 7
+MT_SUB      equ 8           ; sink Italian submarines (kills+T_ESUB), 2026-12-16
 
 MR_TYPE     equ 0
 MR_GOAL     equ 1
@@ -59,7 +60,7 @@ mission_again:
         jr .rec
 .nc:    cp GM_TUT
         jr nz,.nt
-        ld a,30
+        ld a,NMIS               ; the training record after the career
 .rec:   ; record from missions table
         push af
         ld a,D_MISSIONS
@@ -190,17 +191,14 @@ apply_mission:
 ; briefing page
 briefing:
         call music_brief
-        ; text: career 0..29, tutorial 30, free 31, random 32
-        ld a,(tut_les)          ; training: lesson briefings 33..39, lesson 8 in
-        add a,33                ; the old tutorial's slot 30 (DAT has no room)
-        cp 40
-        jr nz,.tb
-        ld a,30
-.tb:    ld b,a
+        ; text: career 0..NMIS-1, free BR_FREE, random BR_RAND, lessons BR_LES+
+        ld a,(tut_les)
+        add a,BR_LES
+        ld b,a
         ld a,(game_mode)
         cp GM_TUT
         jr z,.id
-        ld b,31
+        ld b,BR_FREE
         cp GM_FREE
         jr z,.id
         inc b
@@ -370,7 +368,7 @@ mission_end:
         call career_save
         call hof_update
         ld a,(mis_no)
-        cp 30
+        cp NMIS
         jp nc,career_done
         jp mission_start
 .menu:  call scr_close
@@ -427,7 +425,7 @@ career_load:
         call file_read
         ret nz
         ld a,(mis_no)
-        cp 30
+        cp NMIS
         jr c,.ok
         xor a
         ld (mis_no),a
@@ -459,7 +457,7 @@ dm_x:       db 0
 new_rank:   db 0
 new_medals: db 0
 retry_f:    db 0
-mis_tab:    ds 31*16
+mis_tab:    ds (NMIS+1)*16
 txt_buf:    ds 512
 pal16:      ds PIC_BANDS*8
 spr_buf:    ds 4*70

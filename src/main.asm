@@ -589,8 +589,10 @@ rnd:
         INCLUDE "gen/vis.inc"
         INCLUDE "gen/panelgfx.inc"
         INCLUDE "gen/dat.inc"
+        INCLUDE "gen/nmis.inc"
 
         INCLUDE "vars.asm"
+        INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
 
 prog_end:
         ASSERT prog_end <= 0x8000
@@ -610,6 +612,7 @@ code2:
         INCLUDE "land.asm"
         INCLUDE "help.asm"
         INCLUDE "lbl.asm"
+        INCLUDE "gund.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:
@@ -630,7 +633,6 @@ code3:
         INCLUDE "train.asm"
         INCLUDE "radio.asm"
         INCLUDE "radar.asm"
-        INCLUDE "aim.asm"
         INCLUDE "fire.asm"
         INCLUDE "coast.asm"
         INCLUDE "gun.asm"

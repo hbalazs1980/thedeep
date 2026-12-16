@@ -217,7 +217,19 @@ oil_res:
 ;  2.5 km if our keel is above 15 m.  It cannot see us deep.
 ; ---------------------------------------------------------------------
 es_init:
-        ld a,(mis_rec+MR_FLAGS)
+        ld a,(mis_rec+MR_FLAGS) ; DMG: depth-charged before the start
+        rla
+        jr nc,.nd
+        ld hl,sec_cond+1
+        ld (hl),45              ; tower
+        inc hl
+        inc hl
+        ld (hl),38              ; engine room
+        inc hl
+        inc hl
+        ld (hl),52              ; hull
+        call dmg_recalc
+.nd:    ld a,(mis_rec+MR_FLAGS)
         and F_ESUB|F_ESUB2
         ret z
         ld b,1

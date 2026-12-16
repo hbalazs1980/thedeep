@@ -6,6 +6,8 @@
 ; D = damage report: side view with each section coloured by its state,
 ; list with condition %, effects and the dockyard repair time.  Frozen game.
 dm_show:
+        ld a,1                  ; repair lesson: the report was looked at
+        ld (tut_flag),a
         xor a
         call scr_open
         ld hl,scr_pal+2*4       ; bands 2..8: navy, green, yellow, red
@@ -195,9 +197,14 @@ dm_show:
         jr z,.rp
         ld a,(docked)
         or a
+        jr nz,.dk
+        ld a,(rp_on)            ; at sea: key 6 repair party (subd.asm)
+        or a
         ld de,d_norep
         jr z,.rp
-        ld de,d_rep
+        ld de,d_repon
+        jr .rp
+.dk:    ld de,d_rep
         ld b,22
         ld c,1
         ld a,2

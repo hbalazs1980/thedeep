@@ -3,6 +3,10 @@ hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.as
         call key_custom
         jr z,.std
         call keys_list_g        ; redefined: the real bindings
+        ld de,k_14              ; and the fixed keys 4/5/6
+        ld bc,21*256
+        ld a,1
+        call scr_text
         jr .e
 .std:   ld de,k_title
         ld b,1
@@ -30,5 +34,5 @@ hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.as
         ld b,23
         ld a,1
         jp scr_ctext
-k_tab:  dw k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, 0
+k_tab:  dw k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, k_14, 0
 

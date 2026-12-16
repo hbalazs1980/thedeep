@@ -107,11 +107,11 @@ al_name:
         ld a,(ix+SH_TONS)
         ld e,a
         ld a,(mis_no)
-        cp 12
+        cp 14                   ; names change in 1942 (mission 15 on)
         ld d,0
         jr c,.e
         ld d,5
-        cp 20
+        cp 24
         jr c,.e
         ld d,10
 .e:     ld a,e

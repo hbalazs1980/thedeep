@@ -80,7 +80,7 @@ rad_fitted:
         cp GM_CAREER
         jr nz,.y
         ld a,(mis_no)
-        cp 24
+        cp 28                   ; 1943 (mission 29 on)
         sbc a,a                 ; FF (NZ) if mis_no < 24
         ret
 .y:     xor a

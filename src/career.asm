@@ -82,7 +82,7 @@ ca_aw:
         ret
 
 promo_at:   db 2, 7, 14, 22, 30
-medal_at:   db 3, 9, 5, 12, 17, 25, 30     ; bits 0..6
+medal_at:   db 3, 9, 5, 12, 17, 25, NMIS     ; bits 0..6
 ; ---------------------------------------------------------------------
 ; service record: uniform with rank rings and medals
 ca_uniform:

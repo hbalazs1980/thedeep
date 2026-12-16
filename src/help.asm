@@ -70,6 +70,8 @@ mis_phase:
         ld a,(mis_rec+MR_TYPE)
         cp MT_LAND
         jr c,.scan
+        cp MT_SUB
+        jr z,.scan
         dec a                   ; 5 landing, 6 rescue
         ret
 .scan:  ld ix,ships
@@ -318,7 +320,7 @@ help_task:
         ld b,23
         ld a,1
         jp scr_ctext
-h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7
+h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7, h_o8
 
 help_prog:
         ld a,(mis_rec+MR_TYPE)
@@ -330,6 +332,8 @@ help_prog:
         jr z,.tank
         cp MT_DEST
         jr z,.dest
+        cp MT_SUB
+        jr z,.sub
         cp MT_RECON
         jr z,.rcn
         cp MT_LAND
@@ -357,6 +361,8 @@ help_prog:
 .dest:  ld a,(kills+T_DESTROYER)
         ld hl,kills+T_TORPBOAT
         add a,(hl)
+        jr .c1
+.sub:   ld a,(kills+T_ESUB)
 .c1:    ld l,a
         ld h,0
         call pnum_a
