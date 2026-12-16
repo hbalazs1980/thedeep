@@ -1,0 +1,282 @@
+; ---------------------------------------------------------------------
+; Fire and smoke on a damaged or sinking ship (code3; land.asm calls
+; ship_fire through yc_hl after each ship is drawn, view.asm calls
+; fire_pal through yc_hl once per frame).
+;  Flames: 3 flickering 1-pixel tongues per fire point, colour 3.  The view
+;  has only 4 colours, so fire_pal turns colour 3 orange/red in the 4-line
+;  bands the flames touched, but only in bands 12, 13, 15, 16 (rows 48..55,
+;  60..67): clear of the reticle (rows 20..45, 70..109) and of the horizon
+;  ticks (row 56).  Flames outside these bands stay white-hot.
+;  Smoke: grey (colour 2) puffs that rise from the flames, widen and drift
+;  downwind; gaps between the puffs move upwards with the frame counter.
+; IX = ship; rs_left, rs_l, rs_h, rs_wl describe the drawn sprite.
+; ---------------------------------------------------------------------
+ship_fire:
+        ld a,(ix+SH_SINK)
+        or a
+        ld b,3                  ; sinking: three fires
+        jr nz,.go
+        ld a,(ix+SH_GUN)
+        or a
+        ret z
+        ld b,2                  ; damaged: two
+.go:    ld a,ixl
+        and 31
+        ld (sf_seed),a
+        ; flame height H/4 + 1
+        ld a,(rs_h)
+        srl a
+        srl a
+        inc a
+        ld (sf_fh),a
+        ; flame base: on deck, H/4 + 2 above the waterline
+        ld c,a
+        ld a,(rs_wl)
+        dec a
+        sub c
+        jr nc,.w0
+        xor a
+.w0:    ld (sf_wl),a
+.pt:    push bc
+        ; x = left + L * k / 256, k = sf_k[b] + seed (fixed for this ship)
+        ld hl,sf_k
+        ld e,b
+        ld d,0
+        add hl,de
+        ld a,(sf_seed)
+        add a,(hl)
+        ld e,a
+        ld a,(rs_l)
+        call mul16x8
+        ld l,h
+        ld h,0
+        ld de,(rs_left)
+        add hl,de
+        ld (sf_x),hl
+        ; three tongues, 2 pixels wide, at x-2, x, x+2
+        dec hl
+        dec hl
+        ld b,3
+.tg:    push bc
+        push hl
+        call rnd
+        and 3
+        ld c,a
+        ld a,(sf_fh)
+        dec b
+        dec b
+        jr nz,.h1               ; outer tongues: fh .. fh + 3
+        add a,a                 ; middle one: 2 fh .. 2 fh + 3
+.h1:    add a,c
+        ld c,a
+        ld a,(sf_wl)
+        sub c
+        jr nc,.y1
+        add a,c
+        ld c,a
+        xor a
+.y1:    ld b,a
+        ld a,c
+        or a
+        jr z,.tn
+        ; bands of rows b .. b+c-1 burn
+        push bc
+.mk:    ld a,b
+        rrca
+        rrca
+        and 63
+        cp 17
+        jr nc,.m1               ; below band 16: never coloured
+        ld hl,sf_band
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld (hl),1
+.m1:    inc b
+        dec c
+        jr nz,.mk
+        pop bc
+        pop de
+        push de
+        ld h,d
+        ld l,e
+        inc hl
+        inc hl
+        ld a,3
+        call fill_box
+.tn:    pop hl
+        inc hl
+        inc hl
+        pop bc
+        djnz .tg
+        ; smoke from the top of the flames
+        ld a,(sf_wl)
+        dec a
+        ld hl,sf_fh
+        sub (hl)
+        jp c,.nx
+        sub (hl)
+        jp c,.nx
+        ld (sf_y),a
+        ld a,(hl)
+        add a,a
+        add a,a
+        add a,6
+        ld c,a                  ; height 4 fh + 6
+        srl a
+        srl a
+        neg
+        add a,c
+        ld (sf_fade),a          ; from 3/4 of the height on: thin
+        ld a,(frame_cnt)
+        srl a
+        ld (sf_ph),a
+        ld b,0                  ; r = 0 ..
+.sm:    ld a,(sf_y)
+        sub b
+        jp c,.nx                ; above the top row
+        push bc
+        ld (sf_row),a
+        ; top quarter: every other row only (the plume thins out)
+        ld a,(sf_fade)
+        dec a
+        cp b
+        jr nc,.nf
+        bit 0,b
+        jr nz,.sk
+.nf:    ; j = (r - phase) & 7: billows rising with the frame counter
+        ld a,(sf_ph)
+        ld e,a
+        ld a,b
+        sub e
+        and 7
+        ld hl,sf_bulge
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ; half width = 1 + r/4 + bulge, at most 9
+        ld a,b
+        srl a
+        srl a
+        inc a
+        add a,(hl)
+        cp 9
+        jr c,.w1
+        ld a,9
+.w1:    ld e,a
+        ; centre = x + r/3 (drift) + (r & 1)
+        ld a,b
+        ld d,0
+        ld c,-1
+.d3:    inc c
+        sub 3
+        jr nc,.d3
+        ld a,b
+        and 1
+        add a,c
+        ld hl,(sf_x)
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        push hl
+        call rnd
+        and 1
+        add a,e
+        ld e,a                  ; ragged edges
+        or a
+        sbc hl,de               ; x0 = centre - w
+        ex (sp),hl
+        call rnd
+        and 1
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        add hl,de               ; x1 = centre + w + 0..1
+        pop de
+        ld a,(sf_row)
+        ld b,a
+        ld a,2
+        call hline
+.sk:    pop bc
+        inc b
+        ld a,b
+        cp c
+        jp c,.sm
+.nx:    pop bc
+        dec b
+        jp nz,.pt
+        ret
+
+; once per frame (instead of hosp_pal): colour 3 flickers yellow/orange/red
+; in the burning bands, back to normal where the fire has gone
+fire_pal:
+        call hosp_pal
+        ld a,(flash_t)
+        or a
+        ret nz                  ; the flash owns the palette
+        ld ix,sf_bt
+.b:     ld e,(ix+0)
+        ld a,e
+        or a
+        ret z
+        ld d,0
+        ld hl,sf_band
+        add hl,de
+        ld c,(hl)               ; burning this frame?
+        ld (hl),0
+        ld a,c
+        or (ix+12)               ; sf_cur
+        jr z,.nx                ; not now, not before
+        ld (ix+12),c
+        ex de,hl
+        add hl,hl
+        add hl,hl
+        ld de,pal_buf+3
+        add hl,de               ; colour 3 of the band
+        ld a,(pv_c3)
+        dec c
+        jr nz,.set              ; gone out: normal colour
+        call rnd
+        and 3
+        ld c,a
+        ld de,sf_col
+        ld a,(ix+0)
+        cp 12                   ; bands 5..11 (reticle rows): pale yellow,
+        jr nc,.c1               ; so the reticle line hardly changes
+        ld de,sf_pale
+.c1:    ld a,c
+        add a,e
+        ld e,a
+        adc a,d
+        sub e
+        ld d,a
+        ld a,(de)
+.set:   ld (hl),a
+        ld a,1
+        ld (pal_req),a
+.nx:    inc ix
+        jr .b
+
+sf_k:       db 0,56,120,168
+sf_bulge:   db 0,1,2,3,3,2,1,0
+sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
+sf_cur:     ds 11               ; = sf_bt+12: band now coloured
+sf_col:     db 0x7B,0x4B,0x59,0x4B     ; yellow, orange, orange-red
+sf_pale:    db 0xDF,0xFB,0xDF,0xDB     ; pale yellows
+sf_seed:    db 0
+sf_fh:      db 0
+sf_wl:      db 0
+sf_x:       dw 0
+sf_y:       db 0
+sf_ph:      db 0
+sf_row:     db 0
+sf_fade:    db 0
+sf_band:    ds 17

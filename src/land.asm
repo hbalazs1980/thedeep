@@ -834,69 +834,9 @@ ship_lights:
 .nf:    ld a,(rs_h)
         cp 3
         ret c                   ; too far for any detail
-        ; fire on a damaged or sinking ship
-        ld a,(ix+SH_SINK)
-        or (ix+SH_GUN)
-        jr z,.nofire
-        ld b,3
-.fr:    push bc
-        call rnd
-        ld e,a
-        ld d,0
-        ld a,(rs_l)
-        call mul16x8            ; rnd * L / 256
-        ld l,h
-        ld h,0
-        ld de,(rs_left)
-        add hl,de
-        ld (nl_x),hl
-        ; flame: height H/4 + flicker, smoke above it twice as tall
-        ld a,(rs_h)
-        srl a
-        srl a
-        ld c,a
-        call rnd
-        and 3
-        add a,c
-        inc a
-        ld (nl_w),a
-        ld c,a
-        ld a,(rs_wl)
-        sub 2
-        sub c
-        jr nc,.fy
-        xor a
-.fy:    ld b,a
-        ld de,(nl_x)
-        ld hl,2
-        add hl,de
-        ld a,3
-        call fill_box
-        ; smoke
-        ld a,(nl_w)
-        add a,a
-        ld c,a
-        ld a,(rs_wl)
-        sub 2
-        ld hl,nl_w
-        sub (hl)
-        sub c
-        jr nc,.sy
-        add a,c
-        ld c,a
-        xor a
-.sy:    ld b,a
-        ld a,c
-        or a
-        jr z,.fn
-        ld de,(nl_x)
-        dec de
-        ld hl,4
-        add hl,de
-        ld a,2
-        call fill_box
-.fn:    pop bc
-        djnz .fr
+        ; fire and smoke on a damaged or sinking ship (code3 fire.asm)
+        ld hl,ship_fire
+        call yc_hl
 .nofire:
         call is_night
         ret nc

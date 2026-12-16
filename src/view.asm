@@ -195,7 +195,8 @@ render_view:
         ld hl,0                 ; hydrophone: no crosses
         ld (hp_new),hl
         ld (hp_new+2),hl
-.hp:    call hosp_pal
+.hp:    ld hl,fire_pal          ; hosp_pal + fire colours (code3 fire.asm)
+        call yc_hl
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
