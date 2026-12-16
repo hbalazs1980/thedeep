@@ -691,6 +691,13 @@ dcc_end:
         ASSERT dcc_end-dcc <= TX_LEN
 
         ORG tx_block
+boc:
+        INCLUDE "brief.asm"
+boc_end:
+        SAVEBIN "../build/dat/boc.bin",boc,boc_end-boc
+        ASSERT boc_end-boc <= TX_LEN
+
+        ORG tx_block
 keyc:
         INCLUDE "keysm.asm"
 keyc_end:

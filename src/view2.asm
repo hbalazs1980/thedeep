@@ -1369,7 +1369,16 @@ map_redraw:
         ld a,(hl)
         call pchar
         ld de,s_km              ; " KM"
-        jp pstr
+        call pstr
+        ld a,(aid_map)          ; chart aids on: the harbour's distance and
+        or a                    ; bearing under it (train.asm port_map)
+        ret z
+        ld hl,PORT_X            ; next to the harbour mark
+        ld de,PORT_Y
+        call map_xy
+        ret c
+        ld hl,port_map
+        jp yc_hl
 .sc:    db "842"
 
 ; needle of the compass: A = heading, C = colour

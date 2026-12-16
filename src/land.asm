@@ -138,14 +138,16 @@ aground:
         ld a,h
         ld hl,0
         ld (sub_spd),hl
+        push af                 ; always say so, also when it only touched
+        ld de,m_aground         ; (Balázs heard the grinding, saw nothing)
+        ld a,2
+        call post_msg
+        pop af
         cp 3
-        ret c                   ; slow: just touched the bottom
+        ret c                   ; slow: no damage
         ld a,4
         ld c,0
-        call add_damage_z
-        ld de,m_aground
-        ld a,2
-        jp post_msg
+        jp add_damage_z
 sv_pos:     ds 6
 
 ; ---------------------------------------------------------------------

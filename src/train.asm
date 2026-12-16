@@ -43,7 +43,12 @@ tut_tick:
         ld a,(hl)
         and 0x07
         ret nz
-        ld a,(hl)               ; every ~2.5 s: task and hint by turns, so
+        ld a,(tut_step)         ; return to harbour: every other turn the
+        cp TUT_N-1              ; navigator's distance and bearing of the
+        jr nz,.nd               ; harbour (Balázs)
+        bit 4,(hl)
+        jr nz,tut_port
+.nd:    ld a,(hl)               ; task and hint by turns, so
         and 0x08                ; the line is never left empty for long
         jr .show
 .show0: xor a
@@ -65,6 +70,137 @@ tut_tick:
         jp post_msg
 
 tut_ph: db 0
+; message line "KIKÖTŐ: 12,4 KM 225°"
+tut_port:
+        ld hl,tut_buf
+        ld de,s_port
+        call ps_cp
+        ld (hl),':'
+        inc hl
+        ld (hl),' '
+        inc hl
+        call port_str
+        ld de,tut_buf
+        ld a,3
+        jp post_msg
+; TAB chart (view2.asm, chart aids on): DE = px, B = py of the harbour
+; mark -> its distance and bearing written just right of it
+port_map:
+        ld a,b
+        rrca
+        rrca
+        rrca
+        and 31
+        ld b,a
+        ld a,e
+        add a,6
+        rrca
+        rrca
+        rrca
+        and 31
+        cp 15                   ; 12 characters: keep it on the chart
+        jr c,.c
+        ld a,14
+.c:     ld c,a
+        push ix
+        call at_panel
+        ld hl,ps_buf
+        call port_str
+        ld de,ps_buf
+        call pstr
+        pop ix
+        ret
+ps_buf: ds 16
+ps_deg: dw 0
+; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
+port_str:
+        push hl
+        ld hl,(sub_y)           ; in 2 m units: 64 km fits in 16 bits
+        srl h
+        rr l
+        ex de,hl
+        ld hl,PORT_Y/2
+        or a
+        sbc hl,de               ; dy, south +
+        push hl
+        ld hl,(sub_x)
+        srl h
+        rr l
+        ex de,hl
+        ld hl,PORT_X/2
+        or a
+        sbc hl,de
+        ex de,hl                ; DE = dx, east +
+        pop hl
+        push de
+        push hl
+        call atan2
+        ld a,h
+        call deg_from_byte
+        ld (ps_deg),hl
+        pop hl
+        pop de
+        call approx_dist        ; the same distance as dock_check
+        ld de,50
+        call div16              ; tenths of a km
+        call utoa
+        pop hl
+        ld de,num_buf
+        ld b,3
+.i:     ld a,(de)
+        inc de
+        cp ' '
+        jr z,.is
+        ld (hl),a
+        inc hl
+.is:    djnz .i
+        ld a,(de)
+        inc de
+        cp ' '
+        jr nz,.u
+        ld a,'0'
+.u:     ld (hl),a
+        inc hl
+        ld a,(lang)
+        or a
+        ld a,','
+        jr z,.c
+        ld a,'.'
+.c:     ld (hl),a
+        inc hl
+        ld a,(de)
+        ld (hl),a
+        inc hl
+        ld de,s_km
+        call ps_cp
+        ld (hl),' '
+        inc hl
+        push hl
+        ld hl,(ps_deg)
+        call utoa
+        pop hl
+        ld de,num_buf+2
+        ld b,3
+.d:     ld a,(de)
+        inc de
+        cp ' '
+        jr nz,.d1
+        ld a,'0'
+.d1:    ld (hl),a
+        inc hl
+        djnz .d
+        ld (hl),FONT_DEG
+        inc hl
+        ld (hl),0
+        ret
+; copy the string DE to HL, HL ends on its 0
+ps_cp:  ld a,(de)
+        ld (hl),a
+        or a
+        ret z
+        inc hl
+        inc de
+        jr ps_cp
 ; NZ when a ship is going down
 tut_sink:
         push bc

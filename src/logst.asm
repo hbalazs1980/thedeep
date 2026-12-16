@@ -48,6 +48,12 @@ fp_menu:        push hl
         ld a,D_FPM
         jr ov_go
 fp_cfg:     ds 5
+; briefing officer page (src/brief.asm, DAT boc)
+brief_officer:  push hl
+                ld hl,bo_entry
+        push af
+        ld a,D_BOC
+        jr ov_go
 ; redefine keys menu (src/keysm.asm, DAT keyc)
 keys_menu:      push hl
                 ld hl,km_entry
