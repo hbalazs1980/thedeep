@@ -1,7 +1,7 @@
 # exec'd from gen.py (after trainpic.py): opening screen picture, 160 x 152, 19 bands of
 # 8 colours.  A night convoy battle off Sicily: a tanker blazing after a torpedo hit, an
 # Italian destroyer firing star shells and sweeping its searchlight, shell splashes, and
-# HMS UNDERTOW at periscope depth in the foreground, a fresh torpedo track running away.
+# HMS UNDERTOW at periscope depth in the foreground.
 # Drawn at 640 x 304 (one picture pixel = 4 x 2), reduced, then each band is cut to 8 colours.
 from PIL import Image as _Im, ImageDraw as _Dr
 import math as _m, random as _r
@@ -131,15 +131,6 @@ d.rectangle([334, UW - 22, 344, UW - 16], fill=F('hull'))
 d.polygon([(336, UW - 4), (322, UW + 2), (346, UW + 2)], fill=F('foam'))      # its feather
 d.rectangle([600, 258, 620, 266], fill=F('hull'))                             # screw / rudder
 d.rectangle([150, 238, 170, 250], fill=F('hull')); d.rectangle([128, 240, 150, 243], fill=F('hull'))  # 12-pdr
-# bubbles from the tube and the torpedo track running towards the tanker
-for k in range(9):
-    bx, by = 26 - k * 2, 258 - k * 6
-    d.ellipse([bx - 3, by - 3, bx + 3, by + 3], outline=F('foam'))
-for k in range(12):                                  # dashed track converging on the tanker
-    f = k / 11.0
-    x = int(20 + (165 - 20) * f); y = int(UW - 4 + (HZ + 6 - (UW - 4)) * f)
-    tw = int(16 - 10 * f)
-    d.rectangle([x, y, x + tw, y + 3], fill=F("foam"))
 # a falling depth charge? no: the escort has not found us yet. Fish and silence below.
 for fx, fy in ((140, 296), (470, 292), (520, 298)):
     d.ellipse([fx - 6, fy - 2, fx + 6, fy + 2], fill=F('uw1'))
