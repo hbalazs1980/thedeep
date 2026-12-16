@@ -22,6 +22,20 @@ bl_flood:   db 0
 bl_blow:    db 0
 sp_down:    db 1
 sp_used:    db 1
+; time warp / small chart scale on the panel at once (the panel is redrawn
+; piece by piece, under strong time warp only every ~8 s)
+ts_show:
+        ld a,(map_on)
+        or a
+        ret nz                  ; the TAB chart uses the panel segment
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        jp ps_ts
 ; call when (re)entering the game loop: a SPACE still held does not fire
 input_reset:
         ld a,1
@@ -261,6 +275,7 @@ handle_input:
 .ms:    ld (map_scale),a
         xor a
         ld (map_frame),a
+        call ts_show
 .nm:    KEYHIT K_T
         jr z,.nt
         ld a,(time_scale)
@@ -269,6 +284,7 @@ handle_input:
         jr c,.ts
         xor a
 .ts:    ld (time_scale),a
+        call ts_show
 .nt:    ; radio: 1 contact report, 2 attack signal, 3 status
         KEYHIT K_1
         ld a,1

@@ -717,8 +717,8 @@ ps_lamps:
 .d4:    ld b,12
         ld c,25
         call lamp
-        ; time scale
-        ld b,11
+        ; time scale (sim.asm ts_show: at once when T or M is pressed)
+ps_ts:  ld b,11
         ld c,26
         call at_panel
         ld a,(time_scale)

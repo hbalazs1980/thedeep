@@ -6,7 +6,7 @@
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
 TUT_N   equ 32
-TUT_SHIP equ 29                 ; the target ship turns up at this step
+TUT_SHIP equ 28                 ; the target ship turns up at this step (periscope up)
 TUT_EXT equ 14                  ; the outside-view step (sim.asm sets tut_flag)
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
 tut_tick:
@@ -71,7 +71,7 @@ tut_cond:
 tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0                                 ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag, tc_radar, tc_radcl, tc_radoff ; 1
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
-            dw tc_periu, tc_zoom, tc_ship, tc_kill                                ; 3
+            dw tc_periu, tc_zoomx, tc_ship, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
             ASSERT ($-tut_ctab)/2 == TUT_N
 tc_rud:     ld a,(rudder)
@@ -206,12 +206,16 @@ tc_dock:    ld a,(docked)
 ; step TUT_SHIP: once the target has been spawned (at the patrol-area edge,
 ; far away since the 64 km chart), put it north of us heading south-east:
 ; it crosses 2 km ahead of us (we head north-east) from left to right
-tc_ship:    ld a,(tut_moved)
+tc_zoomx:   call tc_mv          ; step 28: the ship is already on its way
+            jp tc_zoom
+tc_ship:    call tc_mv
+            jp tc_fire
+tc_mv:      ld a,(tut_moved)
             or a
-            jp nz,tc_fire
+            ret nz
             ld a,(ships+SH_TYPE)
             or a
-            jp z,tc_fire
+            ret z
             ld (tut_moved),a
             ld hl,(sub_x)
             ld de,707
@@ -238,8 +242,7 @@ tc_ship:    ld a,(tut_moved)
             ld b,3
             call pnum0
             ld a,CH_DEG
-            call pchar
-            jp tc_fire
+            jp pchar
 
 ; target ship for the tutorial: a slow lone freighter crossing ahead
 tut_ship:
