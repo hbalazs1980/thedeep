@@ -470,7 +470,7 @@ Breakthrough missions have no targets: every enemy is plain red there, keep away
 <tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Blow / flood ballast (no torpedo is fired)</td></tr>
 <tr><td><kbd>G</kbd></td><td>Deck gun: one round at the ship seen in the view direction (surface only)</td></tr>
 <tr><td><kbd>J</kbd></td><td>Lewis machine gun against an approaching aircraft (surface only)</td></tr>
-<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8 / X16 / X32. Drops back to X1 by itself when something important happens.</td></tr>
+<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8 / X16 / X32. X1 is already twice real time. Drops back to X1 by itself when something important happens.</td></tr>
 <tr><td><kbd>1</kbd></td><td>Radio: contact report to Malta and the other boats (only if you have seen or heard the convoy)</td></tr>
 <tr><td><kbd>2</kbd></td><td>Radio: attack signal – the friendly submarines shadowing the convoy attack</td></tr>
 <tr><td><kbd>3</kbd></td><td>Radio: ask the next friendly unit for a status report</td></tr>
@@ -851,6 +851,7 @@ You are promoted after missions 2, 7, 14, 22 and 30. The difficulty (enemy skill
 When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most career missions are completed when you return here after the task.</p>
 
 <h2>17. Time of day, weather, time acceleration</h2>
+<div class="note"><b>Time in the game:</b> even at X1 game time runs at <b>twice real time</b> (one game hour takes about half a real hour). You can <b>speed it up</b> further with the <kbd>T</kbd> key: X4, X8, X16 and X32 (at X32 one game hour takes about one real minute). The current setting is shown in the TIME field of the panel.</div>
 <p>Game time passes continuously. The start time depends on the mission. In daylight you can see about 11 km,
 less at dawn and dusk, and only about 2.5 km at night. Aircraft fly by day.</p>
 <p>Game time runs faster than real time even at X1: <b>one game second is about 0.48 real seconds</b>, so X1 is about 2 times real time (one game hour takes about 29 minutes). This way every moment of an attack is easy to follow. <b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16 and X32, multiples of X1: at X32 a game hour takes about a minute. At high acceleration the picture is updated less often so the machine can concentrate on the simulation. <b>The machine's limit:</b> with many ships in the area (a big convoy with escorts and friends) the Enterprise cannot compute more than about 40 times real time, so X32 then gives only that. On an empty sea, when crossing, X32 gives its full speed (about 67 times).
