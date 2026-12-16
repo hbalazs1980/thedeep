@@ -64,15 +64,20 @@ air3:
         add a,a
         add a,6
         ld b,a                  ; 6..26 of 64
+        ld a,(mis_rec+MR_FLAGS)
+        and F_AIR
+        jr nz,.air
         call ar_near            ; Malta is raided all day
-        jr nc,.far
+        jr nc,.r
         ld a,b
         add a,16
         ld b,a
-.far:   ld a,(mis_rec+MR_FLAGS)
-        and F_AIR
-        jr z,.r
-        sla b
+        jr .r
+.air:   ld a,b                  ; air-raid mission: x1.25 every 2 minutes,
+        srl a                   ; everywhere (normal: ~6 an hour, Balázs)
+        srl a
+        add a,b
+        ld b,a
 .r:     call rnd
         and 63
         cp b
