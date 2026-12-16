@@ -722,7 +722,7 @@ STRINGS = [
  ('m_ghit', 'LÖVEG: TALÁLAT!', 'GUN: A HIT!'),
  ('m_gsink', 'A LÖVEG ELSÜLLYESZTETTE A HAJÓT!', 'SUNK BY GUNFIRE!'),
  ('m_gmiss', 'LÖVEG: MELLÉ', 'GUN: MISSED'),
- ('y_gsight', 'IRÁNYZÉK', 'SIGHT'),
+ ('y_gsight', 'IRÁNYZÉK', 'SIGHT   '),
  ('y_gdist', 'CÉL TÁVJA', 'TARGET AT'),
  ('y_gsink', 'CÉLPONT SÜLLYED', 'TARGET SINKING'),
  ('y_gsho', 'LÖVEG: RÖVID!', 'GUN: SHORT!'),
