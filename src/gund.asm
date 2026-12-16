@@ -16,6 +16,13 @@ gun_draw:
         jr z,.f0
         ld a,1
 .f0:    ld c,a                  ; C = Lewis shown
+        ld hl,gd_fl             ; muzzle flash frames (fire_gun): bit 1
+        ld a,(hl)
+        or a
+        jr z,.f1
+        dec (hl)
+        set 1,c
+.f1:
         ld hl,(hl_ymin)
         push hl
         ld hl,(peri_rel)        ; gun x = 160 - peri_rel / 32
@@ -66,6 +73,20 @@ gun_draw:
 .ne:    ld hl,gd_gun
         call .shape
         pop bc
+        bit 1,c                 ; muzzle flash above the muzzle (in the wiped box)
+        jr z,.nfl
+        push bc
+        ld hl,(gd_gx)
+        ld de,-4
+        add hl,de
+        ex de,hl
+        ld hl,10
+        add hl,de
+        ld bc,GN_Y*256+4
+        ld a,3
+        call fill_box
+        pop bc
+.nfl:   res 1,c
         dec c
         jr nz,.out
         ld hl,(gd_gx)
@@ -106,16 +127,63 @@ gun_draw:
         add hl,de
         ret
 
-; 12-pdr from behind: muzzle (barrel pointing away), breech and cradle,
-; trunnions, pedestal on the casing
-gd_gun: db 103,-2,3, 104,-2,3, 105,-2,3, 106,-3,4, 107,-3,4
-        db 108,-7,8, 109,-7,8, 110,-7,8, 111,-9,10
-        db 112,-4,5, 113,-4,5, 114,-4,5, 115,-5,6, 116,-5,6
-        db 117,-6,7, 118,-8,9, 119,-8,9, 0
 ; Lewis gun on its pillar: muzzle up and forward, pan magazine on top
 gd_lew: db 100,10,17, 101,8,15, 102,6,13, 103,-5,7, 104,-6,11
         db 105,-5,7, 106,-2,7, 107,-4,5, 108,-6,0
         db 109,0,2, 110,0,2, 111,0,2, 112,0,2, 113,0,2, 114,0,2
         db 115,0,2, 116,0,2, 117,-1,3, 118,-1,3, 119,-2,4, 0
 gd_gx:  dw 0
+gd_fl:  db 0                    ; muzzle flash frames left
 gd_old: ds 6
+
+; ---- panel lamps, rudder box, time scale, chart scale, gun rounds (from panel.asm)
+ps_ts:  ld b,11
+        ld c,26
+        call at_panel
+        ld a,(time_scale)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,ts_chars
+        add hl,de
+        ld a,(hl)
+        push hl
+        call pchar
+        pop hl
+        inc hl
+        ld a,(hl)
+        call pchar
+        ; map scale under the chart
+        ld b,12
+        ld c,31
+        call at_panel
+        ld a,(map_scale)
+        ld e,a
+        ld d,0
+        ld hl,ms_km
+        add hl,de
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum
+        ld de,s_km              ; " KM"
+        call pstr
+        ; deck gun rounds under the chart table (Balázs 2026-12-16)
+        ; (panel row 13 = SEG_VA row NICK_PROW, beside the ECHO lamp)
+        ld a,SEG_VA
+        ld (cur_p3),a
+        out (0xB3),a
+        ld b,(NICK_PROW&0x3FFF)/640
+        ld c,29
+        call at_panel
+        ld de,d_gun
+        call pstr
+        ld a,(gun_ammo)
+        ld l,a
+        ld h,0
+        ld b,3
+        call pnum
+        ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ret

@@ -28,6 +28,15 @@ dm_show:
         ld b,0
         ld a,2
         call scr_ctext
+        ld de,d_gun             ; deck gun rounds left (Balázs 2026-12-16)
+        ld b,2
+        ld c,1
+        ld a,1
+        call scr_text
+        ld a,(gun_ammo)
+        ld l,a
+        ld h,0
+        call dpnum
         ; the boat, section by section
         ld hl,dmg_shape
 .sec:   ld a,(hl)

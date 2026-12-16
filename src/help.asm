@@ -356,7 +356,7 @@ help_tut:
         pop bc
         inc b
         ld de,tut_buf
-        ld c,0
+        ld c,1                  ; same column as the labels (Balázs 20:25)
         ld a,1
         jp scr_text
 h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7, h_o8

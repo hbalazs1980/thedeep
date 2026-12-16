@@ -9,10 +9,10 @@ AIR_SPD     equ 70              ; m per game second (~250 km/h)
 fire_gun:
         ld a,(sub_depth+1)
         cp 6
-        jr nc,.nosurf
+        jp nc,.nosurf
         ld a,(gun_ammo)
         or a
-        jr z,.noammo
+        jp z,.noammo
         dec a
         ld (gun_ammo),a
         ld a,FX_GUN
@@ -20,6 +20,8 @@ fire_gun:
         call snd_play
         ld a,40
         ld (fired_t),a          ; gunfire is heard by the escorts
+        ld a,4
+        ld (gd_fl),a            ; muzzle flash (gund.asm)
         call sight_target
         jr nc,.miss
         ; hit chance falls with range
@@ -39,6 +41,7 @@ fire_gun:
         call rnd
         cp b
         jr nc,.miss
+        ld (iy+SH_FLASH),8      ; hit: flash on the hull, then it burns
         inc (iy+SH_GUN)
         call gun_limit
         cp (iy+SH_GUN)
@@ -100,7 +103,7 @@ sight_target:
         or a
         sbc hl,de
         call abs_hl
-        ld de,0x0170
+        ld de,0x02D8            ; within 4 degrees (was 2: too hard to lay)
         or a
         sbc hl,de
         jr nc,.nx

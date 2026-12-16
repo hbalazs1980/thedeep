@@ -6,12 +6,12 @@
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
 TUT_N   equ 53
-TUT_HOME equ 32                 ; return to harbour (navigator's distance)
+TUT_HOME equ 33                 ; return to harbour (navigator's distance)
 TUT_GUN equ 34                  ; weapons lesson: gun target, then the aircraft
 TUT_AIR equ 36
 TUT_JU88 equ 40                 ; aircraft lesson: a fast Ju 88 after the CANT
 TUT_FLT equ 43                  ; fleet lesson: the target ship after the status report
-TUT_SHIP equ 29                 ; the target ship turns up at this step (periscope up)
+TUT_SHIP equ 30                 ; the target ship turns up at this step (periscope up)
 TUT_EXT equ 15                  ; the outside-view step (sim.asm sets tut_flag)
 TUT_HLP equ 8                   ; lesson 1: H task and hint page (help.asm sets tut_flag)
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
@@ -268,9 +268,9 @@ tut_cond:
 tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0, tc_flag                                ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag, tc_radar, tc_radcl, tc_radoff ; 1
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
-            dw tc_periu, tc_zoomx, tc_ship, tc_kill                                ; 3
+            dw tc_tdep, tc_periu, tc_zoomx, tc_ship, tc_kill                       ; 3 (torpedo depth here since 2026-12-16)
             dw tc_dock                                                            ; 4
-            dw tc_tdep, tc_gunf, tc_kill, tc_air                                  ; 5
+            dw tc_gunf, tc_kill, tc_air                                           ; 5
             dw tc_d15, tc_air, tc_surf, tc_d15, tc_air                            ; 6
             dw tc_stat, tc_rep, tc_atk, tut_sink                                  ; 7
             dw tc_flag, tc_rp, tc_rpok                                            ; 8
@@ -462,7 +462,7 @@ tc_air:     ld a,(pa_st)        ; shot down (4) or gone over us (3)
 ; step TUT_SHIP: once the target has been spawned (at the patrol-area edge,
 ; far away since the 64 km chart), put it north of us heading south-east:
 ; it crosses 2 km ahead of us (we head north-east) from left to right
-tc_zoomx:   call tc_mv          ; step 28: the ship is already on its way
+tc_zoomx:   call tc_mv          ; step TUT_SHIP: the ship is already on its way
             jr tc_zoom
 tc_ship:    call tc_mv
             jr tc_fire
@@ -523,7 +523,7 @@ tut_pl: ld (tut_air),a
 ; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
 ; chart, outside view, 3 hydrophone, 4 periscope, 5 none
 les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
-les_tab:    db 0,9, 9,19, 19,28, 28,32, 32,33, 33,37, 37,42, 42,46, 46,49, 49,53
+les_tab:    db 0,9, 9,19, 19,28, 28,33, 33,34, 34,37, 37,42, 42,46, 46,49, 49,53
             ASSERT ($-les_tab) == 2*10
 
 ; KIKÉPZÉS menu: two pages of five lessons + NEXT / PREVIOUS PAGE + BACK (Balazs: the

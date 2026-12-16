@@ -300,3 +300,12 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Fine helm (sim.asm handle_input): `rud_hold` (vars, -1 = no arrow) counts frames an arrow is held; first frame = heading +-182 (1 degree), from RUD_HOLD (6) frames = hard rudder (rudder +-2) as before. Rudder logic skipped while the TAB chart is open (map_on). tc_rud (lesson 1) = any arrow pressed (rud_hold != -1). He saw 15 degree jumps at X4 with a short press. Manual ch.9 "Kormányzás: finom és teljes kormány".
 - LIMITS: page 0/1 code ends 0x40F8 (tables ALIGN 256 at 0x4100: code must stay below; old "0x42FE" note is outdated), code2 0xBFFF (FULL), code3 0xBFF2, prog_end 0x7FD2.
 - Lesson 7 manual shot v34_*_hide now from test/dg20_* (gen13.py: les7 script after train(6)).
+
+## Gun feedback, panel rounds, lesson 4/6 steps, H page column (2026-12-16 ~20:50, Balázs)
+- KIKÉPZÉS: torpedo depth step (tc_tdep, t_28/u_28) moved from lesson 6 to the start of lesson 4 (he chose it on a card). Steps: lesson 4 = 28..32 (tdep, periu, zoomx, ship, kill), TUT_SHIP 30 (kill = TUT_SHIP+2), dock 33 (TUT_HOME 33), weapons 34..36. Lesson 6 starts at 34, so li_entry (brfl.asm) calls tut_ship for tut_les 5 (the gun target comes at once).
+- H page in training: task/hint text now in column 1 like the labels (help.asm help_tut).
+- Deck gun: sight_target tolerance 4 degrees (0x02D8, was 2: he could not hit). fire_gun sets gd_fl 4 = muzzle flash (gund.asm gun_draw: bit 1 of C, colour-3 box above the muzzle inside the wiped gun box) and on a hit SH_FLASH 8 (flash on the hull; SH_GUN>0 already makes fires). Shell flight not drawn (realistic).
+- Rounds left on the panel: ps_ts (moved to code2 gund.asm; its data rud_*/ts_chars/ms_km and gd_gun stay in page 0/1 panel.asm) prints d_gun "LÖVEG "/"GUN " + gun_ammo in panel row 13 (SEG_VA, row NICK_PROW/640, col 29) and restores SEG_PN. Also on the D page row 2.
+- wx_init moved into the brfc overlay (brfl.asm wx_entry, stub in logst.asm, game.asm calls it via yc_hl) to free code2.
+- Not done: TAB chart markers blink once a second (map_step redraws in place); needs erase-old/draw-new or double buffering.
+- LIMITS: page 0/1 code 0x40F6 (< 0x4100), code2 0xBFED, code3 0xBFF8, prog_end 0x7FD9. Tests: test/doc/gen14.py (dg21_hu gun shots g16..g25), /tmp-style l4n (lesson 4: F, P, ESC tour pages).

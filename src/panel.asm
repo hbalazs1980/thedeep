@@ -718,42 +718,19 @@ ps_lamps:
         ld c,25
         call lamp
         ; time scale (sim.asm ts_show: at once when T or M is pressed)
-ps_ts:  ld b,11
-        ld c,26
-        call at_panel
-        ld a,(time_scale)
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,ts_chars
-        add hl,de
-        ld a,(hl)
-        push hl
-        call pchar
-        pop hl
-        inc hl
-        ld a,(hl)
-        call pchar
-        ; map scale under the chart
-        ld b,12
-        ld c,31
-        call at_panel
-        ld a,(map_scale)
-        ld e,a
-        ld d,0
-        ld hl,ms_km
-        add hl,de
-        ld l,(hl)
-        ld h,0
-        ld b,2
-        call pnum
-        ld de,s_km              ; " KM"
-        jp pstr
+        jp ps_ts                ; code2 (gund.asm) since 2026-12-16
+; data for code2 ps_ts / gun_draw (kept in page 0/1 for code2 room)
 rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
 rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
 ts_chars:   db 'X1X4X81632'
 ms_km:      db 3,12,98
+; 12-pdr from behind: muzzle (barrel pointing away), breech and cradle,
+; trunnions, pedestal on the casing
+gd_gun: db 103,-2,3, 104,-2,3, 105,-2,3, 106,-3,4, 107,-3,4
+        db 108,-7,8, 109,-7,8, 110,-7,8, 111,-9,10
+        db 112,-4,5, 113,-4,5, 114,-4,5, 115,-5,6, 116,-5,6
+        db 117,-6,7, 118,-8,9, 119,-8,9, 0
 
 nd_ang:     db 0
 nd_x0:      db 0

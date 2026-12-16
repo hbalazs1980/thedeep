@@ -54,6 +54,9 @@ objective_line: push hl
 ally_lines:     push hl
                 ld hl,al_entry
                 jr bf_ov
+wx_init:        push hl         ; weather at new_game (brfl.asm)
+                ld hl,wx_entry
+                jr bf_ov
 les_init:       push hl         ; training lesson start (brfl.asm)
                 ld hl,li_entry
 bf_ov:  push af

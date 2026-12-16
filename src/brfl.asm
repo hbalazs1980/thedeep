@@ -160,6 +160,8 @@ li_entry:
         ld hl,0xFFFF
         ld (conv_wait),hl       ; the target ship only when asked for
         ld a,(tut_les)
+        cp 5                    ; weapons lesson: the gun target comes at
+        jp z,tut_ship           ; once (torpedo depth moved to lesson 4)
         cp 6                    ; hiding from aircraft: on the electric
         jr nz,.n6               ; motor, slow ahead, the plane is coming
         xor a
@@ -225,3 +227,67 @@ li_entry:
         ld (ballast),a
         ret
 
+
+wx_entry:          ; weather at new_game (moved from land.asm, code2 room)
+        xor a
+        ld (sea_state),a
+        ld (fog),a
+        ld a,(game_mode)
+        cp GM_TUT
+        ret z
+        cp GM_CAREER
+        jr nz,.r
+        ld a,(mis_no)           ; the first live patrol is always calm
+        or a
+        ret z
+.r:     ld a,(mis_rec+MR_CFG)   ; free patrol setup: weather 1..5 (bits 3-5)
+        and 0x38
+        jr z,.rr
+        rrca
+        rrca                    ; 2 * choice
+        ld hl,wx_cfgt2-2
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        ld (sea_state),a
+        inc hl
+        ld a,(hl)
+        ld (fog),a
+        ret
+.rr:    call rnd
+        ld b,0
+        cp 100
+        jr c,.s
+        inc b
+        cp 180
+        jr c,.s
+        inc b
+        cp 230
+        jr c,.s
+        inc b
+.s:     ld a,b
+        ld (sea_state),a
+        ld c,a
+        call rnd
+        ld b,3                  ; fog value: 1 fog, 2 overcast, 3 rain
+        cp 50
+        jr c,.f
+        dec b
+        cp 90
+        jr c,.f
+        ld a,c
+        cp 2
+        ret nc                  ; no fog in a blow
+        call rnd
+        cp 26
+        ret nc
+        ld b,1
+.f:     ld a,b
+        ld (fog),a
+        ret
+
+; clear, fog, overcast, rain, gale (sea state, fog)
+wx_cfgt2:    db 0,0, 0,1, 1,2, 1,3, 3,3
