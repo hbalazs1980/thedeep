@@ -82,15 +82,25 @@ wait 1500
 wait 1500
 w16 peri_rel 62077
 pokes ships+1 2
+pokes ships+29 60
 pokes ships+12 20
 wait 60
 shot s1.ppm
-pokes ships+12 70
+pokes ships+12 45
 wait 30
 shot s2.ppm
-pokes ships+12 120
+pokes ships+12 70
 wait 30
 shot s3.ppm
-pokes ships+12 170
+pokes ships+12 95
 wait 30
 shot s4.ppm
+pokes ships+12 120
+wait 30
+shot s5.ppm
+pokes ships+12 150
+wait 30
+shot s6.ppm
+pokes ships+12 200
+wait 30
+shot s7.ppm

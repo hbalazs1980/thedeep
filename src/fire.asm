@@ -20,9 +20,21 @@ ship_fire:
         or a
         ret z
         ld b,2                  ; damaged: two
-.go:    ld a,ixl
+        ; where the fires burn: merchants around the torpedo's impact point
+        ; (SH_PING = fraction of the hull, imp_x), others at a fixed place
+.go:    ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        jr nc,.esc
+        call imp_f
+        srl a
+        ld c,a
+        srl a
+        add a,c                 ; 3/4 f, fires at + 12 .. 52 (sf_k)
+        jr .sd
+.esc:   ld a,ixl
         and 31
-        ld (sf_seed),a
+        add a,64
+.sd:    ld (sf_seed),a
         ; flame height H/4 + 1
         ld a,(rs_h)
         srl a
@@ -47,13 +59,10 @@ ship_fire:
         xor a
 .w0:    ld hl,rs_off            ; sinking: the deck goes down with the hull
         add a,(hl)
-        ld c,a
-        ld a,(rs_wl)
-        sub 2
-        cp c
-        ret c                   ; deck under water: the fires are out
-        ld a,c
         ld (sf_wl),a
+        ld a,(rs_wl)            ; rows from sf_wat down are under water:
+        dec a                   ; flames are cut there, and once they are
+        ld (sf_wat),a           ; all under, only smoke rises (Balázs)
 .pt:    push bc
         ; x = left + L * k / 256, k = sf_k[b] + seed (fixed for this ship)
         ld hl,sf_k
@@ -105,7 +114,14 @@ ship_fire:
         ld c,a
         xor a
 .y1:    ld b,a
-        ld a,c
+        ld a,(sf_wat)           ; cut the tongue at the water
+        sub b
+        jr c,.tn
+        jr z,.tn
+        cp c
+        jr nc,.y2
+        ld c,a
+.y2:    ld a,c
         or a
         jr z,.tn
         ; bands of rows b .. b+c-1 burn
@@ -152,7 +168,13 @@ ship_fire:
         jp c,.nx
         sub (hl)
         jp c,.nx
-        ld (sf_y),a
+        ld c,a                  ; flames under water: smoke from the water
+        ld a,(sf_wat)
+        dec a
+        cp c
+        jr c,.s0
+        ld a,c
+.s0:    ld (sf_y),a
         ld a,(hl)
         add a,a
         add a,a
@@ -349,7 +371,7 @@ hosp_pal:
         ret
 
 
-sf_k:       db 0,56,120,168
+sf_k:       db 0,12,52,32
 sf_th:      db 0,1,3,4,3,1
 sf_bulge:   db 0,1,2,3,3,2,1,0
 sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
@@ -360,9 +382,69 @@ sf_seed:    db 0
 sf_fh:      db 0
 sf_tw:      db 0
 sf_wl:      db 0
+sf_wat:     db 0
 sf_x:       dw 0
 sf_y:       db 0
 sf_ph:      db 0
 sf_row:     db 0
 sf_fade:    db 0
 sf_band:    ds 17
+
+; ---------------------------------------------------------------------
+; land.asm ship_lights (code2) -> HL = x0 of the 5 px water column, kept
+; on the hull.  First frame of a torpedo hit (SH_FLASH 30 -> 29): the ship
+; burns (SH_GUN + 1); for merchants the impact x (from the torpedo's
+; bearing, flash_x) is stored as a fraction of the hull in SH_PING, so the
+; column and the fires stay where the torpedo struck (Balázs).
+; ---------------------------------------------------------------------
+imp_x:
+        ld a,(ix+SH_FLASH)
+        cp 29
+        jr nz,.fr
+        inc (ix+SH_GUN)
+        ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        jr nc,.fr
+        call flash_x            ; screen x of the torpedo's bearing
+        ld de,(rs_left)
+        or a
+        sbc hl,de
+        jr nc,.p
+        ld hl,0
+.p:     inc hl
+        inc hl
+        ld de,(rs_l)
+        call div_frac           ; A = x * 256 / L (255 past the end)
+        or a
+        jr nz,.st
+        inc a
+.st:    ld (ix+SH_PING),a
+.fr:    ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        jp nc,flash_x           ; escorts: as before
+        call imp_f
+        ld hl,(rs_l)
+        call mulfrac            ; HL = L * f / 256
+        dec hl
+        dec hl
+        bit 7,h
+        jr z,.c1
+        ld hl,0
+.c1:    ex de,hl                ; DE = column x on the hull
+        ld hl,(rs_l)
+        ld bc,-5
+        add hl,bc
+        or a
+        sbc hl,de
+        jr nc,.c2
+        add hl,de
+        ex de,hl                ; DE = L - 5
+.c2:    ld hl,(rs_left)
+        add hl,de
+        ret
+; A = merchant's impact fraction (SH_PING), 128 (middle) if never hit
+imp_f:  ld a,(ix+SH_PING)
+        or a
+        ret nz
+        ld a,128
+        ret

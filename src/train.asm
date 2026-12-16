@@ -32,9 +32,12 @@ tut_tick:
         ld a,3
         jp post_msg
 .notyet:
-        ld a,(frame_cnt)
-        and 0x0F
-        ret nz
+        ld a,(frame_cnt)        ; every 16 frames (the loop may skip the
+        and 0xF0                ; frame where frame_cnt & 15 = 0: then the
+        ld hl,tut_ph            ; line never changed)
+        cp (hl)
+        ret z
+        ld (hl),a
         ld hl,tut_t
         dec (hl)
         ld a,(hl)
@@ -48,12 +51,35 @@ tut_tick:
         jr z,.t
         inc b
 .t:     ld a,(tut_step)
-        add a,a
+        cp TUT_SHIP+2           ; the attack: once a ship is sinking, the
+        jr nz,.t1               ; line says so (t_32/u_32), not "fire again"
+        call tut_sink
+        ld a,TUT_N
+        jr nz,.t1
+        ld a,TUT_SHIP+2
+.t1:    add a,a
         add a,b
         call tut_fmt            ; -> tut_buf, keys filled in
         ld de,tut_buf
         ld a,3
         jp post_msg
+
+tut_ph: db 0
+; NZ when a ship is going down
+tut_sink:
+        push bc
+        call .s
+        pop bc
+        ret
+.s:     ld hl,ships+SH_SINK
+        ld de,SH_SIZE
+        ld b,MAX_SHIPS
+.l:     ld a,(hl)
+        or a
+        ret nz
+        add hl,de
+        djnz .l
+        ret
 
 ; NZ when the current step is done
 tut_cond:

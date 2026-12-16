@@ -47,7 +47,13 @@ fp_menu:        push hl
         push af
         ld a,D_FPM
         jr ov_go
-fp_cfg:     ds 5                ; weather, time, convoy, hospital, friends
+fp_cfg:     ds 5
+; redefine keys menu (src/keysm.asm, DAT keyc)
+keys_menu:      push hl
+                ld hl,km_entry
+        push af
+        ld a,D_KEYC
+        jr ov_go                ; weather, time, convoy, hospital, friends
 ; preload THEDEEP.DAT into RAM if there is memory (src/dcinit.asm, DAT dcc)
 dc_init:        push hl
                 ld hl,dk_init

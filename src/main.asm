@@ -691,6 +691,13 @@ dcc_end:
         ASSERT dcc_end-dcc <= TX_LEN
 
         ORG tx_block
+keyc:
+        INCLUDE "keysm.asm"
+keyc_end:
+        SAVEBIN "../build/dat/keyc.bin",keyc,keyc_end-keyc
+        ASSERT keyc_end-keyc <= TX_LEN
+
+        ORG tx_block
 fpm:
         INCLUDE "fpmenu.asm"
 fpm_end:

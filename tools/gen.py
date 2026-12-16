@@ -573,6 +573,8 @@ STRINGS = [
  ('u_30', 'TANKERHEZ 2 TORPEDÓ KELL: ÚJRA @K!', 'A TANKER NEEDS 2 TORPEDOES: AGAIN @K!'),
  ('t_31', '@X: GYORSÍTS! IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
  ('u_31', 'ÁLLJ MEG 900 M-EN BELÜL. @V: TÉRKÉP', 'STOP WITHIN 900 M OF IT. @V: CHART'),
+ ('t_32', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
+ ('u_32', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
  ('y_radar', 'RADAR 291W', 'RADAR 291W'),
  ('y_rkm', '0      4       8       12      16 KM', '0      4       8       12      16 KM'),
  ('y_rtgt', 'VISSZHANG:', 'ECHO RANGE:'),

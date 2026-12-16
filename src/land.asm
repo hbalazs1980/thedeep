@@ -796,33 +796,8 @@ ship_lights:
         jr z,.nf
         dec a
         ld (ix+SH_FLASH),a
-        cp 29                   ; first frame of a torpedo hit (SH_FLASH 30):
-        jr nz,.f1               ; the ship burns even if it stays afloat
-        inc (ix+SH_GUN)
-.f1:
-        call flash_x            ; HL = x0 of the column (view.asm)
-        ld de,(rs_left)         ; keep it on the hull: left .. left + L - 5
-        or a
-        sbc hl,de
-        jr nc,.c1
-        sbc hl,hl               ; -1: left of it
-.c1:    ld b,h
-        ld c,l
-        ld hl,(rs_l)
-        dec hl
-        dec hl
-        dec hl
-        dec hl
-        dec hl
-        or a
-        sbc hl,bc
-        jr nc,.c2
-        add hl,bc
-        ld b,h
-        ld c,l
-.c2:    ld h,b
-        ld l,c
-        add hl,de
+        ld hl,imp_x             ; HL = x0 of the column (fire.asm)
+        call yc_hl
         ex de,hl
         ld hl,5
         add hl,de
