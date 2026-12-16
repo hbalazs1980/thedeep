@@ -691,6 +691,20 @@ dcc_end:
         ASSERT dcc_end-dcc <= TX_LEN
 
         ORG tx_block
+rndc:
+        INCLUDE "rndm.asm"
+rndc_end:
+        SAVEBIN "../build/dat/rndc.bin",rndc,rndc_end-rndc
+        ASSERT rndc_end-rndc <= TX_LEN
+
+        ORG tx_block
+endc:
+        INCLUDE "endp.asm"
+endc_end:
+        SAVEBIN "../build/dat/endc.bin",endc,endc_end-endc
+        ASSERT endc_end-endc <= TX_LEN
+
+        ORG tx_block
 boc:
         INCLUDE "brief.asm"
 boc_end:

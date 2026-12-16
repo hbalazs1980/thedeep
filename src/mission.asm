@@ -97,76 +97,7 @@ mission_again:
 
 free_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0
 
-; random mission: type 0..4 weighted to tonnage, difficulty 0..3
-random_mission:
-        ld hl,free_rec
-        ld de,mis_rec
-        ld bc,16
-        ldir
-        call rnd
-        and 3
-        ld (mis_rec+MR_SKILL),a
-        ld c,a                  ; difficulty
-        call rnd
-        and 7
-        cp 5
-        jr c,.t
-        xor a
-.t:     ld (mis_rec+MR_TYPE),a
-        ld b,a
-        ; merchants 2 + d .. 5, escorts 1 + d
-        ld a,c
-        add a,2
-        ld (mis_rec+MR_NM),a
-        ld a,c
-        inc a
-        ld (mis_rec+MR_NE),a
-        ld a,b
-        or a
-        jr nz,.n0
-        ld a,c                  ; tonnage goal 6 + 4d (thousand)
-        add a,a
-        add a,a
-        add a,6
-        jr .g
-.n0:    cp MT_RECON
-        jr nc,.g0
-        ld a,c                  ; 1 + d/2 ships
-        srl a
-        inc a
-        jr .g
-.g0:    xor a
-.g:     ld (mis_rec+MR_GOAL),a
-        ld a,1
-        ld (mis_rec+MR_FLAGS),a
-        ld a,b
-        cp MT_RUN
-        jr nz,.nrun
-        xor a
-        ld (mis_rec+MR_NM),a
-        ld (mis_rec+MR_FLAGS),a
-        ld a,c
-        add a,2
-        ld (mis_rec+MR_NE),a
-        ld a,234
-        ld (mis_rec+MR_SX),a
-        ld a,24
-        ld (mis_rec+MR_SY),a
-        ld a,160
-        ld (mis_rec+MR_HEAD),a
-        ld a,3
-        ld (mis_rec+MR_CDIR),a
-        ld a,14
-        ld (mis_rec+MR_CSPD),a
-.nrun:  call rnd
-        and 15
-        add a,2
-        ld (mis_rec+MR_HOUR),a  ; 2..17 h
-        ld a,21                 ; 64 km area: 14 h -> 21 h
-        ld (mis_rec+MR_LIMIT),a
-        ld a,30
-        ld (mis_rec+MR_CWAIT),a
-        ret
+; random_mission: DAT overlay rndc (src/rndm.asm), stub in logst.asm
 
 ; apply mis_rec to a fresh game state
 apply_mission:
@@ -195,8 +126,16 @@ apply_mission:
         ld a,120
         ld (gun_ammo),a
         xor a
-        ld (air_st),a
-        ld (air_seen),a
+        di                      ; no plane: air_st / air_seen are code2
+        ld a,(seg_x)            ; variables (the old direct write hit
+        out (0xB3),a            ; code3's texts at the same address)
+        xor a
+        ld (air_st+0x4000),a
+        ld (air_seen+0x4000),a
+        ld a,(cur_p3)
+        out (0xB3),a
+        ei
+        xor a
         ld (echo_on),a
         ld (ext_view),a         ; outside view / radar off
         ld (rad_tx),a
@@ -222,7 +161,7 @@ apply_mission:
 briefing:
         call music_brief
         ; text: career 0..29, tutorial 30, free 31, random 32
-        ld a,(tut_les)          ; training: lesson briefings 33..37
+        ld a,(tut_les)          ; training: lesson briefings 33..38
         add a,33
         ld b,a
         ld a,(game_mode)
@@ -434,18 +373,20 @@ mission_end:
         djnz .w
         call log_mission
         ld a,(mis_result)
-        cp 3
-        jp z,lost_page
         cp 2
-        jp z,fail_page
-        cp 4
-        jp z,hosp_page
-        ; success
+        jr c,.ok
+        call end_page           ; lost / failed / court martial (DAT endc)
+        jr nz,.menu
+        ld a,1
+        ld (retry_f),a
+        jp mission_again
+.ok:    ; success
         call music_victory
         ld a,(game_mode)
         or a                    ; GM_TUT
         jp z,train_done
-        call debrief_page
+        xor a
+        call end_page           ; debriefing page
         ld a,(game_mode)
         cp GM_CAREER
         jr nz,.menu
@@ -459,128 +400,7 @@ mission_end:
 .menu:  call scr_close
         jp xj_title_screen
 
-; common debriefing lines
-debrief_stats:
-        ld de,s_dships
-        ld b,6
-        ld c,4
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        ld a,(score_n)
-        ld l,a
-        ld h,0
-        ld b,4
-        call pnum
-        ld de,s_dtons
-        ld b,8
-        ld c,4
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        ld hl,(score_t)
-        call ptons
-        ld de,s_dtime
-        ld b,10
-        ld c,4
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        ld hl,(mis_elapsed)
-        ld de,60
-        call div16
-        ld b,4
-        jp pnum
-
-debrief_page:
-        xor a
-        call scr_open
-        MAPSEG SEG_PN
-        ld de,s_ok
-        ld a,(game_mode)
-        cp GM_TUT
-        jr nz,.t
-        ld de,s_tutok
-.t:     ld b,2
-        ld a,2
-        call scr_ctext
-        call debrief_stats
-        ld de,s_space
-        ld b,23
-        ld a,2
-        call scr_ctext
-        jp scr_wait
-
-fail_page:
-        call music_sad
-        xor a
-        call scr_open
-        MAPSEG SEG_PN
-        ld de,s_fail
-        ld b,2
-        ld a,3
-        call scr_ctext
-        ld de,s_tout
-        ld b,4
-        ld a,1
-        call scr_ctext
-        call debrief_stats
-        jr retry_ask
-
-; a hospital ship was sunk: court martial, the patrol does not count
-hosp_page:
-        call music_sad
-        xor a
-        call scr_open
-        MAPSEG SEG_PN
-        ld de,s_hosp1
-        ld b,1
-        ld a,3
-        call scr_ctext
-        ld de,s_hosp2
-        ld b,3
-        ld a,1
-        call scr_ctext
-        ld de,s_hosp3
-        ld b,4
-        ld a,1
-        call scr_ctext
-        call debrief_stats
-        jr retry_ask
-
-lost_page:
-        call music_funeral
-        xor a
-        call scr_open
-        ld a,D_SUNK
-        ld b,SEG_PN
-        ld hl,WIN
-        call dat_load
-        call pic_setup
-        call pic_clear_text
-        ld de,s_lost
-        ld b,20
-        ld a,3
-        call scr_ctext
-        ld de,s_fail
-        ld b,21
-        ld a,1
-        call scr_ctext
-retry_ask:
-        ld de,s_retry
-        ld b,23
-        ld a,2
-        call scr_ctext
-        call scr_wait
-        jr nz,.menu
-        ld a,1
-        ld (retry_f),a
-        jp mission_again
-.menu:  call scr_close
-        jp xj_title_screen
+; debriefing / fail pages: DAT overlay endc (src/endp.asm), stub in logst.asm
 
 ; friendly forces and radio keys on the orders page
 ally_lines:

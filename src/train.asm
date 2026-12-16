@@ -5,7 +5,10 @@
 ;  in the texts is a game key (action 'A'+n), written with the player's own
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
-TUT_N   equ 32
+TUT_N   equ 36
+TUT_HOME equ 31                 ; return to harbour (navigator's distance)
+TUT_GUN equ 33                  ; weapons lesson: gun target, then the aircraft
+TUT_AIR equ 35
 TUT_SHIP equ 28                 ; the target ship turns up at this step (periscope up)
 TUT_EXT equ 14                  ; the outside-view step (sim.asm sets tut_flag)
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
@@ -22,6 +25,10 @@ tut_tick:
         ld a,(tut_step)
         cp TUT_SHIP
         call z,tut_ship
+        cp TUT_GUN
+        call z,tut_ship
+        cp TUT_AIR
+        call z,tut_plane
         ld a,(tut_step)
         ld hl,tut_end
         cp (hl)
@@ -44,7 +51,7 @@ tut_tick:
         and 0x07
         ret nz
         ld a,(tut_step)         ; return to harbour: every other turn the
-        cp TUT_N-1              ; navigator's distance and bearing of the
+        cp TUT_HOME             ; navigator's distance and bearing of the
         jr nz,.nd               ; harbour (Balázs)
         bit 4,(hl)
         jr nz,tut_port
@@ -235,6 +242,7 @@ tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_wa
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
             dw tc_periu, tc_zoomx, tc_ship, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
+            dw tc_tdep, tc_gunf, tc_kill, tc_air                                  ; 5
             ASSERT ($-tut_ctab)/2 == TUT_N
 tc_rud:     ld a,(rudder)
             or a
@@ -364,6 +372,27 @@ tc_radoff:  ld a,(ext_view)     ; view closed and not transmitting
 tc_dock:    ld a,(docked)
             or a
             ret
+tc_tdep:    ld a,(tdepth)       ; torpedo depth switched (deep)
+            or a
+            ret
+tc_gunf:    call tc_mv          ; the target crosses ahead; a gun round fired
+            ld a,(gun_ammo)
+            cp 120
+            sbc a,a             ; NZ: fired
+            ret
+tc_air:     di                  ; air_st is a code2 variable: peek it
+            ld a,(seg_x)        ; through page 3
+            out (0xB3),a
+            ld a,(air_st+0x4000)
+            ld b,a
+            ld a,(cur_p3)
+            out (0xB3),a
+            ei
+            ld a,b              ; shot down (4) or gone over us (3)
+            cp 3
+            ccf
+            sbc a,a             ; NZ: air_st >= 3
+            ret
 
 ; step TUT_SHIP: once the target has been spawned (at the patrol-area edge,
 ; far away since the 64 km chart), put it north of us heading south-east:
@@ -414,15 +443,20 @@ tut_ship:
         ld (tut_moved),a
         ret
 tut_moved:  db 0
+; weapons lesson: ask code2's air_tick for a patrol plane (weapons.asm)
+tut_plane:
+        ld a,1
+        ld (tut_air),a
+        ret
 
 
 ; ---------------------------------------------------------------------
 ; lessons: first step, end step (exclusive)
 ; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
 ; chart, outside view, 3 hydrophone, 4 periscope, 5 none
-les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF
-les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32
-            ASSERT ($-les_tab) == 2*5
+les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF
+les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36
+            ASSERT ($-les_tab) == 2*6
 
 ; KIKÉPZÉS menu: the five lessons and back to the main menu
 train_menu:
@@ -432,13 +466,13 @@ train_menu:
         call menu_run
         cp 0xFF
         jp z,main_menu
-        cp 5
+        cp 6
         jp z,main_menu
         ld (tut_les),a
         xor a                   ; GM_TUT
         ld (game_mode),a
         jp mission_start
-tm_def:     db 6 : dw y_les0, y_les1, y_les2, y_les3, y_les4, s_mtomain
+tm_def:     db 7 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, s_mtomain
 
 ; briefing objective of the lesson (rows 9-10)
 les_goal:
@@ -455,7 +489,7 @@ les_goal:
         ld c,2
         ld a,1
         jp scr_text
-lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4
+lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5
 
 ; start of a lesson (end of apply_mission, training only)
 les_init:

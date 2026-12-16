@@ -167,8 +167,12 @@ air_tick:
         ; spawn: by day, once in a while, more often with better escorts
         ld a,(game_mode)
         cp GM_TUT
-        ret z
-        ld a,(clk_sec)
+        jr nz,.nt
+        ld hl,tut_air           ; KIKÉPZÉS weapons lesson asks for one
+        srl (hl)
+        ret nc
+        jr .go
+.nt:    ld a,(clk_sec)
         or a
         ret nz
         ld a,(clk_min)
@@ -191,7 +195,7 @@ air_tick:
         and 63
         cp b
         ret nc
-        call rnd
+.go:    call rnd
         ld (air_brg),a          ; comes from this bearing (absolute)
         ld hl,9000
         ld (air_dist),hl

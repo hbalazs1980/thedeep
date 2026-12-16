@@ -216,7 +216,8 @@ alarm_t:    db 0
 GS_END:
 SAVE_END:
 ; not saved, kept by new_game_state
-tut_les:    db 0            ; KIKÉPZÉS lesson 0..4
+tut_air:    db 0            ; 1: the weapons lesson wants the plane
+tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
 tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu
 
 ; ship renderer work

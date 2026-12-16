@@ -48,6 +48,18 @@ fp_menu:        push hl
         ld a,D_FPM
         jr ov_go
 fp_cfg:     ds 5
+; random mission (src/rndm.asm, DAT rndc)
+random_mission: push hl
+                ld hl,rm_entry
+        push af
+        ld a,D_RNDC
+        jr ov_go
+; debriefing / fail pages (src/endp.asm, DAT endc)
+end_page:       push hl
+                ld hl,en_entry
+        push af
+        ld a,D_ENDC
+        jr ov_go
 ; briefing officer page (src/brief.asm, DAT boc)
 brief_officer:  push hl
                 ld hl,bo_entry
