@@ -191,14 +191,21 @@ gs_keys:
         ld (bino),a
         ld (ext_view),a
         jr .ff
-.x:     xor a
+.x:     ld a,40                 ; ~2 s: a reflex SPACE fires no torpedo
+        ld (gs_lk),a
+        xor a
         ld (gs_on),a
         ld (zoom),a
 .ff:    ld a,2
         ld (force_full),a
         ld a,1
         ld (need_pal),a
-.done:  pop af
+.done:  ld hl,gs_lk
+        ld a,(hl)
+        or a
+        jr z,.d0
+        dec (hl)
+.d0:    pop af
         jp rad_keys
 
 ; reticle and the set range (code2 gun_draw, page 3 = the drawing buffer)
@@ -223,55 +230,25 @@ gs_draw:
         ld hl,(gs_rng)
         ld b,4
         call pnum
-        ld a,' '
+        call .m
+        ld a,(aid_aim)          ; aiming aid on: the range of the ship on the
+        or a                    ; hair (aim.asm picks it, within 5 km)
+        ret z
+        ld a,(aim_best)
+        inc a
+        ret z
+        ld ix,(aim_ix)
+        ld b,24
+        ld c,4
+        call at_rowcol
+        ld de,y_gdist
+        call pstr
+        ld l,(ix+SH_DIST)
+        ld h,(ix+SH_DIST+1)
+        ld b,5
+        call pnum
+.m:     ld a,' '
         call pchar
         ld a,'M'
         jp pchar
 
-; IY = the target ship: gs_res 0 the set range is right, 1 short, 2 over
-gs_chk: ld c,(iy+SH_DIST)
-        ld b,(iy+SH_DIST+1)
-        ld h,b
-        ld l,c
-        ld a,4
-.d:     srl h
-        rr l
-        dec a
-        jr nz,.d
-        ld de,60
-        add hl,de
-        ex de,hl                ; DE = 60 m + range/16
-        ld hl,(gs_rng)
-        or a
-        sbc hl,bc
-        ld a,2
-        jr nc,.p
-        call neg_hl
-        ld a,1
-.p:     or a
-        sbc hl,de
-        jr nc,.st
-        xor a
-.st:    ld (gs_res),a
-        ret
-
-; a miss lands (shell.asm sh_land): message, and where the column stands
-gs_miss:
-        ld a,(gs_res)
-        ld b,HORIZON+2          ; in front of her (short, or no ship there)
-        ld de,m_gmiss
-        or a
-        jr z,.s
-        ld de,y_gsho
-        dec a
-        jr z,.s
-        ld b,HORIZON-3          ; over: it rises behind her (above her deck)
-        ld de,y_gove
-        ld a,(zoom)
-        or a
-        jr z,.s
-        ld b,HORIZON-10
-.s:     ld a,b
-        ld (gs_sb),a
-        ld a,3
-        jp post_msg

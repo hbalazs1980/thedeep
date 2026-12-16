@@ -8,14 +8,16 @@ gun_draw:
         ld a,(cur_shape)
         cp VS_RECT
         ret nz
-        ld a,(gs_on)            ; the gun sight (X4): reticle and range, no gun
-        or a
+        ld a,(gs_on)            ; the gun sight (X4): reticle and range, and
+        or a                    ; the gun, closer to the middle
+        jr z,.ng
         ld hl,gs_draw
-        jp nz,yc_hl
-        ld a,(zoom)
+        call yc_hl
+        jr .gz
+.ng:    ld a,(zoom)
         or a
         ret nz
-        ld hl,(gd_mt)
+.gz:        ld hl,(gd_mt)
         ld a,h
         or l
         jr z,.f0
@@ -37,7 +39,10 @@ gun_draw:
         sbc a,a
         sub h
         ld h,a
-        ld b,5
+        ld a,(gs_on)            ; /32, in the sight /128
+        add a,a
+        add a,5
+        ld b,a
 .s:     sra h
         rr l
         djnz .s

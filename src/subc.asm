@@ -423,3 +423,52 @@ fk_tick:
 
 ; texts of the subd overlay (both languages; subd.asm xmsg)
         INCLUDE "gen/subdtxt.inc"
+
+; moved from code3 gun.asm (room): called from code2 fire_gun via zc_hl
+; IY = the target ship: gs_res 0 the set range is right, 1 short, 2 over
+gs_chk: ld c,(iy+SH_DIST)
+        ld b,(iy+SH_DIST+1)
+        ld h,b
+        ld l,c
+        ld a,4
+.d:     srl h
+        rr l
+        dec a
+        jr nz,.d
+        ld de,60
+        add hl,de
+        ex de,hl                ; DE = 60 m + range/16
+        ld hl,(gs_rng)
+        or a
+        sbc hl,bc
+        ld a,2
+        jr nc,.p
+        call neg_hl
+        ld a,1
+.p:     or a
+        sbc hl,de
+        jr nc,.st
+        xor a
+.st:    ld (gs_res),a
+        ret
+
+; a miss lands (shell.asm sh_land): message, and where the column stands
+gs_miss:
+        ld a,(gs_res)
+        ld b,HORIZON+2          ; in front of her (short, or no ship there)
+        ld de,m_gmiss
+        or a
+        jr z,.s
+        ld de,y_gsho
+        dec a
+        jr z,.s
+        ld b,HORIZON-3          ; over: it rises behind her (above her deck)
+        ld de,y_gove
+        ld a,(zoom)
+        or a
+        jr z,.s
+        ld b,HORIZON-10
+.s:     ld a,b
+        ld (gs_sb),a
+        ld a,3
+        jp zmsg                 ; post_msg, then SEG_VB back

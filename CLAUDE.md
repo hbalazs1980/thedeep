@@ -340,3 +340,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - No new sound scripts were added since the sonar ping: bombs use sc_boom (FX_BOMB = boom on voice 2), the ally gun uses sc_gun. jukebox.py records two composite gun files: f_gunmiss (sc_gun, 60 frames, sc_splash) and f_gunhit (sc_gun, 60 frames, sc_far) -> fx_21_loveg_loves_vizoszlop.mp3, fx_22_loveg_loves_talalat.mp3. 21 effect MP3s + 7 tunes (+ hand-made fx_19 storm clip in melyseg/hangok).
 - In this sandbox hangok.sh cannot build its own emulator: run jukebox.py + test/mk.py and /tmp/harness/ephl /tmp/roms_dl by hand, then the hangok.sh ffmpeg list.
 - Manual ch.20 has a row for the impact sounds. code2 0xBFDA.
+
+## Gun sight: target range, gun drawn, no reflex torpedo (2026-12-16 ~22:30, Balázs)
+- He asked how to know the range: with SETTINGS AIMING AID on, gs_draw prints a second line (pixel row 24) "CÉL TÁVJA nnnn M"/"TARGET AT" = SH_DIST of aim_ix (aim.asm picks the enemy nearest the view centre within 5 km; aim_best 0xFF = none). Aid off: estimate (TAB scale bar, radar, apparent size), said in manual.
+- Gun drawn in the sight: gund.asm gun_draw calls gs_draw then draws the gun (zoom check skipped when gs_on); gun x shift /128 instead of /32 so it stays near the middle; lean + muzzle flash as on the bridge.
+- gs_lk: set to 40 game loops (~2 s) when the sight closes (gun.asm .x), counted down in gs_keys; sv_fire (allies.asm) returns while nonzero, so a reflex SPACE after G launches no torpedo. Test showed tubes FF after exit+SPACE, then a later SPACE fired.
+- Room: gs_chk and gs_miss moved from code3 to the subc overlay (called from code2 via zc_hl; gs_miss ends jp zmsg). LIMITS: code2 0xBFE8, code3 0xBFE9, subc_end 0xEFEA (< 0xF000), prog_end 0x7FE2.
+- Manual: fig 5/a caption, gun section (range question, gun in sight, SPACE lock), settings row, keys SPACE row, new fig 33/i (v41_*_gflash). gen15.py takes a 'flash' shot. HU cheatsheet is at the 1-page limit.

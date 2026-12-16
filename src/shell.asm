@@ -58,8 +58,8 @@ sh_land:
         call snd_play
         ld a,40
         ld (sh_spl),a
-        ld hl,gs_miss           ; gun.asm: message, splash foot
-        jp yc_hl
+        ld hl,gs_miss           ; subc.asm: message, splash foot
+        jp zc_hl
 
 ; from gun_draw (every bridge frame, before its own checks)
 sh_draw:

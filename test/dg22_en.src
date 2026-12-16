@@ -133,7 +133,9 @@ down 46
 wait 6
 up 46
 wait 1
-wait 50
+wait 10
+shot flash.ppm
+wait 40
 shot fly.ppm
 wait 14
 shot hit.ppm

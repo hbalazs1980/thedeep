@@ -34,8 +34,8 @@ fire_gun:
         ld hl,(gs_rng)          ; no ship there: it falls at the set range
         jr .fly
 .tg:    ld (sh_tgt),iy
-        ld hl,gs_chk            ; gun.asm: set range against her range
-        call yc_hl
+        ld hl,gs_chk            ; subc.asm: set range against her range
+        call zc_hl
         ld a,(gs_res)
         or a
         jr z,.rok

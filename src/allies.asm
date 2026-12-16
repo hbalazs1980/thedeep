@@ -76,6 +76,9 @@ sv_fire:
         ld a,(gs_on)            ; in the gun sight SPACE fires the deck gun
         or a
         jp nz,fire_gun
+        ld a,(gs_lk)            ; just left the sight: no reflex torpedo
+        or a
+        ret nz
         ld a,(ext_view)
         and 2
         jp nz,sp_fire
