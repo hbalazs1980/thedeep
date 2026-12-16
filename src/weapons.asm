@@ -295,9 +295,11 @@ draw_plane:
         ld hl,dp3
         jp yc_hl
 
-; TAB chart: the patrol plane once spotted, with the chart aids on (his
-; wish): a red cross at its position, wrapped coordinates are skipped
-map_air:
+; the patrol plane's position once spotted, with the chart aids on:
+; call air_pos: continues after the call with HL = x, DE = y; when it is
+; not shown (or off the 64 km area) it returns from the caller instead
+air_pos:
+        pop ix                  ; continuation
         ld a,(aid_map)
         or a
         ret z
@@ -326,6 +328,18 @@ map_air:
         ex de,hl
         pop hl
         ret m
+        jp (ix)
+.wrap:  ld a,h                  ; HL = DE + signed HL; S: off the 64 km area
+        add hl,de
+        rra                     ; bit 7 = carry, bit 6 = sign of the offset
+        ld b,a
+        rlca
+        xor b                   ; bit 7 set: they differ = wrapped
+        ret
+
+; TAB chart: the plane as a red cross (his wish)
+map_air:
+        call air_pos
         call map_xy
         ret c
         ld (mk_x),de
@@ -339,16 +353,33 @@ map_air:
         ld bc,0x0200            ; wings 5 x 1
         ld a,3
         call mk_box
-        ld bc,0x0001            ; fuselage 1 x 3
-        ld a,3
+        ld bc,0x0001            ; fuselage 1 x 3 (mk_box keeps A)
         jp mk_box
-.wrap:  ld a,h                  ; HL = DE + signed HL; S: off the 64 km area
-        add hl,de
-        rra                     ; bit 7 = carry, bit 6 = sign of the offset
-        ld b,a
-        rlca
-        xor b                   ; bit 7 set: they differ = wrapped
-        ret
+
+; cabin chart table (panel.asm draw_map): torpedoes as red dots, then the
+; plane as a red 3 x 1 bar
+map_torps:
+        ld ix,torps
+        ld b,MAX_TORP
+.tl:    push bc
+        ld a,(ix+0)
+        or a
+        jr z,.tn
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        call .dot
+.tn:    pop bc
+        ld de,TP_SIZE
+        add ix,de
+        djnz .tl
+        call air_pos
+        call .dot
+        jp map_bar3             ; panel.asm
+.dot:   ld a,C_RED
+        ld c,1
+        jp map_plot
 
 ; ---------------------------------------------------------------------
 ; enemy gunfire at a surfaced boat (IX = ship, called each tick)

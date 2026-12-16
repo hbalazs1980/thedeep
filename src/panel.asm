@@ -917,25 +917,7 @@ draw_map:
         call map_plot
         call map_cross
         jr .sn
-.torps:
-        ; torpedoes
-        ld ix,torps
-        ld b,MAX_TORP
-.tl:    push bc
-        ld a,(ix+0)
-        or a
-        jr z,.tn
-        ld l,(ix+3)
-        ld h,(ix+4)
-        ld e,(ix+6)
-        ld d,(ix+7)
-        ld a,C_RED
-        ld c,1
-        call map_plot
-.tn:    pop bc
-        ld de,TP_SIZE
-        add ix,de
-        djnz .tl
+.torps: call map_torps            ; code2 weapons.asm: torpedoes, the plane
         ; sub + heading
         ld hl,(sub_x)
         ld de,(sub_y)
@@ -1147,6 +1129,22 @@ map_pset:
         call mp_record
         ld a,(mp_col)
         jp pset
+
+; cabin chart: the plane's red 3 x 1 bar around the last map_plot point
+; (called from code2 weapons.asm map_torps)
+map_bar3:
+        ld a,(mp_py)
+        ld b,a                  ; map_pset keeps B
+        ld de,(mp_px)
+        dec de
+        call .p
+        inc de
+        inc de
+.p:     ld a,C_RED
+        push de
+        call map_pset
+        pop de
+        ret
 
 ; ---------------------------------------------------------------------
 ; full redraw (after the screen was rebuilt)

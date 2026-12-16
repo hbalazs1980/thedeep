@@ -311,8 +311,7 @@ mission_end:
         ld b,100
 .w:     push bc
         call wait_frame
-        call xc_render_view
-        call panel_step
+        call xc_rv_panel
         pop bc
         djnz .w
         call log_mission

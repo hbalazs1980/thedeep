@@ -934,5 +934,9 @@ xc_allies_init: call map_x
                 jp map_y
 xj_title_screen: call map_x
                 jp title_screen
+xc_rv_panel:    call map_x            ; mission_end: the panel's chart calls code2
+                call render_view
+                call panel_step
+                jp map_y
 xj_game_loop:   call map_x
                 jp game_loop
