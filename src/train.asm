@@ -246,7 +246,7 @@ tc_mv:      ld a,(tut_moved)
 
 ; target ship for the tutorial: a slow lone freighter crossing ahead
 tut_ship:
-        ld hl,0
+        ld hl,20                ; 20 game seconds = ~10 s at X1 after the periscope is up
         ld (conv_wait),hl
         xor a
         ld (tut_moved),a
