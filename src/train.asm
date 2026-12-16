@@ -270,7 +270,7 @@ tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_wa
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
             dw tc_tdep, tc_periu, tc_zoomx, tc_ship, tc_kill                       ; 3 (torpedo depth here since 2026-12-16)
             dw tc_dock                                                            ; 4
-            dw tc_gunf, tc_kill, tc_air                                           ; 5
+            dw tc_gunf, tut_sink, tc_air      ; 5: the plane comes once the target sinks
             dw tc_d15, tc_air, tc_surf, tc_d15, tc_air                            ; 6
             dw tc_stat, tc_rep, tc_atk, tut_sink                                  ; 7
             dw tc_flag, tc_rp, tc_rpok                                            ; 8
