@@ -800,20 +800,28 @@ ship_lights:
         jr nz,.f1               ; the ship burns even if it stays afloat
         inc (ix+SH_GUN)
 .f1:
-        ; flash at the forward part of the ship, deck height
+        call flash_x            ; HL = x0 of the column (view.asm)
+        ld de,(rs_left)         ; keep it on the hull: left .. left + L - 5
+        or a
+        sbc hl,de
+        jr nc,.c1
+        sbc hl,hl               ; -1: left of it
+.c1:    ld b,h
+        ld c,l
         ld hl,(rs_l)
-        srl h
-        rr l
-        srl h
-        rr l
-        ld a,(rs_mir)
+        dec hl
+        dec hl
+        dec hl
+        dec hl
+        dec hl
         or a
-        jr z,.fl
-        ld de,(rs_l)
-        ex de,hl
-        or a
-        sbc hl,de               ; bow to the right
-.fl:    ld de,(rs_left)
+        sbc hl,bc
+        jr nc,.c2
+        add hl,bc
+        ld b,h
+        ld c,l
+.c2:    ld h,b
+        ld l,c
         add hl,de
         ex de,hl
         ld hl,5
@@ -1705,7 +1713,7 @@ sky_draw:
         ld a,(fog)
         cp 2
         call c,sun_draw
-.ns:    jp clouds_draw
+.ns:    jr clouds_draw
 .night: ld a,(cld_n)
         cp 8
         call c,stars_draw

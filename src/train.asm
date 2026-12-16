@@ -207,7 +207,7 @@ tc_dock:    ld a,(docked)
 ; far away since the 64 km chart), put it north of us heading south-east:
 ; it crosses 2 km ahead of us (we head north-east) from left to right
 tc_zoomx:   call tc_mv          ; step 28: the ship is already on its way
-            jp tc_zoom
+            jr tc_zoom
 tc_ship:    call tc_mv
             jp tc_fire
 tc_mv:      ld a,(tut_moved)

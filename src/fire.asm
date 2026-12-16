@@ -45,7 +45,15 @@ ship_fire:
         sub c
         jr nc,.w0
         xor a
-.w0:    ld (sf_wl),a
+.w0:    ld hl,rs_off            ; sinking: the deck goes down with the hull
+        add a,(hl)
+        ld c,a
+        ld a,(rs_wl)
+        sub 2
+        cp c
+        ret c                   ; deck under water: the fires are out
+        ld a,c
+        ld (sf_wl),a
 .pt:    push bc
         ; x = left + L * k / 256, k = sf_k[b] + seed (fixed for this ship)
         ld hl,sf_k
@@ -183,15 +191,24 @@ ship_fire:
         adc a,h
         sub l
         ld h,a
-        ; half width = 1 + r/4 + bulge, at most 9
+        ; half width = (1 + bulge) * tw + r/4, at most 20 (wider when zoomed)
+        ld a,(hl)
+        inc a
+        ld e,a
+        ld a,(sf_tw)
+        ld d,a
+        xor a
+.bw:    add a,e
+        dec d
+        jr nz,.bw
+        ld e,a
         ld a,b
         srl a
         srl a
-        inc a
-        add a,(hl)
-        cp 9
+        add a,e
+        cp 20
         jr c,.w1
-        ld a,9
+        ld a,20
 .w1:    ld e,a
         ; centre = x + r/3 (drift) + (r & 1)
         ld a,b
@@ -234,7 +251,7 @@ ship_fire:
         inc b
         ld a,b
         cp c
-        jp c,.sm
+        jr c,.sm
 .nx:    pop bc
         dec b
         jp nz,.pt
@@ -289,6 +306,48 @@ fire_pal:
         ld (pal_req),a
 .nx:    inc ix
         jr .b
+
+; (moved from view.asm: page 0/1 is full) after the ships: make pal_buf follow hp_new (only if it changed)
+hosp_pal:
+        ld a,(flash_t)
+        or a
+        ret nz                  ; the flash owns the palette
+        ld hl,hp_new
+        ld de,hp_cur
+        ld b,4
+.cmp:   ld a,(de)
+        cp (hl)
+        jr nz,.chg
+        inc hl
+        inc de
+        djnz .cmp
+        ret
+.chg:   ld hl,hp_new
+        ld de,hp_cur
+        ld bc,4
+        ldir
+        ld ix,pal_buf+2
+        ld hl,hp_cur
+        ld c,4
+.byte:  ld e,(hl)
+        ld b,8
+.bit:   ld a,(pv_c2)
+        rr e
+        jr nc,.n
+        ld a,ALARM_COL
+.n:     ld (ix+0),a
+        inc ix
+        inc ix
+        inc ix
+        inc ix
+        djnz .bit
+        inc hl
+        dec c
+        jr nz,.byte
+        ld a,1
+        ld (pal_req),a
+        ret
+
 
 sf_k:       db 0,56,120,168
 sf_th:      db 0,1,3,4,3,1

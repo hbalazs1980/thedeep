@@ -286,45 +286,43 @@ hosp_mark:                      ; rs_y = y0, rs_h = H (sprite rows 0..31)
         pop bc
         ret
 
-; after the ships: make pal_buf follow hp_new (only if it changed)
-hosp_pal:
-        ld a,(flash_t)
+; flash / water column of the ship at IX (land.asm ship_lights) -> HL = x0.  Merchants (only torpedo hits flash on them): where the torpedo
+; struck, from its heading (torp_hit keeps it in SH_PING: bearing of the impact
+; seen from us); warships: their gun, at the forward part.
+flash_x:
+        ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        jr nc,.gun
+        ld h,(ix+SH_PING)
+        ld l,0
+        ld de,(view_brg)
         or a
-        ret nz                  ; the flash owns the palette
-        ld hl,hp_new
-        ld de,hp_cur
-        ld b,4
-.cmp:   ld a,(de)
-        cp (hl)
-        jr nz,.chg
-        inc hl
-        inc de
-        djnz .cmp
-        ret
-.chg:   ld hl,hp_new
-        ld de,hp_cur
-        ld bc,4
-        ldir
-        ld ix,pal_buf+2
-        ld hl,hp_cur
-        ld c,4
-.byte:  ld e,(hl)
-        ld b,8
-.bit:   ld a,(pv_c2)
-        rr e
-        jr nc,.n
-        ld a,ALARM_COL
-.n:     ld (ix+0),a
-        inc ix
-        inc ix
-        inc ix
-        inc ix
-        djnz .bit
-        inc hl
-        dec c
-        jr nz,.byte
-        ld a,1
-        ld (pal_req),a
+        sbc hl,de
+        ld a,(zoom)             ; X1: >> 5, X4: >> 3
+        add a,a
+        ld b,a
+        ld a,5
+        sub b
+        ld b,a
+.sh:    sra h
+        rr l
+        djnz .sh
+        ld de,158
+        jr .x
+.gun:   ld hl,(rs_l)
+        srl h
+        rr l
+        srl h
+        rr l
+        ld a,(rs_mir)
+        or a
+        jr z,.fl
+        ld de,(rs_l)
+        ex de,hl
+        or a
+        sbc hl,de               ; bow to the right
+.fl:    ld de,(rs_left)
+.x:     add hl,de
         ret
 
 hp_new:     ds 4
@@ -537,11 +535,12 @@ render_ship:
         ld de,(view_brg)
         or a
         sbc hl,de
-        ld b,5
-        ld a,(zoom)
-        or a
-        jr z,.sh
-        ld b,3
+        ld a,(zoom)             ; X1: >> 5, X4: >> 3
+        add a,a
+        ld b,a
+        ld a,5
+        sub b
+        ld b,a
 .sh:    sra h
         rr l
         djnz .sh
