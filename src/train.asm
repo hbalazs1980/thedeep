@@ -171,7 +171,7 @@ tc_zoom:    ld a,(zoom)
 tc_fire:    ld a,(fired_t)      ; a torpedo was fired
             or a
             ret
-tc_kill:    ld a,(kills+T_FREIGHTER)
+tc_kill:    ld a,(score_n)      ; any ship sunk by us (the target is not always a freighter)
             or a
             ret
 tc_deep:    ld a,(sub_depth+1)
