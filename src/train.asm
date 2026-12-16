@@ -144,11 +144,11 @@ tc_elec:    ld a,(engine)       ; 0 electric
             jr z,tc_yes
             jr tc_no
 tc_dive:    ld a,(sub_depth+1)
-            cp 8
+            cp 12
             jp nc,tc_yes
             jp tc_no
-tc_hold:    ld a,(sub_depth+1)  ; 6..16 m with the tanks near the red mark
-            sub 6
+tc_hold:    ld a,(sub_depth+1)  ; 10..20 m keel depth with the tanks near the red mark
+            sub 10
             cp 11
             jp nc,tc_no
             ld a,(ballast)
@@ -162,7 +162,7 @@ tc_periu:   ld a,(peri_up)
             ld a,(sub_depth+1)
             cp 15
             jp nc,tc_no
-            cp 2
+            cp 6
             jp nc,tc_yes
             jp tc_no
 tc_zoom:    ld a,(zoom)
@@ -179,7 +179,7 @@ tc_deep:    ld a,(sub_depth+1)
             jp nc,tc_yes
             jp tc_no
 tc_surf:    ld a,(sub_depth+1)
-            cp 2
+            cp 6
             jp c,tc_yes
             jp tc_no
 tc_diesel:  ld a,(engine)

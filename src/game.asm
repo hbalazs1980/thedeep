@@ -332,9 +332,9 @@ game_loop:
         add a,(hl)
         ld (hl),a
 .tl:    ld a,(tick_acc)
-        cp 12                   ; one game second per 12 frames: X1 = ~4x real time (was 6, ~8x)
+        cp 24                   ; one game second per 24 frames: X1 = ~2x real time (was 12, then 6)
         jr c,.rend
-        sub 12
+        sub 24
         ld (tick_acc),a
         ld a,(time_scale)
         ld e,a
@@ -429,7 +429,7 @@ game_loop:
         call nz,map_close
         call music_stop
         jp title_screen
-ts_ticks:   db 1,4,8,16,32
+ts_ticks:   db 1,4,8,16,32,64
 
 game_over_screen:
         ld a,FX_DCHG

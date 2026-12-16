@@ -117,6 +117,10 @@ down 14
 wait 14
 up 14
 wait 40
+down 14
+wait 14
+up 14
+wait 40
 wait 400
 shot done.ppm
 down 46

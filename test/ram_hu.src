@@ -1,0 +1,157 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+shot g0.ppm
+wait 2400
+w16 sub_x 2984
+w16 sub_y 40318
+w16 sub_spd 0
+pokes telegraph 1
+pokes sub_depth+1 6
+pokes ballast 128
+w16 sub_vz 0
+pokes peri_up 1
+pokes engine 0
+w16 ships+207 2984
+w16 ships+210 40310
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+wait 20
+peeks sec_cond 6
+peeks sub_depth 2
+shot r.ppm

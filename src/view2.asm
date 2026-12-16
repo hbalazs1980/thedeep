@@ -17,7 +17,7 @@ view_shape_check:
         or a
         jr nz,.set
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr c,.surf
         xor a
         ld (bino),a
@@ -1147,7 +1147,7 @@ map_redraw:
         ld bc,0x0002
         ld a,3
         call mk_box
-        jp .sn
+        jr .sn
 .nh2:   ld a,(aid_map)          ; it has detected us: red ring 9 x 9
         or a
         jr z,.nhu
@@ -1816,10 +1816,10 @@ map_keys:
         jp .pick
 .no:    KEYHIT K_I
         ld c,0
-        jp nz,.cyc
+        jr nz,.cyc
         KEYHIT K_U
         ld c,1
-        jp nz,.cyc
+        jr nz,.cyc
         KEYHIT K_ENTER
         ret z
         ld a,1
@@ -1924,7 +1924,7 @@ ts_print:
         ld a,l
         cp 10
         ld b,2
-        jp nc,pnum              ; X16, X32
+        jp nc,pnum              ; X16, X32, X64
         dec b
         call pnum               ; X1 .. X8: no gap after the X,
         ld a,' '                ; a space wipes a former second digit

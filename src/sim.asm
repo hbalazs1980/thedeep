@@ -160,7 +160,7 @@ handle_input:
         or a
         jr nz,.toel
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr c,.todi
         ld de,m_nodiesel
         ld a,3
@@ -239,7 +239,7 @@ handle_input:
 .nv:    KEYHIT K_B
         jr z,.nb
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.nb
         ld a,(bino)
         xor 1
@@ -265,7 +265,7 @@ handle_input:
         jr z,.nt
         ld a,(time_scale)
         inc a
-        cp 5
+        cp 6
         jr c,.ts
         xor a
 .ts:    ld (time_scale),a
@@ -305,7 +305,7 @@ handle_input:
 .nsp:   KEYHIT K_W
         jr z,.nwk
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.nwk
         ld a,FX_KLAXON
         ld b,PAN_C
@@ -379,7 +379,7 @@ clock_tod:      ; time-of-day dependent visibility
 sub_tick:
         ; --- engine / speed ---
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr c,.surf
         ld a,(engine)
         or a
@@ -421,7 +421,7 @@ sub_tick:
         cp 3
         jr nz,.pg
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.pg
         ld d,h
         ld e,l
@@ -600,19 +600,23 @@ sub_tick:
 .vpos:  jr nc,.dpos
         ld hl,0xFFFF            ; overflow -> seabed clamp below
         jr .dpos
-.surf0: ; surfaced
+.surf0: ; surfaced: the keel stays 4 m deep (U-class draught 4.3 m)
         ld hl,0
         ld (sub_vz),hl
+        ld h,SURF_D
         ld a,(sub_depth+1)
-        or a
-        jr z,.dset
+        cp SURF_D+1
+        jr c,.dset
         push hl
         ld de,m_surface
         ld a,1
         call post_msg
         pop hl
         jr .dset
-.dpos:  ld a,(floor_d)
+.dpos:  ld a,h
+        cp SURF_D
+        jr c,.surf0
+        ld a,(floor_d)
         ld c,a
         ld a,h
         cp c
@@ -668,7 +672,7 @@ clamp_map:
 
 resources:
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.under
         ; surface: fresh air
         ld hl,(oxygen)
@@ -918,8 +922,8 @@ tubes_tick:
 
 dock_check:
         ld a,(sub_depth+1)
-        or a
-        jp nz,.no
+        cp SURF_D+1
+        jp nc,.no
         ld hl,(sub_spd)
         call abs_hl
         ld a,h

@@ -1239,7 +1239,7 @@ wx_heave:
         ret c
         call wx_sound
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         ret c
         cp 25
         ret nc
@@ -1272,10 +1272,10 @@ son_tick:
         or a
         ret nz
         ld a,(sub_depth+1)
-        cp 10
+        cp 14
         ret c
         call rnd
-        cp 6                    ; about every 43 game s (~10 s at X1)
+        cp 12                   ; about every 21 game s (~10 s at X1)
         ret nc
         call rnd
         and 1
@@ -1287,7 +1287,7 @@ son_tick:
 ; storm sounds: breaking seas (louder the shallower), gale howl on the surface
 wx_sound:
         ld a,(sub_depth+1)
-        cp 20
+        cp 24
         ret nc
         call rnd
         and 3
@@ -1309,7 +1309,7 @@ wx_sound:
         cp 3
         ret nz
         ld a,(sub_depth+1)
-        cp 3
+        cp 7
         ret nc                  ; the wind only on the surface
         call rnd
         cp 80

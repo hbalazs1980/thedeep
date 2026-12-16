@@ -187,7 +187,7 @@ objective_done:
         jp nc,.no               ; not at the point yet
         ld de,t_spsurf
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.sph
         ld a,(sub_spd+1)
         or a

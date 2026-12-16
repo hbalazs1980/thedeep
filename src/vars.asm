@@ -69,7 +69,7 @@ GS_START:
 game_over:  db 0
 tick_acc:   db 0
 last_frame: db 0
-time_scale: db 0            ; 0,1,2 -> x1,x4,x8
+time_scale: db 0            ; 0..5 -> x1,x4,x8,x16,x32,x64
 paused:     db 0
 
 ; clock
@@ -91,7 +91,8 @@ sub_x       equ sub_obj+3   ; metres (16 bit)
 sub_y       equ sub_obj+6
 sub_head:   dw 0            ; 16-bit heading
 sub_spd:    dw 0            ; kn 8.8 signed
-sub_depth:  dw 0            ; m 8.8
+sub_depth:  dw 0            ; keel depth, m 8.8 (SURF_D on the surface)
+SURF_D      equ 4             ; keel depth when surfaced
 sub_vz:     dw 0            ; m/s 8.8 signed
 ballast:    db 0            ; 0..255, 128 neutral
 planes:     db 0            ; signed -2..2 (+ = dive)

@@ -765,7 +765,7 @@ radio_key:
         cp ST_SINK
         jr z,.sn
         ld a,RM_STATUS
-        jp radio_msg
+        jr radio_msg
 .sn:    dec c
         jr nz,.s
         ld de,m_rnoal

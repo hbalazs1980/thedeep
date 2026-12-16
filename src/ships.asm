@@ -539,8 +539,7 @@ ships_tick:
         add ix,de
         djnz .lp
         call torps_tick
-        call dcs_tick
-        ret
+        jp dcs_tick
 
 convoy_tick:
         ; any convoy ship alive?
@@ -723,7 +722,7 @@ ship_seen_check:
 ; NZ if periscope/bridge view available
 can_see:
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr c,.yes
         cp 15
         jr nc,.no
@@ -843,12 +842,14 @@ destroyer_tick:
         ld a,(sub_depth+1)
         cp 12
         jr nc,.noram
-        ld a,(ix+SH_TIMER)
-        or a
+        ld a,(clk_sec)          ; at most every 4 game s (also during a depth-charge run)
+        and 3
         jr nz,.noram
-        ld (ix+SH_TIMER),30
-        ld a,40
-        call add_damage
+        ld c,1                  ; the tower: periscope (<25%) and radio go first
+        ld a,30
+        call add_damage_z
+        ld a,12                 ; the blow forces the boat under the keel (one hit per pass)
+        ld (sub_depth+1),a
         ld de,m_ram
         ld a,2
         call game_msg
@@ -1121,7 +1122,7 @@ detect_range0:
         ld hl,5000
         ret
 .nf:    ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.sub
         ; surfaced
         ld hl,(cur_vis)

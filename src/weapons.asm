@@ -8,11 +8,11 @@ AIR_SPD     equ 70              ; m per game second (~250 km/h)
 ; G: one round from the 12-pounder at the ship nearest to the line of sight
 fire_gun:
         ld a,(sub_depth+1)
-        cp 2
-        jp nc,.nosurf
+        cp 6
+        jr nc,.nosurf
         ld a,(gun_ammo)
         or a
-        jp z,.noammo
+        jr z,.noammo
         dec a
         ld (gun_ammo),a
         ld a,FX_GUN
@@ -130,7 +130,7 @@ st_best: dw 0
 ; J: a burst from the bridge machine gun - against aircraft
 fire_mg:
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jp nc,fire_gun.nosurf
         ld a,FX_MG
         ld b,PAN_C
@@ -260,7 +260,7 @@ air_tick:
         and 15
         ld b,a
         ld a,(sub_depth+1)
-        cp 8
+        cp 12
         ld a,b
         jr c,.shallow
         srl a
@@ -389,7 +389,7 @@ enemy_gun:
         or a
         ret nz
         ld a,(sub_depth+1)
-        cp 3
+        cp 7
         ret nc
         ld a,(clk_sec)
         and 7

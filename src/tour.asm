@@ -31,7 +31,7 @@ tour_check:
         jr nz,.cand
         dec b
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr nc,.cand
         ld b,2                  ; bridge
 .cand:  ld a,b

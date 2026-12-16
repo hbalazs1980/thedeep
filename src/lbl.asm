@@ -31,7 +31,7 @@ lbl_draw:
         ld c,4
         call at_rowcol
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         ld de,s_bridge
         jr nc,.lp0
         ld a,(bino)
@@ -53,7 +53,7 @@ lbl_draw:
         call pchar
         ; depth in the periscope view
         ld a,(sub_depth+1)
-        cp 2
+        cp 6
         jr c,.nd
         ld b,12
         ld c,25

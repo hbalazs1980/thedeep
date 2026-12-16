@@ -22,7 +22,7 @@ o.append('shot q3.ppm'); key(o,'0E',60); o.append('shot q4.ppm')
 for i in range(4): key(o,11,40)
 o.append('shot q5.ppm')
 o.append('shot s2.ppm'); key(o,14,60); o.append('shot s3.ppm')
-for i in range(4): key(o,14,40)
+for i in range(5): key(o,14,40)
 done(o); L.append(o)
 # lesson 1: skip to the end: poke step 10 (outside view) and press V twice
 o=head(1); o += ['pokes tut_step 14','wait 50']; key(o,'04',200); key(o,'04',300)

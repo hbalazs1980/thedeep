@@ -214,7 +214,7 @@ help_task:
         cp GM_FREE
         jr z,.np
         or a                    ; GM_TUT: only the weather below
-        jp z,.wx
+        jr z,.wx
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
