@@ -758,6 +758,17 @@ airc_end:
         SAVEBIN "../build/dat/airc.bin",airc,airc_end-airc
         ASSERT airc_end <= spr_buf+4*70
 
+; ---------------------------------------------------------------------
+;  subc: in-game overlay in SEG_VB above view buffer B (page 3 address
+;  WIN+0x2800, up to the LPT at 0x3000), DAT entry subc, run via zc_hl
+; ---------------------------------------------------------------------
+        ORG WIN+0x2800
+subc:
+        INCLUDE "subc.asm"
+subc_end:
+        SAVEBIN "../build/dat/subc.bin",subc,subc_end-subc
+        ASSERT subc_end <= WIN+(NICK_LPTB&0x3FFF)
+
         ORG tx_block
 echoc:
         INCLUDE "echo.asm"

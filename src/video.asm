@@ -2,13 +2,16 @@
 ;  video: LPT setup, buffer management, primitives
 ; =====================================================================
 
+        ASSERT low (NICK_LPT>>4) == 0
 video_init:
         ld a,SEG_VA
         call clear_seg
         ld a,SEG_PN
         call clear_seg
-        ld a,SEG_VB
-        call clear_seg
+        ld a,SEG_VB             ; view B only: 0x2800-0x2FFF and above the
+        ld hl,WIN               ; LPT hold the in-game overlay subc (DAT)
+        ld bc,0x27FF
+        call clear_seg.clr
         ; LPT for buffer A (FC) and buffer B (FE, LD1 +0x8000)
         MAPSEG SEG_VB
         ld c,0x80
@@ -105,7 +108,7 @@ lpt_soft:
         out (0x80),a            ; FIXBIAS
         ld a,(border_col)
         out (0x81),a            ; border
-        ld a,low (NICK_LPT>>4)
+        xor a                   ; low (NICK_LPT>>4) = 0
         out (0x82),a
         ld a,(back_buf)
         or a

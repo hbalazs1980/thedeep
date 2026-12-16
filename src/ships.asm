@@ -147,7 +147,7 @@ tgt_delta:
 ; turn ship heading toward A by at most C per tick
 turn_toward:
         ld b,a
-        ld a,TY_TURN
+        xor a                   ; TY_TURN = 0
         call ty_get
         ld c,a
         ld a,b
@@ -607,7 +607,7 @@ msg_convoy:
         call pnum0
         ld a,CH_DEG
         call pchar
-        ld a,0
+        xor a
         ld (time_scale),a
         ld a,FX_BEEP
         ld b,PAN_C
@@ -621,9 +621,9 @@ deg_from_byte:
         call mul16x8
         add hl,hl
         ld l,h
-        ld a,0
-        adc a,0
-        ld h,a
+        ld h,0
+        ret nc
+        inc h
         ret
 
 ; ---------------------------------------------------------------------
@@ -898,7 +898,7 @@ destroyer_tick:
         sbc hl,de
         jr nc,.np
         call pan_of_ship
-        ld a,FX_PING
+        xor a                   ; FX_PING = 0
         call snd_play
 .np:    ld a,(ix+SH_TIMER)
         or a

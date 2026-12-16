@@ -101,14 +101,26 @@ free_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0
 ; the aircraft code (src/air.asm) over mis_tab for the game; it starts
 ; with no plane in the air
 air_load:
+        call subc_load
         ld a,D_AIRC
         ld hl,mis_tab
         jp dat_p2
+; the subc overlay into SEG_VB 0x2800 (video_init keeps it; mission start
+; and game load, before allies_init)
+subc_load:
+        ld a,D_SUBC
+        ld b,SEG_VB
+        ld hl,WIN+0x2800
+        call dat_load
+        ld a,(cur_p3)
+        out (0xB3),a
+        ret
 
 ; random_mission: DAT overlay rndc (src/rndm.asm), stub in logst.asm
 
 ; apply mis_rec to a fresh game state
 apply_mission:
+        call subc_load
         ld ix,mis_rec
         ld a,(ix+MR_HOUR)
         ld (clk_hour),a

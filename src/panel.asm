@@ -20,7 +20,7 @@ panel_init:
         ld a,SEG_PN
         ld (cur_p3),a
         out (0xB3),a
-        ld a,D_PANEL
+        xor a                   ; D_PANEL = 0
         ld b,SEG_PN
         ld hl,WIN
         call dat_load
