@@ -124,7 +124,7 @@ menu_draw:
         pop bc
         push bc
         push hl
-        ; Y in half rows (4 lines): 4 + 4 * index up to 5 items, 3 + 3 * index
+        ; Y in half rows (4 lines): 4 + 4 * index up to 5 items, see below
         ; for 6-7 items (1.5 row spacing), 4 + 2 * index for longer menus
         ; (row 1 stays blank; the hint is on row 12)
         push hl
@@ -143,7 +143,13 @@ menu_draw:
         cp 6
         ld a,h
         jr c,.y4
-        dec a                   ; 6-7 items: 3 + 3i
+        ld a,c                  ; 6-7 items: 4 + 3i for the first four (rows
+        cp 4                    ; 0-7 are one block), then whole rows 8, 9, 10
+        ld a,h                  ; (each panel row from 8 on has its own LPT
+        jr c,.y                 ; entry with a 2-line gap: no half rows there)
+        ld a,c
+        add a,a
+        add a,4
         jr .y
 .y4:    add a,c                 ; 4i
 .y:     add a,4

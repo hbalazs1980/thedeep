@@ -747,9 +747,7 @@ ps_lamps:
         ld h,0
         ld b,2
         call pnum
-        ld a,' '
-        call pchar
-        ld de,s_km
+        ld de,s_km              ; " KM"
         jp pstr
 rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0

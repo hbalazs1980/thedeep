@@ -1313,7 +1313,27 @@ map_redraw:
         ld b,3
         call pnum0
         ld a,FONT_DEG
-        jp pchar
+        call pchar
+        ; scale bar (row 18): 24 px = one 8 km grid square at X1, 4 km at X2,
+        ; 2 km at X4 (Balazs asked for a distance mark)
+        ld b,148
+        ld de,216
+        ld hl,239
+        ld a,1
+        call hline
+        ld b,18
+        ld c,31
+        call at_panel
+        ld a,(map_zs)
+        ld e,a
+        ld d,0
+        ld hl,.sc
+        add hl,de
+        ld a,(hl)
+        call pchar
+        ld de,s_km              ; " KM"
+        jp pstr
+.sc:    db "842"
 
 ; needle of the compass: A = heading, C = colour
 
