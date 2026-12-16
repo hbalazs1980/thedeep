@@ -581,8 +581,14 @@ STRINGS = [
  ('u_34', 'KB. 8 TALÁLAT KELL; KÖZELRŐL JOBB.', 'IT TAKES ABOUT 8 HITS; CLOSER IS BETTER.'),
  ('t_35', 'REPÜLŐ! @N: GÉPPUSKA, HA 1,5 KM-EN BELÜL', 'AIRCRAFT! @N: MACHINE GUN WITHIN 1.5 KM'),
  ('u_35', 'VAGY @G: MERÜLJ 15 M ALÁ ELŐLE!', 'OR @G: DIVE BELOW 15 M TO ESCAPE IT!'),
- ('t_36', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
- ('u_36', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
+ ('t_36', 'REPÜLŐ JÖN! @G + @F: MERÜLJ 15 M ALÁ!', 'AIRCRAFT! @G + @F: DIVE BELOW 15 M!'),
+ ('u_36', 'A REPÜLŐ 15 M ALATT NEM LÁT MEG.', 'BELOW 15 M THE PLANE CANNOT SEE YOU.'),
+ ('t_37', 'MARADJ LENT, AMÍG ELREPÜL FELETTÜNK!', 'STAY DOWN TILL IT HAS FLOWN OVER US!'),
+ ('u_37', 'NE EMELKEDJ, A GÉP MÉG A KÖZELBEN VAN.', 'DO NOT RISE: THE PLANE IS STILL NEAR.'),
+ ('t_38', '@H: EMELKEDJ A FELSZÍNRE!', '@H: SURFACE AGAIN!'),
+ ('u_38', 'NAPPAL BÁRMIKOR JÖHET ÚJABB GÉP.', 'BY DAY ANOTHER PLANE MAY COME ANY TIME.'),
+ ('t_39', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
+ ('u_39', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
  ('y_radar', 'RADAR 291W', 'RADAR 291W'),
  ('y_rkm', '0      4       8       12      16 KM', '0      4       8       12      16 KM'),
  ('y_rtgt', 'VISSZHANG:', 'ECHO RANGE:'),
@@ -610,12 +616,14 @@ STRINGS = [
  ('y_les3', 'TÁMADÁS: PERISZKÓP, TORPEDÓ', 'ATTACK: PERISCOPE, TORPEDO'),
  ('y_les4', 'HAZATÉRÉS A KIKÖTŐBE', 'RETURN TO HARBOUR'),
  ('y_les5', 'FEGYVEREK: LÖVEG, GÉPPUSKA', 'WEAPONS: DECK GUN, MACHINE GUN'),
+ ('y_les6', 'REJTŐZÉS A REPÜLŐ ELŐL', 'HIDING FROM AIRCRAFT'),
  ('y_lg0', 'ISMERD MEG A KEZELŐSZERVEKET', 'LEARN THE CONTROLS'),
  ('y_lg1', 'NÉZETEK, TÉRKÉP ÉS RADAR HASZNÁLATA', 'USE THE VIEWS, THE CHART AND RADAR'),
  ('y_lg2', 'MERÜLÉS, A MÉLYSÉGMÉRŐ HASZNÁLATA', 'DIVE AND USE THE ECHO SOUNDER'),
  ('y_lg3', 'TORPEDÓZZ MEG EGY CÉLHAJÓT', 'TORPEDO A TARGET SHIP'),
  ('y_lg4', 'TÉRJ VISSZA A KIKÖTŐBE', 'RETURN TO THE HARBOUR'),
  ('y_lg5', 'LÖVEGGEL ÉS GÉPPUSKÁVAL HARCOLJ', 'FIGHT WITH THE GUN AND THE MACHINE GUN'),
+ ('y_lg6', 'MERÜLJ EL A REPÜLŐGÉP ELŐL', 'DIVE AWAY FROM THE AIRCRAFT'),
  ('y_tback', 'SPACE: VISSZA A KIKÉPZÉS MENÜBE', 'SPACE: BACK TO THE TRAINING MENU'),
  ('y_tdone', 'A LECKE TELJESÍTVE, KAPITÁNY!', 'LESSON COMPLETED, CAPTAIN!'),
  ('s_tutok', 'KIKÉPZÉS BEFEJEZVE', 'TRAINING COMPLETE'),
@@ -762,12 +770,14 @@ for n in KEY_NAMES:
         _ko.append(0)
 assert len(_ks) <= 256
 kl = ['key_noff:'] + dbrow(_ko) + ['key_nstr:'] + dbrow(_ks)
+w('keys.inc', kl)
+kl = []                       # action names: only the keyc overlay (keys menu, K page)
 for li, tag in ((0, 'hu'), (1, 'en')):
     kl.append('ka_%s:' % tag)
     for a in KEY_ACTS:
         assert len(a[li]) <= 14, a
         kl.append('    db ' + ','.join(str(x) for x in enc(a[li]) + [0]))
-w('keys.inc', kl)
+w('keysa.inc', kl)
 
 # ---------------------------------------------------------------- 4-colour expansion
 # pixel p (0=left) of a byte: colour bit0 at bit (7-p), bit1 at bit (3-p)

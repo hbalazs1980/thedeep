@@ -352,38 +352,52 @@ draw_plane:
         sub 40
         add a,b
         ld b,a
-        ; wings
+        ; a dark silhouette as wide as the plane looks from here (26.6 m
+        ; span: 8664/d pixels at X1, x4 zoomed), at least 5 pixels
         push bc
-        ld hl,(pl_x)
-        ld de,-7
-        add hl,de
-        ex de,hl
-        ld hl,14
-        add hl,de
-        ld a,3
-        call hline
-        pop bc
-        ; fuselage and tail
+        ld hl,(air_dist)
+        ld b,3
+.d8:    srl h
+        rr l
+        djnz .d8
+        inc hl
+        ex de,hl                ; DE = d/8 + 1
+        ld hl,541               ; half span = 4332/d (0 far off: a dot)
+        ld a,(zoom)
+        or a
+        jr z,.zs
+        ld hl,2166
+.zs:    call div16
+        ld a,h
+        or a
+        ld a,l
+        jr z,.s3                ; up to 255: very close it fills the view
+        ld a,255
+.s3:    pop bc
+        call .hw                ; wings
+        inc b
+        srl a
+        call .hw                ; fuselage, engines, floats
         dec b
+        dec b
+        srl a                   ; tail fin
+.hw:    push af                 ; row B, x = pl_x +- A, colour 1
         push bc
+        ld e,a
+        ld d,0
         ld hl,(pl_x)
-        dec hl
-        ex de,hl
-        ld hl,3
+        push hl
+        or a
+        sbc hl,de
+        ex (sp),hl
         add hl,de
-        ld a,3
+        inc hl
+        pop de
+        ld a,1
         call hline
         pop bc
-        inc b
-        inc b
-        ld hl,(pl_x)
-        ld de,-3
-        add hl,de
-        ex de,hl
-        ld hl,6
-        add hl,de
-        ld a,3
-        jp hline
+        pop af
+        ret
 pl_x:   dw 0
 
 ; ---------------------------------------------------------------------

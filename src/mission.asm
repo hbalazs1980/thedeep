@@ -161,7 +161,7 @@ apply_mission:
 briefing:
         call music_brief
         ; text: career 0..29, tutorial 30, free 31, random 32
-        ld a,(tut_les)          ; training: lesson briefings 33..38
+        ld a,(tut_les)          ; training: lesson briefings 33..39
         add a,33
         ld b,a
         ld a,(game_mode)

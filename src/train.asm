@@ -5,7 +5,7 @@
 ;  in the texts is a game key (action 'A'+n), written with the player's own
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
-TUT_N   equ 36
+TUT_N   equ 39
 TUT_HOME equ 31                 ; return to harbour (navigator's distance)
 TUT_GUN equ 33                  ; weapons lesson: gun target, then the aircraft
 TUT_AIR equ 35
@@ -243,6 +243,7 @@ tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_wa
             dw tc_periu, tc_zoomx, tc_ship, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
             dw tc_tdep, tc_gunf, tc_kill, tc_air                                  ; 5
+            dw tc_d15, tc_air, tc_surf                                            ; 6
             ASSERT ($-tut_ctab)/2 == TUT_N
 tc_rud:     ld a,(rudder)
             or a
@@ -346,6 +347,10 @@ tc_kill:    ld a,(score_n)      ; any ship sunk by us (the target is not always 
             ret
 tc_deep:    ld a,(sub_depth+1)
             cp 40
+            jr nc,tc_yes
+            jr tc_no
+tc_d15:     ld a,(sub_depth+1)  ; out of the aircraft's sight
+            cp 15
             jr nc,tc_yes
             jr tc_no
 tc_surf:    ld a,(sub_depth+1)
@@ -454,9 +459,9 @@ tut_plane:
 ; lessons: first step, end step (exclusive)
 ; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
 ; chart, outside view, 3 hydrophone, 4 periscope, 5 none
-les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF
-les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36
-            ASSERT ($-les_tab) == 2*6
+les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF
+les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36, 36,39
+            ASSERT ($-les_tab) == 2*7
 
 ; KIKÉPZÉS menu: the five lessons and back to the main menu
 train_menu:
@@ -466,13 +471,13 @@ train_menu:
         call menu_run
         cp 0xFF
         jp z,main_menu
-        cp 6
+        cp 7
         jp z,main_menu
         ld (tut_les),a
         xor a                   ; GM_TUT
         ld (game_mode),a
         jp mission_start
-tm_def:     db 7 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, s_mtomain
+tm_def:     db 8 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, y_les6, s_mtomain
 
 ; briefing objective of the lesson (rows 9-10)
 les_goal:
@@ -489,7 +494,7 @@ les_goal:
         ld c,2
         ld a,1
         jp scr_text
-lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5
+lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5, y_lg6
 
 ; start of a lesson (end of apply_mission, training only)
 les_init:
@@ -526,7 +531,14 @@ les_init:
         ld hl,0xFFFF
         ld (conv_wait),hl       ; the target ship only when asked for
         ld a,(tut_les)
-        cp 3
+        cp 6                    ; hiding from aircraft: on the electric
+        jr nz,.n6               ; motor, slow ahead, the plane is coming
+        xor a
+        ld (engine),a
+        ld a,2
+        ld (telegraph),a
+        jp tut_plane
+.n6:    cp 3
         ret nz
         ; attack: at 10 m on the electric motor, slow ahead, periscope down
         xor a

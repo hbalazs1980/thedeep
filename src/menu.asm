@@ -259,7 +259,7 @@ main_menu:
         ld (tr_back),a
         ld a,(tut_les)          ; the next lesson is highlighted
         inc a
-        cp 6
+        cp 7
         jp c,train_menu.again
         xor a
         jp train_menu.again

@@ -1,5 +1,5 @@
 ; K page (moved here from help.asm to free code2)
-help_keys:
+hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.asm)
         call key_custom
         jr z,.std
         call keys_list_g        ; redefined: the real bindings

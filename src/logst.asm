@@ -22,7 +22,7 @@ hof_show:       push hl
                 ld hl,lo_hofshow
 lg_ov:  push af
         ld a,D_LOGC
-        jr ov_go
+        jp ov_go
 ; career award + service record overlay (src/career.asm, DAT carc)
 career_award:   push hl         ; award + service record page
                 ld hl,ca_award
@@ -47,7 +47,6 @@ fp_menu:        push hl
         push af
         ld a,D_FPM
         jr ov_go
-fp_cfg:     ds 5
 ; briefing orders lines (src/brfl.asm, DAT brfc)
 objective_line: push hl
                 ld hl,ob_entry
@@ -87,6 +86,12 @@ brief_officer:  push hl
         push af
         ld a,D_BOC
         jr ov_go
+; in-game K page (src/helpk.asm, in the keyc overlay)
+help_keys:      push hl
+                ld hl,hk_entry
+        push af
+        ld a,D_KEYC
+        jr ov_go
 ; redefine keys menu (src/keysm.asm, DAT keyc)
 keys_menu:      push hl
                 ld hl,km_entry
@@ -100,6 +105,7 @@ dc_init:        push hl
         ld a,D_DCC
         jr ov_go
 dc_try:     db 0
+fp_cfg:     ds 5
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

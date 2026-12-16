@@ -622,7 +622,6 @@ code3:
         INCLUDE "mission.asm"
         INCLUDE "logst.asm"
         INCLUDE "keys.asm"
-        INCLUDE "helpk.asm"
         INCLUDE "train.asm"
         INCLUDE "radio.asm"
         INCLUDE "radar.asm"

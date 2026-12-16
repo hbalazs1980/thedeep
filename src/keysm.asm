@@ -156,3 +156,6 @@ keys_define:
         ld b,20
         ld a,1
         jp scr_ctext
+
+        INCLUDE "helpk.asm"
+        INCLUDE "keysl.asm"

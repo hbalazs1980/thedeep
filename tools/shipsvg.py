@@ -244,7 +244,33 @@ def hospital():
     s.svg('hospital', 200)
 
 
-for f in (uclass, arethusa, dido, ldestroyer, spica, freighter, tanker, hospital):
+def cant():
+    """CANT Z.506B Airone: three-engined Italian floatplane (19.2 m long,
+    26.5 m span), the commonest patrol plane over the Malta convoys; shown
+    afloat on its two floats, side view, nose to the right."""
+    s = Ship(19.2, 0, 0)
+    s.deck = lambda x: 0
+    G = '#7d8a6a'; D = '#3d4537'
+    for dx in (0.0, 0.25):                                   # the two floats
+        s.items.append(('poly', [(2.6 + dx, -0.5), (2.6 + dx, 0.3), (6.0 + dx, 0.9), (13.6 + dx, 0.9), (15.4 + dx, 0.2), (13.0 + dx, -0.5)], G if dx else D))
+    for x0, x1 in ((5.2, 6.4), (8.4, 8.0), (11.8, 10.4)):    # float struts
+        s.items.append(('line', [(x0, 0.9), (x1, 3.3)], D, 0.12))
+    s.items.append(('poly', [(6.0, 3.2), (6.2, 3.7), (10.8, 3.8), (11.2, 3.4), (10.6, 3.1)], D))   # wing (low, seen edge-on)
+    # fuselage with the ventral gondola (bomb bay, gunner) under the wing
+    s.items.append(('poly', [(0.4, 5.3), (4.0, 5.5), (12.5, 5.8), (16.5, 5.6), (18.2, 5.1), (18.4, 4.3), (16.0, 3.9),
+                             (12.4, 3.8), (11.6, 3.2), (8.2, 3.2), (7.6, 3.8), (3.0, 4.6), (0.4, 5.0)], G))
+    s.items.append(('poly', [(13.6, 5.8), (14.2, 6.4), (16.2, 6.3), (16.6, 5.7)], '#b9c2c9'))       # cockpit glazing
+    s.items.append(('poly', [(17.8, 4.1), (17.8, 5.4), (19.2, 5.2), (19.4, 4.3)], D))               # nose engine
+    s.items.append(('line', [(19.5, 3.1), (19.5, 6.5)], '#555', 0.08))                               # propeller disc
+    s.items.append(('poly', [(12.8, 3.4), (12.9, 4.3), (16.4, 4.2), (16.7, 3.6)], D))               # wing engine
+    s.items.append(('line', [(16.8, 2.4), (16.8, 5.2)], '#555', 0.08))
+    s.items.append(('poly', [(0.1, 5.2), (-0.3, 7.6), (1.3, 7.7), (3.4, 5.5)], G))                  # fin and rudder
+    s.items.append(('line', [(-0.4, 5.9), (3.2, 5.9)], D, 0.25))                                     # tailplane
+    s.items.append(('poly', [(9.4, 5.7), (9.8, 6.4), (11.0, 6.4), (11.2, 5.8)], '#b9c2c9'))         # dorsal turret
+    s.svg('cantz506', 40)
+
+
+for f in (uclass, arethusa, dido, ldestroyer, spica, freighter, tanker, hospital, cant):
     f()
 ldestroyer('soldati', italian=True)
 print('ok')
