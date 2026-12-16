@@ -978,7 +978,7 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 <p>Ez a fejezet azoknak szól, akiket érdekel, hogyan készült a játék, és mit kellett megoldani, hogy egy 1985-ös 8 bites gépen fusson. A játékhoz nem kell elolvasni.</p>
 
 <h3>Z80 assembly</h3>
-<p>A THE DEEP teljes egészében <b>Z80 assemblyben</b> készült, a gép saját processzorára (4 MHz). Magas szintű nyelv nincs benne: minden rutin, a fizika, a hajók mozgása, a rajzolás, a hang és a menük is kézzel írt gépi kód. A forrás kb. <b>22 000 sor</b> assembly 41 fájlban; ezt a modern <b>sjasmplus</b> fordító alakítja programmá. Mellette kb. 3 900 sor Python segédprogram van, ezek PC-n állítják elő a betűkészletet, a szövegtáblákat, a képeket, a térképet, a küldetéseket és a zenét, és csomagolják be a THEDEEP.DAT fájlba.</p>
+<p>A THE DEEP teljes egészében <b>Z80 assemblyben</b> készült, a gép saját processzorára (4 MHz). Magas szintű nyelv nincs benne: minden rutin, a fizika, a hajók mozgása, a rajzolás, a hang és a menük is kézzel írt gépi kód. A forrás kb. <b>22 000 sor</b> assembly 41 fájlban; ezt a modern <b>sjasmplus</b> fordító alakítja programmá. Mellette kb. 4 100 sor Python segédprogram van (lásd lent), ezek PC-n állítják elő a betűkészletet, a szövegtáblákat, a képeket, a térképet, a küldetéseket és a zenét, és csomagolják be a THEDEEP.DAT fájlba.</p>
 <ul>
 <li><b>Nincs lebegőpontos számolás.</b> A koordináták 16 bites egész számok méterben (0–64 000), a szögek 1 bájtosak (256 egység = 360°), a szinusz és koszinusz táblázatból jön, a szorzás saját 16×8 bites rutin. A távolság közelítő képlettel számolódik, gyökvonás nélkül.</li>
 <li><b>Minden ciklus számít.</b> A periszkópkép másodpercenként kb. 24-szer készül el. Ehhez a rajzoló rutinok csak azt rajzolják újra, ami változott, a hajók képének méretezése táblázatból megy, és a gyakori ciklusok ki vannak bontva.</li>
@@ -1020,6 +1020,32 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 <h3>Időzítés és sebesség</h3>
 <p>A szimuláció a valós idő kb. kétszeresével fut (X1, 17. fejezet). Időgyorsításkor ugyanaz a kód többször fut le egy kép alatt. Sok hajónál a processzor nem bírja a legnagyobb gyorsítást: egy teljes konvoj mozgatása, észlelése és a hozzá tartozó szorzások elviszik a gépidő nagy részét, ezért ott az X32 lassabb a névleges sebességénél. Ezt egy profilozó mutatta meg, amely a futás közben 0,1 ezredmásodpercenként feljegyezte, hol tart a program.</p>
 
-<h3>A fejlesztés módja</h3>
-<p>A játék PC-n készült, és minden változás után automatikusan próbára került egy parancssoros Enterprise-emulátorban (ep128emu alapján): szkriptek nyomják a billentyűket, képernyőképeket és hangfelvételt készítenek, és ellenőrzik a memória tartalmát. A kézikönyv képei, a bemutató videó és a hangfájlok is így készültek. A játékot Balázs ötletei és kérései alapján Claude (az Anthropic mesterséges intelligenciája) programozta.</p>
+<h3>A Python-segédprogramok</h3>
+<p>Az assembly mellett kb. <b>4 100 sor Python</b> készült. Ezek nem futnak az Enterprise-on: PC-n állítják elő a játék adatait, és a fejlesztést, a tesztelést és a dokumentációt segítik.</p>
+<table><tr><th style="width:30%">Program</th><th>Mire való</th></tr>
+<tr><td><code>gen.py</code></td><td>A fő generátor: a betűkészlet (ékezetes magyar betűkkel), a magyar és angol szövegtáblák, a hajók képei és méretezett változataik, a szinusztáblák és a műszerfal elemei. Assembly-forrásfájlokat ír, amelyeket a fordító beépít.</td></tr>
+<tr><td><code>land.py</code></td><td>A 64 × 64 km-es tengeri térkép: Málta, Gozo, Szicília és Lampedusa partvonala 512 m-es cellákban, a tengermélység, a világítótornyok és az aknazárak.</td></tr>
+<tr><td><code>missions.py</code>, <code>music.py</code></td><td>A 30 karrierküldetés és az eligazítások szövege, illetve a dallamok hangjegyekből a Dave chip frekvenciáira.</td></tr>
+<tr><td><code>pics.py</code>, <code>splashpic.py</code>, <code>trainpic.py</code>, <code>finale.py</code>, <code>panel_gfx.py</code></td><td>A teljes képernyős képek (nyitókép, egyenruha, kitüntetések, a KIKÉPZÉS és a karrier záróképe, a műszerfal) megrajzolása és átalakítása a Nick színeire és üzemmódjaira.</td></tr>
+<tr><td><code>tours.py</code></td><td>A KIKÉPZÉS bemutatóinak (műszerfal és nézetek) szövegei és keretei.</td></tr>
+<tr><td><code>mkdat.py</code></td><td>Mindent egyetlen THEDEEP.DAT fájlba csomagol, tartalomjegyzékkel együtt: képek, szövegek, küldetések, zene és az átfedő programrészek.</td></tr>
+<tr><td><code>balance.py</code></td><td>A karrier kiegyensúlyozása: küldetésenként kiszámolja, mennyi idő kell a konvojhoz, a támadáshoz és a hazaúthoz, és összeveti az időkerettel és a kért tonnatartalommal. Ennek alapján lettek hangolva a küldetések.</td></tr>
+<tr><td><code>profile.py</code></td><td>A profilozó kiértékelése: melyik rutin mennyi gépidőt visz el (17. és 21. fejezet).</td></tr>
+<tr><td><code>shipsvg.py</code>, <code>toc.py</code>, <code>jukebox.py</code></td><td>A kézikönyv hajórajzai, a PDF tartalomjegyzéke és könyvjelzői, valamint a zenék és hanghatások MP3-ba mentése.</td></tr>
+<tr><td><code>test/mk.py</code> és társai</td><td>A tesztszkriptek fordítása (lásd lent), a kézikönyv ábráinak és a bemutató videónak az elkészítése.</td></tr>
+</table>
+<p>A kézikönyvek és a puskalapok HTML-ben készülnek, és egy fej nélküli böngésző nyomtatja őket PDF-be. A plakát és a kazettaborító is így készült.</p>
+
+<h3>Tesztelés</h3>
+<p>Minden változás után a játék automatikusan próbára került egy <b>parancssoros Enterprise-emulátorban</b>. Ezt az ep128emu emulátor programkönyvtárára épülő, kis C++ programként írtuk meg, képernyő nélkül fut, és sokszor gyorsabb a valós időnél. Valódi EXOS- és IS-BASIC-ROM-okkal, 128 KB-os és 1 MB-os géppel is fut. A tesztek egyszerű szkriptek, kb. 230 darab: „várj 700 képet, írd be: LOAD, nyomd le a SPACE-t, várj, készíts képet, olvasd ki a memóriát”. A <code>test/mk.py</code> a szkriptben a program címkéit (például <code>mus_game</code>) a fordító szimbólumtáblájából valódi memóriacímre cseréli, így a teszt minden új fordítás után is a jó változót nézi.</p>
+<ul>
+<li><b>Működési tesztek:</b> például a KIKÉPZÉS leckéi végig lejátszhatók-e, a beállítások átkapcsolnak-e, eltalálja-e a torpedó a hajót, összeroppan-e a hajó a mélyben, működik-e a mentés és a betöltés.</li>
+<li><b>Képernyőképek:</b> a kézikönyv szinte minden ábrája egy tesztszkript képernyőképe, ezért a képek mindig a valódi játékot mutatják.</li>
+<li><b>Hang:</b> a szkript hangfelvételt is készít. Így készültek a zenék és hanghatások MP3-jai és a bemutató videó hangja.</li>
+<li><b>Hibakeresés:</b> képkockánkénti felvételekkel derült ki például, hogy egy második indításkor egy pillanatra a régi főmenü villan fel.</li>
+</ul>
+<p>Az emulátor nem pótolja a valódi gépet. A játékot Balázs a saját, 1 MB-os Enterprise 128-án is kipróbálja, SD-kártyáról.</p>
+
+<h3>A fejlesztés módja: mesterséges intelligencia, „vibe coding”</h3>
+<p>A THE DEEP-et <b>Claude</b>, az Anthropic mesterséges intelligenciája írta, <b>„vibe coding”</b> módszerrel. Az assemblyt, a Python-eszközöket, a teszteket és ezt a kézikönyvet is Claude készítette, a <b>Claude Opus 5.5</b> modell, közepes (medium) gondolkodási szinten. Balázs magyarul, beszélgetésben mondta el, milyen játékot szeretne. Claude megírta és lefordította a kódot, emulátorban kipróbálta, képernyőképeken ellenőrizte, és visszaküldte az új változatot. Balázs kipróbálta, és megírta, mi tetszik, mi nem és mit kér még. Ilyen kérésekből lett például a Royal Navy U-osztályú tengeralattjáró és a máltai hadjárat, a kórházhajó, a radar, az időjárás, a KIKÉPZÉS, a gerincmélység szerinti mélységmérő és az, hogy torpedótaláláskor ne villanjon az egész képernyő, mert „a valóságban nincs így”.</p>
 </body></html>

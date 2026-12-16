@@ -972,7 +972,7 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <p>This chapter is for those curious how the game was made and what had to be solved to run it on an 8-bit machine from 1985. You do not need it to play.</p>
 
 <h3>Z80 assembly</h3>
-<p>THE DEEP is written entirely in <b>Z80 assembly</b> for the machine's own processor (4 MHz). There is no high-level language in it: every routine, the physics, ship movement, drawing, sound and menus are hand-written machine code. The source is about <b>22,000 lines</b> of assembly in 41 files, turned into the program by the modern <b>sjasmplus</b> assembler. Next to it are about 3,900 lines of Python tools that make the font, text tables, pictures, map, missions and music on a PC and pack them into THEDEEP.DAT.</p>
+<p>THE DEEP is written entirely in <b>Z80 assembly</b> for the machine's own processor (4 MHz). There is no high-level language in it: every routine, the physics, ship movement, drawing, sound and menus are hand-written machine code. The source is about <b>22,000 lines</b> of assembly in 41 files, turned into the program by the modern <b>sjasmplus</b> assembler. Next to it are about 4,100 lines of Python tools (see below) that make the font, text tables, pictures, map, missions and music on a PC and pack them into THEDEEP.DAT.</p>
 <ul>
 <li><b>No floating point.</b> Coordinates are 16-bit integers in metres (0–64,000), angles are one byte (256 units = 360°), sine and cosine come from a table, and multiplication is a custom 16×8-bit routine. Distances use an approximation without square roots.</li>
 <li><b>Every cycle counts.</b> The periscope view is redrawn about 24 times a second. To manage that, the drawing routines only redraw what changed, ship pictures are scaled from tables, and hot loops are unrolled.</li>
@@ -1014,6 +1014,32 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <h3>Timing and speed</h3>
 <p>The simulation runs at about twice real time (X1, chapter 17). With time acceleration the same code runs several times per frame. With many ships the processor cannot reach the top speed: moving a full convoy, its detection and the multiplications involved take most of the CPU time, so there X32 runs slower than its nominal speed. A profiler showed this by noting where the program was every 0.1 milliseconds while it ran.</p>
 
-<h3>How it was developed</h3>
-<p>The game was made on a PC and, after every change, tested automatically in a command-line Enterprise emulator (based on ep128emu): scripts press the keys, take screenshots and audio recordings, and check memory contents. The manual's pictures, the demo video and the sound files were made the same way. The game was programmed by Claude (Anthropic's AI) from Balázs's ideas and requests.</p>
+<h3>The Python tools</h3>
+<p>Besides the assembly there are about <b>4,100 lines of Python</b>. They do not run on the Enterprise: they make the game's data on a PC and help with development, testing and the documentation.</p>
+<table><tr><th style="width:30%">Program</th><th>What it does</th></tr>
+<tr><td><code>gen.py</code></td><td>The main generator: the font (with Hungarian accented letters), the Hungarian and English text tables, the ship pictures and their scaled versions, the sine tables and the panel parts. It writes assembly source files that the assembler includes.</td></tr>
+<tr><td><code>land.py</code></td><td>The 64 × 64 km sea chart: the coastlines of Malta, Gozo, Sicily and Lampedusa in 512 m cells, the sea depth, the lighthouses and the minefields.</td></tr>
+<tr><td><code>missions.py</code>, <code>music.py</code></td><td>The 30 career missions and their briefing texts, and the tunes from notes to Dave chip frequencies.</td></tr>
+<tr><td><code>pics.py</code>, <code>splashpic.py</code>, <code>trainpic.py</code>, <code>finale.py</code>, <code>panel_gfx.py</code></td><td>Drawing the full-screen pictures (opening screen, uniform, medals, the TRAINING and career end pictures, the panel) and converting them to Nick's colours and modes.</td></tr>
+<tr><td><code>tours.py</code></td><td>Texts and frames of the TRAINING tours (panel and views).</td></tr>
+<tr><td><code>mkdat.py</code></td><td>Packs everything into one THEDEEP.DAT file with a directory: pictures, texts, missions, music and the overlay program parts.</td></tr>
+<tr><td><code>balance.py</code></td><td>Career balancing: for each mission it works out the time needed to reach the convoy, attack and get home, and compares it with the time limit and the required tonnage; the missions were tuned from that.</td></tr>
+<tr><td><code>profile.py</code></td><td>Evaluates the profiler: which routine uses how much CPU time (chapters 17 and 21).</td></tr>
+<tr><td><code>shipsvg.py</code>, <code>toc.py</code>, <code>jukebox.py</code></td><td>The manual's ship drawings, the PDF table of contents and bookmarks, and saving the music and sound effects as MP3.</td></tr>
+<tr><td><code>test/mk.py</code> and friends</td><td>Compiling the test scripts (see below), making the manual's figures and the demo video.</td></tr>
+</table>
+<p>The manuals and cheatsheets are written in HTML and printed to PDF by a headless browser. The poster and the cassette inlay were made the same way.</p>
+
+<h3>Testing</h3>
+<p>After every change the game was tested automatically in a <b>command-line Enterprise emulator</b>: a small C++ program built on the ep128emu emulator library. It runs without a screen, many times faster than real time, with the real EXOS and IS-BASIC ROMs, as a 128 KB or a 1 MB machine. The tests are simple scripts, about 230 of them: “wait 700 frames, type LOAD, press SPACE, wait, take a screenshot, read memory”. <code>test/mk.py</code> replaces the program labels in a script (for example <code>mus_game</code>) with real memory addresses from the assembler's symbol table, so a test keeps looking at the right variable after every new build.</p>
+<ul>
+<li><b>Function tests:</b> for example whether the TRAINING lessons can be played through, the settings toggle, the torpedo hits the ship, the boat is crushed in the deep, saving and loading work.</li>
+<li><b>Screenshots:</b> almost every figure in this manual is a screenshot from a test script, so the pictures always show the real game.</li>
+<li><b>Sound:</b> scripts also record audio. The MP3s of the music and sound effects and the sound of the demo video were made this way.</li>
+<li><b>Debugging:</b> frame-by-frame recordings showed, for example, that at a second start the old main menu flashed up for a moment.</li>
+</ul>
+<p>The emulator does not replace the real machine: Balázs also tries the game on his own 1 MB Enterprise 128, from an SD card.</p>
+
+<h3>How it was developed: artificial intelligence, “vibe coding”</h3>
+<p>THE DEEP was written by <b>Claude</b>, Anthropic's artificial intelligence, by <b>“vibe coding”</b>. The assembly, the Python tools, the tests and this manual were all written by Claude, using the <b>Claude Opus 5.5</b> model at medium reasoning effort. Balázs described in conversation, in Hungarian, the game he wanted. Claude wrote and assembled the code, tried it in the emulator, checked it on screenshots and sent back the new version. Balázs tried it and said what he liked, what he did not and what he wanted next. Such requests gave, for example, the Royal Navy U-class submarine and the Malta campaign, the hospital ship, the radar, the weather, the TRAINING, the keel-depth gauge, and no whole-screen flash on a torpedo hit, because “it is not like that in reality”.</p>
 </body></html>
