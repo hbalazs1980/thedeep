@@ -84,25 +84,57 @@ up 46
 wait 500
 shot g0.ppm
 wait 2400
-w16 ships+6 41854
-w16 ships+15 41855
-w16 ships+40 41165
-w16 ships+49 41166
-w16 ships+74 42543
-w16 ships+83 42544
-w16 ships+108 41628
-w16 ships+117 41629
-w16 ships+142 42316
-w16 ships+151 42317
-w16 ships+176 41617
-w16 ships+185 41618
-w16 ships+210 40422
-w16 ships+219 40423
-w16 ships+244 43374
-w16 ships+253 43375
+w16 ships+3 3101
+w16 ships+6 40553
+w16 ships+13 3096
+w16 ships+15 40554
+pokes ships+8 58
+w16 ships+10 1792
+w16 ships+37 2456
+w16 ships+40 40302
+w16 ships+47 2451
+w16 ships+49 40303
+pokes ships+42 58
+w16 ships+44 1792
+w16 ships+71 3746
+w16 ships+74 40804
+w16 ships+81 3741
+w16 ships+83 40805
+pokes ships+76 58
+w16 ships+78 1792
+w16 ships+105 2492
+w16 ships+108 41165
+w16 ships+115 2487
+w16 ships+117 41166
+pokes ships+110 58
+w16 ships+112 1792
+w16 ships+139 3136
+w16 ships+142 41415
+w16 ships+149 3131
+w16 ships+151 41416
+pokes ships+144 58
+w16 ships+146 1792
+w16 ships+173 3676
+w16 ships+176 39078
+w16 ships+183 3671
+w16 ships+185 39079
+pokes ships+178 58
+w16 ships+180 1792
+w16 ships+207 1612
+w16 ships+210 40290
+w16 ships+217 1607
+w16 ships+219 40291
+pokes ships+212 58
+w16 ships+214 1792
+w16 ships+241 4376
+w16 ships+244 41368
+w16 ships+251 4371
+w16 ships+253 41369
+pokes ships+246 58
+w16 ships+248 1792
 w16 sub_x 2947
 w16 sub_y 40354
-w16 sub_head 38144
+w16 sub_head 35840
 w16 sub_spd 0
 pokes telegraph 1
 pokes sub_depth+1 11
@@ -379,6 +411,10 @@ shot v0130.ppm
 wait 2
 shot v0131.ppm
 wait 2
+pokes torps+11 0
+pokes torps+23 0
+pokes torps+35 0
+pokes torps+47 0
 shot v0132.ppm
 wait 2
 shot v0133.ppm
@@ -501,6 +537,10 @@ shot v0190.ppm
 wait 2
 shot v0191.ppm
 wait 2
+pokes torps+11 0
+pokes torps+23 0
+pokes torps+35 0
+pokes torps+47 0
 shot v0192.ppm
 wait 2
 shot v0193.ppm
