@@ -48,6 +48,21 @@ fp_menu:        push hl
         ld a,D_FPM
         jr ov_go
 fp_cfg:     ds 5
+; briefing orders lines (src/brfl.asm, DAT brfc)
+objective_line: push hl
+                ld hl,ob_entry
+                jr bf_ov
+ally_lines:     push hl
+                ld hl,al_entry
+bf_ov:  push af
+        ld a,D_BRFC
+        jr ov_go
+; career finale page (src/finp.asm, DAT finc)
+fin_page:       push hl
+                ld hl,fi_entry
+        push af
+        ld a,D_FINC
+        jr ov_go
 ; random mission (src/rndm.asm, DAT rndc)
 random_mission: push hl
                 ld hl,rm_entry

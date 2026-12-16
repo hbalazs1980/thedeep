@@ -785,7 +785,7 @@ map_open:
         call scr_lpt
         MAPSEG SEG_PN
         ; compass rose
-        ld a,0
+        xor a
 .cr:    push af
         ld b,44
         call rose_pt

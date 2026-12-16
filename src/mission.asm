@@ -301,63 +301,7 @@ briefing:
 
 s_hm00: db ":",0x30,0x30,0
 
-; objective text on row 17
-objective_line:
-        ld a,1
-        ld (txt_fg),a
-        ld b,9
-        ld c,2
-        call at_panel
-        ld a,(mis_rec+MR_TYPE)
-        ld de,o_fleet
-        cp MT_FLEET
-        jr z,.tn
-        or a
-        jr nz,.n0
-        ld de,o_tons
-.tn:    call pstr
-        ld a,' '
-        call pchar
-        ld a,3
-        ld (txt_fg),a
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        ld de,1000
-        call mul_hl_de
-        ld b,5
-        call pnum
-        ld a,1
-        ld (txt_fg),a
-        ld de,o_brt
-        jp pstr
-.n0:    ld de,o_tank
-        cp MT_TANK
-        jr z,.cnt
-        ld de,o_dest
-        cp MT_DEST
-        jr z,.cnt
-        ld de,o_recon
-        cp MT_RECON
-        jp z,pstr
-        ld de,o_land
-        cp MT_LAND
-        jp z,pstr
-        ld de,o_resc
-        cp MT_RESC
-        jp z,pstr
-        ld de,o_run
-        jp pstr
-.cnt:   call pstr
-        ld a,3
-        ld (txt_fg),a
-        ld a,' '
-        call pchar
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        ld b,1
-        jp pnum
+; objective_line, ally_lines: DAT overlay brfc (src/brfl.asm), stubs in logst.asm
 
 ; mission over (mis_result set, or the boat was lost)
 mission_end:
@@ -401,49 +345,6 @@ mission_end:
         jp xj_title_screen
 
 ; debriefing / fail pages: DAT overlay endc (src/endp.asm), stub in logst.asm
-
-; friendly forces and radio keys on the orders page
-ally_lines:
-        ld a,(mis_rec+MR_FLAGS)
-        and MF_SUBS|MF_FORCEK
-        ret z
-        ld de,o_ally
-        ld b,16
-        ld c,1
-        ld a,2
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        ld a,(mis_rec+MR_FLAGS)
-        and MF_SUBS
-        jr z,.nk
-        rrca
-        add a,'0'
-        call pchar
-        ld de,o_asubs
-        call pstr
-        ld a,(mis_rec+MR_FLAGS)
-        and MF_FORCEK
-        jr z,.r
-        ld a,'+'
-        call pchar
-.nk:    ld a,(mis_rec+MR_FLAGS)
-        and MF_FORCEK
-        jr z,.r
-        ld de,o_fk
-        call pstr
-.r:     ld de,o_radio
-        ld b,18
-        ld c,2
-        ld a,1
-        call scr_text
-        ld de,o_radio2
-        ld b,19
-        ld c,2
-        ld a,1
-        jp scr_text
-
-; brief_officer: DAT overlay boc (src/brief.asm), stub in logst.asm
 
 ; after loading a 16-colour picture into FD: palettes -> page LPT, clear the text rows
 pic_setup:
@@ -503,42 +404,7 @@ career_load:
 CAR_LEN     equ car_ships+2-mis_no
 
 career_done:
-        ; finale: Grand Harbour celebration with its own march, then back to the menu
-        call music_finale
-        xor a
-        call scr_open
-        ld a,D_FINALE
-        ld b,SEG_PN
-        ld hl,WIN
-        call dat_load
-        call pic_setup
-        call pic_clear_text
-        ld de,s_fin1
-        ld b,19
-        ld a,2
-        call scr_ctext
-        ld de,s_fin2
-        ld b,20
-        ld a,1
-        call scr_ctext
-        ld de,s_utons
-        ld b,21
-        ld c,10
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        ld hl,(car_tons)
-        call ptons
-        ld de,s_fin3
-        ld b,22
-        ld a,2
-        call scr_ctext
-        ld de,s_fin4
-        ld b,23
-        ld a,1
-        call scr_ctext
-        call scr_wait
+        call fin_page           ; DAT overlay finc (src/finp.asm)
         call hof_show
         call scr_close
         jp xj_title_screen

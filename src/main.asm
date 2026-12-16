@@ -629,6 +629,7 @@ code3:
         INCLUDE "radar.asm"
         INCLUDE "aim.asm"
         INCLUDE "fire.asm"
+        INCLUDE "coast.asm"
         INCLUDE "lbl.asm"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
@@ -689,6 +690,20 @@ dcc:
 dcc_end:
         SAVEBIN "../build/dat/dcc.bin",dcc,dcc_end-dcc
         ASSERT dcc_end-dcc <= TX_LEN
+
+        ORG tx_block
+brfc:
+        INCLUDE "brfl.asm"
+brfc_end:
+        SAVEBIN "../build/dat/brfc.bin",brfc,brfc_end-brfc
+        ASSERT brfc_end-brfc <= TX_LEN
+
+        ORG tx_block
+finc:
+        INCLUDE "finp.asm"
+finc_end:
+        SAVEBIN "../build/dat/finc.bin",finc,finc_end-finc
+        ASSERT finc_end-finc <= TX_LEN
 
         ORG tx_block
 rndc:

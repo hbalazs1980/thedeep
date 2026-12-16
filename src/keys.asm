@@ -63,6 +63,11 @@ tut_fmt:
         jr .lp
 
 ; the title and the two columns of actions with their keys (row 3..17)
+; in-game K page with redefined keys: no highlight
+keys_list_g:
+        ld a,0xFF
+        ld (km_sel),a
+                                ; falls into keys_list
 keys_list:
         ld de,k_title
         ld b,1
@@ -84,15 +89,11 @@ keys_list:
         sub KL_ROWS
         ld b,20
 .c0:    add a,3
-        ld (km_row),a
-        ld a,b
-        ld (km_col),a
+        ld c,b
+        ld b,a
+        ld (km_col),bc          ; km_col, km_row
         ; clear the cell
         ld de,km_blank+20
-        ld a,(km_row)
-        ld b,a
-        ld a,(km_col)
-        ld c,a
         ld a,1
         call scr_text
         pop hl
@@ -106,11 +107,8 @@ keys_list:
         ld a,3
 .n1:    ld (km_colr),a
         ex de,hl                ; DE = action name
-        ld a,(km_row)
-        ld b,a
-        ld a,(km_col)
-        inc a
-        ld c,a
+        ld bc,(km_col)
+        inc c
         ld a,(km_colr)
         call scr_text
         pop hl
@@ -124,9 +122,8 @@ keys_list:
         add hl,de
         ld a,(hl)
         call key_name
-        ld a,(km_row)
-        ld b,a
-        ld a,(km_col)
+        ld bc,(km_col)
+        ld a,c
         add a,15
         ld c,a
         ld a,(km_colr)
@@ -147,15 +144,10 @@ keys_list:
         jr c,.it
         ret
 
-; in-game K page with redefined keys: no highlight
-keys_list_g:
-        ld a,0xFF
-        ld (km_sel),a
-        jp keys_list
 
 km_sel:     db 0
+km_col:     db 0            ; km_col, km_row: read as one word
 km_row:     db 0
-km_col:     db 0
 km_colr:    db 0
 km_blank:   ds 39,' '
             db 0

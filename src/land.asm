@@ -184,7 +184,8 @@ draw_land:
         ld de,9
         add ix,de
         djnz .f
-        ret
+        ld hl,coast_draw        ; the near coast on top (coast.asm, code3)
+        jp yc_hl
 .one:   ld a,(dl_upd)
         or a
         call nz,.calc
@@ -1336,8 +1337,8 @@ rain_draw:
         and 61
         add a,e
         ld e,a
-        ld a,0
-        adc a,a
+        sbc a,a
+        neg                     ; A = carry
         ld d,a                  ; x 0..316
         call rnd
         and 0x7F
