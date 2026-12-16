@@ -69,7 +69,7 @@ peeks tut_les 1
 peeks tut_end 1
 peeks game_mode 1
 peeks tr_seen 1
-pokes tut_step 30
+pokes tut_step 31
 pokes kills+1 1
 wait 50
 wait 400

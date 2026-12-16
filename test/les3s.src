@@ -70,7 +70,7 @@ peeks tut_end 1
 peeks game_mode 1
 peeks tr_seen 1
 pokes peri_up 1
-pokes tut_step 28
+pokes tut_step 29
 pokes zoom 1
 wait 200
 shot p1.ppm

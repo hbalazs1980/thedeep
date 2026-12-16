@@ -70,7 +70,7 @@ peeks tut_end 1
 peeks game_mode 1
 peeks tr_seen 1
 pokes peri_up 1
-pokes tut_step 27
+pokes tut_step 28
 pokes zoom 1
 wait 200
 shot p1.ppm
@@ -81,7 +81,7 @@ peeks ships+34 34
 wait 1500
 wait 1500
 w16 peri_rel 62077
-pokes tut_step 30
+pokes tut_step 31
 pokes ships 2
 wait 30
 pokes ships+1 2

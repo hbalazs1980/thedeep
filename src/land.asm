@@ -138,6 +138,8 @@ aground:
         ld a,h
         ld hl,0
         ld (sub_spd),hl
+        ld a,10                 ; H page: aground hint for 10 game minutes
+        ld (gr_hint),a
         push af                 ; always say so, also when it only touched
         ld de,m_aground         ; (Balázs heard the grinding, saw nothing)
         ld a,2
@@ -149,6 +151,8 @@ aground:
         ld c,0
         jp add_damage_z
 sv_pos:     ds 6
+gr_old:     db 0
+gr_hint:    db 0            ; game minutes the H page still gives the aground hint
 
 ; ---------------------------------------------------------------------
 ; horizon silhouettes: islands and mountains above the sea line

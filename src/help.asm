@@ -255,8 +255,8 @@ help_task:
         ld a,(game_mode)
         cp GM_FREE
         jr z,.np
-        or a                    ; GM_TUT: only the weather below
-        jr z,.wx
+        or a                    ; GM_TUT: the step's task and hint
+        jp z,.tu
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
@@ -291,7 +291,7 @@ help_task:
         call mis_phase
         call ph_str
         call pstr
-        ld de,h_tip
+.tip:   ld de,h_tip
         ld b,11
         ld c,1
         ld a,2
@@ -320,6 +320,45 @@ help_task:
         ld b,23
         ld a,1
         jp scr_ctext
+.tu:    call help_tut
+        ld a,(gr_hint)          ; aground: what to do (rows 11-13)
+        or a
+        jr z,.wx
+        jr .tip
+; training: task and hint of the current step (t_N / u_N, keys filled in);
+; the H page also completes the "H: task and hint" step (tc_flag)
+help_tut:
+        ld a,(tut_step)
+        cp TUT_HLP              ; only that step: other tc_flag steps stay
+        jr nz,.nf
+        ld (tut_flag),a
+.nf:
+        ld hl,tut_end
+        cp (hl)
+        ret nc
+        add a,a
+        push af
+        ld de,h_task
+        ld b,5
+        call .ln
+        pop af
+        inc a
+        ld de,h_tip
+        ld b,8
+.ln:    push bc
+        push af
+        ld c,1
+        ld a,2
+        call scr_text
+        pop af
+        ld hl,tut_fmt           ; code3 (keys.asm) -> tut_buf
+        call yc_hl
+        pop bc
+        inc b
+        ld de,tut_buf
+        ld c,0
+        ld a,1
+        jp scr_text
 h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7, h_o8
 
 help_prog:
@@ -422,7 +461,13 @@ help_time:
 
 ; -> DE = first line, HL = second line of the most useful hint now
 help_hint:
-        ld a,(damage)
+        ld a,(gr_hint)          ; ran aground lately (land.asm)
+        or a
+        jr z,.h0
+        ld de,t_gr1
+        ld hl,t_gr2
+        ret
+.h0:    ld a,(damage)
         cp 60
         jr c,.h1
         ld de,t_dmg1

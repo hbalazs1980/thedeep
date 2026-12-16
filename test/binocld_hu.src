@@ -35,7 +35,7 @@ up 46
 wait 70
 pokes tr_seen 255
 wait 230
-pokes tut_step 21
+pokes tut_step 22
 pokes peri_up 0
 pokes clk_hour 11
 pokes sea_state 0

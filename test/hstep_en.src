@@ -1,0 +1,143 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 100
+wait 80
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+down 1F
+wait 14
+up 1F
+wait 100
+shot s0.ppm
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 150
+shot h0.ppm
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 100
+w16 sub_x 5900
+w16 sub_y 57500
+pokes telegraph 0
+wait 200
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 150
+shot hg.ppm
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 100
+pokes tr_seen 255
+pokes tut_flag 0
+pokes tut_step 8
+wait 150
+shot s8.ppm
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 150
+shot h8.ppm
+pokes tr_seen 255
+down 08
+wait 14
+up 08
+wait 150
+peeks tut_step 1
+shot s9.ppm

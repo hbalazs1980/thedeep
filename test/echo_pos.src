@@ -35,7 +35,7 @@ up 46
 wait 70
 pokes tr_seen 255
 wait 230
-pokes tut_step 21
+pokes tut_step 22
 w16 sub_x 19500
 w16 sub_y 19500
 pokes sub_head+1 96

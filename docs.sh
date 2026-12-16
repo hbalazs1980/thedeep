@@ -13,6 +13,7 @@ if [ -z "$BROWSER" ]; then
 fi
 [ -n "$BROWSER" ] || { echo "Chromium or Google Chrome is needed (or set BROWSER=...)"; exit 1; }
 python3 tools/shipsvg.py >/dev/null
+python3 tools/gunsvg.py >/dev/null
 # promo poster + cassette J-card (HU/EN) into $OUT/promo; also renders docs/img/cover_*.png,
 # the manuals' title pages. Needs Pillow and img2pdf (pip install img2pdf).
 BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"

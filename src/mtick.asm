@@ -20,6 +20,12 @@ mission_tick:
         ld hl,(mis_elapsed)
         inc hl
         ld (mis_elapsed),hl
+        ld hl,gr_hint           ; aground hint fades after 10 game minutes
+        ld a,(hl)
+        or a
+        jr z,.ng
+        dec (hl)
+.ng:
         call phase_tick
         ld a,(game_mode)
         cp GM_FREE

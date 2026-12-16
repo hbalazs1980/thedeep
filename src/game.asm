@@ -287,7 +287,7 @@ game_loop:
         jr z,.nmz
         ld a,(map_zs)
         inc a
-        cp 3
+        cp 4                    ; X1 / X2 / X4 / X8 (X8: Balázs 2026-12-16)
         jr c,.mz
         xor a
 .mz:    ld (map_zs),a

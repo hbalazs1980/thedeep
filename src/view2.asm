@@ -1398,7 +1398,7 @@ map_redraw:
         ret c
         ld hl,port_map
         jp yc_hl
-.sc:    db "842"
+.sc:    db "8421"
 
 ; needle of the compass: A = heading, C = colour
 

@@ -100,7 +100,7 @@ wait 30
 pokes tr_seen 255
 wait 30
 wait 230
-pokes tut_step 22
+pokes tut_step 23
 wait 100
 shot e0a.ppm
 wait 100

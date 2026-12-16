@@ -539,11 +539,35 @@ sub_tick:
         ld (sv_pos+2),hl
         ld hl,(sub_obj+6)
         ld (sv_pos+4),hl
+        push af
+        call land_obj           ; already on land before the move? (Balázs got stuck:
+        ld (gr_old),a           ; every move was undone, so she never came off)
+        pop af
         pop hl
         call move_obj
         call land_obj
         or a
-        call nz,aground
+        jr z,.dry
+        ld a,(gr_old)
+        or a
+        jr nz,.free
+        call aground            ; ran onto land from the sea: back, stop
+        jr .dry
+.free:  ld a,10                 ; H page: aground hint
+        ld (gr_hint),a
+        ld hl,(sub_spd)         ; stuck on land: she may work off at up to 2 kn
+        ld a,h
+        bit 7,a
+        jr z,.fp
+        cp 0xFE
+        jr nc,.dry
+        ld hl,0xFE00
+        jr .fs
+.fp:    cp 2
+        jr c,.dry
+        ld hl,0x0200
+.fs:    ld (sub_spd),hl
+.dry:
         ; clamp to the patrol area; at its edge the boat turns back
         xor a
         ld (edge_f),a

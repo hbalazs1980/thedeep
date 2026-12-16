@@ -5,14 +5,15 @@
 ;  in the texts is a game key (action 'A'+n), written with the player's own
 ;  key (keys.asm tut_fmt).
 ; =====================================================================
-TUT_N   equ 52
-TUT_HOME equ 31                 ; return to harbour (navigator's distance)
-TUT_GUN equ 33                  ; weapons lesson: gun target, then the aircraft
-TUT_AIR equ 35
-TUT_JU88 equ 39                 ; aircraft lesson: a fast Ju 88 after the CANT
-TUT_FLT equ 42                  ; fleet lesson: the target ship after the status report
-TUT_SHIP equ 28                 ; the target ship turns up at this step (periscope up)
-TUT_EXT equ 14                  ; the outside-view step (sim.asm sets tut_flag)
+TUT_N   equ 53
+TUT_HOME equ 32                 ; return to harbour (navigator's distance)
+TUT_GUN equ 34                  ; weapons lesson: gun target, then the aircraft
+TUT_AIR equ 36
+TUT_JU88 equ 40                 ; aircraft lesson: a fast Ju 88 after the CANT
+TUT_FLT equ 43                  ; fleet lesson: the target ship after the status report
+TUT_SHIP equ 29                 ; the target ship turns up at this step (periscope up)
+TUT_EXT equ 15                  ; the outside-view step (sim.asm sets tut_flag)
+TUT_HLP equ 8                   ; lesson 1: H task and hint page (help.asm sets tut_flag)
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
 tut_tick:
         call tut_cond
@@ -243,7 +244,7 @@ tut_cond:
         ld d,(hl)
         ex de,hl
         jp (hl)
-tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0                                 ; lesson 0
+tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0, tc_flag                                ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag, tc_radar, tc_radcl, tc_radoff ; 1
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
             dw tc_periu, tc_zoomx, tc_ship, tc_kill                                ; 3
@@ -501,7 +502,7 @@ tut_pl: ld (tut_air),a
 ; tr_seen per lesson (bit set = tour not shown): 1 panel, 2 bridge, binoculars,
 ; chart, outside view, 3 hydrophone, 4 periscope, 5 none
 les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
-les_tab:    db 0,8, 8,18, 18,27, 27,31, 31,32, 32,36, 36,41, 41,45, 45,48, 48,52
+les_tab:    db 0,9, 9,19, 19,28, 28,32, 32,33, 33,37, 37,42, 42,46, 46,49, 49,53
             ASSERT ($-les_tab) == 2*10
 
 ; KIKÉPZÉS menu: the ten lessons (ESC: back to the main menu, said in the hint row)
