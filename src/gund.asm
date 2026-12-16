@@ -10,14 +10,12 @@ gun_draw:
         ret nz
         ld a,(gs_on)            ; the gun sight (X4): reticle and range, and
         or a                    ; the gun, closer to the middle
-        jr z,.ng
-        ld hl,gs_draw
-        call yc_hl
-        jr .gz
-.ng:    ld a,(zoom)
+        ld hl,gs_draw           ; (it draws the big gun itself)
+        jp nz,yc_hl
+        ld a,(zoom)
         or a
         ret nz
-.gz:        ld hl,(gd_mt)
+        ld hl,(gd_mt)
         ld a,h
         or l
         jr z,.f0
@@ -39,10 +37,7 @@ gun_draw:
         sbc a,a
         sub h
         ld h,a
-        ld a,(gs_on)            ; /32, in the sight /128
-        add a,a
-        add a,5
-        ld b,a
+        ld b,5
 .s:     sra h
         rr l
         djnz .s
@@ -173,7 +168,6 @@ gd_lew: db 100,10,17, 101,8,15, 102,6,13, 103,-5,7, 104,-6,11
         db 109,0,2, 110,0,2, 111,0,2, 112,0,2, 113,0,2, 114,0,2
         db 115,0,2, 116,0,2, 117,-1,3, 118,-1,3, 119,-2,4, 0
 gd_gx:  dw 0
-gd_fl:  db 0                    ; muzzle flash frames left
 gd_sk:  db 0                    ; barrel lean (-6..6)
 gd_old: ds 6
 

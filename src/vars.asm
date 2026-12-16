@@ -306,4 +306,5 @@ gs_on:      db 0            ; gun sight view on (gun.asm gs_keys)
 gs_res:     db 0            ; last round: 0 range right, 1 short, 2 over
 gs_sb:      db HORIZON+2    ; foot row of the splash column (shell.asm)
 gs_rng:     dw 2000         ; range set on the gun sight (m)
+gd_fl:      db 0            ; muzzle flash frames left (gund.asm, gun.asm gs_draw)
 gs_lk:      db 0            ; after leaving the sight: SPACE fires no torpedo

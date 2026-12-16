@@ -210,45 +210,75 @@ gs_keys:
 
 ; reticle and the set range (code2 gun_draw, page 3 = the drawing buffer)
 gs_draw:
-        ld b,HORIZON-6          ; horizontal hair across the centre line
-        ld de,128
-        ld hl,192
-        ld a,3
-        call hline
-        ld hl,gs_fr             ; a thick frame: this is the gun sight, not
-        ld b,4                  ; the bridge (Balázs)
-.fr:    push bc
-        ld b,(hl)
-        inc hl
-        ld c,(hl)
-        inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
+        ; the gun from behind, as the layer sees it (Balázs): the barrel
+        ; tapers from the breech up to the muzzle; it rises with the range
+        ld hl,(gs_rng)
+        ld a,HORIZON+22
+        sub h                   ; muzzle row: range / 256 higher
+        ld (gs_mz),a
+        ld b,a
+.bl:    push bc
+        ld a,b
+        ld hl,gs_mz
+        sub (hl)
+        rrca                    ; half width 2 + (row - muzzle) / 4
+        rrca
+        and 63
+        add a,2
+        ld e,a
+        ld d,0
+        ld hl,160
+        or a
+        sbc hl,de
         push hl
-        ld a,(hl)
-        inc hl
-        ld h,(hl)
-        ld l,a
-        ld a,GS_FRC
-        call fill_box
-        pop hl
-        inc hl
-        inc hl
+        ld hl,160
+        add hl,de
+        pop de                  ; DE = 160 - w, HL = 160 + w
+        ld a,1
+        call hline
         pop bc
-        djnz .fr
+        inc b
+        ld a,b
+        cp 100
+        jr c,.bl
+        ld bc,100*256+28        ; breech
+        ld de,140
+        ld hl,180
+        ld a,1
+        call fill_box
+        ld bc,114*256+14        ; cradle and pedestal
+        ld de,116
+        ld hl,204
+        ld a,1
+        call fill_box
+        ld bc,100*256+5         ; the layer's telescope sight on the breech
+        ld de,114
+        ld hl,140
+        ld a,2
+        call fill_box
+        ld hl,gd_fl             ; muzzle flash (fire_gun)
+        ld a,(hl)
+        or a
+        jr z,.nf
+        dec (hl)
+        ld a,(gs_mz)
+        sub 6
+        ld b,a
+        ld c,6
+        ld de,152
+        ld hl,168
+        ld a,3
+        call fill_box
+.nf:
         ld a,3
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
-        ld b,12
-        ld c,4
+        ld bc,12*256+4
         call at_rowcol
         ld de,y_gsight
         call pstr
-        ld b,12
-        ld c,24
+        ld bc,12*256+24
         call at_rowcol
         ld hl,(gs_rng)
         ld b,4
@@ -262,8 +292,7 @@ gs_draw:
         jr z,.sk
         ld ix,(aim_ix)
         ld (gs_last),ix
-        ld b,24
-        ld c,4
+        ld bc,24*256+4
         call at_rowcol
         ld de,y_gdist
         call pstr
@@ -288,16 +317,10 @@ gs_draw:
         ld a,(ix+SH_STATE)
         cp ST_SINK
         ret nz
-        ld b,24
-        ld c,4
+        ld bc,24*256+4
         call at_rowcol
         ld de,y_gsink
         jp pstr
 gs_last: dw 0                   ; the ship last ranged in the sight
-GS_FRC  equ 3
-; frame of the gun sight: y, height, x0, x1 (fill_box)
-gs_fr:  db 0,4 : dw 0,320
-        db VIEW_H-4,4 : dw 0,320
-        db 4,VIEW_H-8 : dw 0,8
-        db 4,VIEW_H-8 : dw 312,320
+gs_mz:  db 0                    ; muzzle row of the big gun
 
