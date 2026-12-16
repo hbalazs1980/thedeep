@@ -57,6 +57,12 @@ ally_lines:     push hl
 bf_ov:  push af
         ld a,D_BRFC
         jr ov_go
+; save slot chooser (src/slots.asm, DAT slotc): A = 0 save / 1 load
+slot_pick:      push hl
+                ld hl,sl_entry
+        push af
+        ld a,D_SLOTC
+        jr ov_go
 ; career finale page (src/finp.asm, DAT finc)
 fin_page:       push hl
                 ld hl,fi_entry

@@ -1,5 +1,5 @@
 ; =====================================================================
-;  save slots (code3): THEDEEP1.SAV .. THEDEEP5.SAV.  slot_pick shows the
+;  save slots: DAT overlay over tx_block (slotc), stub slot_pick in logst.asm: THEDEEP1.SAV .. THEDEEP5.SAV.  slot_pick shows the
 ;  slots with mode, mission, day and time (read from the head of each
 ;  file) and returns the chosen digit; game.asm (F1/F2 via yc_slot_pick)
 ;  and menu.asm (LOAD) put it into the file name (SAVE_SLOT) and save/load.
@@ -9,7 +9,16 @@ SLOT_HDR equ clk_day+1-save_magic
 
 ; A = 0 save, 1 load -> A = '1'..'5', or 0 (ESC).  The page stays open:
 ; the caller closes it (scr_close).
-slot_pick:
+sl_entry:                       ; overlay entry: texts in the language
+        push af
+        ld a,(lang)
+        or a
+        jr z,.hu
+        ld hl,sl_en
+        ld de,sl_txt
+        ld bc,SL_TLEN
+        ldir
+.hu:    pop af
         ld (sl_mode),a
         xor a
         call scr_open
@@ -262,3 +271,5 @@ sl_lbl:     db ' ','1',0
 sl_info:    ds 5*NSLOT          ; mode, mission, day, hour, minute
 sl_hdr      equ dat_buf         ; page 0/1: EXOS maps its own segment into page 2
             ASSERT SLOT_HDR <= DAT_BUFSZ
+
+        INCLUDE "gen/slotstr.inc"

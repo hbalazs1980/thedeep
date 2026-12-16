@@ -622,7 +622,6 @@ code3:
         INCLUDE "mission.asm"
         INCLUDE "logst.asm"
         INCLUDE "keys.asm"
-        INCLUDE "slots.asm"
         INCLUDE "helpk.asm"
         INCLUDE "train.asm"
         INCLUDE "radio.asm"
@@ -630,6 +629,7 @@ code3:
         INCLUDE "aim.asm"
         INCLUDE "fire.asm"
         INCLUDE "coast.asm"
+        INCLUDE "gun.asm"
         INCLUDE "lbl.asm"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
@@ -697,6 +697,13 @@ brfc:
 brfc_end:
         SAVEBIN "../build/dat/brfc.bin",brfc,brfc_end-brfc
         ASSERT brfc_end-brfc <= TX_LEN
+
+        ORG tx_block
+slotc:
+        INCLUDE "slots.asm"
+slotc_end:
+        SAVEBIN "../build/dat/slotc.bin",slotc,slotc_end-slotc
+        ASSERT slotc_end-slotc <= TX_LEN
 
         ORG tx_block
 finc:

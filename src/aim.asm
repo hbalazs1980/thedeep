@@ -11,6 +11,7 @@
 AIM_Y       equ HORIZON-15      ; top row of the triangle
 
 aim_draw:
+        call gun_draw           ; gun.asm: deck gun / Lewis gun from the bridge
         ld a,(aid_aim)
         or a
         ret z

@@ -576,7 +576,7 @@ STRINGS = [
  ('t_32', '@L: TORPEDÓ MÉLYSÉG: SEKÉLY / MÉLY', '@L: TORPEDO DEPTH: SHALLOW / DEEP'),
  ('u_32', 'MÉLY: A GERINC ALATT ROBBAN, KETTÉTÖRI', 'DEEP: BLOWS UNDER THE KEEL, BREAKS HER'),
  ('t_33', 'HAJÓ JÖN! @P @Q: FORDULJ FELÉ, @M: LŐJ', 'A SHIP! @P @Q: FACE IT, @M: FIRE THE GUN'),
- ('u_33', 'A FEDÉLZETI LÖVEG CSAK FELSZÍNEN LŐ.', 'THE DECK GUN FIRES ONLY ON THE SURFACE.'),
+ ('u_33', 'LÖVEG: A HÍD ELŐTT, CSAK A FELSZÍNEN LŐ.', 'DECK GUN AHEAD OF BRIDGE; SURFACE ONLY.'),
  ('t_34', '@M: LŐJ, AMÍG EL NEM SÜLLYED!', '@M: KEEP FIRING TILL SHE SINKS!'),
  ('u_34', 'KB. 8 TALÁLAT KELL; KÖZELRŐL JOBB.', 'IT TAKES ABOUT 8 HITS; CLOSER IS BETTER.'),
  ('t_35', 'REPÜLŐ! @N: GÉPPUSKA, HA 1,5 KM-EN BELÜL', 'AIRCRAFT! @N: MACHINE GUN WITHIN 1.5 KM'),
@@ -675,6 +675,9 @@ _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
 YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
+_SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
+SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
+YS = [x for x in YS if x[0] not in _SLY]
 STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
 order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + sorted(ECH, key=lambda x: int(x[0][2:])) + YS
 _tx_hu, _tx_en, _offs = [], [], {}
@@ -700,6 +703,15 @@ _tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ 
 _tl += ['        dw tx_block+%d' % _offs[x[0]] for x in order if not x[0].startswith('y_')]
 _tl += ['%s equ tx_block+%d' % (x[0], _offs[x[0]]) for x in YS]
 w('tut.inc', _tl)
+_sh, _se, _sl = [], [], []
+for lab, hu, en in SLS:
+    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    _sl.append('%s equ sl_txt+%d' % (lab, len(_sh)))
+    _sh += e_hu + [0] * (n - len(e_hu))
+    _se += e_en + [0] * (n - len(e_en))
+w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
+  ['sl_txt:'] + dbrow(_sh) + ['sl_en:'] + dbrow(_se))
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)
 blk_hu, blk_en, labs = [], [], []
