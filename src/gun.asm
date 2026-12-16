@@ -56,6 +56,10 @@ gun_tick:
         out (0xB3),a
         ld a,b
         ld (ext_lew+0x4000),a
+        ld hl,air_st+0x4000     ; the plane for plane.asm (code3)
+        ld de,pa_st
+        ld bc,6
+        ldir
         ld a,(cur_p3)
         out (0xB3),a
         ei

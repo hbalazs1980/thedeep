@@ -290,115 +290,65 @@ air_tick:
         ld (air_seen),a
         ret
 
-; draw the plane in the periscope / bridge picture
+; draw the plane in the periscope / bridge picture: code3 plane.asm
 draw_plane:
-        ld a,(air_st)
+        ld hl,dp3
+        jp yc_hl
+
+; TAB chart: the patrol plane once spotted, with the chart aids on (his
+; wish): a red cross at its position, wrapped coordinates are skipped
+map_air:
+        ld a,(aid_map)
         or a
         ret z
-        ld hl,(air_dist)
-        ld de,(cur_vis)
+        ld a,(air_seen)
         or a
-        sbc hl,de
-        ret nc
-        ; relative bearing (16 bit)
+        ret z
+        ld a,(air_st)
+        dec a
+        cp 3
+        ret nc                  ; flying: 1..3
         ld a,(air_brg)
-        ld h,a
-        ld l,0
-        ld de,(view_brg)
-        or a
-        sbc hl,de
-        ; x = 160 + rel/42 (x1) or rel/10 (x4)
+        call sin_a
+        ld hl,(air_dist)
+        call mulsin             ; dx
+        ld de,(sub_x)
+        call .wrap
+        ret m
         push hl
-        call abs_hl
-        ld de,42
-        ld a,(zoom)
-        or a
-        jr z,.z
-        ld de,10
-.z:     call div16
-        ld de,170
-        push hl
-        or a
-        sbc hl,de
+        ld a,(air_brg)
+        call cos_a
+        neg
+        ld hl,(air_dist)
+        call mulsin             ; dy
+        ld de,(sub_y)
+        call .wrap
+        ex de,hl
         pop hl
-        pop de
-        ret nc                  ; outside the picture
-        bit 7,d
-        jr z,.r
-        call neg_hl
-.r:     ld de,160
+        ret m
+        call map_xy
+        ret c
+        ld (mk_x),de
+        ld a,b
+        ld (mk_y),a
+        sub 2
+        jr nc,.y
+        xor a
+.y:     ld c,5
+        call ml_mark
+        ld bc,0x0200            ; wings 5 x 1
+        ld a,3
+        call mk_box
+        ld bc,0x0001            ; fuselage 1 x 3
+        ld a,3
+        jp mk_box
+.wrap:  ld a,h                  ; HL = DE + signed HL; S: off the 64 km area
         add hl,de
-        ld (pl_x),hl
-        ; height above the horizon: grows as it comes closer
-        ld hl,(air_dist)
-        ld de,250
-        call div16
-        ld a,l
-        cp 40
-        jr c,.y
-        ld a,40
-.y:     ld b,a
-        ld a,(air_alt)
-        cp 60
-        jr nc,.al
-        ; falling: below the normal height
-        ld c,a
-        ld a,60
-        sub c
-        srl a
-        add a,b
+        rra                     ; bit 7 = carry, bit 6 = sign of the offset
         ld b,a
-.al:    ld a,HORIZON-4
-        sub 40
-        add a,b
-        ld b,a
-        ; a dark silhouette as wide as the plane looks from here (26.6 m
-        ; span: 8664/d pixels at X1, x4 zoomed), at least 5 pixels
-        push bc
-        ld hl,(air_dist)
-        ld b,3
-.d8:    srl h
-        rr l
-        djnz .d8
-        inc hl
-        ex de,hl                ; DE = d/8 + 1
-        ld hl,541               ; half span = 4332/d (0 far off: a dot)
-        ld a,(zoom)
-        or a
-        jr z,.zs
-        ld hl,2166
-.zs:    call div16
-        ld a,h
-        or a
-        ld a,l
-        jr z,.s3                ; up to 255: very close it fills the view
-        ld a,255
-.s3:    pop bc
-        call .hw                ; wings
-        inc b
-        srl a
-        call .hw                ; fuselage, engines, floats
-        dec b
-        dec b
-        srl a                   ; tail fin
-.hw:    push af                 ; row B, x = pl_x +- A, colour 1
-        push bc
-        ld e,a
-        ld d,0
-        ld hl,(pl_x)
-        push hl
-        or a
-        sbc hl,de
-        ex (sp),hl
-        add hl,de
-        inc hl
-        pop de
-        ld a,1
-        call hline
-        pop bc
-        pop af
+        rlca
+        xor b                   ; bit 7 set: they differ = wrapped
         ret
-pl_x:   dw 0
 
 ; ---------------------------------------------------------------------
 ; enemy gunfire at a surfaced boat (IX = ship, called each tick)

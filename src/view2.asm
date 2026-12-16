@@ -1235,6 +1235,7 @@ map_redraw:
         pop bc
         dec b
         jp nz,.sl
+        call map_air            ; weapons.asm: the plane, once spotted
         call map_spot
         ; own boat: yellow with a heading line
         ld hl,(sub_x)

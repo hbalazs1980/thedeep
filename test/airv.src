@@ -73,8 +73,9 @@ pokes tr_seen 255
 wait 30
 wait 230
 shot s0.ppm
+peeks air_st 6
 wait 800
-w16 peri_rel 64512
+w16 peri_rel 4352
 wait 400
 shot a1.ppm
 peeks air_st 6
@@ -90,3 +91,26 @@ peeks air_st 6
 wait 150
 shot a4.ppm
 peeks air_st 6
+down 17
+wait 14
+up 17
+wait 100
+shot m1.ppm
+wait 200
+shot m2.ppm
+down 00
+wait 14
+up 00
+wait 30
+down 00
+wait 14
+up 00
+wait 100
+shot m3.ppm
+down 4A
+wait 14
+up 4A
+wait 100
+shot m4.ppm
+wait 150
+shot m5.ppm

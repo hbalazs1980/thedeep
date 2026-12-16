@@ -629,6 +629,7 @@ code3:
         INCLUDE "fire.asm"
         INCLUDE "coast.asm"
         INCLUDE "gun.asm"
+        INCLUDE "plane.asm"
         INCLUDE "lbl.asm"
         INCLUDE "gen/ships.inc"         ; ship sprites: render_ship maps seg_y around the blit
 code3_end:
