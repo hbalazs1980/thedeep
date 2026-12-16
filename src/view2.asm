@@ -486,24 +486,32 @@ render_ext:
         add a,b
         ld b,a
         inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
+        ld e,(hl)               ; x0, x1: signed bytes from the centre
         inc hl
         ld c,(hl)
         inc hl
-        ld a,(hl)
+        ld a,(hl)               ; colour
         inc hl
         push hl
-        ld h,a
-        ld l,c
-        ex (sp),hl
-        ld a,(hl)
-        inc hl
-        ex (sp),hl
+        push af
+        ld a,e
+        call .sx
+        ex de,hl                ; DE = x0
+        ld a,c
+        call .sx                ; HL = x1
+        pop af
         call hline
         pop hl
         jr .hl
+.sx:    ld l,a                  ; HL = 160 + signed A
+        add a,a
+        sbc a,a
+        ld h,a
+        push bc
+        ld bc,160
+        add hl,bc
+        pop bc
+        ret
 .hd:    ; periscope raised
         ld a,(peri_up)
         or a
@@ -711,11 +719,9 @@ rad_prof:
         ldir
         ret
 
-; hull profile: dy, x0 (word), x1 (word), colour   (x relative to 0, centre 160)
+; hull profile: dy, x0, x1 (signed bytes, centre 160), colour
         MACRO HROW dy, x0, x1, c
-            db dy
-            dw 160+x0, 160+x1
-            db c
+            db dy, x0, x1, c
         ENDM
 ext_hull:
         HROW -16, -10, 12, 1        ; bridge / conning tower
@@ -726,8 +732,10 @@ ext_hull:
         HROW -11, -13, 17, 1
         HROW -10, -14, 18, 1
         HROW -9, -16, 20, 1
-        HROW -10, 30, 46, 1         ; 12-pounder gun barrel
-        HROW -9, 30, 34, 1
+        HROW -12, 30, 35, 1         ; 12-pounder: sights, breech + barrel
+        HROW -11, 29, 46, 1
+        HROW -10, 29, 37, 1
+        HROW -9, 31, 35, 1          ; pedestal
         HROW -8, -66, 70, 2         ; casing
         HROW -7, -70, 74, 2
         HROW -6, -72, 78, 1
@@ -749,6 +757,12 @@ ext_hull:
         HROW 1, -82, -78, 1
         HROW 2, -82, -78, 1
         HROW -3, 70, 78, 2          ; bow planes
+; Lewis gun on the bridge, only while it is shipped for action: code3
+; gun_tick writes 0x80 here (stowed: the table ends) or -20 (first row)
+ext_lew: db 0x80, 7, 12, 1          ; pan magazine
+        HROW -19, 5, 16, 1          ; gun, muzzle forward
+        HROW -18, 10, 12, 1         ; pillar
+        HROW -17, 10, 12, 1
         db 0x80
 
 EXT_Y0      equ 52              ; boat row when surfaced (= surface row)

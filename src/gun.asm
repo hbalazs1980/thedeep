@@ -11,6 +11,57 @@
 GN_Y    equ 100                 ; top row of the drawings (to 119)
 GN_LX   equ 112                 ; Lewis: ~20 degrees right of the bow
 
+; every game loop (from radar.asm rad_keys, any view): the Lewis timer,
+; and the outside view's Lewis rows on or off (code2 ext_lew via page 3)
+gun_tick:
+        push af
+        ld a,(sub_depth+1)      ; dived: the gun went below with the crew
+        cp 6
+        jr c,.sf
+        ld hl,0
+        ld (gd_mt),hl
+.sf:
+        ; a burst on the voice of FX_MG -> Lewis on for 750 frames
+        ld hl,(voices+2*V_SIZE+V_PTR)
+        ld de,sc_mg
+        or a
+        sbc hl,de
+        jr c,.tn
+        ld de,sc_plane-1-sc_mg
+        sbc hl,de
+        jr nc,.tn
+        ld hl,750
+        ld (gd_mt),hl
+.tn:    ld a,(frame_cnt)
+        ld hl,gd_lf
+        ld c,(hl)
+        ld (hl),a
+        sub c
+        ld e,a
+        ld d,0
+        ld hl,(gd_mt)
+        or a
+        sbc hl,de
+        jr nc,.tt
+        ld hl,0
+.tt:     ld (gd_mt),hl
+        ld a,h
+        or l
+        ld a,0x80
+        jr z,.w
+        ld a,-20
+.w:     ld b,a
+        di
+        ld a,(seg_x)
+        out (0xB3),a
+        ld a,b
+        ld (ext_lew+0x4000),a
+        ld a,(cur_p3)
+        out (0xB3),a
+        ei
+        pop af
+        ret
+
 gun_draw:
         ld a,(title_mode)
         or a
@@ -21,30 +72,7 @@ gun_draw:
         ld a,(zoom)
         or a
         ret nz
-        ; a burst on the voice of FX_MG -> Lewis on for 750 frames
-        ld hl,(voices+2*V_SIZE+V_PTR)
-        ld de,sc_mg
-        or a
-        sbc hl,de
-        jr c,.nm
-        ld de,sc_plane-1-sc_mg
-        sbc hl,de
-        jr nc,.nm
-        ld hl,750
-        ld (gd_mt),hl
-.nm:    ld a,(frame_cnt)
-        ld hl,gd_lf
-        ld c,(hl)
-        ld (hl),a
-        sub c
-        ld e,a
-        ld d,0
         ld hl,(gd_mt)
-        or a
-        sbc hl,de
-        jr nc,.t
-        ld hl,0
-.t:     ld (gd_mt),hl
         ld a,h
         or l
         jr z,.f0

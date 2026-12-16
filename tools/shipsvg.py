@@ -117,7 +117,11 @@ def uclass():
     s.items.append(('poly', [(31, 5.4), (31.2, 7.0), (33.4, 7.0), (33.6, 5.2)], SUP))
     s.mast(32, 9.5, base=5.4, rake=0.1)          # periscopes
     s.mast(30.5, 8.0, base=5.4, rake=0.1)
-    s.gun(38.5, 0.9, facing=1, barrel=3.4)        # 12-pounder forward of the tower
+    s.gun(38.5, 1.15, facing=1, barrel=3.6)       # 12-pounder forward of the tower
+    # Lewis gun on its bridge pillar (only shipped for action): dashed
+    s.items.append(('line', [(33.9, 5.3), (33.9, 6.4)], DARK, 0.18))
+    s.items.append(('line', [(33.0, 6.4), (35.6, 6.9)], DARK, 0.22))
+    s.items.append(('poly', [(32.9, 6.55), (32.9, 6.95), (33.9, 6.95), (33.9, 6.55)], DARK))
     s.items.append(('line', [(4, 1.6), (27, 6.5)], DARK, 0.15))   # jumping wire
     s.items.append(('line', [(36, 6.5), (L - 1, 1.6)], DARK, 0.15))
     s.svg('uclass', 90)

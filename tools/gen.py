@@ -887,7 +887,8 @@ def ship_img(kind):
         d.polygon([(0, 27), (5, 25), (121, 25), (126, 26), (125, 31), (6, 31)], fill=1)
         d.polygon([(37, 25), (40, 19), (69, 19), (71, 22), (75, 22), (76, 25)], fill=1)
         d.line([(43, 9), (43, 19)], fill=1)                      # periscope standard
-        d.rectangle([30, 23, 35, 24], fill=2); d.line([(24, 23), (30, 23)], fill=2)   # 12-pdr gun
+        d.rectangle([29, 21, 35, 24], fill=1)                    # 12-pdr: breech, mount
+        d.rectangle([21, 21, 29, 22], fill=1)                    # barrel towards the bow
     elif kind == 'cruiser':    # Arethusa class light cruiser
         d.polygon([(0, 16), (12, 31), (122, 31), (127, 22), (127, 18), (70, 19), (20, 17)], fill=1)
         d.rectangle([24, 4, 44, 18], fill=2)
