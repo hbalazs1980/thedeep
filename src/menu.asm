@@ -317,7 +317,7 @@ main_menu:
         jr .again
 .lang:  call lang_toggle
         ld a,5
-        jp .again
+        jr .again
 .log:   call log_view
         call scr_close
         jp xj_title_screen

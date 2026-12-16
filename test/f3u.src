@@ -1,0 +1,29 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1
+down 22
+wait 14
+up 22
+wait 100
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1
+down 22
+wait 14
+up 22
+wait 100
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1

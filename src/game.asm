@@ -297,14 +297,8 @@ game_loop:
         jr z,.nmesc
         call map_close
         jr .nir0
-.nmesc: KEYHIT K_F3
-        jr z,.nf3
-        ld hl,mus_game          ; F3: mission music on/off (menus keep theirs)
-        ld a,(hl)
-        xor 1
-        ld (hl),a
-        call music_game
-.nf3:   ld a,(in_reset)
+.nmesc:                         ; F3 (music on/off): kbd_edges, everywhere
+        ld a,(in_reset)
         or a
         jr z,.nir
         xor a

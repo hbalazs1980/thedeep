@@ -136,7 +136,7 @@ xmsg:   push af
         jr nz,.l
         pop af
         ld de,tut_buf
-        jp zmsg
+        jr zmsg
 .n3:    push de
         push bc
         ex de,hl

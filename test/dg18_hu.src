@@ -75,24 +75,4 @@ wait 30
 pokes tr_seen 255
 wait 30
 wait 200
-shot t0.ppm
-down 46
-wait 14
-up 46
-wait 300
-pokes tr_seen 255
-wait 30
-pokes tr_seen 255
-wait 30
-pokes tr_seen 255
-wait 30
-pokes tr_seen 255
-wait 30
-pokes tr_seen 255
-wait 30
-pokes tr_seen 255
-wait 30
-wait 200
-shot t1.ppm
-wait 400
-shot t2.ppm
+shot l7.ppm

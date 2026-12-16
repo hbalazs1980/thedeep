@@ -436,6 +436,7 @@ K_DOWN  equ 0x39
 K_RIGHT equ 0x3A
 K_UP    equ 0x3B
 K_LEFT  equ 0x3D
+RUD_HOLD equ 6                  ; frames: tap = 1 degree, longer = hard rudder
 K_ENTER equ 0x3E
 K_M     equ 0x40
 K_L     equ 0x34
@@ -472,7 +473,27 @@ kbd_edges:
         xor a
         ld (klatch_age),a
         ei
+        ; F3 anywhere (Balázs 2026-12-16): music on/off.  In the mission (game
+        ; tune, also on its pages) = JÁTÉKZENE (mus_game, and ZENE back on if
+        ; it was off); elsewhere (menus, briefing, end pages) = ZENE (music_on)
+        ld a,(kpress+4)         ; K_F3 = 0x22
+        and 4
+        ret z
+        ld hl,music_on
+        ld a,(mus_tune)
+        cp low tune_game
+        jr z,.gm
+        ld a,(hl)
+        xor 1
+        ld (hl),a
         ret
+.gm:    ld a,(mus_act)          ; audible now (playing and ZENE on)?
+        and (hl)
+        xor 1                   ; new state
+        ld (mus_game),a
+        jr z,.g0
+        ld (hl),a               ; turning on: ZENE on too
+.g0:    jp music_game
 
 ; interrupt: latch new presses (1 = up before AND down now); old ones expire
 kbd_latch:

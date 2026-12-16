@@ -191,7 +191,7 @@ ship_fire:
         ld b,0                  ; r = 0 ..
 .sm:    ld a,(sf_y)
         sub b
-        jp c,.nx                ; above the top row
+        jr c,.nx                ; above the top row
         push bc
         ld (sf_row),a
         ; top quarter: every other row only (the plume thins out)

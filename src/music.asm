@@ -13,11 +13,12 @@ MC_SIZE equ 9
 
 music_title:    ld hl,tune_title
                 jr music_play
-music_game:     ld a,(mus_game)        ; SETTINGS / F3: music during the mission
+music_game:     ld hl,tune_game        ; SETTINGS / F3: music during the mission
+                call music_play        ; (also when off: mus_tune = game context)
+                ld a,(mus_game)
                 or a
-                jr z,music_stop
-                ld hl,tune_game
-                jr music_play
+                ret nz
+                jr music_stop
 music_victory:  ld hl,tune_victory
                 jr music_play
 music_funeral:  ld hl,tune_funeral
@@ -29,6 +30,8 @@ music_finale:   ld hl,tune_finale
 music_sad:      ld hl,tune_sad
 ; HL = tune: db vol1, vol2 : dw melody, bass
 music_play:
+        ld a,l
+        ld (mus_tune),a         ; F3 (kbd_edges) checks for tune_game
         di
         ld a,(hl)
         ld (mus_ch+MC_BASE),a
@@ -145,6 +148,9 @@ music_tick:
         ret
 
 mus_act:    db 0
+mus_tune:   db 0                ; low byte of the last tune started
+        ASSERT low tune_game != low tune_title && low tune_game != low tune_brief && low tune_game != low tune_victory
+        ASSERT low tune_game != low tune_funeral && low tune_game != low tune_finale && low tune_game != low tune_sad
 mus_ch:     ds MC_SIZE*2
 
         INCLUDE "gen/music.inc"

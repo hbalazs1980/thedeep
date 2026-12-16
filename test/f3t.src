@@ -1,0 +1,68 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+wait 400
+shot a0.ppm
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1
+down 22
+wait 14
+up 22
+wait 200
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1
+down 22
+wait 14
+up 22
+wait 200
+peeks mus_act 1
+peeks mus_game 1
+peeks music_on 1

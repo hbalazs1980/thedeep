@@ -97,6 +97,7 @@ sub_vz:     dw 0            ; m/s 8.8 signed
 ballast:    db 0            ; 0..255, 128 neutral
 planes:     db 0            ; signed -2..2 (+ = dive)
 rudder:     db 0            ; signed -2..2 (+ = starboard)
+rud_hold:   db -1           ; frames an arrow is held (fine helm, sim.asm)
 telegraph:  db 0            ; 0..4
 engine:     db 0            ; 0 electric, 1 diesel
 compressor: db 0

@@ -45,27 +45,46 @@ input_reset:
 handle_input:
         ; --- held keys ---
         ; rudder
+        ; fine helm (Balázs 2026-12-16): a tap = 1 degree course change,
+        ; held for RUD_HOLD frames = hard rudder (turn rate by speed)
         xor a
         ld (rudder),a
-        KEYTEST K_LEFT
-        jr z,.nl
-        ld a,-2
-        ld (rudder),a
-.nl:    KEYTEST K_RIGHT
-        jr z,.nr
-        ld a,2
-        ld (rudder),a
-.nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
-        xor a
         ld (planes),a
         ld (bl_flood),a
         ld (bl_blow),a
         ld a,(map_on)           ; full chart: arrows scroll the chart
         or a
-        jr z,.nmap
-        xor a
+        jr nz,.nr
+        ld hl,rud_hold
+        ld c,-1
+        KEYTEST K_LEFT
+        jr nz,.rk
+        ld c,1
+        KEYTEST K_RIGHT
+        jr nz,.rk
+        ld (hl),-1              ; no arrow: next press is a new tap
+        jr .nr
+.rk:    inc (hl)
+        jr z,.st                ; -1 -> 0: first frame of a press
+        ld a,(hl)
+        cp RUD_HOLD
+        jr c,.nr
+        dec (hl)                ; stay at the limit
+        ld a,c
+        add a,a
         ld (rudder),a
-        jr .nd
+        jr .nr
+.st:    ld hl,(sub_head)        ; tap: 1 degree (182 units)
+        ld de,182
+        dec c
+        jr z,.rs
+        ld de,-182
+.rs:    add hl,de
+        ld (sub_head),hl
+.nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
+        ld a,(map_on)
+        or a
+        jr nz,.nd
 .nmap:
         KEYTEST K_SPACE
         jr z,.pl

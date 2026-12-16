@@ -313,8 +313,8 @@ tc_rep:     call tc_mv          ; the target 2 km ahead; reported (key 1)
 tc_atk:     ld a,(atk_sig)      ; attack signal (key 2)
             or a
             ret
-tc_rud:     ld a,(rudder)
-            or a
+tc_rud:     ld a,(rud_hold)     ; an arrow pressed (tap or hold)
+            inc a
             ret
 tc_tel:     ld a,(telegraph)    ; 0 back, 1 stop, 2 slow, 3 half, 4 full
             cp 4
@@ -465,7 +465,7 @@ tc_air:     ld a,(pa_st)        ; shot down (4) or gone over us (3)
 tc_zoomx:   call tc_mv          ; step 28: the ship is already on its way
             jr tc_zoom
 tc_ship:    call tc_mv
-            jp tc_fire
+            jr tc_fire
 tc_mv:      ld a,(tut_moved)
             or a
             ret nz
@@ -526,7 +526,7 @@ les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 les_tab:    db 0,9, 9,19, 19,28, 28,32, 32,33, 33,37, 37,42, 42,46, 46,49, 49,53
             ASSERT ($-les_tab) == 2*10
 
-; KIKÉPZÉS menu: two pages of five lessons + OTHER PAGE + BACK (Balazs: the
+; KIKÉPZÉS menu: two pages of five lessons + NEXT / PREVIOUS PAGE + BACK (Balazs: the
 ; ten lessons were too crowded, and every menu ends with BACK)
 train_menu:
         xor a
@@ -548,18 +548,19 @@ train_menu:
         or a
         sbc hl,de
         jr nz,.p1
-        add a,5
-.p1:    cp 5
-        jr z,.again             ; page 1 OTHER PAGE: page 2
+        add a,5                 ; page 2: lessons 6..10 (A 5..9)
         cp 10
-        jr nc,.again            ; page 2 OTHER PAGE (10): page 1
-        ld (tut_les),a
+        jr nc,.again            ; page 2 PREVIOUS PAGE (10): page 1
+        jr .go
+.p1:    cp 5
+        jr z,.again             ; page 1 NEXT PAGE: page 2
+.go:    ld (tut_les),a
         xor a                   ; GM_TUT
         ld (game_mode),a
         jp mission_start
 tm_pg:      dw tm_p1
-tm_p1:      db 7 : dw y_les0, y_les1, y_les2, y_les3, y_les4, s_mother, s_mback
-tm_p2:      db 7 : dw y_les5, y_les6, y_les7, y_les8, y_les9, s_mother, s_mback
+tm_p1:      db 7 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_mnext, s_mback
+tm_p2:      db 7 : dw y_les5, y_les6, y_les7, y_les8, y_les9, y_mprev, s_mback
 
 ; briefing objective of the lesson (rows 9-10)
 les_goal:
