@@ -1,0 +1,165 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 100
+wait 80
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 100
+shot menu.ppm
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+down 39
+wait 20
+up 39
+wait 30
+shot menu2.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 230
+shot s0.ppm
+peeks tut_step 1
+peeks stat_i 1
+down 1D
+wait 14
+up 1D
+wait 200
+shot s1.ppm
+peeks tut_step 1
+peeks stat_i 1
+wait 600
+shot s2.ppm
+down 19
+wait 14
+up 19
+wait 100
+shot s3.ppm
+peeks tut_step 1
+peeks rep_on 1
+down 1E
+wait 14
+up 1E
+wait 100
+shot s4.ppm
+peeks tut_step 1
+peeks atk_sig 1
+down 14
+wait 14
+up 14
+wait 20
+down 14
+wait 14
+up 14
+wait 20
+down 14
+wait 14
+up 14
+wait 20
+wait 400
+shot s5.ppm
+peeks tut_step 1
+peeks ships+33 1
