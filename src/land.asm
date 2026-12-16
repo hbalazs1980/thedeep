@@ -814,13 +814,21 @@ ship_lights:
         ex de,hl
         ld hl,5
         add hl,de
+        ; a column up from the waterline, as high as the frames left
+        ; (gun flash 6, torpedo hit 30: the water column falls back),
+        ; at most 4x the ship's height
         ld a,(rs_h)
-        srl a
+        add a,a
+        add a,a
         ld c,a
-        ld a,(rs_wl)
+        ld a,(ix+SH_FLASH)
+        inc a
+        cp c
+        jr nc,.cap
+        ld c,a
+.cap:   ld a,(rs_wl)
         sub c
         ld b,a
-        ld c,3
         ld a,3
         call fill_box
 .nf:    ld a,(rs_h)

@@ -1924,7 +1924,7 @@ ts_print:
         ld a,l
         cp 10
         ld b,2
-        jp nc,pnum              ; X16, X32, X64
+        jp nc,pnum              ; X16, X32
         dec b
         call pnum               ; X1 .. X8: no gap after the X,
         ld a,' '                ; a space wipes a former second digit

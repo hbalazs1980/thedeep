@@ -683,8 +683,7 @@ pick_merchant:
 mul8x8:
         ld a,d
         ld d,0
-        call mul16x8
-        ret
+        jp mul16x8
 
 ; ---------------------------------------------------------------------
 ; radio: A = message, IX = sender.  Received only near the surface

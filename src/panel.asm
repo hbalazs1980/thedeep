@@ -754,7 +754,7 @@ ps_lamps:
 rud_c:  db ' ',' ',CH_BAR,' ',' ',0
 rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
 rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
-ts_chars:   db 'X1X4X8163264'
+ts_chars:   db 'X1X4X81632'
 ms_km:      db 3,12,98
 
 nd_ang:     db 0

@@ -298,7 +298,7 @@ Under water the green sonar display of the hydrophone appears here (chapter 6). 
 <tr><td class="n">11</td><td>Glass-tube gauges</td><td><b>BATT</b> (battery), <b>AIR</b> (compressed air), <b>OXYGEN</b>, <b>FUEL</b>: they turn red when running low.
 <b>TANKS</b>: how full the ballast tanks are (more water = heavier boat). The <b>red mark</b> in the middle is neutral trim: with the bar there, the boat hovers. <b>DAMAGE</b>: hull damage, red when heavy.</td></tr>
 <tr><td class="n">12</td><td>Lamps and windows</td><td><b>TORP</b>: lamps of the 4 bow tubes. Yellow: loaded, red: reloading, dark: empty. Next to them: the torpedo depth setting (<b>S</b> = shallow, <b>D</b> = deep), then the number of reserve torpedoes (a U-class boat carried 8: 4 in the tubes, 4 reloads).
-<b>HELM</b>: rudder position (◄◄ left, ►► right); in the middle ▲ or ▼ while you hold the dive planes up or down. <b>TIME</b>: time acceleration (X1, X4, X8, 16, 32, 64).
+<b>HELM</b>: rudder position (◄◄ left, ►► right); in the middle ▲ or ▼ while you hold the dive planes up or down. <b>TIME</b>: time acceleration (X1, X4, X8, 16, 32).
 <b>DIESEL</b> / <b>ELEC</b>: which engine is running. <b>COMPR</b>: the compressor is on. <b>PERI</b>: the periscope is raised.</td></tr>
 <tr><td class="n">16</td><td>RADAR and ECHO SOUNDER lamps</td><td>Red while the radar is transmitting (<kbd>SPACE</kbd> in the radar view, or <kbd>U</kbd>) and while the echo sounder is on (<kbd>SPACE</kbd> on its page, or <kbd>;</kbd>), even when you are not looking at them. Both can give you away: switch them off when you do not need them.</td></tr>
 <tr><td class="n">13</td><td>Chart table</td><td>Black dot and line: your boat and its heading. <b>Red</b>: enemy ship (the bigger red square is a warship). <b>Red in a black frame</b>: a mission target.
@@ -314,13 +314,14 @@ Under water the green sonar display of the hydrophone appears here (chapter 6). 
 </ul>
 <table><tr><th style="width:34%">Signal</th><th>What happened</th></tr>
 <tr><td>Red border, alarm bell, ALARM</td><td>An aircraft spotted within 6 km; a depth charge exploded within 500 m; we took damage; or below 100 m the pressure is crushing the hull. It always comes with a message in the bottom line.</td></tr>
-<tr><td>Orange–white flash</td><td>A torpedo hit a ship (“HIT!”), or on the surface a shell hit us (“SHELLFIRE - WE ARE HIT!”).</td></tr>
+<tr><td>Orange–white flash</td><td>On the surface a shell hit us (“SHELLFIRE - WE ARE HIT!”).</td></tr>
 <tr><td>Red–white flash</td><td>A close depth charge damaged the boat, the aircraft bombed us, or we hit a mine. Check the damage on the <kbd>D</kbd> page.</td></tr>
 </table>
+<p><b>A torpedo hit shows at the ship</b>, as in reality: the explosion flashes at the target, a white water column shoots up and slowly falls back, and afterwards fire and smoke show on the damaged ship until it sinks (“HIT!”). The screen does not flash.</p>
 <p>The alarm and the flashes do not stop the game. For an aircraft and for a torpedo hit the time acceleration drops back to X1 by itself.</p>
 <p><b>How does a depth charge hit you?</b> The escort (destroyer, torpedo boat) drops the charge at its own position when it is over our estimated position; the charge explodes at its set depth, at least 12 m. It causes damage within 75 m, and only the alarm and a shake within 500 m. It can hit you at periscope depth too: a charge exploding at 12 m is only a few metres from the hull. The escort often comes from outside the periscope's field of view: look around (<kbd>Z</kbd>/<kbd>X</kbd>) and go deep after an attack.</p>
 <figure class="half"><img src="img/v28_hu_flash_torp.png"> <img src="img/v28_hu_alarm.png">
-<figcaption>Figure 15/a – Left: our torpedo has hit the freighter, the picture flashes orange and white. Right: an escort (a Spica torpedo boat) is depth-charging us, the screen border flashes red (ALARM). (Hungarian screens; the English game shows the same colours.)</figcaption></figure>
+<figcaption>Figure 15/a – Left: our torpedo has hit the freighter: a white water column shoots up at the ship, with smoke beside it. Right: an escort (a Spica torpedo boat) is depth-charging us, the screen border flashes red (ALARM). (Hungarian screens; the English game shows the same colours.)</figcaption></figure>
 <figure><img src="img/v28_hu_flash_dc.png" style="width:50%">
 <figcaption>Figure 15/b – A close depth charge has damaged the boat: the picture flashes red and white, the border is red too, and the bottom line reads “DAMAGE! WE ARE TAKING WATER!” (here in Hungarian).</figcaption></figure>
 
@@ -468,7 +469,7 @@ Breakthrough missions have no targets: every enemy is plain red there, keep away
 <tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Blow / flood ballast (no torpedo is fired)</td></tr>
 <tr><td><kbd>G</kbd></td><td>Deck gun: one round at the ship seen in the view direction (surface only)</td></tr>
 <tr><td><kbd>J</kbd></td><td>Lewis machine gun against an approaching aircraft (surface only)</td></tr>
-<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8 / X16 / X32 / X64. Drops back to X1 by itself when something important happens.</td></tr>
+<tr><td><kbd>T</kbd></td><td>Time acceleration: X1 / X4 / X8 / X16 / X32. Drops back to X1 by itself when something important happens.</td></tr>
 <tr><td><kbd>1</kbd></td><td>Radio: contact report to Malta and the other boats (only if you have seen or heard the convoy)</td></tr>
 <tr><td><kbd>2</kbd></td><td>Radio: attack signal – the friendly submarines shadowing the convoy attack</td></tr>
 <tr><td><kbd>3</kbd></td><td>Radio: ask the next friendly unit for a status report</td></tr>
@@ -851,7 +852,7 @@ When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most
 <h2>17. Time of day, weather, time acceleration</h2>
 <p>Game time passes continuously. The start time depends on the mission. In daylight you can see about 11 km,
 less at dawn and dusk, and only about 2.5 km at night. Aircraft fly by day.</p>
-<p>Game time runs faster than real time even at X1: <b>one game second is about 0.48 real seconds</b>, so X1 is about 2 times real time (one game hour takes about 29 minutes). This way every moment of an attack is easy to follow. <b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16, X32 and X64, multiples of X1: at X64 a game hour takes about half a minute. At high acceleration the picture is updated less often so the machine can concentrate on the simulation. <b>The machine's limit:</b> with many ships in the area (a big convoy with escorts and friends) the Enterprise cannot compute more than about 40 times real time, so X32 and X64 then give the same. On an empty sea, when crossing, X64 gives its full speed (about 130 times).
+<p>Game time runs faster than real time even at X1: <b>one game second is about 0.48 real seconds</b>, so X1 is about 2 times real time (one game hour takes about 29 minutes). This way every moment of an attack is easy to follow. <b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16 and X32, multiples of X1: at X32 a game hour takes about a minute. At high acceleration the picture is updated less often so the machine can concentrate on the simulation. <b>The machine's limit:</b> with many ships in the area (a big convoy with escorts and friends) the Enterprise cannot compute more than about 40 times real time, so X32 then gives only that. On an empty sea, when crossing, X32 gives its full speed (about 67 times).
 When something important happens (a convoy arrives, you are detected, an aircraft approaches, you are hit), acceleration drops back to X1 by itself.
 This way, with time acceleration, 15–30 hours of game time can be played in about 1–3 hours: speed up the long passages, play the attack at X1.</p>
 
@@ -914,7 +915,7 @@ The clouds also show in the binoculars and at the periscope's X4 zoom, four time
 <li>During a depth-charge attack, follow the destroyer’s bar on the hydrophone and get below the thermocline (below 80 m).</li>
 <li>Watch the oxygen and the battery. Go slow under water and charge on the surface with the diesels at night (see chapter 9). After a long run under water, do not surface near the destroyers.</li>
 <li>Return to the harbour before all torpedoes are gone, or when an important section (<kbd>D</kbd>) is below 50%. Repairs take hours: allow for it in the time limit.</li>
-<li>The fastest way through a long, quiet passage is the full-screen chart (<kbd>TAB</kbd>) with X64 time acceleration.</li>
+<li>The fastest way through a long, quiet passage is the full-screen chart (<kbd>TAB</kbd>) with X32 time acceleration.</li>
 <li>Use the deck gun only against lone, unescorted ships: destroyer guns and aircraft are dangerous on the surface.</li>
 <li>In a fleet mission, report the convoy (<kbd>1</kbd>) as soon as you see it: that is what sends Force K to sea. During the gun battle the escorts turn towards the cruisers – the best moment for a torpedo attack.</li>
 <li>If your comrades are already shadowing the convoy, use the attack signal (<kbd>2</kbd>) so that you all attack at once: the escorts cannot hunt everyone.</li>
@@ -1009,7 +1010,7 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <p>The game reads and writes its files (DAT, saves, career, patrol log, keys) through <b>EXOS</b> channels, so it does not matter whether it runs from SD card, IDE or floppy. On exit it hands the machine back to IS-BASIC.</p>
 
 <h3>Timing and speed</h3>
-<p>The simulation runs at about twice real time (X1, chapter 17). With time acceleration the same code runs several times per frame. With many ships the processor cannot reach the top speed: moving a full convoy, its detection and the multiplications involved take most of the CPU time, so there X32 and X64 are equally fast. A profiler showed this by noting where the program was every 0.1 milliseconds while it ran.</p>
+<p>The simulation runs at about twice real time (X1, chapter 17). With time acceleration the same code runs several times per frame. With many ships the processor cannot reach the top speed: moving a full convoy, its detection and the multiplications involved take most of the CPU time, so there X32 runs slower than its nominal speed. A profiler showed this by noting where the program was every 0.1 milliseconds while it ran.</p>
 
 <h3>How it was developed</h3>
 <p>The game was made on a PC and, after every change, tested automatically in a command-line Enterprise emulator (based on ep128emu): scripts press the keys, take screenshots and audio recordings, and check memory contents. The manual's pictures, the demo video and the sound files were made the same way. The game was programmed by Claude (Anthropic's AI) from Balázs's ideas and requests.</p>

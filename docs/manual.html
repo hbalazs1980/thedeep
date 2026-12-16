@@ -301,7 +301,7 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <tr><td class="n">11</td><td>Üvegcsöves szintjelzők</td><td><b>AKKU</b> (akkumulátor), <b>LEVEGŐ</b> (sűrített levegő), <b>OXIGÉN</b>, <b>OLAJ</b> (üzemanyag): pirosra váltanak, ha kevés van belőlük.
 <b>TANK</b>: a ballaszttartályok töltöttsége (több víz = nehezebb hajó). A cső közepén a <b>piros jel</b> a semleges állás: ha a csík odáig ér, a hajó lebeg. <b>SÉRÜL.</b>: a sérülés mértéke, sok sérülésnél piros.</td></tr>
 <tr><td class="n">12</td><td>Lámpák és ablakok</td><td><b>TORP</b>: a 4 orrcső lámpája. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a torpedók beállított futási mélysége (<b>S</b> = sekély, <b>M</b> = mély), utána a tartaléktorpedók száma (az U-osztály 8 torpedót vitt: 4 a csövekben, 4 tartalék).
-<b>KORM</b>: a kormány állása (◄◄ balra, ►► jobbra); középen ▲ vagy ▼, amíg a mélységi kormányt fel- vagy lefelé tartod. <b>IDŐ</b>: időgyorsítás (X1, X4, X8, 16, 32, 64).
+<b>KORM</b>: a kormány állása (◄◄ balra, ►► jobbra); középen ▲ vagy ▼, amíg a mélységi kormányt fel- vagy lefelé tartod. <b>IDŐ</b>: időgyorsítás (X1, X4, X8, 16, 32).
 <b>DÍZEL</b> / <b>VILL</b>: melyik motor megy. <b>KOMPR</b>: a kompresszor jár. <b>PERI</b>: a periszkóp fent van.</td></tr>
 <tr><td class="n">16</td><td>RADAR és MÉLYSÉGMÉRŐ lámpa</td><td>Pirosan ég, amíg a radar sugároz (<kbd>SPACE</kbd> a radarnézetben vagy <kbd>U</kbd>), illetve amíg a mélységmérő be van kapcsolva (<kbd>SPACE</kbd> a lapján vagy <kbd>;</kbd>), akkor is, ha éppen nem azt nézed. Mindkettő elárulhat: ha nem kell, kapcsold ki őket.</td></tr>
 <tr><td class="n">13</td><td>Térképasztal</td><td>Fekete pont és vonal: a saját hajó és az orrirány. <b>Piros</b>: ellenséges hajó (a nagyobb piros négyzet hadihajó). <b>Fekete keretben piros</b>: a küldetés célpontja.
@@ -317,13 +317,14 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 </ul>
 <table><tr><th style="width:34%">Jelzés</th><th>Mi történt</th></tr>
 <tr><td>Piros keret, vészcsengő, RIADÓ</td><td>Repülőgépet vettünk észre 6 km-en belül; mélységi bomba robbant 500 m-en belül; sérülést kaptunk; vagy 100 m alatt a nyomás roncsolja a hajótestet. Mindig együtt jár egy üzenettel az alsó sorban.</td></tr>
-<tr><td>Narancs–fehér képvillanás</td><td>Torpedó talált el egy hajót („TALÁLAT!”), vagy a felszínen ágyúlövedék talált el minket („ÁGYÚTŰZ – TALÁLATOT KAPTUNK!”).</td></tr>
+<tr><td>Narancs–fehér képvillanás</td><td>A felszínen ágyúlövedék talált el minket („ÁGYÚTŰZ – TALÁLATOT KAPTUNK!”).</td></tr>
 <tr><td>Piros–fehér képvillanás</td><td>Közeli mélységi bomba megrongálta a hajót, a repülőgép bombát dobott ránk, vagy aknára futottunk. Nézd meg a sérüléseket a <kbd>D</kbd> lapon.</td></tr>
 </table>
+<p><b>A torpedótalálat a hajónál látszik</b>, ahogy a valóságban: a célpontnál felvillan a robbanás, fehér vízoszlop csap fel, majd lassan visszahull; a sérült hajón utána tűz és füst látszik, amíg el nem süllyed („TALÁLAT!”). A képernyő ilyenkor nem villog.</p>
 <p>A riadó és a felvillanás nem állítja meg a játékot. Repülőgépnél és a torpedótalálatnál az időgyorsítás magától X1-re vált.</p>
 <p><b>Hogyan talál el a mélységi bomba?</b> A kísérőhajó (romboló, torpedónaszád) a bombát a saját helyén dobja le, amikor a becsült helyünk fölé ér; a bomba legalább 12 m mélyen robban, a beállított mélységben. Sérülést 75 m-en belül okoz, 500 m-en belül csak riadót és rázkódást. Periszkópmélységben is eltalálhat: a 12 m-en robbanó bomba alig néhány méterre van a hajótesttől. A kísérő gyakran a periszkóp látómezején kívülről érkezik: nézz körül (<kbd>Z</kbd>/<kbd>X</kbd>), és támadás után merülj mélyre.</p>
 <figure class="half"><img src="img/v28_hu_flash_torp.png"> <img src="img/v28_hu_alarm.png">
-<figcaption>15/a. ábra – Balra: a torpedónk eltalálta a teherhajót, a kép narancs és fehér között villog. Jobbra: egy kísérőhajó (Spica torpedónaszád) mélységi bombákat dob ránk, a képernyő kerete pirosan villog (RIADÓ).</figcaption></figure>
+<figcaption>15/a. ábra – Balra: a torpedónk eltalálta a teherhajót: a hajónál fehér vízoszlop csap fel, mellette a füst. Jobbra: egy kísérőhajó (Spica torpedónaszád) mélységi bombákat dob ránk, a képernyő kerete pirosan villog (RIADÓ).</figcaption></figure>
 <figure><img src="img/v28_hu_flash_dc.png" style="width:50%">
 <figcaption>15/b. ábra – Közeli mélységi bomba rongálta meg a hajót: a kép piros és fehér között villog, a keret is piros, alul „SÉRÜLÉS! VÍZBETÖRÉS!”.</figcaption></figure>
 
@@ -471,7 +472,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>SPACE</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Ballaszt kifúvása / elárasztása (ilyenkor nem indul torpedó)</td></tr>
 <tr><td><kbd>G</kbd></td><td>Fedélzeti löveg: egy lövés a nézési irányban látott célra (csak a felszínen)</td></tr>
 <tr><td><kbd>J</kbd></td><td>Lewis-géppuska a közeledő repülőgépre (csak a felszínen)</td></tr>
-<tr><td><kbd>T</kbd></td><td>Időgyorsítás: X1 / X4 / X8 / X16 / X32 / X64. Fontos eseménynél magától visszaáll X1-re.</td></tr>
+<tr><td><kbd>T</kbd></td><td>Időgyorsítás: X1 / X4 / X8 / X16 / X32. Fontos eseménynél magától visszaáll X1-re.</td></tr>
 <tr><td><kbd>1</kbd></td><td>Rádió: konvojjelentés Máltának és a társaknak (csak ha láttad vagy hallottad a konvojt)</td></tr>
 <tr><td><kbd>2</kbd></td><td>Rádió: támadási jel – a konvojt követő társ-tengeralattjárók támadnak</td></tr>
 <tr><td><kbd>3</kbd></td><td>Rádió: helyzetjelentést kér a következő szövetséges egységtől</td></tr>
@@ -857,7 +858,7 @@ Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!” A karr
 <h2>17. Napszakok, időjárás, időgyorsítás</h2>
 <p>A játékbeli idő folyamatosan telik. Az indulás ideje a küldetéstől függ. Nappal kb. 11 km-re látsz,
 hajnalban és alkonyatkor kevésbé, éjszaka csak kb. 2,5 km-re. Nappal repülőgépek is járnak.</p>
-<p>A játékbeli idő már X1-en is gyorsabban telik a valóságosnál: <b>egy játékbeli másodperc kb. 0,48 valós másodperc</b>, vagyis X1-en a játék kb. 2-szer gyorsabb a valós időnél (egy játékbeli óra kb. 29 perc). Így a támadás minden pillanata jól követhető. Az <b>időgyorsítás</b> (<kbd>T</kbd>) X1, X4, X8, X16, X32 és X64 lehet, ezek az X1 többszörösei: X64-en egy játékbeli óra kb. fél perc. Nagy gyorsításnál a kép ritkábban frissül, hogy a gép a szimulációra koncentráljon. <b>A gép teljesítményének határa:</b> ha sok hajó van a körzetben (egy nagy konvoj kísérőkkel és társakkal), az Enterprise kb. 40-szeres valós sebességnél többet nem tud számolni, ilyenkor az X32 és az X64 egyformán ennyit ad. Üres tengeren, átkeléskor az X64 a teljes sebességet adja (kb. 130-szoros).
+<p>A játékbeli idő már X1-en is gyorsabban telik a valóságosnál: <b>egy játékbeli másodperc kb. 0,48 valós másodperc</b>, vagyis X1-en a játék kb. 2-szer gyorsabb a valós időnél (egy játékbeli óra kb. 29 perc). Így a támadás minden pillanata jól követhető. Az <b>időgyorsítás</b> (<kbd>T</kbd>) X1, X4, X8, X16 és X32 lehet, ezek az X1 többszörösei: X32-n egy játékbeli óra kb. egy perc. Nagy gyorsításnál a kép ritkábban frissül, hogy a gép a szimulációra koncentráljon. <b>A gép teljesítményének határa:</b> ha sok hajó van a körzetben (egy nagy konvoj kísérőkkel és társakkal), az Enterprise kb. 40-szeres valós sebességnél többet nem tud számolni, ilyenkor az X32 is csak ennyit ad. Üres tengeren, átkeléskor az X32 a teljes sebességet adja (kb. 67-szeres).
 Ha valami fontos történik (konvoj érkezik, felfedeznek, repülőgép közeledik, találat ér), a gyorsítás magától X1-re áll vissza.
 Egy küldetés játékbeli 15–30 óráját így időgyorsítással kb. 1–3 óra alatt lejátszhatod: a hosszú átkeléseket gyorsítsd fel, a támadást játszd X1-en.</p>
 
@@ -920,7 +921,7 @@ A felhők a binokulárban és a periszkóp X4-es nagyításában is látszanak, 
 <li>Mélységi bombázáskor a hidrofonon kövesd a romboló csíkját, és a termoklin alá (80 m alá) merülj.</li>
 <li>Figyeld az oxigént és az akkut. Víz alatt menj lassan, és éjjel a felszínen, dízellel tölts (lásd a 9. fejezetet). Hosszú víz alatti menet után ne a rombolók közelében emelkedj fel.</li>
 <li>Menj vissza a kikötőbe, mielőtt minden torpedó elfogy, vagy ha egy fontos szakasz (<kbd>D</kbd>) 50% alá esett. A javítás órákig tart, ezt számold bele az időkeretbe.</li>
-<li>Egy hosszú, eseménytelen szakaszt a teljes képernyős térképen (<kbd>TAB</kbd>) X64-es időgyorsítással a leggyorsabb átvészelni.</li>
+<li>Egy hosszú, eseménytelen szakaszt a teljes képernyős térképen (<kbd>TAB</kbd>) X32-es időgyorsítással a leggyorsabb átvészelni.</li>
 <li>A fedélzeti löveggel csak magányos, kíséret nélküli hajót támadj: a romboló ágyúja és a repülők a felszínen veszélyesek.</li>
 <li>Flottás küldetésben jelentsd a konvojt (<kbd>1</kbd>), amint meglátod: így fut ki a Force K. A tűzharc alatt a kísérők a cirkálók felé fordulnak – ez a legjobb pillanat a torpedótámadásra.</li>
 <li>Ha a társak már követik a konvojt, a támadási jellel (<kbd>2</kbd>) egyszerre támadhattok: a kísérők nem tudnak mindenkire vadászni.</li>
@@ -1015,7 +1016,7 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 <p>A fájlokat (DAT, mentések, karrier, hadinapló, billentyűk) az <b>EXOS</b> csatornáin keresztül olvassa és írja a játék, ezért mindegy, hogy SD kártyáról, IDE-ről vagy lemezről fut. A játék kilépéskor visszaadja a gépet az IS-BASIC-nek.</p>
 
 <h3>Időzítés és sebesség</h3>
-<p>A szimuláció a valós idő kb. kétszeresével fut (X1, 17. fejezet). Időgyorsításkor ugyanaz a kód többször fut le egy kép alatt. Sok hajónál a processzor nem bírja a legnagyobb gyorsítást: egy teljes konvoj mozgatása, észlelése és a hozzá tartozó szorzások elviszik a gépidő nagy részét, ezért ott az X32 és az X64 egyforma gyors. Ezt egy profilozó mutatta meg, amely a futás közben 0,1 ezredmásodpercenként feljegyezte, hol tart a program.</p>
+<p>A szimuláció a valós idő kb. kétszeresével fut (X1, 17. fejezet). Időgyorsításkor ugyanaz a kód többször fut le egy kép alatt. Sok hajónál a processzor nem bírja a legnagyobb gyorsítást: egy teljes konvoj mozgatása, észlelése és a hozzá tartozó szorzások elviszik a gépidő nagy részét, ezért ott az X32 lassabb a névleges sebességénél. Ezt egy profilozó mutatta meg, amely a futás közben 0,1 ezredmásodpercenként feljegyezte, hol tart a program.</p>
 
 <h3>A fejlesztés módja</h3>
 <p>A játék PC-n készült, és minden változás után automatikusan próbára került egy parancssoros Enterprise-emulátorban (ep128emu alapján): szkriptek nyomják a billentyűket, képernyőképeket és hangfelvételt készítenek, és ellenőrzik a memória tartalmát. A kézikönyv képei, a bemutató videó és a hangfájlok is így készültek. A játékot Balázs ötletei és kérései alapján Claude (az Anthropic mesterséges intelligenciája) programozta.</p>

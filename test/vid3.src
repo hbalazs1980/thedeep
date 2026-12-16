@@ -83,9 +83,25 @@ up 46
 wait 500
 shot g0.ppm
 wait 2400
-w16 sub_x 2984
-w16 sub_y 40318
-w16 sub_head 35840
+w16 ships+6 41854
+w16 ships+15 41855
+w16 ships+40 41165
+w16 ships+49 41166
+w16 ships+74 42543
+w16 ships+83 42544
+w16 ships+108 41628
+w16 ships+117 41629
+w16 ships+142 42316
+w16 ships+151 42317
+w16 ships+176 41617
+w16 ships+185 41618
+w16 ships+210 40422
+w16 ships+219 40423
+w16 ships+244 43374
+w16 ships+253 43375
+w16 sub_x 2947
+w16 sub_y 40354
+w16 sub_head 38144
 w16 sub_spd 0
 pokes telegraph 1
 pokes sub_depth+1 11

@@ -1577,10 +1577,7 @@ torp_hit:
         ld a,FX_BOOM
         call snd_play
         pop ix
-        ld a,COL_ORANGE
-        ld (flash_col),a
-        ld a,5
-        ld (flash_t),a
+        ld (iy+SH_FLASH),30     ; flash + water column at the ship (land.asm ship_lights)
         xor a
         ld (time_scale),a
         ld de,m_hit

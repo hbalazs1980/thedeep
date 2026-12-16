@@ -265,7 +265,7 @@ handle_input:
         jr z,.nt
         ld a,(time_scale)
         inc a
-        cp 6
+        cp 5
         jr c,.ts
         xor a
 .ts:    ld (time_scale),a
@@ -644,8 +644,7 @@ sub_tick:
         call resources
         call crush_check
         call tubes_tick
-        call dock_check
-        ret
+        jp dock_check
 
 ; HL -> clamped to 600..63400 (64 km area; 64000.. = wrapped below 0)
 clamp_map:

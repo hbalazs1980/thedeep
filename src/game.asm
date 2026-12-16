@@ -429,7 +429,7 @@ game_loop:
         call nz,map_close
         call music_stop
         jp title_screen
-ts_ticks:   db 1,4,8,16,32,64
+ts_ticks:   db 1,4,8,16,32
 
 game_over_screen:
         ld a,FX_DCHG
