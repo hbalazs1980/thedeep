@@ -1,0 +1,910 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+shot fp0.ppm
+down 46
+wait 14
+up 46
+wait 60
+shot fp1.ppm
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+shot fpa1.ppm
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+shot fpa2.ppm
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+shot fpa3.ppm
+peeks mis_rec 16
+peeks seg_x 1
+peeks seg_y 1
+pokes tr_seen 255
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a00.bin
+dump 30CDF1 8 f00.bin
+dump 30C832 1 l00.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a01.bin
+dump 30CDF1 8 f01.bin
+dump 30C832 1 l01.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a02.bin
+dump 30CDF1 8 f02.bin
+dump 30C832 1 l02.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a03.bin
+dump 30CDF1 8 f03.bin
+dump 30C832 1 l03.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a04.bin
+dump 30CDF1 8 f04.bin
+dump 30C832 1 l04.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a05.bin
+dump 30CDF1 8 f05.bin
+dump 30C832 1 l05.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a06.bin
+dump 30CDF1 8 f06.bin
+dump 30C832 1 l06.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a07.bin
+dump 30CDF1 8 f07.bin
+dump 30C832 1 l07.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a08.bin
+dump 30CDF1 8 f08.bin
+dump 30C832 1 l08.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a09.bin
+dump 30CDF1 8 f09.bin
+dump 30C832 1 l09.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a10.bin
+dump 30CDF1 8 f10.bin
+dump 30C832 1 l10.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a11.bin
+dump 30CDF1 8 f11.bin
+dump 30C832 1 l11.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a12.bin
+dump 30CDF1 8 f12.bin
+dump 30C832 1 l12.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a13.bin
+dump 30CDF1 8 f13.bin
+dump 30C832 1 l13.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a14.bin
+dump 30CDF1 8 f14.bin
+dump 30C832 1 l14.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a15.bin
+dump 30CDF1 8 f15.bin
+dump 30C832 1 l15.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a16.bin
+dump 30CDF1 8 f16.bin
+dump 30C832 1 l16.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a17.bin
+dump 30CDF1 8 f17.bin
+dump 30C832 1 l17.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a18.bin
+dump 30CDF1 8 f18.bin
+dump 30C832 1 l18.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a19.bin
+dump 30CDF1 8 f19.bin
+dump 30C832 1 l19.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a20.bin
+dump 30CDF1 8 f20.bin
+dump 30C832 1 l20.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a21.bin
+dump 30CDF1 8 f21.bin
+dump 30C832 1 l21.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a22.bin
+dump 30CDF1 8 f22.bin
+dump 30C832 1 l22.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a23.bin
+dump 30CDF1 8 f23.bin
+dump 30C832 1 l23.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a24.bin
+dump 30CDF1 8 f24.bin
+dump 30C832 1 l24.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a25.bin
+dump 30CDF1 8 f25.bin
+dump 30C832 1 l25.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a26.bin
+dump 30CDF1 8 f26.bin
+dump 30C832 1 l26.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a27.bin
+dump 30CDF1 8 f27.bin
+dump 30C832 1 l27.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a28.bin
+dump 30CDF1 8 f28.bin
+dump 30C832 1 l28.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a29.bin
+dump 30CDF1 8 f29.bin
+dump 30C832 1 l29.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a30.bin
+dump 30CDF1 8 f30.bin
+dump 30C832 1 l30.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a31.bin
+dump 30CDF1 8 f31.bin
+dump 30C832 1 l31.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a32.bin
+dump 30CDF1 8 f32.bin
+dump 30C832 1 l32.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a33.bin
+dump 30CDF1 8 f33.bin
+dump 30C832 1 l33.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a34.bin
+dump 30CDF1 8 f34.bin
+dump 30C832 1 l34.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a35.bin
+dump 30CDF1 8 f35.bin
+dump 30C832 1 l35.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a36.bin
+dump 30CDF1 8 f36.bin
+dump 30C832 1 l36.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a37.bin
+dump 30CDF1 8 f37.bin
+dump 30C832 1 l37.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a38.bin
+dump 30CDF1 8 f38.bin
+dump 30C832 1 l38.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a39.bin
+dump 30CDF1 8 f39.bin
+dump 30C832 1 l39.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a40.bin
+dump 30CDF1 8 f40.bin
+dump 30C832 1 l40.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a41.bin
+dump 30CDF1 8 f41.bin
+dump 30C832 1 l41.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a42.bin
+dump 30CDF1 8 f42.bin
+dump 30C832 1 l42.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a43.bin
+dump 30CDF1 8 f43.bin
+dump 30C832 1 l43.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a44.bin
+dump 30CDF1 8 f44.bin
+dump 30C832 1 l44.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a45.bin
+dump 30CDF1 8 f45.bin
+dump 30C832 1 l45.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a46.bin
+dump 30CDF1 8 f46.bin
+dump 30C832 1 l46.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a47.bin
+dump 30CDF1 8 f47.bin
+dump 30C832 1 l47.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a48.bin
+dump 30CDF1 8 f48.bin
+dump 30C832 1 l48.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a49.bin
+dump 30CDF1 8 f49.bin
+dump 30C832 1 l49.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a50.bin
+dump 30CDF1 8 f50.bin
+dump 30C832 1 l50.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a51.bin
+dump 30CDF1 8 f51.bin
+dump 30C832 1 l51.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a52.bin
+dump 30CDF1 8 f52.bin
+dump 30C832 1 l52.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a53.bin
+dump 30CDF1 8 f53.bin
+dump 30C832 1 l53.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a54.bin
+dump 30CDF1 8 f54.bin
+dump 30C832 1 l54.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a55.bin
+dump 30CDF1 8 f55.bin
+dump 30C832 1 l55.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a56.bin
+dump 30CDF1 8 f56.bin
+dump 30C832 1 l56.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a57.bin
+dump 30CDF1 8 f57.bin
+dump 30C832 1 l57.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a58.bin
+dump 30CDF1 8 f58.bin
+dump 30C832 1 l58.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a59.bin
+dump 30CDF1 8 f59.bin
+dump 30C832 1 l59.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a60.bin
+dump 30CDF1 8 f60.bin
+dump 30C832 1 l60.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a61.bin
+dump 30CDF1 8 f61.bin
+dump 30C832 1 l61.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a62.bin
+dump 30CDF1 8 f62.bin
+dump 30C832 1 l62.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a63.bin
+dump 30CDF1 8 f63.bin
+dump 30C832 1 l63.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a64.bin
+dump 30CDF1 8 f64.bin
+dump 30C832 1 l64.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a65.bin
+dump 30CDF1 8 f65.bin
+dump 30C832 1 l65.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a66.bin
+dump 30CDF1 8 f66.bin
+dump 30C832 1 l66.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a67.bin
+dump 30CDF1 8 f67.bin
+dump 30C832 1 l67.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a68.bin
+dump 30CDF1 8 f68.bin
+dump 30C832 1 l68.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a69.bin
+dump 30CDF1 8 f69.bin
+dump 30C832 1 l69.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a70.bin
+dump 30CDF1 8 f70.bin
+dump 30C832 1 l70.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a71.bin
+dump 30CDF1 8 f71.bin
+dump 30C832 1 l71.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a72.bin
+dump 30CDF1 8 f72.bin
+dump 30C832 1 l72.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a73.bin
+dump 30CDF1 8 f73.bin
+dump 30C832 1 l73.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a74.bin
+dump 30CDF1 8 f74.bin
+dump 30C832 1 l74.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a75.bin
+dump 30CDF1 8 f75.bin
+dump 30C832 1 l75.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a76.bin
+dump 30CDF1 8 f76.bin
+dump 30C832 1 l76.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a77.bin
+dump 30CDF1 8 f77.bin
+dump 30C832 1 l77.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a78.bin
+dump 30CDF1 8 f78.bin
+dump 30C832 1 l78.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a79.bin
+dump 30CDF1 8 f79.bin
+dump 30C832 1 l79.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a80.bin
+dump 30CDF1 8 f80.bin
+dump 30C832 1 l80.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a81.bin
+dump 30CDF1 8 f81.bin
+dump 30C832 1 l81.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a82.bin
+dump 30CDF1 8 f82.bin
+dump 30C832 1 l82.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a83.bin
+dump 30CDF1 8 f83.bin
+dump 30C832 1 l83.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a84.bin
+dump 30CDF1 8 f84.bin
+dump 30C832 1 l84.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a85.bin
+dump 30CDF1 8 f85.bin
+dump 30C832 1 l85.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a86.bin
+dump 30CDF1 8 f86.bin
+dump 30C832 1 l86.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a87.bin
+dump 30CDF1 8 f87.bin
+dump 30C832 1 l87.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a88.bin
+dump 30CDF1 8 f88.bin
+dump 30C832 1 l88.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1
+pokes time_scale 4
+wait 60
+dump 30CC94 8 a89.bin
+dump 30CDF1 8 f89.bin
+dump 30C832 1 l89.bin
+peeks clk_hour 2
+peeks cur_vis 2
+peeks sea_state 1
+peeks game_mode 1

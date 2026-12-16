@@ -105,7 +105,7 @@ dc_init:        push hl
         ld a,D_DCC
         jr ov_go
 dc_try:     db 0
-fp_cfg:     ds 5
+fp_cfg:     db 0,0,0,0,0,2,2,0  ; weather .. friends, scouts, bombers (index: 0,1,2,4,8 an hour), Italian subs
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

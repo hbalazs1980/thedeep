@@ -40,9 +40,11 @@ air3:
         and 3
         ld (pa_typ),a
         jp ar_us
-.nt:    ld a,(clk_sec)
-        or a
-        ret nz
+.nt:    ld a,(clk_min)          ; once a game minute (also at time warp,
+        ld hl,ar_lm             ; where a whole minute may pass between
+        cp (hl)                 ; two calls with clk_sec never 0)
+        ret z
+        ld (hl),a
         ld a,(sea_state)
         cp 3
         ret z
@@ -51,6 +53,9 @@ air3:
         or a
         sbc hl,de
         ret c
+        ld a,(game_mode)        ; free patrol: rates from the setup menu
+        cp GM_FREE
+        jp z,ar_free
         ld a,(mis_rec+MR_FLAGS)
         and F_AIR
         ld c,3                  ; a chance every 4 game minutes,
@@ -93,7 +98,7 @@ air3:
         jr nc,.ty
         res 1,c
 .ty:    ld a,c
-        ld (pa_typ),a
+ar_go:  ld (pa_typ),a
         call ar_near            ; target: the harbour (when we are near it),
         jr nc,.nh
         call rnd
@@ -152,6 +157,37 @@ ar_spawn:
         ld a,1
         ld (pa_st),a
         jp ar_rel
+
+; SZABAD ŐRJÁRAT (Balázs): scouts (CANT) and bombers (SM.79, Ju 88, Ju 87)
+; at about 0/1/2/4/8 an hour each (fp_cfg+5 / +6), rolled once a game
+; minute by day in good visibility
+ar_free:
+        ld a,(fp_cfg+6)
+        call .rate
+        jr nc,.sc
+        call rnd                ; bomber: 1..3
+        and 3
+        jp nz,ar_go
+        inc a
+        jp ar_go
+.sc:    ld a,(fp_cfg+5)
+        call .rate
+        ret nc
+        xor a                   ; scout
+        jp ar_go
+; A = rate index -> carry with that chance per game minute (n/60 in 256ths)
+.rate:  ld hl,ar_rt
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld b,(hl)
+        call rnd
+        cp b
+        ret
+ar_rt:  db 0, 4, 9, 17, 34
+ar_lm:  db 0xFF
 
 ; ---- a plane in the air
 ar_act:

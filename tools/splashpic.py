@@ -191,6 +191,11 @@ FPM = [
     (('BARÁTI HAJÓK: ', 'FRIENDLY SHIPS: '), [('NINCS', 'NONE'), ('1 TENGERALATTJÁRÓ', '1 SUBMARINE'),
                                                ('2 TENGERALATTJÁRÓ', '2 SUBMARINES'), ('3 TENGERALATTJÁRÓ', '3 SUBMARINES'),
                                                ('FORCE K', 'FORCE K'), ('3 TENG. + FORCE K', '3 SUBS + FORCE K')]),
+    (('FELDERÍTŐ REPÜLŐ: ', 'SCOUT PLANES: '), [('NINCS', 'NONE'), ('KB. 1 / ÓRA', 'ABOUT 1 / HOUR'), ('KB. 2 / ÓRA', 'ABOUT 2 / HOUR'),
+                                                 ('KB. 4 / ÓRA', 'ABOUT 4 / HOUR'), ('KB. 8 / ÓRA', 'ABOUT 8 / HOUR')]),
+    (('BOMBÁZÓ: ', 'BOMBERS: '), [('NINCS', 'NONE'), ('KB. 1 / ÓRA', 'ABOUT 1 / HOUR'), ('KB. 2 / ÓRA', 'ABOUT 2 / HOUR'),
+                                   ('KB. 4 / ÓRA', 'ABOUT 4 / HOUR'), ('KB. 8 / ÓRA', 'ABOUT 8 / HOUR')]),
+    (('OLASZ TENGERALATTJÁRÓ: ', 'ITALIAN SUBMARINES: '), [('NINCS', 'NONE'), ('1', '1'), ('2', '2')]),
 ]
 _fl = ['FP_ITEMS equ %d' % len(FPM), 'fp_n: db ' + ','.join(str(len(v)) for _, v in FPM),
        'fp_lt: dw ' + ', '.join('fpl_%d_%d' % (i, j) for i in range(len(FPM)) for j in range(2)),

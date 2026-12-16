@@ -9,7 +9,9 @@
 ;  mis_rec+MR_CFG: bits 0-2 convoy size (0 growing, v: conv_num v-1,
 ;  ships.asm convoy_spawn), bits 3-5 weather (0 random, land.asm
 ;  wx_init), bit 6 hospital ship always / bit 7 never (mission.asm
-;  hosp_init).  MR_FLAGS: friendly forces (allies.asm allies_init).
+;  hosp_init).  MR_FLAGS: friendly forces (allies.asm allies_init) and
+;  F_ESUB/F_ESUB2 (subd.asm es_init).  Scouts / bombers per hour stay in
+;  fp_cfg+5 / +6, read by air.asm ar_free in free patrol.
 ; =====================================================================
 FP_W    equ 40
 
@@ -176,9 +178,21 @@ fp_entry:
         adc a,h
         sub l
         ld h,a
-        ld a,(hl)
+        ld c,(hl)
         pop hl
-        ld (ix+MR_FLAGS),a
+        inc hl                  ; scouts and bombers: air.asm reads fp_cfg
+        inc hl
+        inc hl
+        ld a,(hl)               ; Italian submarines: 0, 1, 2
+        or a
+        jr z,.fl
+        cp 1
+        ld a,F_ESUB
+        jr z,.fl1
+        ld a,F_ESUB|F_ESUB2
+.fl1:   or c
+        ld c,a
+.fl:    ld (ix+MR_FLAGS),c
         xor a
         ret
 
@@ -213,6 +227,7 @@ fp_hours:   db 5, 10, 18, 23
 fp_flags:   db 0, 2, 4, 6, MF_FORCEK, MF_SUBS|MF_FORCEK
 fp_def:     db FP_ITEMS+2
             dw fp_buf, fp_buf+FP_W, fp_buf+2*FP_W, fp_buf+3*FP_W, fp_buf+4*FP_W
+            dw fp_buf+5*FP_W, fp_buf+6*FP_W, fp_buf+7*FP_W
             dw 0, s_mback
 fp_sel:     db 0
         INCLUDE "gen/fpm.inc"

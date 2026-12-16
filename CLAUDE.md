@@ -270,3 +270,11 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - To fit code3 (tx_block) several long t_/u_ texts were shortened. LIMITS now: code2 0xBFE0, code3 0xBFF2, prog_end 0x7FE3 (<= 0x7FE5).
 - Manual: realistic SVGs of the QF 12-pdr 12 cwt gun and the Lewis gun (tools/gunsvg.py -> docs/img/ships/gun12pdr.svg, lewis.svg; docs.sh runs it), figs 33/c, 33/d; the bridge guns shot is now 33/e.
 - Promo: no "ÚJ:"/"NEW:" prefixes (the game is not released yet, Balázs).
+
+## Free patrol aircraft + Italian subs, night horizon glow (2026-12-16 evening, Balázs)
+- SZABAD ŐRJÁRAT menu has 8 lines (+ START/BACK): FELDERÍTŐ REPÜLŐ / BOMBÁZÓ: NONE, ~1, ~2 (default), ~4, ~8 per game hour; OLASZ TENGERALATTJÁRÓ: NONE/1/2. fp_cfg (logst.asm, code3) is now 8 bytes with defaults `0,0,0,0,0,2,2,0`. fpmenu.asm ORs F_ESUB / F_ESUB|F_ESUB2 into MR_FLAGS (subd.asm es_init places them). air.asm `ar_free` (GM_FREE only): once a game minute, bombers roll first (ar_rt 0,4,9,17,34 /256 = n/60), then scouts; type 0 = CANT, bombers 1..3; then the usual target choice (`ar_go`). Only by day with vis >= 8 km, not in a gale, one plane at a time.
+- air3 now rolls on a clk_min CHANGE (`ar_lm`) instead of clk_sec == 0, so planes also come at time warp (before, X32 skipped most minutes). This also affects career/random missions (planes per hour now hold at time warp).
+- NOTE: never put code between `ar_us` and `ar_spawn` (ar_us falls through).
+- Tests: test/fpair.src, fpair2.src (dumps pa_st from the code3 segment C3 by physical address: `dump <C3*0x4000+addr-0x8000>`; /tmp/w/fpdump.py rewrites the addresses after a rebuild), fpmenu2_hu/en.src (manual fig 3/a).
+- Night palette (gen.py KEY 0/4/21.5/24): horizon blue lowered so only the lowest 4-line sky band is dark blue (a faint glow, he found the wide stripe odd). Test test/nightsky.src.
+- Main menu career item says 35 missions (s_mcar).
