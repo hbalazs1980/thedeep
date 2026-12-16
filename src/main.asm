@@ -603,6 +603,7 @@ code2:
         INCLUDE "view2.asm"
         INCLUDE "weapons.asm"
         INCLUDE "allies.asm"
+        INCLUDE "torp.asm"
         INCLUDE "land.asm"
         INCLUDE "help.asm"
         INCLUDE "lbl.asm"

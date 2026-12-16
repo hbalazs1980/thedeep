@@ -342,6 +342,7 @@ main_menu:
         ld a,(game_mode)
         cp GM_CAREER
         call z,log_load
+        call subc_load
         call air_load
         call music_game
         ld a,1

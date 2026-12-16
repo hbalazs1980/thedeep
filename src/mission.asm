@@ -101,7 +101,6 @@ free_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0
 ; the aircraft code (src/air.asm) over mis_tab for the game; it starts
 ; with no plane in the air
 air_load:
-        call subc_load
         ld a,D_AIRC
         ld hl,mis_tab
         jp dat_p2

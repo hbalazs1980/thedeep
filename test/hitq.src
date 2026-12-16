@@ -60,6 +60,7 @@ wait 30
 pokes tr_seen 255
 wait 30
 wait 230
+pokes tr_seen 255
 wait 200
 shot a1.ppm
 peeks sub_depth+1 1
