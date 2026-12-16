@@ -796,6 +796,10 @@ ship_lights:
         jr z,.nf
         dec a
         ld (ix+SH_FLASH),a
+        cp 29                   ; first frame of a torpedo hit (SH_FLASH 30):
+        jr nz,.f1               ; the ship burns even if it stays afloat
+        inc (ix+SH_GUN)
+.f1:
         ; flash at the forward part of the ship, deck height
         ld hl,(rs_l)
         srl h

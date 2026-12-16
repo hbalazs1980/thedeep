@@ -921,6 +921,45 @@ smul8:
         ret
 rp_a:   db 0
 rp_r:   db 0
+; TAB chart compass needles: heading (white, every 2nd pixel) and the VIEW
+; direction (red, every 4th pixel: bridge, binoculars, periscope, view_brg)
+map_ndl:
+        ld a,(mn_hold)          ; erase the old needles
+        ld c,0
+        ld d,2
+        call .nd
+        ld a,(mn_vold)
+        ld c,0
+        ld d,4
+        call .nd
+        ld a,(view_brg+1)       ; view first, the heading on top of it
+        ld (mn_vold),a
+        ld c,3
+        ld d,4
+        call .nd
+        ld a,(sub_head+1)
+        ld (mn_hold),a
+        ld c,2
+        ld d,2
+.nd:    ld (.a+1),a             ; A = angle, C = colour, D = pixel step
+        ld a,c
+        ld (.c+1),a
+        ld b,32
+.l:     push bc
+        push de
+.a:     ld a,0
+        call rose_pt
+.c:     ld a,0
+        call pset
+        pop de
+        pop bc
+        ld a,b
+        sub d
+        ld b,a
+        jr nz,.l
+        ret
+mn_hold:    db 0
+mn_vold:    db 0
 rp_cx:  dw ROSE_CX          ; circle centre (radar dial moves it for a moment)
 rp_cy:  dw ROSE_CY
 
@@ -1238,9 +1277,7 @@ map_redraw:
         pop bc
         djnz .hdl
         call sel_frame
-        ; compass needles: heading + view direction (code3 lbl.asm map_ndl)
-        ld hl,map_ndl
-        call yc_hl
+        call map_ndl            ; compass needles: heading + view direction
         ; info: zoom, time, warp, speed, depth
         ld b,13
         ld c,27

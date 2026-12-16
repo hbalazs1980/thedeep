@@ -29,6 +29,15 @@ ship_fire:
         srl a
         inc a
         ld (sf_fh),a
+        push af
+        ld a,(rs_h)             ; tongue width 1 + H/12
+        ld c,0
+.dw:    inc c
+        sub 12
+        jr nc,.dw
+        ld a,c
+        ld (sf_tw),a
+        pop af
         ; flame base: on deck, H/4 + 2 above the waterline
         ld c,a
         ld a,(rs_wl)
@@ -53,21 +62,33 @@ ship_fire:
         ld de,(rs_left)
         add hl,de
         ld (sf_x),hl
-        ; three tongues, 2 pixels wide, at x-2, x, x+2
-        dec hl
-        dec hl
-        ld b,3
+        ; five tongues, each tw = 1 + H/12 pixels wide (wider when zoomed),
+        ; from x - 2 tw; heights fh * (1,3,4,3,1) / 2 + flicker
+        ld a,(sf_tw)
+        add a,a
+        ld e,a
+        ld d,0
+        or a
+        sbc hl,de
+        ld b,5
 .tg:    push bc
         push hl
         call rnd
         and 3
         ld c,a
+        ld hl,sf_th
+        ld e,b
+        ld d,0
+        add hl,de
+        ld d,(hl)
         ld a,(sf_fh)
-        dec b
-        dec b
-        jr nz,.h1               ; outer tongues: fh .. fh + 3
-        add a,a                 ; middle one: 2 fh .. 2 fh + 3
-.h1:    add a,c
+        ld e,a
+        xor a
+.mu:    add a,e
+        dec d
+        jr nz,.mu
+        srl a
+        add a,c
         ld c,a
         ld a,(sf_wl)
         sub c
@@ -100,15 +121,19 @@ ship_fire:
         pop bc
         pop de
         push de
-        ld h,d
-        ld l,e
-        inc hl
-        inc hl
+        ld a,(sf_tw)
+        add a,e
+        ld l,a
+        adc a,d
+        sub l
+        ld h,a
         ld a,3
         call fill_box
 .tn:    pop hl
-        inc hl
-        inc hl
+        ld a,(sf_tw)
+        ld e,a
+        ld d,0
+        add hl,de
         pop bc
         djnz .tg
         ; smoke from the top of the flames
@@ -266,13 +291,15 @@ fire_pal:
         jr .b
 
 sf_k:       db 0,56,120,168
+sf_th:      db 0,1,3,4,3,1
 sf_bulge:   db 0,1,2,3,3,2,1,0
 sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
 sf_cur:     ds 11               ; = sf_bt+12: band now coloured
 sf_col:     db 0x7B,0x4B,0x59,0x4B     ; yellow, orange, orange-red
-sf_pale:    db 0xDF,0xFB,0xDF,0xDB     ; pale yellows
+sf_pale:    db 0xDF,0xFF,0xDF,0xFB     ; cream to white (reticle rows)
 sf_seed:    db 0
 sf_fh:      db 0
+sf_tw:      db 0
 sf_wl:      db 0
 sf_x:       dw 0
 sf_y:       db 0
