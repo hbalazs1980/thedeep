@@ -481,6 +481,10 @@ am_entry:
 .nd:    ld (conv_wait),hl
         ld a,120
         ld (gun_ammo),a
+        ld hl,MG_RNDS
+        ld (mg_rnd),hl
+        ld a,30                 ; the Lewis ring sight a little above the horizon
+        ld (mg_ay),a
         xor a
         ld (echo_on),a
         ld (ext_view),a         ; outside view / radar off

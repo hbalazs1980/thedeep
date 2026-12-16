@@ -79,6 +79,10 @@ nf_tick:
         ld a,(docked)
         or a
         jr z,.sea
+        ld a,120                ; the dock refills the guns' rounds
+        ld (gun_ammo),a
+        ld hl,MG_RNDS
+        ld (mg_rnd),hl
         xor a
         ld (oil_used),a
         ld (oil_t),a

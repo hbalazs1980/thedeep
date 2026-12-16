@@ -108,11 +108,16 @@ ps_ts:  ld b,11
         ld b,(NICK_PROW&0x3FFF)/640
         ld c,29
         call at_panel
-        ld de,d_gun
-        call pstr
+        ld de,d_gun             ; "L:120 G:470" (EN "G:120 L:470"): the
+        call pstr               ; Lewis rounds too (Balázs 2026-12-17)
         ld a,(gun_ammo)
         ld l,a
         ld h,0
+        ld b,3
+        call pnum
+        ld de,d_mg
+        call pstr
+        ld hl,(mg_rnd)
         ld b,3
         call pnum
         ld a,SEG_PN
@@ -139,18 +144,35 @@ gs_keys:
         or a
         jr z,.g
         ld a,(zoom)             ; left by another view key, or dived
-        or a
-        jr z,.x
-        ld a,(sub_depth+1)
-        cp 6
-        jr nc,.x
-        ld a,(bino)
+        dec a
         ld hl,ext_view
+        or (hl)
+        inc hl                  ; bino (vars.asm: right after ext_view)
         or (hl)
         ld hl,view_mode
         or (hl)
-        jr nz,.x
-        ld hl,(gs_rng)          ; range on the sight: up / down
+        jp nz,.x
+        ld a,(sub_depth+1)
+        cp 6
+        jp nc,.x
+        ld a,(gs_on)            ; Lewis sight: up / down raise / lower the
+        dec a                   ; ring sight (mg_ay = its row)
+        jr z,.gun
+        ld hl,mg_ay
+        KEYTEST K_UP
+        jr z,.mu
+        ld a,(hl)
+        cp 14
+        jr c,.mu
+        dec (hl)
+.mu:    KEYTEST K_DOWN
+        jr z,.g
+        ld a,(hl)
+        cp HORIZON-3
+        jr nc,.g
+        inc (hl)
+        jr .g
+.gun:   ld hl,(gs_rng)          ; range on the sight: up / down
         ld de,25
         KEYTEST K_UP
         jr z,.nu
@@ -172,11 +194,15 @@ gs_keys:
         ld hl,-1
 .n2:    add hl,de
         ld (gs_rng),hl
-.g:     KEYHIT K_G
+.g:     ld c,1                  ; G: gun sight, J: Lewis sight (Balázs
+        KEYHIT K_G              ; 2026-12-17: "hasonlóan a löveghez")
+        jr nz,.k
+        inc c
+        KEYHIT K_J
         jr z,.done
-        ld a,(gs_on)
-        or a
-        jr nz,.x                ; G again: back to the bridge
+.k:     ld a,(gs_on)
+        cp c
+        jr z,.x                 ; the same key again: back to the bridge
         ld a,(sub_depth+1)
         cp 6
         jr c,.on
@@ -184,8 +210,9 @@ gs_keys:
         ld a,3
         call post_msg
         jr .done
-.on:    ld a,1
+.on:    ld a,c
         ld (gs_on),a
+        ld a,1
         ld (zoom),a
         xor a
         ld (bino),a
@@ -211,11 +238,18 @@ gs_keys:
 ; reticle and the set range (code2 gun_draw, page 3 = the drawing buffer)
 gs_draw:
         ; the gun from behind, as the layer sees it (Balázs): the barrel
-        ; tapers from the breech up to the muzzle; it rises with the range
+        ; tapers from the breech up to the muzzle; it rises with the range.
+        ; Lewis sight: its barrel jacket points at the ring sight.
+        ld a,(gs_on)
+        dec a
+        ld a,(mg_ay)            ; (row 56 .. 76: it rises with the ring)
+        srl a
+        add a,50
+        jr nz,.mz
         ld hl,(gs_rng)
         ld a,HORIZON+22
         sub h                   ; muzzle row: range / 256 higher
-        ld (gs_mz),a
+.mz:    ld (gs_mz),a
         ld b,a
 .bl:    push bc
         ld a,b
@@ -241,23 +275,24 @@ gs_draw:
         ld a,b
         cp 100
         jr c,.bl
-        ld bc,100*256+28        ; breech
-        ld de,140
-        ld hl,180
-        ld a,1
-        call fill_box
-        ld bc,114*256+14        ; cradle and pedestal
-        ld de,116
-        ld hl,204
-        ld a,1
-        call fill_box
-        ld bc,100*256+5         ; the layer's telescope sight on the breech
-        ld de,114
-        ld hl,140
-        ld a,2
-        call fill_box
-        ld hl,gd_fl             ; muzzle flash (fire_gun)
-        ld a,(hl)
+        xor a
+        ld (gs_rb),a
+        ld a,(gs_on)
+        dec a
+        ld hl,gs_gbx            ; breech, cradle, telescope
+        ld de,gd_fl
+        jr z,.bx
+        ld hl,gs_lbx            ; drum magazine, receiver, grips
+        call gs_bx
+        ld a,(mg_ay)            ; the ring sight round the aim point
+        sub 13
+        ld (gs_rb),a
+        ld hl,gs_ring
+        ld de,mg_fl
+.bx:    push de
+        call gs_bx
+        pop hl
+        ld a,(hl)               ; muzzle flash (fire_gun / subq.asm mq)
         or a
         jr z,.nf
         dec (hl)
@@ -269,6 +304,29 @@ gs_draw:
         ld hl,168
         ld a,3
         call fill_box
+        ld a,(gs_on)            ; Lewis: tracers stream up through the ring
+        dec a
+        jr z,.nf
+        ld a,(frame_cnt)
+        cpl
+        and 3
+        ld hl,mg_ay
+        add a,(hl)
+        sub 10
+        ld b,a
+.tr:    push bc
+        ld c,2
+        ld de,157
+        ld hl,163
+        ld a,3
+        call fill_box
+        pop bc
+        ld a,b
+        add a,5
+        ld b,a
+        ld hl,gs_mz
+        cp (hl)
+        jr c,.tr
 .nf:
         ld a,3
         ld (txt_fg),a
@@ -278,6 +336,9 @@ gs_draw:
         call at_rowcol
         ld de,y_gsight
         call pstr
+        ld a,(gs_on)
+        dec a
+        jr nz,.mt
         ld bc,12*256+24
         call at_rowcol
         ld hl,(gs_rng)
@@ -292,18 +353,33 @@ gs_draw:
         jr z,.sk
         ld ix,(aim_ix)
         ld (gs_last),ix
-        ld bc,24*256+4
-        call at_rowcol
-        ld de,y_gdist
-        call pstr
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
+.pd:    push hl
+        call .r24
+        ld de,y_gdist
+        call pstr
+        pop hl
         ld b,5
         call pnum
 .m:     ld a,' '
         call pchar
         ld a,'M'
         jp pchar
+.mt:    ld a,(aid_aim)          ; Lewis sight: with the aiming aid, the
+        or a                    ; plane's range while it is in the picture
+        ret z
+        ld a,(pa_st)
+        dec a
+        cp 2
+        ret nc
+        ld a,(pl_y)
+        or a
+        ret z
+        ld hl,(pa_dist)
+        jr .pd
+.r24:   ld bc,24*256+4
+        jp at_rowcol
 .sk:    ld ix,(gs_last)         ; no range: that ship is sinking (Balázs)
         ld a,ixh
         or ixl
@@ -317,10 +393,45 @@ gs_draw:
         ld a,(ix+SH_STATE)
         cp ST_SINK
         ret nz
-        ld bc,24*256+4
-        call at_rowcol
+        call .r24
         ld de,y_gsink
         jp pstr
+; boxes from HL: row (+ gs_rb), height, x0, x1, colour; row 0 ends
+gs_bx:  ld a,(hl)
+        or a
+        ret z
+        push hl
+        ld hl,gs_rb
+        add a,(hl)
+        pop hl
+        ld b,a
+        inc hl
+        ld c,(hl)
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,0
+        ld a,(hl)
+        inc hl
+        push hl
+        ld h,(hl)
+        ld l,a
+        ld a,h
+        ld h,d
+        call fill_box
+        pop hl
+        inc hl
+        jr gs_bx
+; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
+gs_gbx: db 100,28,140,180,1,  114,14,116,204,1,  100,5,114,140,2,  0
+; the Lewis from behind: drum magazine, receiver, the two spade grips
+gs_lbx: db 94,6,132,188,1,  100,12,150,170,1
+        db 110,8,140,146,1,  110,8,174,180,1,  0
+; the ring sight, radius 11 round (160, gs_rb + 13), and its bead
+gs_ring: db 2,1,154,166,3,  24,1,154,166,3,  8,11,148,150,3,  8,11,170,172,3
+        db 4,3,150,153,3,  4,3,167,170,3,  19,3,150,153,3,  19,3,167,170,3
+        db 12,2,159,161,3,  0
+gs_rb:  db 0
 gs_last: dw 0                   ; the ship last ranged in the sight
 gs_mz:  db 0                    ; muzzle row of the big gun
 

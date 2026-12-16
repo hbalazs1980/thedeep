@@ -116,6 +116,14 @@ subc_load:
         ld b,SEG_VB
         ld hl,WIN+0x2800
         call dat_load
+        ld a,D_SUBP             ; subp into SEG_PN 0x3EC0 (clear_seg keeps it)
+        ld b,SEG_PN
+        ld hl,WIN+0x3EC0
+        call dat_load
+        ld a,D_SUBQ             ; subq into SEG_VA 0x3950 (video_init keeps it)
+        ld b,SEG_VA
+        ld hl,WIN+0x3950
+        call dat_load
         ld a,(cur_p3)
         out (0xB3),a
         ret

@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDPA"
+save_magic: db "TDPB"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -214,6 +214,10 @@ echo_buf:   ds 2*ECHO_N     ; seabed, own depth (m)
 ext_view:   db 0
 bino:       db 0
 gun_ammo:   db 0
+mg_rnd:     dw 0            ; Lewis rounds left: ten 47-round pans (subq.asm mq)
+MG_RNDS     equ 470
+mg_ay:      db 30           ; Lewis sight: row of the ring's centre (gun.asm)
+mg_fl:      db 0            ; Lewis muzzle flash / tracer frames
 alarm_t:    db 0
 salvo_n:    db 0            ; torpedoes per salvo - 1 (key 4, subd.asm)
 oil_used:   db 0            ; oil / debris decoys used (key 5), refilled in the dock

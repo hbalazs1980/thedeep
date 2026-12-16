@@ -39,155 +39,25 @@ air3:
         ld (hl),0
         and 3
         ld (pa_typ),a
-        jp ar_us
-.nt:    ld a,(clk_min)          ; once a game minute (also at time warp,
-        ld hl,ar_lm             ; where a whole minute may pass between
-        cp (hl)                 ; two calls with clk_sec never 0)
-        ret z
-        ld (hl),a
-        ld a,(sea_state)
-        cp 3
-        ret z
-        ld hl,(cur_vis)         ; by day in good visibility only
-        ld de,8000
-        or a
-        sbc hl,de
-        ret c
-        ld a,(game_mode)        ; free patrol: rates from the setup menu
-        cp GM_FREE
-        jp z,ar_free
-        ld a,(mis_rec+MR_FLAGS)
-        and F_AIR
-        ld c,3                  ; a chance every 4 game minutes,
-        jr z,.m
-        ld c,1                  ; every 2 in an air-raid mission
-.m:     ld a,(clk_min)
-        and c
-        ret nz
-        call eff_skill
-        add a,a
-        add a,a
-        add a,6
-        ld b,a                  ; 6..26 of 64
-        ld a,(mis_rec+MR_FLAGS)
-        and F_AIR
-        jr nz,.air
-        call ar_near            ; Malta is raided all day
-        jr nc,.r
-        ld a,b
-        add a,16
-        ld b,a
-        jr .r
-.air:   ld a,b                  ; air-raid mission: x1.25 every 2 minutes,
-        srl a                   ; everywhere (normal: ~6 an hour, Balázs)
-        srl a
-        add a,b
-        ld b,a
-.r:     call rnd
-        and 63
-        cp b
-        ret nc
-        call rnd                ; the type: Italians only in 1940
-        and 3
-        ld c,a
-        ld a,(game_mode)
-        cp GM_CAREER
-        jr nz,.ty
-        ld a,(mis_no)
-        cp 2
-        jr nc,.ty
-        res 1,c
-.ty:    ld a,c
-ar_go:  ld (pa_typ),a
-        call ar_near            ; target: the harbour (when we are near it),
-        jr nc,.nh
-        call rnd
-        cp 128
-        jr nc,.nh
-        ld a,0xFF
-        ld (pa_tgt),a
-        call ar_tpos
-        call rnd                ; from the north: the airfields of Sicily
-        and 63
-        sub 32
-        jr ar_spawn
-.nh:    call rnd                ; a friendly ship,
-        cp 100
-        jr nc,ar_us
-        call ar_pick
-        jr z,ar_us
-        ld (pa_tgt),a
-        call ar_tpos
-        call rnd
-        jr ar_spawn
-ar_us:  xor a                   ; or us
-        ld (pa_tgt),a
-        call ar_tpos
-        call rnd
-; A = bearing from the target where the plane appears, 9 km out
-ar_spawn:
+        ld hl,ar_us
+        jr fc_hl
+.nt:    ld hl,ap_nt             ; a new plane? (subp.asm)
+; call HL in the subp overlay (page 3 = SEG_PN) or, fq_hl, in subq (page 3
+; = SEG_VA); page 2 stays code3 + airc.  B is lost.
+fq_hl:  ld a,SEG_VA
+        jr fc_go
+fc_hl:  ld a,SEG_PN
+fc_go:  ld b,a
+        ld a,(cur_p3)
         push af
-        call sin_a
-        ld hl,9000
-        call mulsin
-        ld de,(pa_tx)
-        add hl,de
-        ld (pa_x),hl
+        ld a,b
+        call .s
+        call .j
         pop af
-        call cos_a
-        ld hl,9000
-        call mulsin
-        ex de,hl
-        ld hl,(pa_ty)
-        or a
-        sbc hl,de
-        ld (pa_y),hl
-        xor a
-        ld (pa_seen),a
-        ld (pa_lt),a
-        ld a,(game_mode)        ; the floatplane circles back once
-        or a                    ; (not in the lesson)
-        jr z,.p
-        ld a,(pa_typ)
-        or a
-        ld a,1
-        jr z,.p
-        xor a
-.p:     ld (pa_pass),a
-        ld a,1
-        ld (pa_st),a
-        jp ar_rel
-
-; SZABAD ŐRJÁRAT (Balázs): scouts (CANT) and bombers (SM.79, Ju 88, Ju 87)
-; at about 0/1/2/4/8 an hour each (fp_cfg+5 / +6), rolled once a game
-; minute by day in good visibility
-ar_free:
-        ld a,(fp_cfg+6)
-        call .rate
-        jr nc,.sc
-        call rnd                ; bomber: 1..3
-        and 3
-        jp nz,ar_go
-        inc a
-        jp ar_go
-.sc:    ld a,(fp_cfg+5)
-        call .rate
-        ret nc
-        xor a                   ; scout
-        jp ar_go
-; A = rate index -> carry with that chance per game minute (n/60 in 256ths)
-.rate:  ld hl,ar_rt
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld b,(hl)
-        call rnd
-        cp b
+.s:     ld (cur_p3),a
+        out (0xB3),a
         ret
-ar_rt:  db 0, 4, 9, 17, 34
-ar_lm:  db 0xFF
+.j:     jp (hl)
 
 ; ---- a plane in the air
 ar_act:
@@ -195,8 +65,14 @@ ar_act:
         jr nz,.fly
         ld a,(pa_alt)           ; shot down: falling into the sea
         sub 4
+        jr c,.sea
         ld (pa_alt),a
-        ret nc
+        ret
+.sea:   ld hl,pa_lt             ; then it sinks, burning (dp3): gone after
+        inc (hl)                ; 30 s
+        ld a,(hl)
+        cp 30
+        ret c
         xor a
         ld (pa_st),a
         ret
@@ -424,35 +300,9 @@ ar_shit:
         ld a,FX_BOMB
         jp snd_play
 
-; our boat bombed: damage by type, half as much below 12 m
-ar_dmg:
-        ld a,FX_BOMB
-        ld b,PAN_C
-        call snd_play
-        ld a,COL_RED
-        ld (flash_col),a
-        ld a,6
-        ld (flash_t),a
-        call rnd
-        and 15
-        ld b,a
-        ld a,(pa_typ)
-        ld e,a
-        ld d,0
-        ld hl,ar_dmgb
-        add hl,de
-        ld a,b
-        add a,(hl)
-        ld b,a
-        ld a,(sub_depth+1)
-        cp 12
-        ld a,b
-        jr c,.s
-        srl a
-.s:     call add_damage
-        ld de,m_bombed
-        ld a,2
-        jp game_msg
+; our boat bombed (subq.asm q_dmg)
+ar_dmg: ld hl,q_dmg
+        jp fq_hl
 
 ; DE = speed of the type (m per game second)
 ar_spd:
@@ -584,29 +434,197 @@ ar_pd:  push hl
         sbc hl,de
         ret
 
-; J burst: a hit within 1.5 km brings it down (60 / 256)
-mg3:
+; SPACE in the Lewis-gun sight: the burst (subq.asm mq)
+mg3:    ld hl,mq
+        jp fq_hl
+
+; the plane in the picture (from plane.asm, 2026-12-17)
+dp3:
+        call hb_draw
+        xor a                   ; pl_y 0: not in the picture (subq.asm mq)
+        ld (pl_y),a
+        inc a
+        ld (pl_col),a
         ld a,(pa_st)
         or a
         ret z
-        cp 3
-        ret nc
         ld hl,(pa_dist)
-        ld de,1500
+        ld de,(cur_vis)
         or a
         sbc hl,de
         ret nc
-        call rnd
+        ld a,(pa_brg)           ; relative bearing (16 bit)
+        ld h,a
+        ld l,0
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        push hl                 ; x = 160 + rel/42 (x1) or rel/10 (x4)
+        call abs_hl
+        ld de,42
+        ld a,(zoom)
+        or a
+        jr z,.z
+        ld de,10
+.z:     call div16
+        ld de,170
+        push hl
+        or a
+        sbc hl,de
+        pop hl
+        pop de
+        ret nc                  ; outside the picture
+        bit 7,d
+        jr z,.r
+        call neg_hl
+.r:     ld de,160
+        add hl,de
+        ld (pl_x),hl
+        ld hl,(pa_dist)         ; height above the horizon: grows closer
+        ld de,250
+        call div16
+        ld a,l                  ; (rows 22 .. 52: clear of the label row
+        cp 30                   ; 12 .. 19 at Lewis range, 2026-12-17)
+        jr c,.y
+        ld a,30
+.y:     ld b,a
+        ld a,(pa_alt)
         cp 60
-        ret nc
-        ld a,4
-        ld (pa_st),a
-        ld a,FX_BOOM
-        ld b,PAN_C
-        call snd_play
-        ld de,m_airdown
+        jr nc,.al
+        ld c,a                  ; falling: below the normal height
+        ld a,60
+        sub c
+        srl a
+        add a,b
+        ld b,a
+.al:    ld a,HORIZON-4-30
+        add a,b
+        cp HORIZON-1
+        jr c,.y2
+        ld a,(pa_lt)            ; in the sea: it sinks a row every 2 s
+        srl a
+        add a,HORIZON-1
+.y2:    ld (pl_y),a
+        ld hl,(pa_dist)         ; DE = d/8 + 1
+        ld b,3
+.d8:    srl h
+        rr l
+        djnz .d8
+        inc hl
+        ex de,hl
+        ld a,(pa_typ)           ; half span in pixels at X1 = span*163/d
+        add a,a
+        ld c,a
+        ld b,0
+        ld hl,ar_span
+        add hl,bc
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld a,(zoom)
+        or a
+        jr z,.zs
+        add hl,hl
+        add hl,hl
+.zs:    call div16
+        ld a,h
+        or a
+        ld a,l
+        jr z,.s3
+        ld a,255                ; very close: it fills the view
+.s3:    ld (pl_w),a
+        ld a,(pa_typ)           ; the rows of its outline
+        add a,a
+        add a,a
+        add a,a
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,ar_shape          ; 16 bytes per type
+        add hl,de
+.row:   ld a,(hl)
+        cp 0x80
+        jr z,.fire
+        inc hl
+        push hl
+        ld hl,pl_y
+        add a,(hl)
+        ld b,a                  ; the row
+        pop hl
+        cp HORIZON              ; under water: not drawn
+        jr c,.dr
+        inc hl
+        inc hl
+        jr .row
+.dr:        ld c,(hl)               ; inner (eighths of the half span)
+        inc hl
+        push hl
+        call pl_mul
+        ld (pl_in),a
+        pop hl
+        ld c,(hl)               ; outer
+        inc hl
+        push hl
+        call pl_mul
+        ld (pl_out),a
+        ld a,(pl_in)
+        or a
+        ld a,(pl_out)
+        jr nz,.two
+        call pl_bar             ; one bar x-o .. x+o
+        jr .nx
+.two:   ld hl,(pl_x)            ; two bars: x-o .. x-i and x+i .. x+o
+        call pl_sub
+        ex de,hl
+        ld hl,(pl_x)
+        ld a,(pl_in)
+        call pl_sub
+        inc hl
+        push bc
         ld a,1
-        jp post_msg
+        call hline
+        pop bc
+        ld hl,(pl_x)
+        ld a,(pl_in)
+        call pl_add
+        ex de,hl
+        ld hl,(pl_x)
+        ld a,(pl_out)
+        call pl_add
+        inc hl
+        ld a,1
+        call hline
+.nx:    pop hl
+        jr .row
+
+; shot down (pa_st 4): flames and smoke as on a burning ship (fire.asm
+; sf_one, Balázs: "lángoljon és füstöljön ... mint a hajók"): a hull of the
+; plane's span, its "waterline" the horizon, its deck at the plane; once
+; it is in the sea the flames go under with it and only smoke rises
+.fire:
+        ld a,(pa_st)
+        cp 4
+        ret nz
+        ld a,(pl_w)
+        ld c,a
+        ld b,0
+        ld hl,(pl_x)
+        or a
+        sbc hl,bc
+        ld (rs_left),hl
+        add a,a
+        ld (rs_l),a
+        ld a,12                 ; flames 4 rows, tongues 2 wide
+        ld (rs_h),a
+        ld a,HORIZON+1
+        ld (rs_wl),a
+        ld a,(pl_y)
+        add a,5-HORIZON         ; deck = pl_y + 1
+        ld (rs_off),a
+        ld ix,ar_spds+1         ; "type" >= T_DESTROYER: fixed fire places
+        ld b,2
+        jp sf_one.go
 
 ; bomb bursts (first 20 s), then a smoke column over the harbour
 hb_draw:

@@ -115,7 +115,15 @@ w16 sub_y 30000
 pokes telegraph 0
 wait 60
 down 30
-wait 14
+wait 8
 up 30
-wait 30
+wait 40
+down 46
+wait 6
+up 46
+wait 40
+down 30
+wait 8
+up 30
+wait 60
 shot g1.ppm

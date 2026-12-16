@@ -283,8 +283,7 @@ handle_input:
         ld (zoom),a
         ld a,1
         ld (need_pal),a
-.nb:    KEYHIT K_J
-        call nz,fire_mg
+.nb:
 .nn2:   KEYHIT K_M
         jr z,.nm
         ld a,(map_scale)
@@ -318,12 +317,12 @@ handle_input:
         KEYHIT K_3
         ld a,3
         call nz,radio_key
-        ; gun sight: every SPACE press fires (latched, so quick taps count)
+        ; gun / Lewis sight: every SPACE press fires (latched, so quick taps count)
         ld a,(gs_on)
         or a
         jr z,.ngs
         KEYHIT K_SPACE
-        call nz,fire_gun
+        call nz,gs_fire
         jr .nsp
 .ngs:   ; torpedo: on release of SPACE / fire, unless it was used for ballast
         KEYTEST K_SPACE

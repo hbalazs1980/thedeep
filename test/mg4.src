@@ -1,0 +1,222 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+wait 2100
+down 08
+wait 8
+up 08
+wait 10
+wait 700
+shot h.ppm
+down 08
+wait 8
+up 08
+wait 100
+down 0B
+wait 8
+up 0B
+wait 10
+wait 300
+shot dpg.ppm
+down 0B
+wait 8
+up 0B
+wait 300
+down 17
+wait 8
+up 17
+wait 500
+shot tab.ppm
+down 17
+wait 8
+up 17
+wait 400
+pokes tut_air 1
+wait 100
+wait 1700
+down 30
+wait 8
+up 30
+wait 3
+w16 peri_rel 62976
+wait 800
+pokes mg_ay 17
+wait 20
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+down 46
+wait 6
+up 46
+wait 1
+wait 3
+peeks pa_st 6
+peeks air_st 6
+wait 40
+wait 30
+shot d0.ppm
+wait 30
+shot d1.ppm
+wait 30
+shot d2.ppm
+wait 30
+shot d3.ppm
+wait 30
+shot d4.ppm
+wait 30
+shot d5.ppm
+wait 30
+shot d6.ppm
+wait 30
+shot d7.ppm
+wait 30
+shot d8.ppm
+wait 30
+shot d9.ppm
+wait 30
+shot d10.ppm
+wait 30
+shot d11.ppm

@@ -173,15 +173,15 @@ sight_target:
         ret
 st_best: dw 0
 
-; J: a burst from the bridge machine gun - against aircraft
+; SPACE in a sight (sim.asm): gs_on 1 = the 12-pdr, 2 = the Lewis gun
+; (both sights close when she dives)
+gs_fire:
+        ld a,(gs_on)
+        dec a
+        jp z,fire_gun
+; a burst from the bridge Lewis gun - against aircraft (subq.asm mq)
 fire_mg:
-        ld a,(sub_depth+1)
-        cp 6
-        jp nc,fire_gun.nosurf
-        ld a,FX_MG
-        ld b,PAN_C
-        call snd_play
-        ld hl,mg3               ; a hit? (air.asm)
+        ld hl,mg3
         jp yc_hl
 
 ; draw the plane in the periscope / bridge picture: air.asm dp3 (code3 overlay)

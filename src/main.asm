@@ -809,6 +809,30 @@ subd_end:
         ASSERT subd_end <= WIN+0x4000
         ASSERT WIN+(NICK_LPTB&0x3FFF)+LPT_SIZE <= subd
 
+; ---------------------------------------------------------------------
+;  subp: in-game overlay in SEG_PN under the panel (0x3EC0-0x3FFF, kept by
+;  clear_seg): the plane spawning (2026-12-17), run via air.asm fc_hl
+; ---------------------------------------------------------------------
+        ORG WIN+0x3EC0
+subp:
+        INCLUDE "subp.asm"
+subp_end:
+        SAVEBIN "../build/dat/subp.bin",subp,subp_end-subp
+        ASSERT subp_end <= WIN+0x4000
+        ASSERT ml_dirty+64 <= subp
+
+; ---------------------------------------------------------------------
+;  subq: in-game overlay in SEG_VA after LPT A (0x3950-0x39FF, video_init
+;  keeps it): the Lewis gun burst (2026-12-17), run via air.asm fq_hl
+; ---------------------------------------------------------------------
+        ORG WIN+0x3950
+subq:
+        INCLUDE "subq.asm"
+subq_end:
+        SAVEBIN "../build/dat/subq.bin",subq,subq_end-subq
+        ASSERT subq_end <= WIN+(NICK_PLPT&0x3FFF)
+        ASSERT WIN+(NICK_LPT&0x3FFF)+LPT_SIZE <= subq
+
         ORG tx_block
 echoc:
         INCLUDE "echo.asm"

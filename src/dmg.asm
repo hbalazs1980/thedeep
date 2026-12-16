@@ -37,6 +37,10 @@ dm_show:
         ld l,a
         ld h,0
         call dpnum
+        ld de,d_mg              ; and the Lewis rounds (2026-12-17)
+        call pstr
+        ld hl,(mg_rnd)
+        call dpnum
         ; the boat, section by section
         ld hl,dmg_shape
 .sec:   ld a,(hl)

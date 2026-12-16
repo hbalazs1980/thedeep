@@ -4,14 +4,14 @@
 
         ASSERT low (NICK_LPT>>4) == 0
 video_init:
-        ld a,SEG_VA
-        call clear_seg
+        ld a,SEG_VA             ; FC up to the LPT end: 0x3950.. holds the
+        ld bc,0x394F            ; in-game overlay subq (DAT)
+        call clear_seg.g2
         ld a,SEG_PN
         call clear_seg
         ld a,SEG_VB             ; view B only: 0x2800-0x2FFF and above the
-        ld hl,WIN               ; LPT hold the in-game overlay subc (DAT)
-        ld bc,0x27FF
-        call clear_seg.clr
+        ld bc,0x27FF            ; LPT hold the in-game overlay subc (DAT)
+        call clear_seg.g2
         ; LPT for buffer A (FC) and buffer B (FE, LD1 +0x8000)
         MAPSEG SEG_VB
         ld c,0x80
@@ -130,8 +130,10 @@ clear_seg:
         ld bc,0x3FF
         call .clr
         pop af
-.go:    ld hl,WIN
-        ld bc,0x3FFF
+        ld bc,0x3EBF            ; the subp overlay (0x3EC0..) stays
+        jr .g2
+.go:    ld bc,0x3FFF
+.g2:    ld hl,WIN
 .clr:   ld (cur_p3),a
         out (0xB3),a
         ld e,l
