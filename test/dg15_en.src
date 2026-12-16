@@ -1,0 +1,223 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+pokes clk_hour 10
+pokes fog 0
+pokes telegraph 1
+w16 peri_rel 0
+w16 sub_x 9800
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c0.ppm
+w16 sub_x 8300
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c1.ppm
+w16 sub_x 7300
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c2.ppm
+w16 sub_x 6600
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c3.ppm
+w16 sub_x 6000
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c4.ppm
+w16 sub_x 5500
+w16 sub_y 59200
+pokes telegraph 0
+pokes sub_spd 0 0
+pokes sub_head+1 192
+wait 60
+shot c5.ppm
+
+w16 sub_x 7388
+w16 sub_y 58353
+pokes sub_spd 0 0
+pokes sub_head+1 143
+wait 100
+shot h1.ppm
+down 00
+wait 14
+up 00
+wait 100
+shot h4.ppm
+down 00
+wait 14
+up 00
+wait 60
+down 00
+wait 14
+up 00
+wait 60
+down 00
+wait 14
+up 00
+wait 60
+down 02
+wait 14
+up 02
+wait 100
+shot hb.ppm
+down 02
+wait 14
+up 02
+wait 60
+pokes sub_head+1 164
+wait 100
+shot g1.ppm

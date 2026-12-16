@@ -259,9 +259,6 @@ main_menu:
         ld (tr_back),a
         ld a,(tut_les)          ; the next lesson is highlighted
         inc a
-        cp 7
-        jp c,train_menu.again
-        xor a
         jp train_menu.again
 .mm:    xor a
 .again: ld hl,mm_def
@@ -404,7 +401,7 @@ mode_menu:
         ld (game_mode),a
         jr mission_start
 
-md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mtomain
+md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
 
 career_menu:
         xor a

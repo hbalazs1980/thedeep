@@ -18,6 +18,9 @@ class S:
         return s
     def train(s,L):          # from the main menu (item 0): KIKÉPZÉS lesson L, in game
         s.k(46,60); s.k(46,300)
+        if L>=5:                      # KIKÉPZÉS page 2 (OTHER PAGE = item 5)
+            for _ in range(5): s.k(39,30)
+            s.k(46,100); L-=5
         for _ in range(L): s.k(39,30)
         s.k(46,300); s.k(46,80); s.k(46,300); s.k(46,70)
         s.noTour(); s.w(200); return s

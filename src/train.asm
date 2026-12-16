@@ -155,7 +155,27 @@ port_str:
         pop hl
         pop de
         call approx_dist        ; the same distance as dock_check
-        ld de,50
+        ld de,500               ; under 1 km: metres (Balazs)
+        push hl
+        or a
+        sbc hl,de
+        pop hl
+        jr nc,.km
+        add hl,hl
+        call utoa
+        pop hl
+        ld de,num_buf
+        ld b,5
+.mi:    ld a,(de)
+        inc de
+        cp ' '
+        jr z,.ms
+        ld (hl),a
+        inc hl
+.ms:    djnz .mi
+        ld de,ps_m
+        jr .un
+.km:    ld de,50
         call div16              ; tenths of a km
         call utoa
         pop hl
@@ -186,7 +206,7 @@ port_str:
         ld (hl),a
         inc hl
         ld de,s_km
-        call ps_cp
+.un:    call ps_cp
         ld (hl),' '
         inc hl
         push hl
@@ -208,6 +228,7 @@ port_str:
         ld (hl),0
         ret
 ; copy the string DE to HL, HL ends on its 0
+ps_m:   db " M",0
 ps_cp:  ld a,(de)
         ld (hl),a
         or a
@@ -505,19 +526,40 @@ les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 les_tab:    db 0,9, 9,19, 19,28, 28,32, 32,33, 33,37, 37,42, 42,46, 46,49, 49,53
             ASSERT ($-les_tab) == 2*10
 
-; KIKÉPZÉS menu: the ten lessons (ESC: back to the main menu, said in the hint row)
+; KIKÉPZÉS menu: two pages of five lessons + OTHER PAGE + BACK (Balazs: the
+; ten lessons were too crowded, and every menu ends with BACK)
 train_menu:
         xor a
-.again: ld hl,tm_def
+.again: cp 10                   ; A = lesson to highlight
+        jr c,.a0
+        xor a
+.a0:    ld hl,tm_p1
+        cp 5
+        jr c,.a1
+        sub 5
+        ld hl,tm_p2
+.a1:    ld (tm_pg),hl
         ld de,s_mtut
         call menu_run
-        cp 0xFF
-        jp z,main_menu
+        cp 6
+        jp nc,main_menu         ; BACK or ESC
+        ld hl,(tm_pg)
+        ld de,tm_p2
+        or a
+        sbc hl,de
+        jr nz,.p1
+        add a,5
+.p1:    cp 5
+        jr z,.again             ; page 1 OTHER PAGE: page 2
+        cp 10
+        jr nc,.again            ; page 2 OTHER PAGE (10): page 1
         ld (tut_les),a
         xor a                   ; GM_TUT
         ld (game_mode),a
         jp mission_start
-tm_def:     db 10 : dw y_les0, y_les1, y_les2, y_les3, y_les4, y_les5, y_les6, y_les7, y_les8, y_les9 ; ESC: main menu
+tm_pg:      dw tm_p1
+tm_p1:      db 7 : dw y_les0, y_les1, y_les2, y_les3, y_les4, s_mother, s_mback
+tm_p2:      db 7 : dw y_les5, y_les6, y_les7, y_les8, y_les9, s_mother, s_mback
 
 ; briefing objective of the lesson (rows 9-10)
 les_goal:
@@ -537,105 +579,6 @@ les_goal:
 lg_tab:     dw y_lg0, y_lg1, y_lg2, y_lg3, y_lg4, y_lg5, y_lg6, y_lg7, y_lg8, y_lg9
 
 ; start of a lesson (end of apply_mission, training only)
-les_init:
-        ld a,(tut_les)
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,les_tab
-        add hl,de
-        ld a,(hl)
-        ld (tut_step),a
-        inc hl
-        ld a,(hl)
-        ld (tut_end),a
-        ld a,(tut_les)          ; each lesson shows only its own new tours
-        ld e,a
-        ld d,0
-        ld hl,les_seen
-        add hl,de
-        ld a,(hl)
-        ld (tr_seen),a
-        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps)
-        or a
-        jr nz,.n0
-        inc a
-        ld (telegraph),a
-        ld hl,0
-        ld (sub_spd),hl
-.n0:
-        ld a,8                  ; first prompt ~2 s after the start message
-        ld (tut_t),a
-        ld a,1
-        ld (peri_up),a          ; periscope up: lesson 2 asks to lower it
-        ld hl,0xFFFF
-        ld (conv_wait),hl       ; the target ship only when asked for
-        ld a,(tut_les)
-        cp 6                    ; hiding from aircraft: on the electric
-        jr nz,.n6               ; motor, slow ahead, the plane is coming
-        xor a
-        ld (engine),a
-        ld a,2
-        ld (telegraph),a
-        jp tut_plane
-.n6:    cp 7                    ; fleet lesson: a friendly U-class boat and
-        jr nz,.n7               ; Force K (MR_FLAGS SUBS(1) | FK | RET)
-        ld a,11
-        ld (mis_rec+MR_FLAGS),a
-        call xc_allies_init
-        ld a,0xFF
-        ld (stat_i),a
-        ld a,1                  ; stopped: the target crosses ahead of us
-        ld (telegraph),a
-        ld hl,0
-        ld (sub_spd),hl
-        ret
-.n7:    cp 8                    ; repair lesson: depth-charged (subd.asm DMG)
-        jr nz,.n8
-        ld a,128
-        ld (mis_rec+MR_FLAGS),a
-        jp xc_allies_init
-.n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
-        jr nz,.n9               ; no torpedoes left, keeps up for a while
-        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
-        ld (ix+SH_TYPE),T_ESUB
-        ld (ix+SH_HP),1
-        ld (ix+SH_TONS),9
-        ld (ix+SH_OFFX),255
-        ld (ix+SH_OFFY),255
-        ld hl,(sub_x)
-        ld de,1200
-        add hl,de
-        ld (ix+3),l
-        ld (ix+4),h
-        ld (ix+SH_TX),l
-        ld (ix+SH_TX+1),h
-        ld hl,(sub_y)
-        ld de,-2200
-        add hl,de
-        ld (ix+6),l
-        ld (ix+7),h
-        ld de,-8000
-        add hl,de
-        ld (ix+SH_TY),l
-        ld (ix+SH_TY+1),h
-        ret
-.n9:    cp 3
-        ret nz
-        ; attack: at 10 m on the electric motor, slow ahead, periscope down
-        xor a
-        ld (peri_up),a
-        ld (engine),a
-        ld (sub_vz),a
-        ld (sub_vz+1),a
-        ld a,2
-        ld (telegraph),a
-        ld a,10
-        ld (sub_depth+1),a
-        ld a,128
-        ld (ballast),a
-        ret
-
 ; lesson completed: picture page, then back to the KIKÉPZÉS menu
 train_done:
         xor a
@@ -651,10 +594,14 @@ train_done:
         ld a,2
         call scr_ctext
         ld a,(tut_les)
-        add a,a
+        ld hl,tm_p1+1
+        cp 5
+        jr c,.t1
+        sub 5
+        ld hl,tm_p2+1
+.t1:    add a,a
         ld e,a
         ld d,0
-        ld hl,tm_def+1
         add hl,de
         ld e,(hl)
         inc hl

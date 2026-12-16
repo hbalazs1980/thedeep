@@ -260,6 +260,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 
 ## Speed dial 0-15, near coast grey and by terrain (2026-12-16 evening, Balázs)
 - CSOMÓ dial now 0..15 kn (U-class max ~11): tools/panel_gfx.py spd_ang = 160 + kn*13, panel.asm ps_speed spd*52>>10 (cap 196 unchanged).
+- coast.asm (19:15, Balázs: "a szürke téglalap nagyon béna"): each land cell is now TWO mounds (half width w/2 each, centres xc±w/2, the right one C/4 lower), drawn row by row with hline: row half width = w - inset, inset = (2c - C)*2 px (2C at the top .. -2C at the waterline), so ends slope and cells merge into an uneven ridge. Room came from shortening 13 tutorial texts (TX_LEN -49). Test test/doc/gen10.py -> dg15 (his spot 7388,58353 heading 202; coast2 positions); fig 25/b = dg15 c4.
 - coast.asm: near-coast cells are drawn in colour 2 (the grey of the far silhouettes; black blocks were unreadable) and their height depends on the cell type (cd_t: 1 low / 2 hills / 3 mountains, K = 1200/2250/3750 in cd_kt, rows = K/(d/8), cap 34). He saw "aground" with only a thin black strip. Test test/coast2.src (heading 270 from x 9800 to 5500 at y 59200, shots c0..c5).
 
 ## Chart X8, aground escape, H page task/hint, H lesson step, gun drawings (v38, 2026-12-16 evening)
@@ -285,3 +286,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Run: `python3 test/doc/genN.py; NO128=1 /tmp/runreg.sh dgN_hu dgN_en` (shots in /tmp/rg/<test>_1024). Crops: pages auto-bbox, charts (64,136,704,542), sky (84,66,684,204), panel (64,322,704,590), raid view (64,66,704,314); a_kabin = c_cab crop (52,36,716,600) + annot markers, a_hidrofon/x_p1 = crop (40,40,728,560) scaled x2.
 - Gotchas: poking clk_hour does not repaint the sky palette until the next game minute (poke clk_sec 58 and wait); training briefings and the career briefing type their text (a SPACE while typing only finishes it); lesson 2 shows the bridge tour (ESC it); ships records: 34 bytes, type,state,X(frac,lo,hi),Y(frac,lo,hi),head,thead,spd(8.8)..., +29 SH_PING, +31 SH_GUN, +32 SH_HP; y grows to the south.
 - Not re-shot (no panel or unchanged): uniforms, ship crops, pages (finale, hof, log, name, court, slots, echo, kpage v17, orders v6), v14 special-mission pair, v6_radio, v9 convoy chart pair, v20 chart pair, v26_mapreal, v36_cabair, v28 alarm/flash frames (from the demo video).
+
+## Harbour skyline, metres, KIKÉPZÉS pages, BACK items (2026-12-16 ~19:30, Balázs)
+- coast.asm `cd_harb` (after the land cells): within 4 km the Grand Harbour skyline (`hb_sky`: width/height pairs in 16 m / 8 m units: breakwater, lighthouse, mouth, Fort St Elmo, houses, dome, spire, creek, cranes), 48 units centred on PORT_X/PORT_Y, u = 666/(d/8) px per unit (x4 zoom), rows = h*u/2 (cap 60), colour 1 via fill_box. Shared `cd_at` (DE=dx, HL=dy, BC=range -> C if not visible, cd_xc, DE=d/8). Manual fig 25/c v40_*_harbour(b) (test/doc/gen11.py dg16 a1/ab).
+- port_str (train.asm): under 1 km (approx_dist < 500 in 2 m units) "794 M 293°" (ps_m " M"); used by lesson 5 tut_port and the TAB chart label.
+- KIKÉPZÉS menu: tm_p1 / tm_p2 (5 lessons + s_mother MÁSIK OLDAL + s_mback), tm_pg = current page; train_menu.again takes A = lesson 0..9 (>= 10 -> 0); train_done names from tm_p1/tm_p2. Mode menu ends with s_mback (s_mtomain removed). lib.train(L) handles page 2.
+- Room: les_init moved into the brfc overlay (brfl.asm li_entry, stub les_init in logst.asm), more tutorial texts shortened (t_20, t_40, t_44, u_33, u_43). LIMITS: code3 ~0xBFF0, prog_end 0x7FDD.

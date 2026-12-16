@@ -125,4 +125,103 @@ al_entry:
         jp scr_text
 
 ; brief_officer: DAT overlay boc (src/brief.asm), stub in logst.asm
+; lesson start (moved here from train.asm for code3 room): stub les_init
+li_entry:
+        ld a,(tut_les)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,les_tab
+        add hl,de
+        ld a,(hl)
+        ld (tut_step),a
+        inc hl
+        ld a,(hl)
+        ld (tut_end),a
+        ld a,(tut_les)          ; each lesson shows only its own new tours
+        ld e,a
+        ld d,0
+        ld hl,les_seen
+        add hl,de
+        ld a,(hl)
+        ld (tr_seen),a
+        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps)
+        or a
+        jr nz,.n0
+        inc a
+        ld (telegraph),a
+        ld hl,0
+        ld (sub_spd),hl
+.n0:
+        ld a,8                  ; first prompt ~2 s after the start message
+        ld (tut_t),a
+        ld a,1
+        ld (peri_up),a          ; periscope up: lesson 2 asks to lower it
+        ld hl,0xFFFF
+        ld (conv_wait),hl       ; the target ship only when asked for
+        ld a,(tut_les)
+        cp 6                    ; hiding from aircraft: on the electric
+        jr nz,.n6               ; motor, slow ahead, the plane is coming
+        xor a
+        ld (engine),a
+        ld a,2
+        ld (telegraph),a
+        jp tut_plane
+.n6:    cp 7                    ; fleet lesson: a friendly U-class boat and
+        jr nz,.n7               ; Force K (MR_FLAGS SUBS(1) | FK | RET)
+        ld a,11
+        ld (mis_rec+MR_FLAGS),a
+        call xc_allies_init
+        ld a,0xFF
+        ld (stat_i),a
+        ld a,1                  ; stopped: the target crosses ahead of us
+        ld (telegraph),a
+        ld hl,0
+        ld (sub_spd),hl
+        ret
+.n7:    cp 8                    ; repair lesson: depth-charged (subd.asm DMG)
+        jr nz,.n8
+        ld a,128
+        ld (mis_rec+MR_FLAGS),a
+        jp xc_allies_init
+.n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
+        jr nz,.n9               ; no torpedoes left, keeps up for a while
+        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+        ld (ix+SH_TYPE),T_ESUB
+        ld (ix+SH_HP),1
+        ld (ix+SH_TONS),9
+        ld (ix+SH_OFFX),255
+        ld (ix+SH_OFFY),255
+        ld hl,(sub_x)
+        ld de,1200
+        add hl,de
+        ld (ix+3),l
+        ld (ix+4),h
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(sub_y)
+        ld de,-2200
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        ld de,-8000
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        ret
+.n9:    cp 3
+        ret nz
+        ; attack: at 10 m on the electric motor, slow ahead, periscope down
+        xor a
+        ld (peri_up),a
+        ld (engine),a
+        ld (sub_vz),a
+        ld (sub_vz+1),a
+        ld a,2
+        ld (telegraph),a
+        ld a,10
+        ld (sub_depth+1),a
+        ld a,128
+        ld (ballast),a
+        ret
 

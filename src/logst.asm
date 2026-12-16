@@ -28,7 +28,7 @@ career_award:   push hl         ; award + service record page
                 ld hl,ca_award
         push af
         ld a,D_CARC
-        jr ov_go
+        jp ov_go
 ; D damage report (src/dmg.asm, DAT dmgc)
 dmg_show:       push hl
                 ld hl,dm_show
@@ -53,6 +53,9 @@ objective_line: push hl
                 jr bf_ov
 ally_lines:     push hl
                 ld hl,al_entry
+                jr bf_ov
+les_init:       push hl         ; training lesson start (brfl.asm)
+                ld hl,li_entry
 bf_ov:  push af
         ld a,D_BRFC
         jr ov_go
