@@ -168,7 +168,7 @@ A négy PDF (magyar és angol kézikönyv, puskalap) a `build/docs/` könyvtárb
 bash tools/hangok.sh
 ```
 
-A játék összes zenéje (7) és hangeffektje (18) MP3-ba kerül a `hangok/` mappába, és egy `hangok.zip` is készül. Más helyre: `bash tools/hangok.sh /út/a/mappához`. A hangokat a valódi játékkód adja: egy ablak nélküli ep128emu futtatja a játékot, a szkript lejátszatja vele a dallamokat és az effekteket, WAV-ba veszi, majd ffmpeg-gel MP3-at csinál.
+A játék összes zenéje (7) és hangeffektje (21, köztük a löveglövés becsapódással: mellé és találat) MP3-ba kerül a `hangok/` mappába, és egy `hangok.zip` is készül. Más helyre: `bash tools/hangok.sh /út/a/mappához`. A hangokat a valódi játékkód adja: egy ablak nélküli ep128emu futtatja a játékot, a szkript lejátszatja vele a dallamokat és az effekteket, WAV-ba veszi, majd ffmpeg-gel MP3-at csinál.
 Első futáskor a szkript feltelepíti a szükséges csomagokat (pacman, sudo jelszót kér), letölti és lefordítja az ep128emu-t (`~/src/ep128emu`) és a sjasmplus-t (`~/src/sjasmplus`), és letölti a ROM-okat az ep128.hu-ról. Ez pár perc. Utána egy újabb futás kb. 10 másodperc. Csomagtelepítés nélkül: `THEDEEP_NOPKG=1 bash tools/hangok.sh`.
 
 Ha a sjasmplus nincs a PATH-on: `SJASMPLUS=/út/a/sjasmplus ./build.sh`. Debian/Ubuntu alatt az első lépés helyett: `sudo apt install git build-essential python3 python3-pil`.

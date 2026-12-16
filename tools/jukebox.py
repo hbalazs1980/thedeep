@@ -45,4 +45,9 @@ for name,v,sc in fx:
     L+=['pokes engine_vol 0','pokes voices+%d %d %d 0 0 0 0 0 0 0'%(v*9,a&255,a>>8),'clearaudio','wait 200','wav f_%s.wav'%name]
 # cable = rasp + squeal together
 L+=['pokes voices+18 %d %d 0 0 0 0 0 0 0'%(sym['sc_rasp']&255,sym['sc_rasp']>>8),'pokes voices+9 %d %d 0 0 0 0 0 0 0'%(sym['sc_squeal']&255,sym['sc_squeal']>>8),'clearaudio','wait 150','wav f_cable.wav']
+# deck gun in the gun sight: the shot, the shell in flight (~1 s at 2 km), then
+# the impact as in shell.asm sh_land: a miss = splash, a hit = burst on the ship
+def vp(sc): a=sym[sc]; return 'pokes voices+18 %d %d 0 0 0 0 0 0 0'%(a&255,a>>8)
+for name,imp in (('gunmiss','sc_splash'),('gunhit','sc_far')):
+    L+=[vp('sc_gun'),'clearaudio','wait 60',vp(imp),'wait 160','wav f_%s.wav'%name]
 open(os.path.join(OUT,'jb.src'),'w').write('\n'.join(L)+'\n'); print(info)

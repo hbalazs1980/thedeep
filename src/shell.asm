@@ -45,11 +45,18 @@ sh_land:
         jr z,.nm
         ld a,(sh_hit)
         or a
-        jp nz,fire_gun.hit
-        ld l,(iy+SH_BRG)        ; a miss: the column at her (short: in front,
+        jr z,.ms
+        ld b,0                  ; centre (sound.asm PAN_C)
+        ld a,FX_FAR             ; a hit: the shell bursts on her
+        call snd_play
+        jp fire_gun.hit
+.ms:    ld l,(iy+SH_BRG)        ; a miss: the column at her (short: in front,
         ld h,(iy+SH_BRG+1)      ; over: behind her, gs_sb)
         ld (sh_tb),hl
-.nm:    ld a,40
+.nm:    ld b,0
+        ld a,FX_SPLASH          ; the splash
+        call snd_play
+        ld a,40
         ld (sh_spl),a
         ld hl,gs_miss           ; gun.asm: message, splash foot
         jp yc_hl

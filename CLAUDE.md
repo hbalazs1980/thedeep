@@ -334,3 +334,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - KIKÉPZÉS lesson 6 texts t_34/u_34/t_35/u_35 teach the sight; K page k_1/k_3 updated.
 - Manual: lesson 6 + fig 5/a (v41 gsight/gfire), keys table G/↑↓/SPACE, gun section rewritten with steps + tolerance + short/over, fig 33/f = v41 gshort/gover (old v38 shell figure dropped), cheatsheets G line. Screens: test/doc/gen15.py (dg22_hu/en).
 - LIMITS: code2 0xBFCA, code3 0xBFFF FULL, prog_end 0x7FE1.
+
+## Shell impact sounds, MP3 export refresh (2026-12-16 ~22:15, Balázs: "A tools/hangok generálja le a löveghangokat és minden új hangot")
+- shell.asm sh_land now plays FX_FAR on a hit (before jp fire_gun.hit) and FX_SPLASH on a miss (.nm), centre pan. Verified by peeking voices+18 (pointer walks through sc_far after landing).
+- No new sound scripts were added since the sonar ping: bombs use sc_boom (FX_BOMB = boom on voice 2), the ally gun uses sc_gun. jukebox.py records two composite gun files: f_gunmiss (sc_gun, 60 frames, sc_splash) and f_gunhit (sc_gun, 60 frames, sc_far) -> fx_21_loveg_loves_vizoszlop.mp3, fx_22_loveg_loves_talalat.mp3. 21 effect MP3s + 7 tunes (+ hand-made fx_19 storm clip in melyseg/hangok).
+- In this sandbox hangok.sh cannot build its own emulator: run jukebox.py + test/mk.py and /tmp/harness/ephl /tmp/roms_dl by hand, then the hangok.sh ffmpeg list.
+- Manual ch.20 has a row for the impact sounds. code2 0xBFDA.
