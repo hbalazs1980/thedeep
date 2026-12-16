@@ -47,6 +47,8 @@ start:
         ld bc,3
         ldir
         call alloc_segments
+        ld a,SEG_VB             ; LPT B (lpt_soft at start: back_buf 0) may hold the previous run's
+        call clear_seg          ; menu: exos_leave would show it (cleared = black)
         ; real requirement: 2 free segments for the page-2 overlays besides the
         ; program and the video RAM (an unexpanded 128 KB Enterprise has them)
         ld a,(seg_y)

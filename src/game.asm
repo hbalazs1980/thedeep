@@ -242,7 +242,7 @@ game_loop:
         ld (last_frame),a
         ld a,1
         ld (in_reset),a
-        jp game_loop
+        jr game_loop
 .nkey:
         KEYHIT K_F1                 ; save / load: choose a slot first
         jr z,.nf1
