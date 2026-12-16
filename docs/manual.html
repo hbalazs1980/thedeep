@@ -1036,6 +1036,25 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 </table>
 <p>A kézikönyvek és a puskalapok HTML-ben készülnek, és egy fej nélküli böngésző nyomtatja őket PDF-be. A plakát és a kazettaborító is így készült.</p>
 
+<h3>Felhasznált szoftverek és a fordítás menete</h3>
+<p>A fejlesztés egy felhőben futó Linux gépen (Ubuntu 24.04) folyt, a <b>Claude Code</b> fejlesztőkörnyezetben: ebben írta Claude a fájlokat, és ebben futtatta a parancsokat. A felhasznált programok mind ingyenesek:</p>
+<table><tr><th style="width:30%">Szoftver</th><th>Mire használtuk</th></tr>
+<tr><td><b>sjasmplus</b> 1.24 (Z80 keresztassembler)</td><td>A Z80 assembly forrás lefordítása gépi kódra, PC-n. Listafájlt (minden utasítás címével) és szimbólumtáblát is készít: ezekből látszik, hány bájt maradt szabadon, és ebből tudják a tesztek a változók címét.</td></tr>
+<tr><td><b>Python</b> 3, <b>Pillow</b> képkönyvtárral</td><td>A segédprogramok (lásd fent): adatok, képek, zene, a DAT csomagolása, tesztek fordítása.</td></tr>
+<tr><td><b>ep128emu</b> (Istvan Varga emulátora) és <b>g++</b></td><td>Az emulátor programkönyvtárára épülő, képernyő nélküli tesztprogram C++-ban (lásd Tesztelés). Az Enterprise ROM-jai (EXOS, IS-BASIC, fájlkezelő ROM) az ep128emu ROM-csomagjából valók.</td></tr>
+<tr><td><b>Chromium / Google Chrome</b> (fej nélküli módban)</td><td>A HTML kézikönyvek, puskalapok, a plakát és a kazettaborító nyomtatása PDF-be, illetve képpé.</td></tr>
+<tr><td><b>pypdf</b>, <b>reportlab</b>, <b>img2pdf</b></td><td>A kézikönyv tartalomjegyzékének oldalszámai, a könyvjelzők és a lapszámok; a plakát képeinek PDF-be fűzése.</td></tr>
+<tr><td><b>FFmpeg</b></td><td>A bemutató videó és a GIF összeállítása az emulátor képkockáiból és hangjából; a zenék és hanghatások MP3-ba alakítása.</td></tr>
+<tr><td><b>git</b></td><td>Verziókezelés: minden változás egy bejegyzés, a teljes történet a <code>thedeep.bundle</code> fájlban van.</td></tr>
+</table>
+<p><b>A fordítás menete</b> (<code>build.sh</code>, egyetlen parancs, néhány másodperc):</p>
+<ol>
+<li><code>land.py</code> elkészíti a térkép adatait, a <code>gen.py</code> a betűkészletet, a szövegeket, a képeket, a küldetéseket és a zenét. Ezek assembly-forrásfájlok és bináris adatfájlok.</li>
+<li><code>mkdat.py --inc</code> megírja a DAT tartalomjegyzékét assembly-állandóként, hogy a program tudja, mi hol van a fájlban.</li>
+<li>Az <b>sjasmplus</b> lefordítja a <code>main.asm</code>-ot és a beemelt kb. 40 forrásfájlt. Ebből lesz a <b>THEDEEP.COM</b> (EXOS 5-ös típusú programfájl a fejlécével) és a két átfedő programrész (code2, code3). A fordító közben ellenőrzi, hogy minden rész befér-e a helyére (ASSERT): ha egy bájt is kilóg, a fordítás leáll.</li>
+<li><code>mkdat.py</code> a képeket, szövegeket, küldetéseket, zenét és a két programrészt egybecsomagolja: így lesz a <b>THEDEEP.DAT</b>.</li>
+</ol>
+<p>A kézikönyveket és a puskalapokat külön parancs (<code>docs.sh</code>) készíti el. A forrás és a parancsok a <code>thedeep-forras.zip</code> fájlban vannak, a README leírja, hogyan lehet Linuxon (például Manjarón) lefordítani.</p>
 <h3>Tesztelés</h3>
 <p>Minden változás után a játék automatikusan próbára került egy <b>parancssoros Enterprise-emulátorban</b>. Ezt az ep128emu emulátor programkönyvtárára épülő, kis C++ programként írtuk meg, képernyő nélkül fut, és sokszor gyorsabb a valós időnél. Valódi EXOS- és IS-BASIC-ROM-okkal, 128 KB-os és 1 MB-os géppel is fut. A tesztek egyszerű szkriptek, kb. 230 darab: „várj 700 képet, írd be: LOAD, nyomd le a SPACE-t, várj, készíts képet, olvasd ki a memóriát”. A <code>test/mk.py</code> a szkriptben a program címkéit (például <code>mus_game</code>) a fordító szimbólumtáblájából valódi memóriacímre cseréli, így a teszt minden új fordítás után is a jó változót nézi.</p>
 <ul>

@@ -1030,6 +1030,25 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 </table>
 <p>The manuals and cheatsheets are written in HTML and printed to PDF by a headless browser. The poster and the cassette inlay were made the same way.</p>
 
+<h3>Software used and the build process</h3>
+<p>Development took place on a Linux machine in the cloud (Ubuntu 24.04), in the <b>Claude Code</b> development environment: Claude wrote the files and ran the commands there. All programs used are free:</p>
+<table><tr><th style="width:30%">Software</th><th>What it was used for</th></tr>
+<tr><td><b>sjasmplus</b> 1.24 (Z80 cross-assembler)</td><td>Assembles the Z80 source into machine code on the PC. It also writes a listing (with the address of every instruction) and a symbol table: they show how many bytes are left, and the tests get the variable addresses from them.</td></tr>
+<tr><td><b>Python</b> 3 with the <b>Pillow</b> image library</td><td>The tools (see above): data, pictures, music, packing the DAT, compiling the tests.</td></tr>
+<tr><td><b>ep128emu</b> (Istvan Varga's emulator) and <b>g++</b></td><td>The screenless test program in C++, built on the emulator's library (see Testing). The Enterprise ROMs (EXOS, IS-BASIC, file I/O ROM) come from the ep128emu ROM package.</td></tr>
+<tr><td><b>Chromium / Google Chrome</b> (headless)</td><td>Printing the HTML manuals, cheatsheets, poster and cassette inlay to PDF or images.</td></tr>
+<tr><td><b>pypdf</b>, <b>reportlab</b>, <b>img2pdf</b></td><td>The page numbers of the manual's contents, bookmarks and page footers; binding the poster images into PDF.</td></tr>
+<tr><td><b>FFmpeg</b></td><td>Making the demo video and GIF from the emulator's frames and sound; converting the music and sound effects to MP3.</td></tr>
+<tr><td><b>git</b></td><td>Version control: every change is a commit, the whole history is in the <code>thedeep.bundle</code> file.</td></tr>
+</table>
+<p><b>The build</b> (<code>build.sh</code>, one command, a few seconds):</p>
+<ol>
+<li><code>land.py</code> makes the chart data, <code>gen.py</code> the font, texts, pictures, missions and music, as assembly source files and binary data files.</li>
+<li><code>mkdat.py --inc</code> writes the DAT directory as assembly constants, so the program knows where everything is in the file.</li>
+<li><b>sjasmplus</b> assembles <code>main.asm</code> and the about 40 source files it includes. The result is <b>THEDEEP.COM</b> (an EXOS type-5 program file with its header) and the two overlay program parts (code2, code3). While assembling it checks that every part fits in its place (ASSERT): if a single byte sticks out, the build stops.</li>
+<li><code>mkdat.py</code> packs the pictures, texts, missions, music and the two program parts together into <b>THEDEEP.DAT</b>.</li>
+</ol>
+<p>The manuals and cheatsheets are made by a separate command (<code>docs.sh</code>). The source and the scripts are in <code>thedeep-forras.zip</code>; the README explains how to build it on Linux (for example Manjaro).</p>
 <h3>Testing</h3>
 <p>After every change the game was tested automatically in a <b>command-line Enterprise emulator</b>: a small C++ program built on the ep128emu emulator library. It runs without a screen, many times faster than real time, with the real EXOS and IS-BASIC ROMs, as a 128 KB or a 1 MB machine. The tests are simple scripts, about 230 of them: “wait 700 frames, type LOAD, press SPACE, wait, take a screenshot, read memory”. <code>test/mk.py</code> replaces the program labels in a script (for example <code>mus_game</code>) with real memory addresses from the assembler's symbol table, so a test keeps looking at the right variable after every new build.</p>
 <ul>
