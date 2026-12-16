@@ -43,6 +43,7 @@ input_reset:
         ld (sp_used),a
         ret
 handle_input:
+        call sh_tick            ; shell.asm
         ; --- held keys ---
         ; rudder
         ; fine helm (Balázs 2026-12-16): a tap = 1 degree course change,

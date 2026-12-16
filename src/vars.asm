@@ -97,7 +97,7 @@ sub_vz:     dw 0            ; m/s 8.8 signed
 ballast:    db 0            ; 0..255, 128 neutral
 planes:     db 0            ; signed -2..2 (+ = dive)
 rudder:     db 0            ; signed -2..2 (+ = starboard)
-rud_hold:   db -1           ; frames an arrow is held (fine helm, sim.asm)
+rud_hold:   db -1           ; frames an arrow is held (fine helm, sim.asm), -1 none
 telegraph:  db 0            ; 0..4
 engine:     db 0            ; 0 electric, 1 diesel
 compressor: db 0
@@ -298,3 +298,7 @@ rain_buf:   ds 2*RAIN_SZ    ; land.asm rain_erase/rain_draw, per view buffer
 wx_tab:     dw w_0, w_1, w_2, w_3
 wx_ftab:    dw w_fog, w_ovc, w_rain
 cld_cnt:    db 0,4,8,12, 4,8,12,16, 10,13,16,16, 16,16,16,16
+hp_ph:      db 0            ; H page: mission phase, hunted, special point (help.asm -> helpo.asm)
+hp_hu:      db 0
+hp_sp:      db 0
+gr_hint:    db 0            ; game minutes the H page still gives the aground hint

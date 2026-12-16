@@ -77,4 +77,5 @@ up 46
 wait 300
 wait 300
 shot l6.ppm
+bt
 peeks tut_les 1

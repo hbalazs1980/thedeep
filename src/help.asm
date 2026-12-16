@@ -227,86 +227,29 @@ help_show:
         jr .pg
 .out:   jp scr_close
 
-help_task:
-        ld de,h_title
-        ld b,1
-        ld a,2
-        call scr_ctext
-        ld de,h_ofree
+help_task:                      ; body in the dmgc overlay (helpo.asm hp_entry)
         ld a,(game_mode)
-        cp GM_FREE
-        jr z,.o
-        ld de,h_otut
-        or a                    ; GM_TUT
-        jr z,.o
-        ld a,(mis_rec+MR_TYPE)
-        add a,a
-        ld l,a
-        ld h,0
-        ld de,h_objs
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-.o:     ld b,3
-        ld c,1
-        ld a,1
-        call scr_text
-        ld a,(game_mode)
-        cp GM_FREE
-        jr z,.np
-        or a                    ; GM_TUT: the step's task and hint
-        jp z,.tu
-        ld a,(mis_rec+MR_FLAGS)
-        and 1
-        jr z,.nr
-        ld de,h_ret
-        ld b,4
-        ld c,1
-        ld a,1
-        call scr_text
-.nr:    ld de,h_prog
-        ld b,6
-        ld c,1
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        call help_prog
-        ld de,h_left
-        ld b,7
-        ld c,1
-        ld a,1
-        call scr_text
-        ld a,3
-        ld (txt_fg),a
-        call help_time
-.np:    ld de,h_now
-        ld b,9
-        ld c,1
-        ld a,2
-        call scr_text
-        ld a,1
-        ld (txt_fg),a
+        or a
+        jr z,.ns                ; GM_TUT: none of these is shown
         call mis_phase
-        call ph_str
-        call pstr
-.tip:   ld de,h_tip
-        ld b,11
-        ld c,1
-        ld a,2
-        call scr_text
-        call help_hint
-        push hl
-        ld b,12
-        ld c,1
-        ld a,1
-        call scr_text
-        pop de
-        ld b,13
-        ld c,1
-        ld a,1
-        call scr_text
+        ld (hp_ph),a
+        call hunted
+        ld (hp_hu),a
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_LAND
+        jr c,.ns
+        push iy                 ; IY is kept (the overlay load needs it)
+        call sp_point
+        ld a,(iy+2)
+        pop iy
+        and 0x7F
+        ld (hp_sp),a
+.ns:    ld hl,help_ov
+        call yc_hl
+        MAPSEG SEG_PN
+        ld a,(game_mode)
+        or a                    ; GM_TUT: the step's task and hint (rows 5-9)
+        call z,help_tut
 .wx:
         ld de,h_wx
         ld b,15
@@ -320,11 +263,6 @@ help_task:
         ld b,23
         ld a,1
         jp scr_ctext
-.tu:    call help_tut
-        ld a,(gr_hint)          ; aground: what to do (rows 11-13)
-        or a
-        jr z,.wx
-        jr .tip
 ; training: task and hint of the current step (t_N / u_N, keys filled in);
 ; the H page also completes the "H: task and hint" step (tc_flag)
 help_tut:
@@ -359,179 +297,6 @@ help_tut:
         ld c,1                  ; same column as the labels (Balázs 20:25)
         ld a,1
         jp scr_text
-h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7, h_o8
-
-help_prog:
-        ld a,(mis_rec+MR_TYPE)
-        cp MT_TONS
-        jr z,.tons
-        cp MT_FLEET
-        jr z,.fleet
-        cp MT_TANK
-        jr z,.tank
-        cp MT_DEST
-        jr z,.dest
-        cp MT_SUB
-        jr z,.sub
-        cp MT_RECON
-        jr z,.rcn
-        cp MT_LAND
-        jr nc,.spc
-        ld a,'-'
-        jp pchar
-.fleet: ld hl,(score_t)
-        ld de,(team_t)
-        add hl,de
-        jr .t1
-.tons:  ld hl,(score_t)
-.t1:    call ptons_a
-        ld de,h_of
-        call pstr
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        ld de,10
-        call mul_hl_de
-        call ptons_a
-        ld de,h_brt
-        jp pstr
-.tank:  ld a,(kills+T_TANKER)
-        jr .c1
-.dest:  ld a,(kills+T_DESTROYER)
-        ld hl,kills+T_TORPBOAT
-        add a,(hl)
-        jr .c1
-.sub:   ld a,(kills+T_ESUB)
-.c1:    ld l,a
-        ld h,0
-        call pnum_a
-        ld de,h_of
-        call pstr
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        jp pnum_a
-.spc:   call sp_point
-        ld a,(iy+2)
-        and 0x7F
-        jr .rc1
-.rcn:   ld a,15
-.rc1:   push af
-        ld a,(mis_rcn)
-        ld l,a
-        ld h,0
-        call pnum_a
-        ld de,h_of
-        call pstr
-        pop af
-        ld l,a
-        ld h,0
-        call pnum_a
-        ld de,h_min
-        jp pstr
-
-help_time:
-        ld a,(mis_rec+MR_LIMIT)
-        ld l,a
-        ld h,0
-        ld de,60
-        call mul_hl_de
-        ld de,(mis_elapsed)
-        or a
-        sbc hl,de
-        jr nc,.ok
-        ld hl,0
-.ok:    push hl
-        ld de,60
-        call div16
-        push hl
-        call pnum_a
-        ld de,h_hour
-        call pstr
-        pop hl
-        ld de,60
-        call mul_hl_de
-        ex de,hl
-        pop hl
-        or a
-        sbc hl,de
-        call pnum_a
-        ld de,h_min
-        jp pstr
-
-; -> DE = first line, HL = second line of the most useful hint now
-help_hint:
-        ld a,(gr_hint)          ; ran aground lately (land.asm)
-        or a
-        jr z,.h0
-        ld de,t_gr1
-        ld hl,t_gr2
-        ret
-.h0:    ld a,(damage)
-        cp 60
-        jr c,.h1
-        ld de,t_dmg1
-        ld hl,t_dmg2
-        ret
-.h1:     ld a,(sub_depth+1)
-        cp 95
-        jr c,.h2
-        ld de,t_deep1
-        ld hl,t_deep2
-        ret
-.h2:     call hunted
-        jr z,.h3
-        ld de,t_hunt1
-        ld hl,t_hunt2
-        ret
-.h3:     ld a,(battery+1)
-        cp 0x30
-        jr nc,.h4
-        ld de,t_bat1
-        ld hl,t_bat2
-        ret
-.h4:     ld a,(air)
-        cp 40
-        jr nc,.h5
-        ld de,t_air1
-        ld hl,t_air2
-        ret
-.h5:     ld a,(reserve)
-        ld hl,tubes
-        ld b,4
-.tb:    or (hl)
-        inc hl
-        djnz .tb
-        or a
-        jr nz,.h6
-        ld de,t_torp1
-        ld hl,t_torp2
-        ret
-.h6:     call mis_phase
-        ld de,t_src1
-        ld hl,t_src2
-        or a
-        ret z
-        cp 7                    ; to the patrol point: look out on the way
-        ret z
-        ld de,t_atk1
-        ld hl,t_atk2
-        dec a
-        ret z
-        ld de,t_shd1
-        ld hl,t_shd2
-        dec a
-        ret z
-        ld de,t_home1
-        ld hl,t_home2
-        dec a
-        ret z
-        dec a
-        ret z
-        ld de,t_spc1
-        ld hl,t_spc2
-        ret
-
 ; print HL without leading spaces
 pnum_a:
         call utoa
@@ -543,19 +308,6 @@ pnum_a:
         inc de
         djnz .s
 .p:     jp pstr
-; HL hundreds of tons, no leading spaces
-ptons_a:
-        push hl
-        call pnum_a
-        pop hl
-        ld a,h
-        or l
-        ret z
-        ld a,'0'
-        call pchar
-        ld a,'0'
-        jp pchar
-
 hp_pg:      db 0
 ph_last:    db 0xFF
 

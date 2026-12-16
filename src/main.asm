@@ -634,6 +634,7 @@ code2:
         INCLUDE "help.asm"
         INCLUDE "lbl.asm"
         INCLUDE "gund.asm"
+        INCLUDE "shell.asm"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:
@@ -703,6 +704,7 @@ carc_end:
         ORG tx_block
 dmgc:
         INCLUDE "dmg.asm"
+        INCLUDE "helpo.asm"
 dmgc_end:
         SAVEBIN "../build/dat/dmgc.bin",dmgc,dmgc_end-dmgc
         ASSERT dmgc_end-dmgc <= TX_LEN

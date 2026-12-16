@@ -152,7 +152,7 @@ aground:
         jp add_damage_z
 sv_pos:     ds 6
 gr_old:     db 0
-gr_hint:    db 0            ; game minutes the H page still gives the aground hint
+; gr_hint: vars.asm (page 0/1: the H page overlay reads it)
 
 ; ---------------------------------------------------------------------
 ; horizon silhouettes: islands and mountains above the sea line

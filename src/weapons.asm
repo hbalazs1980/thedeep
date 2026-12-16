@@ -22,16 +22,26 @@ fire_gun:
         ld (fired_t),a          ; gunfire is heard by the escorts
         ld a,4
         ld (gd_fl),a            ; muzzle flash (gund.asm)
-        call sight_target
-        jr nc,.miss
+        ld a,(sh_t)             ; a shell still in the air lands now
+        or a
+        call nz,sh_land
+        call sight_target       ; shell.asm: the result lands on arrival
+        jr c,.tg
+        ld hl,0
+        ld (sh_tgt),hl
+        ld hl,3000              ; no ship there: it falls ~3 km out
+        xor a
+        jr .fly
+.tg:    ld (sh_tgt),iy
         ; hit chance falls with range
         ld l,(iy+SH_DIST)
         ld h,(iy+SH_DIST+1)
         ld de,GUN_RANGE
         or a
         sbc hl,de
-        jr nc,.miss
+        jr nc,.far
         add hl,de
+        push hl
         ld de,24
         call div16
         ld a,l
@@ -40,8 +50,25 @@ fire_gun:
         ld b,a
         call rnd
         cp b
-        jr nc,.miss
-        ld (iy+SH_FLASH),8      ; hit: flash on the hull, then it burns
+        sbc a,a                 ; FF: hit
+        pop hl
+        jr .fly
+.far:   add hl,de
+        xor a
+.fly:   ld (sh_hit),a
+        ld (sh_d),hl
+        ld de,40                ; flight: range / 40 + 4 frames
+        call div16
+        ld a,l
+        add a,4
+        ld (sh_n),a
+        ld (sh_t),a
+        ld hl,(view_brg)
+        ld (sh_tb),hl
+        ld a,(frame_cnt)
+        ld (sh_lf),a
+        ret
+.hit:   ld (iy+SH_FLASH),8      ; hit (on arrival): flash on the hull, then it burns
         inc (iy+SH_GUN)
         call gun_limit
         cp (iy+SH_GUN)

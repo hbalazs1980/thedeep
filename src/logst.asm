@@ -32,7 +32,10 @@ career_award:   push hl         ; award + service record page
 ; D damage report (src/dmg.asm, DAT dmgc)
 dmg_show:       push hl
                 ld hl,dm_show
-        push af
+                jr dm_go
+help_ov:        push hl         ; H page body (helpo.asm, same overlay)
+                ld hl,hp_entry
+dm_go:  push af
         ld a,D_DMGC
         jr ov_go
 ; L echo sounder page (src/echo.asm, DAT echoc)

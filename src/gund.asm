@@ -1,6 +1,7 @@
 ; deck gun / Lewis drawing (moved from gun.asm to code2 2026-12-16; gun_tick
 ; stays in code3, the Lewis timer gd_mt lives in page 0/1)
 gun_draw:
+        call sh_draw            ; the shell in flight / its splash (shell.asm)
         ld a,(title_mode)
         or a
         ret nz
