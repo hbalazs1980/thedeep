@@ -702,8 +702,7 @@ bo_talk:
         or a
         ret nz
         ld a,c
-        cp ' '
-        ld a,0
+        sub ' '                 ; a space: A = 0 (mouth closed)
         jr z,.m
         ld a,(frame_cnt)
         rra

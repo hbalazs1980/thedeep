@@ -74,10 +74,6 @@ tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_wa
             dw tc_periu, tc_zoom, tc_fire, tc_kill                                ; 3
             dw tc_dock                                                            ; 4
             ASSERT ($-tut_ctab)/2 == TUT_N
-tc_yes: or 1
-        ret
-tc_no:  xor a
-        ret
 tc_rud:     ld a,(rudder)
             or a
             ret
@@ -143,28 +139,32 @@ tc_elec:    ld a,(engine)       ; 0 electric
             or a
             jr z,tc_yes
             jr tc_no
+tc_yes: or 1
+        ret
+tc_no:  xor a
+        ret
 tc_dive:    ld a,(sub_depth+1)
             cp 12
-            jp nc,tc_yes
-            jp tc_no
+            jr nc,tc_yes
+            jr tc_no
 tc_hold:    ld a,(sub_depth+1)  ; 10..20 m keel depth with the tanks near the red mark
             sub 10
             cp 11
-            jp nc,tc_no
+            jr nc,tc_no
             ld a,(ballast)
             sub 116
             cp 25
-            jp nc,tc_no
-            jp tc_yes
+            jr nc,tc_no
+            jr tc_yes
 tc_periu:   ld a,(peri_up)
             or a
             ret z
             ld a,(sub_depth+1)
             cp 15
-            jp nc,tc_no
+            jr nc,tc_no
             cp 6
-            jp nc,tc_yes
-            jp tc_no
+            jr nc,tc_yes
+            jr tc_no
 tc_zoom:    ld a,(zoom)
             or a
             ret
@@ -176,12 +176,12 @@ tc_kill:    ld a,(kills+T_FREIGHTER)
             ret
 tc_deep:    ld a,(sub_depth+1)
             cp 40
-            jp nc,tc_yes
-            jp tc_no
+            jr nc,tc_yes
+            jr tc_no
 tc_surf:    ld a,(sub_depth+1)
             cp 6
-            jp c,tc_yes
-            jp tc_no
+            jr c,tc_yes
+            jr tc_no
 tc_diesel:  ld a,(engine)
             or a
             ret
@@ -190,15 +190,15 @@ tc_radar:   ld a,(rad_hit)      ; radar on, an echo in the beam
             ret
 tc_radcl:   ld a,(ext_view)     ; radar view closed
             and 2
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_radoff:  ld a,(ext_view)     ; view closed and not transmitting
             and 2
             ld b,a
             ld a,(rad_tx)
             or b
-            jp z,tc_yes
-            jp tc_no
+            jr z,tc_yes
+            jr tc_no
 tc_dock:    ld a,(docked)
             or a
             ret

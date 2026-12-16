@@ -99,7 +99,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>IRÁNYÍTÁS</td><td>Csak billentyűzet / billentyűzet + belső joystick / billentyűzet + külső joystick.</td></tr>
 <tr><td>NEHÉZSÉG</td><td>Könnyű / normál / nehéz (lásd lent).</td></tr>
 <tr><td>NYELV</td><td>Magyar / angol. Minden szöveg, a küldetések és az eligazítások is átváltanak.</td></tr>
-<tr><td>ZENE</td><td>A háttérzene be- és kikapcsolása (játék közben: <kbd>F3</kbd>).</td></tr>
+<tr><td>ZENE</td><td>Minden zene be- és kikapcsolása (menük, eligazítás, küldetés vége és küldetés közben is). Csak a küldetés közbeni zenét a BEÁLLÍTÁSOK JÁTÉKZENE pontja vagy játék közben az <kbd>F3</kbd> kapcsolja.</td></tr>
 <tr><td>BILLENTYŰK ÁTDEFINIÁLÁSA</td><td>Bármelyik játékbeli funkció tetszőleges billentyűre tehető (lásd lent).</td></tr>
 <tr><td>BEÁLLÍTÁSOK</td><td>Almenü: a célzási segéd, a térképjelölések, az égbolt rajza és a szonárcsippanás kapcsolható ki és be (lásd lent).</td></tr>
 <tr><td>KILÉPÉS A JÁTÉKBÓL</td><td>Vissza az IS-BASIC-be.</td></tr>
@@ -110,10 +110,11 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>CÉLZÁSI SEGÉD: BE / KI</td><td>A periszkópban egy kis sárga ▼ jel mutatja, hová kell célozni, hogy a torpedó eltalálja a hajót (10. fejezet).</td></tr>
 <tr><td>TÉRKÉPJELÖLÉSEK: BE / KI</td><td>A teljes térképen (<kbd>TAB</kbd>) a radar friss kontaktjai 9 km-en túl is, a 9 km-en belüli hajók akkor is, ha éppen nem látod és nem hallod őket, és a <b>piros gyűrű</b> azokon a hajókon, amelyek bemértek és vadásznak rád (7. fejezet).</td></tr>
 <tr><td>ÉGBOLT RAJZA: BE / KI</td><td>A felhők, a nap, a hold és a csillagok (kikapcsolva kicsit gyorsabb a játék, lásd a 17. fejezetet).</td></tr>
-<tr><td>SZONÁRCSIPPANÁS: BE / KI</td><td>Víz alatt (10 m alatt) időnként halk, sejtelmes szonárcsippanás szól, hol balról, hol jobbról: csak hangulat, nem jelez hajót. A vadászó rombolók ASDIC-pingje ettől függetlenül mindig szól (20. fejezet).</td></tr>
+<tr><td>SZONÁRCSIPPANÁS: BE / KI</td><td>Víz alatt (14 m gerincmélység alatt) időnként halk, sejtelmes szonárcsippanás szól, hol balról, hol jobbról: csak hangulat, nem jelez hajót. A vadászó rombolók ASDIC-pingje ettől függetlenül mindig szól (20. fejezet).</td></tr>
+<tr><td>JÁTÉKZENE: BE / KI</td><td>A küldetés közbeni halk háttérdallam. Kikapcsolva küldetés közben csak a hajó, a tenger és a fegyverek hangja szól; a címkép, a menük, az eligazítás és a küldetés végének zenéje megmarad. Játék közben az <kbd>F3</kbd> ugyanezt kapcsolja.</td></tr>
 </table>
 <div class="note"><b>Valósághű játék:</b> a célzási segéd és a térképjelölések <b>kényelmi segítségek</b>, a valóságban nem léteztek: a parancsnok fejben, a periszkópon át becsülte meg a cél sebességét és irányát, és senki nem mondta meg neki, melyik romboló mérte be. Ha valósághűen akarsz játszani, kapcsold ki mindkettőt: a célzáshoz akkor magadnak kell megbecsülnöd az előretartást, a térképen pedig csak azok a hajók látszanak, amelyeket éppen látsz vagy hallasz. Alapállapotban mindkettő be van kapcsolva. Az égbolt rajza és a szonárcsippanás nem segítség, csak látvány és hangulat.</div>
-<figure><img src="img/v26_hu_settings.png" style="width:60%"><figcaption>1/b. ábra – A BEÁLLÍTÁSOK almenü: a célzási segéd kijelölve (piros), alatta a térképjelölések, az égbolt rajza, a szonárcsippanás és a VISSZA.</figcaption></figure>
+<figure><img src="img/v26_hu_settings.png" style="width:60%"><figcaption>1/b. ábra – A BEÁLLÍTÁSOK almenü: a célzási segéd kijelölve (piros), alatta a térképjelölések, az égbolt rajza, a szonárcsippanás, a játékzene és a VISSZA.</figcaption></figure>
 <h3>Billentyűk átdefiniálása</h3>
 <p>A főmenü <b>BILLENTYŰK ÁTDEFINIÁLÁSA</b> pontja két oszlopban mutatja a játék 34 funkcióját és a hozzájuk tartozó billentyűt. A <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> választ,
 az <kbd>ENTER</kbd> (vagy <kbd>SPACE</kbd>) után a játék azt kéri: <b>„NYOMD MEG AZ ÚJ BILLENTYŰT!”</b>. A lenyomott billentyű a kiválasztott funkcióé lesz.
@@ -476,7 +477,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>1</kbd></td><td>Rádió: konvojjelentés Máltának és a társaknak (csak ha láttad vagy hallottad a konvojt)</td></tr>
 <tr><td><kbd>2</kbd></td><td>Rádió: támadási jel – a konvojt követő társ-tengeralattjárók támadnak</td></tr>
 <tr><td><kbd>3</kbd></td><td>Rádió: helyzetjelentést kér a következő szövetséges egységtől</td></tr>
-<tr><td><kbd>F3</kbd></td><td>Zene be/ki</td></tr>
+<tr><td><kbd>F3</kbd></td><td>Küldetés közbeni zene be/ki (a menük zenéje marad)</td></tr>
 <tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Szünet. Szünetben <kbd>M</kbd>: vissza a főmenübe, más billentyű: folytatás.</td></tr>
 <tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Mentés / betöltés: előbb kiválasztod az öt mentési hely egyikét (3. fejezet)</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Feladat és tipp</b>: mi a küldetés célja, hol tartasz, mennyi időd van, mi a következő lépés, és egy tanács a mostani helyzetre. Utána <kbd>SPACE</kbd>: billentyűk, <kbd>ESC</kbd> vagy újra <kbd>H</kbd>: vissza.</td></tr>
@@ -969,7 +970,7 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 <tr><td><b>Zúgó hullámtörés</b></td><td>Viharos tenger: a hullámok <b>20 m-nél sekélyebben</b> hallatszanak.</td></tr>
 <tr><td><b>Szélzúgás</b></td><td>Viharos szél, csak a <b>felszínen</b>.</td></tr>
 </table>
-<p><b>Zene.</b> A címképen induló szól; az eligazításon lelkesítő dallam; küldetés közben halk, ismétlődő háttérdallam; sikeres küldetés után győzelmi zene, kudarc után szomorú dallam, a hajó elvesztésekor Chopin gyászindulójának motívuma; a hadjárat végén ünnepi induló.</p>
+<p><b>Zene.</b> A címképen induló szól; az eligazításon lelkesítő dallam; küldetés közben halk, ismétlődő háttérdallam; sikeres küldetés után győzelmi zene, kudarc után szomorú dallam, a hajó elvesztésekor Chopin gyászindulójának motívuma; a hadjárat végén ünnepi induló. A küldetés közbeni háttérdallam külön kikapcsolható (BEÁLLÍTÁSOK JÁTÉKZENE, játék közben <kbd>F3</kbd>), a többi zene ettől megmarad.</p>
 <p>A mélységmérő (<kbd>L</kbd>) és a radar (<kbd>Y</kbd>) a játékban hangtalan: a mélységmérőt a papírszalagon, a radart az A-képernyőn olvasod le.</p>
 
 <h2 class="brk">21. A technológia és a kihívások</h2>

@@ -250,6 +250,7 @@ log_name:   db 11,"THEDEEP.LOG"
 hof_name:   db 11,"THEDEEP.HOF"
 ctrl_mode:  db 1
 music_on:   db 1
+mus_game:   db 1            ; SETTINGS: music during the mission (F3 toggles it)
 sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
 aid_aim:    db 1            ; SETTINGS: aiming aid (aim.asm) - not in reality
 aid_map:    db 1            ; SETTINGS: chart contacts + who detected us

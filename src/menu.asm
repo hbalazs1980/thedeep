@@ -8,6 +8,7 @@ MS_SKY      equ 4               ; special items 4..7: on/off settings (ms_tab)
 MS_AIM      equ 5
 MS_MAP      equ 6
 MS_SON      equ 7
+MS_GMUS     equ 8               ; music during the mission (mus_game)
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -165,6 +166,7 @@ ms_tab:     dw sky_on, y_sky
             dw aid_aim, y_aim
             dw aid_map, y_map
             dw son_on, y_son
+            dw mus_game, y_gmus
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
 diff_strs:  dw s_diff0, s_diff1, s_diff2
 
@@ -311,7 +313,7 @@ set_menu:
 .again: ld hl,st_def
         ld de,y_mset
         call menu_run
-        cp 4
+        cp 5
         jr nc,.back             ; BACK or ESC
         push af
         add a,a
@@ -329,8 +331,8 @@ set_menu:
         jr .again
 .back:  ld a,8
         jp main_menu.again
-st_def:     db 5 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on, son_on
+st_def:     db 6 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, s_mback
+st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game
 
 mode_menu:
         xor a

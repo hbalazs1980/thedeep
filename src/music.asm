@@ -13,7 +13,10 @@ MC_SIZE equ 9
 
 music_title:    ld hl,tune_title
                 jr music_play
-music_game:     ld hl,tune_game
+music_game:     ld a,(mus_game)        ; SETTINGS / F3: music during the mission
+                or a
+                jr z,music_stop
+                ld hl,tune_game
                 jr music_play
 music_victory:  ld hl,tune_victory
                 jr music_play

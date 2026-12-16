@@ -299,9 +299,11 @@ game_loop:
         jr .nir0
 .nmesc: KEYHIT K_F3
         jr z,.nf3
-        ld a,(music_on)
+        ld hl,mus_game          ; F3: mission music on/off (menus keep theirs)
+        ld a,(hl)
         xor 1
-        ld (music_on),a
+        ld (hl),a
+        call music_game
 .nf3:   ld a,(in_reset)
         or a
         jr z,.nir
