@@ -4,7 +4,7 @@ capsA=json.load(open('/tmp/vv/capsA.json'))
 caps={}
 for seg,n,t in capsA+json.load(open('/tmp/vv/capsC.json')): caps.setdefault(seg,[]).append((n,t))
 caps['A4']=[(0,'Torpedótámadás periszkópmélységből a konvoj ellen')]
-caps['A5']=[(0,'Mélységi bombák: a kísérők vadásznak ránk'),(140,'5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk'),(266,'Bedőltek: a kísérők abbahagyják a vadászatot')]
+caps['A5']=[(0,'Mélységi bombák: a kísérők vadásznak ránk'),(282,'5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk'),(398,'Bedőltek: a kísérők abbahagyják a vadászatot')]
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
 caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
@@ -17,8 +17,8 @@ K=lambda *t: ('card',list(t))
 pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),
  K('Az őrjárat indul','Szabad őrjárat Málta előtt, délelőtt'),('A2',0,None),('A3',0,560),
  K('Később','70 m mélyen, a konvojt keressük'),('A3',848,1230),
- K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),('A4b',0,230),
- K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,520),
+ K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),('A4b',0,300),K('Kicsivel később','a teherhajó elsüllyed'),('A4b',640,940),
+ K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,600),
  K('Új jelenet','a felszínen, a konvoj 2 km-re'),('C0',0,None),
  K('Új jelenet','légitámadás a felszínen'),('B1',0,None),
  K('Közeledik a gép','a Lewis-géppuskához'),('B2',0,None),
@@ -37,7 +37,7 @@ parts.append(card('title',['THE DEEP','Tengeralattjáró-szimulátor Enterprise 
 for k,pc in enumerate(pieces):
     if pc[0]=='card': parts.append(card('k%02d'%k,pc[1],3)); continue
     seg,a,b=pc
-    if os.environ.get('ONLY') and k!=int(os.environ['ONLY']): parts.append('%s/p%02d.mp4'%(O,k)); continue   # keep the other pieces as built
+    if os.environ.get('ONLY') and k not in [int(v) for v in os.environ['ONLY'].split(',')]: parts.append('%s/p%02d.mp4'%(O,k)); continue   # keep the other pieces as built
     n=cnt(seg); b=n if b is None else b
     L=b-a
     cl=[(x,t) for x,t in caps.get(seg,[])]

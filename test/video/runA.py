@@ -55,16 +55,32 @@ s.mark('Mélyen: kívülről, aztán a hidrofon: a konvoj hajóit hallja').rk('0
 s.mark('L: mélységmérő: a tengerfenék és a mi mélységünk szalagja').rk('34',300).rk('34',200)
 s.re()
 # A4: attack (vid3m placement + recording)
-i0=L.index('wait 2400')+1
+i0=L.index('wait 2400')+1; GSDONE=False
 s.rs('A4').mark('Torpedótámadás periszkópmélységből a konvoj ellen'); s.seg=None
 for x in L[i0:]:
     if x.startswith('shot v'): x='shot A4_'+x[6:]
     if x.startswith('wav'): x='wav A4.wav'
     s.o.append(x.replace('w16 sub_head 37376','w16 sub_head 35840'))
     if x=='w16 sub_spd 0': s.o+=['w16 rnd_state 12345','pokes ext_view 0','pokes force_full 2','pokes need_pal 1']   # repeatable convoy moves
-s.o.append('dump %X %d shipsb.bin'%(0xC1*0x4000+0x1529,544)); s.o.append('dump 3054E0 8 subb.bin')
-s.rs('A4b').p('pokes ships+171 0','pokes ships+198 190','pokes ships+205 0','pokes ships+232 190','pokes ships+112 0','pokes ships+113 0','w16 peri_rel 63136').mark('T: időgyorsítás – megvárjuk, amíg a teherhajó elsüllyed').rk('14',40).rk('14',40).r(700).rk('14',30).rk('14',30).rk('14',30).r(60).re()
-s.rs('A5').mark('Mélységi bombák. 5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk').p('pokes ships+171 1','pokes ships+198 0','pokes ships+187 0','pokes ships+178 192','pokes ships+179 192','pokes ships+173 128','pokes ships+174 12','pokes ships+176 162','pokes ships+177 157','pokes ships+183 131','pokes ships+184 11','pokes ships+185 162','pokes ships+186 157','pokes ships+205 1','pokes ships+232 0','pokes ships+221 0','pokes ships+212 64','pokes ships+213 64','pokes ships+207 90','pokes ships+208 10','pokes ships+210 228','pokes ships+211 157','pokes ships+217 131','pokes ships+218 11','pokes ships+219 162','pokes ships+220 157','pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0','pokes ext_view 1','pokes force_full 2','pokes need_pal 1').r(300).rk('1C',300).r(900).re()
+    if x=='pokes telegraph 1' and not GSDONE:   # the whole game state at the attack start (saved from a good run): A4 no longer depends on A3
+        g=open('/tmp/sub/test/video/a4_gs.bin','rb').read(); r=open('/tmp/sub/test/video/a4_rnd.bin','rb').read()
+        s.o.append('pokep %X %s'%(0x304000+0x54CD-0x4000,' '.join('%X'%v for v in g)))
+        s.o.append('pokep %X %s'%(0x304000+0x544D-0x4000,' '.join('%X'%v for v in r)))
+        s.o+=['pokes ext_view 0','pokes force_full 2','pokes need_pal 1']; GSDONE=True
+
+s.o.append('dump %X 220 shipsb.bin'%(0xC1*0x4000+0x1529)); s.o.append('dump 3054E0 8 subb.bin')
+s.rs('A4b').p('pokes ships+171 0','pokes ships+198 190','pokes ships+205 0','pokes ships+232 190','pokes ships+239 0','pokes ships+266 190','w16 peri_rel 63370','pokes ships+112 0','pokes ships+113 0','pokes telegraph 1','w16 sub_spd 0','pokes sub_depth+1 11','pokes ballast 128','w16 sub_vz 0').mark('A torpedótalálat után a teherhajó lángol és lassan elsüllyed').r(1900).re()
+s.o.append('dump 3054E0 8 subc.bin')
+SX,SY=2846,40688   # our position at A5 (we stop in A4b)
+P=[]
+def w(o,v): P.append('pokes ships+%d %d'%(o,v))
+for base,dx,dy,hd in ((170,253,0,192),(204,-297,66,64)):   # two escorts close by, hunting us
+    x,y=SX+dx,SY+dy
+    w(base+1,1); w(base+28,0); w(base+17,0); w(base+8,hd); w(base+9,hd)
+    w(base+3,x&255); w(base+4,x>>8); w(base+6,y&255); w(base+7,y>>8)
+    w(base+13,SX&255); w(base+14,SX>>8); w(base+15,SY&255); w(base+16,SY>>8)
+w(239,0); w(266,190)   # the third escort stays away (deaf)
+s.rs('A5').mark('Mélységi bombák. 5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk').p(*P).p('pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0','pokes ext_view 1','pokes force_full 2','pokes need_pal 1').r(560).p('w16 rnd_state 31337').rk('1C',300).r(900).re()
 s.o.append('dump %X %d ships.bin'%(0xC1*0x4000+0x1529,544))
 s.o.append('dump 3054E0 8 sub.bin')
 s.save('vidA'); s.savecaps('/tmp/vv/capsA.json')

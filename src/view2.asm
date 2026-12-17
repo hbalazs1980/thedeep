@@ -326,8 +326,26 @@ draw_hydro:
         add ix,de
         dec b
         jp nz,.cl
+        ; the bubble table still moves (the outside view shares it, and it
+        ; keeps rnd's sequence as before), but the hydrophone draws no bubbles
+        ld ix,bubbles
+        ld b,8
+.bl:    ld a,(ix+1)
+        sub 2
+        cp 22
+        jr c,.bnew
+        cp 121
+        jr c,.bok
+.bnew:  call rnd
+        ld (ix+0),a
+        ld a,120
+.bok:   ld (ix+1),a
+        inc ix
+        inc ix
+        djnz .bl
         ; own noise on the baseline (Balazs: no rising bubbles): 8 thin
         ; random spikes, 1..kn+3 rows; the faster we go, the taller the grass
+        ; (own generator: the game's rnd sequence is not touched)
         ld a,(sub_spd+1)
         or a
         jp p,.sp
@@ -335,8 +353,8 @@ draw_hydro:
 .sp:    add a,3
         ld (.kn+1),a
         ld b,8
-.bl:    push bc
-        call rnd
+.gl:    push bc
+        call .grnd
         and 15
 .kn:    cp 3
         jr c,.bh
@@ -351,7 +369,7 @@ draw_hydro:
         jr c,.bt
         ld a,b
         ld (hy_new),a
-.bt:    call rnd
+.bt:    call .grnd
         ld e,a
         ld d,0
         ld hl,32
@@ -361,7 +379,23 @@ draw_hydro:
         ld a,3
         call vfill
         pop bc
-        djnz .bl
+        djnz .gl
+        jr .gdone
+.grnd:  push bc
+        ld a,(.gs+1)            ; x = (x*5+1) xor R
+        ld c,a
+        add a,a
+        add a,a
+        add a,c
+        inc a
+        ld c,a
+        ld a,r
+        xor c
+        ld (.gs+1),a
+        pop bc
+.gs:    ld a,0
+        ret
+.gdone:
         ; remember what this buffer holds: bar top, bubble positions
         call hy_slot
         ld a,(hy_new)
