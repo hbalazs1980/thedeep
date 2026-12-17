@@ -150,7 +150,7 @@ gun_draw:
         ld a,c
         call .sx
         pop de
-        ld a,1
+        ld a,2                  ; naval grey (Balázs: dark gun hard to see)
         call hline
         pop hl
         jr .shape

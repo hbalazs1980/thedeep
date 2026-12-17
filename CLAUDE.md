@@ -447,3 +447,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Hydrophone grass uses its OWN generator (.grnd: r-register + LCG) and the old bubble-table update is kept (no drawing) so the game's rnd stream is unchanged.
 - runA.py A4 start pokes a saved full game state (test/video/a4_gs.bin at 0x54CD GS block, a4_rnd.bin at rnd_state) via harness `pokep`, so the convoy scenario no longer depends on code layout. A4b: escorts 5-7 deafened (SH_LOST 190), boat stopped (telegraph 1, sub_spd 0, depth 11). A5: `w16 rnd_state 31337` before the decoy (seed 777 = not fooled). Caption frames A5: oil 282, fooled 398.
 - Do not remove the `dump` lines in runA.py: they change harness timing.
+
+### Bridge gun naval grey (2026-12-17 ~15:20, Balázs: "Ez a szürke löveg itt nem látszódik")
+- gund.asm `.shape` hline colour 1 -> 2: the 12-pdr and Lewis seen from the bridge were colour 1 (same as the dark bridge front, nearly invisible on the dark sea); now colour 2 (grey, the bridge-front top line). Manual text "hajószürke színben" / "in naval grey" (ch. guns).
+- Old screenshots/video frames recoloured by test/doc/patchgun.py (bridge = uniform colour-2 line at screen row 306 over colour-1 front at 309; gun = colour-1 components in rows 272..305 touching row 305, < 60 px wide -> colour 2): 16 manual images, 1069 video ppm frames (test/video/patchgun_frames.py on /tmp/rg/vid*_1024), then full assemble.py. Video v11. test/gunb_hu.src is stale (stays on a briefing page).
