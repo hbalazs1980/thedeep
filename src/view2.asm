@@ -1673,6 +1673,9 @@ map_land:
         cp 2
         jr c,.cv                ; low land: 1
         ld b,a
+        ld a,(ml_s)             ; X2 and closer: all land plain sand
+        cp 4                    ; (Balázs: no chessboard at big cells)
+        jr nc,.cl1
         ld a,(ml_cy)
         xor c
         and 1
