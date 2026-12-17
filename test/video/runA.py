@@ -51,7 +51,7 @@ for i in range(8):
     s.r(100); s.p('peeks sub_depth 2')
     if i==3: s.p('pokes sub_depth+1 70','pokes ballast 128','w16 sub_vz 0')   # in the cut after A3 560: the dive alone rose back to the surface
 s.rk('14',30).rk('14',30).rk('14',30).rk('14',30)
-s.p('pokes sub_depth+1 70','pokes ballast 128','w16 sub_vz 0','pokes force_full 2','pokes need_pal 1')   # after the card: 70 m (the dive alone rose back to the surface in this build)
+s.p('pokes sub_depth+1 70','pokes ballast 128','w16 sub_vz 0','pokes force_full 2','pokes need_pal 1','pokep %X %s'%(0x304000+0x585A-0x4000,' '.join(['BA 46']*16)),'pokes echo_n 16','pokes echo_pos 16','pokes echo_on 1')   # after the card: the sounder tape shows the last minutes at 70 m over a 186 m seabed (Balázs: the tape showed us on the surface): 70 m (the dive alone rose back to the surface in this build)
 s.mark('Mélyen: kívülről, aztán a hidrofon: a konvoj hajóit hallja').rk('04',150).rk('04',60).rk('00',100).rk('00',60)
 s.mark('L: mélységmérő: a tengerfenék és a mi mélységünk szalagja').rk('34',300).rk('34',200)
 s.re()

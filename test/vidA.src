@@ -8274,6 +8274,10 @@ pokes ballast 128
 w16 sub_vz 0
 pokes force_full 2
 pokes need_pal 1
+pokep 30585A BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46 BA 46
+pokes echo_n 16
+pokes echo_pos 16
+pokes echo_on 1
 down 04
 wait 2
 shot A3_0848.ppm
