@@ -91,7 +91,7 @@ pokes tr_seen 255
 wait 30
 pokes tr_seen 255
 wait 30
-wait 800
+wait 1500
 peeks tut_step 1
 peeks sub_depth 2
 pokes tut_air 0
@@ -109,7 +109,6 @@ pokes engine 0
 wait 200
 peeks tut_step 1
 peeks sub_depth 2
-shot s1.ppm
 wait 700
 peeks tut_step 1
 peeks sub_depth 2
@@ -137,27 +136,26 @@ peeks sub_depth 2
 wait 700
 peeks tut_step 1
 peeks sub_depth 2
-shot s2.ppm
 pokes sub_depth+1 4
 pokes ballast 0
 w16 sub_vz 0
 wait 300
 peeks tut_step 1
 peeks sub_depth 2
-shot s3.ppm
 down 0B
 wait 14
 up 0B
 wait 150
-shot s4.ppm
 down 0B
 wait 14
 up 0B
 wait 300
 peeks tut_step 1
 peeks sub_depth 2
-shot s5.ppm
-wait 400
-shot s6.ppm
-wait 600
+wait 900
 shot s7.ppm
+down 46
+wait 14
+up 46
+wait 900
+shot s8.ppm

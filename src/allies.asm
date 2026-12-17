@@ -183,17 +183,6 @@ zmap:   ld a,SEG_VB
 ; ---------------------------------------------------------------------
 ; radio: A = message, IX = sender.  Received only near the surface
 ; (periscope depth or above); otherwise kept until we come up.
-; A = slot -> IX (clobbers B, DE)
-slot_ix:
-        ld ix,ships
-        ld de,SH_SIZE
-        or a
-        ret z
-        ld b,a
-.l:     add ix,de
-        djnz .l
-        ret
-
 radio_msg:
         ld (radio_q),a
         ld (radio_ix),ix
@@ -219,83 +208,9 @@ radio_tick:
 
 ; ---------------------------------------------------------------------
 ; radio keys: 1 contact report, 2 attack signal, 3 status request
-radio_key:
-        ld b,a
-        ld a,(sec_cond+1)       ; tower below 50%: radio out
-        cp 50
-        jr nc,.rok
-        ld de,m_radiod
-        ld a,2
-        jp post_msg
-.rok:
-        ld a,(sub_depth+1)
-        cp 15
-        jr c,.ok
-        ld de,m_rdeep
-        ld a,3
-        jp post_msg
-.ok:    ld a,b
-        dec a
-        jr z,.report
-        dec a
-        jr z,.attack
-        ; status: next friendly unit afloat
-        ld c,MAX_SHIPS-ALLY_SLOT
-.s:     ld a,(stat_i)
-        inc a
-        cp MAX_SHIPS-ALLY_SLOT
-        jr c,.s1
-        xor a
-.s1:    ld (stat_i),a
-        add a,ALLY_SLOT
-        call slot_ix
-        ld a,(ix+SH_TYPE)
-        or a
-        jr z,.sn
-        ld a,TF_ALLY
-        call ty_flag
-        jr z,.sn
-        ld a,(ix+SH_STATE)
-        cp ST_SINK
-        jr z,.sn
-        ld a,RM_STATUS
-        jr radio_msg
-.sn:    dec c
-        jr nz,.s
-        ld de,m_rnoal
-        ld a,3
-        jp post_msg
-.report:
-        ; a convoy ship seen or heard?
-        ld ix,ships
-        ld b,CONV_SLOTS
-        ld de,SH_SIZE
-.r:     ld a,(ix+SH_TYPE)
-        or a
-        jr z,.rn
-        ld a,(ix+SH_SEEN)
-        or a
-        jr nz,.got
-.rn:    add ix,de
-        djnz .r
-        ld de,m_rnone
-        ld a,3
-        jp post_msg
-.got:   ld hl,(conv_obj+3)
-        ld (rep_x),hl
-        ld hl,(conv_obj+6)
-        ld (rep_y),hl
-        ld a,1
-        ld (rep_on),a
-        ld de,m_rsent
-        ld a,1
-        jp post_msg
-.attack:
-        ld a,1
-        ld (atk_sig),a
-        ld de,m_ratk
-        ld a,1
-        jp post_msg
+radio_key:                      ; A = 1 report, 2 attack, 3 status, 4 reply (7)
+        ld hl,rk_key            ; code3 (src/radio.asm) since 2026-12-17
+        jp yc_hl
 
 al_hits:    db 0
 al_f:       db 0

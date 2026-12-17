@@ -5,8 +5,14 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'brfc', 'finc', 'slotc', 'airc', 'subc', 'subd', 'subp', 'subq', 'subr', 'ech_hu', 'ech_en']
-extra = sorted(f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES)
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'brfc', 'finc', 'slotc', 'airc', 'subc', 'subd', 'subp', 'subq', 'subr', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en']
+# txm_hu / txm_en: the training-menu overlay code (trm) + that language's texts
+_PARTS = ('trm', 'txmt_hu', 'txmt_en')
+if os.path.exists(os.path.join(BIN, 'trm.bin')):
+    _c = open(os.path.join(BIN, 'trm.bin'), 'rb').read()
+    for _l in ('hu', 'en'):
+        open(os.path.join(BIN, 'txm_%s.bin' % _l), 'wb').write(_c + open(os.path.join(BIN, 'txmt_%s.bin' % _l), 'rb').read())
+extra = sorted(f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS)
 ENTRIES += extra
 def write_inc():
     with open(os.path.join(ROOT, 'src', 'gen', 'dat.inc'), 'w') as f:

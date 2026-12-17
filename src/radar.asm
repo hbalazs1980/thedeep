@@ -21,6 +21,7 @@ RAD_AIR     equ 15000
 ; every tick (sim.asm): Y radar view, U transmitter, ; echo sounder
 rad_keys:                       ; A = map_on
         call gun_tick           ; gun.asm: Lewis gun timer
+        call rq_tick            ; radio.asm: answers to our signals
         push af
         call rad_lamps
         KEYHIT K_Y

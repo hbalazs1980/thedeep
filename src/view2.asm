@@ -695,7 +695,68 @@ render_ext:
         pop bc
         djnz .ab
         ret
-.lab:   ld a,3
+.lab:   ld ix,torps             ; enemy torpedoes running over us (torp.asm
+        ld b,MAX_TORP           ; etorp_one: +1 = metres along our hull)
+.et:    push bc
+        ld a,(ix+0)
+        or a
+        jr z,.etn
+        bit 6,(ix+11)
+        jr z,.etn
+        ld a,(sub_depth+1)      ; it runs at ~4 m: row = boat row - 3*depth + 20
+        ld c,a
+        add a,a
+        jr c,.etn
+        add a,c
+        jr c,.etn
+        ld c,a
+        ld a,(ext_by)
+        add a,20
+        sub c
+        jr c,.etn
+        cp VIEW_H-3
+        jr nc,.etn
+        ld b,a
+        ld a,(ix+1)             ; x = 160 + 3 * metres (bow to the right)
+        ld l,a
+        rla
+        sbc a,a
+        ld h,a
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de
+        ld de,160-10            ; 7 m long: 21 px
+        add hl,de
+        bit 7,h
+        jr nz,.etn
+        ld de,299
+        or a
+        sbc hl,de
+        jr nc,.etn
+        add hl,de
+        ex de,hl                ; DE = x0
+        ld hl,21
+        add hl,de
+        push bc
+        push de
+        push hl
+        ld c,2                  ; the dark body
+        ld a,1
+        call fill_box
+        pop hl
+        pop de
+        pop bc
+        dec b                   ; its white bubble wake just above
+        dec b
+        ld c,1
+        ld a,3
+        call fill_box
+.etn:   pop bc
+        ld de,TP_SIZE
+        add ix,de
+        djnz .et
+        ld a,3
         ld (txt_fg),a
         xor a
         ld (txt_bg),a

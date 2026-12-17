@@ -127,7 +127,7 @@ torp_one:
         sbc hl,de
         jr nc,.nx
         pop bc
-        jr torp_hit
+        jp torp_hit
 .nx:    pop bc
         ld de,SH_SIZE
         add iy,de
@@ -152,8 +152,33 @@ etorp_one:
         jr c,.end
         ld (ix+9),l
         ld (ix+10),h
-        call obj_delta
+        call obj_delta          ; DE = dx, HL = dy
+        push de
+        push hl
         call approx_dist
+        ld (et_d),hl
+        pop hl
+        pop de
+        res 6,(ix+11)           ; within 128 m: shown in the outside view
+        push hl                 ; (Balazs: "lássuk a torpedót a külső nézetben")
+        ld hl,(et_d)
+        add hl,hl               ; within 128 m only: the along fits a byte
+        ld a,h
+        pop hl
+        or a
+        jr nz,.far
+        call atan2              ; H = bearing
+        ld a,(sub_head+1)
+        neg
+        add a,h
+        call cos_a              ; along our hull: dist * cos(relative bearing)
+        ld l,a
+        ld a,(et_d)
+        call smul8
+        ld (ix+1),l             ; metres, + = ahead (|along| < 128)
+        set 6,(ix+11)
+        set 5,(ix+11)           ; has been close (lesson 10 waits for it)
+.far:   ld hl,(et_d)
         ld de,40
         or a
         sbc hl,de
@@ -167,6 +192,8 @@ etorp_one:
 .end:   ld (ix+0),0
         ld hl,et_pass3
         jp zc_hl
+
+et_d:   dw 0
 
 ; IX = torpedo, IY = ship
 torp_hit:

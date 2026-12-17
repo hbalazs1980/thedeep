@@ -1,0 +1,175 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+wait 1500
+pokes sub_depth+1 22
+pokes ballast 255
+pokes tut_step 55
+wait 200
+down 04
+wait 14
+up 04
+wait 100
+down 1C
+wait 14
+up 1C
+wait 10
+peeks tut_step 1
+peeks oil_t 1
+shot o00.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o01.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o02.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o03.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o04.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o05.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o06.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o07.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o08.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o09.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o10.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o11.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o12.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o13.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o14.ppm
+wait 30
+peeks tut_step 1
+peeks oil_t 1
+shot o15.ppm
+wait 30

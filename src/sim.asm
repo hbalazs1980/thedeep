@@ -327,6 +327,9 @@ handle_input:
         KEYHIT K_3
         ld a,3
         call nz,radio_key
+        KEYHIT K_7              ; 7: answer the last radio message (Balazs)
+        ld a,4
+        call nz,radio_key
         ; gun sight: every SPACE press fires (latched, so quick taps count);
         ; Lewis sight: fires while SPACE is held (Balazs 2026-12-17), a short
         ; burst each time the muzzle flash has died down (mg_fl)

@@ -481,7 +481,7 @@ STRINGS = [
  ('k_11', 'H/K/D     TIPP/BILL/SÉR L/; MÉLYSÉGMÉRŐ', 'H/K/D     HINT/KEYS/DMG L/; ECHO SOUNDER'),
  ('k_12', 'STOP/ESC  SZÜNET (SZÜNETBEN M: FŐMENÜ)', 'STOP/ESC  PAUSE (THEN M: MAIN MENU)'),
  ('k_13', 'JOYSTICK  TŰZ + FEL/LE: BALLASZT', 'JOYSTICK  FIRE + UP/DOWN: BALLAST'),
- ('k_14', '4/5/6     SORTŰZ, OLAJCSEL, JAVÍTÁS', '4/5/6     SALVO, DECOY, REPAIR'),
+ ('k_14', '4/5/6/7   SORTŰZ,CSEL,JAVÍTÁS,VETTEM', '4/5/6/7   SALVO,DECOY,REPAIR,ROGER'),
  ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
  ('s_fin2', 'A HMS UNDERTOW HAZATÉRT MÁLTÁRA', 'HMS UNDERTOW IS HOME IN MALTA'),
  ('s_fin3', 'KÖSZÖNJÜK, KAPITÁNY!', 'THANK YOU, CAPTAIN!'),
@@ -611,34 +611,44 @@ STRINGS = [
  ('u_43', 'HA BOMBA ÉRT, ITT LÁTOD, MI SÉRÜLT.', 'IF A BOMB HIT, SEE WHAT IS DAMAGED.'),
  ('t_44', '@^: RÁDIÓ, KÉRJ HELYZETJELENTÉST!', '@^: RADIO, ASK FOR A STATUS REPORT!'),
  ('u_44', 'CSAK 15 M FELETT HALLANAK.', 'THEY HEAR YOU ONLY ABOVE 15 M.'),
- ('t_45', 'KERESD MEG A HAJÓT, @\\: JELENTSD!', 'FIND THE SHIP, @\\: REPORT IT!'),
- ('u_45', 'ÉSZAKRA, 2 KM. @V: TÉRKÉP.', 'NORTH, 2 KM. @V: CHART.'),
- ('t_46', '@]: TÁMADÁSJEL A TÁRSAKNAK!', '@]: SIGNAL THE ATTACK!'),
- ('u_46', 'ERRE A TÁRSAK IS TÁMADNAK.', 'THEN THE OTHERS ATTACK TOO.'),
- ('t_47', 'SÜLLYESSZÉTEK EL EGYÜTT!', 'SINK THE SHIP TOGETHER!'),
- ('u_47', 'TORPEDÓ VAGY LÖVEG.', 'TORPEDO OR GUN.'),
- ('t_48', '@[: SÉRÜLÉSJELENTÉS!', '@[: DAMAGE REPORT!'),
- ('u_48', 'TORONY, GÉPTÉR SÉRÜLT.', 'TOWER, ENGINES HIT.'),
- ('t_49', '6: JAVÍTÓCSAPAT MUNKÁBA!', '6: REPAIR PARTY TO WORK!'),
- ('u_49', 'CSAK 60%-IG JAVÍTANAK.', 'THEY REPAIR UP TO 60%.'),
- ('t_50', '@X: GYORSÍTS, VÁRJ 60%-IG!', '@X: WARP, WAIT FOR 60%!'),
- ('u_50', 'ELLENSÉG MELLETT SZÜNETEL.', 'PAUSES WITH ENEMY NEAR.'),
- ('t_51', 'KERESD A TENGERALATTJÁRÓT!', 'FIND THE SUBMARINE!'),
- ('u_51', 'ÉSZAKRA, A FELSZÍNEN.', 'NORTH, ON THE SURFACE.'),
- ('t_52', '4: SORTŰZ, @K: TŰZ!', '4: SALVO, @K: FIRE!'),
- ('u_52', '2-4 TORPEDÓ LEGYEZŐBEN.', '2-4 TORPEDOES IN A FAN.'),
- ('t_53', 'MERÜLJ 20 M ALÁ!', 'DIVE BELOW 20 M!'),
- ('u_53', 'A TORPEDÓ FÖLÖTTED HÚZ EL.', 'TORPEDOES PASS OVER YOU.'),
- ('t_54', '5: OLAJ- ÉS RONCSCSEL!', '5: OIL AND DEBRIS DECOY!'),
- ('u_54', 'A KÍSÉRŐK ELHIHETIK, HOGY ODA VAGY.', 'ESCORTS MAY THINK YOU SANK.'),
- ('t_55', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
- ('u_55', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
+ ('t_45', '7: VÁLASZOLJ A TÁRSNAK: VETTEM!', '7: ANSWER THE FRIEND: ROGER!'),
+ ('u_45', 'ÍGY TUDJA, HOGY HALLOTTAD.', 'THEN THEY KNOW YOU HEARD THEM.'),
+ ('t_46', 'KERESD MEG A HAJÓT, @\\: JELENTSD!', 'FIND THE SHIP, @\\: REPORT IT!'),
+ ('u_46', 'ÉSZAKRA, 2 KM. @V: TÉRKÉP.', 'NORTH, 2 KM. @V: CHART.'),
+ ('t_47', '@]: TÁMADÁSJEL A TÁRSAKNAK!', '@]: SIGNAL THE ATTACK!'),
+ ('u_47', 'ERRE A TÁRSAK IS TÁMADNAK.', 'THEN THE OTHERS ATTACK TOO.'),
+ ('t_48', 'SÜLLYESSZÉTEK EL EGYÜTT!', 'SINK THE SHIP TOGETHER!'),
+ ('u_48', 'TORPEDÓ VAGY LÖVEG.', 'TORPEDO OR GUN.'),
+ ('t_49', '@[: SÉRÜLÉSJELENTÉS!', '@[: DAMAGE REPORT!'),
+ ('u_49', 'TORONY, GÉPTÉR SÉRÜLT.', 'TOWER, ENGINES HIT.'),
+ ('t_50', '6: JAVÍTÓCSAPAT MUNKÁBA!', '6: REPAIR PARTY TO WORK!'),
+ ('u_50', 'CSAK 60%-IG JAVÍTANAK.', 'THEY REPAIR UP TO 60%.'),
+ ('t_51', '@X: GYORSÍTS, VÁRJ 60%-IG!', '@X: WARP, WAIT FOR 60%!'),
+ ('u_51', 'ELLENSÉG MELLETT SZÜNETEL.', 'PAUSES WITH ENEMY NEAR.'),
+ ('t_52', 'KERESD A TENGERALATTJÁRÓT!', 'FIND THE SUBMARINE!'),
+ ('u_52', 'ÉSZAKRA, A FELSZÍNEN.', 'NORTH, ON THE SURFACE.'),
+ ('t_53', '4: SORTŰZ, @K: TŰZ!', '4: SALVO, @K: FIRE!'),
+ ('u_53', '2-4 TORPEDÓ LEGYEZŐBEN.', '2-4 TORPEDOES IN A FAN.'),
+ ('t_54', 'TORPEDÓ JÖN! MERÜLJ 20 M ALÁ!', 'TORPEDO! DIVE BELOW 20 M!'),
+ ('u_54', 'V: NÉZD, AHOGY FÖLÖTTED ELHÚZ.', 'V: WATCH IT PASS OVER YOU.'),
+ ('t_55', '5: OLAJ- ÉS RONCSCSEL!', '5: OIL AND DEBRIS DECOY!'),
+ ('u_55', 'A KÍSÉRŐK ELHIHETIK, HOGY ODA VAGY.', 'ESCORTS MAY THINK YOU SANK.'),
+ ('t_56', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
+ ('u_56', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
  ('y_radar', 'RADAR 291W', 'RADAR 291W'),
  ('y_rkm', '0      4       8       12      16 KM', '0      4       8       12      16 KM'),
  ('y_rtgt', 'VISSZHANG:', 'ECHO RANGE:'),
  ('y_rnone', 'NINCS VISSZHANG', 'NO ECHO'),
  ('y_rdeep', 'AZ ANTENNA A VÍZ ALATT', 'ANTENNA UNDER WATER'),
  ('y_rdmg', 'A RADAR MEGSÉRÜLT', 'RADAR DAMAGED'),
+ ('y_rmal', 'MÁLTA: VETTÜK A JELENTÉST!', 'MALTA: REPORT RECEIVED!'),
+ ('y_ratt', ': VETTEM, TÁMADUNK!', ': ROGER, ATTACKING!'),
+ ('y_rgo', ': VETTEM, INDULOK!', ': ROGER, ON MY WAY!'),
+ ('y_rnoa', 'RÁDIÓ: NINCS VÁLASZ', 'RADIO: NO ANSWER'),
+ ('y_rn7', 'RÁDIÓ: NINCS MIRE VÁLASZOLNI', 'RADIO: NOTHING TO ANSWER'),
+ ('y_rcom', 'RÁDIÓ: VETTEM, JÖVÜNK, KÖVESSÉTEK!', 'RADIO: ROGER, COMING, SHADOW THEM!'),
+ ('y_rhom', 'RÁDIÓ: VETTEM, JÓ UTAT HAZA!', 'RADIO: ROGER, SAFE PASSAGE HOME!'),
+ ('y_rack', 'RÁDIÓ: VETTEM!', 'RADIO: ROGER!'),
  ('y_rno', 'NINCS RADAR: CSAK 1943-TÓL', 'NO RADAR FITTED UNTIL 1943'),
  ('y_ron', 'RADARADÁS: AZ ELLENSÉG BEMÉRHETI!', 'TRANSMITTING: ENEMY MAY DETECT IT!'),
  ('y_ropen', 'SPACE: RADARADÁS BE / KI', 'SPACE: TRANSMIT ON / OFF'),
@@ -752,6 +762,12 @@ YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
 _SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
+# training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,
+# loaded over tx_block only while those pages show (train.asm txm_load; 2026-12-17:
+# frees code3 for the two-way radio)
+_TMY = _re.compile(r'y_(les\d|lg\d|mnext|mprev|tdone|tback)$')
+TMS = [x for x in YS if _TMY.match(x[0])]
+YS = [x for x in YS if not _TMY.match(x[0])]
 STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
 order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + YS
 # e_N (echo page) texts: own DAT entries ech_hu / ech_en, loaded by the echo
@@ -811,8 +827,18 @@ for lab, hu, en in sorted(ECH, key=lambda x: int(x[0][2:])):
     _eh += _keyfix(enc(hu)) + [0]
     _ee += _keyfix(enc(en)) + [0]
 _tl += ['ECH_LEN equ %d' % max(len(_eh), len(_ee))]
-w('tut.inc', _tl)
 wbin('ech_hu.bin', _eh)
+_mh, _me = [], []
+for lab, hu, en in TMS:
+    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    _tl.append('%s equ TXM_BASE+%d' % (lab, len(_mh)))
+    _mh += e_hu + [0] * (n - len(e_hu))
+    _me += e_en + [0] * (n - len(e_en))
+_tl.append('TXM_LEN equ %d' % len(_mh))
+wbin('txmt_hu.bin', _mh)
+wbin('txmt_en.bin', _me)
+w('tut.inc', _tl)
 wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)

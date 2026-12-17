@@ -418,6 +418,7 @@ K_3     equ 0x1D
 K_4     equ 0x1B            ; fixed keys (not remappable): 4 salvo size
 K_5     equ 0x1C            ; 5 oil / debris decoy
 K_6     equ 0x1A            ; 6 repair party at sea
+K_7     equ 0x18            ; 7 radio: answer (VETTEM / ROGER)
 K_X     equ 0x05
 K_Z     equ 0x06
 K_LSH   equ 0x07
@@ -846,6 +847,14 @@ subr_end:
         SAVEBIN "../build/dat/subr.bin",subr,subr_end-subr
         ASSERT subr_end <= WIN+(NICK_LPT&0x3FFF)
         ASSERT WIN+(NICK_MSG&0x3FFF)+10*ROWB <= subr
+
+        ORG tx_block
+trm:
+        INCLUDE "trainm.asm"
+trm_end:
+TXM_BASE:                               ; texts follow (tools/mkdat.py joins txmt_hu/en)
+        SAVEBIN "../build/dat/trm.bin",trm,trm_end-trm
+        ASSERT trm_end-trm+TXM_LEN <= TX_LEN
 
         ORG tx_block
 echoc:

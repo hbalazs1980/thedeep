@@ -1,0 +1,411 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+wait 1500
+pokes radio_q 1
+w16 radio_ix 0x567D
+pokes ships+341 1
+wait 60
+shot b0.ppm
+down 18
+wait 14
+up 18
+wait 2
+shot c00.ppm
+wait 15
+shot c01.ppm
+wait 15
+shot c02.ppm
+wait 15
+shot c03.ppm
+wait 15
+shot c04.ppm
+wait 15
+shot c05.ppm
+wait 15
+peeks ships+340 34
+down 14
+wait 14
+up 14
+wait 30
+down 14
+wait 14
+up 14
+wait 30
+down 14
+wait 14
+up 14
+wait 30
+shot d00.ppm
+pokes ships+341 1
+wait 10
+shot d01.ppm
+pokes ships+341 1
+wait 10
+shot d02.ppm
+pokes ships+341 1
+wait 10
+shot d03.ppm
+pokes ships+341 1
+wait 10
+shot d04.ppm
+pokes ships+341 1
+wait 10
+shot d05.ppm
+pokes ships+341 1
+wait 10
+shot d06.ppm
+pokes ships+341 1
+wait 10
+shot d07.ppm
+pokes ships+341 1
+wait 10
+shot d08.ppm
+pokes ships+341 1
+wait 10
+shot d09.ppm
+pokes ships+341 1
+wait 10
+shot d10.ppm
+pokes ships+341 1
+wait 10
+shot d11.ppm
+pokes ships+341 1
+wait 10
+shot d12.ppm
+pokes ships+341 1
+wait 10
+shot d13.ppm
+pokes ships+341 1
+wait 10
+shot d14.ppm
+pokes ships+341 1
+wait 10
+shot d15.ppm
+pokes ships+341 1
+wait 10
+shot d16.ppm
+pokes ships+341 1
+wait 10
+shot d17.ppm
+pokes ships+341 1
+wait 10
+shot d18.ppm
+pokes ships+341 1
+wait 10
+shot d19.ppm
+pokes ships+341 1
+wait 10
+shot d20.ppm
+pokes ships+341 1
+wait 10
+shot d21.ppm
+pokes ships+341 1
+wait 10
+shot d22.ppm
+pokes ships+341 1
+wait 10
+shot d23.ppm
+pokes ships+341 1
+wait 10
+shot d24.ppm
+pokes ships+341 1
+wait 10
+shot d25.ppm
+pokes ships+341 1
+wait 10
+shot d26.ppm
+pokes ships+341 1
+wait 10
+shot d27.ppm
+pokes ships+341 1
+wait 10
+shot d28.ppm
+pokes ships+341 1
+wait 10
+shot d29.ppm
+pokes ships+341 1
+wait 10
+shot d30.ppm
+pokes ships+341 1
+wait 10
+shot d31.ppm
+pokes ships+341 1
+wait 10
+shot d32.ppm
+pokes ships+341 1
+wait 10
+shot d33.ppm
+pokes ships+341 1
+wait 10
+shot d34.ppm
+pokes ships+341 1
+wait 10
+shot d35.ppm
+pokes ships+341 1
+wait 10
+shot d36.ppm
+pokes ships+341 1
+wait 10
+shot d37.ppm
+pokes ships+341 1
+wait 10
+shot d38.ppm
+pokes ships+341 1
+wait 10
+shot d39.ppm
+pokes ships+341 1
+wait 10
+shot d40.ppm
+pokes ships+341 1
+wait 10
+shot d41.ppm
+pokes ships+341 1
+wait 10
+shot d42.ppm
+pokes ships+341 1
+wait 10
+shot d43.ppm
+pokes ships+341 1
+wait 10
+shot d44.ppm
+pokes ships+341 1
+wait 10
+shot d45.ppm
+pokes ships+341 1
+wait 10
+shot d46.ppm
+pokes ships+341 1
+wait 10
+shot d47.ppm
+pokes ships+341 1
+wait 10
+shot d48.ppm
+pokes ships+341 1
+wait 10
+shot d49.ppm
+pokes ships+341 1
+wait 10
+shot d50.ppm
+pokes ships+341 1
+wait 10
+shot d51.ppm
+pokes ships+341 1
+wait 10
+shot d52.ppm
+pokes ships+341 1
+wait 10
+shot d53.ppm
+pokes ships+341 1
+wait 10
+shot d54.ppm
+pokes ships+341 1
+wait 10
+shot d55.ppm
+pokes ships+341 1
+wait 10
+shot d56.ppm
+pokes ships+341 1
+wait 10
+shot d57.ppm
+pokes ships+341 1
+wait 10
+shot d58.ppm
+pokes ships+341 1
+wait 10
+shot d59.ppm
+pokes ships+341 1
+wait 10
+shot d60.ppm
+pokes ships+341 1
+wait 10
+shot d61.ppm
+pokes ships+341 1
+wait 10
+shot d62.ppm
+pokes ships+341 1
+wait 10
+shot d63.ppm
+pokes ships+341 1
+wait 10
+shot d64.ppm
+pokes ships+341 1
+wait 10
+shot d65.ppm
+pokes ships+341 1
+wait 10
+shot d66.ppm
+pokes ships+341 1
+wait 10
+shot d67.ppm
+pokes ships+341 1
+wait 10
+shot d68.ppm
+pokes ships+341 1
+wait 10
+shot d69.ppm
+pokes ships+341 1
+wait 10
+shot d70.ppm
+pokes ships+341 1
+wait 10
+shot d71.ppm
+pokes ships+341 1
+wait 10
+shot d72.ppm
+pokes ships+341 1
+wait 10
+shot d73.ppm
+pokes ships+341 1
+wait 10
+shot d74.ppm
+pokes ships+341 1
+wait 10
+shot d75.ppm
+pokes ships+341 1
+wait 10
+shot d76.ppm
+pokes ships+341 1
+wait 10
+shot d77.ppm
+pokes ships+341 1
+wait 10
+shot d78.ppm
+pokes ships+341 1
+wait 10
+shot d79.ppm
+pokes ships+341 1
+wait 10
+peeks ships+340 34
+peeks clk_min 1
