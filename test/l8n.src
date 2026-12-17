@@ -1,0 +1,243 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 600
+down 17
+wait 14
+up 17
+wait 200
+down 00
+wait 14
+up 00
+wait 100
+down 17
+wait 14
+up 17
+wait 100
+down 1D
+wait 14
+up 1D
+wait 600
+down 19
+wait 14
+up 19
+wait 100
+down 1E
+wait 14
+up 1E
+wait 100
+wait 4500
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d00.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d01.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d02.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d03.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d04.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d05.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d06.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d07.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d08.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d09.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d10.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d11.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d12.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d13.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d14.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d15.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d16.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d17.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d18.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d19.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d20.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d21.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d22.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d23.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d24.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d25.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d26.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d27.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d28.ppm
+wait 80
+peeks tut_step 1
+peeks ships+340 102
+shot d29.ppm

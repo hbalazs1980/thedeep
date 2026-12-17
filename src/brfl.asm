@@ -174,12 +174,43 @@ li_entry:
         ld a,11
         ld (mis_rec+MR_FLAGS),a
         call xc_allies_init
+        ; close by, so they can join in (Balazs 2026-12-17: "mire ideérnek, én
+        ; elsüllyesztem egyedül"): the U-class 1.8 km north-west on her station,
+        ; Force K waiting at sea 3.2 km south-south-west instead of in harbour
+        ld ix,ships+ALLY_SLOT*SH_SIZE
+        ld bc,-1500
+        ld de,-1000
+        call .lp
+        ld (ix+SH_OFFX),l
+        ld (ix+SH_OFFX+1),h
+        ld (ix+SH_OFFY),e
+        ld (ix+SH_OFFY+1),d
+        ld ix,ships+(ALLY_SLOT+1)*SH_SIZE
+        ld bc,-2000
+        ld de,2500
+        call .lp
+        ld ix,ships+(ALLY_SLOT+2)*SH_SIZE
+        ld bc,-1000
+        ld de,2700
+        call .lp
         ld a,0xFF
         ld (stat_i),a
         ld a,1                  ; stopped: the target crosses ahead of us
         ld (telegraph),a
         ld hl,0
         ld (sub_spd),hl
+        ret
+; IX = unit, BC / DE = metres from us: put it there (HL / DE = x / y)
+.lp:    ld hl,(sub_y)
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        push hl
+        ld hl,(sub_x)
+        add hl,bc
+        ld (ix+3),l
+        ld (ix+4),h
+        pop de
         ret
 .n7:    cp 8                    ; repair lesson: depth-charged (subd.asm DMG)
         jr nz,.n8

@@ -126,8 +126,8 @@ sh_draw:
         ld h,(iy+SH_BRG+1)
 .tb:    call .rel
         push hl
-        ld hl,(sub_head)        ; from the gun (on the bow line)
-        call .rel
+        ld hl,0                 ; from the gun: the sight draws it in the middle
+                                ; (Balazs 2026-12-17: the shell started left of the flash)
         pop de
         ex de,hl
         or a
