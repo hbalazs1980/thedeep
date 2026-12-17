@@ -235,7 +235,7 @@ Megállni a felszínen veszélyes: nappal repülők, éjjel a őrhajók figyelne
 <figure class="half"><img src="img/v14_hu_spmap.png"> <img src="img/v14_hu_land.png">
 <figcaption>9. ábra – Balra: a 15. küldetés térképe, középen a gumicsónak fehér jele. Jobbra: a HUSKY küldetés a szicíliai part előtt, éjjel; a hajó áll, a kajakok úton vannak.</figcaption></figure>
 <h3>A küldetés vége</h3>
-<p><b>Siker:</b> diadalzene szól, megjelenik az értékelés (elsüllyesztett hajók, tonnatartalom, a tengeren töltött idő), majd a <b>zubbonyod</b>
+<p><b>Siker:</b> diadalzene szól, megjelenik az értékelés (elsüllyesztett hajók, tonnatartalom, a tengeren töltött idő, lelőtt repülőgépek; 13/a. ábra), majd a <b>zubbonyod</b>
 az új rangjelzéssel és a kitüntetésekkel. Ezután a karrier magától mentődik, és jön a következő küldetés eligazítása.</p>
 <p><b>Kudarc:</b> ha elsüllyesztenek, szomorú gyászinduló szól, és az elsüllyedt tengeralattjáró képe jelenik meg. Ha lejárt az idő, szintén kudarc.
 A játéknak ettől nincs vége: a <kbd>SPACE</kbd> újrakezdi ugyanazt a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe.</p>
@@ -295,13 +295,14 @@ A legénység a fedélzeten, a parton ünneplő tömeg, Valletta bástyái és k
 <h3>A parancsnok neve, hadinapló, dicsőséglista</h3>
 <p><b>Új karrier</b> indításakor a játék megkérdezi a parancsnok nevét (legfeljebb 10 betű). A betűket <b>be is gépelheted</b>, vagy a <kbd>↑</kbd> <kbd>↓</kbd>
 (joystick fel/le) lépteti az aktuális betűt (szóköz, A–Z, ékezetes betűk, számjegyek). A <kbd>→</kbd> vagy a tűzgomb a következő betűre lép, a <kbd>←</kbd> vissza, az <kbd>ENTER</kbd> befejezi.</p>
-<p>A főmenü <b>NAPLÓ ÉS DICSŐSÉGLISTA</b> pontja először a <b>hadinaplót</b> mutatja: a karrier minden küldetését az időponttal, az elsüllyesztett tonnával, a hajók számával és
-azzal, hányadik próbálkozásra sikerült. A folyamatban lévő küldetésnél „FOLYAMATBAN” áll és az eddigi próbálkozások száma. Alul az összesítés. 15-nél több küldetésnél a <kbd>SPACE</kbd> a következő lapra lapoz.</p>
+<p>A főmenü <b>NAPLÓ ÉS DICSŐSÉGLISTA</b> pontja először a <b>hadinaplót</b> mutatja: a karrier minden küldetését az időponttal, az elsüllyesztett tonnával, a hajók számával, a lelőtt repülőgépek számával (GÉP oszlop) és
+azzal, hányadik próbálkozásra sikerült. A folyamatban lévő küldetésnél „FOLYAMATBAN” áll és az eddigi próbálkozások száma. Alul az összesítés (tonna, hajók, lelőtt gépek). 15-nél több küldetésnél a <kbd>SPACE</kbd> a következő lapra lapoz.</p>
 <p>Utána a <b>dicsőséglista</b> következik: az öt legtöbb tonnát elsüllyesztő karrier, a parancsnok nevével, rangjával és a teljesített küldetések számával.
 A lista minden sikeres karrierküldetés után frissül, és a hadjárat végén, a zárókép után is megjelenik. A napló a <b>THEDEEP.LOG</b>, a lista a <b>THEDEEP.HOF</b> fájlba kerül
 (a karrier állása továbbra is a THEDEEP.CAR-ba). Egyszerre egy karrier fut: új karrier indításakor a napló újraindul, de a dicsőséglista megmarad.</p>
-<figure class="half"><img src="img/v15_hu_log.png"> <img src="img/v15_hu_hof.png">
-<figcaption>13. ábra – A hadinapló és a dicsőséglista.</figcaption></figure>
+<figure class="half"><img src="img/v44_hu_log.png"> <img src="img/v15_hu_hof.png">
+<figcaption>13. ábra – A hadinapló és a dicsőséglista. A hadinaplóban a GÉP oszlop a küldetésben lelőtt repülőgépeket mutatja, az ÖSSZESEN sor a végén az egész karrierét.</figcaption></figure>
+<figure><img src="img/v44_hu_deb.png" style="width:48%"><figcaption>13/a. ábra – Az értékelés sikeres küldetés után: elsüllyesztett hajók, tonnatartalom, a tengeren töltött idő és a lelőtt repülőgépek száma.</figcaption></figure>
 <figure><img src="img/v15_hu_name.png" style="width:48%"><figcaption>14. ábra – A parancsnok nevének megadása új karrier indításakor.</figcaption></figure>
 
 <h2>5. A kabin: a játékképernyő</h2>
@@ -728,7 +729,7 @@ periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó 
 <li><kbd>↑</kbd> <kbd>↓</kbd>: emeld vagy süllyeszd a gyűrűt, amíg a gép a <b>közepére</b> nem kerül (a cső vele együtt emelkedik). A közeledő gép egyre magasabban látszik a látóhatár fölött, ezért követni kell.</li>
 <li><kbd>SPACE</kbd> <b>nyomva tartva</b>: a géppuska addig lő, amíg nyomod (kb. 10 lövés másodpercenként, mint az igazi Lewis): a cső végén torkolattűz, a <b>nyomjelző lövedékek</b> szaggatott vonalban szállnak a gyűrű felé. Egy rövid koppintás 5 lövés. Ha a CÉLZÁSI SEGÉD be van kapcsolva, a „CÉL TÁVJA” sor a gép távolságát mutatja, amíg a képen van.</li>
 </ol>
-<p>A sorozat csak akkor találhat, ha a gép 1,5 km-en belül van, és a gyűrű közepén (a szárnya a célgömb fölött, magasságban legfeljebb 4 képpontnyi eltéréssel); ilyenkor egy másodpercnyi sorozat (kb. 10 lövés) kb. 55%-os eséllyel lelövi („A REPÜLŐGÉPET LELŐTTÜK!”). A <b>lelőtt gép kigyullad</b>: lángol és füstöl, mint egy találatot kapott hajó, a tengerbe zuhan, ott még egy darabig ég, aztán elsüllyed, és csak a füst marad (33/k. ábra). A bombázókat (SM.79, Ju 88, Ju 87) ugyanígy lelőheted, nem csak a felderítőt.</p>
+<p>A sorozat csak akkor találhat, ha a gép 1,5 km-en belül van, és a gyűrű közepén (a szárnya a célgömb fölött, magasságban legfeljebb 4 képpontnyi eltéréssel); ilyenkor egy másodpercnyi sorozat (kb. 10 lövés) kb. 55%-os eséllyel lelövi („A REPÜLŐGÉPET LELŐTTÜK!”). A lelőtt gép nem ad tonnát (a tonnatartalom csak hajókra értelmezhető), de az értékelés és a hadinapló számon tartja („LELŐTT REPÜLŐGÉPEK”, GÉP oszlop); a gép akkor számít, amikor a tengerbe csapódik. A <b>lelőtt gép kigyullad</b>: lángol és füstöl, mint egy találatot kapott hajó, a tengerbe zuhan, ott még egy darabig ég, aztán elsüllyed, és csak a füst marad (33/k. ábra). A bombázókat (SM.79, Ju 88, Ju 87) ugyanígy lelőheted, nem csak a felderítőt.</p>
 <p><b>Töltény:</b> 470 darab (tíz 47 töltényes tárdob), ez kb. 47 másodpercnyi folyamatos tűz; egy tárdob 5 másodperc alatt kiürül. A hátralévő töltények a műszerfalon a térképasztal alatt („G:470”, a löveg lövései mellett: „L:120”) és a <kbd>D</kbd> lapon látszanak. Ha elfogyott: „ELFOGYOTT A LŐSZER”. A dokkban újratöltik (a löveg lövéseit is).</p>
 <p><b>Hajókra nem jó.</b> A .303-as (7,7 mm-es) puskalövedék egy acél hajótestet nem süllyeszt el, ezért a játékban a géppuska csak repülőgépre hat; hajóra a löveget (<kbd>G</kbd>) vagy torpedót használj. A valóságban is így volt: a Lewis a tengeralattjárókon légvédelmi fegyver volt.</p>
 <figure class="half"><img src="img/v43_hu_mfall.png"> <img src="img/v43_hu_msink.png"><figcaption>33/k. ábra – A lelőtt repülő. Balra: lángolva, füstcsíkot húzva zuhan a tenger felé (mi még tüzelünk: torkolattűz és nyomjelzők). Jobbra: a vízbe csapódott, a roncs ég és füstöl, aztán elsüllyed, és csak a füst marad.</figcaption></figure>

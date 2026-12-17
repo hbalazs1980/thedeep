@@ -71,7 +71,11 @@ ar_act:
 .sea:   ld hl,pa_lt             ; then it sinks, burning (dp3): gone after
         inc (hl)                ; 30 s
         ld a,(hl)
-        cp 30
+        dec a                   ; it hit the water: one more shot down (air_k:
+        jr nz,.s2               ; debriefing, patrol log; Balazs 2026-12-17)
+        ld hl,air_k
+        inc (hl)
+.s2:    cp 29
         ret c
         xor a
         ld (pa_st),a

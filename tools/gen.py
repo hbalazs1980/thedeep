@@ -305,7 +305,7 @@ STRINGS = [
  ('l_title', 'HADINAPLÓ', 'PATROL LOG'),
  ('l_cap', 'PARANCSNOK: ', 'COMMANDER: '),
  ('l_comma', ', ', ', '),
- ('l_head', '#  IDŐPONT              BRT HAJÓ PRÓBA', '#  DATE                 GRT SHIPS TRIES'),
+ ('l_head', '#  IDŐPONT           BRT HAJÓ GÉP PRÓBA', '#  DATE              GRT SHIP AIR TRIES'),   # columns: log.asm lg_row (planes = GÉP/AIR, 2026-12-17)
  ('l_none', 'MÉG NINCS KARRIER.', 'NO CAREER YET.'),
  ('l_tot', 'ÖSSZESEN: ', 'TOTAL: '),
  ('l_ships', ' HAJÓ', ' SHIPS'),
@@ -789,6 +789,14 @@ for lab, hu, en in SLS:
     _se += e_en + [0] * (n - len(e_en))
 w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
   ['sl_txt:'] + dbrow(_sh) + ['sl_en:'] + dbrow(_se))
+# small texts inside a DAT overlay, both languages (label_hu / label_en; the code picks by lang)
+OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
+       'log': [('o_lair', ' GÉP', ' PLANES')]}
+for _ov, _l in OVS.items():
+    _o = []
+    for lab, hu, en in _l:
+        _o += ['%s_hu:' % lab] + dbrow(enc(hu) + [0]) + ['%s_en:' % lab] + dbrow(enc(en) + [0])
+    w('ovs_%s.inc' % _ov, _o)
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)
 blk_hu, blk_en, labs = [], [], []

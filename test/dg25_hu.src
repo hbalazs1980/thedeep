@@ -106,6 +106,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a0.ppm
 wait 30
@@ -120,6 +121,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a1.ppm
 wait 30
@@ -134,6 +136,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a2.ppm
 wait 30
@@ -148,6 +151,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a3.ppm
 wait 30
@@ -162,6 +166,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a4.ppm
 wait 30
@@ -176,6 +181,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a5.ppm
 wait 30
@@ -190,6 +196,7 @@ wait 70
 up 46
 peeks mg_rnd 2
 peeks pa_st 6
+peeks air_k 1
 wait 30
 shot a6.ppm
 wait 30

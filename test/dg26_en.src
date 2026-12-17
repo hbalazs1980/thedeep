@@ -1,0 +1,214 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 200
+shot name.ppm
+down 46
+wait 14
+up 46
+wait 150
+down 3E
+wait 14
+up 3E
+wait 150
+shot brief.ppm
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 300
+shot game.ppm
+pokes car_cap 74 46 32 72 65 82 68 89 32 32
+pokes car_log 52 0 1 1 81 0 2 1 0 0 0 2 104 0 34 1 73 0 1 1 18 0 1 3 126 0 67 1 0 0 1 1 149 0 3 2 121 0 34 1 118 0 3 1 96 0 2 1 0 0 34 1
+pokes mis_no 13
+pokes car_rank 2
+w16 car_tons 938
+w16 car_ships 23
+pokes air_k 1
+pokes score_n 2
+w16 score_t 87
+wait 50
+pokes mis_result 1
+wait 700
+shot deb.ppm
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 900
+shot brief2.ppm
+down 1F
+wait 14
+up 1F
+wait 150
+down 40
+wait 14
+up 40
+wait 400
+shot m1.ppm
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+shot log.ppm
+down 46
+wait 14
+up 46
+wait 300
+shot hof.ppm

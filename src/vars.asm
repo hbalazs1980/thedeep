@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDPB"
+save_magic: db "TDPC"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -122,6 +122,7 @@ warn_flags: db 0
 edge_f:     db 0
 score_t:    dw 0            ; hundreds of BRT
 score_n:    db 0
+air_k:      db 0            ; planes shot down this patrol (air.asm, endp/log)
 creak_t:    db 0
 leak_t:     db 0
 fired_t:    db 0            ; >0 after a torpedo launch: escorts alerted

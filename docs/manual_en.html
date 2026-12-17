@@ -232,7 +232,7 @@ Lying stopped on the surface is dangerous: aircraft by day, patrol boats by nigh
 <figure class="half"><img src="img/v14_en_spmap.png"> <img src="img/v14_en_land.png">
 <figcaption>Figure 9 – Left: the chart of mission 15, the white mark of the dinghy in the middle. Right: mission HUSKY off the Sicilian coast at night; the boat is stopped and the canoes are away.</figcaption></figure>
 <h3>End of a mission</h3>
-<p><b>Success:</b> victory music plays, the debriefing appears (ships sunk, tonnage, time at sea), then your <b>uniform jacket</b>
+<p><b>Success:</b> victory music plays, the debriefing appears (ships sunk, tonnage, time at sea, aircraft shot down; Figure 13/a), then your <b>uniform jacket</b>
 with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows.</p>
 <p><b>Failure:</b> if your boat is sunk, a sad funeral march plays and a picture of the sunken submarine appears. Running out of time is also a failure.
 This is not the end of the game: <kbd>SPACE</kbd> restarts the same mission, <kbd>ESC</kbd> returns to the main menu.</p>
@@ -292,13 +292,14 @@ The crew is on deck, a cheering crowd fills the quay, and fireworks rise over Va
 <h3>Commander's name, patrol log, hall of fame</h3>
 <p>When you start a <b>new career</b> the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
 (joystick up/down) steps the current letter (space, A–Z, Hungarian accented letters, digits). <kbd>→</kbd> or fire moves to the next letter, <kbd>←</kbd> goes back, <kbd>ENTER</kbd> finishes.</p>
-<p>The main menu item <b>LOG AND HALL OF FAME</b> first shows the <b>patrol log</b>: every mission of the career with its date, the tonnage and number of ships sunk, and
-how many tries it took. The mission in progress shows "UNDER WAY" and the tries so far. Totals are at the bottom. With more than 15 missions <kbd>SPACE</kbd> turns to the next page.</p>
+<p>The main menu item <b>LOG AND HALL OF FAME</b> first shows the <b>patrol log</b>: every mission of the career with its date, the tonnage and number of ships sunk, the number of aircraft shot down (AIR column) and
+how many tries it took. The mission in progress shows "UNDER WAY" and the tries so far. Totals (tonnage, ships, planes) are at the bottom. With more than 15 missions <kbd>SPACE</kbd> turns to the next page.</p>
 <p>Then comes the <b>hall of fame</b>: the five careers with the most tonnage sunk, with the commander's name, rank and number of missions completed.
 It is updated after every successful career mission and is also shown at the end of the campaign, after the finale. The log is saved in <b>THEDEEP.LOG</b>, the hall of fame in
 <b>THEDEEP.HOF</b> (the career itself is still in THEDEEP.CAR). One career runs at a time: a new career starts a new log, but the hall of fame stays.</p>
-<figure class="half"><img src="img/v15_en_log.png"> <img src="img/v15_en_hof.png">
-<figcaption>Figure 13 – The patrol log and the hall of fame.</figcaption></figure>
+<figure class="half"><img src="img/v44_en_log.png"> <img src="img/v15_en_hof.png">
+<figcaption>Figure 13 – The patrol log and the hall of fame. In the log the AIR column shows the aircraft shot down on each mission, the TOTAL line at the bottom those of the whole career.</figcaption></figure>
+<figure><img src="img/v44_en_deb.png" style="width:48%"><figcaption>Figure 13/a – The debriefing after a successful mission: ships sunk, tonnage, time at sea and aircraft shot down.</figcaption></figure>
 <figure><img src="img/v15_en_name.png" style="width:48%"><figcaption>Figure 14 – Entering the commander's name for a new career.</figcaption></figure>
 
 <h2>5. The cabin: the game screen</h2>
@@ -724,7 +725,7 @@ runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torp
 <li><kbd>↑</kbd> <kbd>↓</kbd>: raise or lower the ring until the plane is in its <b>middle</b> (the barrel rises with it). An approaching plane rises higher above the horizon, so keep following it.</li>
 <li><kbd>SPACE</kbd> <b>held down</b>: the gun fires as long as you hold it (about 10 rounds a second, like the real Lewis): muzzle flash at the barrel, the <b>tracers</b> stream towards the ring in a dashed line. A quick tap fires 5 rounds. With the AIMING AID on, the "TARGET AT" line shows the plane's range while it is in the picture.</li>
 </ol>
-<p>A burst can only hit when the plane is within 1.5 km and in the middle of the ring (its wings over the bead, at most 4 pixels off in height); then a one-second burst (about 10 rounds) brings it down about 55% of the time ("AIRCRAFT SHOT DOWN!"). The <b>plane catches fire</b>: it burns and smokes like a ship that has been hit, falls into the sea, burns there for a while, then sinks and only the smoke remains (Figure 33/k). You can shoot down the bombers (SM.79, Ju 88, Ju 87) the same way, not only the scout.</p>
+<p>A burst can only hit when the plane is within 1.5 km and in the middle of the ring (its wings over the bead, at most 4 pixels off in height); then a one-second burst (about 10 rounds) brings it down about 55% of the time ("AIRCRAFT SHOT DOWN!"). A plane gives no tonnage (tonnage only applies to ships), but the debriefing and the patrol log count it ("AIRCRAFT SHOT DOWN", AIR column); it counts when it hits the sea. The <b>plane catches fire</b>: it burns and smokes like a ship that has been hit, falls into the sea, burns there for a while, then sinks and only the smoke remains (Figure 33/k). You can shoot down the bombers (SM.79, Ju 88, Ju 87) the same way, not only the scout.</p>
 <p><b>Rounds:</b> 470 (ten 47-round pans), about 47 seconds of continuous fire; a pan is empty in 5 seconds. The rounds left show on the panel under the chart table ("L:470", beside the gun's "G:120") and on the <kbd>D</kbd> page. When they are gone: "NO AMMUNITION LEFT". The dock refills them (and the gun's rounds).</p>
 <p><b>No use against ships.</b> A .303 (7.7 mm) rifle bullet does not sink a steel hull, so in the game the machine gun only works on aircraft; use the deck gun (<kbd>G</kbd>) or torpedoes on ships. That is how it was: on submarines the Lewis was an anti-aircraft weapon.</p>
 <figure class="half"><img src="img/v43_en_mfall.png"> <img src="img/v43_en_msink.png"><figcaption>Figure 33/k – The plane shot down. Left: it falls burning, trailing smoke (we are still firing: muzzle flash and tracers). Right: it has hit the water; the wreck burns and smokes, then sinks and only the smoke remains.</figcaption></figure>

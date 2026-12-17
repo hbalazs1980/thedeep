@@ -71,7 +71,17 @@ lo_mission:
         inc hl
         ld (hl),d
         inc hl
+        ld a,(air_k)            ; planes shot down: bits 5-7 of the ships
+        cp 8                    ; byte (ships < 32 a patrol), 7 at most;
+        jr c,.a7                ; old logs read 0 planes
+        ld a,7
+.a7:    rrca
+        rrca
+        rrca
+        ld b,a
         ld a,(score_n)
+        and 31
+        or b
         ld (hl),a
 .sv:    jp log_save
 
@@ -440,7 +450,7 @@ lo_view:
         ; totals
         ld de,l_tot
         ld b,22
-        ld c,1
+        ld c,0
         ld a,1
         call scr_text
         ld a,3
@@ -462,6 +472,35 @@ lo_view:
         ld (txt_fg),a
         ld de,l_ships
         call pstr
+        ; planes shot down over the whole career (bits 5-7 of each ships byte)
+        ld de,l_comma
+        call pstr
+        ld hl,car_log+2
+        ld de,4
+        ld bc,NMIS*256
+.ap:    ld a,(hl)
+        rlca
+        rlca
+        rlca
+        and 7
+        add a,c
+        ld c,a
+        add hl,de
+        djnz .ap
+        ld a,3
+        ld (txt_fg),a
+        ld l,c
+        ld h,b
+        ld b,2
+        call pnum
+        ld a,1
+        ld (txt_fg),a
+        ld de,o_lair_hu
+        ld a,(lang)
+        or a
+        jr z,.lh
+        ld de,o_lair_en
+.lh:    call pstr
         ld de,s_space
         ld b,23
         ld a,2
@@ -525,19 +564,10 @@ lg_row:
         call pnum
         pop bc
         push bc
-        ld c,3
-        call at_panel
-        pop bc
-        push bc
-        ld a,c
-        call md_str
-        call pstr
-        pop bc
-        push bc
         ld a,(mis_no)
         cp c
         jr z,.cur
-        ld c,20
+        ld c,17
         call at_panel
         pop bc
         push bc
@@ -556,15 +586,26 @@ lg_row:
         pop bc
         push bc
         push af
-        ld c,28
+        ld c,24
         call at_panel
         pop af
+        push af
+        and 31                  ; ships (bits 0-4)
+        ld l,a
+        ld h,0
+        ld b,5
+        call pnum
+        pop af
+        rlca                    ; planes shot down (bits 5-7)
+        rlca
+        rlca
+        and 7
         ld l,a
         ld h,0
         ld b,4
         call pnum
         jr .tries
-.cur:   ld c,20
+.cur:   ld c,19
         call at_panel
         ld a,2
         ld (txt_fg),a
@@ -572,7 +613,7 @@ lg_row:
         call pstr
 .tries: pop bc
         push bc
-        ld c,33
+        ld c,34
         call at_panel
         pop bc
         ld a,1
@@ -589,11 +630,18 @@ lg_row:
         ld h,0
         ld b,5
         call pnum
-        pop bc
-        ret
+        jr .dt
 .nd:    call pstr
-        pop bc
-        ret
+.dt:    pop bc                  ; the date last: a long one (16) may run
+        ld a,1                  ; into the blanks before the tons
+        ld (txt_fg),a
+        ld a,c
+        ld c,3
+        push af
+        call at_panel
+        pop af
+        call md_str
+        jp pstr
 
 ; HL = tons (x100) in a 7-wide column
 lg_tons:

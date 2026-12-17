@@ -43,6 +43,22 @@ debrief_stats:
         ld de,60
         call div16
         ld b,4
+        call pnum
+        ld de,o_dair_hu         ; planes shot down (Balazs 2026-12-17)
+        ld a,(lang)
+        or a
+        jr z,.ah
+        ld de,o_dair_en
+.ah:    ld b,12
+        ld c,4
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,(air_k)
+        ld l,a
+        ld h,0
+        ld b,4
         jp pnum
 
 debrief_page:

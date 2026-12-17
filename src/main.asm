@@ -681,6 +681,7 @@ code3_end:
         ORG tx_block
 logc:
         INCLUDE "log.asm"
+        INCLUDE "gen/ovs_log.inc"
         INCLUDE "gen/mdates.inc"   ; patrol log dates (only log.asm uses them)
 logc_end:
         SAVEBIN "../build/dat/logc.bin",logc,logc_end-logc
@@ -751,6 +752,7 @@ rndc_end:
         ORG tx_block
 endc:
         INCLUDE "endp.asm"
+        INCLUDE "gen/ovs_end.inc"
 endc_end:
         SAVEBIN "../build/dat/endc.bin",endc,endc_end-endc
         ASSERT endc_end-endc <= TX_LEN
