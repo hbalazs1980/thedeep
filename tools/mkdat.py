@@ -5,7 +5,7 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'brfc', 'finc', 'slotc', 'airc', 'subc', 'subd', 'subp', 'subq', 'subr']
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'brfc', 'finc', 'slotc', 'airc', 'subc', 'subd', 'subp', 'subq', 'subr', 'ech_hu', 'ech_en']
 extra = sorted(f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES)
 ENTRIES += extra
 def write_inc():

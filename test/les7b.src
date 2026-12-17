@@ -1,0 +1,186 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+shot s0.ppm
+peeks tut_step 1
+peeks air_st 1
+down 16
+wait 250
+up 16
+down 39
+wait 200
+up 39
+shot s1.ppm
+peeks sub_depth 2
+peeks tut_step 1
+peeks air_st 1
+wait 600
+shot s2.ppm
+wait 60
+shot s2b.ppm
+peeks sub_depth 2
+peeks tut_step 1
+peeks air_st 1
+wait 900
+shot s3.ppm
+peeks sub_depth 2
+peeks tut_step 1
+peeks air_st 1
+down 0D
+wait 1200
+up 0D
+wait 600
+shot s4.ppm
+peeks sub_depth 2
+peeks tut_step 1
+wait 800
+shot s5.ppm
+peeks tut_step 1
+down 16
+wait 250
+up 16
+down 39
+wait 200
+up 39
+wait 400
+shot s6.ppm
+peeks sub_depth 2
+peeks tut_step 1
+peeks air_st 1
+wait 900
+shot s7.ppm
+peeks sub_depth 2
+peeks tut_step 1
+peeks air_st 1
+wait 900
+shot s8.ppm
+peeks tut_step 1
+peeks air_st 1
+down 05
+wait 14
+up 05
+wait 30
+down 05
+wait 14
+up 05
+wait 900
+shot s9.ppm
+peeks tut_step 1
+peeks air_st 1
+wait 900
+peeks tut_step 1
+peeks air_st 1
+wait 900
+peeks tut_step 1
+peeks air_st 1
+shot s10.ppm
+down 0D
+wait 1500
+up 0D
+wait 300
+shot s11.ppm
+peeks sub_depth 2
+peeks tut_step 1
+down 0B
+wait 14
+up 0B
+wait 150
+shot s12.ppm
+down 0B
+wait 14
+up 0B
+wait 300
+shot s13.ppm
+peeks tut_step 1
+wait 600
+shot s14.ppm

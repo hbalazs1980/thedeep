@@ -10,6 +10,17 @@ ECH_X0  equ 32
 ECH_X1  equ 288
 
 ec_show:
+        ld a,(cur_p3)           ; the page's texts (e_N) follow this code:
+        push af                 ; DAT ech_hu / ech_en (2026-12-17, frees code3)
+        ld a,(seg_y)
+        ld b,a
+        ld a,(lang)
+        add a,D_ECH_HU          ; lang 0/1, D_ECH_EN follows (asserted)
+        ld hl,WIN+(ECH_TXT-0x8000)
+        call dat_load
+        pop af
+        ld (cur_p3),a
+        out (0xB3),a
         xor a
         call scr_open
         ld hl,scr_pal+4*5
@@ -319,11 +330,7 @@ ech_ctxt:
 ech_fmt:
         ld b,a
         inc b
-        ld hl,tx_block+ECH_HU
-        ld a,(lang)
-        or a
-        jp z,tut_fmt.n
-        ld hl,tx_block+ECH_EN
+        ld hl,ECH_TXT
         jp tut_fmt.n
 
 ec_k:   db 0

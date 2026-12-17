@@ -597,38 +597,42 @@ STRINGS = [
  ('u_36', '@E @F: GYŰRŰT A GÉPRE, 1,5 KM-EN BELÜL', '@E @F: RING ON THE PLANE, WITHIN 1.5 KM'),
  ('t_37', 'REPÜLŐ! @G + @F: MERÜLJ 15 M ALÁ!', 'AIRCRAFT! @G + @F: DIVE BELOW 15 M!'),
  ('u_37', 'A GÉP 15 M ALATT NEM LÁT MEG.', 'BELOW 15 M PLANES CANNOT SEE YOU.'),
- ('t_38', 'MARADJ LENT, AMÍG ELREPÜL!', 'STAY DOWN TILL IT HAS FLOWN OVER!'),
- ('u_38', 'NE EMELKEDJ, A GÉP KÖZEL VAN.', 'DO NOT RISE: THE PLANE IS NEAR.'),
+ ('t_38', 'MARADJ LENT, AMÍG A GÉP ELTŰNIK!', 'STAY DOWN TILL THE PLANE HAS GONE!'),
+ ('u_38', 'VISSZAFORDULHAT. @X: GYORSÍTHATSZ.', 'IT MAY TURN BACK. @X: WARP TIME.'),
  ('t_39', '@H: FEL A FELSZÍNRE!', '@H: SURFACE AGAIN!'),
  ('u_39', 'NAPPAL BÁRMIKOR JÖHET ÚJABB GÉP.', 'BY DAY ANOTHER PLANE MAY COME.'),
  ('t_40', 'JU 88! @G + @F: AZONNAL LE!', 'A JU 88! @G + @F: DIVE NOW!'),
  ('u_40', 'FELE ANNYI IDŐ ALATT ÉR IDE.', 'IT GETS HERE IN HALF THE TIME.'),
- ('t_41', 'MARADJ 15 M ALATT, AMÍG ELHÚZ!', 'STAY BELOW 15 M TILL IT PASSES!'),
+ ('t_41', 'MARADJ 15 M ALATT, AMÍG ELTŰNIK!', 'STAY BELOW 15 M TILL IT HAS GONE!'),
  ('u_41', 'A GÉPET SZILUETTJÉRŐL ISMERED FEL.', 'KNOW A TYPE BY ITS SILHOUETTE.'),
- ('t_42', '@^: RÁDIÓ, KÉRJ HELYZETJELENTÉST!', '@^: RADIO, ASK FOR A STATUS REPORT!'),
- ('u_42', 'CSAK 15 M FELETT HALLANAK.', 'THEY HEAR YOU ONLY ABOVE 15 M.'),
- ('t_43', 'KERESD MEG A HAJÓT, @\\: JELENTSD!', 'FIND THE SHIP, @\\: REPORT IT!'),
- ('u_43', 'ÉSZAKRA, 2 KM. @V: TÉRKÉP.', 'NORTH, 2 KM. @V: CHART.'),
- ('t_44', '@]: TÁMADÁSJEL A TÁRSAKNAK!', '@]: SIGNAL THE ATTACK!'),
- ('u_44', 'ERRE A TÁRSAK IS TÁMADNAK.', 'THEN THE OTHERS ATTACK TOO.'),
- ('t_45', 'SÜLLYESSZÉTEK EL EGYÜTT!', 'SINK THE SHIP TOGETHER!'),
- ('u_45', 'TORPEDÓ VAGY LÖVEG.', 'TORPEDO OR GUN.'),
- ('t_46', '@[: SÉRÜLÉSJELENTÉS!', '@[: DAMAGE REPORT!'),
- ('u_46', 'TORONY, GÉPTÉR SÉRÜLT.', 'TOWER, ENGINES HIT.'),
- ('t_47', '6: JAVÍTÓCSAPAT MUNKÁBA!', '6: REPAIR PARTY TO WORK!'),
- ('u_47', 'CSAK 60%-IG JAVÍTANAK.', 'THEY REPAIR UP TO 60%.'),
- ('t_48', '@X: GYORSÍTS, VÁRJ 60%-IG!', '@X: WARP, WAIT FOR 60%!'),
- ('u_48', 'ELLENSÉG MELLETT SZÜNETEL.', 'PAUSES WITH ENEMY NEAR.'),
- ('t_49', 'KERESD A TENGERALATTJÁRÓT!', 'FIND THE SUBMARINE!'),
- ('u_49', 'ÉSZAKRA, A FELSZÍNEN.', 'NORTH, ON THE SURFACE.'),
- ('t_50', '4: SORTŰZ, @K: TŰZ!', '4: SALVO, @K: FIRE!'),
- ('u_50', '2-4 TORPEDÓ LEGYEZŐBEN.', '2-4 TORPEDOES IN A FAN.'),
- ('t_51', 'MERÜLJ 20 M ALÁ!', 'DIVE BELOW 20 M!'),
- ('u_51', 'A TORPEDÓ FÖLÖTTED HÚZ EL.', 'TORPEDOES PASS OVER YOU.'),
- ('t_52', '5: OLAJ- ÉS RONCSCSEL!', '5: OIL AND DEBRIS DECOY!'),
- ('u_52', 'A KÍSÉRŐK ELHIHETIK, HOGY ODA VAGY.', 'ESCORTS MAY THINK YOU SANK.'),
- ('t_53', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
- ('u_53', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
+ ('t_42', '@H: FEL A FELSZÍNRE!', '@H: SURFACE AGAIN!'),
+ ('u_42', 'A GÉP ELMENT, MOST BIZTONSÁGOS.', 'THE PLANE HAS GONE: IT IS SAFE NOW.'),
+ ('t_43', '@[: NÉZD MEG A SÉRÜLÉSEKET!', '@[: LOOK AT THE DAMAGE!'),
+ ('u_43', 'HA BOMBA ÉRT, ITT LÁTOD, MI SÉRÜLT.', 'IF A BOMB HIT, SEE WHAT IS DAMAGED.'),
+ ('t_44', '@^: RÁDIÓ, KÉRJ HELYZETJELENTÉST!', '@^: RADIO, ASK FOR A STATUS REPORT!'),
+ ('u_44', 'CSAK 15 M FELETT HALLANAK.', 'THEY HEAR YOU ONLY ABOVE 15 M.'),
+ ('t_45', 'KERESD MEG A HAJÓT, @\\: JELENTSD!', 'FIND THE SHIP, @\\: REPORT IT!'),
+ ('u_45', 'ÉSZAKRA, 2 KM. @V: TÉRKÉP.', 'NORTH, 2 KM. @V: CHART.'),
+ ('t_46', '@]: TÁMADÁSJEL A TÁRSAKNAK!', '@]: SIGNAL THE ATTACK!'),
+ ('u_46', 'ERRE A TÁRSAK IS TÁMADNAK.', 'THEN THE OTHERS ATTACK TOO.'),
+ ('t_47', 'SÜLLYESSZÉTEK EL EGYÜTT!', 'SINK THE SHIP TOGETHER!'),
+ ('u_47', 'TORPEDÓ VAGY LÖVEG.', 'TORPEDO OR GUN.'),
+ ('t_48', '@[: SÉRÜLÉSJELENTÉS!', '@[: DAMAGE REPORT!'),
+ ('u_48', 'TORONY, GÉPTÉR SÉRÜLT.', 'TOWER, ENGINES HIT.'),
+ ('t_49', '6: JAVÍTÓCSAPAT MUNKÁBA!', '6: REPAIR PARTY TO WORK!'),
+ ('u_49', 'CSAK 60%-IG JAVÍTANAK.', 'THEY REPAIR UP TO 60%.'),
+ ('t_50', '@X: GYORSÍTS, VÁRJ 60%-IG!', '@X: WARP, WAIT FOR 60%!'),
+ ('u_50', 'ELLENSÉG MELLETT SZÜNETEL.', 'PAUSES WITH ENEMY NEAR.'),
+ ('t_51', 'KERESD A TENGERALATTJÁRÓT!', 'FIND THE SUBMARINE!'),
+ ('u_51', 'ÉSZAKRA, A FELSZÍNEN.', 'NORTH, ON THE SURFACE.'),
+ ('t_52', '4: SORTŰZ, @K: TŰZ!', '4: SALVO, @K: FIRE!'),
+ ('u_52', '2-4 TORPEDÓ LEGYEZŐBEN.', '2-4 TORPEDOES IN A FAN.'),
+ ('t_53', 'MERÜLJ 20 M ALÁ!', 'DIVE BELOW 20 M!'),
+ ('u_53', 'A TORPEDÓ FÖLÖTTED HÚZ EL.', 'TORPEDOES PASS OVER YOU.'),
+ ('t_54', '5: OLAJ- ÉS RONCSCSEL!', '5: OIL AND DEBRIS DECOY!'),
+ ('u_54', 'A KÍSÉRŐK ELHIHETIK, HOGY ODA VAGY.', 'ESCORTS MAY THINK YOU SANK.'),
+ ('t_55', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
+ ('u_55', 'VÁRD MEG, AMÍG ELMERÜL.', 'WAIT TILL SHE GOES DOWN.'),
  ('y_radar', 'RADAR 291W', 'RADAR 291W'),
  ('y_rkm', '0      4       8       12      16 KM', '0      4       8       12      16 KM'),
  ('y_rtgt', 'VISSZHANG:', 'ECHO RANGE:'),
@@ -749,7 +753,10 @@ _SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_foot', '
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
 STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
-order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + sorted(ECH, key=lambda x: int(x[0][2:])) + YS
+order = sorted(TUT, key=lambda x: (int(x[0][2:]), x[0][0])) + YS
+# e_N (echo page) texts: own DAT entries ech_hu / ech_en, loaded by the echo
+# overlay after its code (2026-12-17: frees ~1.5 KB of code3 for the training)
+_eh, _ee = [], []
 _tx_hu, _tx_en, _offs = [], [], {}
 def _keyfix(e):   # '@_' = action 30 (L, echo sounder), '@|' = 31 (Y, radar): tut_fmt wants 'A'+n
     for k in range(len(e) - 1):
@@ -768,8 +775,6 @@ _ech_off = None
 for lab, hu, en in order:
     assert len(hu) <= 40 and len(en) <= 40, lab
     e_hu, e_en = _keyfix(enc(hu)) + [0], _keyfix(enc(en)) + [0]
-    if lab == 'e_0':     # the echo page (overlay over tx_block) starts here
-        _ech_off = (len(_tx_hu), len(_tx_en))
     if not lab.startswith('y_'):
         _tx_hu += e_hu
         _tx_en += e_en
@@ -782,9 +787,8 @@ for lab, hu, en in order:
     _offs[lab] = len(_tx_hu)
     _tx_hu += e_hu + [0] * (n - len(e_hu))
     _tx_en += e_en + [0] * (n - len(e_en))
-_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu), 'ECH_HU equ %d' % _ech_off[0], 'ECH_EN equ %d' % _ech_off[1]]
+_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu)]
 _tl += ['%s equ tx_block+%d' % (x[0], _offs[x[0]]) for x in YS]
-w('tut.inc', _tl)
 _sh, _se, _sl = [], [], []
 for lab, hu, en in SLS:
     e_hu, e_en = enc(hu) + [0], enc(en) + [0]
@@ -802,6 +806,14 @@ for _ov, _l in OVS.items():
     for lab, hu, en in _l:
         _o += ['%s_hu:' % lab] + dbrow(enc(hu) + [0]) + ['%s_en:' % lab] + dbrow(enc(en) + [0])
     w('ovs_%s.inc' % _ov, _o)
+for lab, hu, en in sorted(ECH, key=lambda x: int(x[0][2:])):
+    assert len(hu) <= 40 and len(en) <= 40, lab
+    _eh += _keyfix(enc(hu)) + [0]
+    _ee += _keyfix(enc(en)) + [0]
+_tl += ['ECH_LEN equ %d' % max(len(_eh), len(_ee))]
+w('tut.inc', _tl)
+wbin('ech_hu.bin', _eh)
+wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)
 blk_hu, blk_en, labs = [], [], []

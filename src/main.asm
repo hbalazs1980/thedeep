@@ -851,6 +851,7 @@ subr_end:
 echoc:
         INCLUDE "echo.asm"
 echoc_end:
+ECH_TXT:                                ; e_N texts (DAT ech_hu / ech_en) loaded here
         SAVEBIN "../build/dat/echoc.bin",echoc,echoc_end-echoc
-        ASSERT echoc_end-echoc <= TX_LEN
-        ASSERT echoc_end <= tx_block+ECH_HU && echoc_end <= tx_block+ECH_EN ; e_N texts stay
+        ASSERT echoc_end-echoc+ECH_LEN <= TX_LEN
+        ASSERT D_ECH_EN == D_ECH_HU+1
