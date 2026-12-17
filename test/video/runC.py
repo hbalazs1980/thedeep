@@ -31,5 +31,5 @@ if not pre:
     s.rs('C1').r(60).p('w16 peri_rel 32222').r(60).rk('0A',60,8).p('w16 peri_rel 32222').r(40)
     s.rk(39,30).rk(39,40)
     for i in range(5): s.rk(46,130,6)
-    s.r(400).p('peeks score_t 4').re()
+    s.r(400).p('peeks score_t 4').mark('D: sérülésjelentés a találatok után').rk('0B',250).rk('0B',150).re()
     s.save('vidC'); s.savecaps('/tmp/vv/capsC.json')

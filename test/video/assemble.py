@@ -10,7 +10,8 @@ caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: t
 caps['C1']=[(0,'Fedélzeti löveg a felszínen, a konvoj 2 km-re'),(110,'G: löveg-irányzék, ↓: lőtáv 1950 m, SPACE: tűz'),(400,'Találat: a tanker ég. Közben a kísérők ránk lőnek')]
 D={'A':'/tmp/rg/vidA_1024','B':'/tmp/rg/vidB_1024','C':'/tmp/rg/vidC_1024'}
 def cnt(seg): return len([f for f in os.listdir(D[seg[0]]) if f.startswith(seg+'_')])
-pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),('A2',0,None),('A3',0,560),('A3',848,1230),('A4',0,None),('A5',0,None),('C0',0,304),('B1',0,None),('B2',0,None),('C1',0,None)]
+caps['C1']+=[(n,t) for g,n,t in json.load(open('/tmp/vv/capsC.json')) if g=='C1' and t.startswith('D:')]
+pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),('A2',0,None),('A3',0,560),('A3',848,1230),('A4',0,None),('A5',0,None),('C0',0,304),('B1',0,None),('B2',0,None),('C1',0,878)]
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 parts=[]
 def card(name,lines,secs=4):
@@ -39,10 +40,12 @@ for k,(seg,a,b) in enumerate(pieces):
     for i,(t0,t1,t) in enumerate(act):
         p='%s/c_%d_%d.txt'%(O,k,i); open(p,'w').write(t)
         vf.append("drawtext=fontfile=%s:textfile=%s:fontsize=40:fontcolor=white:x=(w-text_w)/2:y=1228:enable='between(t,%.2f,%.2f)'"%(FONT,p,t0,t1))
+    # a cut: every piece fades through black (Balazs: a jump must show)
+    d=0.25; vf.append('fade=t=in:st=0:d=%.2f,fade=t=out:st=%.2f:d=%.2f'%(d,L/25-d,d))
     f='%s/p%02d.mp4'%(O,k)
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-framerate','25','-start_number',str(a),'-i','%s/%s_%%04d.ppm'%(D[seg[0]],seg),
         '-ss','%.2f'%(a/25),'-t','%.2f'%(L/25),'-i','%s/%s.wav'%(D[seg[0]],seg),
-        '-vf',','.join(vf),'-frames:v',str(L),'-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','44100','-ac','2','-shortest',f],check=True)
+        '-vf',','.join(vf),'-af','afade=t=in:st=0:d=0.15,afade=t=out:st=%.2f:d=0.15'%(L/25-0.15),'-frames:v',str(L),'-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','44100','-ac','2','-shortest',f],check=True)
     parts.append(f); print(f,L)
 parts.append(card('end',['THE DEEP','Enterprise 128 · 128 KB RAM, Z80','A kiképzés 10 leckéje a játékban']))
 open(O+'/list.txt','w').write(''.join("file '%s'\n"%p for p in parts))
