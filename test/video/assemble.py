@@ -37,6 +37,7 @@ parts.append(card('title',['THE DEEP','Tengeralattjáró-szimulátor Enterprise 
 for k,pc in enumerate(pieces):
     if pc[0]=='card': parts.append(card('k%02d'%k,pc[1],3)); continue
     seg,a,b=pc
+    if os.environ.get('ONLY') and k!=int(os.environ['ONLY']): parts.append('%s/p%02d.mp4'%(O,k)); continue   # keep the other pieces as built
     n=cnt(seg); b=n if b is None else b
     L=b-a
     cl=[(x,t) for x,t in caps.get(seg,[])]

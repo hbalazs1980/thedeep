@@ -7677,6 +7677,9 @@ shot A3_0558.ppm
 wait 2
 shot A3_0559.ppm
 peeks sub_depth 2
+pokes sub_depth+1 70
+pokes ballast 128
+w16 sub_vz 0
 wait 2
 shot A3_0560.ppm
 wait 2
@@ -8265,6 +8268,11 @@ wait 2
 shot A3_0846.ppm
 wait 2
 shot A3_0847.ppm
+pokes sub_depth+1 70
+pokes ballast 128
+w16 sub_vz 0
+pokes force_full 2
+pokes need_pal 1
 down 04
 wait 2
 shot A3_0848.ppm
@@ -11687,6 +11695,8 @@ wait 2
 shot A4_1186.ppm
 wav A4.wav
 
+dump 305529 544 shipsb.bin
+dump 3054E0 8 subb.bin
 clearaudio
 pokes ships+171 0
 pokes ships+198 190

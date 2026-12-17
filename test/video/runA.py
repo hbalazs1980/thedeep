@@ -46,8 +46,11 @@ s.re()
 s.rs('A3').mark('Merülés: géptávíró, ballaszt, mélységi kormány, időgyorsítás').rk('04',60).rk('11',30).rk('11',30).rk('14',30).rk('14',30)
 s.o.append('down 16'); s.r(150); s.o.append('up 16'); s.r(20)
 s.o.append('down 39'); s.r(300); s.o.append('up 39')
-for i in range(8): s.r(100); s.p('peeks sub_depth 2')
+for i in range(8):
+    s.r(100); s.p('peeks sub_depth 2')
+    if i==3: s.p('pokes sub_depth+1 70','pokes ballast 128','w16 sub_vz 0')   # in the cut after A3 560: the dive alone rose back to the surface
 s.rk('14',30).rk('14',30).rk('14',30).rk('14',30)
+s.p('pokes sub_depth+1 70','pokes ballast 128','w16 sub_vz 0','pokes force_full 2','pokes need_pal 1')   # after the card: 70 m (the dive alone rose back to the surface in this build)
 s.mark('Mélyen: kívülről, aztán a hidrofon: a konvoj hajóit hallja').rk('04',150).rk('04',60).rk('00',100).rk('00',60)
 s.mark('L: mélységmérő: a tengerfenék és a mi mélységünk szalagja').rk('34',300).rk('34',200)
 s.re()
@@ -59,6 +62,7 @@ for x in L[i0:]:
     if x.startswith('wav'): x='wav A4.wav'
     s.o.append(x.replace('w16 sub_head 37376','w16 sub_head 35840'))
     if x=='w16 sub_spd 0': s.o+=['w16 rnd_state 12345','pokes ext_view 0','pokes force_full 2','pokes need_pal 1']   # repeatable convoy moves
+s.o.append('dump %X %d shipsb.bin'%(0xC1*0x4000+0x1529,544)); s.o.append('dump 3054E0 8 subb.bin')
 s.rs('A4b').p('pokes ships+171 0','pokes ships+198 190','pokes ships+205 0','pokes ships+232 190','pokes ships+112 0','pokes ships+113 0','w16 peri_rel 63136').mark('T: időgyorsítás – megvárjuk, amíg a teherhajó elsüllyed').rk('14',40).rk('14',40).r(700).rk('14',30).rk('14',30).rk('14',30).r(60).re()
 s.rs('A5').mark('Mélységi bombák. 5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk').p('pokes ships+171 1','pokes ships+198 0','pokes ships+187 0','pokes ships+178 192','pokes ships+179 192','pokes ships+173 128','pokes ships+174 12','pokes ships+176 162','pokes ships+177 157','pokes ships+183 131','pokes ships+184 11','pokes ships+185 162','pokes ships+186 157','pokes ships+205 1','pokes ships+232 0','pokes ships+221 0','pokes ships+212 64','pokes ships+213 64','pokes ships+207 90','pokes ships+208 10','pokes ships+210 228','pokes ships+211 157','pokes ships+217 131','pokes ships+218 11','pokes ships+219 162','pokes ships+220 157','pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0','pokes ext_view 1','pokes force_full 2','pokes need_pal 1').r(300).rk('1C',300).r(900).re()
 s.o.append('dump %X %d ships.bin'%(0xC1*0x4000+0x1529,544))
