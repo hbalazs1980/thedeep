@@ -145,7 +145,7 @@ pokes ships+246 58
 w16 ships+248 1792
 w16 sub_x 2947
 w16 sub_y 40354
-w16 sub_head 35840
+w16 sub_head 37376
 w16 sub_spd 0
 pokes telegraph 1
 pokes sub_depth+1 11

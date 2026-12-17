@@ -1,0 +1,139 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+wait 300
+w16 sub_x 20000
+w16 sub_y 40000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+w16 rnd_state 12345
+pokep 3F7FE5 FF FF FF FF FF
+pokes clk_sec 50
+wait 2
+wait 1000
+down 30
+wait 8
+up 30
+wait 3
+w16 peri_rel 20224
+pokes mg_ay 36
+wait 100
+shot j00.ppm
+dump 30CAEC 22 pa00.bin
+wait 100
+shot j01.ppm
+dump 30CAEC 22 pa01.bin
+wait 100
+shot j02.ppm
+dump 30CAEC 22 pa02.bin
+wait 100
+shot j03.ppm
+dump 30CAEC 22 pa03.bin
+wait 100
+shot j04.ppm
+dump 30CAEC 22 pa04.bin
+wait 100
+shot j05.ppm
+dump 30CAEC 22 pa05.bin
+wait 100
+shot j06.ppm
+dump 30CAEC 22 pa06.bin
+wait 100
+shot j07.ppm
+dump 30CAEC 22 pa07.bin
+wait 100
+shot j08.ppm
+dump 30CAEC 22 pa08.bin
+wait 100
+shot j09.ppm
+dump 30CAEC 22 pa09.bin
+wait 100
+shot j10.ppm
+dump 30CAEC 22 pa10.bin
+wait 100
+shot j11.ppm
+dump 30CAEC 22 pa11.bin

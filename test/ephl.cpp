@@ -113,6 +113,7 @@ int main(int argc, char **argv) {
       std::fwrite("RIFF",1,4,f); v=36+ds; std::fwrite(&v,4,1,f); std::fwrite("WAVEfmt ",1,8,f); v=16; std::fwrite(&v,4,1,f);
       uint16_t s=1; std::fwrite(&s,2,1,f); s=2; std::fwrite(&s,2,1,f); std::fwrite(&sr,4,1,f); std::fwrite(&br,4,1,f); s=4; std::fwrite(&s,2,1,f); s=16; std::fwrite(&s,2,1,f);
       std::fwrite("data",1,4,f); std::fwrite(&ds,4,1,f); std::fwrite(audio.data.data(),2,audio.data.size(),f); std::fclose(f); }
+    else if (cmd == "pokep") { int a; is >> std::hex >> a; int v; while (is >> std::hex >> v) { vm.writeMemory(a++, uint8_t(v), false); } }
     else if (cmd == "poke") { int a; is >> std::hex >> a; int v; while (is >> std::hex >> v) { vm.writeMemory(a++, uint8_t(v), true); } }
     else if (cmd == "io") { std::string b; vm.listIORegisters(b); std::printf("%s\n", b.c_str()); }
     else if (cmd == "vpeek") { int a,n; is >> std::hex >> a >> n; for (int i=0;i<n;i++) { if(i%16==0) std::printf("\n%04X: ",a+i); std::printf("%02X ", vm.readMemory(0x3F0000+((a+i)&0xFFFF),false)); } std::printf("\n"); }

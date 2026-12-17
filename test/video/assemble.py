@@ -1,0 +1,47 @@
+import json, subprocess, os
+O='/tmp/vv/out'
+capsA=json.load(open('/tmp/vv/capsA.json'))
+caps={}
+for seg,n,t in capsA: caps.setdefault(seg,[]).append((n,t))
+caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
+caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: tűz'),(190,'Találat! A lángoló gép a tengerbe zuhan és elsüllyed')]
+caps['C1']=[(0,'Fedélzeti löveg a felszínen, a konvoj 2 km-re'),(110,'G: löveg-irányzék, ↓: lőtáv 1950 m, SPACE: tűz'),(400,'Találat: a tanker ég. Közben a kísérők ránk lőnek')]
+D={'A':'/tmp/rg/vidA_1024','B':'/tmp/rg/vidB_1024','C':'/tmp/rg/vidC_1024'}
+def cnt(seg): return len([f for f in os.listdir(D[seg[0]]) if f.startswith(seg+'_')])
+pieces=[('A1',0,None),('A2',0,None),('A3',0,560),('A3',848,None),('A4',0,None),('A5',0,None),('B1',0,None),('B2',0,None),('C1',0,None)]
+FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+parts=[]
+def card(name,lines,secs=4):
+    tf=[]
+    for i,l in enumerate(lines):
+        p='%s/%s_%d.txt'%(O,name,i); open(p,'w').write(l); tf.append(p)
+    dt=','.join("drawtext=fontfile=%s:textfile=%s:fontsize=%d:fontcolor=%s:x=(w-text_w)/2:y=%d"%(FONT,p,(90 if i==0 else 44),('0xFFA040' if i==0 else 'white'),(480 if i==0 else 620+i*70)) for i,p in enumerate(tf))
+    f='%s/%s.mp4'%(O,name)
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','lavfi','-i','color=c=black:s=1536x1300:r=25:d=%d'%secs,'-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-t',str(secs),'-vf',dt,'-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',f],check=True)
+    return f
+parts.append(card('title',['THE DEEP','Tengeralattjáró-szimulátor Enterprise 128-ra','Málta, 1940–1944 · bemutató']))
+for k,(seg,a,b) in enumerate(pieces):
+    n=cnt(seg); b=n if b is None else b
+    L=b-a
+    cl=[(x,t) for x,t in caps.get(seg,[])]
+    # captions active in [a,b)
+    act=[]
+    for i,(x,t) in enumerate(cl):
+        e=cl[i+1][0] if i+1<len(cl) else 10**9
+        s0=max(x,a); e0=min(e,b)
+        if s0<e0: act.append(((s0-a)/25,(e0-a)/25,t))
+    if not act and cl:
+        prev=[t for x,t in cl if x<=a]
+        if prev: act.append((0,L/25,prev[-1]))
+    vf=['scale=1536:1200:flags=neighbor','pad=1536:1300:0:0:black']
+    for i,(t0,t1,t) in enumerate(act):
+        p='%s/c_%d_%d.txt'%(O,k,i); open(p,'w').write(t)
+        vf.append("drawtext=fontfile=%s:textfile=%s:fontsize=40:fontcolor=white:x=(w-text_w)/2:y=1228:enable='between(t,%.2f,%.2f)'"%(FONT,p,t0,t1))
+    f='%s/p%02d.mp4'%(O,k)
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-framerate','25','-start_number',str(a),'-i','%s/%s_%%04d.ppm'%(D[seg[0]],seg),
+        '-ss','%.2f'%(a/25),'-t','%.2f'%(L/25),'-i','%s/%s.wav'%(D[seg[0]],seg),
+        '-vf',','.join(vf),'-frames:v',str(L),'-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','44100','-ac','2','-shortest',f],check=True)
+    parts.append(f); print(f,L)
+parts.append(card('end',['THE DEEP','Enterprise 128 · 128 KB RAM, Z80','A kiképzés 10 leckéje a játékban']))
+open(O+'/list.txt','w').write(''.join("file '%s'\n"%p for p in parts))
+subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',O+'/list.txt','-c:v','libx264','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',O+'/THEDEEP_teljes_bemutato.mp4'],check=True)

@@ -1,0 +1,184 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+wait 300
+w16 sub_x 20000
+w16 sub_y 40000
+w16 sub_head 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+w16 rnd_state 12345
+pokep 3F7FE5 FF FF FF FF FF
+pokes clk_sec 50
+wait 2
+wait 60
+dump 30CAEC 22 pa00.bin
+shot q00.ppm
+wait 60
+dump 30CAEC 22 pa01.bin
+wait 60
+dump 30CAEC 22 pa02.bin
+wait 60
+dump 30CAEC 22 pa03.bin
+wait 60
+dump 30CAEC 22 pa04.bin
+wait 60
+dump 30CAEC 22 pa05.bin
+shot q05.ppm
+wait 60
+dump 30CAEC 22 pa06.bin
+wait 60
+dump 30CAEC 22 pa07.bin
+wait 60
+dump 30CAEC 22 pa08.bin
+wait 60
+dump 30CAEC 22 pa09.bin
+wait 60
+dump 30CAEC 22 pa10.bin
+shot q10.ppm
+wait 60
+dump 30CAEC 22 pa11.bin
+wait 60
+dump 30CAEC 22 pa12.bin
+wait 60
+dump 30CAEC 22 pa13.bin
+wait 60
+dump 30CAEC 22 pa14.bin
+wait 60
+dump 30CAEC 22 pa15.bin
+shot q15.ppm
+wait 60
+dump 30CAEC 22 pa16.bin
+wait 60
+dump 30CAEC 22 pa17.bin
+wait 60
+dump 30CAEC 22 pa18.bin
+wait 60
+dump 30CAEC 22 pa19.bin
+wait 60
+dump 30CAEC 22 pa20.bin
+shot q20.ppm
+wait 60
+dump 30CAEC 22 pa21.bin
+wait 60
+dump 30CAEC 22 pa22.bin
+wait 60
+dump 30CAEC 22 pa23.bin
+wait 60
+dump 30CAEC 22 pa24.bin
+wait 60
+dump 30CAEC 22 pa25.bin
+shot q25.ppm
+wait 60
+dump 30CAEC 22 pa26.bin
+wait 60
+dump 30CAEC 22 pa27.bin
+wait 60
+dump 30CAEC 22 pa28.bin
+wait 60
+dump 30CAEC 22 pa29.bin
+wait 60
+dump 30CAEC 22 pa30.bin
+shot q30.ppm
+wait 60
+dump 30CAEC 22 pa31.bin
+wait 60
+dump 30CAEC 22 pa32.bin
+wait 60
+dump 30CAEC 22 pa33.bin
+wait 60
+dump 30CAEC 22 pa34.bin
+wait 60
+dump 30CAEC 22 pa35.bin
+shot q35.ppm
+wait 60
+dump 30CAEC 22 pa36.bin
+wait 60
+dump 30CAEC 22 pa37.bin
+wait 60
+dump 30CAEC 22 pa38.bin
+wait 60
+dump 30CAEC 22 pa39.bin
