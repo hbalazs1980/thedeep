@@ -220,18 +220,27 @@ handle_input:
         ld a,(peri_up)
         or a
         jr nz,.pdn
+        ld de,m_pdeep           ; below periscope depth (14 m) it stays
+        ld a,(sub_depth+1)      ; down (Balazs 2026-12-17)
+        cp 15
+        jr nc,.pms
         ld a,(sec_cond+1)       ; tower below 25%: periscope wrecked
         cp 25
         jr nc,.pdn
         ld de,m_perid
-        ld a,2
+.pms:   ld a,2
         call post_msg
         jr .np
 .pdn:   ld a,(peri_up)
         xor 1
         ld (peri_up),a
         call beep
-.np:    KEYHIT K_F
+.np:    ld a,(sub_depth+1)      ; deeper than periscope depth: the crew
+        cp 15                   ; lowers it
+        jr c,.pk
+        xor a
+        ld (peri_up),a
+.pk:    KEYHIT K_F
         jr z,.nf
         ld a,(tdepth)
         xor 1
