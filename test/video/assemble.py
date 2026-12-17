@@ -3,6 +3,7 @@ O='/tmp/vv/out'
 capsA=json.load(open('/tmp/vv/capsA.json'))
 caps={}
 for seg,n,t in capsA+json.load(open('/tmp/vv/capsC.json')): caps.setdefault(seg,[]).append((n,t))
+caps['A4']=[(0,'Megvan a konvoj: rámentünk a hangjaira. Torpedótámadás periszkópmélységből')]
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
 caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
@@ -41,7 +42,9 @@ for k,(seg,a,b) in enumerate(pieces):
         p='%s/c_%d_%d.txt'%(O,k,i); open(p,'w').write(t)
         vf.append("drawtext=fontfile=%s:textfile=%s:fontsize=40:fontcolor=white:x=(w-text_w)/2:y=1228:enable='between(t,%.2f,%.2f)'"%(FONT,p,t0,t1))
     # a cut: every piece fades through black (Balazs: a jump must show)
-    d=0.25; vf.append('fade=t=in:st=0:d=%.2f,fade=t=out:st=%.2f:d=%.2f'%(d,L/25-d,d))
+    d=0.25; A1=lambda j: 0<=j<len(pieces) and pieces[j][0]=='A1'
+    if not (A1(k) and A1(k-1)): vf.append('fade=t=in:st=0:d=%.2f'%d)      # menus: no cut mark (his wish)
+    if not (A1(k) and A1(k+1)): vf.append('fade=t=out:st=%.2f:d=%.2f'%(L/25-d,d))
     f='%s/p%02d.mp4'%(O,k)
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-framerate','25','-start_number',str(a),'-i','%s/%s_%%04d.ppm'%(D[seg[0]],seg),
         '-ss','%.2f'%(a/25),'-t','%.2f'%(L/25),'-i','%s/%s.wav'%(D[seg[0]],seg),

@@ -8341,7 +8341,6 @@ wait 2
 shot A3_0883.ppm
 wait 2
 shot A3_0884.ppm
-down 4C
 wait 2
 shot A3_0885.ppm
 wait 2
@@ -8356,7 +8355,6 @@ wait 2
 shot A3_0890.ppm
 wait 2
 shot A3_0891.ppm
-up 4C
 wait 2
 shot A3_0892.ppm
 wait 2
@@ -8433,6 +8431,7 @@ wait 2
 shot A3_0928.ppm
 wait 2
 shot A3_0929.ppm
+down 04
 wait 2
 shot A3_0930.ppm
 wait 2
@@ -8447,6 +8446,7 @@ wait 2
 shot A3_0935.ppm
 wait 2
 shot A3_0936.ppm
+up 04
 wait 2
 shot A3_0937.ppm
 wait 2
