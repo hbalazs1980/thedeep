@@ -33,8 +33,11 @@ else
     echo "$OUT/$pdf"
   done
 fi
+# cheatsheets and the one-page "first patrol" guides (each must stay 1 page)
 for x in cheat_hu.html:THEDEEP_puskalap.pdf \
-         cheat_en.html:THEDEEP_cheatsheet.pdf; do
+         cheat_en.html:THEDEEP_cheatsheet.pdf \
+         first_hu.html:THEDEEP_elso_orjarat.pdf \
+         first_en.html:THEDEEP_first_patrol.pdf; do
   src=${x%%:*}; pdf=${x##*:}
   "$BROWSER" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
     --print-to-pdf="$OUT/$pdf" "file://$PWD/docs/$src" 2>/dev/null
