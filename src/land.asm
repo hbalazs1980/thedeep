@@ -1902,9 +1902,11 @@ sky_obj:
         call sky_rowok
         jr c,.skip
         ld b,a
+        ld a,(cld_c)
+        cp 3
+        call z,cld_fc
         ld de,(cld_x0)
         ld hl,(cld_x1)
-        ld a,(cld_c)
         call hline
 .skip:  ld a,(cld_body)
         ld (cld_c),a
@@ -1916,6 +1918,30 @@ sky_obj:
         pop hl
         jr .row
 .done:  pop hl
+        ret
+
+; A = 3: a cloud's white body.  While a fire burns in the view, fire.asm
+; fire_pal turns colour 3 orange in the bands of its flames (bands 5..16,
+; flickering frame by frame), and a white cloud there would glow: then the
+; cloud bodies are grey (2) instead (Balazs 2026-12-17).  Keeps B.
+cld_fc: push bc
+        ld hl,pal_buf+5*4+3
+        ld a,(pv_c3)
+        ld c,a
+        ld b,12
+.l:     ld a,(hl)
+        cp c
+        jr nz,.g
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        djnz .l
+        pop bc
+        ld a,3
+        ret
+.g:     pop bc
+        ld a,2
         ret
 
 ; A = row: carry if it must not be drawn (outside 20..HORIZON-1 or outside

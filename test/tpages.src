@@ -1,0 +1,152 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+wait 400
+dump 3F2F20 224 r0.bin
+down 08
+wait 14
+up 08
+wait 200
+shot p08.ppm
+down 08
+wait 14
+up 08
+wait 200
+dump 3F2F20 224 r08.bin
+down 0B
+wait 14
+up 0B
+wait 200
+shot p0B.ppm
+down 0B
+wait 14
+up 0B
+wait 200
+dump 3F2F20 224 r0B.bin
+down 32
+wait 14
+up 32
+wait 200
+shot p32.ppm
+down 32
+wait 14
+up 32
+wait 200
+dump 3F2F20 224 r32.bin
+down 34
+wait 14
+up 34
+wait 200
+shot p34.ppm
+down 1F
+wait 14
+up 1F
+wait 200
+dump 3F2F20 224 r34.bin
+down 17
+wait 14
+up 17
+wait 200
+shot p17.ppm
+down 17
+wait 14
+up 17
+wait 200
+dump 3F2F20 224 r17.bin
+down 12
+wait 14
+up 12
+wait 200
+shot p12.ppm
+down 12
+wait 14
+up 12
+wait 200
+dump 3F2F20 224 r12.bin
+down 08
+wait 14
+up 08
+wait 200
+shot h2.ppm

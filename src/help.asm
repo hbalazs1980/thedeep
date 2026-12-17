@@ -74,53 +74,11 @@ mis_phase:
         jr z,.scan
         dec a                   ; 5 landing, 6 rescue
         ret
-.scan:  ld ix,ships
-        ld b,MAX_SHIPS
-.l:     ld a,(ix+SH_TYPE)
-        or a
-        jr z,.n
-        ld a,(ix+SH_SEEN)
-        or a
-        jr z,.n
-        ld a,(ix+SH_DIST+1)
-        cp 9000/256
-        jr nc,.n
-        call is_target
-        jr z,.n
-        ld a,(game_mode)
-        cp GM_FREE
-        jr z,.atk
-        ld a,(mis_rec+MR_TYPE)
-        cp MT_RECON
-        ld a,2
-        ret z
-.atk:   ld a,1
+.scan:  ld hl,mp_x              ; the ship scan in the subr overlay (2026-12-17 for room)
+        call zq_hl
+        ld a,(mp_res)
         ret
-.n:     ld de,SH_SIZE
-        add ix,de
-        djnz .l
-        call wp_pos             ; on the way to the patrol point?
-        ld a,0
-        ret c
-        ld bc,(sub_x)           ; there (within 2 km): it is done
-        call .nr
-        jr nc,.far
-        ex de,hl
-        ld bc,(sub_y)
-        call .nr
-        jr nc,.far
-        xor a
-        ld (mis_rec+MR_CFG),a
-        ret
-.far:   ld a,7
-        ret
-.nr:    or a                    ; carry: |HL - BC| < 2000
-        sbc hl,bc
-        call abs_hl
-        ld bc,2000
-        or a
-        sbc hl,bc
-        ret
+mp_res: db 0
 
 ; career, on the way from Malta: HL = x, DE = y of the patrol point
 ; (MR_SX/SY); carry: none (reached, or not a career patrol)

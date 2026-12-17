@@ -53,3 +53,57 @@ ar_pk:
         jp ar_n20
 .no:    or a
         ret
+
+; A = mission phase (was help.asm mis_phase; result in mp_res, run via zq_hl)
+mp_x:   call mp_b
+        ld (mp_res),a
+        ret
+mp_b:
+        ld ix,ships
+        ld b,MAX_SHIPS
+.l:     ld a,(ix+SH_TYPE)
+        or a
+        jr z,.n
+        ld a,(ix+SH_SEEN)
+        or a
+        jr z,.n
+        ld a,(ix+SH_DIST+1)
+        cp 9000/256
+        jr nc,.n
+        call is_target
+        jr z,.n
+        ld a,(game_mode)
+        cp GM_FREE
+        jr z,.atk
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RECON
+        ld a,2
+        ret z
+.atk:   ld a,1
+        ret
+.n:     ld de,SH_SIZE
+        add ix,de
+        djnz .l
+        call wp_pos             ; on the way to the patrol point?
+        ld a,0
+        ret c
+        ld bc,(sub_x)           ; there (within 2 km): it is done
+        call .nr
+        jr nc,.far
+        ex de,hl
+        ld bc,(sub_y)
+        call .nr
+        jr nc,.far
+        xor a
+        ld (mis_rec+MR_CFG),a
+        ret
+.far:   ld a,7
+        ret
+.nr:    or a                    ; carry: |HL - BC| < 2000
+        sbc hl,bc
+        call abs_hl
+        ld bc,2000
+        or a
+        sbc hl,bc
+        ret
+

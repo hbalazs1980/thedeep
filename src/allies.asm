@@ -39,9 +39,11 @@ ally_tick:                      ; IX = friendly ship
         ld hl,al_tick3
 ; call HL in the subc overlay (page 3 = SEG_VB); registers except AF, HL
 ; pass through both ways
-zc_hl:  ld a,(cur_p3)
+zc_hl:  ld a,SEG_VB
+zc_go:  ld (.t+1),a
+        ld a,(cur_p3)
         push af
-        ld a,SEG_VB
+.t:     ld a,SEG_VB
         ld (cur_p3),a
         out (0xB3),a
         call .j
@@ -50,6 +52,10 @@ zc_hl:  ld a,(cur_p3)
         out (0xB3),a
         ret
 .j:     jp (hl)
+; the same with the subr overlay (page 3 = SEG_VA; ally_tick above falls
+; into zc_hl, so this one stays after it)
+zq_hl:  ld a,SEG_VA
+        jr zc_go
 ; IX = ship: NZ if it is a submerged enemy submarine (A only)
 es_sub: ld a,(ix+SH_TYPE)
         cp T_ESUB
