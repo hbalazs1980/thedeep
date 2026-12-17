@@ -22,6 +22,10 @@ down 46
 wait 14
 up 46
 wait 60
+down 46
+wait 14
+up 46
+wait 30
 down 39
 wait 14
 up 39
@@ -676,7 +680,7 @@ wait 2
 shot B2_0067.ppm
 wait 2
 shot B2_0068.ppm
-pokes mg_ay 33
+pokes mg_ay 35
 wait 2
 shot B2_0069.ppm
 wait 2

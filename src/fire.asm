@@ -307,12 +307,8 @@ fire_pal:
         add hl,de
         ld c,(hl)               ; burning this frame?
         ld (hl),0
-        ld hl,cld_bb-5          ; 0 where a white cloud body is (land.asm
-        add hl,de               ; cld_mk): the cloud must not glow orange,
-        ld a,(hl)               ; so that band is left white
-        and c
-        ld c,a
-        or (ix+12)               ; sf_cur
+        ld a,c                  ; the flame wins over a cloud in its band
+        or (ix+12)              ; (Balazs 2026-12-17: "A láng győz")               ; sf_cur
         jr z,.nx                ; not now, not before
         ld (ix+12),c
         ex de,hl
@@ -392,7 +388,7 @@ sf_bulge:   db 0,1,2,3,3,2,1,0
 sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
 sf_cur:     ds 11               ; = sf_bt+12: band now coloured
 sf_col:     db 0x7B,0x4B,0x59,0x4B     ; yellow, orange, orange-red
-sf_pale:    db 0xDF,0xFF,0xDF,0xFB     ; cream to white (reticle rows)
+sf_pale:    db 0x7B,0x7B,0x4B,0x7B     ; yellow / orange there too (the reticle line in a burning band takes the tint)
 sf_seed:    db 0
 sf_fh:      db 0
 sf_tw:      db 0
