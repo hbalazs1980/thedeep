@@ -176,7 +176,7 @@ wait 2
 shot B1_0038.ppm
 wait 2
 shot B1_0039.ppm
-w16 peri_rel 20224
+w16 peri_rel 5760
 wait 2
 shot B1_0040.ppm
 wait 2
@@ -530,7 +530,7 @@ shot B1_0212.ppm
 wait 2
 shot B1_0213.ppm
 wav B1.wav
-wait 400
+wait 250
 clearaudio
 down 30
 wait 2
@@ -602,8 +602,8 @@ wait 2
 shot B2_0032.ppm
 wait 2
 shot B2_0033.ppm
-w16 peri_rel 20224
-pokes mg_ay 36
+w16 peri_rel 5760
+pokes mg_ay 52
 wait 2
 shot B2_0034.ppm
 wait 2
@@ -624,6 +624,7 @@ wait 2
 shot B2_0042.ppm
 wait 2
 shot B2_0043.ppm
+down 46
 wait 2
 shot B2_0044.ppm
 wait 2
@@ -654,6 +655,7 @@ wait 2
 shot B2_0057.ppm
 wait 2
 shot B2_0058.ppm
+up 46
 wait 2
 shot B2_0059.ppm
 wait 2
@@ -674,6 +676,7 @@ wait 2
 shot B2_0067.ppm
 wait 2
 shot B2_0068.ppm
+pokes mg_ay 36
 wait 2
 shot B2_0069.ppm
 wait 2

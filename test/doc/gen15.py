@@ -1,6 +1,6 @@
 # gun sight (2026-12-16): dg22_hu / dg22_en
 # timing drifts with code changes: pick the frames that show the flash (fla..fly)
-# and the splash (sh*, ov*); last pick: flash = fla, short = sh3, over = ov8; the hit is random:
+# and the splash (sh*, ov*); last pick (2026-12-17, grey gun): flash = fla, short = sh4 (EN sh5), over = ov8; the hit is random:
 # fig 5/a fire = dg23 "two"
 import sys; sys.path.insert(0,'/tmp/sub/test/doc')
 from lib import S

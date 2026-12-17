@@ -88,6 +88,10 @@ ar_act:
         ld a,(sub_depth+1)      ; on the surface we hear it coming, over our
         cp 6                    ; own diesels (Balazs 2026-12-17); its voice
         jr nc,.nh               ; only if free (gun, Lewis go first)
+        ld a,(pa_dist+1)        ; louder as it comes nearer (Balazs):
+        neg                     ; 60 - km*4 (~24 at 9 km)
+        add a,60
+        ld (sc_plane+3),a
         ld b,PAN_C
         ld a,FX_PLANE
         call snd_amb

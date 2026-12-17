@@ -50,4 +50,12 @@ L+=['pokes voices+18 %d %d 0 0 0 0 0 0 0'%(sym['sc_rasp']&255,sym['sc_rasp']>>8)
 def vp(sc): a=sym[sc]; return 'pokes voices+18 %d %d 0 0 0 0 0 0 0'%(a&255,a>>8)
 for name,imp in (('gunmiss','sc_splash'),('gunhit','sc_far')):
     L+=[vp('sc_gun'),'clearaudio','wait 60',vp(imp),'wait 160','wav f_%s.wav'%name]
+# aircraft (2026-12-17): the drone far (9 km), near, and a plane coming in
+# from 9 km to overhead (air.asm sets sc_plane's volume by the distance)
+pl=sym['sc_plane']; pv='pokes voices+9 %d %d 0 0 0 0 0 0 0'%(pl&255,pl>>8)
+for name,vol in (('planefar',24),('planenear',60)):
+    L+=['pokes sc_plane+3 %d'%vol,pv,'clearaudio','wait 200','wav f_%s.wav'%name]
+L+=['clearaudio']
+for vol in range(24,61,4): L+=['pokes sc_plane+3 %d'%vol,pv,'wait 40']
+L+=['wait 60','wav f_planein.wav','pokes sc_plane+3 46']
 open(os.path.join(OUT,'jb.src'),'w').write('\n'.join(L)+'\n'); print(info)

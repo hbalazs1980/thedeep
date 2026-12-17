@@ -4,10 +4,11 @@ capsA=json.load(open('/tmp/vv/capsA.json'))
 caps={}
 for seg,n,t in capsA+json.load(open('/tmp/vv/capsC.json')): caps.setdefault(seg,[]).append((n,t))
 caps['A4']=[(0,'Torpedótámadás periszkópmélységből a konvoj ellen')]
+caps['A5']=[(0,'Mélységi bombák: a kísérők vadásznak ránk'),(140,'5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk'),(266,'Bedőltek: a kísérők abbahagyják a vadászatot')]
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
 caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
-caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: tűz'),(190,'Találat! A lángoló gép a tengerbe zuhan és elsüllyed')]
+caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: tűz'),(262,'Találat! A lángoló gép a tengerbe zuhan és elsüllyed')]
 caps['C1']=[(0,'Fedélzeti löveg a felszínen, a konvoj 2 km-re'),(110,'G: löveg-irányzék, ↓: lőtáv 1950 m, SPACE: tűz'),(400,'Találat: a tanker ég. Közben a kísérők ránk lőnek')]
 D={'A':'/tmp/rg/vidA_1024','B':'/tmp/rg/vidB_1024','C':'/tmp/rg/vidC_1024'}
 def cnt(seg): return len([f for f in os.listdir(D[seg[0]]) if f.startswith(seg+'_')])
@@ -15,9 +16,9 @@ caps['C1']+=[(n,t) for g,n,t in json.load(open('/tmp/vv/capsC.json')) if g=='C1'
 K=lambda *t: ('card',list(t))
 pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),
  K('Az őrjárat indul','Szabad őrjárat Málta előtt, délelőtt'),('A2',0,None),('A3',0,560),
- K('Később','80 m mélyen, a konvojt keressük'),('A3',848,1230),
- K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),
- K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,None),
+ K('Később','70 m mélyen, a konvojt keressük'),('A3',848,1230),
+ K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),('A4b',0,230),
+ K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,520),
  K('Új jelenet','a felszínen, a konvoj 2 km-re'),('C0',0,None),
  K('Új jelenet','légitámadás a felszínen'),('B1',0,None),
  K('Közeledik a gép','a Lewis-géppuskához'),('B2',0,None),

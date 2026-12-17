@@ -118,6 +118,9 @@ f_cable fx_18_aknakabel_egyutt
 f_sonar fx_20_szonar_csippanas
 f_gunmiss fx_21_loveg_loves_vizoszlop
 f_gunhit fx_22_loveg_loves_talalat
+f_planefar fx_23_repulogep_tavol
+f_planenear fx_24_repulogep_kozel
+f_planein fx_25_repulogep_kozeledik
 LIST
 (cd "$(dirname "$OUT")" && rm -f "$(basename "$OUT").zip" && zip -q -r "$(basename "$OUT").zip" "$(basename "$OUT")")
 echo
