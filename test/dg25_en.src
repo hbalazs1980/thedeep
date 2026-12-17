@@ -1,0 +1,239 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+wait 2100
+w16 rnd_state 12345
+pokes tut_air 3
+wait 200
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+down 30
+wait 8
+up 30
+wait 3
+w16 peri_rel 25728
+wait 595
+pokes mg_ay 37
+wait 30
+shot sight.ppm
+w16 peri_rel 25856
+peeks mg_rnd 2
+down 46
+wait 40
+shot h0.ppm
+wait 40
+shot i0.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a0.ppm
+wait 30
+w16 peri_rel 26112
+peeks mg_rnd 2
+down 46
+wait 40
+shot h1.ppm
+wait 40
+shot i1.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a1.ppm
+wait 30
+w16 peri_rel 26496
+peeks mg_rnd 2
+down 46
+wait 40
+shot h2.ppm
+wait 40
+shot i2.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a2.ppm
+wait 30
+w16 peri_rel 26752
+peeks mg_rnd 2
+down 46
+wait 40
+shot h3.ppm
+wait 40
+shot i3.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a3.ppm
+wait 30
+w16 peri_rel 27008
+peeks mg_rnd 2
+down 46
+wait 40
+shot h4.ppm
+wait 40
+shot i4.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a4.ppm
+wait 30
+w16 peri_rel 27264
+peeks mg_rnd 2
+down 46
+wait 40
+shot h5.ppm
+wait 40
+shot i5.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a5.ppm
+wait 30
+w16 peri_rel 27520
+peeks mg_rnd 2
+down 46
+wait 40
+shot h6.ppm
+wait 40
+shot i6.ppm
+wait 70
+up 46
+peeks mg_rnd 2
+peeks pa_st 6
+wait 30
+shot a6.ppm
+wait 30

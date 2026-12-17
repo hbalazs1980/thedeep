@@ -5,12 +5,12 @@
 ;  = code3 with the airc overlay, page 3 = SEG_VA.  post_msg only as a
 ;  tail jump (it maps page 3 away); no drawing here.
 ; =====================================================================
-MG_BURST    equ 10              ; rounds a burst (a 47-round pan holds 4-5)
+MG_BURST    equ 5               ; rounds each time while SPACE is held (~10 a second)
 
 ; SPACE in the Lewis-gun sight (Balázs 2026-12-17): weapons.asm fire_mg ->
-; air.asm mg3 -> here.  10 rounds a burst; the plane comes down only if
+; air.asm mg3 -> here, again and again while SPACE is held, 5 rounds each (470 = 94 times); the plane comes down only if
 ; it was in the ring sight (dp3 left its place in pl_x / pl_y, pl_y 0 =
-; not in the picture), within 1.5 km, and then 55 % a burst.
+; not in the picture), within 1.5 km, and then 33 % each time (about 55 % for 10 rounds).
 mq:
         ld hl,(mg_rnd)
         ld de,MG_BURST
@@ -24,7 +24,7 @@ mq:
         ld a,FX_MG
         ld b,PAN_C
         call snd_play
-        ld a,8
+        ld a,5
         ld (mg_fl),a            ; muzzle flash and tracers (gun.asm)
         ld a,(pa_st)            ; a plane coming on (1 .. 2)
         dec a
@@ -56,7 +56,7 @@ mq:
         sbc hl,de
         ret nc
         call rnd
-        cp 140
+        cp 85
         ret nc
         ld a,4                  ; hit: burning, it falls into the sea
         ld (pa_st),a

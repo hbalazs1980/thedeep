@@ -173,12 +173,7 @@ sight_target:
         ret
 st_best: dw 0
 
-; SPACE in a sight (sim.asm): gs_on 1 = the 12-pdr, 2 = the Lewis gun
-; (both sights close when she dives)
-gs_fire:
-        ld a,(gs_on)
-        dec a
-        jp z,fire_gun
+; SPACE held in the Lewis-gun sight (sim.asm)
 ; a burst from the bridge Lewis gun - against aircraft (subq.asm mq)
 fire_mg:
         ld hl,mg3

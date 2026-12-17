@@ -317,12 +317,24 @@ handle_input:
         KEYHIT K_3
         ld a,3
         call nz,radio_key
-        ; gun / Lewis sight: every SPACE press fires (latched, so quick taps count)
+        ; gun sight: every SPACE press fires (latched, so quick taps count);
+        ; Lewis sight: fires while SPACE is held (Balazs 2026-12-17), a short
+        ; burst each time the muzzle flash has died down (mg_fl)
         ld a,(gs_on)
         or a
         jr z,.ngs
+        dec a
+        jr nz,.lw
         KEYHIT K_SPACE
-        call nz,gs_fire
+        call nz,fire_gun
+        jr .nsp
+.lw:    KEYTEST K_SPACE
+        jr nz,.lh
+        KEYHIT K_SPACE
+        jr z,.nsp
+.lh:    ld a,(mg_fl)
+        or a
+        call z,fire_mg
         jr .nsp
 .ngs:   ; torpedo: on release of SPACE / fire, unless it was used for ballast
         KEYTEST K_SPACE
