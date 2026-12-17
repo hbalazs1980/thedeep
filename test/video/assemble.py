@@ -8,7 +8,7 @@ caps['A5']=[(0,'Mélységi bombák: a kísérők vadásznak ránk'),(282,'5: ola
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
 caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
-caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: tűz'),(262,'Találat! A lángoló gép a tengerbe zuhan és elsüllyed')]
+caps['B2']=[(0,'J: Lewis-géppuska irányzék, ↑ ↓ célzás, SPACE nyomva: tűz'),(257,'Találat! A lángoló gép a tengerbe zuhan és elsüllyed')]
 caps['C1']=[(0,'Fedélzeti löveg a felszínen, a konvoj 2 km-re'),(110,'G: löveg-irányzék, ↓: lőtáv 1950 m, SPACE: tűz'),(400,'Találat: a tanker ég. Közben a kísérők ránk lőnek')]
 D={'A':'/tmp/rg/vidA_1024','B':'/tmp/rg/vidB_1024','C':'/tmp/rg/vidC_1024'}
 def cnt(seg): return len([f for f in os.listdir(D[seg[0]]) if f.startswith(seg+'_')])

@@ -1941,13 +1941,13 @@ cld_mk: ld a,b
         ld a,3
         ret
 
-; A = row: carry if it must not be drawn (outside 20..HORIZON-1 or outside
+; A = row: carry if it must not be drawn (outside 20..HORIZON-9 or outside
 ; sky_lo..sky_hi).  Keeps A.
 sky_rowok:
         cp 20
         ret c
-        cp HORIZON
-        ccf
+        cp HORIZON-8            ; no cloud in rows 48..55: the flame bands 12-13
+        ccf                     ; there always glow orange (Balazs 2026-12-17)
         ret c
         push hl
         ld hl,sky_lo

@@ -676,7 +676,7 @@ wait 2
 shot B2_0067.ppm
 wait 2
 shot B2_0068.ppm
-pokes mg_ay 36
+pokes mg_ay 33
 wait 2
 shot B2_0069.ppm
 wait 2
