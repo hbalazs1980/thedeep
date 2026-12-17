@@ -3,7 +3,7 @@ O='/tmp/vv/out'
 capsA=json.load(open('/tmp/vv/capsA.json'))
 caps={}
 for seg,n,t in capsA+json.load(open('/tmp/vv/capsC.json')): caps.setdefault(seg,[]).append((n,t))
-caps['A4']=[(0,'Megvan a konvoj: rámentünk a hangjaira. Torpedótámadás periszkópmélységből')]
+caps['A4']=[(0,'Torpedótámadás periszkópmélységből a konvoj ellen')]
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
 caps['B1']=[(0,'Riadó: repülő közeledik. B: binokulárral megkeressük')]
@@ -12,7 +12,16 @@ caps['C1']=[(0,'Fedélzeti löveg a felszínen, a konvoj 2 km-re'),(110,'G: löv
 D={'A':'/tmp/rg/vidA_1024','B':'/tmp/rg/vidB_1024','C':'/tmp/rg/vidC_1024'}
 def cnt(seg): return len([f for f in os.listdir(D[seg[0]]) if f.startswith(seg+'_')])
 caps['C1']+=[(n,t) for g,n,t in json.load(open('/tmp/vv/capsC.json')) if g=='C1' and t.startswith('D:')]
-pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),('A2',0,None),('A3',0,560),('A3',848,1230),('A4',0,None),('A5',0,None),('C0',0,304),('B1',0,None),('B2',0,None),('C1',0,878)]
+K=lambda *t: ('card',list(t))
+pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),
+ K('Az őrjárat indul','Szabad őrjárat Málta előtt, délelőtt'),('A2',0,None),('A3',0,560),
+ K('Később','80 m mélyen, a konvojt keressük'),('A3',848,1230),
+ K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),
+ K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,None),
+ K('Új jelenet','a felszínen, a konvoj 2 km-re'),('C0',0,None),
+ K('Új jelenet','légitámadás a felszínen'),('B1',0,None),
+ K('Közeledik a gép','a Lewis-géppuskához'),('B2',0,None),
+ K('Új jelenet','párbaj a fedélzeti löveggel'),('C1',0,950)]
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 parts=[]
 def card(name,lines,secs=4):
@@ -24,7 +33,9 @@ def card(name,lines,secs=4):
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','lavfi','-i','color=c=black:s=1536x1300:r=25:d=%d'%secs,'-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-t',str(secs),'-vf',dt,'-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',f],check=True)
     return f
 parts.append(card('title',['THE DEEP','Tengeralattjáró-szimulátor Enterprise 128-ra','Málta, 1940–1944 · bemutató']))
-for k,(seg,a,b) in enumerate(pieces):
+for k,pc in enumerate(pieces):
+    if pc[0]=='card': parts.append(card('k%02d'%k,pc[1],3)); continue
+    seg,a,b=pc
     n=cnt(seg); b=n if b is None else b
     L=b-a
     cl=[(x,t) for x,t in caps.get(seg,[])]
@@ -42,7 +53,7 @@ for k,(seg,a,b) in enumerate(pieces):
         p='%s/c_%d_%d.txt'%(O,k,i); open(p,'w').write(t)
         vf.append("drawtext=fontfile=%s:textfile=%s:fontsize=40:fontcolor=white:x=(w-text_w)/2:y=1228:enable='between(t,%.2f,%.2f)'"%(FONT,p,t0,t1))
     # a cut: every piece fades through black (Balazs: a jump must show)
-    d=0.25; A1=lambda j: 0<=j<len(pieces) and pieces[j][0]=='A1'
+    d=0.25; A1=lambda j: 0<=j<len(pieces) and pieces[j][0] in ('A1','A2','A3') and not (pieces[j]==('A3',848,1230))
     if not (A1(k) and A1(k-1)): vf.append('fade=t=in:st=0:d=%.2f'%d)      # menus: no cut mark (his wish)
     if not (A1(k) and A1(k+1)): vf.append('fade=t=out:st=%.2f:d=%.2f'%(L/25-d,d))
     f='%s/p%02d.mp4'%(O,k)

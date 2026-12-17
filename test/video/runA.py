@@ -57,9 +57,9 @@ s.rs('A4').mark('Torpedótámadás periszkópmélységből a konvoj ellen'); s.s
 for x in L[i0:]:
     if x.startswith('shot v'): x='shot A4_'+x[6:]
     if x.startswith('wav'): x='wav A4.wav'
-    s.o.append(x)
-    if x=='w16 sub_spd 0': s.o.append('w16 rnd_state 12345')   # repeatable convoy moves
-s.rs('A5').mark('Mélységi bombák: a kísérők vadásznak ránk; 5: olaj- és roncscsel').p('pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0').rk('04',300).rk('1C',300).r(900).re()
+    s.o.append(x.replace('w16 sub_head 37376','w16 sub_head 35840'))
+    if x=='w16 sub_spd 0': s.o+=['w16 rnd_state 12345','pokes ext_view 0','pokes force_full 2','pokes need_pal 1']   # repeatable convoy moves
+s.rs('A5').mark('Mélységi bombák: a kísérők vadásznak ránk; 5: olaj- és roncscsel').p('pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0','pokes ext_view 1','pokes force_full 2','pokes need_pal 1').r(300).rk('1C',300).r(900).re()
 s.o.append('dump %X %d ships.bin'%(0xC1*0x4000+0x1529,544))
 s.o.append('dump 3054E0 8 sub.bin')
 s.save('vidA'); s.savecaps('/tmp/vv/capsA.json')

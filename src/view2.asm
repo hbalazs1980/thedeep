@@ -100,14 +100,30 @@ view_overlay:
         call .blk
         ld a,1
         ld (pal_req),a
-.pk:    ld hl,bino_notch
+.pk:    ld hl,bino_notch       ; top rows (0-terminated), mirrored below
         ld b,0
 .nl:    ld a,(hl)
         or a
-        jr z,.nn
+        ret z
         push hl
         push bc
-        add a,a
+        push af
+        call .row
+        pop af
+        pop bc
+        push bc
+        ld c,a
+        ld a,VIEW_H-1
+        sub b
+        ld b,a
+        ld a,c
+        call .row
+        pop bc
+        pop hl
+        inc hl
+        inc b
+        jr .nl
+.row:   add a,a
         add a,a
         add a,a                 ; half width in pixels
         ld e,a
@@ -121,15 +137,7 @@ view_overlay:
         ex de,hl
         pop hl
         ld a,3
-        call hline
-        pop bc
-        pop hl
-.nn:    inc hl
-        inc b
-        ld a,b
-        cp VIEW_H
-        jr c,.nl
-        ret
+        jp hline
 .blk:   ld (hl),0
         inc hl
         inc hl
@@ -582,10 +590,47 @@ render_ext:
         call pset
 .wn:    pop bc
         djnz .bl
-.nb:    ld a,(bl_blow)
+.nb:    ld a,(oil_t)            ; oil + debris rising (key 5, subd.asm):
+        or a                    ; a dark cloud from the hull to the
+        jr z,.nb1               ; surface in 10 game seconds
+        neg
+        add a,10
+        ld b,a
+        add a,a
+        add a,b
+        add a,a                 ; 6 rows a second
+        ld b,a
+        ld a,(ext_by)
+        sub 26
+        sub b
+        jr nc,.o1
+        xor a
+.o1:    ld c,a
+        ld a,(ext_ys)           ; not above the surface
+        inc a
+        jr z,.o2
+        dec a
+        cp c
+        jr nc,.o3
+.o2:    ld a,c
+.o3:    ld c,1                  ; dark: oil drops and wreckage
+        ld b,28
+        call .dots
+.nb1:   ld a,(bl_blow)
         or a
         jr z,.lab
+        ld a,(ext_by)
+        sub 40
+        jr nc,.ay
+        xor a
+.ay:    ld c,3
         ld b,8
+        call .dots
+        jr .lab
+; B random 3 x 2 px blobs in 64 x 32 px from column 130, row A, colour C
+.dots:  ld (.yb+1),a
+        ld a,c
+        ld (.cl+1),a
 .ab:    push bc
         call rnd
         and 63
@@ -594,19 +639,18 @@ render_ext:
         ld hl,130
         add hl,de
         ex de,hl
+        ld hl,3
+        add hl,de
         call rnd
         and 31
+.yb:    add a,0
         ld b,a
-        ld a,(ext_by)
-        sub 40
-        jr nc,.ay
-        xor a
-.ay:    add a,b
-        ld b,a
-        ld a,3
-        call pset
+        ld c,2
+.cl:    ld a,3
+        call fill_box
         pop bc
         djnz .ab
+        ret
 .lab:   ld a,3
         ld (txt_fg),a
         xor a

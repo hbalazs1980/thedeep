@@ -1155,7 +1155,8 @@ for y in range(VIEW_LINES):
     bino_lm.append(LM + max(0, int(round(20 - 5 - wv))) if wv > 0.5 else LM + 19)
     bino_notch.append(max(0, int(round(5 - wv))) if wv > 0.5 else 0)
 ext_water = [nickf(0.02, 0.32 * (1 - l / 17.0), 0.75 * (1 - l / 19.0)) for l in range(16)]
-w('shapes.inc', ['bino_lm:'] + dbrow(bino_lm, 16) + ['bino_notch:'] + dbrow(bino_notch, 16) + ['ext_water:'] + dbrow(ext_water, 16))
+assert bino_notch[:bino_notch.index(0)] == bino_notch[::-1][:bino_notch.index(0)] and not any(bino_notch[bino_notch.index(0):len(bino_notch)-bino_notch.index(0)])   # top half mirrored (view2.asm)
+w('shapes.inc', ['bino_lm:'] + dbrow(bino_lm, 16) + ['bino_notch:'] + dbrow(bino_notch[:bino_notch.index(0)] + [0], 16) + ['ext_water:'] + dbrow(ext_water, 16))
 head = ent(10, MB4, LM, RM, NICK_STAT, STAT_PAL)
 rest = []
 NICK_PROW = 0x3C00   # panel row 13 + gap lines (panel_gfx.py prow_*.bin, in SEG_VA)

@@ -9283,9 +9283,12 @@ pokes ships+246 58
 w16 ships+248 1792
 w16 sub_x 2947
 w16 sub_y 40354
-w16 sub_head 37376
+w16 sub_head 35840
 w16 sub_spd 0
 w16 rnd_state 12345
+pokes ext_view 0
+pokes force_full 2
+pokes need_pal 1
 pokes telegraph 1
 pokes sub_depth+1 11
 pokes ballast 128
@@ -11688,7 +11691,9 @@ clearaudio
 pokes sub_depth+1 28
 pokes ballast 128
 w16 sub_vz 0
-down 04
+pokes ext_view 1
+pokes force_full 2
+pokes need_pal 1
 wait 2
 shot A5_0000.ppm
 wait 2
@@ -11703,7 +11708,6 @@ wait 2
 shot A5_0005.ppm
 wait 2
 shot A5_0006.ppm
-up 04
 wait 2
 shot A5_0007.ppm
 wait 2
@@ -11990,6 +11994,7 @@ wait 2
 shot A5_0148.ppm
 wait 2
 shot A5_0149.ppm
+down 1C
 wait 2
 shot A5_0150.ppm
 wait 2
@@ -12004,7 +12009,7 @@ wait 2
 shot A5_0155.ppm
 wait 2
 shot A5_0156.ppm
-down 1C
+up 1C
 wait 2
 shot A5_0157.ppm
 wait 2
@@ -12019,7 +12024,6 @@ wait 2
 shot A5_0162.ppm
 wait 2
 shot A5_0163.ppm
-up 1C
 wait 2
 shot A5_0164.ppm
 wait 2
@@ -13206,20 +13210,6 @@ wait 2
 shot A5_0755.ppm
 wait 2
 shot A5_0756.ppm
-wait 2
-shot A5_0757.ppm
-wait 2
-shot A5_0758.ppm
-wait 2
-shot A5_0759.ppm
-wait 2
-shot A5_0760.ppm
-wait 2
-shot A5_0761.ppm
-wait 2
-shot A5_0762.ppm
-wait 2
-shot A5_0763.ppm
 wav A5.wav
 dump 305529 544 ships.bin
 dump 3054E0 8 sub.bin
