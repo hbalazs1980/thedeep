@@ -154,3 +154,17 @@ ar_free:
         ret
 ar_rt:  db 0, 4, 9, 17, 34
 ar_lm:  db 0xFF
+
+; the lookouts report a plane (from air.asm ar_rel; moved here for room)
+ar_spmsg:
+        ld a,(pa_typ)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,ar_msgs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,2
+        jp rad_msg

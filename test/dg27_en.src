@@ -1,0 +1,181 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 180
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+down 3B
+wait 14
+up 3B
+wait 40
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+wait 2100
+w16 rnd_state 12345
+pokes tut_air 3
+wait 200
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+wait 300
+peeks pa_st 6
+down 30
+wait 8
+up 30
+wait 3
+w16 peri_rel 25728
+wait 595
+pokes mg_ay 37
+wait 30
+shot sight.ppm
+w16 peri_rel 25856
+peeks pa_dist 2
+wait 40
+shot c0.ppm
+w16 peri_rel 26112
+peeks pa_dist 2
+wait 40
+shot c1.ppm
+w16 peri_rel 26496
+peeks pa_dist 2
+wait 40
+shot c2.ppm
+w16 peri_rel 26752
+peeks pa_dist 2
+wait 40
+shot c3.ppm
+w16 peri_rel 27008
+peeks pa_dist 2
+wait 40
+shot c4.ppm
+w16 peri_rel 27264
+peeks pa_dist 2
+wait 40
+shot c5.ppm
+w16 peri_rel 27520
+peeks pa_dist 2
+wait 40
+shot c6.ppm
+w16 peri_rel 27520
+peeks pa_dist 2
+wait 40
+shot c7.ppm
+w16 peri_rel 27520
+peeks pa_dist 2
+wait 40
+shot c8.ppm
+w16 peri_rel 27520
+peeks pa_dist 2
+wait 40
+shot c9.ppm

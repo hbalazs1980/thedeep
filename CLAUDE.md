@@ -389,3 +389,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Debriefing (endp.asm debrief_stats, endc): row 12 "LELŐTT REPÜLŐGÉPEK:" / "AIRCRAFT SHOT DOWN:". Overlay-local two-language strings: tools/gen.py `OVS` -> src/gen/ovs_end.inc / ovs_log.inc (labels `<lab>_hu` / `<lab>_en`, the code picks by `lang`); str_block (page 0/1) had no room.
 - Patrol log (log.asm, logc): planes packed in bits 5-7 of each entry's ships byte (ships < 32 a patrol, planes capped at 7), so old THEDEEP.LOG files still read (0 planes). Columns: tons col 17, ships col 24 (w5), planes col 29 (w4), tries col 34; the date is printed LAST so a 16-char HU date may run into the blanks before the tons. l_head rebuilt with those columns (GÉP / AIR). Totals line at col 0 adds ", n GÉP" / ", n PLANES" (summed over car_log).
 - Test test/doc/gen19.py (dg26_hu/en): new career, pokes a 13-mission log + mis_no 13, ends the mission (pokes mis_result 1) -> shots deb, log, hof. Manual figs 13 (v44_*_log) and 13/a (v44_*_deb).
+
+## Plane range, near outline, engine drone (2026-12-17 ~09:30, Balázs)
+- Lewis sight "CÉL TÁVJA": shown once the plane is spotted (pa_seen), not only while it is in the picture (gun.asm gs_draw .mt).
+- dp3 outline rows: K = pl_w/16 + 1 pixels high and K apart (he: "a közeli repülő csak egy vonal"). Bars go through air.asm `pl_hl` (K at pl_hl+1, colour 1, fill_box); plane.asm pl_bar also ends in pl_hl and hb_col stores HB_COL (must stay 1) as K for the harbour plume.
+- Engine drone: sc_plane moved to tone voice 1 (was noise voice 2 = the same channel as the diesel rumble, so it was lost), 100 frames at 900 (~178 Hz) vol 46; ar_act re-triggers it with snd_amb every game second while approaching and our keel < 6 m.
+- Room: ar_rel's "spotted" block moved out: alarm part `ar_spot` in subc (called with `ld a,SEG_VB / call fc_go`; code2 zc_hl is NOT reachable from airc, page 2 = code3), message part `ar_spmsg` in subp (fc_hl). airc, code3, subc, subp now FULL (0-1 byte).
+- Test test/doc/gen20.py (dg27_hu/en): plane approaches without firing, shots c0..c9 every 40 frames; manual fig 33/l = c8 (v45_*_mnear).

@@ -310,7 +310,7 @@ fx_table:
         db 1 : dw sc_bell : db 0
         db 2 : dw sc_gun : db 0
         db 2 : dw sc_mg : db 0
-        db 2 : dw sc_plane : db 0
+        db 1 : dw sc_plane : db 0          ; a tone voice: not lost in the diesel noise
         db 2 : dw sc_boom : db 0
         db 2 : dw sc_wave : db 0
         db 1 : dw sc_wind : db 0
@@ -369,7 +369,7 @@ sc_mg:
             db 2 : dw 60 : db 0,0,0
         ENDR
             db 0
-sc_plane:   db 120 : dw 700 : db 30,0,0
+sc_plane:   db 100 : dw 900 : db 46,0,0     ; aero engines: a low drone (~140 Hz) on a tone voice
             db 0
 sc_creak:   db 40 : dw 2500 : db 30,0,-20
             db 30 : dw 1800 : db 30,1,20

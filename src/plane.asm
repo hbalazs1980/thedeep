@@ -48,13 +48,14 @@ pl_bar: ld hl,(pl_x)
         call pl_add
         inc hl
         ld a,(pl_col)
-        jp hline
+        jp pl_hl                ; K rows high (air.asm dp3)
 
 ; a dark plume on the horizon: HL = x centre, C = height; narrow at the
 ; ground, widening upwards (half width a quarter of the height left),
 ; ragged, leaning east with the wind
 hb_col: ld a,HB_COL
         ld (pl_col),a
+        ld (pl_hl+1),a          ; HB_COL = 1: plume rows 1 pixel high
         ld a,HORIZON
         sub c
         ld b,a

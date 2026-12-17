@@ -27,7 +27,7 @@ air3:
         jr c,.ns
         ld a,(pa_st)
         or a
-        jp nz,ar_act
+        jr nz,ar_act
         ; ---- a new plane?
 .ns:    ld a,(game_mode)
         cp GM_TUT
@@ -80,11 +80,17 @@ ar_act:
         xor a
         ld (pa_st),a
         ret
-.fly:   ld a,60
-        ld (pa_alt),a
-        ld a,(pa_st)
-        cp 3
+.fly:   cp 3                    ; A = pa_st
         jr z,.lv
+        ld a,60
+        ld (pa_alt),a
+        ld a,(sub_depth+1)      ; on the surface we hear it coming, over our
+        cp 6                    ; own diesels (Balazs 2026-12-17); its voice
+        jr nc,.nh               ; only if free (gun, Lewis go first)
+        ld b,PAN_C
+        ld a,FX_PLANE
+        call snd_amb
+.nh:
         call ar_tpos            ; approach: steer for the target's position
         jr c,.gone              ; (the ship is gone: fly on)
         ld hl,(pa_tx)
@@ -197,26 +203,11 @@ ar_rel:
         or a
         sbc hl,de
         ret nc
-        ld a,1                  ; spotted
-        ld (pa_seen),a
-        xor a
-        ld (time_scale),a
-        ld a,ALARM_T
-        ld (alarm_t),a
-        ld a,FX_PLANE
-        ld b,PAN_C
-        call snd_play
-        ld a,(pa_typ)
-        add a,a
-        ld l,a
-        ld h,0
-        ld de,ar_msgs
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        ld a,2
-        jp rad_msg
+        ld hl,ar_spot           ; spotted: alarm (subc.asm, page 3 = SEG_VB),
+        ld a,SEG_VB             ; then the lookouts' report (subp.asm;
+        call fc_go              ; moved out
+        ld hl,ar_spmsg          ; 2026-12-17 for room)
+        jp fc_hl
 
 ; ---- bombs on the target
 ar_bomb:
@@ -269,7 +260,7 @@ ar_bomb:
 .us:    ld a,(sub_depth+1)      ; it sees us above 15 m keel depth
         cp 15
         ret nc
-        jp ar_dmg
+        jr ar_dmg
 .harb:  ld a,HB_TIME            ; bursts and smoke over the harbour
         ld (hb_t),a
         ld a,FX_BOMB
@@ -290,7 +281,7 @@ ar_bomb:
         call rnd
         cp 150
         ret nc
-        jp ar_dmg
+        jr ar_dmg
 
 ; a bomb hit on ship IX: flash, explosion (the big bombers' 2 hits)
 ar_shit:
@@ -409,7 +400,6 @@ ar_pick:
 .no:    or a
         ret
 ar_n20: ld bc,20000             ; carry: |HL - DE| < BC
-        jr ar_nb
 ar_nb:  or a
         sbc hl,de
         call abs_hl
@@ -551,6 +541,19 @@ dp3:
         cp 0x80
         jr z,.fire
         inc hl
+        ld c,a                  ; the outline grows taller as it comes
+        ld a,(pl_w)             ; closer (Balazs: "only a line"): each row
+        rlca                    ; K = pl_w/16 + 1 pixels high, rows K apart
+        rlca
+        rlca
+        rlca
+        and 15
+        inc a
+        ld (pl_hl+1),a
+        ld b,a
+        xor a
+.k:     add a,c
+        djnz .k
         push hl
         ld hl,pl_y
         add a,(hl)
@@ -586,8 +589,7 @@ dp3:
         call pl_sub
         inc hl
         push bc
-        ld a,1
-        call hline
+        call pl_hl
         pop bc
         ld hl,(pl_x)
         ld a,(pl_in)
@@ -597,8 +599,7 @@ dp3:
         ld a,(pl_out)
         call pl_add
         inc hl
-        ld a,1
-        call hline
+        call pl_hl
 .nx:    pop hl
         jr .row
 
@@ -741,6 +742,10 @@ ar_shape:
         db 0,0,8,  1,0,1,  1,3,4, -1,0,1, -2,0,0,  0x80   ; SM.79: three engines, hump, fin
         db 0,0,8,  1,2,3,  1,0,1, -1,0,0, -2,0,0,  0x80   ; Ju 88: two engines, fin
         db -1,0,1, 0,1,3, -1,4,8,  1,3,3, -2,0,0,  0x80   ; Ju 87: inverted gull wings, spats
+; a bar of the plane's outline: hline, but K rows high (dp3 sets K)
+pl_hl:  ld c,1
+        ld a,1                  ; colour 1 (pl_col is always 1)
+        jp fill_box
 pl_x:   dw 0
 pl_y:   db 0
 pl_w:   db 0

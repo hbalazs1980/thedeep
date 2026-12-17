@@ -472,3 +472,15 @@ gs_miss:
         ld (gs_sb),a
         ld a,3
         jp zmsg                 ; post_msg, then SEG_VB back
+
+; a plane spotted: alarm, normal time, its engines (from air.asm ar_rel via zc_hl)
+ar_spot:
+        ld a,1
+        ld (pa_seen),a
+        xor a
+        ld (time_scale),a
+        ld a,ALARM_T
+        ld (alarm_t),a
+        ld a,FX_PLANE
+        ld b,PAN_C
+        jp snd_play

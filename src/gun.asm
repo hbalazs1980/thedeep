@@ -373,8 +373,8 @@ gs_draw:
         dec a
         cp 2
         ret nc
-        ld a,(pl_y)
-        or a
+        ld a,(pa_seen)          ; spotted (Balazs: also when it is not in
+        or a                    ; the picture yet)
         ret z
         ld hl,(pa_dist)
         jr .pd
