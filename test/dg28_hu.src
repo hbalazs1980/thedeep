@@ -1,0 +1,1155 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 40
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 46
+wait 14
+up 46
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 400
+down 46
+wait 14
+up 46
+wait 100
+down 46
+wait 14
+up 46
+wait 500
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+shot start.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p00.bin
+dump 3054E0 8 sub00.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p01.bin
+dump 3054E0 8 sub01.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p02.bin
+dump 3054E0 8 sub02.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+dump 300000 100000 ram.bin
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p03.bin
+dump 3054E0 8 sub03.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p04.bin
+dump 3054E0 8 sub04.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p05.bin
+dump 3054E0 8 sub05.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t5.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p06.bin
+dump 3054E0 8 sub06.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p07.bin
+dump 3054E0 8 sub07.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p08.bin
+dump 3054E0 8 sub08.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p09.bin
+dump 3054E0 8 sub09.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p10.bin
+dump 3054E0 8 sub10.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p11.bin
+dump 3054E0 8 sub11.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t11.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p12.bin
+dump 3054E0 8 sub12.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p13.bin
+dump 3054E0 8 sub13.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p14.bin
+dump 3054E0 8 sub14.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p15.bin
+dump 3054E0 8 sub15.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p16.bin
+dump 3054E0 8 sub16.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p17.bin
+dump 3054E0 8 sub17.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t17.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p18.bin
+dump 3054E0 8 sub18.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p19.bin
+dump 3054E0 8 sub19.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p20.bin
+dump 3054E0 8 sub20.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p21.bin
+dump 3054E0 8 sub21.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p22.bin
+dump 3054E0 8 sub22.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p23.bin
+dump 3054E0 8 sub23.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t23.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p24.bin
+dump 3054E0 8 sub24.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p25.bin
+dump 3054E0 8 sub25.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p26.bin
+dump 3054E0 8 sub26.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p27.bin
+dump 3054E0 8 sub27.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p28.bin
+dump 3054E0 8 sub28.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p29.bin
+dump 3054E0 8 sub29.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t29.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p30.bin
+dump 3054E0 8 sub30.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p31.bin
+dump 3054E0 8 sub31.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p32.bin
+dump 3054E0 8 sub32.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p33.bin
+dump 3054E0 8 sub33.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p34.bin
+dump 3054E0 8 sub34.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p35.bin
+dump 3054E0 8 sub35.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t35.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p36.bin
+dump 3054E0 8 sub36.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p37.bin
+dump 3054E0 8 sub37.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p38.bin
+dump 3054E0 8 sub38.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p39.bin
+dump 3054E0 8 sub39.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p40.bin
+dump 3054E0 8 sub40.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p41.bin
+dump 3054E0 8 sub41.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t41.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p42.bin
+dump 3054E0 8 sub42.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p43.bin
+dump 3054E0 8 sub43.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p44.bin
+dump 3054E0 8 sub44.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p45.bin
+dump 3054E0 8 sub45.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p46.bin
+dump 3054E0 8 sub46.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p47.bin
+dump 3054E0 8 sub47.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t47.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p48.bin
+dump 3054E0 8 sub48.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p49.bin
+dump 3054E0 8 sub49.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p50.bin
+dump 3054E0 8 sub50.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p51.bin
+dump 3054E0 8 sub51.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p52.bin
+dump 3054E0 8 sub52.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p53.bin
+dump 3054E0 8 sub53.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t53.ppm
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p54.bin
+dump 3054E0 8 sub54.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p55.bin
+dump 3054E0 8 sub55.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p56.bin
+dump 3054E0 8 sub56.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p57.bin
+dump 3054E0 8 sub57.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p58.bin
+dump 3054E0 8 sub58.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+pokes time_scale 4
+w16 sub_x 20000
+w16 sub_y 40000
+w16 ships+343 23000
+w16 ships+346 40500
+pokes ships+341 0
+w16 sub_spd 0
+pokes telegraph 1
+pokes engine 0
+pokes sub_depth+1 30
+pokes ballast 128
+w16 sub_vz 0
+dump 30CAEC 22 p59.bin
+dump 3054E0 8 sub59.bin
+dump 3036F5 2 sx.bin
+peeks clk_min 1
+wait 300
+shot t59.ppm
+dump 305529 544 ships.bin
+shot end.ppm

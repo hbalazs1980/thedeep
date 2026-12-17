@@ -42,6 +42,7 @@ air3:
         ld hl,ar_us
         jr fc_hl
 .nt:    ld hl,ap_nt             ; a new plane? (subp.asm)
+        jr fc_hl                ; (fell into fq_hl = SEG_VA until 2026-12-17)
 ; call HL in the subp overlay (page 3 = SEG_PN) or, fq_hl, in subq (page 3
 ; = SEG_VA); page 2 stays code3 + airc.  B is lost.
 fq_hl:  ld a,SEG_VA
