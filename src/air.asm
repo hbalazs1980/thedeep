@@ -354,51 +354,15 @@ ar_ship:
 
 ; a friendly ship at sea within 20 km of us -> A = slot + 1 (NZ), Z: none.
 ; Force K waiting in the harbour is left to the harbour raids.
+; a friend for the plane to bomb: subr.asm ar_pk (page 3 = SEG_VA; the
+; trampoline loses A and the flags) -> A = pa_tgt, Z = none
 ar_pick:
-        call rnd
-        and 15
-        ld c,a                  ; start the search at a random slot
-        ld b,MAX_SHIPS
-.l:     push bc
-        ld a,c
-        inc a
-        ld (pa_tgt),a
-        call .ok
-        pop bc
-        jr c,.y
-        inc c
-        res 4,c                 ; MAX_SHIPS = 16
-        djnz .l
-        xor a
-        ret
-.y:     ld a,(pa_tgt)
+        ld hl,ar_pk
+        call fq_hl
+        ld a,(pa_tgt)
         or a
         ret
-.ok:    call ar_ship            ; carry: a friend at sea within 20 km
-        ld a,(ix+SH_TYPE)
-        cp T_ALLYSUB
-        jr c,.no
-        cp T_ALLYDD+1
-        jr nc,.no
-        cp T_ALLYSUB
-        jr z,.s
-        ld a,(ix+SH_STATE)      ; Force K: not while in harbour
-        cp AS_WAIT
-        jr z,.no
-.s:     ld a,(ix+SH_STATE)
-        cp ST_SINK
-        jr z,.no
-        ld l,(ix+3)
-        ld h,(ix+4)
-        ld de,(sub_x)
-        call ar_n20
-        ret nc
-        ld l,(ix+6)
-        ld h,(ix+7)
-        ld de,(sub_y)
-        jr ar_n20
-.no:    or a
-        ret
+
 ar_n20: ld bc,20000             ; carry: |HL - DE| < BC
 ar_nb:  or a
         sbc hl,de
@@ -431,6 +395,34 @@ ar_pd:  push hl
 ; SPACE in the Lewis-gun sight: the burst (subq.asm mq)
 mg3:    ld hl,mq
         jp fq_hl
+
+; Lewis sight, aiming aid on: the plane's range and bearing once the
+; lookouts have it (gun.asm gs_draw; Balazs 2026-12-17: "az irányát is")
+mt_air: ld a,(aid_aim)
+        or a
+        ret z
+        ld a,(pa_st)
+        dec a
+        cp 2
+        ret nc
+        ld a,(pa_seen)
+        or a
+        ret z
+        ld bc,24*256+4
+        call at_rowcol
+        ld de,y_gdist
+        call pstr
+        ld hl,(pa_dist)
+        ld b,5
+        call pnum
+        ld de,y_gbrg            ; " M  IRÁNY"
+        call pstr
+        ld a,(pa_brg)
+        call deg_from_byte
+        ld b,4
+        call pnum
+        ld a,CH_DEG
+        jp pchar
 
 ; the plane in the picture (from plane.asm, 2026-12-17)
 dp3:

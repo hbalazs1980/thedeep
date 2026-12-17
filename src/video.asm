@@ -4,8 +4,9 @@
 
         ASSERT low (NICK_LPT>>4) == 0
 video_init:
-        ld a,SEG_VA             ; FC up to the LPT end: 0x3950.. holds the
-        ld bc,0x394F            ; in-game overlay subq (DAT)
+        ld a,SEG_VA             ; FC up to the message row: 0x2F20.. holds the
+        ld bc,0x2F1F            ; overlay subr, 0x3950.. subq (DAT); the LPT
+                                ; in between is rebuilt below
         call clear_seg.g2
         ld a,SEG_PN
         call clear_seg

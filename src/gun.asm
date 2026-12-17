@@ -338,7 +338,7 @@ gs_draw:
         call pstr
         ld a,(gs_on)
         dec a
-        jr nz,.mt
+        jp nz,mt_air            ; Lewis sight: range + bearing (air.asm)
         ld bc,12*256+24
         call at_rowcol
         ld hl,(gs_rng)
@@ -366,18 +366,6 @@ gs_draw:
         call pchar
         ld a,'M'
         jp pchar
-.mt:    ld a,(aid_aim)          ; Lewis sight: with the aiming aid, the
-        or a                    ; plane's range while it is in the picture
-        ret z
-        ld a,(pa_st)
-        dec a
-        cp 2
-        ret nc
-        ld a,(pa_seen)          ; spotted (Balazs: also when it is not in
-        or a                    ; the picture yet)
-        ret z
-        ld hl,(pa_dist)
-        jr .pd
 .r24:   ld bc,24*256+4
         jp at_rowcol
 .sk:    ld ix,(gs_last)         ; no range: that ship is sinking (Balázs)

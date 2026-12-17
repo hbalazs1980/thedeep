@@ -724,6 +724,7 @@ STRINGS = [
  ('m_gmiss', 'LÖVEG: MELLÉ', 'GUN: MISSED'),
  ('y_gsight', 'IRÁNYZÉK', 'SIGHT   '),
  ('y_gdist', 'CÉL TÁVJA', 'TARGET AT'),
+ ('y_gbrg', ' M  IRÁNY', ' M  BEARING'),   # Lewis sight: range + bearing (air.asm mt_air)
  ('y_gsink', 'CÉLPONT SÜLLYED', 'TARGET SINKING'),
  ('y_gsho', 'LÖVEG: RÖVID!', 'GUN: SHORT!'),
  ('y_gove', 'LÖVEG: HOSSZÚ!', 'GUN: OVER!'),

@@ -120,6 +120,10 @@ subc_load:
         ld b,SEG_PN
         ld hl,WIN+0x3EC0
         call dat_load
+        ld a,D_SUBR             ; subr into SEG_VA 0x2F20 (video_init keeps it)
+        ld b,SEG_VA
+        ld hl,WIN+0x2F20
+        call dat_load
         ld a,D_SUBQ             ; subq into SEG_VA 0x3950 (video_init keeps it)
         ld b,SEG_VA
         ld hl,WIN+0x3950
@@ -191,7 +195,7 @@ mission_end:
         call hof_update
         ld a,(mis_no)
         cp NMIS
-        jp nc,career_done
+        jr nc,career_done
         jp mission_start
 .menu:  call scr_close
         jp xj_title_screen

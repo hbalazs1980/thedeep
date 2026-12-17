@@ -835,6 +835,18 @@ subq_end:
         ASSERT subq_end <= WIN+(NICK_PLPT&0x3FFF)
         ASSERT WIN+(NICK_LPT&0x3FFF)+LPT_SIZE <= subq
 
+; ---------------------------------------------------------------------
+;  subr: in-game overlay in SEG_VA after the message row (0x2F20-0x2FFF,
+;  video_init keeps it): plane target pick (2026-12-17), run via air.asm fq_hl
+; ---------------------------------------------------------------------
+        ORG WIN+0x2F20
+subr:
+        INCLUDE "subr.asm"
+subr_end:
+        SAVEBIN "../build/dat/subr.bin",subr,subr_end-subr
+        ASSERT subr_end <= WIN+(NICK_LPT&0x3FFF)
+        ASSERT WIN+(NICK_MSG&0x3FFF)+10*ROWB <= subr
+
         ORG tx_block
 echoc:
         INCLUDE "echo.asm"

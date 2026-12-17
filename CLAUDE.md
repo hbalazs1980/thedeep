@@ -396,3 +396,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Engine drone: sc_plane moved to tone voice 1 (was noise voice 2 = the same channel as the diesel rumble, so it was lost), 100 frames at 900 (~178 Hz) vol 46; ar_act re-triggers it with snd_amb every game second while approaching and our keel < 6 m.
 - Room: ar_rel's "spotted" block moved out: alarm part `ar_spot` in subc (called with `ld a,SEG_VB / call fc_go`; code2 zc_hl is NOT reachable from airc, page 2 = code3), message part `ar_spmsg` in subp (fc_hl). airc, code3, subc, subp now FULL (0-1 byte).
 - Test test/doc/gen20.py (dg27_hu/en): plane approaches without firing, shots c0..c9 every 40 frames; manual fig 33/l = c8 (v45_*_mnear).
+
+## Plane bearing in the Lewis sight, subr overlay (2026-12-17 ~10:00, Balázs: "A repülő irányát is írja ki")
+- Lewis sight second line: "CÉL TÁVJA nnnn M  IRÁNY ddd°" / "TARGET AT nnnn M  BEARING ddd°" (y_gdist + pa_dist, y_gbrg + deg_from_byte(pa_brg)); only with AIMING AID, pa_st 1-2 and pa_seen. Code: air.asm `mt_air` (airc), gun.asm gs_draw jumps there (`jp nz,mt_air`).
+- New DAT overlay `subr` (src/subr.asm) at SEG_VA WIN+0x2F20..0x2FFF (just below LPT area; asserts in main.asm). video_init clears SEG_VA only 0..0x2F1F now (was 0x394F; subq at 0x3950 is reloaded anyway). mission.asm subc_load loads it with the other overlays. Holds `ar_pk` (old ar_pick body, friend target pick); airc `ar_pick` is a stub: `call fq_hl`-style trampoline, result in pa_tgt (0 = none). Run it only via fq_hl (page 3 = SEG_VA). subr_end 0xEF80: ~128 bytes free there.
+- Room: mission.asm `jp nc,career_done` -> jr. LIMITS: code3 0xC000 FULL, airc 0x8AFE (<= 0x8B0B), subr 0xEF80 (< 0xF000).
+- Manual figs 5/b, 33/k, 33/l re-saved from dg24 (fire0, a1, a2, b2) and dg27 (c8).
