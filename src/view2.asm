@@ -326,30 +326,40 @@ draw_hydro:
         add ix,de
         dec b
         jp nz,.cl
-        ; bubbles
-        ld ix,bubbles
+        ; own noise on the baseline (Balazs: no rising bubbles): 8 thin
+        ; random spikes, 1..kn+3 rows; the faster we go, the taller the grass
+        ld a,(sub_spd+1)
+        or a
+        jp p,.sp
+        neg
+.sp:    add a,3
+        ld (.kn+1),a
         ld b,8
 .bl:    push bc
-        ld a,(ix+1)
-        sub 2
-        cp 22                   ; below the label row (kept between frames)
-        jr c,.bnew
-        cp 121                  ; and inside the view (the outside view's
-        jr c,.bok               ; bubbles share the table: they reached the LPT)
-.bnew:  call rnd
-        ld (ix+0),a
-        ld a,120
-.bok:   ld (ix+1),a
-        ld b,a
-        ld e,(ix+0)
+        call rnd
+        and 15
+.kn:    cp 3
+        jr c,.bh
+        and 1
+.bh:    inc a
+        ld c,a                  ; height
+        ld a,104
+        sub c
+        ld b,a                  ; top row
+        ld a,(hy_new)
+        cp b
+        jr c,.bt
+        ld a,b
+        ld (hy_new),a
+.bt:    call rnd
+        ld e,a
         ld d,0
         ld hl,32
         add hl,de
         ex de,hl
+        ld l,1
         ld a,3
-        call pset
-        inc ix
-        inc ix
+        call vfill
         pop bc
         djnz .bl
         ; remember what this buffer holds: bar top, bubble positions
