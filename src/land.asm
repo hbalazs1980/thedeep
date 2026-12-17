@@ -1473,7 +1473,12 @@ draw_sky:
         inc a
         ld c,a
         call vclear_rows
-.nw:    ld hl,sky_new
+.nw:    ld hl,cld_bb            ; new sky: forget the cloud bands
+        ld b,12
+.z:     ld (hl),0xFF
+        inc hl
+        djnz .z
+        ld hl,sky_new
         ld de,(sky_ptr)
         ld bc,SKY_KEY
         ldir
@@ -1904,7 +1909,7 @@ sky_obj:
         ld b,a
         ld a,(cld_c)
         cp 3
-        call z,cld_fc
+        call z,cld_mk
         ld de,(cld_x0)
         ld hl,(cld_x1)
         call hline
@@ -1920,28 +1925,20 @@ sky_obj:
 .done:  pop hl
         ret
 
-; A = 3: a cloud's white body.  While a fire burns in the view, fire.asm
-; fire_pal turns colour 3 orange in the bands of its flames (bands 5..16,
-; flickering frame by frame), and a white cloud there would glow: then the
-; cloud bodies are grey (2) instead (Balazs 2026-12-17).  Keeps B.
-cld_fc: push bc
-        ld hl,pal_buf+5*4+3
-        ld a,(pv_c3)
-        ld c,a
-        ld b,12
-.l:     ld a,(hl)
-        cp c
-        jr nz,.g
-        inc hl
-        inc hl
-        inc hl
-        inc hl
-        djnz .l
-        pop bc
+; A = 3, B = row: a cloud's white body.  Note its 4-row band in cld_bb, so
+; fire.asm fire_pal leaves colour 3 of that band alone (the flames there
+; stay white-hot instead of turning the cloud orange; Balazs 2026-12-17).
+; Keeps B, returns A = 3.
+cld_mk: ld a,b
+        rrca
+        rrca
+        and 63
+        ld e,a
+        ld d,0
+        ld hl,cld_bb-5
+        add hl,de
+        ld (hl),d               ; 0 = cloud (0xFF = none)
         ld a,3
-        ret
-.g:     pop bc
-        ld a,2
         ret
 
 ; A = row: carry if it must not be drawn (outside 20..HORIZON-1 or outside

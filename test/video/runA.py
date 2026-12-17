@@ -29,13 +29,10 @@ play(L[15:95])
 s.re()
 s.shot('g0')
 # A2: views
-s.w(300)
+s.w(300).k('33',40)
 s.rs('A2').mark('Híd: kilátás a toronyból').r(120)
 s.o.append('down 06'); s.r(150); s.o.append('up 06'); s.r(40); s.rk('13',80)
-s.mark('B: binokulár').rk('02',150).mark('Híd').rk('02',80)
-s.mark('V: külső nézet').rk('04',150).rk('04',80)
-s.mark('Y: radar (Type 291W), SPACE: adás').rk('12',80).rk(46,200).rk('12',100)
-s.mark('; és L: mélységmérő (echolot)').rk('33',60).rk('34',200).rk('1F',250)
+s.mark('V: külső nézet').rk('04',150).mark('Híd').rk('04',100)
 s.mark('TAB: teljes térkép, N: nagyítás').rk('17',150).rk('00',80).rk('00',80).rk('17',250)
 s.mark('M: a kis térkép léptéke').rk('40',80).rk('40',80).rk('40',60)
 s.mark('D: sérülésjelentés').rk('0B',200).rk('0B',250)
@@ -51,6 +48,7 @@ s.o.append('down 39'); s.r(300); s.o.append('up 39')
 for i in range(8): s.r(100); s.p('peeks sub_depth 2')
 s.rk('14',30).rk('14',30).rk('14',30).rk('14',30)
 s.mark('Mélyen: a hidrofon hallgatja a hajókat').rk('04',60).rk('4C',150).rk('00',100).rk('00',60)
+s.mark('L: mélységmérő: a tengerfenék és a mi mélységünk szalagja').rk('34',300).rk('34',200)
 s.re()
 # A4: attack (vid3m placement + recording)
 i0=L.index('wait 2400')+1
@@ -59,6 +57,7 @@ for x in L[i0:]:
     if x.startswith('shot v'): x='shot A4_'+x[6:]
     if x.startswith('wav'): x='wav A4.wav'
     s.o.append(x)
+    if x=='w16 sub_spd 0': s.o.append('w16 rnd_state 12345')   # repeatable convoy moves
 s.rs('A5').mark('Mélységi bombák: a kísérők vadásznak ránk; 5: olaj- és roncscsel').p('pokes sub_depth+1 28','pokes ballast 128','w16 sub_vz 0').rk('04',300).rk('1C',300).r(900).re()
 s.o.append('dump %X %d ships.bin'%(0xC1*0x4000+0x1529,544))
 s.o.append('dump 3054E0 8 sub.bin')

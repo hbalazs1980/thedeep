@@ -22,13 +22,13 @@ hof_show:       push hl
                 ld hl,lo_hofshow
 lg_ov:  push af
         ld a,D_LOGC
-        jp ov_go
+        jr ca_go
 ; career award + service record overlay (src/career.asm, DAT carc)
 career_award:   push hl         ; award + service record page
                 ld hl,ca_award
         push af
         ld a,D_CARC
-        jp ov_go
+ca_go:  jr ov_go
 ; D damage report (src/dmg.asm, DAT dmgc)
 dmg_show:       push hl
                 ld hl,dm_show

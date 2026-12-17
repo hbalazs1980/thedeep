@@ -264,7 +264,8 @@ handle_input:
         ld (ext_view),a
         ld a,1
         ld (need_pal),a
-        ld (force_full),a
+        inc a                   ; both buffers (was 1: the other one kept the
+        ld (force_full),a       ; outside view's hull and lost the labels)
         ld a,0xFE
         ld (ext_ys_old),a
         ld a,(tut_step)

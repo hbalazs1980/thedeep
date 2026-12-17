@@ -853,3 +853,4 @@ echoc:
 echoc_end:
         SAVEBIN "../build/dat/echoc.bin",echoc,echoc_end-echoc
         ASSERT echoc_end-echoc <= TX_LEN
+        ASSERT echoc_end <= tx_block+ECH_HU && echoc_end <= tx_block+ECH_EN ; e_N texts stay

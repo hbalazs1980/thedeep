@@ -296,8 +296,7 @@ ech_num:
 ech_txt:
         push bc
         push de
-        add a,ECH_BASE
-        call tut_fmt
+        call ech_fmt
         pop de
         pop bc
         ld a,e
@@ -307,13 +306,25 @@ ech_txt:
 ech_ctxt:
         push bc
         push de
-        add a,ECH_BASE
-        call tut_fmt
+        call ech_fmt
         pop de
         pop bc
         ld a,e
         ld de,tut_buf
         jp scr_ctext
+
+; text A -> tut_buf.  This overlay lies over the start of tx_block, so
+; count from the first echo text, not from tx_block (tut_fmt would count
+; the zeros in this code; the page showed the wrong texts until 2026-12-17)
+ech_fmt:
+        ld b,a
+        inc b
+        ld hl,tx_block+ECH_HU
+        ld a,(lang)
+        or a
+        jp z,tut_fmt.n
+        ld hl,tx_block+ECH_EN
+        jp tut_fmt.n
 
 ec_k:   db 0
 ec_i:   db 0

@@ -184,7 +184,7 @@ STRINGS = [
  ('s_hydro', 'HIDROFON', 'HYDROPHONE'),
  ('s_daypre', '', 'DAY '),
  ('s_day', '. NAP', ''),
- ('s_sunk', 'SÜLLYESZTVE:', 'TONS SUNK:  '),
+ ('s_sunk', '        BRT:', '        GRT:'),
  ('s_km', ' KM', ' KM'),
  ('s_pause', 'SZÜNET - SPACE: TOVÁBB  M: FŐMENÜ', 'PAUSED - SPACE: RESUME  M: MAIN MENU'),
  ('m_start', 'ŐRJÁRAT INDUL. SOK SZERENCSÉT, KAPITÁNY!', 'PATROL STARTS. GOOD LUCK, CAPTAIN!'),
@@ -763,9 +763,12 @@ def _keyfix(e):   # '@_' = action 30 (L, echo sounder), '@|' = 31 (Y, radar): tu
     return e
 # t_/u_/e_ texts: one after the other, unpadded (tut_fmt counts the zeros);
 # then both languages padded to the same length, so the y_* labels match
+_ech_off = None
 for lab, hu, en in order:
     assert len(hu) <= 40 and len(en) <= 40, lab
     e_hu, e_en = _keyfix(enc(hu)) + [0], _keyfix(enc(en)) + [0]
+    if lab == 'e_0':     # the echo page (overlay over tx_block) starts here
+        _ech_off = (len(_tx_hu), len(_tx_en))
     if not lab.startswith('y_'):
         _tx_hu += e_hu
         _tx_en += e_en
@@ -778,7 +781,7 @@ for lab, hu, en in order:
     _offs[lab] = len(_tx_hu)
     _tx_hu += e_hu + [0] * (n - len(e_hu))
     _tx_en += e_en + [0] * (n - len(e_en))
-_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu)]
+_tl = ['TUT_TEXTS equ %d' % len(TUT), 'ECH_BASE equ %d' % len(TUT), 'TX_LEN equ %d' % len(_tx_hu), 'ECH_HU equ %d' % _ech_off[0], 'ECH_EN equ %d' % _ech_off[1]]
 _tl += ['%s equ tx_block+%d' % (x[0], _offs[x[0]]) for x in YS]
 w('tut.inc', _tl)
 _sh, _se, _sl = [], [], []

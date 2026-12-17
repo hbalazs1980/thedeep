@@ -285,6 +285,7 @@ key_bind:   ds N_ACT
             ASSERT key_bind == key_def+KB_OFS
 key_fname:  db 11,"THEDEEP.KEY"
 kmap_on:    db 0
+cld_bb:     ds 12,0xFF      ; bands 5..16: 0 = a white cloud body there (land.asm cld_mk, fire.asm fire_pal)
 kphys:      ds 10
 kmap_n:     db 0
 kmap_list:  ds 2*N_ACT

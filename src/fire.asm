@@ -295,10 +295,8 @@ sf_one:
 ; once per frame (instead of hosp_pal): colour 3 flickers yellow/orange/red
 ; in the burning bands, back to normal where the fire has gone
 fire_pal:
-        call hosp_pal
-        ld a,(flash_t)
-        or a
-        ret nz                  ; the flash owns the palette
+        call hosp_pal           ; NZ: the flash owns the palette (Z otherwise)
+        ret nz
         ld ix,sf_bt
 .b:     ld e,(ix+0)
         ld a,e
@@ -309,7 +307,11 @@ fire_pal:
         add hl,de
         ld c,(hl)               ; burning this frame?
         ld (hl),0
-        ld a,c
+        ld hl,cld_bb-5          ; 0 where a white cloud body is (land.asm
+        add hl,de               ; cld_mk): the cloud must not glow orange,
+        ld a,(hl)               ; so that band is left white
+        and c
+        ld c,a
         or (ix+12)               ; sf_cur
         jr z,.nx                ; not now, not before
         ld (ix+12),c
