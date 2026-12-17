@@ -3,7 +3,7 @@ O='/tmp/vv/out'
 capsA=json.load(open('/tmp/vv/capsA.json'))
 caps={}
 for seg,n,t in capsA+json.load(open('/tmp/vv/capsC.json')): caps.setdefault(seg,[]).append((n,t))
-caps['A4']=[(0,'Torpedótámadás periszkópmélységből a konvoj ellen')]
+caps['A4']=[(0,'Torpedótámadás periszkópmélységből a konvoj ellen'),(150,'A ▼ jel a célzási pont: oda kell lőni, ahol a hajó lesz'),(500,'Amikor a ▼ a periszkóp vonalára ér: SPACE, torpedó!'),(600,'A torpedó a vonal mentén fut, a hajó belefut')]
 caps['A5']=[(0,'Mélységi bombák: a kísérők vadásznak ránk'),(282,'5: olajat és roncsot lökünk ki, hogy azt higgyék, elsüllyedtünk'),(398,'Bedőltek: a kísérők abbahagyják a vadászatot')]
 caps['A1'].append((1240,'Eligazítás, aztán indul az őrjárat'))
 caps['A3']=[(n,('L: mélységmérő: a tengerfenék a szalagon' if t.startswith('L:') else t)) for n,t in caps['A3']]
@@ -17,7 +17,7 @@ K=lambda *t: ('card',list(t))
 pieces=[('A1',0,75),('A1',160,260),('A1',330,420),('A1',540,600),('A1',800,960),('A1',1280,1400),
  K('Az őrjárat indul','Szabad őrjárat Málta előtt, délelőtt'),('A2',0,None),('A3',0,560),
  K('Később','70 m mélyen, a konvojt keressük'),('A3',848,1230),
- K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,None),('A4b',0,300),K('Kicsivel később','a teherhajó elsüllyed'),('A4b',640,940),
+ K('Megvan a konvoj','periszkópmélységen, támadóállásban'),('A4',0,260),('A4',480,None),('A4b',0,300),K('Kicsivel később','a teherhajó elsüllyed'),('A4b',640,940),
  K('A támadás után','mélyre merülünk, a kísérők vadásznak ránk'),('A5',0,600),
  K('Új jelenet','a felszínen, a konvoj 2 km-re'),('C0',0,None),
  K('Új jelenet','légitámadás a felszínen'),('B1',0,None),

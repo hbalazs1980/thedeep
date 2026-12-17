@@ -29,6 +29,7 @@ play(L[15:95])
 s.re()
 s.shot('g0')
 # A2: views
+s.o.append('pokep 30CBCD 0 0')   # no scouts/bombers in the video's own patrol (Balázs: no bomb hit at the start)
 s.w(300).k('33',40)
 s.rs('A2').mark('Híd: kilátás a toronyból').r(120)
 s.mark('Z / X: körbenézés')
@@ -56,8 +57,17 @@ s.mark('L: mélységmérő: a tengerfenék és a mi mélységünk szalagja').rk(
 s.re()
 # A4: attack (vid3m placement + recording)
 i0=L.index('wait 2400')+1; GSDONE=False
+import os
+FIRE=int(os.environ.get('FIRE','100000'))   # A4 frame where SPACE fires (Balázs: fire when the yellow marker is on the line)
+nfire=0; nshot=0
 s.rs('A4').mark('Torpedótámadás periszkópmélységből a konvoj ellen'); s.seg=None
 for x in L[i0:]:
+    if x in ('down 46','up 46') and nfire<4: nfire+=1; continue   # no torpedoes before the recording
+    if x.startswith('pokes torps+') and nshot==0: continue
+    if x.startswith('shot v'):
+        if nshot==FIRE: s.o.append('down 46')
+        if nshot==FIRE+7: s.o+=['up 46','pokes torps+11 0','pokes torps+23 0','pokes torps+35 0','pokes torps+47 0']
+        nshot+=1
     if x.startswith('shot v'): x='shot A4_'+x[6:]
     if x.startswith('wav'): x='wav A4.wav'
     s.o.append(x.replace('w16 sub_head 37376','w16 sub_head 35840'))

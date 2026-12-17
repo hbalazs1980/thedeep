@@ -268,7 +268,7 @@ gs_draw:
         ld hl,160
         add hl,de
         pop de                  ; DE = 160 - w, HL = 160 + w
-        ld a,2                  ; naval grey: seen against the dark sea
+        ld a,1
         call hline
         pop bc
         inc b
@@ -413,7 +413,7 @@ gs_bx:  ld a,(hl)
 ; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
 ; (each table first marks the text rows 24..31 as drawn, colour 0 at the
 ; left edge, so the view clears an old "CÉL TÁVJA" line)
-gs_gbx: db 24,8,0,2,0,  100,28,140,180,2,  114,14,116,204,2,  100,5,114,140,1,  0
+gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1,  100,5,114,140,2,  0
 ; the Lewis from behind: drum magazine, receiver, the two spade grips
 gs_lbx: db 24,8,0,2,0,  94,6,132,188,1,  100,12,150,170,1
         db 110,8,140,146,1,  110,8,174,180,1,  0

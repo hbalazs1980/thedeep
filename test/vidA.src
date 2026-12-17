@@ -3389,6 +3389,7 @@ wait 2
 shot A1_1647.ppm
 wav A1.wav
 shot g0.ppm
+pokep 30CBCD 0 0
 wait 300
 down 33
 wait 14
@@ -9550,14 +9551,12 @@ wait 2
 shot A4_0118.ppm
 wait 2
 shot A4_0119.ppm
-down 46
 wait 2
 shot A4_0120.ppm
 wait 2
 shot A4_0121.ppm
 wait 2
 shot A4_0122.ppm
-up 46
 wait 2
 shot A4_0123.ppm
 wait 2
@@ -9676,14 +9675,12 @@ wait 2
 shot A4_0178.ppm
 wait 2
 shot A4_0179.ppm
-down 46
 wait 2
 shot A4_0180.ppm
 wait 2
 shot A4_0181.ppm
 wait 2
 shot A4_0182.ppm
-up 46
 wait 2
 shot A4_0183.ppm
 wait 2
@@ -10467,6 +10464,7 @@ shot A4_0570.ppm
 wait 2
 shot A4_0571.ppm
 wait 2
+down 46
 shot A4_0572.ppm
 wait 2
 shot A4_0573.ppm
@@ -10481,6 +10479,11 @@ shot A4_0577.ppm
 wait 2
 shot A4_0578.ppm
 wait 2
+up 46
+pokes torps+11 0
+pokes torps+23 0
+pokes torps+35 0
+pokes torps+47 0
 shot A4_0579.ppm
 wait 2
 shot A4_0580.ppm
