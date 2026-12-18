@@ -793,11 +793,12 @@ ext_palette:
         ; sky: colour of the top band of the time-of-day palette
         push bc
         ld a,(tod_idx)
-        call pal_ptr
-        inc hl
-        inc hl
-        inc hl
-        inc hl
+        ld l,a
+        ld h,0
+        ld de,PAL_STRIDE
+        call mul_hl_de
+        ld de,pal_tod+4
+        add hl,de
         ld a,(hl)
         pop bc
         jr .set
@@ -1204,10 +1205,7 @@ map_redraw:
         ld (ml_lox),hl
         ld hl,(map_oy)
         ld (ml_loy),hl
-        ld hl,0x00FF            ; rows map_land clears (map_mines redraws only those)
-        ld (hl_ymin),hl
         call map_land
-        call map_mines          ; right after the land (only the cleared rows): marks on top
         ; own boat and the selection frame first: they blink least
         ; own boat: yellow with a heading line
         ld hl,(sub_x)
@@ -1448,6 +1446,7 @@ map_redraw:
         call map_air            ; weapons.asm: the plane, once spotted
         call map_wp
         call map_spot
+        call map_mines          ; slow (every dot): after the moving marks
         call map_ndl            ; compass needles: heading + view direction
         ; info: zoom, time, warp, speed, depth
         ld b,13
@@ -1576,23 +1575,15 @@ map_xy:                         ; HL = x, DE = y (m) -> DE = px, B = py; carry: 
         ld e,a
         ld d,0
         ret
-.ax:    ld a,h                  ; HL = offset -> A = pixel + MAP_PX
-        add a,a
-        jr nc,.ap
-        ld hl,0                 ; before the chart
-        jr .ac
-.ap:    ld de,(map_span)
+.ax:    bit 7,h                 ; HL = offset -> A = pixel + MAP_PX
+        scf
+        ret nz
+        ld de,(map_span)
         or a
         sbc hl,de
-        add hl,de               ; carry as from the sbc
-        jr c,.ai
-        ld hl,(map_span)        ; beyond the chart
-        dec hl
-.ac:    ld a,0                  ; 1: clamp to the edge (map_mines), 0: carry
-.xyc    equ $-1
-        sub 1
-        ret c
-.ai:
+        ccf
+        ret c                   ; beyond the chart
+        add hl,de
         ld a,(map_zs)
         or a
         jr z,.a0
@@ -2282,9 +2273,16 @@ map_spot:
         ld a,2
         jp mk_box
 
-map_mines:                      ; red frame + diagonal hatch (period 8 px) per field
-        ld a,1
-        ld (map_xy.xyc),a         ; corners off the chart are clamped to its edge
+map_mines:
+        ld a,(map_zs)
+        ld b,a
+        ld hl,2048              ; dot spacing (m) at X1
+        or a
+        jr z,.s0
+.sl:    srl h
+        rr l
+        djnz .sl
+.s0:    ld (mm_st),hl
         ld hl,mine_tab
         ld b,MINE_N
 .f:     push bc
@@ -2295,110 +2293,68 @@ map_mines:                      ; red frame + diagonal hatch (period 8 px) per f
         pop hl
         push hl
         jp c,.next
-        ld a,(hl)               ; top left corner
+        ld a,(hl)               ; x0 * 512
+        call .m512
+        ld (mm_x0),de
         inc hl
-        ld c,(hl)
+        ld a,(hl)
+        call .m512
+        ld (mm_y),de
         inc hl
-        push hl
-        call .cn
-        ld a,e
-        ld (mm_px0),a
-        ld a,b
-        ld (mm_py0),a
-        pop hl
-        ld a,(hl)               ; bottom right: the cell after the last one
+        ld a,(hl)
         inc a
+        call .m512
+        ld (mm_x1),de
         inc hl
-        ld c,(hl)
-        inc c
-        call .cn
-        ld a,e
-        ld (mm_px1),a
-        ld hl,mm_px0
-        cp (hl)
-        jr z,.next              ; no width: off the chart
-        ld a,b
-        ld (mm_py1),a
-        ld a,(mm_py0)
-        cp b
-        jr z,.next
-        ld b,a
-.row:   inc b
-        ld a,(mm_py1)
-        cp b
-        jr z,.bot
-        ld hl,(hl_ymin)         ; rows not cleared this second keep their hatch
-        ld a,b
-        cp l
+        ld a,(hl)
+        inc a
+        call .m512
+        ld (mm_y1),de
+        xor a
+        ld (mm_odd),a
+.row:   ld hl,(mm_x0)
+        ld a,(mm_odd)
+        or a
+        jr z,.ev
+        ld de,(mm_st)
+        srl d
+        rr e
+        add hl,de
+.ev:    ld (mm_x),hl
+.pt:    ld hl,(mm_x)
+        ld de,(mm_y)
+        call map_xy
+        jr c,.off
+        ld a,3
+        call pset
+.off:   ld hl,(mm_x)
+        ld de,(mm_st)
+        add hl,de
+        ld (mm_x),hl
+        ld de,(mm_x1)
+        or a
+        sbc hl,de
+        jr c,.pt
+        ld a,(mm_odd)
+        xor 1
+        ld (mm_odd),a
+        ld hl,(mm_st)
+        srl h
+        rr l
+        ld de,(mm_y)
+        add hl,de
+        ld (mm_y),hl
+        ld de,(mm_y1)
+        or a
+        sbc hl,de
         jr c,.row
-        ld a,h
-        cp b
-        jr c,.row
-        push bc
-        ld a,(mm_px0)           ; side edges
-        call .ps
-        ld a,(mm_px1)
-        call .ps
-        ld a,b                  ; hatch: x = 8n + (y & 7), x0 < x < x1
-        and 7
-        ld c,a
-        ld a,(mm_px0)
-        ld e,a
-        and 0xF8
-        or c
-        cp e
-        jr nc,.h1
-        add a,8
-.h1:    ld c,a              ; C = x
-        ld a,(mm_px1)
-        dec a
-        cp c
-        jr c,.hd
-        ld a,c
-        call .ps
-        ld a,c
-        add a,8
-        jr .h1
-.hd:    pop bc
-        jr .row
-.bot:   ld a,(mm_py0)           ; top and bottom edges
-        call .hl
-        ld a,(mm_py1)
-        call .hl
 .next:  pop hl
         ld de,6
         add hl,de
         pop bc
         dec b
         jp nz,.f
-        xor a
-        ld (map_xy.xyc),a
         ret
-.hl:    ld b,a
-        ld a,(mm_px1)
-        inc a
-        ld l,a
-        ld h,0
-        ld a,(mm_px0)
-        ld e,a
-        ld d,h
-        ld a,3
-        jp hline
-.ps:    push bc                 ; pixel A, B in colour 3
-        ld e,a
-        ld d,0
-        ld a,3
-        call pset
-        pop bc
-        ret
-.cn:    ld b,c                  ; A, C = cells -> E = px, B = py (clamped)
-        push bc
-        call .m512
-        pop af
-        push de
-        call .m512
-        pop hl
-        jp map_xy
 .m512:  ld d,a                  ; A cells -> DE = A * 1024 m (64 cells = 64000: the
         ld e,0                  ; loops add a step to it, so it must not wrap past 65535)
         sla d
@@ -2406,7 +2362,10 @@ map_mines:                      ; red frame + diagonal hatch (period 8 px) per f
         ret nc
         ld de,64000
         ret
-mm_px0: db 0
-mm_py0: db 0
-mm_px1: db 0
-mm_py1: db 0
+mm_st:  dw 0
+mm_x0:  dw 0
+mm_x1:  dw 0
+mm_x:   dw 0
+mm_y:   dw 0
+mm_y1:  dw 0
+mm_odd: db 0

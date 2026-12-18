@@ -16,7 +16,7 @@ bo_entry:
         ld bc,OFF_BANDS*8
         ldir
         ld de,spr_buf           ; hl continues: mouth sprites closed/open
-        ld bc,2*MOUTH_W*MOUTH_H
+        ld bc,40
         ldir
         ld hl,WIN+OFF_BYTES
         ld de,WIN+OFF_BYTES+1
@@ -30,11 +30,11 @@ bo_entry:
         call scr_lpt
         MAPSEG SEG_PN
         ld de,txt_buf
-        ld b,OFF_BANDS
+        ld b,11
         ld a,3
-        call scr_ctext          ; title (right under the picture)
+        call scr_ctext          ; title
         inc de
-        ld b,OFF_BANDS+1
+        ld b,12
         ld a,2
         call scr_ctext          ; date / place
         inc de
@@ -42,7 +42,7 @@ bo_entry:
         ld (bo_skip),a
         ld a,1
         ld (txt_fg),a
-        ld b,OFF_BANDS+3        ; 8 lines at most (missions.py): rows 15..22
+        ld b,14
 .line:  ld a,(de)
         cp 0xFF
         jr z,.done
@@ -102,14 +102,14 @@ bo_mouth:
         ld hl,spr_buf
         or a
         jr z,.c
-        ld hl,spr_buf+MOUTH_W*MOUTH_H
+        ld hl,spr_buf+20
 .c:     ld de,WIN+MOUTH_ADR
-        ld b,MOUTH_H
+        ld b,4
 .r:     push bc
-        ld bc,MOUTH_W
+        ld bc,5
         ldir
         ex de,hl
-        ld bc,80-MOUTH_W
+        ld bc,75
         add hl,bc
         ex de,hl
         pop bc

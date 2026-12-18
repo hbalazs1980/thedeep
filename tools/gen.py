@@ -978,31 +978,18 @@ def seaf(c):
     # sea band colour: where blue rounds to 0 the band goes black, so dawn/dusk get no
     # brown stripe (R only) far below the horizon that looks like a second horizon
     return nickf(*c) if round(c[2] * 3) > 0 else 0
-# sea swell (aim.asm wv_apply): per palette the back-of-swell colour (a step
-# lighter than the near sea) and the crest colour (towards the horizon haze)
-def wv_cols(k, sea):
-    q = lambda c: (max(0, min(7, round(c[0] * 7))), max(0, min(7, round(c[1] * 7))), max(0, min(3, round(c[2] * 3))))
-    unn = {nick(r, g, b): (r, g, b) for r in range(8) for g in range(8) for b in range(4)}
-    rows = sea[(56 + 1 + 30) // 4 - NB_SKY:]                 # bands with swell rows (aim.asm WV_R0)
-    n, f = unn[max(set(rows), key=rows.count)], q(k[2])
-    sw = nick(*[a + (1 if b > a else 0) for a, b in zip(n, f)])   # one Nick step towards the far sea
-    cr = nickf(*lerp(k[2], k[1], 0.6))
-    return [sw, cr]
-wvc = []
 pal = []
 for step in range(48):
     k = keyat(step / 2.0)
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [seaf(lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
-    wvc.append(wv_cols(k, sea))
 # star shell over a night sea: 48 = bright, 49 = fading
 for k in (((0.12, 0.12, 0.16), (0.60, 0.60, 0.48), (0.40, 0.40, 0.34), (0.02, 0.04, 0.10), (0.0, 0.0, 0.0), (0.30, 0.30, 0.30), (1.0, 1.0, 0.8)),
           ((0.05, 0.05, 0.12), (0.30, 0.30, 0.30), (0.20, 0.20, 0.22), (0.01, 0.02, 0.08), (0.0, 0.0, 0.0), (0.18, 0.18, 0.22), (1.0, 0.9, 0.6))):
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
-    wvc.append(wv_cols(k, sea))
 # weather: 50 = fog by day, 51 = fog at night, 52 = gale / overcast / rain by day (grey)
 for k in (((0.55, 0.57, 0.60), (0.80, 0.80, 0.80), (0.62, 0.64, 0.66), (0.20, 0.25, 0.30), (0.25, 0.25, 0.28), (0.50, 0.50, 0.52), (1.0, 1.0, 0.9)),
           ((0.06, 0.06, 0.08), (0.16, 0.16, 0.18), (0.10, 0.10, 0.12), (0.01, 0.02, 0.05), (0.0, 0.0, 0.0), (0.10, 0.10, 0.12), (0.9, 0.8, 0.4)),
@@ -1010,7 +997,6 @@ for k in (((0.55, 0.57, 0.60), (0.80, 0.80, 0.80), (0.62, 0.64, 0.66), (0.20, 0.
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
-    wvc.append(wv_cols(k, sea))
 # hydrophone CRT: 16 depth levels x 32 bands, green phosphor glow (brighter in the middle)
 uw = []
 for lev in range(16):
@@ -1019,19 +1005,10 @@ for lev in range(16):
         t = abs(i - (NB_SKY + NB_SEA - 1) / 2.0) / ((NB_SKY + NB_SEA - 1) / 2.0)
         g = (0.30 - 0.22 * t * t) * f
         uw.append(nickf(0.0, g, 0.08 * f * (1 - t)))
-# identical palettes stored once (2026-12-18: page 0/1 room): pal_map / uw_map = index -> stored row
-def _dedup(v, n):
-    rows, idx, out = [tuple(v[i:i + n]) for i in range(0, len(v), n)], [], []
-    for r in rows:
-        if r not in out: out.append(r)
-        idx.append(out.index(r))
-    return idx, [x for r in out for x in r]
-pal_map, pal_u = _dedup(pal, NB_SKY + NB_SEA + 3)
-uw_map, uw_u = _dedup(uw, NB_SKY + NB_SEA)
 w('palettes.inc', ['HYD_C1 equ 0x%02X' % nick(1, 6, 0), 'HYD_C2 equ 0x%02X' % nick(0, 4, 1), 'HYD_C3 equ 0x%02X' % nick(6, 7, 2),
                    'NB_SKY equ %d' % NB_SKY, 'NB_SEA equ %d' % NB_SEA, 'NB_VIEW equ %d' % (NB_SKY + NB_SEA),
-                   'PAL_STRIDE equ %d' % (NB_SKY + NB_SEA + 3), 'pal_map:'] + dbrow(pal_map, 16) + ['pal_tod:'] + dbrow(pal_u, NB_SKY + NB_SEA + 3) +
-  ['wv_pal:'] + dbrow([x for c in wvc for x in c], 16) + ['uw_map:'] + dbrow(uw_map, 16) + ['pal_uw:'] + dbrow(uw_u, NB_SKY + NB_SEA) +
+                   'PAL_STRIDE equ %d' % (NB_SKY + NB_SEA + 3), 'pal_tod:'] + dbrow(pal, NB_SKY + NB_SEA + 3) +
+  ['pal_uw:'] + dbrow(uw, NB_SKY + NB_SEA) +
   ['COL_BLACK equ 0x%02X' % nick(0, 0, 0), 'COL_WHITE equ 0x%02X' % nick(7, 7, 3),
    'COL_RED equ 0x%02X' % nick(7, 0, 0), 'COL_YELLOW equ 0x%02X' % nick(7, 7, 0),
    'COL_GREEN equ 0x%02X' % nick(1, 6, 0), 'COL_DKGREEN equ 0x%02X' % nick(0, 2, 0),

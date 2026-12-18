@@ -82,7 +82,7 @@ dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, spee
 <p>The card must be writable, otherwise saving does not work. <b>EXIT GAME</b> in the main menu returns to IS-BASIC.</p>
 
 <h2>3. Menus, difficulty, saving</h2>
-<p><b>The opening screen.</b> After loading, the opening screen appears first: a painting of a night sea battle off Malta. A torpedoed tanker is burning, the shore batteries and a destroyer are firing, star shells hang in the sky, and in front HMS UNDERTOW lies in wait at periscope depth. Below it the brass <b>THE DEEP</b> title. (It is the same painting as the PC version's opening screen, converted to the Enterprise 128's 8 colours per band.)
+<p><b>The opening screen.</b> After loading, the opening screen appears first: a night sea battle off Malta. A torpedoed tanker is burning, a destroyer fires and searches with its searchlight, star shells hang in the sky, shells splash into the sea, and in front HMS UNDERTOW lies in wait at periscope depth.
 While loading (on an expanded machine THEDEEP.DAT is copied into memory now, chapter 2) the screen stays black, with no flicker or stripes. As soon as the game is ready, the bottom of the picture says <b>PRESS SPACE!</b> <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or fire takes you to the main menu.</p>
 <p><b>Build number.</b> The line in the top right corner of the picture identifies the version running, for example "BUILD 197 1A2B3C4". The first number is the count of commits in the git history, followed by the short id of the commit the program was built from. In the source (thedeep.bundle or the git repository) <code>git show 1A2B3C4</code> shows that commit (upper or lower case does not matter). A <b>+</b> after it means the program was built from a source with uncommitted changes. Please quote this line in bug reports.</p>
 <figure><img src="img/v50_en_splash.png" style="width:66%"><figcaption>Figure 1/a – The opening screen. Top right the build number, at the bottom: PRESS SPACE!</figcaption></figure>
@@ -108,7 +108,7 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>MUSIC: ON / OFF</td><td>All music on/off: title screen, menus, briefing, end of mission and during the mission. (It used to be in the main menu.) To switch off only the music during missions use GAME MUSIC below, or <kbd>F3</kbd> in the game. In the menus and at the briefing <kbd>F3</kbd> switches this MUSIC item. Sound effects always play.</td></tr>
 <tr><td>AIMING AID: ON / OFF</td><td>A small yellow ▼ mark in the periscope shows where to aim so that the torpedo hits the ship (chapter 10). In the gun sight it also shows the range of the ship on the hair ("TARGET AT", chapter 18, Deck gun); if that ship is already sinking, "TARGET SINKING" instead. In the Lewis-gun sight it shows the range and bearing of the aircraft.</td></tr>
 <tr><td>CHART CONTACTS: ON / OFF</td><td>On the full chart (<kbd>TAB</kbd>): fresh radar contacts beyond 9 km, ships within 9 km even when you neither see nor hear them, and a <b>red ring</b> round ships that have detected you and are hunting you (chapter 7), the harbour's distance and bearing beside its mark, and the spotted aircraft (this one also on the small chart table in the cabin).</td></tr>
-<tr><td>SKY GRAPHICS: ON / OFF</td><td>Clouds, sun, moon and stars, and the swell of the sea (off makes the game faster, see chapter 17).</td></tr>
+<tr><td>SKY GRAPHICS: ON / OFF</td><td>Clouds, sun, moon and stars (off makes the game a little faster, see chapter 17).</td></tr>
 <tr><td>SONAR PING: ON / OFF</td><td>Under water (below 14 m keel depth) a soft, eerie sonar ping sounds now and then, from the left or the right: atmosphere only, it marks no ship. The ASDIC ping of hunting destroyers always sounds regardless (chapter 20).</td></tr>
 <tr><td>GAME MUSIC: ON / OFF</td><td>The quiet background theme during missions. When it is off, during a mission you only hear the boat, the sea and the weapons; the music of the title screen, the menus, the briefing and the end of the mission stays. <kbd>F3</kbd> in the game switches the same.</td></tr>
 </table>
@@ -207,7 +207,7 @@ In the same way, the <b>first</b> time you go to a new view in a lesson, the gam
 <p>Every mission starts with a briefing. The flotilla officer reads out the orders in front of the chart while a stirring march plays.
 <kbd>SPACE</kbd> (fire) first shows the whole text at once, then moves on. The second page shows the objective, the time limit, the number of escorting destroyers and the start time. At the bottom: "SPACE: START   ESC: MAIN MENU". <kbd>SPACE</kbd> starts the mission, <kbd>ESC</kbd> takes you back to the main menu. In a career this is safe: the career is already saved, and <b>CONTINUE CAREER</b> brings you back to the same briefing later.</p>
 <figure class="half"><img src="img/v5_en_officer.png"> <img src="img/v52_en_orders.png">
-<figcaption>Figure 8 – Briefing: the officer (the PC version's painted officer, cap to tunic) reads out the orders, his mouth moving as he speaks, then the second page gives the details; at the bottom "SPACE: START   ESC: MAIN MENU".</figcaption></figure>
+<figcaption>Figure 8 – Briefing: the officer reads out the orders, then the second page gives the details; at the bottom "SPACE: START   ESC: MAIN MENU".</figcaption></figure>
 
 <h3>Objective types</h3>
 <p><b>What is GRT?</b> Gross register tonnage measures a ship's <b>internal volume</b>, not her weight: 1 GRT = 100 cubic feet, about 2.83 m³. Merchant ships were rated this way, and in the Second World War submarine successes were counted in GRT sunk. The game measures your score in it too: on the status line (GRT:), on the end-of-mission report, in the patrol log and in the hall of fame. A freighter is 4000–7000 GRT, a tanker 7800–9300 GRT; warships have no GRT (they are rated by displacement in tons), so the game counts their displacement instead: about 700 for a torpedo boat, about 1700 for a destroyer.</p>
@@ -346,7 +346,7 @@ Under water the green sonar display of the hydrophone appears here (chapter 6). 
 <tr><td>Orange–white flash</td><td>On the surface a shell hit us (“SHELLFIRE - WE ARE HIT!”).</td></tr>
 <tr><td>Red–white flash</td><td>A close depth charge damaged the boat, the aircraft bombed us, or we hit a mine. Check the damage on the <kbd>D</kbd> page.</td></tr>
 </table>
-<p><b>A torpedo hit shows at the ship</b>, as in reality: the explosion flashes at the target, a white water column shoots up <b>where the torpedo struck the hull</b> (a wide foaming foot, a slim stem and a spray head, in front of the flames) and slowly falls back, and afterwards flames and billowing smoke show on the damaged ship until it sinks (figure 58b) (“HIT!”). The screen does not flash.</p>
+<p><b>A torpedo hit shows at the ship</b>, as in reality: the explosion flashes at the target, a white water column shoots up <b>where the torpedo struck the hull</b> and slowly falls back, and afterwards flames and billowing smoke show on the damaged ship until it sinks (figure 58b) (“HIT!”). The screen does not flash.</p>
 <p>The alarm and the flashes do not stop the game. For an aircraft and for a torpedo hit the time acceleration drops back to X1 by itself.</p>
 <p><b>How does a depth charge hit you?</b> The escort (destroyer, torpedo boat) drops the charge at its own position when it is over our estimated position; the charge explodes at its set depth, at least 12 m. It causes damage within 75 m, and only the alarm and a shake within 500 m. It can hit you at periscope depth too: a charge exploding at 12 m is only a few metres from the hull. The escort often comes from outside the periscope's field of view: look around (<kbd>Z</kbd>/<kbd>X</kbd>) and go deep after an attack.</p>
 <figure class="half"><img src="img/v28_hu_flash_torp.png"> <img src="img/v28_hu_alarm.png">
@@ -465,7 +465,7 @@ The chart stops at the edge of the area, so a ship near the edge cannot be exact
 <tr><td><b>Ship that has detected / is hunting you</b></td><td><b>red ring</b> round its mark (can be switched off)</td><td>– (not shown)</td></tr>
 <tr><td>Harbour (Malta)</td><td>white square with a sand centre</td><td>small black square</td></tr>
 <tr><td><b>Patrol point</b> (career, until you get there)</td><td>empty white square (ring)</td><td>– (not shown)</td></tr>
-<tr><td><b>Minefield</b></td><td>red frame with diagonal red hatching</td><td>– (not shown)</td></tr>
+<tr><td><b>Minefield</b></td><td>dense red dots</td><td>– (not shown)</td></tr>
 <tr><td><b>Hospital ship</b> (chapter 13)</td><td>white square with a <b>red cross</b></td><td>red cross</td></tr>
 <tr><td><b>Aircraft</b> (once spotted)</td><td>small red cross (can be switched off)</td><td>short horizontal red bar (can be switched off)</td></tr>
 <tr><td><b>Meeting point</b> (special mission)</td><td>white frame with a white dot</td><td>– (not shown)</td></tr>
@@ -642,7 +642,7 @@ When the blue line comes close to the brown one there is little water under you:
 <figure><img src="img/v19_en_echo.png" style="width:72%"><figcaption>Figure 30 – The echo sounder page (<kbd>L</kbd>): on the left the open sea bottom at about 180 m, then a 50 m bank, then 100 m; the blue line is the boat at 30 m. While it is on, escorts can hear it!</figcaption></figure>
 <h3>Minefields</h3>
 <p>The Malta submarines' worst enemy was the mine: several U-class boats vanished without trace, probably mined, and HMS OLYMPUS sank on a mine just off Malta
-in 1942. The game has four minefields, shown on the full chart (<kbd>TAB</kbd>) as a <b>red frame with diagonal red hatching</b> (ship marks show on top of it). In the career they appear as the campaign goes on:</p>
+in 1942. The game has four minefields, shown on the full chart (<kbd>TAB</kbd>) as <b>dense red dots</b>. In the career they appear as the campaign goes on:</p>
 <table><tr><th style="width:40%">Minefield</th><th>Mines down to</th><th>From</th></tr>
 <tr><td>Off the Sicilian coast (north-west)</td><td>60 m</td><td>mission 2</td></tr>
 <tr><td>Approaches to Lampedusa (south-east)</td><td>25 m</td><td>mission 7</td></tr>
@@ -652,7 +652,7 @@ in 1942. The game has four minefields, shown on the full chart (<kbd>TAB</kbd>) 
 of hitting a mine, and it depends on the distance, not the speed. A mine does 30 points of damage to one section: serious, but survivable.
 Best of all: go round the minefield or pass under it (under the 60 m field, between 60 and 100 m). Coming home, use the swept channel between the fields off Malta.</p>
 <figure class="half"><img src="img/v16_en_mine.png"> <img src="img/v16_en_minemap.png">
-<figcaption>Figure 31 – Left: the boat has entered the Sicilian minefield and the message line warns you ("MINEFIELD! MINES DOWN TO 60 M"). Right: on the full chart (<kbd>TAB</kbd>, X4) the minefield is a red-framed, diagonally hatched area, with your boat's white mark at its corner.</figcaption></figure>
+<figcaption>Figure 31 – Left: the boat has entered the Sicilian minefield and the message line warns you ("MINEFIELD! MINES DOWN TO 60 M"). Right: on the full chart (<kbd>TAB</kbd>) the minefield is dense red dots, with your boat's white mark inside it.</figcaption></figure>
 <h3>Damage and the damage report (<kbd>D</kbd>)</h3>
 <p>The boat has six sections, each with its own condition: <b>100% is undamaged</b>, 0% is wrecked. A hit strikes one section: depth charges and air bombs any of them,
 a destroyer's gun the tower, running aground the bow, too much depth and the seabed the pressure hull. What a section can no longer take goes on to the pressure hull.
@@ -1059,10 +1059,6 @@ on the surface you make only three quarters speed.</td></tr>
 <tr><td>Fog</td><td>about 5% (only in quiet weather)</td><td>visibility at most 2.5 km even by day: the convoy is hard to find (listen to the hydrophone!), but you are harder to spot too, and no aircraft fly.</td></tr></table>
 <figure class="half"><img src="img/v13_en_fog.png"> <img src="img/v13_en_gale.png">
 <figcaption>Figure 59 – Fog by day: a grey-white sky and sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves toss the boat even at periscope depth, rain beats on the periscope lens.</figcaption></figure>
-<p><b>The sea swells.</b> In the periscope, on the bridge and in the binoculars, rows of swell roll towards you: the far water is smooth, nearer come ever wider, slightly lighter swell backs, faint in quiet weather. In a rough sea and a gale light crests break at the front of the swells, the other ships rise and fall on the waves by their size (each in its own rhythm), and in a gale your own boat pitches too: the whole picture slowly moves up and down. The swell slows the periscope picture by about 12–15%; the <b>SKY GRAPHICS</b> item of SETTINGS turns it off together with the sky.</p>
-<figure class="half"><img src="img/v53_en_gale.png"> <img src="img/v53_en_calm.png">
-<figcaption>Figure 59c – Left: a gale in the periscope, light crests at the front of the swells, the ship rises and falls on the waves, the picture pitches up and down. Right: a calm sea with faint rows of swell.</figcaption></figure>
-<figure><img src="img/v53_en_column.png" style="width:60%"><figcaption>Figure 59d – A torpedo hit at X4: the water column with its wide foaming foot, slim stem and spray head.</figcaption></figure>
 <figure class="half"><img src="img/v24_en_ovc.png"> <img src="img/v24_en_rain.png">
 <figcaption>Figure 59b – Overcast in the periscope: a grey, clouded sky, low clouds and no sun. Rain on the bridge: the white streaks are falling raindrops.</figcaption></figure>
 <p><b>The sound of the storm.</b> In a rough sea and in a gale you hear the sea above 20 m: the roar of the waves washing over the boat, more often in a gale.
@@ -1076,7 +1072,7 @@ By day you also see the <b>sun</b>: it rises in the east in the morning, stands 
 At night, under a clear sky, you see the <b>moon</b> and the <b>stars</b>. The moon rises in the east at 18:00 and sets in the west at 06:00; its phase (crescent, half, gibbous, full) changes from mission to mission. At night a narrow, faint dark-blue <b>glow</b> lies just above the horizon: the night sky really is lightest there, and it shows you where the horizon is, because the sea below it is black.
 In fog there are no clouds and no sun, moon or stars.
 The clouds also show in the binoculars and at the periscope's X4 zoom, four times larger.</p>
-<p>Drawing the sky slows the game down a little (about 3% at the periscope, about 7% on the bridge), the swell of the sea about 12–15% more, so you can turn both off with the <b>SKY GRAPHICS</b> item of SETTINGS.</p>
+<p>Drawing the sky slows the game down a little (about 3% at the periscope, about 7% on the bridge), so you can turn it off with the <b>SKY GRAPHICS</b> item of the main menu.</p>
 <figure><img src="img/v18_en_sky_day.png" style="width:100%"><img src="img/v18_en_sky_dusk.png" style="width:100%"><img src="img/v18_en_sky_night.png" style="width:100%">
 <figcaption>Figure 60 – The sky: the sun and cumulus clouds in the afternoon (top), sunset in the west with a golden sun and cloud (middle), the gibbous moon and the stars at night (bottom).</figcaption></figure>
 <figure><img src="img/v19_hu_bino.png" style="width:60%"><figcaption>Figure 61 – A cumulus cloud in the binoculars: the bridge view at four times the size (on the bridge the same cloud is small, just above the horizon).</figcaption></figure>

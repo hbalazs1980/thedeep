@@ -86,7 +86,20 @@ gun_draw:
         xor a
         call fill_box
 .ne:    pop bc                  ; the 12-pdr is no longer drawn from the bridge
-                                ; (Balázs 2026-12-17: "vegyük le"; the sight still shows it)
+        jr .nfl                 ; (Balázs 2026-12-17: "vegyük le"; the sight still shows it)
+        bit 1,c                 ; muzzle flash above the muzzle (in the wiped box)
+        jr z,.nfl
+        push bc
+        ld a,(gd_sk)            ; over the leaning muzzle
+        sub 4
+        call .sx
+        ex de,hl
+        ld hl,10
+        add hl,de
+        ld bc,GN_Y*256+4
+        ld a,3
+        call fill_box
+        pop bc
 .nfl:   res 1,c
         dec c
         jr nz,.out

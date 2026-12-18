@@ -181,9 +181,7 @@ isr_swap:
 
 ; copy view palettes (colour 0..3 of each 4-line band) from pal_buf to LPT
 isr_palette:
-        ld a,(wv_on)            ; swell/pitch on: wv_apply copies pal_buf
-        or a                    ; (and clears pal_req)
-        jr nz,.bd
+        xor a
         ld (pal_req),a
         ld de,WIN+(LPT_E_VIEW&0x3FFF)+8
         call .one
@@ -192,7 +190,7 @@ isr_palette:
         ld de,WIN+(LPT_E_VIEW&0x3FFF)+8
         call .one
         ; panel / status flash colour (border)
-.bd:    ld a,(border_col)
+        ld a,(border_col)
         out (0x81),a
         ret
 .one:   ld hl,pal_buf

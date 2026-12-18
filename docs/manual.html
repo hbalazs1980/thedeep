@@ -85,7 +85,7 @@ A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli
 <p>A kártya legyen írható, különben a mentés nem működik. A főmenü <b>KILÉPÉS A JÁTÉKBÓL</b> pontja visszaad az IS-BASIC-be.</p>
 
 <h2>3. Menük, nehézség, mentés</h2>
-<p><b>A nyitókép.</b> Betöltés után előbb a nyitókép jelenik meg: festett kép egy éjszakai tengeri csatáról Málta előtt. Ég egy eltalált tanker, a parti ütegek és egy romboló lő, világítólövedékek lógnak az égen, elöl pedig periszkópmélységben lesben áll a HMS UNDERTOW. Alatta a sárgaréz <b>THE DEEP</b> felirat. (A kép ugyanaz a festmény, mint a PC-s változat nyitóképe, az Enterprise 128 sávonként 8 színére átszámolva.)
+<p><b>A nyitókép.</b> Betöltés után előbb a nyitókép jelenik meg: éjszakai tengeri csata Málta előtt. Ég egy eltalált tanker, egy romboló lő és a reflektorával keres, világítólövedékek lógnak az égen, a vízben lövedékek csapódnak be, elöl pedig periszkópmélységben lesben áll a HMS UNDERTOW.
 A betöltés alatt (bővített gépen ekkor másolódik a THEDEEP.DAT a memóriába, 2. fejezet) a képernyő fekete, nincs villogás, csíkozás. Amint a játék kész, a kép alján megjelenik: <b>NYOMD MEG A SPACE-T!</b> A <kbd>SPACE</kbd>, az <kbd>ENTER</kbd> vagy a tűzgomb a főmenübe visz.</p>
 <p><b>Buildszám.</b> A kép jobb felső sarkában álló sor azonosítja a futó változatot, például „BUILD 197 1A2B3C4”. Az első szám a git-előzmény commitjainak száma, utána annak a commitnak a rövid azonosítója, amelyből a program készült. A forrásban (thedeep.bundle vagy a git-tároló) a <code>git show 1A2B3C4</code> parancs mutatja meg ezt a commitot (a kis- és nagybetű mindegy). Ha a szám után <b>+</b> jel áll, a program olyan forrásból készült, amelyben még nem commitolt változás is volt. Hibajelentéskor írd meg ezt a sort is.</p>
 <figure><img src="img/v50_hu_splash.png" style="width:66%"><figcaption>1/a. ábra – A nyitókép. Jobbra fent a buildszám, alul a felirat: NYOMD MEG A SPACE-T!</figcaption></figure>
@@ -111,7 +111,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>ZENE: BE / KI</td><td>Minden zene be- és kikapcsolása: címkép, menük, eligazítás, küldetés vége és küldetés közben is. (Korábban a főmenüben volt.) Csak a küldetés közbeni zenét a lenti JÁTÉKZENE pont vagy játék közben az <kbd>F3</kbd> kapcsolja. A menükben és az eligazításon az <kbd>F3</kbd> ezt a ZENE pontot kapcsolja. A hanghatások mindig szólnak.</td></tr>
 <tr><td>CÉLZÁSI SEGÉD: BE / KI</td><td>A periszkópban egy kis sárga ▼ jel mutatja, hová kell célozni, hogy a torpedó eltalálja a hajót (10. fejezet). A löveg-irányzékban a szálon lévő hajó távolságát is kiírja („CÉL TÁVJA”, 18. fejezet, Fedélzeti löveg); ha az a hajó már süllyed, helyette „CÉLPONT SÜLLYED”. A géppuska-irányzékban a repülőgép távolságát és irányát mutatja.</td></tr>
 <tr><td>TÉRKÉPJELÖLÉSEK: BE / KI</td><td>A teljes térképen (<kbd>TAB</kbd>) a radar friss kontaktjai 9 km-en túl is, a 9 km-en belüli hajók akkor is, ha éppen nem látod és nem hallod őket, és a <b>piros gyűrű</b> azokon a hajókon, amelyek bemértek és vadásznak rád (7. fejezet), valamint a kikötő távolsága és iránya a kikötő jele mellett, és a felfedezett repülőgép (ez a kabin kis térképasztalán is).</td></tr>
-<tr><td>ÉGBOLT RAJZA: BE / KI</td><td>A felhők, a nap, a hold és a csillagok, valamint a tenger hullámzása (kikapcsolva gyorsabb a játék, lásd a 17. fejezetet).</td></tr>
+<tr><td>ÉGBOLT RAJZA: BE / KI</td><td>A felhők, a nap, a hold és a csillagok (kikapcsolva kicsit gyorsabb a játék, lásd a 17. fejezetet).</td></tr>
 <tr><td>SZONÁRCSIPPANÁS: BE / KI</td><td>Víz alatt (14 m gerincmélység alatt) időnként halk, sejtelmes szonárcsippanás szól, hol balról, hol jobbról: csak hangulat, nem jelez hajót. A vadászó rombolók ASDIC-pingje ettől függetlenül mindig szól (20. fejezet).</td></tr>
 <tr><td>JÁTÉKZENE: BE / KI</td><td>A küldetés közbeni halk háttérdallam. Kikapcsolva küldetés közben csak a hajó, a tenger és a fegyverek hangja szól; a címkép, a menük, az eligazítás és a küldetés végének zenéje megmarad. Játék közben az <kbd>F3</kbd> ugyanezt kapcsolja.</td></tr>
 </table>
@@ -210,7 +210,7 @@ A <kbd>SPACE</kbd> (vagy <kbd>ENTER</kbd>) a következő elemre lép, az <kbd>ES
 <p>Minden küldetés eligazítással kezdődik. A flottilla tisztje a térkép előtt felolvassa a parancsot, közben lelkesítő induló szól.
 A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodszor továbblép. A második lapon a feladat, az időkeret, a kísérő rombolók száma és az indulás ideje látszik. Alul: „SPACE: INDULÁS   ESC: FŐMENÜ”. A <kbd>SPACE</kbd> indítja a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe. Karrierben ez biztonságos: a karrier állása már el van mentve, és a <b>KARRIER FOLYTATÁSA</b> később ugyanehhez az eligazításhoz hoz vissza.</p>
 <figure class="half"><img src="img/v5_hu_officer.png"> <img src="img/v52_hu_orders.png">
-<figcaption>8. ábra – Eligazítás: a tiszt (a PC-s változat festett tisztje, sapkától a zubbonyig) felolvassa a parancsot, beszéd közben mozog a szája, majd a második lapon a feladat részletei; legalul „SPACE: INDULÁS   ESC: FŐMENÜ”.</figcaption></figure>
+<figcaption>8. ábra – Eligazítás: a tiszt felolvassa a parancsot, majd a második lapon a feladat részletei; legalul „SPACE: INDULÁS   ESC: FŐMENÜ”.</figcaption></figure>
 
 <h3>Feladattípusok</h3>
 <p><b>Mi az a BRT?</b> A bruttó regisztertonna (angolul GRT, gross register tonnage) a hajó <b>belső térfogata</b>, nem a súlya: 1 BRT = 100 köbláb, kb. 2,83 m³. A kereskedelmi hajók méretét így adták meg, és a második világháborúban a tengeralattjárók eredményét is az elsüllyesztett BRT-ben számolták. A játék is ebben méri az eredményedet: az állapotsoron (BRT:), a küldetés végi értékelésen, a hadinaplóban és a dicsőséglistán. Egy teherhajó 4000–7000, egy tartályhajó 7800–9300 BRT; a hadihajóknak nincs BRT-je (őket a vízkiszorításukkal, tonnában mérik), ezért a játék a vízkiszorításukat számítja be: torpedónaszád kb. 700, romboló kb. 1700.</p>
@@ -349,7 +349,7 @@ Víz alatt itt a hidrofon zöld szonárképernyője jelenik meg (6. fejezet). Al
 <tr><td>Narancs–fehér képvillanás</td><td>A felszínen ágyúlövedék talált el minket („ÁGYÚTŰZ – TALÁLAT ÉRT!”).</td></tr>
 <tr><td>Piros–fehér képvillanás</td><td>Közeli mélységi bomba megrongálta a hajót, a repülőgép bombát dobott ránk, vagy aknára futottunk. Nézd meg a sérüléseket a <kbd>D</kbd> lapon.</td></tr>
 </table>
-<p><b>A torpedótalálat a hajónál látszik</b>, ahogy a valóságban: a célpontnál felvillan a robbanás, fehér vízoszlop csap fel <b>ott, ahol a torpedó a hajótestet érte</b> (széles habos tövével, karcsú szárral és szétfröccsenő tetővel, a lángok előtt), majd lassan visszahull; a sérült hajón utána lángok és gomolygó füst látszanak, amíg el nem süllyed (58/b. ábra) („TALÁLAT!”). A képernyő ilyenkor nem villog.</p>
+<p><b>A torpedótalálat a hajónál látszik</b>, ahogy a valóságban: a célpontnál felvillan a robbanás, fehér vízoszlop csap fel <b>ott, ahol a torpedó a hajótestet érte</b>, majd lassan visszahull; a sérült hajón utána lángok és gomolygó füst látszanak, amíg el nem süllyed (58/b. ábra) („TALÁLAT!”). A képernyő ilyenkor nem villog.</p>
 <p>A riadó és a felvillanás nem állítja meg a játékot. Repülőgépnél és a torpedótalálatnál az időgyorsítás magától X1-re vált.</p>
 <p><b>Hogyan talál el a mélységi bomba?</b> A kísérőhajó (romboló, torpedónaszád) a bombát a saját helyén dobja le, amikor a becsült helyünk fölé ér; a bomba legalább 12 m mélyen robban, a beállított mélységben. Sérülést 75 m-en belül okoz, 500 m-en belül csak riadót és rázkódást. Periszkópmélységben is eltalálhat: a 12 m-en robbanó bomba alig néhány méterre van a hajótesttől. A kísérő gyakran a periszkóp látómezején kívülről érkezik: nézz körül (<kbd>Z</kbd>/<kbd>X</kbd>), és támadás után merülj mélyre.</p>
 <figure class="half"><img src="img/v28_hu_flash_torp.png"> <img src="img/v28_hu_alarm.png">
@@ -468,7 +468,7 @@ A térkép a terület szélén megáll, ezért a szélekhez közeli hajó nem ke
 <tr><td><b>Minket bemérő / ránk vadászó hajó</b></td><td>a jele körül <b>piros gyűrű</b> (kikapcsolható)</td><td>– (nem látszik)</td></tr>
 <tr><td>Kikötő (Málta)</td><td>fehér négyzet homokszínű közepével</td><td>kis fekete négyzet</td></tr>
 <tr><td><b>Őrjárati pont</b> (karrier, amíg oda nem érsz)</td><td>fehér üres négyzet (gyűrű)</td><td>– (nem látszik)</td></tr>
-<tr><td><b>Aknazár</b></td><td>piros keret, átlós piros sraffozás</td><td>– (nem látszik)</td></tr>
+<tr><td><b>Aknazár</b></td><td>sűrű piros pontozás</td><td>– (nem látszik)</td></tr>
 <tr><td><b>Találkozási pont</b> (különleges küldetés)</td><td>fehér keret, közepén fehér pont</td><td>– (nem látszik)</td></tr>
 <tr><td><b>Kórházhajó</b> (13. fejezet)</td><td>fehér négyzet <b>piros kereszttel</b></td><td>piros kereszt</td></tr>
 <tr><td><b>Repülőgép</b> (felfedezés után)</td><td>kis piros kereszt (kikapcsolható)</td><td>rövid vízszintes piros vonás (kikapcsolható)</td></tr>
@@ -645,7 +645,7 @@ Konvoj közelében, támadás előtt és mélységi bombázás alatt <b>kapcsold
 <figure><img src="img/v19_hu_echo.png" style="width:72%"><figcaption>30. ábra – A mélységmérő oldala (<kbd>L</kbd>): bal oldalt a nyílt tenger kb. 180 m-es feneke, aztán 50 m-es pad, végül 100 m; a kék vonal a hajó 30 m-es mélysége. Bekapcsolva: a kísérők meghallhatják!</figcaption></figure>
 <h3>Aknazárak</h3>
 <p>A máltai tengeralattjárók legnagyobb ellensége az akna volt: több U-osztályú hajó tűnt el nyom nélkül, valószínűleg aknára futva, a HMS OLYMPUS pedig 1942-ben
-közvetlenül Málta előtt süllyedt el egy aknától. A játékban négy aknazár van, a teljes térképen (<kbd>TAB</kbd>) <b>piros keret és átlós piros sraffozás</b> jelöli őket (a hajók jelei a sraffozás fölött látszanak). A karrierben
+közvetlenül Málta előtt süllyedt el egy aknától. A játékban négy aknazár van, a teljes térképen (<kbd>TAB</kbd>) <b>sűrű piros pontozás</b> jelöli őket. A karrierben
 a hadjárat során sorra jelennek meg:</p>
 <table><tr><th style="width:40%">Aknazár</th><th>Aknák mélysége</th><th>Mikortól</th></tr>
 <tr><td>A szicíliai part előtt (északnyugat)</td><td>60 m-ig</td><td>a 2. küldetéstől</td></tr>
@@ -656,7 +656,7 @@ a hadjárat során sorra jelennek meg:</p>
 az esélye, hogy aknára futsz, és ez nem a sebességen múlik, hanem a megtett úton. Az akna 30 pontos sérülést okoz egy szakaszon, ami súlyos, de túlélhető.
 A legjobb: kerüld ki az aknazárat, vagy menj át alatta (a 60 m-es mező alatt 60–100 m között). Hazafelé a Málta előtti aknamezők között a söpört csatornán gyere be.</p>
 <figure class="half"><img src="img/v16_hu_mine.png"> <img src="img/v16_hu_minemap.png">
-<figcaption>31. ábra – Balra: a hajó a szicíliai aknazárba ért, az üzenetsor figyelmeztet („AKNAZÁR! AKNÁK 60 M MÉLYSÉGIG”). Jobbra: a teljes térképen (<kbd>TAB</kbd>, X4) az aknazár piros keretes, átlósan sraffozott terület, a sarkánál a saját hajó fehér jele.</figcaption></figure>
+<figcaption>31. ábra – Balra: a hajó a szicíliai aknazárba ért, az üzenetsor figyelmeztet („AKNAZÁR! AKNÁK 60 M MÉLYSÉGIG”). Jobbra: a teljes térképen (<kbd>TAB</kbd>) az aknazár sűrű piros pontozás, benne a saját hajó fehér jele.</figcaption></figure>
 <h3>Sérülések és a sérülésjelentés (<kbd>D</kbd>)</h3>
 <p>A hajó hat szakaszból áll, és mindegyiknek külön az állapota: <b>100% a hibátlan</b>, 0% a teljesen tönkrement. A találat egy szakaszt ér: a mélységi bomba és a repülőbomba
 bármelyiket, a romboló lövege a tornyot, a zátony az orrot, a nagy mélység és a tengerfenék a nyomásálló testet. Amit egy szakasz már nem bír el, az a nyomásálló testre megy át.
@@ -1066,10 +1066,6 @@ a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
 <tr><td>Köd</td><td>kb. 5% (csak nyugodt időben)</td><td>a látótávolság legfeljebb 2,5 km, nappal is: a konvojt nehéz megtalálni (hallgass a hidrofonra!), de téged is nehezebb észrevenni, és repülők sincsenek.</td></tr></table>
 <figure class="half"><img src="img/v13_hu_fog.png"> <img src="img/v13_hu_gale.png">
 <figcaption>59. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámzás periszkópmélységben is dobálja a hajót, a periszkóp lencséjét eső veri.</figcaption></figure>
-<p><b>A tenger hullámzik.</b> A periszkópban, a hídon és a binokulárban a tengeren hullámsorok gördülnek feléd: a messzi víz sima, közelebb egyre szélesebb, kicsit világosabb hullámhátak jönnek, nyugodt időben halványan. Erős hullámzásnál és viharban a hullámok elején világos tarajok törnek meg, a többi hajó méretétől függően emelkedik és süllyed a hullámokon (mindegyik a maga ütemében), viharban pedig a saját hajó is bólint: az egész kép lassan föl-le mozog. A hullámzás a periszkópos képet kb. 12–15%-kal lassítja; a BEÁLLÍTÁSOK <b>ÉGBOLT RAJZA</b> pontja vele együtt ezt is kikapcsolja.</p>
-<figure class="half"><img src="img/v53_hu_gale.png"> <img src="img/v53_hu_calm.png">
-<figcaption>59/c. ábra – Balra: vihar a periszkópban, a hullámhátak elején világos tarajok, a hajó a hullámokon emelkedik és süllyed, a kép föl-le bólint. Jobbra: nyugodt tenger, halvány hullámsorok.</figcaption></figure>
-<figure><img src="img/v53_hu_column.png" style="width:60%"><figcaption>59/d. ábra – Torpedótalálat X4 nagyításnál: a vízoszlop széles habos tövével, karcsú szárával és szétfröccsenő tetejével.</figcaption></figure>
 <figure class="half"><img src="img/v24_hu_ovc.png"> <img src="img/v24_hu_rain.png">
 <figcaption>59/b. ábra – Borús ég a periszkópban: szürke, beborult ég, alacsony felhők, nap sehol. Eső a hídon: a fehér csíkok a lehulló esőcseppek.</figcaption></figure>
 <p><b>A vihar hangja.</b> Erős hullámzásnál és viharban 20 m-nél sekélyebben hallod a tengert: a hajón átcsapó hullámok zúgását, viharban gyakrabban.
@@ -1083,7 +1079,7 @@ Nappal a <b>nap</b> is látszik: reggel keletről kel, délben délen jár a leg
 Éjszaka, felhőtlen égen a <b>hold</b> és a <b>csillagok</b> látszanak. A hold 18 órakor kel keleten és reggel 6-kor nyugszik nyugaton; a fázisa (sarló, fél, domború, telihold) küldetésenként változik. Éjjel a látóhatár fölött egy keskeny, halvány sötétkék <b>derengés</b> látszik: a valóságban is ott a legvilágosabb az éjszakai ég, és ebből látod, hol a horizont, mert alatta a tenger fekete.
 Ködben nincs se felhő, se égitest.
 A felhők a binokulárban és a periszkóp X4-es nagyításában is látszanak, négyszer akkorának.</p>
-<p>Az égbolt rajzolása egy kicsit lassítja a játékot (periszkópnál kb. 3%, a hídon kb. 7%), a tenger hullámzása még kb. 12–15%-ot, ezért mindkettő kikapcsolható a BEÁLLÍTÁSOK <b>ÉGBOLT RAJZA</b> pontjával.</p>
+<p>Az égbolt rajzolása egy kicsit lassítja a játékot (periszkópnál kb. 3%, a hídon kb. 7%), ezért a főmenü <b>ÉGBOLT RAJZA</b> pontjával kikapcsolható.</p>
 <figure><img src="img/v18_hu_sky_day.png" style="width:100%"><img src="img/v18_hu_sky_dusk.png" style="width:100%"><img src="img/v18_hu_sky_night.png" style="width:100%">
 <figcaption>60. ábra – Az égbolt: délután a nap és gomolyfelhők (fent), naplemente nyugaton, aranyszínű nappal és felhővel (középen), éjjel a domború hold és a csillagok (lent).</figcaption></figure>
 <figure><img src="img/v19_hu_bino.png" style="width:60%"><figcaption>61. ábra – Gomolyfelhő a binokulárban, a hídról látott kép négyszeres nagyításában (a hídon ugyanez a felhő kicsi, a horizont fölött).</figcaption></figure>
