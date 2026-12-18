@@ -26,6 +26,14 @@ render_view:
         ld a,2
         ld (force_full),a
 .same:  call view_shape_check
+        ld a,(cur_shape)        ; bridge (no binoculars, no gun sight): X1
+        dec a                   ; (VS_RECT; Balázs: the periscope's X4 stayed
+        jr nz,.zk               ; on after surfacing)
+        ld hl,gs_on
+        or (hl)
+        jr nz,.zk
+        ld (zoom),a
+.zk:
         ; flash effect
         ld a,(flash_t)
         or a

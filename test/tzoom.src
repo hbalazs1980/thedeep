@@ -1,0 +1,126 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+down 02
+wait 14
+up 02
+wait 30
+down 3E
+wait 14
+up 3E
+wait 400
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+wait 300
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 100
+pokes sub_x 0 47
+pokes sub_y 0 203
+pokes sub_depth 0 11
+wait 200
+down 4C
+wait 14
+up 4C
+wait 150
+down 00
+wait 14
+up 00
+wait 80
+peeks zoom 1
+shot peri.ppm
+pokes sub_depth 0 4
+wait 200
+peeks zoom 1
+shot surf.ppm
+down 00
+wait 14
+up 00
+wait 80
+peeks zoom 1
+down 02
+wait 14
+up 02
+wait 80
+peeks zoom 1
+shot bino.ppm
+down 02
+wait 14
+up 02
+wait 80
+peeks zoom 1
+down 0A
+wait 14
+up 0A
+wait 100
+peeks zoom 1
+shot gun.ppm
