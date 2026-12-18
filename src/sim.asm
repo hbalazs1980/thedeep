@@ -28,14 +28,7 @@ ts_show:
         ld a,(map_on)
         or a
         ret nz                  ; the TAB chart uses the panel segment
-        ld a,SEG_PN
-        ld (cur_p3),a
-        out (0xB3),a
-        ld a,C_CREAM
-        ld (txt_fg),a
-        ld a,C_BLACK
-        ld (txt_bg),a
-        ld hl,ps_ts             ; code3 (gun.asm)
+        ld hl,ts3               ; air.asm overlay (code2 room 2026-12-18)
         jp yc_hl
 ; call when (re)entering the game loop: a SPACE still held does not fire
 input_reset:

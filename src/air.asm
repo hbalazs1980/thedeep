@@ -16,6 +16,16 @@ AIR_SEE     equ 6000            ; lookouts spot a plane
 HB_COL      equ 1               ; bursts / smoke: dark, they show over sky and land
 HB_TIME     equ 200             ; harbour raid: 20 s of bursts, then smoke
 
+; sim.asm ts_show: the time warp field + small chart scale at once
+ts3:    ld a,SEG_PN
+        ld (cur_p3),a
+        out (0xB3),a
+        ld a,C_CREAM
+        ld (txt_fg),a
+        ld a,C_BLACK
+        ld (txt_bg),a
+        jp ps_ts                ; code3 (gun.asm)
+
 air3:
         ld hl,hb_t
         ld a,(hl)
