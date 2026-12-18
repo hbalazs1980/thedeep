@@ -507,3 +507,8 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - The radio "KONVOJ A KÖRZETBEN, IRÁNY nnn°" message vanished from the message line and could not be recalled (his question). ships.asm `msg_convoy` now stores the byte angle in `rc_b` and the clock word (clk_min, clk_hour | 0x80) in `rc_t` (vars between SAVE_END and GS_END: cleared by new_game_state, not saved). helpo.asm (H body, dmgc overlay) prints row 17 "RÁDIÓ: hh:mm KONVOJ, IRÁNY nnn°" (OVS 'dmg' o_rad/o_rcv -> gen/ovs_dmg.inc). In training the H page shows it only on the aground-hint path.
 - Page 0/1 room: post_msg's message-row clear now calls `msg_clr` (the tail of msg_tick), saving 17 bytes. prog_end 0x7FE4.
 - Only the convoy report is kept (other radio texts are drawn as pixels with appended numbers; no text copy exists). Manual fig 27 = v49_*_help.png (test thq_*: pokes clk_min 19 8, conv_wait 40 0, H).
+
+### Build id on the opening screen (2026-12-18, Balázs)
+- tools/splashpic.py appends SPL text 4 = "BUILD <git rev-list --count HEAD>  <short hash, upper case>[+]" ('+' = tracked files changed, `git status --porcelain --untracked-files=no`); dcinit.asm draws it on row 23 in white above the prompt. git accepts the upper-case hash (`git show F7A0E59`).
+- RELEASE ORDER NOW: commit FIRST, then `./build.sh` again (so the id names that commit, without '+'), then docs/release. Check `grep spl_4 src/gen/splash.inc` or the opening screen before copying THEDEEP.COM/DAT. The id names the commit the binary was built from (the release commit itself), not a later docs-only commit.
+- Manual fig 1/a = v50_*_splash.png.

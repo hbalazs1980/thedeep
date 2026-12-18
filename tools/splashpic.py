@@ -172,6 +172,19 @@ _pv.save(os.path.join(OUT, 'splashpic_preview.png'))
 # texts under the picture (encoded here: the overlay has no code3 text block)
 SPL = [('THE DEEP', 'THE DEEP'), ('TENGERALATTJÁRÓ-SZIMULÁTOR', 'SUBMARINE SIMULATOR'),
        ('MÁLTA, 1940-1944', 'MALTA, 1940-1944'), ('NYOMD MEG A SPACE-T!', 'PRESS SPACE!')]
+# build id (Balázs 2026-12-18): commit count + short hash of the commit the build
+# was made from; '+' = uncommitted changes in the tree. `git show <hash>` finds it.
+import subprocess as _sp
+def _git(*a):
+    try:
+        return _sp.run(('git',) + a, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ''
+_bn, _bh = _git('rev-list', '--count', 'HEAD'), _git('rev-parse', '--short=7', 'HEAD')
+_bd = '+' if _git('status', '--porcelain', '--untracked-files=no') else ''
+BUILD_ID = ('BUILD %s  %s%s' % (_bn, _bh, _bd)).upper() if _bh else 'BUILD ?'
+SPL.append((BUILD_ID, BUILD_ID))
 _sl = ['spl_tab:'] + ['    dw spl_%d_0, spl_%d_1' % (i, i) for i in range(len(SPL))]
 for i, pair in enumerate(SPL):
     for j, s in enumerate(pair):
