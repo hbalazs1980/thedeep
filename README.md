@@ -207,4 +207,4 @@ A `CLAUDE.md` minden fejlesztői tudnivalót tartalmaz (fordítás, memóriatér
 * A szárazföld 512 m-es cellákból áll, a partvonal ezért lépcsős, és a tengerfenék mélysége is cellánként (512 m-enként) változik.
 * Az időgyorsítás flottás küldetésben kb. 30%-kal lassabb (több hajót számol a gép).
 * Valódi Enterprise 128-on is kipróbálva (2026. december 17.): minden rendben működik. A fejlesztés közbeni tesztek ep128emu-ban futnak (EXOS 2.4, 128 KB és 1 MB).
-* **Buildszám:** a nyitókép alján („BUILD 195  04A647B”): a commitok száma és annak a git commitnak a rövid azonosítója, amelyből a program készült (`git show 04A647B`). A `+` jel nem commitolt változást jelez.
+* **Buildszám:** a nyitókép jobb felső sarkában („BUILD 197 1A2B3C4”): a commitok száma és annak a git commitnak a rövid azonosítója, amelyből a program készült (`git show 1A2B3C4`). A `+` jel nem commitolt változást jelez.

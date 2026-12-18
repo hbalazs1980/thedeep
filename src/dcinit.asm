@@ -51,9 +51,6 @@ dk_init:
         ld bc,2*256+22
         ld a,1
         call .tx
-        ld bc,4*256+23          ; build id (splashpic.py: commit count + hash)
-        ld a,1
-        call .tx
         call dk_copy
         ld bc,3*256+24          ; then the prompt
         ld a,2

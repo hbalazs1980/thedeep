@@ -145,6 +145,29 @@ for y in range(PH):
             for xx in range(4 * x, 4 * x + 4):
                 c = src[xx, yy]; cnt[c] = cnt.get(c, 0) + 1
         fin[y][x] = _names[max(cnt, key=lambda c: (cnt[c], -c))]
+# build id (Balázs 2026-12-18): commit count + short hash of the commit the build
+# was made from; '+' = uncommitted changes in the tree. `git show <hash>` finds it.
+import subprocess as _sp
+def _git(*a):
+    try:
+        return _sp.run(('git',) + a, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ''
+_bn, _bh = _git('rev-list', '--count', 'HEAD'), _git('rev-parse', '--short=7', 'HEAD')
+_bd = '+' if _git('status', '--porcelain', '--untracked-files=no') else ''
+BUILD_ID = ('BUILD %s %s%s' % (_bn, _bh, _bd)).upper() if _bh else 'BUILD ?'
+# drawn into the picture, top right (his wish), 3 x 5 picture-pixel glyphs
+_F35 = {'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111',
+ '4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001',
+ '8':'111101111101111','9':'111101111001111','A':'010101111101101','B':'110101110101110',
+ 'C':'011100100100011','D':'110101101101110','E':'111100110100111','F':'111100110100100',
+ 'U':'101101101101111','I':'111010010010111','L':'100100100100111','+':'000010111010000',' ':'000000000000000','?':'111001011000010'}
+_bx = PW - 2 - (4 * len(BUILD_ID) - 1)
+for _i, _ch in enumerate(BUILD_ID.replace('  ', ' ')):
+    for _k, _bit in enumerate(_F35[_ch]):
+        if _bit == '1':
+            fin[1 + _k // 3][_bx + 4 * _i + _k % 3] = 'white'
 def _dist(a, b):
     return sum((p - q) ** 2 for p, q in zip(_rgb[a], _rgb[b]))
 fband = []
@@ -172,19 +195,7 @@ _pv.save(os.path.join(OUT, 'splashpic_preview.png'))
 # texts under the picture (encoded here: the overlay has no code3 text block)
 SPL = [('THE DEEP', 'THE DEEP'), ('TENGERALATTJÁRÓ-SZIMULÁTOR', 'SUBMARINE SIMULATOR'),
        ('MÁLTA, 1940-1944', 'MALTA, 1940-1944'), ('NYOMD MEG A SPACE-T!', 'PRESS SPACE!')]
-# build id (Balázs 2026-12-18): commit count + short hash of the commit the build
-# was made from; '+' = uncommitted changes in the tree. `git show <hash>` finds it.
-import subprocess as _sp
-def _git(*a):
-    try:
-        return _sp.run(('git',) + a, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       capture_output=True, text=True).stdout.strip()
-    except OSError:
-        return ''
-_bn, _bh = _git('rev-list', '--count', 'HEAD'), _git('rev-parse', '--short=7', 'HEAD')
-_bd = '+' if _git('status', '--porcelain', '--untracked-files=no') else ''
-BUILD_ID = ('BUILD %s  %s%s' % (_bn, _bh, _bd)).upper() if _bh else 'BUILD ?'
-SPL.append((BUILD_ID, BUILD_ID))
+
 _sl = ['spl_tab:'] + ['    dw spl_%d_0, spl_%d_1' % (i, i) for i in range(len(SPL))]
 for i, pair in enumerate(SPL):
     for j, s in enumerate(pair):
