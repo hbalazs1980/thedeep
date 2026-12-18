@@ -100,6 +100,15 @@ lo_new:
         call rnd
         or 1
         ld (car_id+1),a
+        xor a                   ; a new career is saved at once (THEDEEP.CAR:
+        ld (mis_no),a           ; Balázs found none before mission 1 ended)
+        ld (car_rank),a
+        ld (car_medals),a
+        ld h,a
+        ld l,a
+        ld (car_tons),hl
+        ld (car_ships),hl
+        call career_save
         jp log_save
 
 ; ---------------------------------------------------------------------

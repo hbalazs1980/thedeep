@@ -73,7 +73,7 @@ dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, spee
 <tr><td><b>THEDEEP.COM</b></td><td>The program (EXOS type 5 machine code).</td></tr>
 <tr><td><b>THEDEEP.DAT</b></td><td>Data file: pictures, texts, missions, music and the second half of the program. It is read during the game, so it must be next to the COM file.</td></tr>
 <tr><td>THEDEEP.SAV</td><td>The saved game. Created on the first save.</td></tr>
-<tr><td>THEDEEP.CAR</td><td>The career state (rank, decorations, next mission). Saved automatically after every successful mission.</td></tr>
+<tr><td>THEDEEP.CAR</td><td>The career state (rank, decorations, next mission). Saved automatically: when a new career starts (after the name entry), after every successful mission, and at every <kbd>F1</kbd> save during a career.</td></tr>
 <tr><td>THEDEEP.LOG, THEDEEP.HOF</td><td>The patrol log of the career and the hall of fame (five best careers). Saved automatically.</td></tr>
 <tr><td>THEDEEP.KEY</td><td>Your redefined keys (chapter 3). Written when you leave the keys page.</td></tr>
 </table>
@@ -141,7 +141,7 @@ Each slot shows what it holds: the game mode (training, free patrol, random miss
 Saving overwrites the old game in the chosen slot. An empty slot cannot be loaded.</p>
 <p>The <b>LOAD SAVED GAME</b> item of the main menu opens the same page. The page starts on the slot used last, so <kbd>F1</kbd> + <kbd>ENTER</kbd> always saves to the same place.
 The saves go to the files <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b>, where you loaded the game from (on the SD card: the same directory).
-The career progress (THEDEEP.CAR) is saved on its own after every mission.
+The career progress (THEDEEP.CAR) is also saved on its own: when a new career starts, after every successful mission, and at every <kbd>F1</kbd> save during a career (then the patrol log, THEDEEP.LOG, too).
 <b>Career saves: captain, career and patrol log together.</b> A save made during a career also holds the whole career: the captain's name, the career progress (mission, rank, decorations, total GRT and ships) and the patrol log. When you load such a save, the game makes that career the current one: it writes it over THEDEEP.CAR and THEDEEP.LOG, so CONTINUE CAREER and the LOG in the main menu show this captain too. So you can <b>switch between the careers of two (or five) captains</b>: give each one its own save slot and load the one you want to play. The hall of fame (THEDEEP.HOF) is shared; loading does not change it.
 While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.
 Saves of earlier versions cannot be loaded by this version (a save now also holds the captain, the patrol log and the radio line of the H page).

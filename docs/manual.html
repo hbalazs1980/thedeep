@@ -76,7 +76,7 @@ A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli
 <tr><td><b>THEDEEP.COM</b></td><td>A program (EXOS 5-ös típusú, gépi kódú).</td></tr>
 <tr><td><b>THEDEEP.DAT</b></td><td>Adatfájl: képek, szövegek, küldetések, zenék és a program második fele. Játék közben is olvassa a gép, ezért a COM mellett kell lennie.</td></tr>
 <tr><td>THEDEEP.SAV</td><td>A mentett játékállás. Az első mentéskor jön létre.</td></tr>
-<tr><td>THEDEEP.CAR</td><td>A karrier állása (rang, kitüntetések, következő küldetés). Minden sikeres küldetés után magától mentődik.</td></tr>
+<tr><td>THEDEEP.CAR</td><td>A karrier állása (rang, kitüntetések, következő küldetés). Magától mentődik: új karrier indításakor (a név megadása után), minden sikeres küldetés után, és karrier közben minden <kbd>F1</kbd> mentéskor.</td></tr>
 <tr><td>THEDEEP.LOG, THEDEEP.HOF</td><td>A karrier hadinaplója és a dicsőséglista (öt legjobb karrier). Maguktól mentődnek.</td></tr>
 <tr><td>THEDEEP.KEY</td><td>Az átdefiniált billentyűk (3. fejezet). Akkor jön létre, amikor kilépsz a billentyűk oldaláról.</td></tr>
 </table>
@@ -144,7 +144,7 @@ A <kbd>↑</kbd> <kbd>↓</kbd> választ, az <kbd>ENTER</kbd> (vagy <kbd>SPACE</
 Mentéskor a kiválasztott helyen lévő régi játékállást felülírja a játék. Betöltéskor üres helyet nem lehet választani.</p>
 <p>A főmenü <b>JÁTÉKÁLLÁS BETÖLTÉSE</b> pontja ugyanezt az oldalt nyitja meg. A játék a legutóbb használt helyen kezd, így az <kbd>F1</kbd> + <kbd>ENTER</kbd> mindig ugyanoda ment.
 A mentések a <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b> fájlokba kerülnek, oda, ahonnan a játékot betöltötted (SD-kártyán ugyanabba a könyvtárba).
-A karrier állását (THEDEEP.CAR) a játék ezektől függetlenül, minden küldetés után magától menti.
+A karrier állását (THEDEEP.CAR) a játék magától is menti: új karrier indításakor, minden sikeres küldetés után, és karrier közben minden <kbd>F1</kbd> mentéskor (ilyenkor a hadinaplót, a THEDEEP.LOG-ot is).
 <b>Karriermentés: kapitány, karrier és hadinapló együtt.</b> A karrier közben készült mentés a teljes karriert is tartalmazza: a kapitány nevét, a karrier állását (küldetés, rang, kitüntetések, összes BRT és hajó) és a hadinaplót. Ha ilyen állást töltesz be, a játék ezt a karriert teszi az aktuálissá: felülírja vele a THEDEEP.CAR és a THEDEEP.LOG fájlt, így a főmenü KARRIER FOLYTATÁSA és a NAPLÓ is ezt a kapitányt mutatja. Így <b>két (vagy öt) kapitány karrierje között is ugrálhatsz</b>: mindegyiknek legyen saját mentési helye, és azt töltsd be, akivel játszani akarsz. A dicsőséglista (THEDEEP.HOF) közös, azt a betöltés nem változtatja meg.
 Mentés közben a játék egy pillanatra visszaadja a gépet az EXOS-nak, ezért a kép egy rövid időre megállhat.
 A korábbi változatok mentései ezzel a változattal nem tölthetők be (a mentés most a kapitányt, a hadinaplót és a H lap rádiósorát is tartalmazza).

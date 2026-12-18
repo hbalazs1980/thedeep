@@ -561,12 +561,28 @@ save_game:                      ; (file_write: create, or overwrite in place)
         ld de,save_name
         ld bc,SAVE_END-save_magic
         call file_write
-        ld de,m_saved
-        ld a,3
-        jp z,post_msg
         ld de,m_saveerr
         ld a,2
+        jp nz,post_msg
+        call car_files          ; a career save: the career files follow it
+        ld de,m_saved
+        ld a,3
         jp post_msg
+
+; career mode: write THEDEEP.CAR (mis_no..car_ships) and THEDEEP.LOG
+; (car_cap..car_log) from memory (after F1 save / F2 load; Balázs 2026-12-18)
+car_files:
+        ld a,(game_mode)
+        cp GM_CAREER
+        ret nz
+        ld hl,mis_no
+        ld de,car_name
+        ld bc,CAR_LEN
+        call file_write
+        ld hl,car_cap
+        ld de,log_name
+        ld bc,LOG_LEN
+        jp file_write
 
 load_game:
         call exos_enter
@@ -614,18 +630,8 @@ load_game:
         call status_bar
         ; a career save carries its captain, career and patrol log (Balázs:
         ; jump between two captains): they become the current career files
-        ld a,(game_mode)
-        cp GM_CAREER
-        jr nz,.nc
-        ld hl,mis_no
-        ld de,car_name
-        ld bc,CAR_LEN
-        call file_write
-        ld hl,car_cap
-        ld de,log_name
-        ld bc,LOG_LEN
-        call file_write
-.nc:    ld de,m_loaded
+        call car_files
+        ld de,m_loaded
         ld a,3
         jp post_msg
 .err:   ld a,CHAN
