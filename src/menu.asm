@@ -252,6 +252,8 @@ stat_blank:
 
 ; ---------------------------------------------------------------------
 main_menu:
+        xor a                   ; no engine noise in the menus (Balazs: it
+        ld (engine_vol),a       ; stayed on after leaving a mission with M)
         ld a,(tr_back)          ; after a lesson: straight back to KIKÉPZÉS
         or a
         jr z,.mm
@@ -413,6 +415,9 @@ career_menu:
         or a
         jr nz,.cont
         call career_new
+        ld a,(ne_cancel)        ; name entry left with ESC: back here
+        dec a
+        jr z,.again
         jr .go
 .cont:  call career_load
         jr z,.go

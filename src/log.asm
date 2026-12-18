@@ -89,6 +89,12 @@ lo_mission:
 lo_new:
         call log_clear
         call name_entry
+        ld a,(ne_cancel)        ; cancelled: the saved log comes back,
+        or a                    ; the menu picture too
+        jr z,.ok
+        call scr_close
+        jp lo_load
+.ok:
         call rnd
         ld (car_id),a
         call rnd
@@ -207,6 +213,7 @@ hof_key:
 ; name entry: arrow keys / joystick choose letters, or type them
 name_entry:
         xor a
+        ld (ne_cancel),a
         call scr_open
         MAPSEG SEG_PN
         ld de,n_title
@@ -227,6 +234,14 @@ name_entry:
         call scr_ctext
         ld de,n_h3
         ld b,18
+        ld a,1
+        call scr_ctext
+        ld de,o_ndel_hu
+        ld a,(lang)
+        or a
+        jr z,.dh
+        ld de,o_ndel_en
+.dh:    ld b,19
         ld a,1
         call scr_ctext
         xor a
@@ -275,13 +290,19 @@ name_entry:
         KEYHIT K_LEFT
         jr nz,.left
         KEYHIT K_RIGHT
-        jr nz,.right
+        jp nz,.right
         KEYHIT K_SPACE
-        jr nz,.right
+        jp nz,.right
         KEYHIT K_ENTER
-        jr nz,.done
-        KEYHIT K_ESC
-        jr nz,.done
+        jp nz,.done
+        KEYHIT K_ESC            ; cancel (Balazs: "nem tudok visszamenni")
+        jp nz,.esc
+        ld a,0x2E               ; ERASE or DEL: rub out the letter before
+        call khit               ; the cursor (Balazs: "nem tudok visszatörölni")
+        jp nz,.del
+        ld a,0x41
+        call khit
+        jp nz,.del
         ; typed letters
         ld hl,ne_keys
         ld b,26
@@ -330,6 +351,15 @@ name_entry:
         dec a
         ld (ne_pos),a
         jp .draw
+.del:   ld a,(ne_pos)
+        or a
+        jr z,.d0
+        dec a
+        ld (ne_pos),a
+.d0:    call ne_ptr
+        ld (hl),' '
+        call xc_beep
+        jp .draw
 .right: call xc_beep
         ld a,(ne_pos)
         inc a
@@ -337,6 +367,8 @@ name_entry:
         jr nc,.done
         ld (ne_pos),a
         jp .draw
+.esc:   ld a,1
+        ld (ne_cancel),a
 .done:  call xc_beep
         ret
 

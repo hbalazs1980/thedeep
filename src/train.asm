@@ -316,21 +316,17 @@ tut_etorp:  ld hl,torps+(MAX_TORP-1)*TP_SIZE  ; the last slot (a 4th salvo
             inc hl
             inc hl
             ex de,hl            ; DE = torpedo +2
-            ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
-            push ix
-            pop hl
-            inc hl
-            inc hl
+            ld hl,ships+(MAX_SHIPS-2)*SH_SIZE+2
             ld bc,6
             ldir                ; position
+            ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
             call obj_delta
             call atan2
             ld a,h
             add a,128           ; from her toward us
             pop ix
             ld (ix+8),a
-            ld (ix+9),0
-            ld (ix+10),0x10     ; 4 km run
+            ld (ix+10),0x10     ; about 4 km run
             ld (ix+11),0x80     ; an enemy torpedo
             ret
 tc_d20p:    ld ix,torps         ; lesson 10: below 20 m, and the Italian

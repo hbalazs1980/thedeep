@@ -1,0 +1,32 @@
+# new career name entry: ERASE / DEL rub out (2026-12-18, Balázs): tne_hu / tne_en
+import sys; sys.path.insert(0,'/tmp/sub/test/doc')
+from lib import S
+for l in ('hu','en'):
+    s=S(l).boot()
+    s.k(46,60)
+    for _ in range(3): s.k(39,30)
+    s.k(46,200).k(46,300)
+    for c in ('02','0E','34','0E','06','0D','06'): s.k(c,30)
+    s.shot('n1'); s.k('2E',60).shot('n2'); s.k('41',40).k('41',60).shot('n3'); s.k('06',40).k('0D',60).shot('n4')
+    s.save('tne_'+l)
+    # ESC on the name entry: back to the career menu
+    s=S(l).boot()
+    s.k(46,60)
+    for _ in range(3): s.k(39,30)
+    s.k(46,200).k(46,300).k('02',30).shot('e1').k('1F',300).shot('e2').w(900).shot('e3')
+    s.save('tnc_'+l)
+# engine noise after leaving a mission with ESC, M (free patrol)
+s=S('hu').boot().free(); s.k('11',30).k('11',30).k('11',300); s.p('peeks engine_vol 1'); s.k('1F',100).k('40',600)
+s.p('peeks engine_vol 1'); s.shot('m1'); s.k(46,400); s.p('peeks engine_vol 1'); s.shot('m2'); s.save('teng')
+# a career exists (BALAZS); new career, ESC: the log still shows BALAZS
+s=S('hu').boot(); s.k(46,60)
+for _ in range(3): s.k(39,30)
+s.k(46,200).k(46,300)
+for c in ('02','0E','34','0E','06','0D'): s.k(c,30)
+s.k('3E',400)
+for _ in range(7): s.k(46,250)
+s.w(600).k('1F',100).k('40',900)
+s.k(46,60)
+for _ in range(3): s.k(39,30)
+s.k(46,200).k(46,300).k('05',30).k('1F',600).k('1F',300).k('1F',400)
+s.k(39,30).k(39,30).k(46,500).shot('lg'); s.save('tnl')

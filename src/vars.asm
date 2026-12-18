@@ -223,6 +223,7 @@ alarm_t:    db 0
 salvo_n:    db 0            ; torpedoes per salvo - 1 (key 4, subd.asm)
 oil_used:   db 0            ; oil / debris decoys used (key 5), refilled in the dock
 oil_t:      db 0            ; seconds until the oil reaches the surface
+ne_cancel:  db 0            ; name entry left with ESC (log.asm, menu.asm)
 rp_on:      db 0            ; repair party at work (key 6)
 rp_acc:     db 0            ; seconds toward the next 1 %
 rp_p:       db 0            ; 1: paused (enemy close)
