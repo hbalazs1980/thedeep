@@ -1,0 +1,10 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+pokes lang 1
+wait 50
+pokes lang 1
+wait 400
+wait 200
+wait 100
+shot o.ppm
