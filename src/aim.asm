@@ -526,3 +526,79 @@ wv_bob: ld c,a                      ; C = H/8
         pop bc
         add a,b
         ret
+
+; land.asm ship_lights: the water column of a torpedo hit / gun flash, drawn
+; like fill_box (B = top row, C = rows, DE = x0 of the old 5 px box) but
+; shaped (2026-12-18, after the PC port): a spray head at the top, a slim
+; stem, a wide foam foot on the water; twice as wide on a big (near) ship
+wc_hw:  db 3,4,3,2,2,2,2,3              ; half widths, top to foot (8 parts)
+wc_acc: db 0
+wc_t:   db 0
+wc_n:   db 0
+wcol:   ld a,c
+        or a
+        ret z
+        ld (wc_n),a
+        inc de
+        inc de                          ; DE = centre
+        xor a
+        ld (wc_acc),a
+        ld (wc_t),a
+.row:   push bc
+        push de
+        ld a,(wc_t)
+        ld hl,wc_hw
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld c,(hl)                       ; C = half width
+        ld a,(wc_t)
+        cp 2
+        jr nc,.nj
+        call rnd                        ; ragged spray
+        and 1
+        add a,c
+        ld c,a
+.nj:    pop de
+        pop hl                          ; L = rows left
+        push hl
+        push de
+        dec l
+        jr nz,.nf
+        inc c                           ; foot row: foam
+        inc c
+.nf:    ld a,(rs_h)
+        cp 24
+        jr c,.sm
+        sla c
+.sm:    ld l,c                          ; HL = centre + hw + 1, DE = centre - hw
+        ld h,0
+        push hl
+        add hl,de
+        inc hl
+        ex (sp),hl
+        ex de,hl
+        or a
+        sbc hl,de
+        ex de,hl
+        pop hl
+        ld a,3
+        call hline
+        pop de
+        pop bc
+        ld a,(wc_acc)                   ; part = row * 8 / rows
+        add a,8
+.ac:    ld hl,wc_n
+        cp (hl)
+        jr c,.an
+        sub (hl)
+        ld hl,wc_t
+        inc (hl)
+        jr .ac
+.an:    ld (wc_acc),a
+        inc b
+        dec c
+        jr nz,.row
+        ret

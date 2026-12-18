@@ -798,7 +798,12 @@ night_lights:
 ; render_ship ends here: gun flash, fires, the shaded stern light
 ship_lights:
         ld ix,(rs_ship)
-        ld a,(ix+SH_FLASH)
+        ld a,(rs_h)             ; fire and smoke on a damaged or sinking ship
+        cp 3                    ; (code3 fire.asm), under the water column
+        jr c,.fx
+        ld hl,ship_fire
+        call yc_hl
+.fx:    ld a,(ix+SH_FLASH)
         or a
         jr z,.nf
         dec a
@@ -824,13 +829,10 @@ ship_lights:
         sub c
         ld b,a
         ld a,3
-        call fill_box
+        call wcol               ; aim.asm: shaped column (spray head, foam foot)
 .nf:    ld a,(rs_h)
         cp 3
         ret c                   ; too far for any detail
-        ; fire and smoke on a damaged or sinking ship (code3 fire.asm)
-        ld hl,ship_fire
-        call yc_hl
 .nofire:
         call is_night
         ret nc
