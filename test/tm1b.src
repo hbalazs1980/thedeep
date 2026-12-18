@@ -1,0 +1,200 @@
+wait 700
+type              load "file:thedeep.com"|
+wait 150
+wait 400
+wait 200
+wait 100
+down 46
+wait 14
+up 46
+wait 150
+pokes dc_seg 0
+wait 30
+down 46
+wait 14
+up 46
+wait 60
+down 46
+wait 14
+up 46
+wait 300
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 100
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 80
+down 46
+wait 14
+up 46
+wait 300
+down 46
+wait 14
+up 46
+wait 70
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 200
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+down 46
+wait 14
+up 46
+wait 600
+wait 1500
+peeks ships+476 2
+down 1F
+wait 14
+up 1F
+wait 100
+down 40
+wait 14
+up 40
+wait 900
+down 46
+wait 14
+up 46
+wait 60
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 39
+wait 14
+up 39
+wait 30
+down 46
+wait 14
+up 46
+wait 200
+down 46
+wait 14
+up 46
+wait 300
+down 02
+wait 14
+up 02
+wait 30
+down 3E
+wait 14
+up 3E
+wait 400
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+down 46
+wait 14
+up 46
+wait 250
+wait 800
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+pokes tr_seen 255
+wait 30
+wait 300
+peeks ships+0 2
+peeks ships+34 2
+peeks ships+68 2
+peeks ships+102 2
+peeks ships+136 2
+peeks ships+170 2
+peeks ships+204 2
+peeks ships+238 2
+peeks ships+272 2
+peeks ships+306 2
+peeks ships+340 2
+peeks ships+374 2
+peeks ships+408 2
+peeks ships+442 2
+peeks ships+476 2
+peeks ships+510 2
+peeks mis_rec 3
+shot a.ppm

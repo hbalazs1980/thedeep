@@ -10,7 +10,7 @@
 SEG_PN_ = 0xFD
 VIEWBOX = (0, 22, 80, 104)       # text over the view (panel tour)
 PANBOX = (0, 0, 80, 104)         # text over the panel (view tours)
-CHARTBOX = (0, 112, 48, 80)      # text over the lower chart (chart tour)
+CHARTBOX = (0, 96, 48, 96)       # text over the lower chart (chart tour)
 FOOT = ('. SPACE: TOVÁBB   ESC: KIHAGY', '. SPACE: NEXT   ESC: SKIP')
 FOOT_S = ('. SPACE TOVÁBB', '. SPACE: NEXT')
 LABEL_ROW = (0, 80, 9, 13)
@@ -104,12 +104,13 @@ TOURS = [
  ]),
  # 3: full chart
  (SEG_PN_, SEG_PN_, CHARTBOX, 3, 2, FOOT_S, 23, [
-  ((0, 49, 0, 112), ('TELJES TÉRKÉP', 'FULL CHART'), [
+  ((0, 49, 0, 96), ('TELJES TÉRKÉP', 'FULL CHART'), [
     ('FEHÉR FOLT: A HAJÓD,', 'WHITE BLOB: YOUR BOAT,'),
     ('PIROS: ELLENSÉG, FEHÉR', 'RED: ENEMY, WHITE BOX:'),
     ('KERET: CÉLPONT, HOMOK-', 'TARGET, SAND RING:'),
-    ('GYŰRŰ: TÁRS. 64 KM-ES', 'FRIENDLY. 64 KM AREA,'),
-    ('TERÜLET, 8 KM-ES RÁCS.', '8 KM GRID.')]),
+    ('GYŰRŰ: TÁRS. FEHÉR ÜRES', 'FRIENDLY, EMPTY WHITE'),
+    ('NÉGYZET: ŐRJÁRATI PONT.', 'SQUARE: PATROL POINT.'),
+    ('TERÜLET 64, RÁCS 8 KM.', 'AREA 64, GRID 8 KM.')]),
   ((50, 30, 0, 102), ('IRÁNYTŰ', 'COMPASS'), [
     ('A TŰ A HAJÓ ORRIRÁNYA.', 'NEEDLE: YOUR HEADING.'),
     ('É = ÉSZAK, FELÜL.', 'N = NORTH, AT THE TOP.')]),
