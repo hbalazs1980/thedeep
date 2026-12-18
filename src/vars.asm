@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDPC"
+save_magic: db "TDPD"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -227,10 +227,10 @@ ne_cancel:  db 0            ; name entry left with ESC (log.asm, menu.asm)
 rp_on:      db 0            ; repair party at work (key 6)
 rp_acc:     db 0            ; seconds toward the next 1 %
 rp_p:       db 0            ; 1: paused (enemy close)
-SAVE_END:
 rc_b:       db 0            ; last convoy radio report: bearing (byte angle)
 rc_t:       dw 0            ; and its time (minute, hour | 0x80; 0 = none)
-GS_END:                     ; (not saved, cleared by new_game_state)
+GS_END:
+SAVE_END:
 ; not saved, kept by new_game_state
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5

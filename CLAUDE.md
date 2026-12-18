@@ -504,7 +504,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - Manual fig 7 right = v48_*_tourchart.png (unit 0, from test tct_*: train(1), 6 SPACE, TAB, crop 640x406+64+138); patrol point paragraph points to it.
 
 ### Last convoy report on the H page (2026-12-18, Balázs)
-- The radio "KONVOJ A KÖRZETBEN, IRÁNY nnn°" message vanished from the message line and could not be recalled (his question). ships.asm `msg_convoy` now stores the byte angle in `rc_b` and the clock word (clk_min, clk_hour | 0x80) in `rc_t` (vars between SAVE_END and GS_END: cleared by new_game_state, not saved). helpo.asm (H body, dmgc overlay) prints row 17 "RÁDIÓ: hh:mm KONVOJ, IRÁNY nnn°" (OVS 'dmg' o_rad/o_rcv -> gen/ovs_dmg.inc). In training the H page shows it only on the aground-hint path.
+- The radio "KONVOJ A KÖRZETBEN, IRÁNY nnn°" message vanished from the message line and could not be recalled (his question). ships.asm `msg_convoy` now stores the byte angle in `rc_b` and the clock word (clk_min, clk_hour | 0x80) in `rc_t` (vars at the end of the game state: cleared by new_game_state and SAVED since his wish the same day; save magic **TDPD**, older saves give a load error). helpo.asm (H body, dmgc overlay) prints row 17 "RÁDIÓ: hh:mm KONVOJ, IRÁNY nnn°" (OVS 'dmg' o_rad/o_rcv -> gen/ovs_dmg.inc). In training the H page shows it only on the aground-hint path.
 - Page 0/1 room: post_msg's message-row clear now calls `msg_clr` (the tail of msg_tick), saving 17 bytes. prog_end 0x7FE4.
 - Only the convoy report is kept (other radio texts are drawn as pixels with appended numbers; no text copy exists). Manual fig 27 = v49_*_help.png (test thq_*: pokes clk_min 19 8, conv_wait 40 0, H).
 
