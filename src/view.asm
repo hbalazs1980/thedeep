@@ -5,7 +5,7 @@
 render_view:
         ld a,(ext_view)
         or a
-        jp nz,render_ext
+        jp nz,wv_ext
         ; view bearing
         ld hl,(sub_head)
         ld de,(peri_rel)
@@ -69,12 +69,8 @@ render_view:
         ld (uw_level),a
         dec a
         ld (uw_level),a
-        ld l,b
-        ld h,0
-        ld de,PAL_STRIDE
-        call mul_hl_de
-        ld de,pal_tod
-        add hl,de
+        ld a,b
+        call pal_ptr
         push hl
         ld de,NB_VIEW
         add hl,de
@@ -100,12 +96,11 @@ render_view:
         ld (need_pal),a
         dec a
         ld (pal_idx),a
-        ld l,b
-        ld h,0
+        ld a,b
+        ld hl,uw_map
+        ld bc,pal_uw
         ld de,NB_VIEW
-        call mul_hl_de
-        ld de,pal_uw
-        add hl,de
+        call pal_row
         ld de,uw_shared
         call set_view_palette
 .palok:
@@ -205,6 +200,7 @@ render_view:
         ld (hp_new+2),hl
 .hp:    ld hl,fire_pal          ; hosp_pal + fire colours (code3 fire.asm)
         call yc_hl
+        call wv_apply           ; aim.asm: swell crests + pitching in the LPT
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
@@ -606,7 +602,7 @@ render_ship:
         srl a
         srl a
         srl a
-        add a,HORIZON+1
+        call wv_bob             ; aim.asm: + HORIZON+1, ships pitch in rough seas
         cp VIEW_H
         jr c,.wl
         ld a,VIEW_H

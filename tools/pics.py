@@ -191,10 +191,10 @@ sbytes, spals = render(s, sband)
 wbin('sunk.bin', sbytes + spals)
 
 
-# ---------------------------------------------------------------- briefing officer (160 x 80, 10 bands)
-OW, OH, ONB = 160, 80, 10
+# ---------------------------------------------------------------- briefing officer (160 x 96, 12 bands)
+OW, OH, ONB = 160, 96, 12
 # Since 2026-12-18 (Balázs: like the PC port) the officer is the PC version's painted officer,
-# cut to cap..collar and reduced by tools/art/mkofficer.py (numpy) into officer_ep.png (mouth
+# cut to cap..tunic (12 bands since 2026-12-18 ~22:10, Balázs: the tunic must show) and reduced by tools/art/mkofficer.py (numpy) into officer_ep.png (mouth
 # closed) and officer_ep_open.png (mouth open, same band palettes), Nick colours only.
 from PIL import Image as _OIm
 _ad = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art')

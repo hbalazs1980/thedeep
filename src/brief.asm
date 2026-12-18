@@ -30,11 +30,11 @@ bo_entry:
         call scr_lpt
         MAPSEG SEG_PN
         ld de,txt_buf
-        ld b,11
+        ld b,OFF_BANDS
         ld a,3
-        call scr_ctext          ; title
+        call scr_ctext          ; title (right under the picture)
         inc de
-        ld b,12
+        ld b,OFF_BANDS+1
         ld a,2
         call scr_ctext          ; date / place
         inc de
@@ -42,7 +42,7 @@ bo_entry:
         ld (bo_skip),a
         ld a,1
         ld (txt_fg),a
-        ld b,14
+        ld b,OFF_BANDS+3        ; 8 lines at most (missions.py): rows 15..22
 .line:  ld a,(de)
         cp 0xFF
         jr z,.done
