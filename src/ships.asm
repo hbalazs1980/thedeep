@@ -601,6 +601,10 @@ msg_convoy:
         call obj_delta
         call atan2
         ld a,h
+        ld (rc_b),a             ; kept for the H page (helpo.asm hp_rad)
+        ld hl,(clk_min)         ; L = minute, H = hour
+        set 7,h                 ; bit 7: a report exists
+        ld (rc_t),hl
         call deg_from_byte      ; HL = degrees
         push hl
         ld de,m_convoy

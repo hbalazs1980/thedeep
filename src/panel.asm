@@ -1266,14 +1266,7 @@ post_msg:
         ld a,c
         ld (pm_col),a
         push de
-        ld a,SEG_VA
-        ld (cur_p3),a
-        out (0xB3),a
-        ld hl,WIN+(NICK_MSG&0x3FFF)
-        ld de,WIN+(NICK_MSG&0x3FFF)+1
-        ld bc,10*ROWB-1
-        ld (hl),0
-        ldir
+        call msg_clr
         ld c,0
         call at_msg
         ld hl,(txt_ptr)
@@ -1304,6 +1297,7 @@ msg_tick:
         ld a,h
         or l
         ret nz
+msg_clr:                        ; blank the message row (post_msg too)
         ld a,SEG_VA
         ld (cur_p3),a
         out (0xB3),a

@@ -707,6 +707,7 @@ carc_end:
 dmgc:
         INCLUDE "dmg.asm"
         INCLUDE "helpo.asm"
+        INCLUDE "gen/ovs_dmg.inc"
 dmgc_end:
         SAVEBIN "../build/dat/dmgc.bin",dmgc,dmgc_end-dmgc
         ASSERT dmgc_end-dmgc <= TX_LEN
