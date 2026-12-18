@@ -16,7 +16,7 @@ bo_entry:
         ld bc,OFF_BANDS*8
         ldir
         ld de,spr_buf           ; hl continues: mouth sprites closed/open
-        ld bc,40
+        ld bc,2*MOUTH_W*MOUTH_H
         ldir
         ld hl,WIN+OFF_BYTES
         ld de,WIN+OFF_BYTES+1
@@ -102,14 +102,14 @@ bo_mouth:
         ld hl,spr_buf
         or a
         jr z,.c
-        ld hl,spr_buf+20
+        ld hl,spr_buf+MOUTH_W*MOUTH_H
 .c:     ld de,WIN+MOUTH_ADR
-        ld b,4
+        ld b,MOUTH_H
 .r:     push bc
-        ld bc,5
+        ld bc,MOUTH_W
         ldir
         ex de,hl
-        ld bc,75
+        ld bc,80-MOUTH_W
         add hl,bc
         ex de,hl
         pop bc
