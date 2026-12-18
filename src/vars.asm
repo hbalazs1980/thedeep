@@ -56,7 +56,7 @@ engine_vol: db 0
 engine_frq: dw 0
 
 ; ---- game state (saved) -----------------------------------------------
-save_magic: db "TDPD"
+save_magic: db "TDPE"
 ; ---- mode / career (kept across new_game) ----
 game_mode:  db 1            ; GM_*
 mis_no:     db 0            ; career mission 0..29
@@ -65,6 +65,12 @@ car_rank:   db 0
 car_medals: db 0
 car_tons:   dw 0            ; hundreds of GRT
 car_ships:  dw 0
+; career log (file THEDEEP.LOG; in the game save too since 2026-12-18, so a
+; loaded career save brings its captain and log back; in the head of the
+; save file, so the slot page shows the captain)
+car_cap:    ds 10           ; commander's name
+car_id:     dw 0            ; career id (random)
+car_log:    ds NMIS*4        ; per mission: tons (x100 GRT), ships, tries
 GS_START:
 game_over:  db 0
 tick_acc:   db 0
@@ -258,10 +264,7 @@ rad_air     equ scl_tab+RAD_NP+8 ; copy of air_st, air_seen, air_brg, air_alt, a
 RAD_NP      equ 64
 RAD_STEP    equ 250
 
-; career log and hall of fame (not in the game save; files THEDEEP.LOG / .HOF)
-car_cap:    ds 10           ; commander's name
-car_id:     dw 0            ; career id (random)
-car_log:    ds NMIS*4        ; per mission: tons (x100 GRT), ships, tries
+; hall of fame (not in the game save; file THEDEEP.HOF)
 hof:        ds 5*16
 log_name:   db 11,"THEDEEP.LOG"
 hof_name:   db 11,"THEDEEP.HOF"

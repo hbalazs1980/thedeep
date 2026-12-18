@@ -20,6 +20,12 @@ sl_entry:                       ; overlay entry: texts in the language
         ldir
 .hu:    pop af
         ld (sl_mode),a
+        ld a,(SAVE_SLOT)        ; start on the slot used last (the manual says
+        sub '1'                 ; so; the overlay reloads sl_sel = 0 each time)
+        cp NSLOT
+        jr c,.s0
+        xor a
+.s0:    ld (sl_sel),a
         xor a
         call scr_open
         MAPSEG SEG_PN
@@ -85,6 +91,13 @@ sl_entry:                       ; overlay entry: texts in the language
         inc hl
         ld a,(sl_hdr+clk_min-save_magic)
         ld (hl),a
+        inc hl
+        ex de,hl                ; + the captain's name (career saves)
+        ld hl,sl_hdr+car_cap-save_magic
+        ld bc,10
+        ldir
+        xor a
+        ld (de),a
         jr .nx
 .bad:   pop hl
 .nx:    pop bc
@@ -92,7 +105,9 @@ sl_entry:                       ; overlay entry: texts in the language
         ld a,b
         cp NSLOT
         jr c,.rd
-        ; load: start on the last slot used if it holds a game
+        ld a,(sl_sel)           ; the reads moved the digit: back to the last
+        add a,'1'               ; slot used (ESC keeps it for next time)
+        ld (SAVE_SLOT),a
 .draw:  ld b,0
 .dl:    push bc
         ld a,b
@@ -135,7 +150,21 @@ sl_entry:                       ; overlay entry: texts in the language
         ld a,(sl_col)
         call scr_text
         jp .dn
-.full:  add a,a
+.full:  cp GM_CAREER
+        jr nz,.fm
+        ld de,y_car             ; "KARRIER: name" (Balázs: two captains)
+        ld a,(sl_row)
+        ld b,a
+        ld c,8
+        ld a,(sl_col)
+        call scr_text
+        ld hl,(sl_ip)
+        ld de,5
+        add hl,de
+        ex de,hl
+        call pstr
+        jr .f2
+.fm:    add a,a
         and 7
         ld e,a
         ld d,0
@@ -149,6 +178,7 @@ sl_entry:                       ; overlay entry: texts in the language
         ld c,8
         ld a,(sl_col)
         call scr_text
+.f2:
         ld a,(sl_row)
         inc a
         ld b,a
@@ -250,13 +280,13 @@ sl_entry:                       ; overlay entry: texts in the language
 .esc:   xor a
         ret
 
-; A = slot -> HL = its sl_info entry (5 bytes)
+; A = slot -> HL = its sl_info entry (16 bytes)
 sl_ptr: ld l,a
-        add a,a
-        add a,a
-        add a,l
-        ld l,a
         ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
         ld de,sl_info
         add hl,de
         ret
@@ -268,7 +298,7 @@ sl_row:     db 0
 sl_col:     db 0
 sl_ip:      dw 0
 sl_lbl:     db ' ','1',0
-sl_info:    ds 5*NSLOT          ; mode, mission, day, hour, minute
+sl_info:    ds 16*NSLOT         ; mode, mission, day, hour, minute, name (10), 0
 sl_hdr      equ dat_buf         ; page 0/1: EXOS maps its own segment into page 2
             ASSERT SLOT_HDR <= DAT_BUFSZ
 

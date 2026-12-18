@@ -512,3 +512,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - tools/splashpic.py paints BUILD_ID = "BUILD <git rev-list --count HEAD> <short hash, upper case>[+]" ('+' = tracked files changed, `git status --porcelain --untracked-files=no`) into the picture itself, top right (his wish: first version was a text row above the prompt), white 3x5 picture-pixel glyphs (_F35) into `fin` rows 1..5 before the per-band palette cut. The id lives in the DAT (splashpic.bin). git accepts the upper-case hash (`git show F7A0E59`).
 - RELEASE ORDER NOW: commit FIRST, then `./build.sh` again (so the id names that commit, without '+'), then docs/release. Check the opening screen (or src/gen/splashpic_preview.png) before copying THEDEEP.COM/DAT. The id names the commit the binary was built from (the release commit itself), not a later docs-only commit.
 - Manual fig 1/a = v50_*_splash.png.
+
+### Career saves carry captain + career + patrol log (2026-12-18, Balázs: "ugrálni 2 kapitány 2 karrierje között")
+- vars.asm: car_cap / car_id / car_log moved right after car_ships (before GS_START): inside the game save, in the head of the file (slot page reads it), kept by new_game_state. hof stays outside. Save magic **TDPE**.
+- game.asm load_game: after a successful load in GM_CAREER it writes THEDEEP.CAR (mis_no..car_ships) and THEDEEP.LOG (car_cap..car_log) with file_write, so CONTINUE CAREER / LOG follow the loaded captain. Room: save_game now uses file_write (~30 bytes saved). Page 0/1 code ends 0x40E7.
+- slots.asm: sl_info 16 bytes per slot (mode, mission, day, hour, min, name 10, 0); career slots show "KARRIER: <name>" (y_car in SLS); the page starts on the last slot used (SAVE_SLOT digit, restored after the header reads; the manual always said so but sl_sel was reset to 0).
+- Manual fig 3 = v51_*_slots.png (test tslot_*: two careers BALAZS / SXA).

@@ -716,6 +716,7 @@ STRINGS = [
  ('y_over', 'A MENTÉS FELÜLÍRJA, AMI OTT VOLT.', 'SAVING OVERWRITES WHAT WAS THERE.'),
  ('y_empty', '- ÜRES -', '- EMPTY -'),
  ('y_mis', 'KÜLDETÉS:', 'MISSION:'),
+ ('y_car', 'KARRIER: ', 'CAREER: '),
  ('y_day', 'NAP:', 'DAY:'),
  ('y_foot', '▲ ▼ VÁLASZT  ENTER: RENDBEN  ESC: MÉGSE', '▲ ▼ CHOOSE   ENTER: OK   ESC: CANCEL'),
  ('y_sp2', '  ', '  '),
@@ -759,7 +760,7 @@ _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
 YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
-_SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
+_SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
 # training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,

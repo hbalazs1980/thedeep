@@ -556,42 +556,14 @@ exos_leave:
         ei
         ret
 
-save_game:
-        call exos_enter
-        ld a,CHAN
+save_game:                      ; (file_write: create, or overwrite in place)
+        ld hl,save_magic
         ld de,save_name
-        EXOS 2                  ; create channel
-        ld (exos_st),a
-        or a
-        jr z,.ok
-        ; file exists (or create refused): open it and overwrite in place
-        ld a,CHAN
-        EXOS 3
-        ld a,CHAN
-        ld de,save_name
-        EXOS 1
-        or a
-        jr nz,.err
-.ok:
-        ld a,CHAN
-        ld de,save_magic
         ld bc,SAVE_END-save_magic
-        EXOS 8                  ; write block
-        ld (exos_st+1),a
-        push af
-        ld a,CHAN
-        EXOS 3                  ; close
-        pop af
-        or a
-        jr nz,.err2
-        call exos_leave
+        call file_write
         ld de,m_saved
         ld a,3
-        jp post_msg
-.err:
-.err2:  ld a,CHAN
-        EXOS 3
-        call exos_leave
+        jp z,post_msg
         ld de,m_saveerr
         ld a,2
         jp post_msg
@@ -640,7 +612,20 @@ load_game:
         call clock_tod
         call panel_init
         call status_bar
-        ld de,m_loaded
+        ; a career save carries its captain, career and patrol log (Balázs:
+        ; jump between two captains): they become the current career files
+        ld a,(game_mode)
+        cp GM_CAREER
+        jr nz,.nc
+        ld hl,mis_no
+        ld de,car_name
+        ld bc,CAR_LEN
+        call file_write
+        ld hl,car_cap
+        ld de,log_name
+        ld bc,LOG_LEN
+        call file_write
+.nc:    ld de,m_loaded
         ld a,3
         jp post_msg
 .err:   ld a,CHAN

@@ -136,16 +136,17 @@ Save first (<kbd>F1</kbd>) if you want to go on later!</div>
 <p>In the game <kbd>ESC</kbd> or <kbd>STOP</kbd> pauses. While paused, <kbd>M</kbd> leaves the mission for the main menu, any other key resumes.</p>
 <h3>Saving and loading: five save slots</h3>
 <p>During the game <kbd>F1</kbd> <b>saves</b> and <kbd>F2</kbd> <b>loads</b>. Both first open a page with the <b>five save slots</b>.
-Each slot shows what it holds: the game mode (training, free patrol, random mission, career), in the career the mission number, and the day and time in game time. An empty slot reads "– EMPTY –".
+Each slot shows what it holds: the game mode (training, free patrol, random mission, career), in the career the captain's name ("CAREER: BALAZS") and the mission number, and the day and time in game time. An empty slot reads "– EMPTY –".
 <kbd>↑</kbd> <kbd>↓</kbd> select, <kbd>ENTER</kbd> (or <kbd>SPACE</kbd>) confirms, <kbd>ESC</kbd> cancels and goes back to the game.
 Saving overwrites the old game in the chosen slot. An empty slot cannot be loaded.</p>
 <p>The <b>LOAD SAVED GAME</b> item of the main menu opens the same page. The page starts on the slot used last, so <kbd>F1</kbd> + <kbd>ENTER</kbd> always saves to the same place.
 The saves go to the files <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b>, where you loaded the game from (on the SD card: the same directory).
 The career progress (THEDEEP.CAR) is saved on its own after every mission.
+<b>Career saves: captain, career and patrol log together.</b> A save made during a career also holds the whole career: the captain's name, the career progress (mission, rank, decorations, total GRT and ships) and the patrol log. When you load such a save, the game makes that career the current one: it writes it over THEDEEP.CAR and THEDEEP.LOG, so CONTINUE CAREER and the LOG in the main menu show this captain too. So you can <b>switch between the careers of two (or five) captains</b>: give each one its own save slot and load the one you want to play. The hall of fame (THEDEEP.HOF) is shared; loading does not change it.
 While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.
-Saves of earlier versions cannot be loaded by this version (a save now also holds the salvo, decoy and repair state).
+Saves of earlier versions cannot be loaded by this version (a save now also holds the captain, the patrol log and the radio line of the H page).
 There are now 35 missions in a new order, so a career begun with an older version is best restarted (a new career also restarts the patrol log).</p>
-<figure><img src="img/v19_en_slots.png" style="width:60%"><figcaption>Figure 3 – The save slots when loading: slot 3 holds a training game at day 1, 9:01; the other slots are empty.</figcaption></figure>
+<figure><img src="img/v51_en_slots.png" style="width:60%"><figcaption>Figure 3 – The save slots when loading: the careers of two captains, BALAZS in slot 1 and SXA in slot 2; the other slots are empty.</figcaption></figure>
 
 <h2 class="brk">4. Game modes and the career</h2>
 <table><tr><th style="width:32%%">Game mode</th><th>What it is</th></tr>
