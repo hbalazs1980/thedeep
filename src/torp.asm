@@ -292,13 +292,14 @@ fire_torpedo:
         ; direction
         ld a,(view_mode)
         or a
-        ld a,(view_brg+1)
+        ld hl,(view_brg)
         jr z,.dir
-        ld a,(sub_head+1)
-.dir:   ld (ix+8),a
-        ld hl,4570              ; 5000 yards
-        ld (ix+9),l
-        ld (ix+10),h
+        ld hl,(sub_head)
+.dir:   ld de,128               ; rounded to the byte (the high byte alone
+        add hl,de               ; ran up to 1.4 degrees left of the aim:
+        ld (ix+8),h             ; Balázs saw them go left, 2026-12-18)
+        ld (ix+9),low 4570      ; 5000 yards
+        ld (ix+10),high 4570
         ; flags: bit0 dud (10%), bit1 erratic (3%, + 3% per sea state if shallow), bit2 deep
         ld c,0
         call rnd

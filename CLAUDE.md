@@ -519,3 +519,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - slots.asm: sl_info 16 bytes per slot (mode, mission, day, hour, min, name 10, 0); career slots show "KARRIER: <name>" (y_car in SLS); the page starts on the last slot used (SAVE_SLOT digit, restored after the header reads; the manual always said so but sl_sel was reset to 0).
 - Manual fig 3 = v51_*_slots.png (test tslot_*: two careers BALAZS / SXA).
 - Same day, his report "karriert nem mentett el" (no THEDEEP.CAR after a new career + F1): log.asm lo_new now zeroes the career fields and calls career_save at once; game.asm `car_files` (page 0/1) writes CAR + LOG after every career F1 save and after a career F2 load. Page 0/1 code ends 0x40EC.
+
+### Torpedo heading rounded (2026-12-18, Balázs: "a célzósegéd szerint lőttem, mégis balra mennek")
+- torp.asm fire_torpedo took only the HIGH byte of view_brg: the torpedo ran 0..1.4 degrees LEFT of the aim (measured: aim 77.2 deg, torpedo 75.9 deg; test ttorp). Now (view_brg + 128) >> 8 (measured 77.3 deg). code2 exactly FULL (0xC000; 5000 yd range stored with ld (ix+n),n to pay for it).
+- His "NEM ROBBANT" was a dud (10%, only reported on a hit).
