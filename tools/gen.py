@@ -817,6 +817,7 @@ w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
   ['sl_txt:'] + dbrow(_sh) + ['sl_en:'] + dbrow(_se))
 # small texts inside a DAT overlay, both languages (label_hu / label_en; the code picks by lang)
 OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
+       'brf': [('o_bsp', 'SPACE: INDULÁS     ESC: FŐMENÜ', 'SPACE: START     ESC: MAIN MENU')],
        'dmg': [('o_rad', 'RÁDIÓ: ', 'RADIO: '), ('o_rcv', ' KONVOJ, IRÁNY ', ' CONVOY, BEARING ')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 for _ov, _l in OVS.items():

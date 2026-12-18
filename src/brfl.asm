@@ -451,7 +451,15 @@ br_entry:
 .ngt:   ld de,s_night
         call pstr
 .nnt:   call al_entry
-.wait:  or 1                    ; NZ: the stub adds the lesson goal and waits
+.wait:  ld de,o_bsp_hu            ; SPACE starts, ESC goes back to the main menu
+        ld a,(lang)
+        or a
+        jr z,.wh
+        ld de,o_bsp_en
+.wh:    ld b,23
+        ld a,2
+        call scr_ctext
+        or 1                    ; NZ: the stub adds the lesson goal and waits
         ret
 .num:   ld l,a
         ld h,0

@@ -134,6 +134,7 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <div class="note warn"><b>Quitting:</b> in the game <kbd>ESC</kbd> or <kbd>STOP</kbd> = pause → while paused <kbd>M</kbd> = main menu → <b>EXIT GAME</b> = back to IS-BASIC.
 Save first (<kbd>F1</kbd>) if you want to go on later!</div>
 <p>In the game <kbd>ESC</kbd> or <kbd>STOP</kbd> pauses. While paused, <kbd>M</kbd> leaves the mission for the main menu, any other key resumes.</p>
+<p><b>Career and quitting.</b> You do not have to save the career yourself: the game saves it after every successful mission (THEDEEP.CAR). If you quit to the main menu during a mission, <b>CONTINUE CAREER</b> starts that mission again from its briefing. To keep the state in the middle of the mission too, save with <kbd>F1</kbd> before you quit and load it later.</p>
 <h3>Saving and loading: five save slots</h3>
 <p>During the game <kbd>F1</kbd> <b>saves</b> and <kbd>F2</kbd> <b>loads</b>. Both first open a page with the <b>five save slots</b>.
 Each slot shows what it holds: the game mode (training, free patrol, random mission, career), in the career the captain's name ("CAREER: BALAZS") and the mission number, and the day and time in game time. An empty slot reads "– EMPTY –".
@@ -204,9 +205,9 @@ In the same way, the <b>first</b> time you go to a new view in a lesson, the gam
 <figcaption>Figure 7 – Guided tours. Left: item 4 of the panel tour, the engine telegraph in a red frame with the notes above. Right: item 1 of the full chart tour, explaining the chart marks (the empty white square is the patrol point).</figcaption></figure>
 <h3>Briefing</h3>
 <p>Every mission starts with a briefing. The flotilla officer reads out the orders in front of the chart while a stirring march plays.
-<kbd>SPACE</kbd> (fire) first shows the whole text at once, then moves on. The second page shows the objective, the time limit, the number of escorting destroyers and the start time.</p>
-<figure class="half"><img src="img/v5_en_officer.png"> <img src="img/v5_en_orders.png">
-<figcaption>Figure 8 – Briefing: the officer reads out the orders, then the second page gives the details.</figcaption></figure>
+<kbd>SPACE</kbd> (fire) first shows the whole text at once, then moves on. The second page shows the objective, the time limit, the number of escorting destroyers and the start time. At the bottom: "SPACE: START   ESC: MAIN MENU". <kbd>SPACE</kbd> starts the mission, <kbd>ESC</kbd> takes you back to the main menu. In a career this is safe: the career is already saved, and <b>CONTINUE CAREER</b> brings you back to the same briefing later.</p>
+<figure class="half"><img src="img/v5_en_officer.png"> <img src="img/v52_en_orders.png">
+<figcaption>Figure 8 – Briefing: the officer reads out the orders, then the second page gives the details; at the bottom "SPACE: START   ESC: MAIN MENU".</figcaption></figure>
 
 <h3>Objective types</h3>
 <p><b>What is GRT?</b> Gross register tonnage measures a ship's <b>internal volume</b>, not her weight: 1 GRT = 100 cubic feet, about 2.83 m³. Merchant ships were rated this way, and in the Second World War submarine successes were counted in GRT sunk. The game measures your score in it too: on the status line (GRT:), on the end-of-mission report, in the patrol log and in the hall of fame. A freighter is 4000–7000 GRT, a tanker 7800–9300 GRT; warships have no GRT (they are rated by displacement in tons), so the game counts their displacement instead: about 700 for a torpedo boat, about 1700 for a destroyer.</p>
@@ -237,7 +238,7 @@ Lying stopped on the surface is dangerous: aircraft by day, patrol boats by nigh
 <figcaption>Figure 9 – Left: the chart of mission 15, the white mark of the dinghy in the middle. Right: mission HUSKY off the Sicilian coast at night; the boat is stopped and the canoes are away.</figcaption></figure>
 <h3>End of a mission</h3>
 <p><b>Success:</b> victory music plays, the debriefing appears (ships sunk, tonnage, time at sea, aircraft shot down; Figure 13/a), then your <b>uniform jacket</b>
-with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows.</p>
+with the new rank and decorations. The career is saved automatically, and the briefing of the next mission follows. If you do not want to go on now, <kbd>ESC</kbd> on the second briefing page takes you back to the main menu; later <b>CONTINUE CAREER</b> carries on from there.</p>
 <p><b>Failure:</b> if your boat is sunk, a sad funeral march plays and a picture of the sunken submarine appears. Running out of time is also a failure.
 This is not the end of the game: <kbd>SPACE</kbd> restarts the same mission, <kbd>ESC</kbd> returns to the main menu.</p>
 <figure class="half"><img src="img/uni/en_35.png"> <img src="img/v5_en_lost.png">
@@ -519,7 +520,7 @@ Breakthrough missions have no targets: every enemy is plain red there, keep away
 <tr><td><kbd>6</kbd></td><td><b>Emergency repairs</b> on/off: the repair party mends the worst section up to 60% (chapter 9)</td></tr>
 <tr><td><kbd>7</kbd></td><td>Radio: <b>answer</b> the last message received ("RADIO: ROGER!"); to a friend's convoy report: "ROGER, COMING, SHADOW THEM!" (chapter 14)</td></tr>
 <tr><td><kbd>F3</kbd></td><td>Music on/off anywhere: during a mission (on info and tour pages too) GAME MUSIC, in the menus and at the briefing MUSIC</td></tr>
-<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause. While paused, <kbd>M</kbd>: back to the main menu, any other key: resume.</td></tr>
+<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Pause. While paused, <kbd>M</kbd>: back to the main menu, any other key: resume. On the second briefing page: back to the main menu.</td></tr>
 <tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Save / load: first choose one of the five save slots (chapter 3)</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Task and hint</b>: the mission objective, your progress, the time left, the next step and advice for the current situation. Then <kbd>SPACE</kbd>: keys, <kbd>ESC</kbd> or <kbd>H</kbd> again: back.</td></tr>
 <tr><td><kbd>D</kbd></td><td><b>Damage report</b>: a side view of the boat with the damaged sections, and the condition of each section in per cent (see chapter 9). <kbd>SPACE</kbd>, <kbd>ESC</kbd> or <kbd>D</kbd> again: back to the game.</td></tr>
@@ -927,7 +928,7 @@ Destroyers and torpedo boats can also ram you if you are <b>shallower than 12 m<
 <p>In nine career missions (12, 13, 21, 23, 27, 28, 30, 34, 35) friendly units are at sea too. The second briefing page shows them:
 “WITH US: 3 SUBMARINES + FORCE K”. In a fleet objective the tonnage sunk <b>together</b> counts. Ships sunk by your comrades do not count as your own sinkings,
 but they bring the objective closer.</p>
-<figure class="half"><img src="img/v6_en_orders.png"> <img src="img/v6_en_radio.png">
+<figure class="half"><img src="img/v52_en_orders30.png"> <img src="img/v6_en_radio.png">
 <figcaption>Figure 55 – Briefing for a fleet mission, and a status report on the radio.</figcaption></figure>
 <h3>The radio</h3>
 <p>Radio messages can only be sent and received <b>shallower than 14 m</b> (at periscope depth or on the surface). A message that arrives while you are deep waits and appears when you come up.</p>

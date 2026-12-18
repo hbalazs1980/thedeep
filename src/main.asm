@@ -726,6 +726,7 @@ dcc_end:
         ORG tx_block
 brfc:
         INCLUDE "brfl.asm"
+        INCLUDE "gen/ovs_brf.inc"
 brfc_end:
         SAVEBIN "../build/dat/brfc.bin",brfc,brfc_end-brfc
         ASSERT brfc_end-brfc <= TX_LEN

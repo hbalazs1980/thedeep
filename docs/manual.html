@@ -137,6 +137,7 @@ Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd
 <div class="note warn"><b>Kilépés:</b> játék közben <kbd>ESC</kbd> vagy <kbd>STOP</kbd> = szünet → szünetben <kbd>M</kbd> = főmenü → <b>KILÉPÉS A JÁTÉKBÓL</b> = vissza az IS-BASIC-be.
 Előtte ments (<kbd>F1</kbd>), ha később folytatni akarod!</div>
 <p>Játék közben az <kbd>ESC</kbd> vagy a <kbd>STOP</kbd> megállítja a játékot. Szünetben az <kbd>M</kbd> kilép a küldetésből a főmenübe, bármely más billentyű folytatja a játékot.</p>
+<p><b>Karrier és kilépés.</b> A karriert nem kell külön elmenteni: a játék minden sikeres küldetés után magától menti (THEDEEP.CAR). Ha egy küldetés közben lépsz ki a főmenübe, a <b>KARRIER FOLYTATÁSA</b> annak a küldetésnek az eligazításával indul újra, az elejéről. Ha a küldetés közbeni állást is meg akarod tartani, kilépés előtt ments <kbd>F1</kbd>-gyel, és töltsd vissza.</p>
 <h3>Mentés és betöltés: öt mentési hely</h3>
 <p>Játék közben az <kbd>F1</kbd> <b>ment</b>, az <kbd>F2</kbd> <b>tölt be</b>. Mindkettő előbb egy választó oldalt nyit az <b>öt mentési hellyel</b>.
 Minden helynél látszik, mi van benne: a játékmód (kiképzés, szabad őrjárat, véletlen küldetés, karrier), karrierben a kapitány neve („KARRIER: BALAZS”) és a küldetés sorszáma, valamint a nap és az óra a játék idejében. Az üres hely felirata „– ÜRES –”.
@@ -207,9 +208,9 @@ A <kbd>SPACE</kbd> (vagy <kbd>ENTER</kbd>) a következő elemre lép, az <kbd>ES
 <figcaption>7. ábra – Bemutatók. Balra: a műszerfal bemutatójának 4. eleme, a géptávíró piros keretben, fölötte a magyarázat. Jobbra: a teljes térkép bemutatójának 1. eleme, a térképjelek magyarázatával (a fehér üres négyzet az őrjárati pont).</figcaption></figure>
 <h3>Eligazítás</h3>
 <p>Minden küldetés eligazítással kezdődik. A flottilla tisztje a térkép előtt felolvassa a parancsot, közben lelkesítő induló szól.
-A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodszor továbblép. A második lapon a feladat, az időkeret, a kísérő rombolók száma és az indulás ideje látszik.</p>
-<figure class="half"><img src="img/v5_hu_officer.png"> <img src="img/v5_hu_orders.png">
-<figcaption>8. ábra – Eligazítás: a tiszt felolvassa a parancsot, majd a második lapon a feladat részletei.</figcaption></figure>
+A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodszor továbblép. A második lapon a feladat, az időkeret, a kísérő rombolók száma és az indulás ideje látszik. Alul: „SPACE: INDULÁS   ESC: FŐMENÜ”. A <kbd>SPACE</kbd> indítja a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe. Karrierben ez biztonságos: a karrier állása már el van mentve, és a <b>KARRIER FOLYTATÁSA</b> később ugyanehhez az eligazításhoz hoz vissza.</p>
+<figure class="half"><img src="img/v5_hu_officer.png"> <img src="img/v52_hu_orders.png">
+<figcaption>8. ábra – Eligazítás: a tiszt felolvassa a parancsot, majd a második lapon a feladat részletei; legalul „SPACE: INDULÁS   ESC: FŐMENÜ”.</figcaption></figure>
 
 <h3>Feladattípusok</h3>
 <p><b>Mi az a BRT?</b> A bruttó regisztertonna (angolul GRT, gross register tonnage) a hajó <b>belső térfogata</b>, nem a súlya: 1 BRT = 100 köbláb, kb. 2,83 m³. A kereskedelmi hajók méretét így adták meg, és a második világháborúban a tengeralattjárók eredményét is az elsüllyesztett BRT-ben számolták. A játék is ebben méri az eredményedet: az állapotsoron (BRT:), a küldetés végi értékelésen, a hadinaplóban és a dicsőséglistán. Egy teherhajó 4000–7000, egy tartályhajó 7800–9300 BRT; a hadihajóknak nincs BRT-je (őket a vízkiszorításukkal, tonnában mérik), ezért a játék a vízkiszorításukat számítja be: torpedónaszád kb. 700, romboló kb. 1700.</p>
@@ -240,7 +241,7 @@ Megállni a felszínen veszélyes: nappal repülők, éjjel a őrhajók figyelne
 <figcaption>9. ábra – Balra: a 15. küldetés térképe, középen a gumicsónak fehér jele. Jobbra: a HUSKY küldetés a szicíliai part előtt, éjjel; a hajó áll, a kajakok úton vannak.</figcaption></figure>
 <h3>A küldetés vége</h3>
 <p><b>Siker:</b> diadalzene szól, megjelenik az értékelés (elsüllyesztett hajók, tonnatartalom, a tengeren töltött idő, lelőtt repülőgépek; 13/a. ábra), majd a <b>zubbonyod</b>
-az új rangjelzéssel és a kitüntetésekkel. Ezután a karrier magától mentődik, és jön a következő küldetés eligazítása.</p>
+az új rangjelzéssel és a kitüntetésekkel. Ezután a karrier magától mentődik, és jön a következő küldetés eligazítása. Ha most nem akarsz továbbmenni, az eligazítás második lapján az <kbd>ESC</kbd> visszavisz a főmenübe; később a <b>KARRIER FOLYTATÁSA</b> innen folytatja.</p>
 <p><b>Kudarc:</b> ha elsüllyesztenek, szomorú gyászinduló szól, és az elsüllyedt tengeralattjáró képe jelenik meg. Ha lejárt az idő, szintén kudarc.
 A játéknak ettől nincs vége: a <kbd>SPACE</kbd> újrakezdi ugyanazt a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe.</p>
 <figure class="half"><img src="img/uni/hu_35.png"> <img src="img/v5_hu_lost.png">
@@ -522,7 +523,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>6</kbd></td><td><b>Vészjavítás</b> be/ki: a javítócsapat a legrosszabb szakaszt 60%-ig javítja (9. fejezet)</td></tr>
 <tr><td><kbd>7</kbd></td><td>Rádió: <b>válasz</b> a legutóbb vett üzenetre („RÁDIÓ: VETTEM!”); a társ konvojjelentésére: „VETTEM, JÖVÜNK, KÖVESSÉTEK!” (14. fejezet)</td></tr>
 <tr><td><kbd>F3</kbd></td><td>Zene be/ki bárhol: küldetés közben (az info- és bemutatólapokon is) a JÁTÉKZENE, a menükben és az eligazításon a ZENE</td></tr>
-<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Szünet. Szünetben <kbd>M</kbd>: vissza a főmenübe, más billentyű: folytatás.</td></tr>
+<tr><td><kbd>STOP</kbd> / <kbd>ESC</kbd></td><td>Szünet. Szünetben <kbd>M</kbd>: vissza a főmenübe, más billentyű: folytatás. Az eligazítás második lapján: vissza a főmenübe.</td></tr>
 <tr><td><kbd>F1</kbd> / <kbd>F2</kbd></td><td>Mentés / betöltés: előbb kiválasztod az öt mentési hely egyikét (3. fejezet)</td></tr>
 <tr><td><kbd>H</kbd></td><td><b>Feladat és tipp</b>: mi a küldetés célja, hol tartasz, mennyi időd van, mi a következő lépés, és egy tanács a mostani helyzetre. Utána <kbd>SPACE</kbd>: billentyűk, <kbd>ESC</kbd> vagy újra <kbd>H</kbd>: vissza.</td></tr>
 <tr><td><kbd>D</kbd></td><td><b>Sérülésjelentés</b>: a hajó oldalnézete a sérült szakaszokkal, és szakaszonként az állapot százalékban (lásd a 9. fejezetet). <kbd>SPACE</kbd>, <kbd>ESC</kbd> vagy újra <kbd>D</kbd>: vissza a játékba.</td></tr>
@@ -934,7 +935,7 @@ A romboló és a torpedónaszád el is tud gázolni, ha <b>12 m-nél sekélyebbe
 <p>A karrier kilenc küldetésében (12., 13., 21., 23., 27., 28., 30., 34., 35.) szövetséges egységek is a tengeren vannak. Az eligazítás második lapja megmutatja, kik:
 „VELÜNK: 3 TENGERALATTJÁRÓ + FORCE K”. A flotta típusú feladatnál a <b>közösen</b> elsüllyesztett tonna számít. A társak által elsüllyesztett hajók
 nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb viszik.</p>
-<figure class="half"><img src="img/v6_hu_orders.png"> <img src="img/v6_hu_radio.png">
+<figure class="half"><img src="img/v52_hu_orders30.png"> <img src="img/v6_hu_radio.png">
 <figcaption>55. ábra – Flottás küldetés eligazítása, és egy helyzetjelentés a rádión.</figcaption></figure>
 <h3>A rádió</h3>
 <p>Rádióüzenetet csak <b>14 m-nél sekélyebben</b> (periszkópmélységben vagy a felszínen) lehet küldeni és venni. A mélyben érkezett üzenet megvár, és akkor jelenik meg, amikor feljössz.</p>

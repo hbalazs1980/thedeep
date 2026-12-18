@@ -85,6 +85,7 @@ mission_again:
         or a
         call z,random_mission
 .brief: call briefing
+        jp nz,mission_end.menu  ; ESC on the orders page (career: already saved)
         ; start
         xor a
         ld (title_mode),a
@@ -148,11 +149,7 @@ briefing:
         ld a,(game_mode)
         or a                    ; GM_TUT: the goal of the lesson (code3 texts)
         call z,les_goal
-        ld de,s_space
-        ld b,23
-        ld a,2
-        call scr_ctext
-        jp scr_wait
+        jp scr_wait             ; NZ = ESC: back to the main menu (mission_start)
 .ov:    push hl
         ld hl,br_entry
         jp bf_ov
