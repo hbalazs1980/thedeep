@@ -84,6 +84,52 @@ ca_aw:
 promo_at:   db 2, 7, 16, 26, NMIS   ; old 2,7,14,22,30 shifted by the 5 new missions
 medal_at:   db 3, 9, 5, 13, 20, 29, NMIS     ; bits 0..6
 ; ---------------------------------------------------------------------
+; main menu MY UNIFORM (Balázs 2026-12-19): the service record of the
+; saved career, with the finale tune; without a career a short notice
+ca_view:
+        ld hl,mis_no            ; like career_load, but a finished career
+        ld de,car_name          ; keeps its 35 missions
+        ld bc,CAR_LEN
+        call file_read
+        jr nz,.none
+        xor a
+        ld (new_rank),a
+        ld (new_medals),a
+        call music_finale
+        call ca_uniform
+        jp music_title
+.none:  xor a
+        call scr_open
+        MAPSEG SEG_PN
+        ld de,o_utit_hu
+        ld hl,o_unone_hu
+        ld bc,o_unone2_hu
+        ld a,(lang)
+        or a
+        jr z,.h
+        ld de,o_utit_en
+        ld hl,o_unone_en
+        ld bc,o_unone2_en
+.h:     push bc
+        push hl
+        ld b,1
+        ld a,2
+        call scr_ctext
+        pop de
+        ld b,10
+        ld a,1
+        call scr_ctext
+        pop de
+        ld b,12
+        ld a,3
+        call scr_ctext
+        ld de,s_space
+        ld b,23
+        ld a,2
+        call scr_ctext
+        jp scr_wait
+
+; ---------------------------------------------------------------------
 ; service record: uniform with rank rings and medals
 ca_uniform:
         xor a

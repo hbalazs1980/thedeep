@@ -284,6 +284,8 @@ main_menu:
         jr z,.keys
         dec a
         jr z,.sky
+        dec a
+        jr z,.uni
         di
         xor a
         ld (isr_on),a
@@ -320,8 +322,10 @@ main_menu:
 .lang:  call lang_toggle
         ld a,5
         jr .again
+.uni:   call uni_view       ; MY UNIFORM: the service record page (carc)
+        jr .lg2
 .log:   call log_view
-        call scr_close
+.lg2:   call scr_close
         jp xj_title_screen
 .load:  ld a,1
         call slot_pick
@@ -348,38 +352,14 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 9 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, s_mkeys, y_mset, s_mexit
+mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, s_mkeys, y_mset, y_muni, s_mexit
 
-; SETTINGS: aiming aid, chart contacts, sky graphics (on/off), back
+; SETTINGS: DAT overlay setc (src/setm.asm) over mis_tab
 set_menu:
-        xor a
-.again: ld hl,st_def
-        ld de,y_mset
-        call menu_run
-        cp 6
-        jr nc,.back             ; BACK or ESC
-        push af
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,st_vars
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        ld a,(de)
-        xor 1
-        ld (de),a
-        pop af
-        push af
-        or a
-        call z,music_title      ; ZENE (music_on): restart / stop the menu tune
-        pop af
-        jr .again
-.back:  ld a,7
-        jp main_menu.again
-st_def:     db 7 : dw MS_MUS, MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, s_mback
-st_vars:    dw music_on, aid_aim, aid_map, sky_on, son_on, mus_game
+        ld a,D_SETC
+        ld hl,mis_tab
+        call dat_p2
+        jp mis_tab
 
 mode_menu:
         xor a

@@ -673,6 +673,7 @@ STRINGS = [
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
+ ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'),          # main menu: the service record page (Balázs 2026-12-19)
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
  ('y_les1', 'TÁJÉKOZÓDÁS: NÉZETEK, TÉRKÉP, RADAR', 'NAVIGATION: VIEWS, CHART, RADAR'),
  ('y_les2', 'MERÜLÉS ÉS MÉLYSÉGMÉRŐ', 'DIVING, ECHO SOUNDER'),
@@ -819,6 +820,8 @@ w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
 OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
        'brf': [('o_bsp', 'SPACE: INDULÁS     ESC: FŐMENÜ', 'SPACE: START     ESC: MAIN MENU')],
        'dmg': [('o_rad', 'RÁDIÓ: ', 'RADIO: '), ('o_rcv', ' KONVOJ, IRÁNY ', ' CONVOY, BEARING ')],
+       'car': [('o_utit', 'ZUBBONYOM', 'MY UNIFORM'), ('o_unone', 'CSAK KARRIER ESETÉN ÉRHETŐ EL.', 'AVAILABLE IN A CAREER ONLY.'),
+               ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 for _ov, _l in OVS.items():
     _o = []

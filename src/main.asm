@@ -695,6 +695,7 @@ logc_end:
         ORG tx_block
 carc:
         INCLUDE "career.asm"
+        INCLUDE "gen/ovs_car.inc"
 carc_end:
         SAVEBIN "../build/dat/carc.bin",carc,carc_end-carc
         ASSERT carc_end-carc <= TX_LEN
@@ -779,6 +780,18 @@ fpm:
 fpm_end:
         SAVEBIN "../build/dat/fpm.bin",fpm,fpm_end-fpm
         ASSERT fpm_end-fpm <= TX_LEN
+
+; ---------------------------------------------------------------------
+;  SETTINGS menu: overlay over mis_tab (free in the main menu), DAT entry
+;  setc, loaded by the set_menu stub in menu.asm (2026-12-19: code3 room
+;  for the MY UNIFORM menu item)
+; ---------------------------------------------------------------------
+        ORG mis_tab
+setc:
+        INCLUDE "setm.asm"
+setc_end:
+        SAVEBIN "../build/dat/setc.bin",setc,setc_end-setc
+        ASSERT setc_end <= txt_buf
 
 ; ---------------------------------------------------------------------
 ;  enemy aircraft: in-game overlay over mis_tab .. spr_buf (only used

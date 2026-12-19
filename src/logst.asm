@@ -26,9 +26,12 @@ lg_ov:  push af
 ; career award + service record overlay (src/career.asm, DAT carc)
 career_award:   push hl         ; award + service record page
                 ld hl,ca_award
-        push af
+ca_ent: push af
         ld a,D_CARC
 ca_go:  jr ov_go
+uni_view:       push hl         ; main menu MY UNIFORM (Balázs 2026-12-19)
+                ld hl,ca_view
+                jr ca_ent
 ; D damage report (src/dmg.asm, DAT dmgc)
 dmg_show:       push hl
                 ld hl,dm_show
