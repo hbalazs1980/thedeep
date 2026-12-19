@@ -150,7 +150,7 @@ scr_close:
         ld (uw_level),a
         xor a
         ld (map_frame),a
-        jp status_bar
+        jp scr_cl2              ; convrep.asm: forget the shown message
 
 ; text helpers for pages: B = row (0..24), C = column, DE = string, A = colour
 scr_text:

@@ -138,6 +138,9 @@ Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd
 <table><tr><th style="width:32%%"></th><th>Könnyű</th><th>Normál</th><th>Nehéz</th></tr>
 <tr><td>Az ellenség ügyessége (rombolók észlelése, repülők gyakorisága)</td><td>a küldetésé −1</td><td>a küldetésé</td><td>a küldetésé +1</td></tr>
 <tr><td>A kapott sérülés</td><td>fele</td><td>normál</td><td>másfélszeres</td></tr>
+<tr><td>Az olajfoltos csali sikere (rombolók bedőlnek)</td><td>75%</td><td>50%</td><td>33%</td></tr>
+<tr><td>A célzási segéd ▼ jelének tévedése</td><td>pontos</td><td>kb. ±1°</td><td>kb. ±2°</td></tr>
+<tr><td>Rendellenesen futó torpedó (10. fejezet)</td><td>kb. 1,6%</td><td>kb. 3%</td><td>kb. 4,7%</td></tr>
 </table>
 <h3>Szünet, kilépés a menübe és a játékból</h3>
 <div class="note warn"><b>Kilépés:</b> játék közben <kbd>ESC</kbd> vagy <kbd>STOP</kbd> = szünet → szünetben <kbd>M</kbd> = főmenü → <b>KILÉPÉS A JÁTÉKBÓL</b> = vissza az IS-BASIC-be.
@@ -680,7 +683,7 @@ A műszerfal SÉRÜL. csöve az összesített sérülést mutatja: ha eléri a 1
 a számuk a lenti listára utal. A listában minden szakasz neve, állapota és az, hogy most mi nem működik miatta. Legalul a javítás: a tengeren a „6: VÉSZJAVÍTÁS 60%-IG, TÖBB A DOKKBAN” sor (munka közben „JAVÍTÓCSAPAT MUNKÁBAN (60%-IG)”),
 a kikötőben pedig a hátralévő idő.</p>
 <table><tr><th style="width:34%">Szakasz</th><th>50% alatt</th></tr>
-<tr><td>1. Orr – torpedótér, csövek</td><td>a torpedócsövek fele olyan gyorsan töltődnek újra</td></tr>
+<tr><td>1. Orr – torpedótér, csövek</td><td>a torpedócsövek fele olyan gyorsan töltődnek újra; a sérüléssel arányosan több torpedó fut rendellenesen (teljesen tönkrement orrnál kb. +10%)</td></tr>
 <tr><td>2. Torony – periszkóp, rádió</td><td>a rádió kiesik; 25% alatt a periszkóp is (nem lehet felemelni)</td></tr>
 <tr><td>3. Akkumulátortér</td><td>az akku kétszer olyan gyorsan merül</td></tr>
 <tr><td>4. Géptér – dízel, villanymotor</td><td>csak fél sebesség</td></tr>
@@ -704,8 +707,8 @@ periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó 
 <ul>
 <li>A torpedó 45 csomóval fut, kb. 4,5 km-es hatótávval. A kabin kis térképén piros pontként, a teljes (<kbd>TAB</kbd>) térképen fehér négyzetként követheted (ez utóbbi a TÉRKÉPJELÖLÉSEK-kel kapcsolható ki).</li>
 <li>Kb. 10%-uk nem robban („A TORPEDÓ NEM ROBBANT!”).</li>
-<li>Kb. 3%-uk <b>rendellenesen fut</b>: a mélységtartó vagy a giroszkóp hibája miatt összevissza kanyarog, és szinte biztosan célt téveszt. A hidrofonos jelenti
-(„HIDROFON: A TORPEDÓ RENDELLENESEN FUT!”). Sekély beállításnál viharos tengeren gyakoribb: tengerállapotonként további kb. 3%.</li>
+<li>Normál nehézségen kb. 3%-uk (könnyűn kb. 1,6%, nehézen kb. 4,7%) <b>rendellenesen fut</b>: a mélységtartó vagy a giroszkóp hibája miatt összevissza kanyarog, és szinte biztosan célt téveszt. A hidrofonos jelenti
+(„HIDROFON: A TORPEDÓ RENDELLENESEN FUT!”). Sekély beállításnál viharos tengeren gyakoribb: tengerállapotonként további kb. 3%. A <b>sérült torpedótér</b> (a <kbd>D</kbd> lapon az ORR szakasz) is rontja: minden 10% sérülés kb. +1%, teljesen tönkrement orrnál kb. +10%. A tengeri javítás (<kbd>6</kbd>, 60%-ig) ezen is javít, a kikötő teljesen rendbe hozza.</li>
 <li>Az üres cső 3 perc játékidő alatt töltődik újra a tartalékból. Töltés közben a lámpája piros.</li>
 <li>Mozgó célpontnál célozz elé: a torpedónak idő kell, amíg odaér.</li>
 </ul>

@@ -300,29 +300,19 @@ fire_torpedo:
         ld (ix+8),h             ; Balázs saw them go left, 2026-12-18)
         ld (ix+9),low 4570      ; 5000 yards
         ld (ix+10),high 4570
-        ; flags: bit0 dud (10%), bit1 erratic (3%, + 3% per sea state if shallow), bit2 deep
+        ; flags: bit0 dud (10%), bit1 erratic (1.6/3/4.7% by difficulty, + 3% per sea state if shallow, + up to 10% with the bow wrecked), bit2 deep
         ld c,0
         call rnd
         cp 26
         jr nc,.nd
         set 0,c
-.nd:    ld a,(tdepth)
-        or a
-        ld b,8
-        jr z,.sh
-        set 2,c
-        jr .er
-.sh:    ld a,(sea_state)
+.nd:    ld a,(difficulty)       ; erratic base 4 + 4 * difficulty (/256)
         add a,a
         add a,a
-        add a,a
-        add a,b
+        add a,4
         ld b,a
-.er:    call rnd
-        cp b
-        jr nc,.ne
-        set 1,c
-.ne:    ld (ix+11),c
+        call tp_flags           ; convrep.asm (page 0/1)
+        ld (ix+11),c
         ld a,60
         ld (fired_t),a
         ld de,m_fire

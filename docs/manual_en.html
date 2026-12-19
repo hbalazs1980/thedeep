@@ -135,6 +135,9 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <table><tr><th style="width:32%%"></th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
 <tr><td>Enemy skill (destroyer detection, how often aircraft appear)</td><td>mission’s −1</td><td>mission’s</td><td>mission’s +1</td></tr>
 <tr><td>Damage taken</td><td>half</td><td>normal</td><td>one and a half</td></tr>
+<tr><td>Oil decoy success (destroyers fooled)</td><td>75%</td><td>50%</td><td>33%</td></tr>
+<tr><td>Error of the aiming aid's ▼ mark</td><td>exact</td><td>about ±1°</td><td>about ±2°</td></tr>
+<tr><td>Erratic torpedoes (chapter 10)</td><td>about 1.6%</td><td>about 3%</td><td>about 4.7%</td></tr>
 </table>
 <h3>Pause, exit to the menu and quitting</h3>
 <div class="note warn"><b>Quitting:</b> in the game <kbd>ESC</kbd> or <kbd>STOP</kbd> = pause → while paused <kbd>M</kbd> = main menu → <b>EXIT GAME</b> = back to IS-BASIC.
@@ -676,7 +679,7 @@ The DAMAGE bar on the panel shows the total: when it reaches 100% the submarine 
 and its number refers to the list below. The list gives each section's name, condition and what is out of action because of it. At the bottom is the repair status: at sea the line “6: REPAIR AT SEA TO 60%, MORE IN DOCK” (while at work “REPAIR PARTY AT WORK (UP TO 60%)”),
 in the harbour the time left.</p>
 <table><tr><th style="width:34%">Section</th><th>Below 50%</th></tr>
-<tr><td>1. Bow – torpedo room, tubes</td><td>the tubes reload at half speed</td></tr>
+<tr><td>1. Bow – torpedo room, tubes</td><td>the tubes reload at half speed; the more damage, the more torpedoes run erratically (about 10% more with the bow wrecked)</td></tr>
 <tr><td>2. Tower – periscope, radio</td><td>the radio is out; below 25% the periscope too (it cannot be raised)</td></tr>
 <tr><td>3. Battery room</td><td>the battery drains twice as fast</td></tr>
 <tr><td>4. Engine room – diesels, motors</td><td>half speed only</td></tr>
@@ -700,8 +703,8 @@ runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torp
 <ul>
 <li>Torpedoes run at 45 knots with a range of about 4.5 km. You can follow them as red dots on the small chart in the cabin and as white squares on the full (<kbd>TAB</kbd>) chart (the latter goes off with CHART CONTACTS).</li>
 <li>About 10% are duds (“THE TORPEDO DID NOT EXPLODE!”).</li>
-<li>About 3% are <b>erratic runners</b>: a fault in the depth gear or the gyro makes them wander about, and they almost always miss. The hydrophone operator reports it
-("HYDROPHONE: THE TORPEDO IS RUNNING WILD!"). Set shallow in a rough sea it happens more often: about 3% more for each sea state.</li>
+<li>On normal difficulty about 3% (easy about 1.6%, hard about 4.7%) are <b>erratic runners</b>: a fault in the depth gear or the gyro makes them wander about, and they almost always miss. The hydrophone operator reports it
+("HYDROPHONE: THE TORPEDO IS RUNNING WILD!"). Set shallow in a rough sea it happens more often: about 3% more for each sea state. A <b>damaged torpedo room</b> (the BOW section on the <kbd>D</kbd> page) makes it worse too: about 1% more for each 10% of damage, about 10% more with the bow wrecked. Repairs at sea (<kbd>6</kbd>, up to 60%) help here too; the harbour puts it fully right.</li>
 <li>An empty tube is reloaded from the reserve in 3 minutes of game time. Its lamp is red while reloading.</li>
 <li>Lead a moving target: the torpedo needs time to get there.</li>
 </ul>

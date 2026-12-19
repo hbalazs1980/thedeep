@@ -68,3 +68,42 @@ map_tp:
         add ix,de
         djnz .l
         jp map_air
+
+; new torpedo's flags in C (torp.asm fire; moved here, code2 is full;
+; torp.asm rolls the dud bit first and passes B = 4 + 4 * difficulty:
+; easy ~1.6%, normal ~3%, hard ~4.7%, Balázs 2026-12-19)
+; bit0 dud (10%), bit1 erratic (B/256, + 3% per sea state if shallow,
+; + up to 10% with the torpedo room wrecked), bit2 deep
+tp_flags:                       ; C = bit0 (dud) on entry
+        ld a,(tdepth)           ; B = base chance (difficulty)
+        or a
+        jr z,.sh
+        set 2,c
+        jr .er
+.sh:    ld a,(sea_state)
+        add a,a
+        add a,a
+        add a,a
+        add a,b
+        ld b,a
+.er:    ld a,100                ; damaged torpedo room (bow section):
+        ld hl,sec_cond          ; + (100 - cond) / 4, up to ~10% more
+        sub (hl)                ; (Balázs, 2026-12-19)
+        jr c,.e0
+        srl a
+        srl a
+        add a,b
+        ld b,a
+.e0:    call rnd
+        cp b
+        jr nc,.ne
+        set 1,c
+.ne:    ret
+
+; end of scr_close (A = 0): a page or the TAB chart wiped the message row,
+; so the next post of the same message must print it again in full; the
+; repeated convoy report showed only " 028°" (Balázs 2026-12-19).
+; pm_col 0 never matches a colour (1..3): post_msg takes its .new path.
+scr_cl2:
+        ld (pm_col),a
+        jp status_bar
