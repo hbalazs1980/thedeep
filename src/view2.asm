@@ -1443,7 +1443,7 @@ map_redraw:
         pop bc
         dec b
         jp nz,.sl
-        call map_air            ; weapons.asm: the plane, once spotted
+        call map_tp             ; convrep.asm: our torpedoes, then the plane (weapons.asm)
         call map_wp
         call map_spot
         call map_mines          ; slow (every dot): after the moving marks

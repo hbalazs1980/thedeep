@@ -48,7 +48,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Játékmód:** kiképzés (külön menü tíz leckével: kezelőszervek, tájékozódás, merülés és mélységmérő, támadás, hazatérés, fegyverek, rejtőzés a repülő elől, társas küldetés, vészjavítás, olasz tengeralattjáró; az üzenetsor mindig kiírja a billentyűt is), szabad őrjárat (beállítható időjárás, napszak, hajók, repülők, olasz tengeralattjárók), véletlen küldetés, karrier (35 küldetés).
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 35. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
 * **Műszerfal:** a ballaszttartályok csöve felirata BALLASZT (korábban TANK).
-* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene; célzási segéd, térképjelölések, égbolt rajza, szonárcsippanás, játékzene.
+* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene; célzási segéd, térképjelölések (a térképen a futó torpedóid is), égbolt rajza, szonárcsippanás, játékzene.
 * **Zubbonyom** (főmenü): a mentett karrier szolgálati lapja bármikor, a rendfokozattal és a kitüntetésekkel, ünnepi zenével; karrier nélkül: „CSAK KARRIER ESETÉN ÉRHETŐ EL.”
 * **Hadinapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.

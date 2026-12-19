@@ -848,9 +848,14 @@ wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)
 blk_hu, blk_en, labs = [], [], []
+_seen = {}      # identical HU+EN pairs share one copy (2026-12-19: page 0/1 room)
 for lab, hu, en in STRINGS:
     for t in (hu, en):
         assert len(t) <= 40, (lab, t)
+    if (hu, en) in _seen:
+        labs.append('%s equ %s' % (lab, _seen[(hu, en)]))
+        continue
+    _seen[(hu, en)] = lab
     e_hu, e_en = enc(hu) + [0], enc(en) + [0]
     n = max(len(e_hu), len(e_en))
     labs.append('%s equ str_block+%d' % (lab, len(blk_hu)))
