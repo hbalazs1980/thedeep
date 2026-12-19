@@ -991,9 +991,10 @@ for k in (((0.12, 0.12, 0.16), (0.60, 0.60, 0.48), (0.40, 0.40, 0.34), (0.02, 0.
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
 # weather: 50 = fog by day, 51 = fog at night, 52 = gale / overcast / rain by day (grey)
+# (2026-12-19 Balázs: the grey sea band under the horizon was not good -> slate blue from the horizon; no teal band: it matched the border colour)
 for k in (((0.55, 0.57, 0.60), (0.80, 0.80, 0.80), (0.62, 0.64, 0.66), (0.20, 0.25, 0.30), (0.25, 0.25, 0.28), (0.50, 0.50, 0.52), (1.0, 1.0, 0.9)),
           ((0.06, 0.06, 0.08), (0.16, 0.16, 0.18), (0.10, 0.10, 0.12), (0.01, 0.02, 0.05), (0.0, 0.0, 0.0), (0.10, 0.10, 0.12), (0.9, 0.8, 0.4)),
-          ((0.29, 0.29, 0.45), (0.58, 0.58, 0.80), (0.29, 0.29, 0.40), (0.03, 0.06, 0.14), (0.08, 0.08, 0.10), (0.43, 0.43, 0.67), (0.9, 0.9, 1.0))):   # Nick greys: avoid olive (R=G .43 with B .33)
+          ((0.29, 0.29, 0.45), (0.58, 0.58, 0.80), (0.16, 0.20, 0.40), (0.02, 0.04, 0.14), (0.08, 0.08, 0.10), (0.43, 0.43, 0.67), (0.9, 0.9, 1.0))):   # Nick greys: avoid olive (R=G .43 with B .33)
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
