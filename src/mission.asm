@@ -194,6 +194,9 @@ mission_end:
         call hof_update
         ld a,(mis_no)
         cp NMIS
+        call c,auto_save        ; into a save slot too (menu.asm -> setm.asm)
+        ld a,(mis_no)
+        cp NMIS
         jr nc,career_done
         jp mission_start
 .menu:  call scr_close

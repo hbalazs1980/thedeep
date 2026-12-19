@@ -66,7 +66,13 @@ lbl_draw:
         call pchar
         ld a,'M'
         call pchar
-.nd:    ld b,12
+.nd:    ld a,(title_mode)       ; bridge, chart aids on: the dock's distance
+        or a                    ; and bearing instead of X1 (air.asm port_lbl;
+        jr nz,.nd0              ; airc is loaded only in a game)
+        ld hl,port_lbl
+        call yc_hl
+        ret nz
+.nd0:   ld b,12
         ld c,33
         call at_rowcol
         ld a,'X'

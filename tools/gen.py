@@ -473,7 +473,7 @@ STRINGS = [
  ('k_5', 'Z/X       NÉZET FORGAT  R   ELŐRE NÉZ', 'Z/X       TURN VIEW     R   LOOK AHEAD'),
  ('k_6', 'N         NAGYÍTÁS      B   BINOKULÁR', 'N         ZOOM          B   BINOCULARS'),
  ('k_7', 'V         KÜLSŐ NÉZET   M   KIS TÉRKÉP', 'V         OUTSIDE VIEW  M   SMALL CHART'),
- ('k_8', 'TAB       NAGY TÉRKÉP   T   IDŐGYORSÍTÁS', 'TAB       FULL CHART    T   TIME WARP'),
+ ('k_8', 'TAB       NAGY TÉRKÉP   T/ERASE IDŐ +/-', 'TAB       FULL CHART    T/ERASE TIME +/-'),
  ('k_9', '1 2 3     RÁDIÓ: JELENT, TÁMAD, HELYZET', '1 2 3     RADIO: REPORT, ATTACK, STATUS'),
  ('k_10', 'F1/F2 F3  MENTÉS, ZENE  Y/U RADAR/ADÁS', 'F1/F2 F3  SAVE, MUSIC   Y/U RADAR/TX'),
  ('k_11', 'H/K/D     TIPP/BILL/SÉR L/; MÉLYSÉGMÉRŐ', 'H/K/D     HINT/KEYS/DMG L/; ECHO SOUNDER'),
@@ -710,6 +710,7 @@ STRINGS = [
  ('e_10', 'MÉG NINCS FELVÉTEL.', 'NO TRACE RECORDED YET.'),
  # ---- save slots page (code3, slots.asm)
  ('y_tsave', 'MENTÉS: VÁLASSZ HELYET!', 'SAVE: CHOOSE A SLOT'),
+ ('y_tauto', 'AUTOMATIKUS MENTÉS: VÁLASSZ HELYET!', 'AUTO SAVE: CHOOSE A SLOT'),
  ('y_tload', 'BETÖLTÉS: MELYIK ÁLLÁST?', 'LOAD: WHICH SAVED GAME?'),
  ('y_inmenu', 'A FŐMENÜBEN', 'IN THE MAIN MENU'),     # career saved from the menu (day 0xFF)
  ('y_over', 'A MENTÉS FELÜLÍRJA, AMI OTT VOLT.', 'SAVING OVERWRITES WHAT WAS THERE.'),
@@ -757,7 +758,7 @@ _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
 YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
-_SLY = ('y_tsave', 'y_tload', 'y_inmenu', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
+_SLY = ('y_tauto', 'y_tsave', 'y_tload', 'y_inmenu', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
 # training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,

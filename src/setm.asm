@@ -8,6 +8,61 @@
 ; =====================================================================
         jp sm_run               ; mis_tab+0: SETTINGS
         jp gm_run               ; mis_tab+3: SAVED GAMES / CAREER
+        jp mode_menu2           ; mis_tab+6: NEW GAME (and CAREER)
+        jp as_run               ; mis_tab+9: automatic save after a mission
+
+; ---- NEW GAME / CAREER (from menu.asm) ------------------------------
+mode_menu2:
+        xor a
+.again: ld hl,md_def
+        ld de,s_mmode
+        call menu_run
+        cp 4
+        jp nc,main_menu         ; back or ESC (0xFF)
+        cp 3
+        jr z,career_menu
+        or a
+        jp z,train_menu
+        dec a
+        jr nz,.gm
+        call fp_menu            ; free patrol: setup first (fills mis_rec)
+        inc a
+        ld a,1
+        jr z,.again             ; back: the free patrol line stays selected
+        xor a
+.gm:    inc a
+        ld (game_mode),a
+        jp mission_start
+
+md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
+
+career_menu:
+        xor a
+.again: ld hl,cm_def
+        ld de,s_mcar
+        call menu_run
+        cp 2
+        jr nc,mode_menu2         ; back or ESC
+        or a
+        jr nz,.cont
+        call career_new
+        ld a,(ne_cancel)        ; name entry left with ESC: back here
+        dec a
+        jr z,.again
+        jr .go
+.cont:  call career_load
+        jr z,.go
+        ld de,s_nocar
+        ld a,3
+        call post_msg
+        ld a,1
+        jr .again
+.go:    ld a,GM_CAREER
+        ld (game_mode),a
+        jp mission_start
+
+cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
+
 
 ; HL = the Hungarian menu def; the English one follows it -> HL = the one
 ; of the language
@@ -155,19 +210,7 @@ gm_run: xor a
         xor a
         call gm_slot
         jr z,.out
-        ld a,GM_CAREER
-        ld (game_mode),a
-        ld a,(clk_day)
-        push af
-        ld a,0xFF               ; no mission: day 0xFF
-        ld (clk_day),a
-        ld hl,save_magic
-        ld de,save_name
-        ld bc,SLOT_HDR
-        call file_write
-        pop bc                  ; (flags kept)
-        ld a,b
-        ld (clk_day),a
+        call gm_write
         ld de,m_saved
         jr z,.msg
         ld de,m_saveerr
@@ -196,6 +239,81 @@ gm_run: xor a
         ld de,m_loaded
 .msg:   ld (mm_msg),de          ; main_menu shows it
 .out:   jp xj_title_screen      ; the slot page took over the screen
+
+; the career (read into memory) into the slot SAVE_SLOT, as a menu save
+; (day 0xFF) -> Z: written
+gm_write:
+        ld a,GM_CAREER
+        ld (game_mode),a
+        ld a,(clk_day)
+        push af
+        ld a,0xFF               ; no mission: day 0xFF
+        ld (clk_day),a
+        ld hl,save_magic
+        ld de,save_name
+        ld bc,SLOT_HDR
+        call file_write
+        pop bc                  ; (flags kept)
+        ld a,b
+        ld (clk_day),a
+        ret
+
+; ---- automatic save after a won career mission (Balázs 2026-12-19) ----
+; into the slot holding this captain's menu save, else the first free slot,
+; else the slot page ("AUTOMATIKUS MENTÉS: VÁLASSZ HELYET!", ESC: no save)
+as_run: ld hl,mis_no            ; the career just saved (THEDEEP.CAR, .LOG)
+        ld de,car_name
+        ld bc,CAR_LEN
+        call file_read
+        ret nz
+        ld hl,car_cap
+        ld de,log_name
+        ld bc,LOG_LEN
+        call file_read
+        call nz,log_clear0
+        ld bc,'5'               ; B = 0 (no free slot yet), C = slot digit
+.l:     ld a,c
+        ld (SAVE_SLOT),a
+        push bc
+        ld hl,dat_buf
+        ld de,save_name
+        ld bc,SLOT_HDR
+        call file_read
+        pop bc
+        jr z,.used
+        ld b,c                  ; free (going 5 .. 1: the first one stays)
+        jr .n
+.used:  ld a,(dat_buf+clk_day-save_magic)
+        inc a
+        jr nz,.n                ; a mission save
+        ld hl,dat_buf+car_cap-save_magic
+        ld de,car_cap
+        push bc
+        ld b,10
+.c:     ld a,(de)
+        cp (hl)
+        jr nz,.ne
+        inc hl
+        inc de
+        djnz .c
+        pop bc
+        jr .go                  ; this captain's menu save: overwrite it
+.ne:    pop bc
+.n:     dec c
+        ld a,c
+        cp '0'
+        jr nz,.l
+        ld a,b
+        or a
+        jr z,.pick
+        ld c,a
+.go:    ld a,c
+        ld (SAVE_SLOT),a
+        jp gm_write
+.pick:  ld a,4                  ; all five taken: the player chooses
+        call gm_slot
+        ret z                   ; ESC: no automatic save
+        jp gm_write
 
 ; A = 0 save / 3 load: the slot page -> Z on ESC, else SAVE_SLOT set; the
 ; page is closed

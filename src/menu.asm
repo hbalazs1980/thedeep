@@ -334,56 +334,13 @@ set_ov: push hl
         ld hl,mis_tab
         jp dat_p2
 
-mode_menu:
-        xor a
-.again: ld hl,md_def
-        ld de,s_mmode
-        call menu_run
-        cp 4
-        jp nc,main_menu         ; back or ESC (0xFF)
-        cp 3
-        jr z,career_menu
-        or a
-        jp z,train_menu
-        dec a
-        jr nz,.gm
-        call fp_menu            ; free patrol: setup first (fills mis_rec)
-        inc a
-        ld a,1
-        jr z,.again             ; back: the free patrol line stays selected
-        xor a
-.gm:    inc a
-        ld (game_mode),a
-        jr mission_start
-
-md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
-
-career_menu:
-        xor a
-.again: ld hl,cm_def
-        ld de,s_mcar
-        call menu_run
-        cp 2
-        jr nc,mode_menu         ; back or ESC
-        or a
-        jr nz,.cont
-        call career_new
-        ld a,(ne_cancel)        ; name entry left with ESC: back here
-        dec a
-        jr z,.again
-        jr .go
-.cont:  call career_load
-        jr z,.go
-        ld de,s_nocar
-        ld a,3
-        call post_msg
-        ld a,1
-        jr .again
-.go:    ld a,GM_CAREER
-        ld (game_mode),a
-        jr mission_start
-
-cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
+mode_menu:                      ; NEW GAME and CAREER menus: setc overlay
+        ld hl,mis_tab+6         ; (setm.asm, moved for code3 room 2026-12-19)
+        jr set_ov
+; after a won career mission (mission.asm): automatic save into a slot
+auto_save:
+        ld hl,mis_tab+9
+        jr set_ov
 
 mn_def:     dw 0
 mn_title:   dw 0

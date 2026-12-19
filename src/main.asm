@@ -429,6 +429,7 @@ K_A     equ 0x0E
 K_Q     equ 0x11
 K_R     equ 0x13
 K_T     equ 0x14
+K_ERASE equ 0x2E            ; fixed key: time warp one step down (Balázs 2026-12-19)
 K_E     equ 0x15
 K_W     equ 0x16
 K_ESC   equ 0x1F

@@ -554,3 +554,12 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - **Message row after pages:** pages / TAB chart wipe the message row but msg_timer kept running, so post_msg's "same message again" path only appended (repeated convoy report showed just " 028°"). scr_close now ends in convrep.asm `scr_cl2` (pm_col 0 -> next post repaints). prog_end 0x7FE4 (limit 0x7FE5!).
 - Sinking-ship flames: see the fire.asm note (SH_SINK >= 80).
 
+## BUILD 220 (2026-12-19 night, Balázs via the x86 thread + EP)
+- **ERASE = time warp one step down** (fixed key K_ERASE 0x2E, stops at X1). T and ERASE both in code3 train.asm `ts_keys` (sim.asm: `ld hl,ts_keys / call yc_hl / call nz,ts_show`, smaller than the old inline T code). K page k_8 "T/ERASE IDŐ +/-".
+- **Dock on the bridge:** lbl.asm `.nd` (not in title_mode) calls code3 train.asm `port_lbl`: bridge/binoculars + aid_map -> columns 23..39 "DOKK 12,4 KM 225°" (EN DOCK, decimal from port_str) padded to 17, replaces X1/X4. ps_buf is 18 bytes (ASSERT same 256-page).
+- **Auto save after a won career mission** (mission.asm after hof_update, not after mission 35): menu.asm `auto_save` -> setc overlay entry mis_tab+9 `as_run`: re-read CAR+LOG, slot of this captain's menu save (day 0xFF, car_cap equal) else first free, else slot page mode 4 (title y_tauto in slotc). Writes via `gm_write` (shared with the menu save).
+- **mode_menu/career_menu moved into setc** (mis_tab+6, code3 room); menu.asm keeps a stub.
+- **Uniform page:** "ELŐLÉPTETÉS: <rank>" (career.asm).
+- airc is FULL (limit spr_buf+4*70 = 0x8ABC), not 0x8B2B as older notes said. code3 0xBFD9, code2 0xBFEE, prog_end 0x7FE4.
+- Figures: test/doc/gen57.py (dock 24/b, K page fig 28 crop (64,140,704,540), promo 34/a, autosave 3/k needs 5 other-captain .sav files in the run dir).
+

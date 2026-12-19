@@ -128,7 +128,66 @@ port_map:
         call pstr
         pop ix
         ret
-ps_buf: ds 16
+ps_buf: ds 18
+; bridge / binoculars label row (lbl.asm, not in the title demo), CHART
+; CONTACTS on: columns 23..39 = "DOKK 12,4 KM 225°" in place of X1 / X4
+; (Balázs 2026-12-19; the left label says HÍD / BINOKULÁR anyway)
+; -> NZ: done; Z: lbl.asm draws X1 / X4
+port_lbl:
+        ld a,(sub_depth+1)
+        cp 6
+        jr nc,.no               ; periscope / hydrophone
+        ld a,(aid_map)
+        or a
+        ret z
+        ld b,12
+        ld c,23
+        call at_rowcol
+        ld hl,ps_buf
+        ld de,pl_dk
+        call ps_cp
+        ld a,(lang)
+        or a
+        jr z,.hu
+        ld a,'C'                ; DOCK
+        ld (ps_buf+2),a
+.hu:    push ix
+        call port_str           ; HL ends on its 0
+        pop ix
+.pd:    ld a,l                  ; spaces up to 17 characters
+        cp low (ps_buf+17)
+        jr z,.pe
+        ld (hl),' '
+        inc hl
+        jr .pd
+.pe:    ld (hl),0
+        ld de,ps_buf
+        call pstr
+        or 1
+        ret
+.no:    xor a
+        ret
+pl_dk:  db "DOKK ",0
+; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
+; at X1 (Balázs 2026-12-19) -> NZ: changed (sim.asm shows it on the panel)
+ts_keys:
+        ld hl,time_scale
+        KEYHIT K_ERASE
+        jr nz,.dn
+        KEYHIT K_T
+        ret z
+        ld a,(hl)
+        inc a
+        cp 5
+        jr c,.st
+        xor a
+.st:    ld (hl),a
+        or 1
+        ret
+.dn:    ld a,(hl)
+        sub 1
+        ret c
+        jr .st
 ps_deg: dw 0
 ; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
 port_str:
@@ -619,3 +678,4 @@ txm_load:
         ld hl,WIN+(tx_block-0x8000)
         jp dat_load
         ASSERT D_TXM_EN == D_TXM_HU+1
+        ASSERT high ps_buf == high (ps_buf+17)

@@ -305,15 +305,9 @@ handle_input:
         xor a
         ld (map_frame),a
         call ts_show
-.nm:    KEYHIT K_T
-        jr z,.nt
-        ld a,(time_scale)
-        inc a
-        cp 5
-        jr c,.ts
-        xor a
-.ts:    ld (time_scale),a
-        call ts_show
+.nm:    ld hl,ts_keys           ; T faster, ERASE slower (air.asm, airc)
+        call yc_hl
+        call nz,ts_show
 .nt:    ; fixed keys 4 salvo, 5 decoy, 6 repair (subd.asm)
         ld hl,nf_keys
         call zc_hl

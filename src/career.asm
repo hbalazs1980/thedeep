@@ -192,6 +192,20 @@ ca_uniform:
         ld c,2
         ld a,2
         call scr_text
+        ld a,1                  ; and the new rank after it (Balázs: the
+        ld (txt_fg),a           ; bare label was not clear)
+        ld a,' '
+        call pchar
+        ld a,(car_rank)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,rank_strs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call pstr
         pop bc
         inc b
 .nr:    ld a,(new_medals)

@@ -31,7 +31,10 @@ sl_entry:                       ; overlay entry: texts in the language
         MAPSEG SEG_PN
         ld de,y_tsave
         ld a,(sl_mode)
-        and 1
+        cp 4                    ; automatic save after a mission, all full
+        jr nz,.t0
+        ld de,y_tauto
+.t0:    and 1
         jr z,.t
         ld de,y_tload
 .t:     ld b,1
