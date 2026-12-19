@@ -566,4 +566,4 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 ## BUILD 221 (2026-12-20, Balázs)
 - Enemy torpedoes (torps flag bit 7) on the TAB chart in red (mk_box colour 2 + bit 7), ours white; aid_map switch as before. Figure 21/g test/doc/gen58.py (enemy torpedo poked ~1.8 km SW).
 - Room: tp_flags moved page 0/1 -> code3 train.asm (torp.asm via yc_hl), ts_keys code3 -> page 0/1 convrep.asm (sim.asm calls it directly). prog_end 0x7FE2, code2 0xBFEE, code3 0xBFE1.
-
+- BUILD 222: bridge dock label shortened (his "D: ..."): columns 23..39 "D:12,4 KM 225° X1" (X1/X4 kept at 38..39); ps_buf 19 bytes.

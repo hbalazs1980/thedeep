@@ -128,11 +128,11 @@ port_map:
         call pstr
         pop ix
         ret
-ps_buf: ds 18
+ps_buf: ds 19
 ; bridge / binoculars label row (lbl.asm, not in the title demo), CHART
-; CONTACTS on: columns 23..39 = "DOKK 12,4 KM 225°" in place of X1 / X4
-; (Balázs 2026-12-19; the left label says HÍD / BINOKULÁR anyway)
-; -> NZ: done; Z: lbl.asm draws X1 / X4
+; CONTACTS on: columns 23..39 = "D:12,4 KM 225° X1" (Balázs 2026-12-20:
+; "D: ..." short, so X1 / X4 stays, moved to columns 38..39)
+; -> NZ: done; Z: lbl.asm draws X1 / X4 at column 33
 port_lbl:
         ld a,(sub_depth+1)
         cp 6
@@ -144,30 +144,35 @@ port_lbl:
         ld c,23
         call at_rowcol
         ld hl,ps_buf
-        ld de,pl_dk
-        call ps_cp
-        ld a,(lang)
-        or a
-        jr z,.hu
-        ld a,'C'                ; DOCK
-        ld (ps_buf+2),a
-.hu:    push ix
+        ld (hl),'D'
+        inc hl
+        ld (hl),':'
+        inc hl
+        push ix
         call port_str           ; HL ends on its 0
         pop ix
-.pd:    ld a,l                  ; spaces up to 17 characters
-        cp low (ps_buf+17)
+.pd:    ld a,l                  ; spaces up to 15 characters
+        cp low (ps_buf+15)
         jr z,.pe
         ld (hl),' '
         inc hl
         jr .pd
-.pe:    ld (hl),0
+.pe:    ld (hl),'X'
+        inc hl
+        ld a,(zoom)
+        or a
+        ld a,'1'
+        jr z,.z
+        ld a,'4'
+.z:     ld (hl),a
+        inc hl
+        ld (hl),0
         ld de,ps_buf
         call pstr
         or 1
         ret
 .no:    xor a
         ret
-pl_dk:  db "DOKK ",0
 ps_deg: dw 0
 ; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
 port_str:
@@ -689,4 +694,4 @@ tp_flags:                       ; C = bit0 (dud) on entry
         set 1,c
 .ne:    ret
 
-        ASSERT high ps_buf == high (ps_buf+17)
+        ASSERT high ps_buf == high (ps_buf+18)
