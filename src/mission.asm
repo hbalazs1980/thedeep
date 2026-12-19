@@ -161,6 +161,8 @@ briefing:
 mission_end:
         xor a
         ld (engine_vol),a
+        call scr_close          ; the lesson / mission may end with the TAB chart open
+                                ; (its page LPT: render_view below hung Nick)
         ; a moment to see the result in the cabin
         ld b,100
 .w:     push bc

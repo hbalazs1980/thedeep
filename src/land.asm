@@ -126,23 +126,27 @@ sext_x12:
         ret
 
 ; the boat ran onto land: back to the last position, stop; damage if fast
+; (2026-12-19 test run: the telegraph stayed at full and the time warp on, so
+; at X8 she hit again and again and was lost within a second; and A was
+; overwritten before "cp 3", so even a slow touch cost 4 %)
 aground:
-        ld hl,(sv_pos)
-        ld (sub_obj+2),hl
-        ld hl,(sv_pos+2)
-        ld (sub_obj+4),hl
-        ld hl,(sv_pos+4)
-        ld (sub_obj+6),hl
+        ld hl,sv_pos
+        ld de,sub_obj+2
+        ld bc,6
+        ldir                    ; BC = 0
         ld hl,(sub_spd)
         call abs_hl
         ld a,h
-        ld hl,0
-        ld (sub_spd),hl
+        ld (sub_spd),bc
+        push af                 ; speed (kn), for the damage below
+        xor a
+        ld (time_scale),a       ; time warp off, engines stopped
+        inc a
+        ld (telegraph),a
         ld a,10                 ; H page: aground hint for 10 game minutes
         ld (gr_hint),a
-        push af                 ; always say so, also when it only touched
-        ld de,m_aground         ; (Balázs heard the grinding, saw nothing)
-        ld a,2
+        ld de,m_aground         ; always say so, also when it only touched
+        ld a,2                  ; (Balázs heard the grinding, saw nothing)
         call post_msg
         pop af
         cp 3

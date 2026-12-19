@@ -51,6 +51,12 @@ log_ent:
 
 ; end of a career mission (before career_award): count the try, keep the result
 lo_mission:
+        ld a,(seg_x)            ; the chart may have been open at the end:
+        out (0xB3),a            ; map_on (code2) seen through page 3
+        xor a
+        ld (map_on+0x4000),a
+        ld a,(cur_p3)
+        out (0xB3),a
         ld a,(game_mode)
         cp GM_CAREER
         ret nz
