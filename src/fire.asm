@@ -25,6 +25,10 @@ ship_fire:
         pop bc
         ld (ix+SH_PING),c
 sf_one:
+        ld a,(ix+SH_SINK)       ; flames go out once a third of the hull is
+        cp 80                   ; under, at every zoom alike (Balázs: X4
+        sbc a,a                 ; showed only smoke, the bridge still fire)
+        ld (sf_on),a
         ld a,(ix+SH_SINK)
         or a
         ld b,3                  ; sinking: three fires
@@ -76,6 +80,9 @@ sf_one:
         ld a,(rs_wl)            ; rows from sf_wat down are under water:
         dec a                   ; flames are cut there, and once they are
         ld (sf_wat),a           ; all under, only smoke rises (Balázs)
+        ld hl,sf_on
+        and (hl)
+        ld (sf_cut),a           ; flames cut here (0: none)
 .pt:    push bc
         ; x = left + L * k / 256, k = sf_k[b] + seed (fixed for this ship)
         ld hl,sf_k
@@ -127,7 +134,7 @@ sf_one:
         ld c,a
         xor a
 .y1:    ld b,a
-        ld a,(sf_wat)           ; cut the tongue at the water
+        ld a,(sf_cut)           ; cut the tongue at the water
         sub b
         jr c,.tn
         jr z,.tn
@@ -394,6 +401,8 @@ sf_fh:      db 0
 sf_tw:      db 0
 sf_wl:      db 0
 sf_wat:     db 0
+sf_on:      db 0
+sf_cut:     db 0
 sf_x:       dw 0
 sf_y:       db 0
 sf_ph:      db 0

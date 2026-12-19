@@ -624,6 +624,8 @@ dp3:
         ld a,(pl_y)
         add a,5-HORIZON         ; deck = pl_y + 1
         ld (rs_off),a
+        ld a,0xFF
+        ld (sf_on),a            ; (not a ship: flames until under water)
         ld ix,ar_spds+1         ; "type" >= T_DESTROYER: fixed fire places
         ld b,2
         jp sf_one.go
