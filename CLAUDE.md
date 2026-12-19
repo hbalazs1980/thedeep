@@ -563,3 +563,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - airc is FULL (limit spr_buf+4*70 = 0x8ABC), not 0x8B2B as older notes said. code3 0xBFD9, code2 0xBFEE, prog_end 0x7FE4.
 - Figures: test/doc/gen57.py (dock 24/b, K page fig 28 crop (64,140,704,540), promo 34/a, autosave 3/k needs 5 other-captain .sav files in the run dir).
 
+## BUILD 221 (2026-12-20, Balázs)
+- Enemy torpedoes (torps flag bit 7) on the TAB chart in red (mk_box colour 2 + bit 7), ours white; aid_map switch as before. Figure 21/g test/doc/gen58.py (enemy torpedo poked ~1.8 km SW).
+- Room: tp_flags moved page 0/1 -> code3 train.asm (torp.asm via yc_hl), ts_keys code3 -> page 0/1 convrep.asm (sim.asm calls it directly). prog_end 0x7FE2, code2 0xBFEE, code3 0xBFE1.
+

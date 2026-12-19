@@ -168,26 +168,6 @@ port_lbl:
 .no:    xor a
         ret
 pl_dk:  db "DOKK ",0
-; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
-; at X1 (Balázs 2026-12-19) -> NZ: changed (sim.asm shows it on the panel)
-ts_keys:
-        ld hl,time_scale
-        KEYHIT K_ERASE
-        jr nz,.dn
-        KEYHIT K_T
-        ret z
-        ld a,(hl)
-        inc a
-        cp 5
-        jr c,.st
-        xor a
-.st:    ld (hl),a
-        or 1
-        ret
-.dn:    ld a,(hl)
-        sub 1
-        ret c
-        jr .st
 ps_deg: dw 0
 ; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
 port_str:
@@ -678,4 +658,35 @@ txm_load:
         ld hl,WIN+(tx_block-0x8000)
         jp dat_load
         ASSERT D_TXM_EN == D_TXM_HU+1
+; new torpedo's flags in C (torp.asm fire via yc_hl; code3 since BUILD 221, page 0/1 is full;
+; torp.asm rolls the dud bit first and passes B = 4 + 4 * difficulty:
+; easy ~1.6%, normal ~3%, hard ~4.7%, Balázs 2026-12-19)
+; bit0 dud (10%), bit1 erratic (B/256, + 3% per sea state if shallow,
+; + up to 10% with the torpedo room wrecked), bit2 deep
+tp_flags:                       ; C = bit0 (dud) on entry
+        ld a,(tdepth)           ; B = base chance (difficulty)
+        or a
+        jr z,.sh
+        set 2,c
+        jr .er
+.sh:    ld a,(sea_state)
+        add a,a
+        add a,a
+        add a,a
+        add a,b
+        ld b,a
+.er:    ld a,100                ; damaged torpedo room (bow section):
+        ld hl,sec_cond          ; + (100 - cond) / 4, up to ~10% more
+        sub (hl)                ; (Balázs, 2026-12-19)
+        jr c,.e0
+        srl a
+        srl a
+        add a,b
+        ld b,a
+.e0:    call rnd
+        cp b
+        jr nc,.ne
+        set 1,c
+.ne:    ret
+
         ASSERT high ps_buf == high (ps_buf+17)

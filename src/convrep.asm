@@ -31,7 +31,7 @@ conv_rep:
         djnz .l
         jp msg_convoy
 
-; TAB chart: our torpedoes as white 3 x 3 dots (Balázs 2026-12-19; not real,
+; TAB chart: our torpedoes as white, the enemy's as red 3 x 3 dots (Balázs 2026-12-19; not real,
 ; so only with SETTINGS CHART CONTACTS on), then the plane (weapons.asm).
 ; Called from view2.asm (code2 is full).
 map_tp:
@@ -60,7 +60,10 @@ map_tp:
 .y:     ld c,3
         call ml_mark
         ld bc,0x0101
+        ld a,(ix+11)            ; bit 7: an enemy torpedo -> red (3),
+        rlca                    ; ours white (2) (Balázs 2026-12-20)
         ld a,2
+        adc a,0
         call mk_box
 .p:     pop ix
 .n:     pop bc
@@ -69,37 +72,6 @@ map_tp:
         djnz .l
         jp map_air
 
-; new torpedo's flags in C (torp.asm fire; moved here, code2 is full;
-; torp.asm rolls the dud bit first and passes B = 4 + 4 * difficulty:
-; easy ~1.6%, normal ~3%, hard ~4.7%, Balázs 2026-12-19)
-; bit0 dud (10%), bit1 erratic (B/256, + 3% per sea state if shallow,
-; + up to 10% with the torpedo room wrecked), bit2 deep
-tp_flags:                       ; C = bit0 (dud) on entry
-        ld a,(tdepth)           ; B = base chance (difficulty)
-        or a
-        jr z,.sh
-        set 2,c
-        jr .er
-.sh:    ld a,(sea_state)
-        add a,a
-        add a,a
-        add a,a
-        add a,b
-        ld b,a
-.er:    ld a,100                ; damaged torpedo room (bow section):
-        ld hl,sec_cond          ; + (100 - cond) / 4, up to ~10% more
-        sub (hl)                ; (Balázs, 2026-12-19)
-        jr c,.e0
-        srl a
-        srl a
-        add a,b
-        ld b,a
-.e0:    call rnd
-        cp b
-        jr nc,.ne
-        set 1,c
-.ne:    ret
-
 ; end of scr_close (A = 0): a page or the TAB chart wiped the message row,
 ; so the next post of the same message must print it again in full; the
 ; repeated convoy report showed only " 028°" (Balázs 2026-12-19).
@@ -107,3 +79,24 @@ tp_flags:                       ; C = bit0 (dud) on entry
 scr_cl2:
         ld (pm_col),a
         jp status_bar
+
+; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
+; at X1 (Balázs 2026-12-19) -> NZ: changed (sim.asm shows it on the panel); page 0/1
+ts_keys:
+        ld hl,time_scale
+        KEYHIT K_ERASE
+        jr nz,.dn
+        KEYHIT K_T
+        ret z
+        ld a,(hl)
+        inc a
+        cp 5
+        jr c,.st
+        xor a
+.st:    ld (hl),a
+        or 1
+        ret
+.dn:    ld a,(hl)
+        sub 1
+        ret c
+        jr .st

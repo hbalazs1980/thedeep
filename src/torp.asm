@@ -311,7 +311,8 @@ fire_torpedo:
         add a,a
         add a,4
         ld b,a
-        call tp_flags           ; convrep.asm (page 0/1)
+        ld hl,tp_flags          ; train.asm (code3): B, C -> C
+        call yc_hl
         ld (ix+11),c
         ld a,60
         ld (fired_t),a
