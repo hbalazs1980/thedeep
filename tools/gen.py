@@ -673,7 +673,8 @@ STRINGS = [
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
- ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'),          # main menu: the service record page (Balázs 2026-12-19)
+ ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'),
+ ('y_mgame', 'JÁTÉKÁLLÁS / KARRIER', 'SAVED GAMES / CAREER'),   # main menu + its submenu title (Balázs 2026-12-19)          # main menu: the service record page (Balázs 2026-12-19)
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
  ('y_les1', 'TÁJÉKOZÓDÁS: NÉZETEK, TÉRKÉP, RADAR', 'NAVIGATION: VIEWS, CHART, RADAR'),
  ('y_les2', 'MERÜLÉS ÉS MÉLYSÉGMÉRŐ', 'DIVING, ECHO SOUNDER'),
@@ -714,6 +715,7 @@ STRINGS = [
  # ---- save slots page (code3, slots.asm)
  ('y_tsave', 'MENTÉS: VÁLASSZ HELYET!', 'SAVE: CHOOSE A SLOT'),
  ('y_tload', 'BETÖLTÉS: MELYIK ÁLLÁST?', 'LOAD: WHICH SAVED GAME?'),
+ ('y_inmenu', 'A FŐMENÜBEN', 'IN THE MAIN MENU'),     # career saved from the menu (day 0xFF)
  ('y_over', 'A MENTÉS FELÜLÍRJA, AMI OTT VOLT.', 'SAVING OVERWRITES WHAT WAS THERE.'),
  ('y_empty', '- ÜRES -', '- EMPTY -'),
  ('y_mis', 'KÜLDETÉS:', 'MISSION:'),
@@ -761,7 +763,7 @@ _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
 YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
-_SLY = ('y_tsave', 'y_tload', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
+_SLY = ('y_tsave', 'y_tload', 'y_inmenu', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
 # training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,
@@ -822,6 +824,9 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
        'dmg': [('o_rad', 'RÁDIÓ: ', 'RADIO: '), ('o_rcv', ' KONVOJ, IRÁNY ', ' CONVOY, BEARING ')],
        'car': [('o_utit', 'ZUBBONYOM', 'MY UNIFORM'), ('o_unone', 'CSAK KARRIER ESETÉN ÉRHETŐ EL.', 'AVAILABLE IN A CAREER ONLY.'),
                ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!')],
+       'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
+               ('o_gsave', 'JÁTÉKÁLLÁS MENTÉSE', 'SAVE GAME'),
+               ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 for _ov, _l in OVS.items():
     _o = []

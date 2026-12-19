@@ -7,7 +7,7 @@
 NSLOT    equ 5
 SLOT_HDR equ clk_day+1-save_magic
 
-; A = 0 save, 1 load -> A = '1'..'5', or 0 (ESC).  The page stays open:
+; A = 0 save, 1 load (F2), 3 load (menu: careers saved there too) -> A = '1'..'5', or 0 (ESC).  The page stays open:
 ; the caller closes it (scr_close).
 sl_entry:                       ; overlay entry: texts in the language
         push af
@@ -31,7 +31,7 @@ sl_entry:                       ; overlay entry: texts in the language
         MAPSEG SEG_PN
         ld de,y_tsave
         ld a,(sl_mode)
-        or a
+        and 1
         jr z,.t
         ld de,y_tload
 .t:     ld b,1
@@ -42,7 +42,7 @@ sl_entry:                       ; overlay entry: texts in the language
         ld a,1
         call scr_ctext
         ld a,(sl_mode)
-        or a
+        and 1
         jr nz,.rd0
         ld de,y_over
         ld b,21
@@ -200,7 +200,16 @@ sl_entry:                       ; overlay entry: texts in the language
         call pnum
         ld de,y_sp2
         call pstr
-.nm:    ld de,y_day
+.nm:    ld hl,(sl_ip)
+        inc hl
+        inc hl
+        ld a,(hl)
+        inc a
+        jr nz,.nm1
+        ld de,y_inmenu          ; a career saved from the menu (day 0xFF)
+        call pstr
+        jr .dn
+.nm1:   ld de,y_day
         call pstr
         ld hl,(sl_ip)
         inc hl
@@ -272,6 +281,14 @@ sl_entry:                       ; overlay entry: texts in the language
         call sl_ptr
         ld a,(hl)
         cp 0xFF
+        jr z,.lp
+        ld a,(sl_mode)          ; F2 in a mission: not a career saved in
+        cp 3                    ; the menu (no mission in it)
+        jr z,.go
+        inc hl
+        inc hl
+        ld a,(hl)
+        inc a
         jr z,.lp
 .go:    call xc_beep
         ld a,(sl_sel)

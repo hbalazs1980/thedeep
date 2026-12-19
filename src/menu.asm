@@ -262,30 +262,30 @@ main_menu:
         ld a,(tut_les)          ; the next lesson is highlighted
         inc a
         jp train_menu.ent
-.mm:    xor a
+.mm:    ld de,(mm_msg)          ; a message from the SAVED GAMES / CAREER
+        ld a,d                  ; menu (the title screen was rebuilt)
+        or a
+        jr z,.m0
+        ld a,3
+        call post_msg
+        ld hl,0
+        ld (mm_msg),hl
+.m0:    xor a
 .again: ld hl,mm_def
         ld de,s_mmain
         call menu_run
         cp 0xFF
-        jr z,.again0
+        jr z,.mm
         or a
         jp z,mode_menu
         dec a
-        jr z,.load
+        jr z,game_menu
         dec a
         jr z,.log
         dec a
-        jr z,.ctrl
-        dec a
-        jr z,.diff
-        dec a
-        jr z,.lang
-        dec a
-        jr z,.keys
-        dec a
-        jr z,.sky
-        dec a
         jr z,.uni
+        dec a
+        jr z,set_menu
         di
         xor a
         ld (isr_on),a
@@ -296,46 +296,13 @@ main_menu:
         djnz .v
         out (0x81),a            ; black border
         jp game_exit
-.sky:   jp set_menu
-.keys:  call keys_menu
-        call scr_close
-        jp xj_title_screen
-.again0:
-        xor a
-        jr .again
-.diff:  ld a,(difficulty)
-        inc a
-        cp 3
-        jr c,.d
-        xor a
-.d:     ld (difficulty),a
-        ld a,4
-        jr .again
-.ctrl:  ld a,(ctrl_mode)
-        inc a
-        cp 3
-        jr c,.c
-        xor a
-.c:     ld (ctrl_mode),a
-        ld a,3
-        jr .again
-.lang:  call lang_toggle
-        ld a,5
-        jr .again
 .uni:   call uni_view       ; MY UNIFORM: the service record page (carc)
         jr .lg2
 .log:   call log_view
 .lg2:   call scr_close
         jp xj_title_screen
-.load:  ld a,1
-        call slot_pick
-        push af
-        call scr_close
-        pop af
-        or a
-        jp z,xj_title_screen
-        ld (SAVE_SLOT),a
-        xor a
+; load a saved game: SAVE_SLOT set by setm.asm (SAVED GAMES / CAREER menu)
+.ld2:   xor a                   ; SAVE_SLOT set (also from setm.asm)
         ld (title_mode),a
         call xc_new_game
         call xc_load_game
@@ -352,14 +319,20 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 10 : dw s_mnew, s_mload, s_mlog, MS_CTRL, MS_DIFF, s_mlang, s_mkeys, y_mset, y_muni, s_mexit
+mm_def:     db 6 : dw s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
+mm_msg:     dw 0
 
 ; SETTINGS: DAT overlay setc (src/setm.asm) over mis_tab
+; SAVED GAMES / CAREER: the same overlay, its second entry
+game_menu:
+        ld hl,mis_tab+3
+        jr set_ov
 set_menu:
+        ld hl,mis_tab
+set_ov: push hl
         ld a,D_SETC
         ld hl,mis_tab
-        call dat_p2
-        jp mis_tab
+        jp dat_p2
 
 mode_menu:
         xor a

@@ -26,7 +26,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 | `THEDEEP1.SAV` … `THEDEEP5.SAV` | játékállások, öt mentési hely (F1 ment, F2 tölt; a játék hozza létre) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
 | `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
-| `THEDEEP.KEY` | az átdefiniált billentyűk (főmenü: BILLENTYŰK ÁTDEFINIÁLÁSA) |
+| `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK ÁTDEFINIÁLÁSA) |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
 
@@ -44,9 +44,10 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Főmenü:** új játék, játékállás betöltése, napló és dicsőséglista, irányítás (csak billentyűzet / + belső joystick / + külső joystick), nehézség (könnyű / normál / nehéz), nyelv (magyar / angol), billentyűk átdefiniálása, beállítások, kilépés. Minden almenü legalsó pontja a VISSZA.
 * **Beállítások:** zene, célzási segéd (sárga ▼), térképjelölések, égbolt rajza, szonárcsippanás, játékzene. A kényelmi segédek kikapcsolhatók, ha valósághűbben játszanál. Az F3 bárhol ki-be kapcsolja a zenét.
 * **Billentyűk átdefiniálása:** a játék 34 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük, a joystick és a rögzített 4/5/6/7 gomb (sortűz, olajcsel, vészjavítás, rádióválasz) nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
-* **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS BETÖLTÉSE ugyanezt nyitja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS A JÁTÉKBÓL.
+* **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS / KARRIER almenüje betölt és ment: a menüből mentett állás a karriert (kapitány, karrier, hadinapló) menti, betöltése után a főmenüben folytatod; karrier nélkül: „CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.” A küldetés közben mentett állás a küldetést folytatja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS A JÁTÉKBÓL.
 * **Játékmód:** kiképzés (külön menü tíz leckével: kezelőszervek, tájékozódás, merülés és mélységmérő, támadás, hazatérés, fegyverek, rejtőzés a repülő elől, társas küldetés, vészjavítás, olasz tengeralattjáró; az üzenetsor mindig kiírja a billentyűt is), szabad őrjárat (beállítható időjárás, napszak, hajók, repülők, olasz tengeralattjárók), véletlen küldetés, karrier (35 küldetés).
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 35. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
+* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene; célzási segéd, térképjelölések, égbolt rajza, szonárcsippanás, játékzene.
 * **Zubbonyom** (főmenü): a mentett karrier szolgálati lapja bármikor, a rendfokozattal és a kitüntetésekkel, ünnepi zenével; karrier nélkül: „CSAK KARRIER ESETÉN ÉRHETŐ EL.”
 * **Hadinapló és dicsőséglista** (főmenü): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
@@ -118,7 +119,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Radar (Type 291W):** **Y** a radarnézet, benne **SPACE** az adás be/ki, **U** bármelyik nézetből be/ki; adás közben ég a piros RADAR lámpa, és a kísérők bemérhetnek (karrierben 1943-tól).
 * **Aknazárak:** négy aknamező (Szicília előtt 60 m-ig, Lampedusa előtt 25 m-ig, Málta előtt 1942-től 40 m-ig), a térképen piros pontozás. Az aknák mélysége alatt biztonságban vagy, felette minden megtett méter kockázat.
 * **Időjárás:** küldetésenként változik: sima tenger, enyhe hullámzás, erős hullámzás, vihar, nyugodt időben néha köd. Viharban rövidebb a látótávolság és a hidrofon hallótávolsága, periszkópmélységben dobálnak a hullámok, a felszínen lassabb vagy, repülők nem jönnek. Ködben 2,5 km a látótávolság. A H oldal kiírja az időjárást.
-* **Égbolt:** gomolyfelhők (a küldetéstől és az időjárástól függően, viharban borult ég), nappal a nap a valódi járása szerint, éjjel felhőtlen égen a hold (fázisokkal) és a csillagok. A főmenü ÉGBOLT RAJZA pontjával kikapcsolható, ha gyorsabb játék kell.
+* **Égbolt:** gomolyfelhők (a küldetéstől és az időjárástól függően, viharban borult ég), nappal a nap a valódi járása szerint, éjjel felhőtlen égen a hold (fázisokkal) és a csillagok. A BEÁLLÍTÁSOK ÉGBOLT RAJZA pontjával kikapcsolható, ha gyorsabb játék kell.
 * **Kórházhajó:** néha egy kivilágított olasz kórházhajó halad át a körzeten (fehér test, piros keresztek; a térképen piros kereszt). Ha eltalálod, hadbíróság: az őrjárat nem számít, újra kell kezdeni.
 * **Időgyorsítás (T):** X1 (a valós idő kétszerese), X4, X8, X16, X32; fontos eseménynél magától visszaáll X1-re.
 * **Tűz és füst:** az eltalált hajón lángnyelvek és sodródó füst, süllyedéskor a víz eloltja a lángokat.

@@ -783,7 +783,7 @@ fpm_end:
 
 ; ---------------------------------------------------------------------
 ;  SETTINGS menu: overlay over mis_tab (free in the main menu), DAT entry
-;  setc, loaded by the set_menu stub in menu.asm (2026-12-19: code3 room
+;  setc, loaded by the set_menu / game_menu stubs in menu.asm (2026-12-19: code3 room
 ;  for the MY UNIFORM menu item)
 ; ---------------------------------------------------------------------
         ORG mis_tab
@@ -791,7 +791,7 @@ setc:
         INCLUDE "setm.asm"
 setc_end:
         SAVEBIN "../build/dat/setc.bin",setc,setc_end-setc
-        ASSERT setc_end <= txt_buf
+        ASSERT setc_end <= pal16     ; txt_buf is only used by the briefing
 
 ; ---------------------------------------------------------------------
 ;  enemy aircraft: in-game overlay over mis_tab .. spr_buf (only used
