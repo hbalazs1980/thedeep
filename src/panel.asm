@@ -10,7 +10,7 @@ PN_COPY     equ WIN+0x2080          ; copy of panel rows 0..95 (FD segment)
 PN_COPY_ROWS equ 96
 DIAL_CY     equ 28
 NEEDLE_L    equ 16
-TUBE_W      equ 56
+TUBE_W      equ 40          ; (56 until 2026-12-19: BALLASZT needs 8 columns)
 C_STEEL     equ 0
 C_CREAM     equ 1
 C_BLACK     equ 2
@@ -82,9 +82,9 @@ panel_labels:
         db 8,0,C_BLACK,C_STEEL : dw pl_batt
         db 9,0,C_BLACK,C_STEEL : dw pl_air
         db 10,0,C_BLACK,C_STEEL : dw pl_oxy
-        db 8,14,C_BLACK,C_STEEL : dw pl_fuel
-        db 9,14,C_BLACK,C_STEEL : dw pl_ball
-        db 10,14,C_BLACK,C_STEEL : dw pl_dmg
+        db 8,13,C_BLACK,C_STEEL : dw pl_fuel
+        db 9,13,C_BLACK,C_STEEL : dw pl_ball
+        db 10,13,C_BLACK,C_STEEL : dw pl_dmg
         db 11,0,C_BLACK,C_STEEL : dw pl_torp
         db 11,12,C_BLACK,C_STEEL : dw pl_rud
         db 11,22,C_BLACK,C_STEEL : dw pl_time
@@ -512,17 +512,17 @@ ps_oxy:     ld a,(oxygen+1)
             jr tube_low
 ps_fuel:    ld a,(fuel+1)
             ld b,8
-            ld hl,164
+            ld hl,172
             jr tube_low
 ps_ball:    ld a,(ballast)
             ld b,9
-            ld hl,164
+            ld hl,172
             ld c,C_CREAM
             call draw_tube
             ld b,9*8+2              ; red mark: neutral trim (ballast 128)
             ld c,4
-            ld de,164+28
-            ld hl,164+30
+            ld de,172+20
+            ld hl,172+22
             ld a,C_RED
             jp fill_box
 ps_dmg:     ld a,(damage)
@@ -534,7 +534,7 @@ ps_dmg:     ld a,(damage)
             jr nc,.k
             ld a,255
 .k:         ld b,10
-            ld hl,164
+            ld hl,172
             ld c,C_RED
             cp 100
             jr nc,draw_tube
@@ -548,16 +548,14 @@ tube_low:   ld c,C_CREAM
 draw_tube:
         ld (db_x0),hl
         push bc
-        ; px = v*7/32
+        ; px = v*5/32 (0..39 of TUBE_W 40)
         ld l,a
         ld h,0
         ld d,h
         ld e,l
         add hl,hl
         add hl,hl
-        add hl,hl
-        or a
-        sbc hl,de
+        add hl,de
         srl h
         rr l
         srl h

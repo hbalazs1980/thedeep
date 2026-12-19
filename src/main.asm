@@ -615,6 +615,7 @@ rnd:
 
         INCLUDE "vars.asm"
         INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
+        INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
 
 prog_end:
         ASSERT prog_end <= 0x8000

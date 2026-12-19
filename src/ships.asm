@@ -569,7 +569,8 @@ convoy_tick:
         ld (conv_wait),hl
         call convoy_spawn
         jr msg_convoy
-.alive: ; move centre
+.alive: call conv_rep
+        ; move centre
         ld ix,conv_obj
         ld hl,(conv_spd)
         ld a,132
