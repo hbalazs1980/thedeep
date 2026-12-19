@@ -245,7 +245,8 @@ map_air:
         ld bc,0x0200            ; wings 5 x 1
         ld a,3
         call mk_box
-        ld bc,0x0001            ; fuselage 1 x 3 (mk_box keeps A)
+        ld bc,0x0001            ; fuselage 1 x 3 (fill_box loses A: the cross
+        ld a,3                  ; showed as "- -" until 2026-12-20)
         jp mk_box
 
 ; cabin chart table (panel.asm draw_map): torpedoes as red dots, then the
