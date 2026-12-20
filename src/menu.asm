@@ -271,9 +271,7 @@ main_menu:
         ld hl,0
         ld (mm_msg),hl
 .m0:    xor a
-.again: ld hl,mm_def
-        ld de,s_mmain
-        call menu_run
+.again: call mm_pick             ; setc: A = line -> chosen line (6-item numbering)
         cp 0xFF
         jr z,.mm
         or a
@@ -319,7 +317,6 @@ main_menu:
         ld (in_reset),a
         jp xj_game_loop
 
-mm_def:     db 6 : dw s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
 mm_msg:     dw 0
 
 ; SETTINGS: DAT overlay setc (src/setm.asm) over mis_tab
@@ -337,6 +334,12 @@ set_ov: push hl
 mode_menu:                      ; NEW GAME and CAREER menus: setc overlay
         ld hl,mis_tab+6         ; (setm.asm, moved for code3 room 2026-12-19)
         jr set_ov
+; main menu items (setc mm_run): with a career, CONTINUE CAREER first
+mm_pick:
+        ld (mm_l),a             ; (set_ov loses A)
+        ld hl,mis_tab+12
+        jr set_ov
+mm_l:   db 0
 ; after a won career mission (mission.asm): automatic save into a slot
 auto_save:
         ld hl,mis_tab+9

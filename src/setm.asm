@@ -10,6 +10,7 @@
         jp gm_run               ; mis_tab+3: SAVED GAMES / CAREER
         jp mode_menu2           ; mis_tab+6: NEW GAME (and CAREER)
         jp as_run               ; mis_tab+9: automatic save after a mission
+        jp mm_run               ; mis_tab+12: main menu items
 
 ; ---- NEW GAME / CAREER (from menu.asm) ------------------------------
 mode_menu2:
@@ -36,32 +37,65 @@ mode_menu2:
 
 md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
 
-career_menu:
+career_menu:                    ; NEW GAME -> CAREER: always a new career
+        call career_load        ; (CONTINUE CAREER is in the main menu since
+        jr nz,.new              ; 2026-12-20, Balázs); one exists: confirm
+        ld hl,cf_def
+        call lsel
         xor a
-.again: ld hl,cm_def
-        ld de,s_mcar
+        ld de,s_mcnew
         call menu_run
-        cp 2
-        jr nc,mode_menu2         ; back or ESC
         or a
-        jr nz,.cont
-        call career_new
-        ld a,(ne_cancel)        ; name entry left with ESC: back here
+        jr nz,.back             ; BACK / ESC
+.new:   call career_new
+        ld a,(ne_cancel)        ; name entry left with ESC
         dec a
-        jr z,.again
-        jr .go
-.cont:  call career_load
-        jr z,.go
-        ld de,s_nocar
-        ld a,3
-        call post_msg
-        ld a,1
-        jr .again
-.go:    ld a,GM_CAREER
+        jr z,.back
+        ld a,GM_CAREER
         ld (game_mode),a
         jp mission_start
+.back:  ld a,3                  ; the NEW GAME menu, on CAREER
+        jp mode_menu2.again
 
-cm_def:     db 3 : dw s_mcnew, s_mccont, s_mback
+; ---- MAIN MENU items (from menu.asm main_menu): with a career on the disk
+; (THEDEEP.CAR) CONTINUE CAREER comes first (Balázs 2026-12-20: continuing
+; it from NEW GAME -> CAREER was not logical).  A = line, in the 6-item
+; numbering -> A = chosen line in the same numbering, 0xFF = ESC; CONTINUE
+; CAREER starts the next career mission from here.
+mm_run: call career_load        ; Z: there is one
+        ld a,0
+        ld hl,mm_d6
+        jr nz,.n
+        inc a
+        ld hl,mm_d7
+.n:     ld (mm_c),a
+        ld b,a
+        ld a,(mm_l)             ; the line, set by menu.asm mm_pick; line 0
+        or a                    ; stays 0 (with a career: CONTINUE CAREER)
+        jr z,.l0
+        add a,b
+.l0:
+        ld de,s_mmain
+        call menu_run
+        cp 0xFF
+        ret z
+        ld b,a
+        ld a,(mm_c)
+        or a
+        ld a,b
+        ret z
+        sub 1
+        ret nc
+        pop hl                  ; CONTINUE CAREER: not back to main_menu
+        ld a,GM_CAREER
+        ld (game_mode),a
+        jp mission_start
+mm_c:       db 0
+mm_d6:      db 6 : dw s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
+mm_d7:      db 7 : dw s_mccont, s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
+cf_def:     db 2 : dw o_crepl_hu, s_mback
+            db 2 : dw o_crepl_en, s_mback
+
 
 
 ; HL = the Hungarian menu def; the English one follows it -> HL = the one

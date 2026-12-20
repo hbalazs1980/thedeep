@@ -821,7 +821,8 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
                ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!')],
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'JÁTÉKÁLLÁS MENTÉSE', 'SAVE GAME'),
-               ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.')],
+               ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
+               ('o_crepl', 'IGEN, FELÜLÍROM A MOSTANIT', 'YES, REPLACE THE CURRENT ONE')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 for _ov, _l in OVS.items():
     _o = []

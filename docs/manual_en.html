@@ -92,9 +92,12 @@ While loading (on an expanded machine THEDEEP.DAT is copied into memory now, cha
 In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or fire accept, and <kbd>ESC</kbd> goes back. The selection wraps around: <kbd>↑</kbd> on the top item jumps to the bottom one and <kbd>↓</kbd> on the bottom item to the top (also in the save slot and key lists).</p>
 <figure class="half"><img src="img/v54_en_menu.png"> <img src="img/v5_en_mode.png">
 <figcaption>Figure 1 – The main menu (the SAVED GAMES / CAREER item selected) and the game mode menu.</figcaption></figure>
+<figure class="half"><img src="img/v61_en_m1.png"> <img src="img/v61_en_cf.png">
+<figcaption>Figure 1d – Left: with a saved career, the first item of the main menu is CONTINUE CAREER. Right: then NEW GAME → CAREER (35 MISSIONS) first asks for confirmation, because the new career replaces the current one.</figcaption></figure>
 
 <table><tr><th style="width:32%%">Main menu</th><th>Function</th></tr>
-<tr><td>NEW GAME</td><td>Choose a game mode (chapter 4).</td></tr>
+<tr><td>CONTINUE CAREER</td><td>Only there (at the top, selected) when a career is saved (THEDEEP.CAR): starts with the briefing of the career's next mission (Figure 1d).</td></tr>
+<tr><td>NEW GAME</td><td>Choose a game mode (chapter 4). CAREER (35 MISSIONS) here always starts a new career.</td></tr>
 <tr><td>SAVED GAMES / CAREER</td><td>Submenu: LOAD SAVED GAME and SAVE GAME to one of the five save slots; a save made from the menu saves the career (see below).</td></tr>
 <tr><td>LOG AND HALL OF FAME</td><td>The patrol log of your career and the five best careers (chapter 4).</td></tr>
 <tr><td>MY UNIFORM</td><td>The service record of the saved career: your jacket with rank and medals, with festive music (see below).</td></tr>
@@ -164,7 +167,7 @@ There are now 35 missions in a new order, so a career begun with an older versio
 <h3>Saved games / career menu: saving from the main menu</h3>
 <p>The <b>SAVED GAMES / CAREER</b> item of the main menu opens a submenu: <b>LOAD SAVED GAME</b>, <b>SAVE GAME</b>, <b>BACK</b>. Both use the same five save slots as <kbd>F1</kbd>/<kbd>F2</kbd>.</p>
 <p><b>Saving from the menu = saving the career.</b> There is no mission running in the menu, so SAVE GAME saves the current career to the chosen slot: the captain's name, the career progress (next mission, rank, decorations, total GRT and ships) and the patrol log. On the slot page such a slot reads "CAREER: BALAZS" with "MISSION: 17   IN THE MAIN MENU" below it (the number of the next mission). Without a career (you have neither started nor loaded one, so there is no THEDEEP.CAR) the game does not save and says: <b>ONLY POSSIBLE WITH AN ACTIVE CAREER.</b></p>
-<p><b>Loading.</b> LOAD SAVED GAME goes on depending on where you saved. A game saved during a mission (<kbd>F1</kbd>) continues the mission where you left it. After loading a career saved from the menu <b>you stay in the main menu</b>: the game makes that career the current one (it writes it over THEDEEP.CAR and THEDEEP.LOG), the message line says "GAME LOADED.", and NEW GAME → CAREER → CONTINUE CAREER starts this captain's next mission; MY UNIFORM and the LOG show this captain too. During a mission <kbd>F2</kbd> cannot load a career saved from the menu (it holds no mission to continue): <kbd>ENTER</kbd> does nothing on such a slot.</p>
+<p><b>Loading.</b> LOAD SAVED GAME goes on depending on where you saved. A game saved during a mission (<kbd>F1</kbd>) continues the mission where you left it. After loading a career saved from the menu <b>you stay in the main menu</b>: the game makes that career the current one (it writes it over THEDEEP.CAR and THEDEEP.LOG), the message line says "GAME LOADED.", and CONTINUE CAREER in the main menu starts this captain's next mission; MY UNIFORM and the LOG show this captain too. During a mission <kbd>F2</kbd> cannot load a career saved from the menu (it holds no mission to continue): <kbd>ENTER</kbd> does nothing on such a slot.</p>
 <figure class="half"><img src="img/v54_en_cnone.png"> <img src="img/v54_en_slots.png"><figcaption>Figure 3a – Left, the SAVED GAMES / CAREER menu: SAVE GAME chosen without a career, the warning below. Right, the load page: slot 1 holds BALAZS's career saved from the main menu (mission 17 next), slot 2 a free patrol saved during the mission.</figcaption></figure>
 
 <h2 class="brk">4. Game modes and the career</h2>
@@ -314,7 +317,7 @@ The crew is on deck, a cheering crowd fills the quay, and fireworks rise over Va
 <figure><img src="img/v10_en_finale.png" style="width:72%"><figcaption>Figure 12 – The victory finale after mission 35.</figcaption></figure>
 
 <h3>Commander's name, patrol log, hall of fame</h3>
-<p>When you start a <b>new career</b> the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
+<p>A <b>new career</b> is started by NEW GAME → CAREER (35 MISSIONS). If there is a career already, the game first asks: <b>YES, REPLACE THE CURRENT ONE</b> / BACK (Figure 1d); you can keep the old one first with SAVED GAMES / CAREER → SAVE GAME. An existing career is continued with CONTINUE CAREER in the main menu. When you start a new career the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
 (joystick up/down) steps the current letter (space, A–Z, Hungarian accented letters, digits). <kbd>→</kbd> or fire moves to the next letter, <kbd>←</kbd> goes back, <kbd>ERASE</kbd> or <kbd>DEL</kbd> rubs out the previous letter (to correct it), <kbd>ENTER</kbd> finishes. <kbd>ESC</kbd> cancels the name entry and takes you back to the CAREER menu; your old career and patrol log are kept.</p>
 <p>The main menu item <b>LOG AND HALL OF FAME</b> first shows the <b>patrol log</b>: every mission of the career with its date, the tonnage and number of ships sunk, the number of aircraft shot down (AIR column) and
 how many tries it took. The mission in progress shows "UNDER WAY" and the tries so far. Totals (tonnage, ships, planes) are at the bottom. With more than 15 missions <kbd>SPACE</kbd> turns to the next page.</p>
