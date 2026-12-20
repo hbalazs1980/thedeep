@@ -30,7 +30,7 @@ def place():
             if st==2: e.poke('ships+%d'%(i*34+12),10)
         else: e.poke('ships+%d'%(i*34),0)
     # torpedoes: ours NE of the boat, an enemy one coming from the SW
-    x,y=SX+900,SY-900; e.poke('torps',1,0,0,x&255,x>>8,0,y&255,y>>8,0x20,0,0x10,0)
+    x,y=SX+1700,SY-1500; e.poke('torps',1,0,0,x&255,x>>8,0,y&255,y>>8,0x20,0,0x10,0)
     x,y=SX-2600,SY+1700; e.poke('torps+12',1,0,0,x&255,x>>8,0,y&255,y>>8,0x30,0,0x10,0x80)
     from emu import SYM
     a=e.b('seg_y')*0x4000+SYM['pa_st']-0x8000       # airc (code3 page): physical write

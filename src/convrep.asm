@@ -31,7 +31,7 @@ conv_rep:
         djnz .l
         jp msg_convoy
 
-; TAB chart: our torpedoes as white, the enemy's as red 3 x 3 dots (Balázs 2026-12-19; not real,
+; TAB chart: our torpedoes as white, the enemy's as red 5 x 5 discs (Balázs 2026-12-19; not real,
 ; so only with SETTINGS CHART CONTACTS on), then the plane (weapons.asm).
 ; Called from view2.asm (code2 is full).
 map_tp:
@@ -54,16 +54,20 @@ map_tp:
         ld (mk_x),de
         ld a,b
         ld (mk_y),a
-        sub 1
+        sub 2
         jr nc,.y
         xor a
-.y:     ld c,3
+.y:     ld c,5
         call ml_mark
-        ld bc,0x0101
         ld a,(ix+11)            ; bit 7: an enemy torpedo -> red (3),
         rlca                    ; ours white (2) (Balázs 2026-12-20)
         ld a,2
         adc a,0
+        ld bc,0x0201            ; a filled 5 x 5 disc (his wish: not a square
+        push af                 ; like a merchant's mark)
+        call mk_box
+        pop af                  ; (fill_box loses A)
+        ld bc,0x0102
         call mk_box
 .p:     pop ix
 .n:     pop bc
@@ -80,23 +84,3 @@ scr_cl2:
         ld (pm_col),a
         jp status_bar
 
-; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
-; at X1 (Balázs 2026-12-19) -> NZ: changed (sim.asm shows it on the panel); page 0/1
-ts_keys:
-        ld hl,time_scale
-        KEYHIT K_ERASE
-        jr nz,.dn
-        KEYHIT K_T
-        ret z
-        ld a,(hl)
-        inc a
-        cp 5
-        jr c,.st
-        xor a
-.st:    ld (hl),a
-        or 1
-        ret
-.dn:    ld a,(hl)
-        sub 1
-        ret c
-        jr .st

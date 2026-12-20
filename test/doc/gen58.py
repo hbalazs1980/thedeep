@@ -6,6 +6,6 @@ for l in ('hu','en'):
     s.p('pokes sub_depth+1 12','pokes ballast 128'); s.w(50)
     s.k('46',30)                         # our torpedo
     s.p('pokes torps+12 1 0 0 0x00 0x24 0 0x00 0xCC 0x20 0 0x10 0x80')   # an enemy one
-    s.w(60)
+    s.w(160)
     s.k('17',100); s.k('00',60); s.k('00',80); s.shot('m'); s.p('peeks torps 24','peeks sub_x 4')
     s.save('t58_'+l)

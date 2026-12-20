@@ -305,8 +305,9 @@ handle_input:
         xor a
         ld (map_frame),a
         call ts_show
-.nm:    call ts_keys            ; T faster, ERASE slower (convrep.asm)
-        call nz,ts_show
+.nm:    ld hl,ts_keys           ; T faster, ERASE slower (train.asm, code3)
+        call yc_hl
+        call c,ts_show
 .nt:    ; fixed keys 4 salvo, 5 decoy, 6 repair (subd.asm)
         ld hl,nf_keys
         call zc_hl

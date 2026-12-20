@@ -18,7 +18,7 @@ def prepare_shots():
               'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon', 'v37_hu_fan', 'v37_en_fan']:
         top = 46 if n.startswith(('v26', 'v37')) else 86     # taller picture since the panel got row 13
         Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, top, 704, 590)).save(os.path.join(SH, n + '.png'))
-    for n in ['hu_35', 'en_35']:
+    for n in ['hu_final', 'en_final']:   # gen60.py: finished career, main menu MY UNIFORM
         Image.open(os.path.join(img, 'uni', n + '.png')).convert('RGB').save(os.path.join(SH, n + '.png'))
 
 PAL = ['#2b1a7a', '#6a2a8a', '#b03a6a', '#e0604a', '#ff9a1a', '#ffd65a']  # title-screen sunset
@@ -58,7 +58,7 @@ T = {
   keys=[('Q / A', 'géptávíró előre / hátra'), ('← →', 'kormány'), ('W / S', 'ballaszt el / ki'), ('↑ ↓', 'mélységi kormány'),
         ('E', 'dízel / villanymotor'), ('C', 'kompresszor'), ('P', 'periszkóp fel / le'), ('Z / X', 'periszkóp forgatása'),
         ('SPACE', 'torpedó'), ('F', 'torpedó mélysége'), ('G', 'fedélzeti löveg'), ('J', 'Lewis-géppuska'), ('B', 'binokulár'), ('V', 'külső nézet'),
-        ('TAB', 'térkép'), ('Y / L', 'radar / mélységmérő'), ('N', 'nagyítás'), ('T', 'időgyorsítás'), ('1 2 3', 'rádió'), ('4 5 6', 'sortűz, olajcsel, javítás'), ('F1 / F2', 'mentés / betöltés'),
+        ('TAB', 'térkép'), ('Y / L', 'radar / mélységmérő'), ('N', 'nagyítás'), ('T / ERASE', 'időgyorsítás + / −'), ('1 2 3', 'rádió'), ('4 5 6 7', 'sortűz, olajcsel, javítás, vettem'), ('F1 / F2', 'mentés / betöltés'),
         ('H K D', 'feladat, billentyűk, sérülések'), ('ESC', 'szünet (M: főmenü)')],
   tips_h='JÓ TANÁCSOK A PARANCSNOKNAK',
   tips=['Nappal repülők járnak: merülj 15 m alá.', 'Találat után merülj 80 m alá, a termoklin alá. 100 m alatt recseg a test!',
@@ -105,7 +105,7 @@ T = {
   keys=[('Q / A', 'telegraph ahead / back'), ('← →', 'rudder'), ('W / S', 'flood / blow ballast'), ('↑ ↓', 'dive planes'),
         ('E', 'diesel / electric'), ('C', 'compressor'), ('P', 'periscope up / down'), ('Z / X', 'turn periscope'),
         ('SPACE', 'torpedo'), ('F', 'torpedo depth'), ('G', 'deck gun'), ('J', 'Lewis gun'), ('B', 'binoculars'), ('V', 'outside view'),
-        ('TAB', 'chart'), ('Y / L', 'radar / echo sounder'), ('N', 'zoom'), ('T', 'time warp'), ('1 2 3', 'radio'), ('4 5 6', 'salvo, decoy, repair'), ('F1 / F2', 'save / load'),
+        ('TAB', 'chart'), ('Y / L', 'radar / echo sounder'), ('N', 'zoom'), ('T / ERASE', 'time warp + / −'), ('1 2 3', 'radio'), ('4 5 6 7', 'salvo, decoy, repair, roger'), ('F1 / F2', 'save / load'),
         ('H K D', 'task, keys, damage'), ('ESC', 'pause (M: main menu)')],
   tips_h='ADVICE FOR THE CAPTAIN',
   tips=['Aircraft fly by day: dive below 15 m.', 'After a hit, go below 80 m, under the thermocline. Below 100 m the hull groans!',
@@ -346,7 +346,7 @@ def jc_inside(t, lang):
  <div class="abs" style="left:0;top:0;width:{FRONT}mm;height:2.2mm">{stripes(100,6)}</div>
  {hd(t['tips_h'])}<div style="font-size:2.5mm;line-height:1.36">{tips}</div>
  <div style="margin-top:3mm;font-size:2.4mm;line-height:1.36">
- <img src="file://{SH}/{lang}_35.png" class="shot" style="width:53mm;height:auto;border:.8mm solid #140626;border-radius:1mm">
+ <img src="file://{SH}/{lang}_final.png" class="shot" style="width:53mm;height:auto;border:.8mm solid #140626;border-radius:1mm">
  <div class="pix" style="font-size:2.5mm;color:#b03a6a;text-align:center;margin-top:1mm">{t['goal']}</div></div></div>''')
     x += FRONT
     parts.append(f'<div class="abs" style="left:{x}mm;top:0;width:{SPINE+FLAP}mm;height:{JH}mm;background:#fbf6ea"></div>')

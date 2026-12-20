@@ -17,8 +17,8 @@ for l in ('hu','en'):
     cut(T,c(171,407),'ally',l)
     cut(T,c(377,419),'hosp',l)
     cut(T,c(189,305),'plane',l)
-    cut('/tmp/sub/docs/img/v55_%s_tabtorp.png'%l,c(309,293,28,14),'torp',l,3)   # gen59's torpedo touches the own-boat frame
-    cut(T,c(209,385,28,24),'etorp',l,3)
+    cut(T,c(310,310,28,24),'torp',l,3)
+    cut(T,c(208,384,28,24),'etorp',l,3)
     cut(T,(140,226,212,270),'mines',l)
     cut('/tmp/sub/docs/img/v26_%s_mapaid.png'%l,(10,346,240,376),'port',l)
     cut(X,c(137,445),'wp',l)

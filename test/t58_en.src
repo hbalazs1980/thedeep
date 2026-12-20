@@ -153,7 +153,7 @@ wait 14
 up 46
 wait 30
 pokes torps+12 1 0 0 0x00 0x24 0 0x00 0xCC 0x20 0 0x10 0x80
-wait 60
+wait 160
 down 17
 wait 14
 up 17

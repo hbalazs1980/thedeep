@@ -133,6 +133,28 @@ ps_buf: ds 19
 ; CONTACTS on: columns 23..39 = "D:12,4 KM 225° X1" (Balázs 2026-12-20:
 ; "D: ..." short, so X1 / X4 stays, moved to columns 38..39)
 ; -> NZ: done; Z: lbl.asm draws X1 / X4 at column 33
+; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
+; at X1 (Balázs 2026-12-19) -> C: changed (sim.asm shows it on the panel); code3 (sim.asm calls it with yc_hl, flags kept)
+ts_keys:
+        ld hl,time_scale
+        KEYHIT K_ERASE
+        jr nz,.dn
+        KEYHIT K_T
+        ret z
+        ld a,(hl)
+        inc a
+        cp 5
+        jr c,.st
+        xor a
+.st:    ld (hl),a
+        scf                     ; C: changed (KEYHIT's AND / OR A clear it)
+        ret
+.dn:    ld a,(hl)
+        or a
+        ret z                   ; X1: stays (NC)
+        dec a
+        jr .st
+
 port_lbl:
         ld a,(sub_depth+1)
         cp 6
