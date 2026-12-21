@@ -63,37 +63,63 @@ career_menu:                    ; NEW GAME -> CAREER: always a new career
 ; numbering -> A = chosen line in the same numbering, 0xFF = ESC; CONTINUE
 ; CAREER starts the next career mission from here.
 mm_run: call career_load        ; Z: there is one
-        ld a,0
+        ld hl,mm_d4             ; no career: NEW GAME, SAVED GAMES, SETTINGS,
+        ld de,mm_m4             ; EXIT (Balázs 2026-12-21: PROGRESS only with
+        jr nz,.n                ; an active career)
         ld hl,mm_d6
-        jr nz,.n
-        inc a
-        ld hl,mm_d7
-.n:     ld (mm_c),a
+        ld de,mm_m6
+.n:     ld (mm_mp),de
+        push hl
+        ld a,(mm_l)             ; the line, set by menu.asm mm_pick, in the
+        or a                    ; 6-item numbering; 0 stays line 0 (with a
+        jr z,.l0                ; career: CONTINUE CAREER)
         ld b,a
-        ld a,(mm_l)             ; the line, set by menu.asm mm_pick; line 0
-        or a                    ; stays 0 (with a career: CONTINUE CAREER)
-        jr z,.l0
-        add a,b
-.l0:
+        ld c,0
+.f:     ld a,(de)               ; its place in this menu
+        cp b
+        jr z,.fd
+        inc de
+        inc c
+        jr .f
+.fd:    ld a,c
+.l0:    pop hl
         ld de,s_mmain
         call menu_run
         cp 0xFF
-        ret z
-        ld b,a
-        ld a,(mm_c)
-        or a
-        ld a,b
-        ret z
-        sub 1
-        ret nc
+        ret z                   ; ESC
+        ld e,a
+        ld d,0
+        ld hl,(mm_mp)
+        add hl,de
+        ld a,(hl)               ; -> 6-item numbering (menu.asm main_menu)
+        cp MM_PROG
+        jr z,.pr
+        cp MM_CONT
+        ret nz
         pop hl                  ; CONTINUE CAREER: not back to main_menu
         call log_load           ; the patrol log with the captain's name (was only
         ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
         ld (game_mode),a        ; next mission wrote an empty log over it,
         jp mission_start        ; Balázs 2026-12-21)
-mm_c:       db 0
-mm_d6:      db 6 : dw s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
-mm_d7:      db 7 : dw s_mccont, s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
+.pr:    xor a                   ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
+        ld hl,pr_def
+        ld de,y_mprog
+        call menu_run
+        cp 2
+        jr nc,.pb               ; BACK / ESC: the main menu, on PROGRESS
+        add a,2
+        ret
+.pb:    ld a,MM_PROG
+        ld (mm_l),a
+        jr mm_run
+MM_PROG     equ 0xFD
+MM_CONT     equ 0xFE
+mm_mp:      dw 0
+mm_d4:      db 4 : dw s_mnew, y_mgame, y_mset, s_mexit
+mm_m4:      db 0, 1, 4, 5
+mm_d6:      db 6 : dw s_mccont, s_mnew, y_mgame, y_mprog, y_mset, s_mexit
+mm_m6:      db MM_CONT, 0, 1, MM_PROG, 4, 5
+pr_def:     db 3 : dw s_mlog, y_muni, s_mback
 cf_def:     db 2 : dw o_crepl_hu, s_mback
             db 2 : dw o_crepl_en, s_mback
 

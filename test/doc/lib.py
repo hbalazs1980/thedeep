@@ -9,9 +9,9 @@ class S:
         s.o += ['wait 700','type              load "file:thedeep.com"|','wait 150','wait 400','wait 200','wait 100']
         s.k(46,150); s.p('pokes dc_seg 0')
         if s.lang=='en':
-            for _ in range(4): s.k(39)     # SETTINGS (item 4) -> LANGUAGE (page 1 item 1)
+            for _ in range(2): s.k(39)     # SETTINGS (item 2 with no career) -> LANGUAGE (page 1 item 1)
             s.k(46,200); s.k(39); s.k(46,180); s.k('1F',60)
-            for _ in range(4): s.k('3B')
+            for _ in range(2): s.k('3B')
         s.w(30); return s
     def noTour(s,n=6):
         for _ in range(n): s.p('pokes tr_seen 255','wait 30')

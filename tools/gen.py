@@ -579,8 +579,8 @@ STRINGS = [
  ('u_29', 'MÉLYEBBEN? @H VAGY @E: EMELKEDJ', 'IF DEEPER: @H OR @E TO RISE.'),
  ('t_30', '@P @Q: FORGASD, @S: NAGYÍTÁS X4', '@P @Q: TURN IT, @S: ZOOM X4'),
  ('u_30', 'KERESD A HAJÓKAT A LÁTÓHATÁRON.', 'SEARCH THE HORIZON FOR SHIPS.'),
- ('t_31', 'HAJÓ JÖN! CÉLOZZ ELÉ, @K: TORPEDÓ', 'A SHIP! AIM AHEAD OF IT, @K: TORPEDO'),
- ('u_31', 'CÉLZÁSI SEGÉD: A VONALAT A ▼ ALÁ!', 'AIMING AID: PUT THE LINE UNDER ▼'),
+ ('t_31', 'HAJÓ! @R: ELŐRE, @K: TORPEDÓ', 'A SHIP! @R: AHEAD, @K: TORPEDO'),
+ ('u_31', '▼ A VONALON? LŐJ! @C @D: FORDULJ', '▼ ON THE LINE: FIRE! @C @D: TURN'),
  ('t_32', 'VÁRJ, AMÍG SÜLLYED, VAGY LŐJ ÚJRA!', 'WAIT TILL IT SINKS, ELSE FIRE AGAIN!'),
  ('u_32', 'TANKERHEZ 2 TORPEDÓ KELL: ÚJRA @K!', 'A TANKER NEEDS 2 TORPEDOES: AGAIN @K!'),
  ('t_33', '@X: GYORSÍTS! IRÁNY A KIKÖTŐ (DNY)!', '@X: TIME WARP. HEAD FOR HARBOUR (SW)!'),
@@ -670,7 +670,8 @@ STRINGS = [
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
  ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'),
- ('y_mgame', 'JÁTÉKÁLLÁS / KARRIER', 'SAVED GAMES / CAREER'),   # main menu + its submenu title (Balázs 2026-12-19)          # main menu: the service record page (Balázs 2026-12-19)
+ ('y_mprog', 'ELŐREHALADÁS', 'PROGRESS'),     # main menu: log + uniform, only with a career (Balázs 2026-12-21)
+ ('y_mgame', 'JÁTÉKÁLLÁS', 'SAVED GAMES'),   # main menu + its submenu title (Balázs 2026-12-19)          # main menu: the service record page (Balázs 2026-12-19)
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
  ('y_les1', 'TÁJÉKOZÓDÁS: NÉZETEK, TÉRKÉP, RADAR', 'NAVIGATION: VIEWS, CHART, RADAR'),
  ('y_les2', 'MERÜLÉS ÉS MÉLYSÉGMÉRŐ', 'DIVING, ECHO SOUNDER'),

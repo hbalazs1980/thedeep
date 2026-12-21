@@ -18,7 +18,7 @@ def car(path,mn,rank,med,tons,ships):
 def start(X,mn,rank,med,tons,ships,bm,tries=None):
     d='/tmp/c62_%s_%s'%(lang,X); e=Emu(d,lang); e.boot()
     car(d+'/thedeep.car',mn,rank,med,tons,ships); mk_log(d+'/thedeep.log',mn,bm,tries)
-    for _ in range(4): e.key('DOWN',30)       # SETTINGS and back: the menu re-reads THEDEEP.CAR
+    for _ in range(2): e.key('DOWN',30)       # SETTINGS (no career: item 2) and back: the menu re-reads THEDEEP.CAR
     e.key('SPACE',200); e.key('ESC',200)
     return e,d
 def save(e,d,n): e.shot(n); shutil.copy('%s/%s.png'%(d,n), I+'v62_%s_%s.png'%(lang,n))
@@ -28,7 +28,7 @@ def px(e,d,x,y):
 def bluepage(e,d):                            # text page: dark blue at (300,180)
     r,g,b=px(e,d,300,180); return r<40 and g<40 and b>60
 def brief(e,d,n):
-    for _ in range(5): e.key('UP',30)         # KARRIER FOLYTATÁSA
+    for _ in range(4): e.key('UP',30)         # KARRIER FOLYTATÁSA (from SETTINGS, item 4 of 6)
     e.key('SPACE',1500)
     for i in range(8):
         if bluepage(e,d): break

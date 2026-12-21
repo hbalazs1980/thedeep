@@ -77,6 +77,8 @@ for c in range(16000 // CELL, 48640 // CELL + 1):
 FEAT = [
     (1000, 61000, 7200, 250, 110),    # Malta
     (800, 51200, 3000, 170, 120),     # Gozo
+    (4600, 63500, 2600, 120, 110),    # south-east Malta (Balázs: the bay's south shore was missing
+                                      # 2.6..8 km away, beyond the near-coast cells)
     (4000, 0, 12800, 600, 200),       # Sicily coast hills (K_w must stay < 65536)
     (1600, 0, 6400, 1100, 255),       # Sicilian mountains
     (58800, 57400, 5600, 130, 70),    # Lampedusa

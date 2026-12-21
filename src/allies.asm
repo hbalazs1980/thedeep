@@ -92,9 +92,7 @@ sv_fire:
         inc b                   ; B = torpedoes
         srl a
         neg                     ; first offset -((n-1)/2), then +1 each
-        ld hl,(view_brg)
-        push hl
-        ld hl,(sub_head)
+        ld hl,(sub_head)        ; the fan round the bow
         push hl
         call .add
 .l:     push bc
@@ -105,15 +103,8 @@ sv_fire:
         djnz .l
         pop hl
         ld (sub_head),hl
-        pop hl
-        ld (view_brg),hl
         ret
-.add:   ld c,a
-        ld hl,view_brg+1
-        add a,(hl)
-        ld (hl),a
-        ld hl,sub_head+1
-        ld a,c
+.add:   ld hl,sub_head+1
         add a,(hl)
         ld (hl),a
         ret

@@ -289,13 +289,12 @@ fire_torpedo:
         inc de
         ld bc,6
         ldir
-        ; direction
-        ld a,(view_mode)
-        or a
-        ld hl,(view_brg)
-        jr z,.dir
+        ; direction: always the bow (Balázs 2026-12-21, his card "Igen, csak
+        ; orrirányba": British boats fired ahead and aimed the whole boat)
+        ld hl,0                 ; the view swings to the bow, so you see
+        ld (peri_rel),hl        ; where it runs
         ld hl,(sub_head)
-.dir:   ld de,128               ; rounded to the byte (the high byte alone
+        ld de,128               ; rounded to the byte (the high byte alone
         add hl,de               ; ran up to 1.4 degrees left of the aim:
         ld (ix+8),h             ; Balázs saw them go left, 2026-12-18)
         ld (ix+9),low 4570      ; 5000 yards

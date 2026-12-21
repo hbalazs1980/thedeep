@@ -12,12 +12,12 @@ coast_draw:
         ld a,(sub_y+1)
         call .c0
         ld (cd_cy),a
-        ld b,5
+        ld b,6                  ; 6 x 6 cells round the nearest cell corner
 .ry:    push bc
         ld a,(sub_x+1)
         call .c0
         ld (cd_cx),a
-        ld b,5
+        ld b,6                  ; hold every cell within 2.6 km
 .rx:    push bc
         call cd_cell
         ld hl,cd_cx
@@ -29,10 +29,11 @@ coast_draw:
         pop bc
         djnz .ry
         jp cd_harb
-.c0:    rrca                    ; cell = metres >> 10, minus 2
-        rrca
+.c0:    add a,2                 ; first cell = (metres + 512) >> 10, minus 3
+        rrca                    ; (5 x 5 round the boat's own cell missed a
+        rrca                    ; shore 2.2 km away, Balázs 2026-12-21)
         and 63
-        sub 2
+        sub 3
         ret
 
 cd_cell:
