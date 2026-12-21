@@ -169,5 +169,6 @@ aim_x:      dw 0
 ; | (width in 16 m) - 1, left to right: Fort Ricasoli, its breakwater light,
 ; the harbour mouth with Fort St Angelo inside, St Elmo light, Fort St Elmo,
 ; Valletta on its bastions with the Carmelite dome, St Paul's spire and St
-; John's two towers
-hb_sky: db 31,38,10,40,1,42,56,1,48,8,37,66,81,96,120,96,82,144,74,104,81,104,0
+; John's two towers, Floriana, a dockyard crane
+hb_sky: db 9,18,27,32,27,33,16,10,24,48,16,1,24,41,56,64,56,41,24,1,16,56,9,16,25,35,48,33,40,49,64,73
+        db 80,73,88,104,120,128,120,104,81,88,81,96,112,160,112,81,72,81,112,120,89,120,112,73,65,42,32,41,1,25,80,0

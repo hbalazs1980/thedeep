@@ -26,7 +26,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 | `THEDEEP1.SAV` … `THEDEEP5.SAV` | játékállások, öt mentési hely (F1 ment, F2 tölt; a játék hozza létre) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
 | `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója (benne a teljesített bónuszfeladatok) és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
-| `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK ÁTDEFINIÁLÁSA) |
+| `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK) |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
 
@@ -36,7 +36,7 @@ LOAD "THEDEEP.COM"
 
 Mappában például: `:CD \JATEKOK\THEDEEP`, utána `LOAD "THEDEEP.COM"`. A kártya legyen írható, különben a mentés nem működik.
 
-Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be.
+Kilépés: a főmenü **KILÉPÉS** pontja visszaad az IS-BASIC-be.
 
 ## Menük
 
@@ -44,7 +44,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Főmenü:** karrier folytatása (ha van karrier), új játék, játékállás (betöltés, mentés), előrehaladás (csak aktív karrierrel: napló és dicsőséglista, zubbonyom), beállítások (nehézség, nyelv, irányítás, billentyűk, zene, segédek), kilépés. Minden almenü legalsó pontja a VISSZA.
 * **Beállítások:** zene, célzási segéd (sárga ▼), térképjelölések, égbolt rajza, szonárcsippanás, játékzene. A kényelmi segédek kikapcsolhatók, ha valósághűbben játszanál. Az F3 bárhol ki-be kapcsolja a zenét.
 * **Billentyűk átdefiniálása:** a játék 34 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük, a joystick és a rögzített 4/5/6/7 gomb (sortűz, olajcsel, vészjavítás, rádióválasz) nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
-* **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS almenüje betölt és ment: a menüből mentett állás a karriert (kapitány, karrier, hadinapló) menti, betöltése után a főmenüben folytatod; karrier nélkül: „CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.” A küldetés közben mentett állás a küldetést folytatja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS A JÁTÉKBÓL.
+* **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS almenüje betölt és ment: a menüből mentett állás a karriert (kapitány, karrier, hadinapló) menti, betöltése után a főmenüben folytatod; karrier nélkül: „CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.” A küldetés közben mentett állás a küldetést folytatja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS.
 * **Játékmód:** kiképzés (külön menü tíz leckével: kezelőszervek, tájékozódás, merülés és mélységmérő, támadás, hazatérés, fegyverek, rejtőzés a repülő elől, társas küldetés, vészjavítás, olasz tengeralattjáró; az üzenetsor mindig kiírja a billentyűt is), szabad őrjárat (beállítható időjárás, napszak, hajók, repülők, olasz tengeralattjárók), véletlen küldetés, karrier (35 küldetés).
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 35. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
 * **Műszerfal:** a ballaszttartályok csöve felirata BALLASZT (korábban TANK).

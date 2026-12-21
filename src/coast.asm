@@ -265,7 +265,7 @@ cd_harb:
         call cd_zm
         ld a,l
         ld (cd_t),a             ; u = pixels per unit
-        ld b,24                 ; left end: 24 units left of the mark
+        ld b,28                 ; left end: 28 units left of the mark (St Angelo)
         ld e,a
         ld d,0
         ld hl,(cd_xc)
