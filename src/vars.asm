@@ -225,7 +225,6 @@ echo_n:     db 0            ; samples recorded (up to ECHO_N)
 ECHO_N      equ 128
 echo_buf:   ds 2*ECHO_N     ; seabed, own depth (m)
 ext_view:   db 0
-ext_ys:     db 0            ; outside view surface row (view2.asm, train.asm)
 bino:       db 0
 gun_ammo:   db 0
 mg_rnd:     dw 0            ; Lewis rounds left: ten 47-round pans (subq.asm mq)
@@ -248,6 +247,8 @@ SAVE_END:
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
 tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu
+ext_ys:     db 0            ; outside view surface row (view2.asm, train.asm); NOT in the
+                            ; save area: the save size must stay as BUILD 242 (TDPE)
 
 ; ship renderer work
 rs_xc:      dw 0
