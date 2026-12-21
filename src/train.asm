@@ -165,6 +165,12 @@ ext_ships:
         ret nc                  ; the surface is not in the picture
         sub 9                   ; rows above 0 wrap to >= 200: hline skips them
         ld (.y+1),a
+        ld a,(sub_depth+1)      ; true scale (3 rows per metre both ways); shallower
+        sub 14                  ; than 14 m only a ship within 45 m, which is one
+        sbc a,a                 ; that rams us (ships.asm ship_ram): a ship beside
+        and 45-160              ; us must not seem to touch our tower
+        add a,160
+        ld (.c+1),a
         ld ix,ships
         ld b,MAX_SHIPS
 .l:     push bc
@@ -175,7 +181,7 @@ ext_ships:
         or a
         jr nz,.n
         ld a,(ix+SH_DIST)
-        cp 160
+.c:     cp 160
         jr nc,.n
         ld a,(sub_head+1)
         ld c,a
@@ -198,15 +204,14 @@ ext_ships:
         ld c,16                 ; freeboard and the hull to ~2 m under water
         ld a,1
         call fill_box
-        push hl                 ; then the bottom, 12 m shorter at each end
-        ld hl,36
-        add hl,de
+        push bc                 ; the bottom, 12 m shorter at each end
+        ld bc,36
         ex de,hl
-        pop hl
-        push de
-        ld de,-36
-        add hl,de
-        pop de
+        add hl,bc
+        ex de,hl
+        or a
+        sbc hl,bc
+        pop bc
         ld c,8
         ld a,1
         call fill_box

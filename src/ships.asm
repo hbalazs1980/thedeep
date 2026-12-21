@@ -685,14 +685,16 @@ ship_tick:
         ld h,(ix+7)
         call .outchk
         jr c,.gone
+        ld a,(ix+SH_TYPE)
+        cp T_ESUB
+        jp z,esub_tick
+        call ship_ram           ; every surface ship can hit our tower
         ld a,TF_ALLY
         call ty_flag
         jp nz,ally_tick
         ld a,(ix+SH_TYPE)
         cp T_HOSP
         jp z,hosp_tick
-        cp T_ESUB
-        jp z,esub_tick
         call enemy_gun
         ld a,TF_ESCORT
         call ty_flag
@@ -844,32 +846,37 @@ merchant_tick:
         jp ship_move
 
 ; ---------------------------------------------------------------------
-destroyer_tick:
-        ; ramming
+; collision: any surface ship within 45 m while we are shallower than 14 m
+; (our tower top is at depth-7.4 m, a keel at 5 m)
+; (Balazs 2026-12-21: the ship over us must not touch our tower in the
+; outside view "kiveve ha valoban utkozunk"; the outside view draws the keel
+; only from 14 m, see train.asm ext_ships)
+ship_ram:
         ld l,(ix+SH_DIST)
         ld h,(ix+SH_DIST+1)
         ld de,45
         or a
         sbc hl,de
-        jr nc,.noram
+        ret nc
         ld a,(sub_depth+1)
-        cp 12
-        jr nc,.noram
+        cp 14
+        ret nc
         ld a,(clk_sec)          ; at most every 4 game s (also during a depth-charge run)
         and 3
-        jr nz,.noram
+        ret nz
         ld c,1                  ; the tower: periscope (<25%) and radio go first
         ld a,30
         call add_damage_z
-        ld a,12                 ; the blow forces the boat under the keel (one hit per pass)
+        ld a,14                 ; the blow forces the boat under the keel (one hit per pass)
         ld (sub_depth+1),a
         ld de,m_ram
         ld a,2
         call game_msg
         ld a,FX_BOOM
         ld b,PAN_C
-        call snd_play
-.noram:
+        jp snd_play
+
+destroyer_tick:
         ; detection every 4 ticks (staggered)
         ld a,(clk_sec)
         add a,(ix+SH_PING)
