@@ -9,7 +9,7 @@
 ; dp3 moved to air.asm (airc) 2026-12-17 for room
 
 ; ---- drawing helpers for plane.asm (resident code3)
-; A = (pl_w * C) / 8
+; A = (pl_w * C) / 16
 pl_mul: ld a,(pl_w)
         ld e,a
         ld d,0
@@ -20,6 +20,8 @@ pl_mul: ld a,(pl_w)
         add hl,de
         jr .m
 .d:     srl h
+        rr l
+        srl h
         rr l
         srl h
         rr l
@@ -86,4 +88,17 @@ hb_col: ld a,HB_COL
         jr nz,.r
         ret
 
+; a bar of the plane's outline: hline, but K rows high (dp3 sets K)
+pl_hl:  ld c,1
+        ld a,1                  ; colour 1 (pl_col is always 1)
+        jp fill_box
 
+pl_out: db 0                    ; (from air.asm, room)
+
+; ---- aircraft tables by type (moved from the airc overlay 2026-12-21 for
+; the bigger outlines; read only while code3 is mapped)
+ar_msgs:    dw y_apl0, y_apl1, y_apl2, y_apl3
+ar_spds:    db 70, 105, 125, 95         ; m per game second (250/380/450/340 km/h)
+ar_dmgb:    db 4, 6, 9, 12              ; bomb damage % = this + 0..15
+ar_hitc:    db 77, 102, 115, 140        ; hit chance on a friendly ship (/256)
+ar_span:    dw 541, 431, 409, 281       ; half span px at X1 * 8 (26.5/21.2/20.1/13.8 m)

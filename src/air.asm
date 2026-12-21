@@ -474,10 +474,10 @@ dp3:
         ld hl,(pa_dist)         ; height above the horizon: grows closer
         ld de,250
         call div16
-        ld a,l                  ; (rows 32 .. 52: at Lewis range clear of
-        cp 20                   ; the sight's text rows 12 .. 31, 2026-12-17)
-        jr c,.y
-        ld a,20
+        ld a,l                  ; (rows 40 .. 52: at Lewis range the taller
+        cp 12                   ; outlines clear the sight's text rows 12 .. 31,
+        jr c,.y                 ; 2026-12-17 / 2026-12-21)
+        ld a,12
 .y:     ld b,a
         ld a,(pa_alt)
         cp 60
@@ -488,7 +488,7 @@ dp3:
         srl a
         add a,b
         ld b,a
-.al:    ld a,HORIZON-4-20
+.al:    ld a,HORIZON-4-12
         add a,b
         cp HORIZON-1
         jr c,.y2
@@ -525,28 +525,30 @@ dp3:
         jr z,.s3
         ld a,255                ; very close: it fills the view
 .s3:    ld (pl_w),a
-        ld a,(pa_typ)           ; the rows of its outline
-        add a,a
-        add a,a
-        add a,a
-        add a,a
-        ld l,a
-        ld h,0
-        ld de,ar_shape          ; 16 bytes per type
-        add hl,de
+        ld hl,ar_shape          ; the entries of its outline
+        ld a,(pa_typ)
+        or a
+        jr z,.row
+        ld b,a
+.sk:    ld a,(hl)               ; skip the earlier types
+        inc hl
+        cp 0x80
+        jr nz,.sk
+        djnz .sk
 .row:   ld a,(hl)
         cp 0x80
-        jr z,.fire
+        jp z,.fire
         inc hl
-        ld c,a                  ; the outline grows taller as it comes
-        ld a,(pl_w)             ; closer (Balazs: "only a line"): each row
-        rlca                    ; K = pl_w/16 + 1 pixels high, rows K apart
-        rlca
-        rlca
+        ld c,a                  ; dy; the outline grows as it comes closer
+        ld a,(pl_w)             ; (Balazs: "only a line"): K = (pl_w/16+1)/2,
+        rlca                    ; so the outline shows from 16 px half span;
+        rlca                    ; farther (K 0) only the one-unit bars, a
+        rlca                    ; pixel high: the wing line
         rlca
         and 15
         inc a
-        ld (pl_hl+1),a
+        srl a
+        ld e,a
         ld b,a
         xor a
 .k:     add a,c
@@ -554,11 +556,25 @@ dp3:
         push hl
         ld hl,pl_y
         add a,(hl)
-        ld b,a                  ; the row
         pop hl
+        ld d,a                  ; the row
+        ld c,(hl)               ; rows
+        inc hl
+        xor a
+        ld b,e
+.kr:    add a,c
+        djnz .kr                ; (K 0: 256 times, still 0)
+        or a
+        jr nz,.hk
+        dec c
+        jr nz,.skp
+        inc a
+.hk:    ld (pl_hl+1),a          ; rows * K pixels high
+        ld a,d
+        ld b,a
         cp HORIZON              ; under water: not drawn
         jr c,.dr
-        inc hl
+.skp:   inc hl
         inc hl
         jr .row
 .dr:        ld c,(hl)               ; inner (eighths of the half span)
@@ -598,7 +614,7 @@ dp3:
         inc hl
         call pl_hl
 .nx:    pop hl
-        jr .row
+        jp .row
 
 ; shot down (pa_st 4): flames and smoke as on a burning ship (fire.asm
 ; sf_one, Balázs: "lángoljon és füstöljön ... mint a hajók"): a hull of the
@@ -729,28 +745,24 @@ hb_draw:
         jp hb_col               ; plane.asm
 
 ; ---- tables, by type: 0 CANT Z.506B, 1 SM.79, 2 Ju 88, 3 Ju 87
-ar_msgs:    dw y_apl0, y_apl1, y_apl2, y_apl3
-ar_spds:    db 70, 105, 125, 95         ; m per game second (250/380/450/340 km/h)
-ar_dmgb:    db 4, 6, 9, 12              ; bomb damage % = this + 0..15
-ar_hitc:    db 77, 102, 115, 140        ; hit chance on a friendly ship (/256)
-ar_span:    dw 541, 431, 409, 281       ; half span px at X1 * 8 (26.5/21.2/20.1/13.8 m)
-; outline seen nose on: rows (dy, inner, outer in eighths of the half
-; span; inner 0 = one bar), 0x80 ends; 16 bytes per type
+; outline seen nose on: entries (dy, rows, inner, outer); dy and rows in
+; units of K = pl_w/32+1 pixels, inner/outer in 16ths of the half span
+; (inner 0 = one bar), 0x80 ends each type (Balazs 2026-12-21: "ilyen
+; bénán néz ki?" - was 5 one-unit bars in eighths)
 ar_shape:
-        db 0,0,8,  1,0,1,  2,2,2,  3,1,3, -1,0,0,  0x80   ; CANT: wings, nose, struts, floats, fin
-        db 0,0,8,  1,0,1,  1,3,4, -1,0,1, -2,0,0,  0x80   ; SM.79: three engines, hump, fin
-        db 0,0,8,  1,2,3,  1,0,1, -1,0,0, -2,0,0,  0x80   ; Ju 88: two engines, fin
-        db -1,0,1, 0,1,3, -1,4,8,  1,3,3, -2,0,0,  0x80   ; Ju 87: inverted gull wings, spats
-; a bar of the plane's outline: hline, but K rows high (dp3 sets K)
-pl_hl:  ld c,1
-        ld a,1                  ; colour 1 (pl_col is always 1)
-        jp fill_box
+        ; CANT Z.506B: high wing, three engines, struts, two floats, fin
+        db 0,1,0,16,  -1,3,0,2,  -1,3,5,7,  1,4,4,4,  5,2,3,7,  -6,5,0,0,  0x80
+        ; SM.79: wing thick at the root, three engines, the hump, fin
+        db 0,1,0,16,  1,1,0,9,  -1,3,5,7,  -1,4,0,2,  -3,2,0,1,  -7,4,0,0,  0x80
+        ; Ju 88: wing, two big nacelles, glazed nose, tailplane, fin
+        db 0,1,0,16,  -1,3,4,6,  -1,3,0,2,  1,1,0,7,  -2,1,0,3,  -7,5,0,0,  0x80
+        ; Ju 87: inverted gull wing, spatted legs, fin
+        db 1,1,0,6,  0,1,6,16,  -1,3,0,2,  2,3,4,5,  5,1,3,6,  -5,4,0,0,  0x80
 pl_x:   dw 0
 pl_y:   db 0
 pl_w:   db 0
 pl_in:  db 0
 pl_col: db 1
-pl_out: db 0
 ar_d:   dw 0
 ; the plane: pa_st .. pa_dist are copied to code2 (gun_tick)
 pa_st:  db 0                    ; 0 none, 1 approaching, 3 leaving, 4 falling
