@@ -71,7 +71,16 @@ lo_mission:
 .t:     ld a,(mis_result)
         dec a
         jr nz,.sv
+        call bl.test            ; bonus task done (src/bonus.asm): bn_st bit 7
+        jr z,.nb                ; and bit 7 of the tries byte (tries <= 99)
+        ld hl,bn_st
+        set 7,(hl)
         call log_ent
+        inc hl
+        inc hl
+        inc hl
+        set 7,(hl)
+.nb:    call log_ent
         ld de,(score_t)
         ld (hl),e
         inc hl
@@ -670,15 +679,23 @@ lg_row:
         inc hl
         inc hl
         ld a,(hl)
-        or a
+        push af
+        and 0x7F                ; bit 7: bonus task done (2026-12-21)
         ld de,l_dash4
         jr z,.nd
         ld l,a
         ld h,0
         ld b,5
         call pnum
-        jr .dt
+        jr .db
 .nd:    call pstr
+.db:    pop af
+        rla
+        jr nc,.dt
+        ld a,2
+        ld (txt_fg),a
+        ld a,'B'
+        call pchar
 .dt:    pop bc                  ; the date last: a long one (16) may run
         ld a,1                  ; into the blanks before the tons
         ld (txt_fg),a

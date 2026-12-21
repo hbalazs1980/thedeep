@@ -399,8 +399,7 @@ br_entry:
         call scr_text
         ld a,(game_mode)
         or a                    ; GM_TUT: the goal of the lesson
-        jr nz,.ob
-        jr .wait
+        jp z,.wait
 .ob:    call ob_entry
         ld a,(mis_rec+MR_FLAGS)
         and 1
@@ -451,6 +450,8 @@ br_entry:
 .ngt:   ld de,s_night
         call pstr
 .nnt:   call al_entry
+        call bb.id              ; a bonus task will follow (2026-12-21)
+        call nz,bb.brow
 .wait:  ld de,o_bsp_hu            ; SPACE starts, ESC goes back to the main menu
         ld a,(lang)
         or a
@@ -479,6 +480,8 @@ s_hm00: db ":",0x30,0x30,0
 ; apply mis_rec to a fresh game state (moved from mission.asm for code3 room)
 am_entry:
         call subc_load
+        call bb.id              ; bonus task of this career mission (bonus.asm)
+        ld (bn_st),a
         ld ix,mis_rec
         ld a,(ix+MR_HOUR)
         ld (clk_hour),a

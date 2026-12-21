@@ -128,7 +128,6 @@ port_map:
         call pstr
         pop ix
         ret
-ps_buf: ds 19
 ; bridge / binoculars label row (lbl.asm, not in the title demo), CHART
 ; CONTACTS on: columns 23..39 = "D:12,4 KM 225° X1" (Balázs 2026-12-20:
 ; "D: ..." short, so X1 / X4 stays, moved to columns 38..39)
@@ -716,4 +715,5 @@ tp_flags:                       ; C = bit0 (dud) on entry
         set 1,c
 .ne:    ret
 
+ps_buf: ds 19
         ASSERT high ps_buf == high (ps_buf+18)

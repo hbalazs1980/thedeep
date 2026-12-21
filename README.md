@@ -25,7 +25,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 |---|---|
 | `THEDEEP1.SAV` … `THEDEEP5.SAV` | játékállások, öt mentési hely (F1 ment, F2 tölt; a játék hozza létre) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
-| `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
+| `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója (benne a teljesített bónuszfeladatok) és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
 | `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK ÁTDEFINIÁLÁSA) |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
@@ -130,6 +130,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
+* **Bónuszfeladatok és különleges kitüntetések:** 10 karrierküldetésben (5., 7., 9., 12., 17., 20., 23., 27., 30., 33.) a fő feladat után a rádió nem kötelező bónuszfeladatot ad (pl. „BÓNUSZ: SÜLLYESZD EL A KÍSÉRŐT IS!”), a máltai kikötésig teljesíthető; a H lap alja és az értékelés mutatja. Hat kitüntetés csak érte jár (Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt pálmával, Érdemlégió, OBE, DSO harmadszor), szalagjuk a zubbonyon egy második sorba kerül; a hadinaplóban B jelzi.
 
 ## Amiben az Enterprise-t használja ki
 

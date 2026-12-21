@@ -27,6 +27,8 @@ mission_tick:
         dec (hl)
 .ng:
         call phase_tick
+        ld hl,bn_tick           ; bonus task announcement (mission.asm), after
+        call yc_hl              ; the phase message so that it stays
         ld a,(game_mode)
         cp GM_FREE
         ret z

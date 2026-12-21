@@ -70,6 +70,7 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld a,3
         ld (txt_fg),a
         call help_time
+        call bh.hrow            ; bonus task rows 19-20 (2026-12-21)
 .np:    ld de,h_now
         ld b,9
         ld c,1

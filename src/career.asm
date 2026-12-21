@@ -5,6 +5,7 @@
 ; award after a successful career mission: rank, medals
 ca_award:                       ; award, then the service record page
         call ca_aw
+        call bnew
         jp ca_uniform
 ca_aw:
         ld hl,(car_tons)
@@ -92,9 +93,14 @@ ca_view:
         ld bc,CAR_LEN
         call file_read
         jr nz,.none
+        ld hl,car_cap           ; and its patrol log: bonus tasks (bheld)
+        ld de,log_name
+        ld bc,LOG_LEN
+        call file_read
         xor a
         ld (new_rank),a
         ld (new_medals),a
+        ld (new_bm),a
         call music_finale
         call ca_uniform
         jp music_title
@@ -161,7 +167,32 @@ ca_uniform:
         ld b,19
         ld a,2
         call scr_ctext
-        ld de,s_umis
+        call bheld              ; bonus tasks done so far (2026-12-21),
+        ld a,d                  ; shown once there is one
+        or a
+        jr z,.u2
+        push de
+        ld de,o_ubon_hu
+        call lgc
+        ld b,20
+        ld c,2
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        pop de
+        ld a,d
+        ld l,a
+        ld h,0
+        ld b,1
+        cp 10
+        jr c,.u1
+        inc b
+.u1:    call pnum
+        ld de,o_u10_hu
+        call lgc
+        call pstr
+.u2:    ld de,s_umis
         ld b,21
         ld c,2
         ld a,1
@@ -246,7 +277,44 @@ ca_uniform:
         inc b
 .nx:    inc c
         jr .nm
-.done:  jp scr_wait
+.done:  ld a,(new_bm)           ; bonus-only medals (2026-12-21)
+        ld c,0
+.bl:    or a
+        jr z,.bw
+        rra
+        jr nc,.bn
+        push af
+        push bc
+        ld a,b
+        cp 25
+        jr nc,.bk
+        ld de,s_award
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,1
+        ld (txt_fg),a
+        ld a,' '
+        call pchar
+        pop bc
+        push bc
+        ld a,c
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,bm_strs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call lgc
+        call pstr
+.bk:    pop bc
+        pop af
+        inc b
+.bn:    inc c
+        jr .bl
+.bw:    jp scr_wait
 medal_strs: dw d_0, d_1, d_2, d_3, d_4, d_5, d_6, d_7
 
 ; 16-colour box: B = y, C = h, D = x byte, E = width bytes, A = colour index
@@ -287,6 +355,7 @@ fill16:
         jr nz,.row
         ret
 f16_c:  db 0
+dm_x:   db 0
 
 ; sleeve rings by rank (gold = index 2), both cuffs
 draw_rank:
@@ -371,12 +440,15 @@ ring_tab:
 
 ; ribbons + medals in order of precedence
 draw_medals:
+        call bheld
+        ld a,e
+        ld (bn_hd),a
         ld a,RIB_X
         ld (dm_x),a
         ld hl,med_order
 .lp:    ld a,(hl)
         cp 0xFF
-        ret z
+        jp z,draw_brow
         push hl
         ld b,a
         ld a,(car_medals)
@@ -431,13 +503,47 @@ draw_medals:
         ld e,1
         ld a,2
         call fill16
-.nb:    ld a,(dm_x)
+.nb:    pop hl                  ; second bar to the DSO (bonus, 2026-12-21):
+        push hl                 ; two marks instead of the middle one
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        ld a,(hl)
+        cp 0x20
+        jr nz,.n2
+        ld a,(bn_hd)
+        and 0x20
+        jr z,.n2
+        ld a,3
+        call .bar2
+        ld a,2
+        call .bar1
+        ld a,2
+        call .bar3
+.n2:    ld a,(dm_x)
         add a,5
         ld (dm_x),a
 .nx:    pop hl
         ld de,5
         add hl,de
-        jr .lp
+        jp .lp
+; A = colour: 1 byte mark on the ribbon at dm_x + 1 / 2 / 3
+.bar1:  ld e,1
+        jr .bar
+.bar2:  ld e,2
+        jr .bar
+.bar3:  ld e,3
+.bar:   ld d,a
+        ld a,(dm_x)
+        add a,e
+        ld e,d
+        ld d,a
+        ld a,e
+        ld b,RIB_Y+3
+        ld c,2
+        ld e,1
+        jp fill16
 ; medal sprite A below the ribbon at dm_x
 .spr:   ld l,a
         ld h,0
@@ -480,6 +586,133 @@ med_order:
         db 0x01 : dw rib_star : db 3, 0x80
         db 0x02 : dw rib_afr : db 3, 0
         db 0xFF
+; bonus-only ribbons (2026-12-21): a second row above the first, in the
+; picture band above it (tools/pics.py P_RIB2: 0 navy 1 navyd 2 white
+; 3 black 4 red 5 blue 6 green 7 grey); held bit, 5 stripes
+draw_brow:
+        ld a,RIB_X+1
+        ld (dm_x),a
+        ld hl,bm_order
+.l:     ld a,(hl)
+        or a
+        ret z
+        push hl
+        ld b,a
+        ld a,(bn_hd)
+        and b
+        jr z,.x
+        inc hl
+        ld a,(dm_x)
+        ld d,a
+        ld c,5
+.s:     push bc
+        push de
+        push hl
+        ld a,(hl)
+        ld b,RIB_Y-8
+        ld c,7
+        ld e,1
+        call fill16
+        pop hl
+        pop de
+        pop bc
+        inc hl
+        inc d
+        dec c
+        jr nz,.s
+        ld a,(dm_x)
+        add a,5
+        ld (dm_x),a
+.x:     pop hl
+        ld de,6
+        add hl,de
+        jr .l
+bm_order:
+        db 0x10, 7,4,7,4,7      ; OBE (military): pink, pearl grey edges and centre
+        db 0x01, 4,4,5,4,4      ; Greek War Cross 1940: red, blue centre stripe
+        db 0x02, 4,2,4,2,4      ; Polish Cross of Valour: crimson, two white stripes
+        db 0x04, 4,6,4,6,4      ; Croix de Guerre 1939: red, green stripes
+        db 0x08, 2,4,4,4,2      ; Legion of Merit: crimson, white edges
+        db 0
+
+; -> E = bonus medals held (bit 0 Greek War Cross: first task, 1 Polish
+; Cross of Valour: mission 12, 2 Croix de Guerre: 27, 3 Legion of Merit: 33,
+; 4 OBE: 5 tasks, 5 second bar to the DSO: all 10), D = tasks done
+; (bit 7 of the tries byte of each patrol log entry, log.asm)
+bheld:  ld hl,car_log+3
+        ld bc,NMIS*256
+.l:     bit 7,(hl)
+        jr z,.n
+        inc c
+.n:     inc hl
+        inc hl
+        inc hl
+        inc hl
+        djnz .l
+        ld d,c
+        ld e,b
+        ld a,c
+        or a
+        jr z,.c
+        set 0,e
+        cp 5
+        jr c,.c
+        set 4,e
+        cp 10
+        jr c,.c
+        set 5,e
+.c:     ld a,(car_log+11*4+3)
+        rla
+        jr nc,.p
+        set 1,e
+.p:     ld a,(car_log+26*4+3)
+        rla
+        jr nc,.q
+        set 2,e
+.q:     ld a,(car_log+32*4+3)
+        rla
+        ret nc
+        set 3,e
+        ret
+; after ca_aw (mis_no already counts this mission): new_bm = what the
+; bonus task of this mission brought
+bnew:   xor a
+        ld (new_bm),a
+        ld a,(bn_st)
+        rla
+        ret nc
+        ld a,(mis_no)
+        dec a
+        add a,a
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,car_log+3
+        add hl,de
+        push hl
+        res 7,(hl)
+        call bheld
+        pop hl
+        set 7,(hl)
+        push de
+        call bheld
+        pop bc
+        ld a,c
+        xor e
+        ld (new_bm),a
+        ret
+; DE = HU text -> the text of (lang) (the EN one follows it)
+lgc:    ld a,(lang)
+        or a
+        ret z
+.s:     ld a,(de)
+        inc de
+        or a
+        jr nz,.s
+        ret
+bm_strs:    dw o_m0_hu, o_m1_hu, o_m2_hu, o_m3_hu, o_m4_hu, o_m5_hu
+new_bm:     db 0
+bn_hd:      db 0
 ; ribbon band palette: 0 navy 1 navyd 2 gold 3 red 4 dkblue 5 white 6 ltblue 7 sand
 rib_vc:     db 3,3,3,3,3
 rib_dso:    db 4,3,3,3,4

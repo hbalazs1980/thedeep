@@ -126,7 +126,7 @@ fp_entry:
         ret
 
 ; INDULÁS: mis_rec = free_rec + the choices
-.go:    ld hl,free_rec
+.go:    ld hl,fp_rec
         ld de,mis_rec
         ld bc,16
         ldir
@@ -232,3 +232,5 @@ fp_def:     db FP_ITEMS+2
 fp_sel:     db 0
         INCLUDE "gen/fpm.inc"
 fp_buf:     ds FP_ITEMS*FP_W
+
+fp_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0   ; free patrol / random base record

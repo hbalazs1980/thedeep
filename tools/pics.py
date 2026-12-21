@@ -21,10 +21,13 @@ COL = {
  'woodd': nick(2, 1, 0), 'white': nick(7, 7, 3), 'black': nick(0, 0, 0), 'grey': nick(4, 4, 2),
  'red': nick(6, 0, 0), 'dkblue': nick(0, 1, 2), 'ltblue': nick(3, 5, 3), 'sand': nick(6, 5, 1),
  'bronze': nick(5, 3, 0), 'silver': nick(5, 5, 2), 'dkgrey': nick(2, 2, 1), 'navym': nick(1, 1, 1),
+ 'blue': nick(1, 2, 3), 'green': nick(1, 4, 1),
 }
 # band palettes by role
 P_GEN = ['navy', 'navyd', 'gold', 'wood', 'woodd', 'white', 'black', 'grey']
 P_RIB = ['navy', 'navyd', 'gold', 'red', 'dkblue', 'white', 'ltblue', 'sand']
+# band above the ribbons: bonus-only ribbons (career.asm draw_brow, 2026-12-21)
+P_RIB2 = ['navy', 'navyd', 'white', 'black', 'red', 'blue', 'green', 'grey']
 P_MED = ['navy', 'navyd', 'gold', 'bronze', 'silver', 'white', 'red', 'dkgrey']
 RIB_BAND, RIB_X, RIB_Y = 6, 47, 48           # x in bytes, y in lines
 
@@ -109,6 +112,7 @@ rect(u, 94, 76, 142, 77, 'navyd')
 rect(u, 2, 146, 28, 152, 'navyd')
 rect(u, 133, 146, 158, 152, 'navyd')
 bandpal = [P_GEN] * NB
+bandpal[RIB_BAND - 1] = P_RIB2
 bandpal[RIB_BAND] = P_RIB
 bandpal[RIB_BAND + 1] = P_MED
 bandpal[RIB_BAND + 2] = P_MED

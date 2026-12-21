@@ -684,6 +684,9 @@ code3_end:
         ORG tx_block
 logc:
         INCLUDE "log.asm"
+        MODULE bl
+        INCLUDE "bonus.asm"
+        ENDMODULE
         INCLUDE "gen/ovs_log.inc"
         INCLUDE "gen/mdates.inc"   ; patrol log dates (only log.asm uses them)
 logc_end:
@@ -710,6 +713,9 @@ carc_end:
 dmgc:
         INCLUDE "dmg.asm"
         INCLUDE "helpo.asm"
+        MODULE bh
+        INCLUDE "bonus.asm"
+        ENDMODULE
         INCLUDE "gen/ovs_dmg.inc"
 dmgc_end:
         SAVEBIN "../build/dat/dmgc.bin",dmgc,dmgc_end-dmgc
@@ -729,6 +735,9 @@ dcc_end:
         ORG tx_block
 brfc:
         INCLUDE "brfl.asm"
+        MODULE bb
+        INCLUDE "bonus.asm"
+        ENDMODULE
         INCLUDE "gen/ovs_brf.inc"
 brfc_end:
         SAVEBIN "../build/dat/brfc.bin",brfc,brfc_end-brfc
@@ -758,6 +767,9 @@ rndc_end:
         ORG tx_block
 endc:
         INCLUDE "endp.asm"
+        MODULE be
+        INCLUDE "bonus.asm"
+        ENDMODULE
         INCLUDE "gen/ovs_end.inc"
 endc_end:
         SAVEBIN "../build/dat/endc.bin",endc,endc_end-endc

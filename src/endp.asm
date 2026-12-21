@@ -74,6 +74,7 @@ debrief_page:
         ld a,2
         call scr_ctext
         call debrief_stats
+        call be.drow            ; bonus task result (2026-12-21)
         ld de,s_space
         ld b,23
         ld a,2

@@ -203,6 +203,12 @@ tut_flag:   db 0
 tut_val:    db 0
 tut_end:    db 0            ; the lesson ends when tut_step reaches it
 tut_buf:    ds 48
+; bonus tasks (2026-12-21) reuse saved tutorial bytes (career never uses them):
+; bn_st 0 = no bonus, low nibble = bonus 1..10 (brfl.asm), bit 6 announced, bit 7 done;
+; bn_t0 = mis_elapsed and bn_k = the counter of the task when it was announced
+bn_st       equ tut_val
+bn_t0       equ tut_step        ; word: tut_step, tut_t
+bn_k        equ tut_end
 gd_mt:      dw 0            ; Lewis gun on the bridge: frames left (gun.asm / gund.asm)
 ; seabed and echo sounder (land.asm floor_tick, mtick.asm echo_tick, keys.asm echo_show)
 floor_d:    db 250          ; seabed under the boat (m)

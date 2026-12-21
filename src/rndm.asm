@@ -2,7 +2,7 @@
 ;  through the stub random_mission in src/logst.asm
 ; random mission: type 0..4 weighted to tonnage, difficulty 0..3
 rm_entry:
-        ld hl,free_rec
+        ld hl,rn_rec
         ld de,mis_rec
         ld bc,16
         ldir
@@ -71,3 +71,5 @@ rm_entry:
         ld (mis_rec+MR_CWAIT),a
         ret
 
+
+rn_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0   ; free patrol / random base record

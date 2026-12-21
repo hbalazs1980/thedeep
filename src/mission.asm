@@ -98,7 +98,6 @@ mission_again:
         ld (in_reset),a
         jp xj_game_loop
 
-free_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0
 
 ; the aircraft code (src/air.asm) over mis_tab for the game; it starts
 ; with no plane in the air
@@ -228,16 +227,7 @@ pic_clear_text:
 
 ; ---------------------------------------------------------------------
 ; career
-career_new:
-        call log_new
-        xor a
-        ld (mis_no),a
-        ld (car_rank),a
-        ld (car_medals),a
-        ld hl,0
-        ld (car_tons),hl
-        ld (car_ships),hl
-        ret
+career_new  equ log_new         ; lo_new zeroes and saves the career (ESC keeps the old one)
 
 
 ; career progress file
@@ -279,9 +269,21 @@ ptons:  ld b,5
         ld a,'0'
         jp pchar
 
+; bonus task (2026-12-21): from mtick once a game minute; the first minute
+; after the objective of a bonus mission it is announced (helpo.asm bn_ann)
+bn_tick:        ld a,(bn_st)
+                dec a
+                cp 10
+                ret nc          ; no bonus, or announced already
+                ld a,(mis_state)
+                or a
+                ret z
+                push hl
+                ld hl,bh.ann
+                jp dm_go
+
 rank_strs:  dw r_0, r_1, r_2, r_3, r_4, r_5
 
-dm_x:       db 0
 new_rank:   db 0
 new_medals: db 0
 retry_f:    db 0

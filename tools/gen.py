@@ -818,12 +818,51 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
        'brf': [('o_bsp', 'SPACE: INDULÁS     ESC: FŐMENÜ', 'SPACE: START     ESC: MAIN MENU')],
        'dmg': [('o_rad', 'RÁDIÓ: ', 'RADIO: '), ('o_rcv', ' KONVOJ, IRÁNY ', ' CONVOY, BEARING ')],
        'car': [('o_utit', 'ZUBBONYOM', 'MY UNIFORM'), ('o_unone', 'CSAK KARRIER ESETÉN ÉRHETŐ EL.', 'AVAILABLE IN A CAREER ONLY.'),
-               ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!')],
+               ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!'),
+               ('o_ubon', 'BÓNUSZFELADATOK: ', 'BONUS TASKS: '), ('o_u10', '/10', '/10'),
+               # bonus-only medals (2026-12-21, career.asm bheld); 'KITÜNTETÉS: ' + name <= 39
+               ('o_m0', 'GÖRÖG HÁBORÚS KERESZT', 'GREEK WAR CROSS'),
+               ('o_m1', 'LENGYEL VITÉZSÉGI KERESZT', 'POLISH CROSS OF VALOUR'),
+               ('o_m2', 'FRANCIA HADIKERESZT (PÁLMA)', 'CROIX DE GUERRE WITH PALM'),
+               ('o_m3', 'AMERIKAI ÉRDEMLÉGIÓ', 'LEGION OF MERIT (USA)'),
+               ('o_m4', 'BRIT BIRODALOM RENDJE (OBE)', 'ORDER OF THE BRITISH EMPIRE'),
+               ('o_m5', 'DSO HARMADSZOR (SZALAGSÁV)', 'SECOND BAR TO THE DSO')],
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'JÁTÉKÁLLÁS MENTÉSE', 'SAVE GAME'),
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
                ('o_crepl', 'IGEN, FELÜLÍROM A MOSTANIT', 'YES, REPLACE THE CURRENT ONE')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
+# bonus tasks (2026-12-21, src/bonus.asm): task texts by number 1..10 and the common
+# lines; gen/bonus.inc is included inside a MODULE in several overlays
+BONUS_T = [
+ ('SÜLLYESZD EL A KÍSÉRŐT IS!', 'SINK THE ESCORT TOO!'),
+ ('EGY SZÁLLÍTÓ SE ÉRJEN CÉLBA!', 'LET NO TRANSPORT GET THROUGH!'),
+ ('SÜLLYESZD EL A TENGERALATTJÁRÓT!', 'SINK THE ITALIAN SUBMARINE!'),
+ ('SÜLLYESSZ EL EGY KÍSÉRŐT!', 'SINK AN ESCORT!'),
+ ('LŐJ LE EGY REPÜLŐGÉPET!', 'SHOOT DOWN AN AIRCRAFT!'),
+ ('SÜLLYESSZ EL MÉG KÉT HAJÓT!', 'SINK TWO MORE SHIPS!'),
+ ('ÉRJ HAZA LEGFELJEBB 25 % KÁRRAL!', 'HOME WITH AT MOST 25 % DAMAGE!'),
+ ('SÜLLYESSZ EL KÉT KÍSÉRŐT!', 'SINK TWO ESCORTS!'),
+ ('ÉRJ HAZA 6 ÓRÁN BELÜL!', 'BE HOME WITHIN 6 HOURS!'),
+ ('SÜLLYESSZ EL EGY KÍSÉRŐT!', 'SINK AN ESCORT!'),
+]
+BONUS_L = [
+ ('b_rad', 'BÓNUSZ: ', 'BONUS: '),
+ ('b_lbl', 'BÓNUSZFELADAT: ', 'BONUS TASK: '),
+ ('b_wait', 'A FŐ FELADAT UTÁN', 'AFTER THE OBJECTIVE'),
+ ('b_run', 'FOLYAMATBAN', 'IN PROGRESS'),
+ ('b_done', 'TELJESÍTVE', 'DONE'),
+ ('b_fail', 'MEGHIÚSULT', 'FAILED'),
+ ('b_notd', 'NEM TELJESÜLT', 'NOT DONE'),
+ ('b_brf', '+ NEM KÖTELEZŐ BÓNUSZFELADAT VÁRHATÓ', '+ AN OPTIONAL BONUS TASK WILL FOLLOW'),
+]
+_o = ['bt_tab:'] + ['    dw bt%d_hu' % i for i in range(1, 11)]   # the EN text follows its HU text
+for i, (hu, en) in enumerate(BONUS_T, 1):
+    assert len('BÓNUSZ: ' + hu) <= 40 and len('BONUS: ' + en) <= 40, hu
+    _o += ['bt%d_hu:' % i] + dbrow(enc(hu) + [0]) + ['bt%d_en:' % i] + dbrow(enc(en) + [0])
+for lab, hu, en in BONUS_L:
+    _o += ['%s_hu:' % lab] + dbrow(enc(hu) + [0]) + ['%s_en:' % lab] + dbrow(enc(en) + [0])
+w('bonus.inc', _o)
 for _ov, _l in OVS.items():
     _o = []
     for lab, hu, en in _l:
