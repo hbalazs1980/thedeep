@@ -374,7 +374,7 @@ STRINGS = [
  ('s_mrand', 'VÉLETLEN KÜLDETÉS', 'RANDOM MISSION'),
  ('s_mcar', 'KARRIER (35 KÜLDETÉS)', 'CAREER (35 MISSIONS)'),
  ('s_mback', 'VISSZA', 'BACK'),
- ('s_mcnew', 'ÚJ KARRIER', 'NEW CAREER'),
+ ('s_mcnew', 'MENTÉS NÉLKÜL A MOSTANI KARRIER ELVÉSZ!', 'THE CURRENT CAREER IS LOST IF NOT SAVED!'),   # Balázs 2026-12-21
  ('s_mccont', 'KARRIER FOLYTATÁSA', 'CONTINUE CAREER'),
  ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
  ('s_nocar', 'NINCS MENTETT KARRIER', 'NO SAVED CAREER'),
@@ -830,7 +830,7 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:')],
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'JÁTÉKÁLLÁS MENTÉSE', 'SAVE GAME'),
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
-               ('o_crepl', 'IGEN, FELÜLÍROM A MOSTANIT', 'YES, REPLACE THE CURRENT ONE')],
+               ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER')],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 # bonus tasks (2026-12-21, src/bonus.asm): task texts by number 1..10 and the common
 # lines; gen/bonus.inc is included inside a MODULE in several overlays
