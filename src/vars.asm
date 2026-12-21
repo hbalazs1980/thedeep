@@ -225,7 +225,7 @@ echo_n:     db 0            ; samples recorded (up to ECHO_N)
 ECHO_N      equ 128
 echo_buf:   ds 2*ECHO_N     ; seabed, own depth (m)
 ext_view:   db 0
-bino:       db 0
+bino:       db 0            ; MUST follow ext_view (gun.asm gs_keys: inc hl)
 gun_ammo:   db 0
 mg_rnd:     dw 0            ; Lewis rounds left: ten 47-round pans (subq.asm mq)
 MG_RNDS     equ 470

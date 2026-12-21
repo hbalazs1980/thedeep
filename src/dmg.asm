@@ -171,10 +171,8 @@ dm_show:
         pop bc
         push bc
         ld a,(dm_val)
-        ld de,d_ok
-        ld c,1
-        cp 50
-        jr nc,.ef
+        cp 50                   ; in order: no effect line (Balazs 2026-12-21: the
+        jr nc,.nx               ; RENDBEN lines crowded the list)
         ld a,b
         add a,a
         ld l,a
@@ -198,7 +196,7 @@ dm_show:
         ld a,c
         ld c,5
         call scr_text
-        pop bc
+.nx:    pop bc
         inc b
         ld a,b
         cp 6
