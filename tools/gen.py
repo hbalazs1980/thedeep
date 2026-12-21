@@ -1003,15 +1003,19 @@ w('tables.inc', ['    ALIGN 256', 'tbl_sin:'] + dbrow([round(127 * math.sin(2 * 
 # ---------------------------------------------------------------- sky / sea palettes per time of day
 # night horizon (Balázs 2026-12-16): only the lowest 4-line band is dark blue, a faint glow, not a stripe
 # day sea (Balázs 2026-12-21 "ez a zöld sáv nem szép"): blue from the horizon, no teal (G>B) band
+# dawn/dusk sea (Balázs 2026-12-21 "ezek sem az igazi színek"): the sea under a dawn sky
+# reflects it: muted lavender / slate near the horizon, dark indigo below, no bright royal-blue
+# or teal band. Sea bands use only Nick colours with G <= 0.75 B and R <= B + 0.15 (seaq),
+# because with 4 blue levels the plain nearest colour gave grey and teal stripes.
 # keyframes: hour -> (sky_top, sky_horizon, sea_horizon, sea_bottom, hull, superstructure, light)
 KEY = [
  (0,  (0.00, 0.00, 0.08), (0.04, 0.04, 0.17), (0.02, 0.04, 0.15), (0.00, 0.00, 0.05), (0.00, 0.00, 0.00), (0.08, 0.08, 0.15), (1.0, 0.85, 0.35)),
  (4,  (0.00, 0.00, 0.10), (0.05, 0.05, 0.19), (0.03, 0.05, 0.18), (0.00, 0.00, 0.06), (0.00, 0.00, 0.00), (0.10, 0.10, 0.18), (1.0, 0.85, 0.35)),
- (5.5,(0.10, 0.05, 0.35), (0.95, 0.45, 0.20), (0.24, 0.14, 0.24), (0.01, 0.03, 0.15), (0.05, 0.02, 0.05), (0.25, 0.15, 0.20), (1.0, 0.9, 0.5)),
- (7,  (0.15, 0.35, 0.80), (0.95, 0.80, 0.60), (0.12, 0.30, 0.72), (0.00, 0.00, 0.28), (0.10, 0.10, 0.12), (0.40, 0.40, 0.45), (1.0, 1.0, 0.9)),
+ (5.5,(0.10, 0.05, 0.35), (0.95, 0.45, 0.20), (0.30, 0.22, 0.40), (0.00, 0.04, 0.20), (0.05, 0.02, 0.05), (0.25, 0.15, 0.20), (1.0, 0.9, 0.5)),
+ (7,  (0.15, 0.35, 0.80), (0.95, 0.80, 0.60), (0.28, 0.40, 0.70), (0.00, 0.12, 0.33), (0.10, 0.10, 0.12), (0.40, 0.40, 0.45), (1.0, 1.0, 0.9)),
  (10, (0.05, 0.30, 0.90), (0.75, 0.92, 1.00), (0.14, 0.36, 0.80), (0.00, 0.00, 0.28), (0.15, 0.15, 0.18), (0.55, 0.55, 0.60), (1.0, 1.0, 1.0)),
  (16, (0.05, 0.30, 0.90), (0.75, 0.92, 1.00), (0.14, 0.36, 0.80), (0.00, 0.00, 0.28), (0.15, 0.15, 0.18), (0.55, 0.55, 0.60), (1.0, 1.0, 1.0)),
- (18.5,(0.20, 0.15, 0.55), (1.00, 0.50, 0.15), (0.30, 0.16, 0.22), (0.02, 0.02, 0.15), (0.05, 0.02, 0.05), (0.25, 0.12, 0.15), (1.0, 0.8, 0.4)),
+ (18.5,(0.20, 0.15, 0.55), (1.00, 0.50, 0.15), (0.32, 0.22, 0.40), (0.00, 0.03, 0.20), (0.05, 0.02, 0.05), (0.25, 0.12, 0.15), (1.0, 0.8, 0.4)),
  (20, (0.03, 0.02, 0.20), (0.30, 0.15, 0.35), (0.10, 0.08, 0.25), (0.00, 0.02, 0.10), (0.00, 0.00, 0.02), (0.12, 0.10, 0.18), (1.0, 0.85, 0.4)),
  (21.5,(0.00, 0.00, 0.08), (0.04, 0.04, 0.17), (0.02, 0.04, 0.15), (0.00, 0.00, 0.05), (0.00, 0.00, 0.00), (0.08, 0.08, 0.15), (1.0, 0.85, 0.35)),
  (24, (0.00, 0.00, 0.08), (0.04, 0.04, 0.17), (0.02, 0.04, 0.15), (0.00, 0.00, 0.05), (0.00, 0.00, 0.00), (0.08, 0.08, 0.15), (1.0, 0.85, 0.35)),
@@ -1023,10 +1027,22 @@ def keyat(h):
             t = (h - KEY[i][0]) / (KEY[i + 1][0] - KEY[i][0])
             return [lerp(KEY[i][j], KEY[i + 1][j], t) for j in range(1, 8)]
     return list(KEY[-1][1:])
+def seaq(c):
+    best = None
+    for r in range(8):
+        for g in range(8):
+            for b in range(4):
+                R, G, B = r / 7, g / 7, b / 3
+                if G > 0.75 * B + 0.01 or R > B + 0.15:
+                    continue
+                d = (R - c[0]) ** 2 + (G - c[1]) ** 2 + (B - c[2]) ** 2
+                if best is None or d < best[0]:
+                    best = (d, nick(r, g, b))
+    return best[1]
 def seaf(c):
     # sea band colour: where blue rounds to 0 the band goes black, so dawn/dusk get no
     # brown stripe (R only) far below the horizon that looks like a second horizon
-    return nickf(*c) if round(c[2] * 3) > 0 else 0
+    return seaq(c) if round(c[2] * 3) > 0 else 0
 pal = []
 for step in range(48):
     k = keyat(step / 2.0)

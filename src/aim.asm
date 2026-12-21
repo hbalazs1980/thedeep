@@ -71,11 +71,11 @@ aim_draw:
         bit 7,a
         jr z,.ps
         neg
-.ps:    ld e,a
-        ld d,0
-        ld a,(ix+SH_SPD+1)      ; knots
-        call mul16x8
-        ex de,hl
+.ps:    ld e,(ix+SH_SPD)        ; speed 8.8 x |sin|, then x 117 / 64 on the
+        ld d,(ix+SH_SPD+1)      ; whole part: with whole knots the mark
+        call mul16x8            ; jumped 1/7 of the lead when a ship slowed
+        ld e,h                  ; from 7.0 to 6.9 knots (Balázs 2026-12-21
+        ld d,c                  ; "ugrál a célzó")
         ld a,117
         call mul16x8            ; C:HL
         ld b,6
@@ -132,10 +132,9 @@ aim_draw:
         add hl,de               ; x
         bit 7,h
         ret nz
-        ld de,4
-        or a
-        sbc hl,de
-        ret c
+        ld de,-4
+        add hl,de
+        ret nc                  ; x < 4
         ld (aim_x),hl           ; x - 4
         ld de,312
         or a
