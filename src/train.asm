@@ -158,6 +158,9 @@ port_lbl:
         ld a,(sub_depth+1)
         cp 6
         jr nc,.no               ; periscope / hydrophone
+        ld a,(gs_on)            ; gun sight: its range is in that place
+        dec a                   ; (Balázs saw "D2050 MKM", 2026-12-21)
+        jr z,.no
         ld a,(aid_map)
         or a
         ret z
