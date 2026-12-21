@@ -163,8 +163,7 @@ ext_ships:
         ld a,(ext_ys)
         cp VIEW_H-15
         ret nc                  ; the surface is not in the picture
-        sub 9                   ; rows above 0 wrap to >= 200: hline skips them
-        ld (.y+1),a
+        ld (.ys+1),a
         ld a,(sub_depth+1)      ; true scale (3 rows per metre both ways); shallower
         sub 14                  ; than 14 m only a ship within 45 m, which is one
         sbc a,a                 ; that rams us (ships.asm ship_ram): a ship beside
@@ -195,31 +194,62 @@ ext_ships:
         add hl,hl
         add hl,de               ; 3 px per metre
         call mulsin             ; HL = px along our hull (signed)
-        ld de,160-120
+        ld de,160
         add hl,de
-        ex de,hl                ; x0
-        ld hl,240
-        add hl,de               ; x1 (hline clips both)
-.y:     ld b,0
-        ld c,16                 ; freeboard and the hull to ~2 m under water
+        ld (.cx+1),hl           ; the ship's centre column
+        ld hl,ext_shp
+.r:     ld a,(hl)               ; first row (from the surface), 0x80 = end
+        cp 0x80
+        jr z,.n
+.ys:    add a,0                 ; rows above 0 wrap to >= 200: hline skips them
+        ld b,a
+        inc hl
+        ld c,(hl)               ; rows
+        inc hl
+        ld a,(hl)               ; x0 from the centre (signed)
+        inc hl
+        push hl
+        ld l,a
+        add a,a
+        sbc a,a
+        ld h,a
+.cx:    ld de,0
+        add hl,de
+        ex de,hl                ; DE = x0
+        pop hl
+        ld a,(hl)               ; width
+        inc hl
+        push hl
+        ld l,a
+        ld h,0
+        add hl,de               ; HL = x1 (hline clips both)
         ld a,1
         call fill_box
-        push bc                 ; the bottom, 12 m shorter at each end
-        ld bc,36
-        ex de,hl
-        add hl,bc
-        ex de,hl
-        or a
-        sbc hl,bc
-        pop bc
-        ld c,8
-        ld a,1
-        call fill_box
+        pop hl
+        jr .r
 .n:     pop bc
         ld de,SH_SIZE
         add ix,de
         djnz .l
         ret
+; side profile of a freighter, 80 m = 240 px, 3 rows per metre, bow to the right:
+; first row from the surface, rows, x0 from the centre, width (Balazs 2026-12-21:
+; "lehetne részletesebb, mert most 2 db téglalapból áll")
+ext_shp:
+        db -9, 9, -116, 230     ; hull above the water (3 m freeboard)
+        db -14, 5, 84, 36       ; forecastle, the stem rises
+        db -13, 4, -120, 30     ; poop
+        db 0, 9, -116, 228      ; hull under the water
+        db 9, 6, -96, 200       ; bottom: the keel at 5 m, bow and stern cut away
+        db 3, 10, -122, 8       ; rudder
+        db -21, 12, -26, 50     ; bridge house
+        db -27, 6, -14, 30      ; wheelhouse
+        db -42, 21, -24, 11     ; funnel, on the bridge house
+        db -57, 43, 56, 3       ; foremast
+        db -54, 41, -78, 3      ; mainmast
+        db -49, 1, 46, 23       ; foremast yard
+        db -46, 1, -88, 23      ; mainmast yard
+        db 0x80
 
 port_lbl:
         ld a,(sub_depth+1)
