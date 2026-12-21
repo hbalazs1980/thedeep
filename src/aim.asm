@@ -22,7 +22,8 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ret z
         ld a,0xFF
         ld (aim_best),a
-        ld bc,(aim_ix)          ; C = the last target (low byte of its IX)
+        ld a,(aim_sl)           ; C = the last target's slot counter (+0x80: locked)
+        ld c,a
         ld ix,ships
         ld b,MAX_SHIPS
 .l:     push bc
@@ -48,18 +49,35 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         neg
 .p:     cp 21                   ; within ~28 degrees of the view centre
         jr nc,.n
-        ld e,a                  ; the last target counts at half its angle,
-        ld a,ixl                ; so the mark stays on one ship and does not
-        cp c                    ; hop between two of a convoy (Balázs
+        ld e,a
+        ld d,0x80               ; D: bit 7 = locked (C bit 7: last one locked)
+        KEYHIT K_O              ; O: the next ship in slot order after the
+        jr z,.ns                ; last one, round, and it stays locked while
+        ld a,c                  ; it is in the window (Balázs 2026-12-21
+        and 0x7F                ; "billentyűvel is lehessen váltani")
+        sub b
+        dec a
+        jr .np
+.ns:    ld a,c                  ; the last target counts at half its angle,
+        and 0x7F                ; so the mark stays on one ship and does not
+        cp b                    ; hop between two of a convoy (Balázs
         ld a,e                  ; 2026-12-21 "ugrál a célzó")
-        jr nz,.np
-        srl a
+        jr nz,.nl
+        bit 7,c
+        jr z,.h
+        xor a                   ; locked by O: always this one
+        jr .np
+.h:     srl a
+.nl:    ld d,0
 .np:
         ld hl,aim_best
         cp (hl)
         jr nc,.n
         ld (hl),a
         ld (aim_ix),ix
+        ld a,b
+        or d
+        ld (aim_sl),a
 .n:     pop bc
         ld de,SH_SIZE
         add ix,de
@@ -165,6 +183,7 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ret
 aim_best:   db 0
 aim_ix:     dw 0
+aim_sl:     db 0
 aim_x:      dw 0
 ; Grand Harbour skyline from seaward (coast.asm cd_harb, Balázs 2026-12-21:
 ; "a dokk nem lehetne élethűbb?"): one byte per block, (height in 4 m) << 3

@@ -530,7 +530,8 @@ render_ext:
         ld hl,320
         ld a,3
         call hline
-.nw:    ; hull
+.nw:    ld hl,ext_ships         ; train.asm (code3): ships at the surface,
+        call yc_hl              ; behind our boat
         ld hl,ext_hull
 .hl:    ld a,(hl)
         cp 0x80
@@ -924,7 +925,6 @@ wash_xm:    db 0
 wash_ym:    db 0
 ext_by:     db EXT_Y0
 ext_shared: db EXT_C1, EXT_C2, EXT_C3
-ext_ys:     db 0
 ext_ys_old: db 0xFE
 ext_pal:    ds NB_VIEW
 

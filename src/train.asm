@@ -154,6 +154,68 @@ ts_keys:
         dec a
         jr .st
 
+; outside view (view2.asm render_ext, before our hull, through yc_hl): a ship within
+; 160 m is a dark hull at the surface, 80 m long (3 px/m like our boat),
+; 3 m above and 5 m below the water (the bottom 56 m long), where it is along our hull (our bow
+; is to the right) (Balázs 2026-12-21: "felettünk ment el egy hajó. Ez
+; legyen látható oldalnézetben.")
+ext_ships:
+        ld a,(ext_ys)
+        cp VIEW_H-15
+        ret nc                  ; the surface is not in the picture
+        sub 9                   ; rows above 0 wrap to >= 200: hline skips them
+        ld (.y+1),a
+        ld ix,ships
+        ld b,MAX_SHIPS
+.l:     push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        jr z,.n
+        ld a,(ix+SH_DIST+1)
+        or a
+        jr nz,.n
+        ld a,(ix+SH_DIST)
+        cp 160
+        jr nc,.n
+        ld a,(sub_head+1)
+        ld c,a
+        ld a,(ix+SH_BRG+1)
+        sub c
+        call cos_a              ; (sin_a uses HL)
+        ld l,(ix+SH_DIST)
+        ld h,0
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de               ; 3 px per metre
+        call mulsin             ; HL = px along our hull (signed)
+        ld de,160-120
+        add hl,de
+        ex de,hl                ; x0
+        ld hl,240
+        add hl,de               ; x1 (hline clips both)
+.y:     ld b,0
+        ld c,16                 ; freeboard and the hull to ~2 m under water
+        ld a,1
+        call fill_box
+        push hl                 ; then the bottom, 12 m shorter at each end
+        ld hl,36
+        add hl,de
+        ex de,hl
+        pop hl
+        push de
+        ld de,-36
+        add hl,de
+        pop de
+        ld c,8
+        ld a,1
+        call fill_box
+.n:     pop bc
+        ld de,SH_SIZE
+        add ix,de
+        djnz .l
+        ret
+
 port_lbl:
         ld a,(sub_depth+1)
         cp 6
