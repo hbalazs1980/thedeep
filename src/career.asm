@@ -150,6 +150,7 @@ ca_uniform:
         ld de,spr_buf
         ld bc,4*70
         ldir
+        call draw_bmed          ; bonus medals straight from the loaded file
         call pic_setup
         call pic_clear_text
         call draw_rank
@@ -552,7 +553,7 @@ draw_medals:
         ld de,spr_buf
         add hl,de
         ld b,RIB_Y+8
-        ld c,14
+        ld c,11
 .sr:    push bc
         push hl
         ld a,b
@@ -626,6 +627,70 @@ draw_brow:
 .x:     pop hl
         ld de,6
         add hl,de
+        jr .l
+; bonus-only medals (2026-12-21, Balázs chose medals too): second medal row
+; under the first, BM_Y, at RIB_X+1 like the ribbons, in bm_order; sprites
+; 5..9 of uniform.bin, copied from the file (SEG_PN mapped) before
+; pic_clear_text wipes them; byte 0 (2 jacket pixels) is transparent
+BM_Y    equ RIB_Y+20
+draw_bmed:
+        call bheld
+        ld a,e
+        ld (bn_hd),a
+        ld a,RIB_X+1
+        ld (dm_x),a
+        ld hl,bm_order
+        ld de,WIN+PIC_BYTES+PIC_BANDS*8+4*70
+.l:     ld a,(hl)
+        or a
+        ret z
+        push hl
+        push de
+        ld b,a
+        ld a,(bn_hd)
+        and b
+        jr z,.x
+        ex de,hl
+        ld b,BM_Y
+        ld c,11
+.r:     push bc
+        push hl
+        ld l,b
+        ld h,0
+        add hl,hl
+        ld de,view_rowaddr
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,(dm_x)
+        add a,e
+        ld e,a
+        jr nc,.nc
+        inc d
+.nc:    pop hl
+        ld b,5
+.b:     ld a,(hl)
+        or a
+        jr z,.t
+        ld (de),a
+.t:     inc hl
+        inc de
+        djnz .b
+        pop bc
+        inc b
+        dec c
+        jr nz,.r
+        ld a,(dm_x)
+        add a,5
+        ld (dm_x),a
+.x:     pop de
+        ld hl,70
+        add hl,de
+        ex de,hl
+        pop hl
+        ld bc,6
+        add hl,bc
         jr .l
 bm_order:
         db 0x10, 7,4,7,4,7      ; OBE (military): pink, pearl grey edges and centre

@@ -116,6 +116,7 @@ bandpal[RIB_BAND - 1] = P_RIB2
 bandpal[RIB_BAND] = P_RIB
 bandpal[RIB_BAND + 1] = P_MED
 bandpal[RIB_BAND + 2] = P_MED
+bandpal[RIB_BAND + 3] = P_MED   # second medal row: bonus-only medals (2026-12-21)
 ubytes, upals = render(u, bandpal)
 
 # medal sprites: 10 x 14 px (5 bytes), medal band palette indices; 0 = navy (jacket)
@@ -138,7 +139,14 @@ SPR_DSC = sprite(['..........', 'ss......ss', 'sss....sss', '.ssssssss.', '..ssd
                   '..sdssds..', '..ssddss..', '.ssssssss.', 'sss....sss', 'ss......ss', '..........', '..........', '..........'])
 SPR_STAR = sprite(['....bb....', '....bb....', 'bbbbbbbbbb', '.bbbbbbbb.', '..bbddbb..', '..bdbbdb..',
                    '..bbddbb..', '.bbbbbbbb.', 'bbbbbbbbbb', '....bb....', '....bb....', '..........', '..........', '..........'])
-wbin('uniform.bin', ubytes + upals + SPR_VC + SPR_DSO + SPR_DSC + SPR_STAR)
+# bonus-only medals (2026-12-21), career.asm draw_bmed: second medal row
+# under the first, ribbon stub in the top 2 rows, '.' = transparent
+SPR_OBE = sprite(['...wrrw...', '...wrrw...', '....gg....', '..gggggg..', '...gggg...', 'g..grrg..g', 'gggrggrggg', 'g..grrg..g', '...gggg...', '..gggggg..', '....gg....', '..........', '..........', '..........'])
+SPR_GRK = sprite(['...rrrr...', '...rrrr...', '....ss....', '.d.ssss.d.', '..d.ss.d..', '.s..ss..s.', '.ssssssss.', '.s..ss..s.', '..d.ss.d..', '.d.ssss.d.', '....ss....', '..........', '..........', '..........'])
+SPR_POL = sprite(['..rwrrwr..', '..rwrrwr..', '...bbbb...', '...bbbb...', '...bbbb...', 'bbbbddbbbb', 'bbbdssdbbb', 'bbbbddbbbb', '...bbbb...', '...bbbb...', '...bbbb...', '..........', '..........', '..........'])
+SPR_CRX = sprite(['..drrrrd..', '..drrrrd..', '..bbbbbb..', '...bbbb...', '.d..bb..d.', 'b..dbbd..b', 'bbbbddbbbb', 'b..dbbd..b', '.d..bb..d.', '...bbbb...', '..bbbbbb..', '..........', '..........', '..........'])
+SPR_LOM = sprite(['..wrrrrw..', '..wrrrrw..', '....rr....', '...rwwr...', '...rwwr...', 'rrrrwwrrrr', '.rwwggwwr.', '..rwggwr..', '.rwwrrwwr.', '.rwr..rwr.', '.rr....rr.', '..........', '..........', '..........'])
+wbin('uniform.bin', ubytes + upals + SPR_VC + SPR_DSO + SPR_DSC + SPR_STAR + SPR_OBE + SPR_GRK + SPR_POL + SPR_CRX + SPR_LOM)
 
 # ---------------------------------------------------------------- sunk submarine on the seabed
 WAT = ['w0', 'w1', 'w2', 'w3']
