@@ -1,6 +1,6 @@
 # 2026-12-21: bonus ribbon + medal cut-outs from v62_hu_uni35.png (all 10 bonus tasks):
-# ribbon row 2 y 218-231, ribbon k at x 448+40k (OBE, Greek, Polish, Croix, LoM);
-# bonus medal row (career.asm BM_Y) y 274-295, same x; each cut-out = ribbon over medal.
+# bonus ribbon row (career.asm draw_brow, lines 72-78) y 282-295, ribbon k at x 448+40k (OBE, Greek, Polish, Croix, LoM);
+# bonus medal row (career.asm BM_Y, lines 80-90) y 298-319, same x; each cut-out = ribbon over medal.
 # DSO ribbon with two marks in row 1 (x 480-519, y 234-249) over its medal (y 250-271);
 # whole chest -> uni/bmedals.png
 from PIL import Image
@@ -14,6 +14,6 @@ def pair(rib,med,name):
     out.resize((80,out.height*2),Image.NEAREST).save(I+'uni/bon_%s.png'%name)
 for k,n in enumerate(['obe','greek','polish','croix','lom']):
     x=448+40*k
-    pair((x,218,x+40,232),(x,274,x+40,296),n)
+    pair((x,282,x+40,296),(x,298,x+40,320),n)
 pair((480,234,520,250),(480,250,520,272),'dso2')
-im.crop((432,210,656,300)).resize((224*3,90*3),Image.NEAREST).save(I+'uni/bmedals.png')
+im.crop((432,226,656,324)).resize((224*3,98*3),Image.NEAREST).save(I+'uni/bmedals.png')

@@ -130,7 +130,7 @@ Kilépés: a főmenü **KILÉPÉS A JÁTÉKBÓL** pontja visszaad az IS-BASIC-be
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
-* **Bónuszfeladatok és különleges kitüntetések:** 10 karrierküldetésben (5., 7., 9., 12., 17., 20., 23., 27., 30., 33.) a fő feladat után a rádió nem kötelező bónuszfeladatot ad (pl. „BÓNUSZ: SÜLLYESZD EL A KÍSÉRŐT IS!”), a máltai kikötésig teljesíthető; a H lap alja és az értékelés mutatja. Hat kitüntetés csak érte jár (Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt pálmával, Érdemlégió, OBE, DSO harmadszor), szalagjuk a zubbonyon egy második szalagsorba, érmük egy második éremsorba kerül; a hadinaplóban B jelzi.
+* **Bónuszfeladatok és különleges kitüntetések:** 10 karrierküldetésben (5., 7., 9., 12., 17., 20., 23., 27., 30., 33.) a fő feladat után a rádió nem kötelező bónuszfeladatot ad (pl. „BÓNUSZ: SÜLLYESZD EL A KÍSÉRŐT IS!”), a máltai kikötésig teljesíthető; a H lap alja és az értékelés mutatja. Hat kitüntetés csak érte jár (Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt pálmával, Érdemlégió, OBE, DSO harmadszor), szalagjuk és érmük a zubbonyon a rendes szalagok és érmek alatt egy újabb szalag- és éremsorba kerül; a hadinaplóban B jelzi.
 
 ## Amiben az Enterprise-t használja ki
 

@@ -587,7 +587,7 @@ med_order:
         db 0x01 : dw rib_star : db 3, 0x80
         db 0x02 : dw rib_afr : db 3, 0
         db 0xFF
-; bonus-only ribbons (2026-12-21): a second row above the first, in the
+; bonus-only ribbons (2026-12-21): under the regular medals, lines 72-78, in the
 ; picture band above it (tools/pics.py P_RIB2: 0 navy 1 navyd 2 white
 ; 3 black 4 red 5 blue 6 green 7 grey); held bit, 5 stripes
 draw_brow:
@@ -610,7 +610,7 @@ draw_brow:
         push de
         push hl
         ld a,(hl)
-        ld b,RIB_Y-8
+        ld b,RIB_Y+24
         ld c,7
         ld e,1
         call fill16
@@ -628,11 +628,11 @@ draw_brow:
         ld de,6
         add hl,de
         jr .l
-; bonus-only medals (2026-12-21, Balázs chose medals too): second medal row
-; under the first, BM_Y, at RIB_X+1 like the ribbons, in bm_order; sprites
+; bonus-only medals (2026-12-21, Balázs chose medals too): bonus medal row
+; under the bonus ribbons (Balázs: ribbons, medals, bonus ribbons, bonus medals), BM_Y, at RIB_X+1 like the ribbons, in bm_order; sprites
 ; 5..9 of uniform.bin, copied from the file (SEG_PN mapped) before
-; pic_clear_text wipes them; byte 0 (2 jacket pixels) is transparent
-BM_Y    equ RIB_Y+20
+; pic_clear_text wipes them; opaque like row 1 (covers the jacket button)
+BM_Y    equ RIB_Y+32
 draw_bmed:
         call bheld
         ld a,e
@@ -669,14 +669,8 @@ draw_bmed:
         jr nc,.nc
         inc d
 .nc:    pop hl
-        ld b,5
-.b:     ld a,(hl)
-        or a
-        jr z,.t
-        ld (de),a
-.t:     inc hl
-        inc de
-        djnz .b
+        ld bc,5
+        ldir
         pop bc
         inc b
         dec c
