@@ -86,6 +86,7 @@ Kilépés: a főmenü **KILÉPÉS** pontja visszaad az IS-BASIC-be.
   A KORM ablak a kormány állását, az IDŐ ablak az időgyorsítást mutatja. Jobbra lent a lőszer: L (löveg, 120 lövés) és G (géppuska). Az állapotsor jobb szélén az elsüllyesztett tonna: BRT.
 * **Jobbra a térképasztal:**
   * fekete pont és vonal: saját hajó és orrirány
+  * négy piros pont a hajótól: merre nézel a hídon, a periszkópban, a binokulárban vagy az irányzékokban (TÉRKÉPJELÖLÉSEK)
   * piros: ellenséges hajó (a nagyobb négyzet hadihajó)
   * fekete keretben piros: a küldetés célpontja
   * zöldesszürke: szövetséges egység (flottás küldetésben)

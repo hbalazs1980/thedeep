@@ -894,28 +894,26 @@ draw_map:
         call map_cross
         jr .sn
 .torps: call map_torps            ; code2 weapons.asm: torpedoes, the plane
-        ; sub + heading
-        ld hl,(sub_x)
-        ld de,(sub_y)
-        ld a,C_BLACK
-        ld c,3
-        call map_plot
-        ld b,3
-.hd:    push bc
+        jp map_needles          ; convrep.asm: the sub, heading + view direction
+
+; cabin chart ray: B = dots (3 px apart, from the sub's mark)
+; (convrep.asm map_ray stores A into mr_a1 / mr_a2 and C into mr_c first)
+mr_loop:
+.l:     push bc
         ld a,b
         add a,a
         add a,b
         ld l,a
         ld h,0
         ld (mp_len),hl
-        ld a,(sub_head+1)
+mr_a1:  ld a,0
         call sin_a
         ld hl,(mp_len)
         call mulsin
         ld de,(mp_subpx)
         add hl,de
         ld (mp_tx),hl
-        ld a,(sub_head+1)
+mr_a2:  ld a,0
         call cos_a
         neg
         ld hl,(mp_len)
@@ -924,10 +922,10 @@ draw_map:
         add hl,de
         ld b,l
         ld de,(mp_tx)
-        ld a,C_BLACK
+mr_c:   ld a,0
         call map_pset
         pop bc
-        djnz .hd
+        djnz mr_loop
         ret
 
 map_shifts: db 5,7,10
@@ -1370,7 +1368,7 @@ mp_len:     dw 0
 mp_tx:      dw 0
 mp_subpx:   dw 0
 mp_subpy:   dw 0
-MP_MAX      equ 24
+MP_MAX      equ 28
 mp_cnt:     db 0
 map_frame:  db 0
 mp_list:    ds MP_MAX*4

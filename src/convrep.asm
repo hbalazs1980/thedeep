@@ -84,3 +84,30 @@ scr_cl2:
         ld (pm_col),a
         jp status_bar
 
+
+; cabin chart, after the sub's mark (panel.asm draw_map): the heading, 3
+; black dots 3 px apart, over the VIEW direction, 4 red dots (bridge,
+; periscope, binoculars, gun sights: view_brg), with TÉRKÉPJELÖLÉSEK on
+; (Balázs 2026-12-22 "merre nézek a hídon").  Looking ahead only the red
+; tip 12 px out shows.
+map_needles:
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        ld a,C_BLACK
+        ld c,3
+        call map_plot
+        ld a,(aid_map)
+        or a
+        jr z,.h
+        ld a,(view_brg+1)
+        ld bc,4*256+C_RED
+        call map_ray
+.h:     ld a,(sub_head+1)
+        ld bc,3*256+C_BLACK
+; A = angle, C = colour, B = dots (3 px apart, from the sub's mark)
+map_ray:
+        ld (mr_a1+1),a
+        ld (mr_a2+1),a
+        ld a,c
+        ld (mr_c+1),a
+        jp mr_loop              ; panel.asm
