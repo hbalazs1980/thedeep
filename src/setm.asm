@@ -87,9 +87,10 @@ mm_run: call career_load        ; Z: there is one
         sub 1
         ret nc
         pop hl                  ; CONTINUE CAREER: not back to main_menu
-        ld a,GM_CAREER
-        ld (game_mode),a
-        jp mission_start
+        call log_load           ; the patrol log with the captain's name (was only
+        ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
+        ld (game_mode),a        ; next mission wrote an empty log over it,
+        jp mission_start        ; Balázs 2026-12-21)
 mm_c:       db 0
 mm_d6:      db 6 : dw s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
 mm_d7:      db 7 : dw s_mccont, s_mnew, y_mgame, s_mlog, y_muni, y_mset, s_mexit
