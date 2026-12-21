@@ -29,7 +29,7 @@ P_RIB = ['navy', 'navyd', 'gold', 'red', 'dkblue', 'white', 'ltblue', 'sand']
 # bonus-only ribbons, band RIB_BAND+3 (career.asm draw_brow, 2026-12-21)
 P_RIB2 = ['navy', 'navyd', 'white', 'black', 'red', 'blue', 'green', 'grey']
 P_MED = ['navy', 'navyd', 'gold', 'bronze', 'silver', 'white', 'red', 'dkgrey']
-RIB_BAND, RIB_X, RIB_Y = 6, 48, 48           # x in bytes, y in lines
+RIB_BAND, RIB_X, RIB_Y = 6, 45, 48           # x in bytes, y in lines
 
 def render(img, bandpal):
     """img: PH rows of PW logical colour names -> bitmap bytes + palette bytes"""
@@ -100,14 +100,14 @@ poly(u, [(97, 9), (82, 44), (88, 50), (103, 21)], 'navy')
 for y in range(54, PH):
     u[y][88] = 'navyd'
 # buttons: 2 columns x 3 rows
-for by in (64, 88, 112):
-    for bx in (72, 92):   # Balázs: no button under the medals
+for by in (98, 114, 130):   # Balázs: no button under the medals, medals inside the front
+    for bx in (72, 92):
         disc(u, bx, by, 2.6, 'gold')
 # pocket flaps
 rect(u, 40, 108, 66, 110, 'navyd')
 rect(u, 96, 108, 122, 110, 'navyd')
 # breast pocket line under the medals (right side as seen)
-rect(u, 96, 93, 146, 94, 'navyd')
+rect(u, 90, 93, 130, 94, 'navyd')
 # cuffs (sleeve ends) - plain, rank rings drawn at runtime
 rect(u, 2, 146, 28, 152, 'navyd')
 rect(u, 133, 146, 158, 152, 'navyd')
@@ -122,34 +122,52 @@ bandpal[RIB_BAND + 4] = P_MED
 bandpal[RIB_BAND + 5] = P_MED
 ubytes, upals = render(u, bandpal)
 
-# medal sprites: 10 x 14 px (5 bytes), medal band palette indices; 0 = navy (jacket)
+# medal sprites (2026-12-21, Balázs: medals must stay on the jacket front): 8 x 11 px
+# (4 bytes x 11 = 44 bytes), medal band palette indices; '.' = navy (jacket)
 MI = {n: i for i, n in enumerate(P_MED)}
 def sprite(rows):
+    assert len(rows) == 11 and all(len(r) == 8 for r in rows), rows
     out = []
     for r in rows:
-        r = (r + '.' * 10)[:10]
-        cs = []
-        for ch in r:
-            cs.append({'.': MI['navy'], 'b': MI['bronze'], 's': MI['silver'], 'w': MI['white'],
-                       'g': MI['gold'], 'r': MI['red'], 'd': MI['dkgrey']}[ch])
-        out += [enc16(cs[i], cs[i + 1]) for i in range(0, 10, 2)]
+        cs = [{'.': MI['navy'], 'b': MI['bronze'], 's': MI['silver'], 'w': MI['white'],
+               'g': MI['gold'], 'r': MI['red'], 'd': MI['dkgrey']}[ch] for ch in r]
+        out += [enc16(cs[i], cs[i + 1]) for i in range(0, 8, 2)]
     return out
-SPR_VC = sprite(['....bb....', '....bb....', '..bbbbbb..', '.bbbbbbbb.', 'bbbbddbbbb', 'bbbddddbbb',
-                 'bbbbddbbbb', '.bbbbbbbb.', '..bbbbbb..', '...bbbb...', '....bb....', '..........', '..........', '..........'])
-SPR_DSO = sprite(['....gg....', '..wwggww..', '.wwwggwww.', 'wwwwggwwww', 'wggggggggw', 'wggrrrrggw',
-                  'wggrrrrggw', 'wggggggggw', 'wwwwggwwww', '.wwwggwww.', '..wwggww..', '....gg....', '..........', '..........'])
-SPR_DSC = sprite(['..........', 'ss......ss', 'sss....sss', '.ssssssss.', '..ssddss..', '..sdssds..',
-                  '..sdssds..', '..ssddss..', '.ssssssss.', 'sss....sss', 'ss......ss', '..........', '..........', '..........'])
-SPR_STAR = sprite(['....bb....', '....bb....', 'bbbbbbbbbb', '.bbbbbbbb.', '..bbddbb..', '..bdbbdb..',
-                   '..bbddbb..', '.bbbbbbbb.', 'bbbbbbbbbb', '....bb....', '....bb....', '..........', '..........', '..........'])
-# bonus-only medals (2026-12-21), career.asm draw_bmed: second medal row
-# under the first, ribbon stub in the top 2 rows, '.' = transparent
-SPR_OBE = sprite(['...wrrw...', '...wrrw...', '....gg....', '..gggggg..', '...gggg...', 'g..grrg..g', 'gggrggrggg', 'g..grrg..g', '...gggg...', '..gggggg..', '....gg....', '..........', '..........', '..........'])
-SPR_GRK = sprite(['...rrrr...', '...rrrr...', '....ss....', '.d.ssss.d.', '..d.ss.d..', '.s..ss..s.', '.ssssssss.', '.s..ss..s.', '..d.ss.d..', '.d.ssss.d.', '....ss....', '..........', '..........', '..........'])
-SPR_POL = sprite(['..rwrrwr..', '..rwrrwr..', '...bbbb...', '...bbbb...', '...bbbb...', 'bbbbddbbbb', 'bbbdssdbbb', 'bbbbddbbbb', '...bbbb...', '...bbbb...', '...bbbb...', '..........', '..........', '..........'])
-SPR_CRX = sprite(['..drrrrd..', '..drrrrd..', '..bbbbbb..', '...bbbb...', '.d..bb..d.', 'b..dbbd..b', 'bbbbddbbbb', 'b..dbbd..b', '.d..bb..d.', '...bbbb...', '..bbbbbb..', '..........', '..........', '..........'])
-SPR_LOM = sprite(['..wrrrrw..', '..wrrrrw..', '....rr....', '...rwwr...', '...rwwr...', 'rrrrwwrrrr', '.rwwggwwr.', '..rwggwr..', '.rwwrrwwr.', '.rwr..rwr.', '.rr....rr.', '..........', '..........', '..........'])
-wbin('uniform.bin', ubytes + upals + SPR_VC + SPR_DSO + SPR_DSC + SPR_STAR + SPR_OBE + SPR_GRK + SPR_POL + SPR_CRX + SPR_LOM)
+SPR = [
+ ['...bb...', '...bb...', '.bbbbbb.', 'bbbbbbbb', 'bbbddbbb', 'bbddddbb', 'bbbddbbb', 'bbbbbbbb', '.bbbbbb.', '..bbbb..', '...bb...'],   # VC
+ ['...gg...', '.wwggww.', 'wwwggwww', 'wggggggw', 'wgrrrrgw', 'wgrrrrgw', 'wggggggw', 'wwwggwww', '.wwggww.', '...gg...', '........'],   # DSO
+ ['ss....ss', 'sss..sss', '.ssssss.', '.ssddss.', '.sdssds.', '.sdssds.', '.ssddss.', '.ssssss.', 'sss..sss', 'ss....ss', '........'],   # DSC
+ ['...bb...', '...bb...', 'bbbbbbbb', '.bbbbbb.', '.bbddbb.', '.bdbbdb.', '.bbddbb.', '.bbbbbb.', 'bbbbbbbb', '...bb...', '...bb...'],   # stars
+ # bonus-only (career.asm draw_bmed, bm_order): ribbon stub + badge
+ ['..wrrw..', '..wrrw..', '...gg...', '.gggggg.', '..gggg..', 'g.grrg.g', 'ggrggrgg', 'g.grrg.g', '..gggg..', '.gggggg.', '...gg...'],   # OBE
+ ['..rrrr..', '..rrrr..', '...ss...', 'd.ssss.d', '.d.ss.d.', 's..ss..s', 'ssssssss', 's..ss..s', '.d.ss.d.', 'd.ssss.d', '...ss...'],   # Greek
+ ['.rwrrwr.', '.rwrrwr.', '..bbbb..', '..bbbb..', '..bbbb..', 'bbbddbbb', 'bbdssdbb', 'bbbddbbb', '..bbbb..', '..bbbb..', '..bbbb..'],   # Polish
+ ['.drrrrd.', '.drrrrd.', '..bbbb..', '.bbbbbb.', 'd.bbbb.d', 'b..bb..b', 'bbbddbbb', 'b..bb..b', 'd.bbbb.d', '.bbbbbb.', '..bbbb..'],   # Croix
+ ['.wrrrrw.', '.wrrrrw.', '...rr...', '..rwwr..', '..rwwr..', 'rrrwwrrr', '.rwggwr.', '..rggr..', '.rwrrwr.', '.rw..wr.', '.r....r.'],   # LoM
+]
+wbin('uniform.bin', ubytes + upals + sum((sprite(r) for r in SPR), []))
+# ribbons, 8 px = 4 bytes (career.asm rib_*/rb_*): regular ones in P_RIB, bonus in P_RIB2
+RI = {n: i for i, n in enumerate(P_RIB)}
+R2 = {n: i for i, n in enumerate(P_RIB2)}
+def rib(pal, names):
+    px = [pal[n] for n in names.split()]
+    assert len(px) == 8
+    return [enc16(px[i], px[i + 1]) for i in range(0, 8, 2)]
+RIBS = {
+ 'VC': rib(RI, 'red red red red red red red red'),
+ 'DSO': rib(RI, 'dkblue red red red red red red dkblue'),
+ 'DSC': rib(RI, 'dkblue dkblue dkblue white white dkblue dkblue dkblue'),
+ 'STAR': rib(RI, 'dkblue dkblue dkblue red red ltblue ltblue ltblue'),
+ 'AFR': rib(RI, 'sand sand dkblue red red ltblue sand sand'),
+ 'OBE': rib(R2, 'grey red red grey grey red red grey'),
+ 'GRK': rib(R2, 'red red red blue blue red red red'),
+ 'POL': rib(R2, 'red white red red red red white red'),
+ 'CRX': rib(R2, 'red green red green green red green red'),
+ 'LOM': rib(R2, 'white red red red red red red white'),
+}
+RIB_INC = ['R_%s_%d equ 0x%02X' % (k, i, b) for k, v in RIBS.items() for i, b in enumerate(v)]
+RIB_INC += ['PX_L equ 0x%02X' % enc16(15, 0), 'PX_R equ 0x%02X' % enc16(0, 15),
+            'GOLD2 equ 0x%02X' % enc16(RI['gold'], RI['gold']), 'SPR_LEN equ 44']
 
 # ---------------------------------------------------------------- sunk submarine on the seabed
 WAT = ['w0', 'w1', 'w2', 'w3']
@@ -323,4 +341,4 @@ wbin('officer.bin', obytes + opals + mc + mouth(True))
 OFF_INC = ['OFF_BYTES equ %d' % (OW // 2 * OH), 'OFF_BANDS equ %d' % ONB,
            'MOUTH_ADR equ %d' % (MOUTH_Y * 80 + MOUTH_X)]
 w('pics.inc', ['PIC_BYTES equ %d' % (PW // 2 * PH), 'PIC_BANDS equ %d' % NB, 'RIB_X equ %d' % RIB_X,
-               'RIB_Y equ %d' % RIB_Y, ] + OFF_INC + ['tbl_c16:'] + dbrow(C16, 16))
+               'RIB_Y equ %d' % RIB_Y, ] + RIB_INC + OFF_INC + ['tbl_c16:'] + dbrow(C16, 16))

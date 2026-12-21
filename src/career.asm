@@ -148,7 +148,7 @@ ca_uniform:
         MAPSEG SEG_PN
         ld hl,WIN+PIC_BYTES+PIC_BANDS*8
         ld de,spr_buf
-        ld bc,4*70
+        ld bc,4*SPR_LEN
         ldir
         call draw_bmed          ; bonus medals straight from the loaded file
         call pic_setup
@@ -439,7 +439,10 @@ ring_tab:
         db 132,136,140,0        ; commander
         db 128,132,136,140      ; captain
 
-; ribbons + medals in order of precedence
+; ribbons + medals in order of precedence (2026-12-21, Balázs: rows top to
+; bottom = regular ribbons, regular medals, bonus ribbons, bonus medals; no
+; button under them; everything on the jacket front -> 8 px = 4 bytes each,
+; raw pixel bytes from tools/pics.py: R_*, PX_L/PX_R pixel masks, GOLD2)
 draw_medals:
         call bheld
         ld a,e
@@ -456,108 +459,61 @@ draw_medals:
         and b
         jr z,.nx
         inc hl
-        ; ribbon pattern
-        push hl
         ld e,(hl)
         inc hl
         ld d,(hl)
-        ex de,hl
-        ld a,(dm_x)
-        ld d,a
-        ld c,5
-.st:    push bc
-        push de
-        push hl
-        ld a,(hl)
-        ld b,RIB_Y
-        ld c,8
-        ld e,1
-        call fill16
-        pop hl
-        pop de
-        pop bc
-        inc hl
-        inc d
-        dec c
-        jr nz,.st
-        pop hl
-        inc hl
         inc hl
         ld a,(hl)               ; sprite
-        call .spr
-        pop hl
-        push hl
         inc hl
-        inc hl
-        inc hl
-        inc hl
-        ld a,(hl)               ; bar / rosette bit
-        ld b,a
-        ld a,(car_medals)
-        and b
-        jr z,.nb
-        ld a,(dm_x)
-        add a,2
-        ld d,a
-        ld b,RIB_Y+3
-        ld c,2
-        ld e,1
-        ld a,2
-        call fill16
-.nb:    pop hl                  ; second bar to the DSO (bonus, 2026-12-21):
-        push hl                 ; two marks instead of the middle one
-        inc hl
-        inc hl
-        inc hl
-        inc hl
-        ld a,(hl)
-        cp 0x20
-        jr nz,.n2
+        ld c,(hl)               ; bar bit
+        push bc
+        push af
+        ex de,hl
+        ld b,RIB_Y
+        ld c,8
+        call rib4
+        pop af
+        ld l,a
+        ld h,0
+        ld de,SPR_LEN
+        call mul_hl_de
+        ld de,spr_buf
+        add hl,de
+        ld b,RIB_Y+8
+        call spr11
+        pop bc
+        ld a,c                  ; DSO with all 10 bonus tasks: second bar,
+        cp 0x20                 ; two gold marks (pixels 2 and 5)
+        jr nz,.sg
         ld a,(bn_hd)
         and 0x20
+        jr z,.sg
+        ld a,1
+        ld c,PX_R
+        call setmk
+        ld a,2
+        ld c,PX_L
+        call setmk
+        jr .n2
+.sg:    ld a,(car_medals)       ; bar / rosette: gold pixels 3 and 4
+        and c
         jr z,.n2
-        ld a,3
-        call .bar2
+        ld a,1
+        ld c,PX_L
+        call setmk
         ld a,2
-        call .bar1
-        ld a,2
-        call .bar3
+        ld c,PX_R
+        call setmk
 .n2:    ld a,(dm_x)
-        add a,5
+        add a,4
         ld (dm_x),a
 .nx:    pop hl
         ld de,5
         add hl,de
         jp .lp
-; A = colour: 1 byte mark on the ribbon at dm_x + 1 / 2 / 3
-.bar1:  ld e,1
-        jr .bar
-.bar2:  ld e,2
-        jr .bar
-.bar3:  ld e,3
-.bar:   ld d,a
-        ld a,(dm_x)
-        add a,e
-        ld e,d
-        ld d,a
-        ld a,e
-        ld b,RIB_Y+3
-        ld c,2
-        ld e,1
-        jp fill16
-; medal sprite A below the ribbon at dm_x
-.spr:   ld l,a
-        ld h,0
-        ld de,70
-        call mul_hl_de
-        ld de,spr_buf
-        add hl,de
-        ld b,RIB_Y+8
-        ld c,11
-.sr:    push bc
-        push hl
-        ld a,b
-        ld l,a
+
+; B = y -> DE = picture row y + dm_x (HL, A changed)
+rowx:   ld l,b
         ld h,0
         add hl,hl
         ld de,view_rowaddr
@@ -568,18 +524,67 @@ draw_medals:
         ld a,(dm_x)
         add a,e
         ld e,a
-        jr nc,.sn
+        ret nc
         inc d
-.sn:    pop hl
-        ld bc,5
+        ret
+; HL = 4 ribbon bytes, B = y, C = rows
+rib4:   push bc
+        push hl
+        call rowx
+        pop hl
+        push hl
+        ld bc,4
+        ldir
+        pop hl
+        pop bc
+        inc b
+        dec c
+        jr nz,rib4
+        ret
+; HL = medal sprite (4 x 11 bytes), B = y
+spr11:  ld c,11
+.r:     push bc
+        push hl
+        call rowx
+        pop hl
+        ld bc,4
         ldir
         pop bc
         inc b
         dec c
-        jr nz,.sr
+        jr nz,.r
         ret
+; gold mark on the ribbon, 2 rows from RIB_Y+3: byte dm_x+A, C = mask of
+; the pixel that keeps its colour
+setmk:  ld (mk_o),a
+        ld a,c
+        ld (mk_m),a
+        ld b,RIB_Y+3
+        call .one
+        inc b
+.one:   push bc
+        call rowx
+        ld a,(mk_o)
+        add a,e
+        ld e,a
+        jr nc,.n
+        inc d
+.n:     ld a,(mk_m)
+        ld c,a
+        ld a,(de)
+        and c
+        ld l,a
+        ld a,c
+        cpl
+        and GOLD2
+        or l
+        ld (de),a
+        pop bc
+        ret
+mk_o:   db 0
+mk_m:   db 0
 
-; medal bit, ribbon pattern, sprite, bar bit
+; medal bit, ribbon, sprite, bar bit
 med_order:
         db 0x40 : dw rib_vc : db 0, 0
         db 0x10 : dw rib_dso : db 1, 0x20
@@ -587,11 +592,10 @@ med_order:
         db 0x01 : dw rib_star : db 3, 0x80
         db 0x02 : dw rib_afr : db 3, 0
         db 0xFF
-; bonus-only ribbons (2026-12-21): under the regular medals, lines 72-78, in the
-; picture band above it (tools/pics.py P_RIB2: 0 navy 1 navyd 2 white
-; 3 black 4 red 5 blue 6 green 7 grey); held bit, 5 stripes
+; bonus-only ribbons: lines 72-78 (picture band RIB_BAND+3 = P_RIB2)
+BR_Y    equ RIB_Y+24
 draw_brow:
-        ld a,RIB_X+1
+        ld a,RIB_X
         ld (dm_x),a
         ld hl,bm_order
 .l:     ld a,(hl)
@@ -603,44 +607,33 @@ draw_brow:
         and b
         jr z,.x
         inc hl
-        ld a,(dm_x)
-        ld d,a
-        ld c,5
-.s:     push bc
-        push de
-        push hl
-        ld a,(hl)
-        ld b,RIB_Y+24
-        ld c,7
-        ld e,1
-        call fill16
-        pop hl
-        pop de
-        pop bc
+        ld e,(hl)
         inc hl
-        inc d
-        dec c
-        jr nz,.s
+        ld d,(hl)
+        ex de,hl
+        ld b,BR_Y
+        ld c,7
+        call rib4
         ld a,(dm_x)
-        add a,5
+        add a,4
         ld (dm_x),a
 .x:     pop hl
-        ld de,6
-        add hl,de
+        inc hl
+        inc hl
+        inc hl
         jr .l
-; bonus-only medals (2026-12-21, Balázs chose medals too): bonus medal row
-; under the bonus ribbons (Balázs: ribbons, medals, bonus ribbons, bonus medals), BM_Y, at RIB_X+1 like the ribbons, in bm_order; sprites
-; 5..9 of uniform.bin, copied from the file (SEG_PN mapped) before
-; pic_clear_text wipes them; opaque like row 1 (covers the jacket button)
+; bonus-only medals under their ribbons, lines 80-90; sprites 4..8 of
+; uniform.bin, copied from the file (SEG_PN mapped, ca_uniform) before
+; pic_clear_text wipes them (spr_buf keeps only the first 4)
 BM_Y    equ RIB_Y+32
 draw_bmed:
         call bheld
         ld a,e
         ld (bn_hd),a
-        ld a,RIB_X+1
+        ld a,RIB_X
         ld (dm_x),a
         ld hl,bm_order
-        ld de,WIN+PIC_BYTES+PIC_BANDS*8+4*70
+        ld de,WIN+PIC_BYTES+PIC_BANDS*8+4*SPR_LEN
 .l:     ld a,(hl)
         or a
         ret z
@@ -652,46 +645,25 @@ draw_bmed:
         jr z,.x
         ex de,hl
         ld b,BM_Y
-        ld c,11
-.r:     push bc
-        push hl
-        ld l,b
-        ld h,0
-        add hl,hl
-        ld de,view_rowaddr
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
+        call spr11
         ld a,(dm_x)
-        add a,e
-        ld e,a
-        jr nc,.nc
-        inc d
-.nc:    pop hl
-        ld bc,5
-        ldir
-        pop bc
-        inc b
-        dec c
-        jr nz,.r
-        ld a,(dm_x)
-        add a,5
+        add a,4
         ld (dm_x),a
 .x:     pop de
-        ld hl,70
+        ld hl,SPR_LEN
         add hl,de
         ex de,hl
         pop hl
-        ld bc,6
-        add hl,bc
+        inc hl
+        inc hl
+        inc hl
         jr .l
 bm_order:
-        db 0x10, 7,4,7,4,7      ; OBE (military): pink, pearl grey edges and centre
-        db 0x01, 4,4,5,4,4      ; Greek War Cross 1940: red, blue centre stripe
-        db 0x02, 4,2,4,2,4      ; Polish Cross of Valour: crimson, two white stripes
-        db 0x04, 4,6,4,6,4      ; Croix de Guerre 1939: red, green stripes
-        db 0x08, 2,4,4,4,2      ; Legion of Merit: crimson, white edges
+        db 0x10 : dw rb_obe     ; OBE (military): rose pink, pearl grey edges and centre
+        db 0x01 : dw rb_grk     ; Greek War Cross 1940: red, blue centre stripe
+        db 0x02 : dw rb_pol     ; Polish Cross of Valour: crimson, two white stripes
+        db 0x04 : dw rb_crx     ; Croix de Guerre 1939: red, green stripes
+        db 0x08 : dw rb_lom     ; Legion of Merit: crimson, white edges
         db 0
 
 ; -> E = bonus medals held (bit 0 Greek War Cross: first task, 1 Polish
@@ -772,9 +744,14 @@ lgc:    ld a,(lang)
 bm_strs:    dw o_m0_hu, o_m1_hu, o_m2_hu, o_m3_hu, o_m4_hu, o_m5_hu
 new_bm:     db 0
 bn_hd:      db 0
-; ribbon band palette: 0 navy 1 navyd 2 gold 3 red 4 dkblue 5 white 6 ltblue 7 sand
-rib_vc:     db 3,3,3,3,3
-rib_dso:    db 4,3,3,3,4
-rib_dsc:    db 4,4,5,4,4
-rib_star:   db 4,4,3,6,6
-rib_afr:    db 7,4,3,6,7
+; ribbons, 8 pixels (tools/pics.py RIBS)
+rib_vc:     db R_VC_0,R_VC_1,R_VC_2,R_VC_3
+rib_dso:    db R_DSO_0,R_DSO_1,R_DSO_2,R_DSO_3
+rib_dsc:    db R_DSC_0,R_DSC_1,R_DSC_2,R_DSC_3
+rib_star:   db R_STAR_0,R_STAR_1,R_STAR_2,R_STAR_3
+rib_afr:    db R_AFR_0,R_AFR_1,R_AFR_2,R_AFR_3
+rb_obe:     db R_OBE_0,R_OBE_1,R_OBE_2,R_OBE_3
+rb_grk:     db R_GRK_0,R_GRK_1,R_GRK_2,R_GRK_3
+rb_pol:     db R_POL_0,R_POL_1,R_POL_2,R_POL_3
+rb_crx:     db R_CRX_0,R_CRX_1,R_CRX_2,R_CRX_3
+rb_lom:     db R_LOM_0,R_LOM_1,R_LOM_2,R_LOM_3
