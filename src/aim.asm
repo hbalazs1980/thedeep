@@ -164,3 +164,10 @@ aim_best:   db 0
 aim_ix:     dw 0
 aim_sg:     db 0
 aim_x:      dw 0
+; Grand Harbour skyline from seaward (coast.asm cd_harb, Balázs 2026-12-21:
+; "a dokk nem lehetne élethűbb?"): one byte per block, (height in 4 m) << 3
+; | (width in 16 m) - 1, left to right: Fort Ricasoli, its breakwater light,
+; the harbour mouth with Fort St Angelo inside, St Elmo light, Fort St Elmo,
+; Valletta on its bastions with the Carmelite dome, St Paul's spire and St
+; John's two towers
+hb_sky: db 31,38,10,40,1,42,56,1,48,8,37,66,81,96,120,96,82,144,74,104,81,104,0

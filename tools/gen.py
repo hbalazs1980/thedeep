@@ -258,7 +258,6 @@ STRINGS = [
  ('m_keel', 'VÍZ A GERINC ALATT: ', 'UNDER THE KEEL: '),
  ('s_spm', ' M', ' M'),
  ('s_over1', 'A TENGERALATTJÁRÓ ELVESZETT', 'THE SUBMARINE IS LOST'),
- ('s_over2', 'ELSÜLLYESZTETT HAJÓK:', 'SHIPS SUNK:'),
  ('s_over3', 'ELSÜLLYESZTETT BRT:', 'TONNAGE SUNK:'),
  ('s_over4', 'SPACE: ÚJ ŐRJÁRAT', 'SPACE: NEW PATROL'),
  ('m_saved', 'JÁTÉKÁLLÁS ELMENTVE.', 'GAME SAVED.'),
@@ -377,7 +376,6 @@ STRINGS = [
  ('s_mcnew', 'MENTÉS NÉLKÜL A MOSTANI KARRIER ELVÉSZ!', 'THE CURRENT CAREER IS LOST IF NOT SAVED!'),   # Balázs 2026-12-21
  ('s_mccont', 'KARRIER FOLYTATÁSA', 'CONTINUE CAREER'),
  ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
- ('s_nocar', 'NINCS MENTETT KARRIER', 'NO SAVED CAREER'),
  ('s_space', 'SPACE / TŰZ: TOVÁBB', 'SPACE / FIRE: CONTINUE'),
  # ---- briefing / debriefing
  ('s_brief', 'ELIGAZÍTÁS', 'BRIEFING'),

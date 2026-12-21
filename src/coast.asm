@@ -273,15 +273,16 @@ cd_harb:
         sbc hl,de
         djnz .lf
         ld (cd_xc),hl
-        ld hl,hb_sky
-.el:    ld a,(hl)               ; width (units), 0 = end
+        ld hl,hb_sky            ; page 0/1 (aim.asm)
+.el:    ld a,(hl)               ; height << 3 | width - 1, 0 = end
         or a
         ret z
         inc hl
-        ld c,(hl)               ; height (8 m units)
-        inc hl
         push hl
+        ld c,a
         push bc
+        and 7
+        inc a                   ; width (16 m units)
         call .mu
         ld de,(cd_xc)
         ld (cd_w),de            ; x0
@@ -289,9 +290,15 @@ cd_harb:
         ld (cd_xc),hl           ; x1 = next x0
         pop bc
         ld a,c
+        rrca
+        rrca
+        rrca
+        and 31                  ; height (4 m units)
         call .mu
         srl h
-        rr l                    ; rows = h * u / 2
+        rr l
+        srl h
+        rr l                    ; rows = h * u / 4
         ld a,h
         or a
         ld a,l
@@ -322,9 +329,6 @@ cd_harb:
 .m:     add hl,de
         djnz .m
         ret
-; (width, height): breakwater, lighthouse, harbour mouth, Fort St Elmo,
-; Valletta houses, dome, houses, spire, houses, creek, dockyard cranes
-hb_sky: db 6,1, 1,4, 5,0, 8,2, 5,4, 2,6, 4,4, 1,9, 6,3, 2,0, 1,7, 3,2, 1,7, 3,2, 0
         ASSERT high (cd_kt) == high (cd_kt+5)
 cd_kt:  dw 1200, 2250, 3750      ; low land / hills / mountains: rows = K / (d/8)
 cd_t:   db 0

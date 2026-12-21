@@ -450,7 +450,7 @@ game_over_screen:
         ld b,3
         ld c,4
         call at_panel
-        ld de,s_over2
+        ld de,s_dships           ; (same text as s_over2 was)
         call pstr
         ld a,3
         ld (txt_fg),a
