@@ -118,7 +118,7 @@ handle_input:
         jr z,.nw
 .fl:
         ld a,(ballast)
-        cp 254
+        cp 246                  ; <= 247: the depth code takes ballast-120 signed
         jr nc,.nw
         add a,2
         ld (ballast),a
@@ -634,37 +634,38 @@ sub_tick:
 .nedge:
         ; --- depth ---
         ; target vz = (ballast-128)/2 + planes*|spd|/32  (a quarter of the
-        ; old rates: 50 m in about 20 s real time at X1, Balazs 2026-12-15)
-        ld a,(ballast)
-        sub 128
+        ; old rates: 50 m in about 20 s real time at X1, Balazs 2026-12-15);
+        ; the ballast term in steps of 16: 120..135 (the bar at the red mark,
+        ; 2.5 px) is neutral (Balazs 2026-12-21: at the mark it still sank)
+        ld a,(ballast)          ; <= 247 (flood, leak caps)
+        sub 120
+        sra a
+        sra a
+        sra a
+        sra a
+        add a,a
+        add a,a
+        add a,a
         ld l,a
         rla
         sbc a,a
         ld h,a
-        sra h
-        rr l
         push hl
         ld hl,(sub_spd)
-        call abs_hl
-        srl h
-        rr l
-        srl h
-        rr l
-        srl h
-        rr l
-        srl h
-        rr l
-        srl h
-        rr l
+        call abs_hl             ; < 32 kn
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld l,h
+        ld h,0                  ; |spd|/32
         ld a,(planes)
         or a
-        jr z,.p0
-        bit 7,a
-        jr z,.padd
-        call neg_hl
-        jr .padd
-.p0:    ld hl,0
-.padd:  pop de
+        jr nz,.pn
+        ld h,a
+        ld l,a
+.pn:    bit 7,a
+        call nz,neg_hl
+        pop de
         add hl,de               ; target vz
         ; at the surface the sub cannot rise
         ; vz += (target - vz)/8
@@ -935,8 +936,8 @@ crush_check:
         and 3
         jr nz,.nl
         ld a,(ballast)
-        cp 255
-        jr z,.nl
+        cp 247
+        jr nc,.nl
         inc a
         ld (ballast),a
 .nl:    ld a,(sub_depth+1)
