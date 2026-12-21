@@ -29,7 +29,7 @@ P_RIB = ['navy', 'navyd', 'gold', 'red', 'dkblue', 'white', 'ltblue', 'sand']
 # bonus-only ribbons, band RIB_BAND+3 (career.asm draw_brow, 2026-12-21)
 P_RIB2 = ['navy', 'navyd', 'white', 'black', 'red', 'blue', 'green', 'grey']
 P_MED = ['navy', 'navyd', 'gold', 'bronze', 'silver', 'white', 'red', 'dkgrey']
-RIB_BAND, RIB_X, RIB_Y = 6, 47, 48           # x in bytes, y in lines
+RIB_BAND, RIB_X, RIB_Y = 6, 48, 48           # x in bytes, y in lines
 
 def render(img, bandpal):
     """img: PH rows of PW logical colour names -> bitmap bytes + palette bytes"""
@@ -101,13 +101,13 @@ for y in range(54, PH):
     u[y][88] = 'navyd'
 # buttons: 2 columns x 3 rows
 for by in (64, 88, 112):
-    for bx in (66, 98):
+    for bx in (72, 92):   # Balázs: no button under the medals
         disc(u, bx, by, 2.6, 'gold')
 # pocket flaps
 rect(u, 40, 108, 66, 110, 'navyd')
 rect(u, 96, 108, 122, 110, 'navyd')
 # breast pocket line under the medals (right side as seen)
-rect(u, 94, 93, 142, 94, 'navyd')
+rect(u, 96, 93, 146, 94, 'navyd')
 # cuffs (sleeve ends) - plain, rank rings drawn at runtime
 rect(u, 2, 146, 28, 152, 'navyd')
 rect(u, 133, 146, 158, 152, 'navyd')
