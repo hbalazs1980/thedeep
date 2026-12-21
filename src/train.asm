@@ -247,8 +247,8 @@ ext_shp:
         db -42, 21, -24, 11     ; funnel, on the bridge house
         db -57, 43, 56, 3       ; foremast
         db -54, 41, -78, 3      ; mainmast
-        db -49, 1, 46, 23       ; foremast yard
-        db -46, 1, -88, 23      ; mainmast yard
+        db -17, 8, 84-58, 2     ; cargo king posts by the hatches (no yards:
+        db -17, 8, -54, 2       ; Balazs: "mintha 2 feszület lenne")
         db 0x80
 
 port_lbl:
