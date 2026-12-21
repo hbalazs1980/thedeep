@@ -413,7 +413,13 @@ gs_bx:  ld a,(hl)
 ; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
 ; (each table first marks the text rows 24..31 as drawn, colour 0 at the
 ; left edge, so the view clears an old "CÉL TÁVJA" line)
-gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1,  100,5,114,140,2,  0
+gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1
+        ; telescope (Balázs 2026-12-21: more realistic than the grey bar):
+        ; a tube along the barrel, narrowing towards the horizon, a light
+        ; stripe on its top, the bracket on the breech and the
+        ; rubber eyecup nearest to the layer
+        db 92,4,125,129,2,  96,5,123,131,2,  92,9,125,126,3
+        db 103,3,131,141,1,  101,6,117,135,1,  103,2,123,129,2,  0
 ; the Lewis from behind: drum magazine, receiver, the two spade grips
 gs_lbx: db 24,8,0,2,0,  94,6,132,188,1,  100,12,150,170,1
         db 110,8,140,146,1,  110,8,174,180,1,  0
