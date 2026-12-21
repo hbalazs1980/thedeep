@@ -18,8 +18,8 @@ def prepare_shots():
               'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon', 'v37_hu_fan', 'v37_en_fan']:
         top = 46 if n.startswith(('v26', 'v37')) else 86     # taller picture since the panel got row 13
         Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, top, 704, 590)).save(os.path.join(SH, n + '.png'))
-    for n in ['hu_final', 'en_final']:   # gen60.py: finished career, main menu MY UNIFORM
-        Image.open(os.path.join(img, 'uni', n + '.png')).convert('RGB').save(os.path.join(SH, n + '.png'))
+    for l in ['hu', 'en']:   # gen62.py B: finished career with all 10 bonus tasks, MY UNIFORM
+        Image.open(os.path.join(img, 'v62_%s_uni35.png' % l)).convert('RGB').crop((64, 138, 704, 538)).save(os.path.join(SH, l + '_final.png'))
 
 PAL = ['#2b1a7a', '#6a2a8a', '#b03a6a', '#e0604a', '#ff9a1a', '#ffd65a']  # title-screen sunset
 
@@ -30,7 +30,7 @@ T = {
   body='Átveszed a <b>HMS UNDERTOW</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
        'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
-  feats=['35 küldetéses karrier, 1940–44', 'Kadéttól sorhajókapitányig, kitüntetésekkel',
+  feats=['35 küldetéses karrier, 10 bónuszfeladat', 'Kadéttól sorhajókapitányig, 13 kitüntetés',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a Force K',
          'Olasz tengeralattjárók vadásznak rád', 'Sortűz, olajcsel, vészjavítás a tengeren',
          'Radar, aknazárak, köd, vihar, repülők, kórházhajó', 'Kiképzés 10 leckében, hadinapló, dicsőséglista'],
@@ -77,7 +77,7 @@ T = {
   body='Take command of <b>HMS UNDERTOW</b>, a small U-class submarine of the 10th Flotilla at Malta. '
        'Find Italian and German convoys by periscope and hydrophone, attack them with Mk VIII torpedoes, '
        'and survive the destroyers’ depth charges… if you dive deep enough.',
-  feats=['35-mission career, 1940–44', 'From Midshipman to Captain, with medals',
+  feats=['35-mission career, 10 bonus tasks', 'From Midshipman to Captain, 13 decorations',
          'Night attacks, star shells, total blackout', 'Fleet actions with allied subs and Force K',
          'Italian submarines hunt you', 'Salvoes, oil decoy, repairs at sea',
          'Radar, minefields, fog, gales, aircraft, hospital ship', 'Training in 10 lessons, patrol log, hall of fame'],
