@@ -10,8 +10,7 @@
 ; =====================================================================
 AIM_Y       equ HORIZON-15      ; top row of the triangle
 
-aim_draw:
-        call gun_draw           ; gun.asm: deck gun / Lewis gun from the bridge
+aim_draw:                       ; (view_overlay calls gun_draw first)
         ld a,(aid_aim)
         or a
         ret z
@@ -23,6 +22,7 @@ aim_draw:
         ret z
         ld a,0xFF
         ld (aim_best),a
+        ld bc,(aim_ix)          ; C = the last target (low byte of its IX)
         ld ix,ships
         ld b,MAX_SHIPS
 .l:     push bc
@@ -48,6 +48,13 @@ aim_draw:
         neg
 .p:     cp 21                   ; within ~28 degrees of the view centre
         jr nc,.n
+        ld e,a                  ; the last target counts at half its angle,
+        ld a,ixl                ; so the mark stays on one ship and does not
+        cp c                    ; hop between two of a convoy (Balázs
+        ld a,e                  ; 2026-12-21 "ugrál a célzó")
+        jr nz,.np
+        srl a
+.np:
         ld hl,aim_best
         cp (hl)
         jr nc,.n
@@ -67,7 +74,7 @@ aim_draw:
         ld a,(ix+SH_HEAD)
         sub b
         call sin_a
-        ld (aim_sg),a
+        push af                 ; sign of the lead
         bit 7,a
         jr z,.ps
         neg
@@ -83,7 +90,7 @@ aim_draw:
         rr h
         rr l
         djnz .sh
-        ld a,(aim_sg)
+        pop af
         bit 7,a
         jr z,.pos
         xor a
@@ -93,6 +100,10 @@ aim_draw:
         sub h
         ld h,a
 .pos:   ; estimate error: (-1..2) x difficulty x 0.7 degrees, fixed per ship
+        ld a,(difficulty)
+        or a
+        jr z,.ne
+        ld b,a
         ld a,ixl
         rrca
         rrca
@@ -100,16 +111,10 @@ aim_draw:
         xor ixl
         and 3
         dec a
-        ld e,a
-        ld a,(difficulty)
-        or a
-        jr z,.ne
-        ld b,a
-        ld a,e
-.em:    add a,a
-        djnz .em
-        sra a                   ; normal: x1, hard: x2
-        ld d,a
+        dec b
+        jr z,.em
+        add a,a                 ; normal: x1, hard: x2
+.em:    ld d,a
         ld e,0
         sra d
         rr e                    ; DE = err * 128 (0.7 degrees)
@@ -136,10 +141,9 @@ aim_draw:
         add hl,de
         ret nc                  ; x < 4
         ld (aim_x),hl           ; x - 4
-        ld de,312
-        or a
-        sbc hl,de
-        ret nc
+        ld de,-312
+        add hl,de
+        ret c
         ; triangle pointing down: 9, 7, 5, 3, 1 pixels wide
         ld bc,AIM_Y*256+9
 .tr:    push bc
@@ -161,7 +165,6 @@ aim_draw:
         ret
 aim_best:   db 0
 aim_ix:     dw 0
-aim_sg:     db 0
 aim_x:      dw 0
 ; Grand Harbour skyline from seaward (coast.asm cd_harb, Balázs 2026-12-21:
 ; "a dokk nem lehetne élethűbb?"): one byte per block, (height in 4 m) << 3

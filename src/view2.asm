@@ -82,6 +82,7 @@ set_shape:
 
 ; drawn over the periscope / bridge picture
 view_overlay:
+        call gun_draw           ; gund.asm: deck gun / Lewis gun from the bridge
         call aim_draw           ; aim.asm (page 0/1): aiming aid mark, gun
         ld a,(cur_shape)
         cp VS_RECT
