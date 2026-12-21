@@ -287,8 +287,10 @@ handle_input:
         ld a,(sub_depth+1)
         cp 6
         jr nc,.nb
-        ld a,(bino)
-        xor 1
+        ld a,(bino)             ; 0 -> 1, anything else -> 0 (a BUILD 243-245
+        sub 1                   ; save, loaded one byte off, left bino = 40:
+        sbc a,a                 ; xor 1 never closed the binoculars)
+        and 1
         ld (bino),a
         ld (zoom),a
         ld a,1
