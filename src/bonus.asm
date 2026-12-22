@@ -180,13 +180,13 @@ cpy:    ld a,(de)
         inc hl
         jr cpy
 
-; H page rows 19-20 (15 weather, 17 last convoy report): state, then the task once it is known
+; H page rows 17-18 (15 weather, 19.. radio log): state, then the task once it is known
 hrow:   ld a,(bn_st)
         or a
         ret z
         ld de,b_lbl_hu
         call lg
-        ld b,19
+        ld b,17
         ld c,1
         ld a,2
         call scr_text
@@ -209,7 +209,7 @@ hrow:   ld a,(bn_st)
         bit 6,a
         ret z
         call task
-        ld b,20
+        ld b,18
         ld c,1
         ld a,1
         jp scr_text

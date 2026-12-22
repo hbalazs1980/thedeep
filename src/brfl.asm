@@ -8,12 +8,14 @@ ob_entry:
         ld c,2
         call at_panel
         ld a,(mis_rec+MR_TYPE)
-        ld de,o_fleet
+        ld de,o_fleet_hu
+        call ov_lang
         cp MT_FLEET
         jr z,.tn
         or a
         jr nz,.n0
-        ld de,o_tons
+        ld de,o_tons_hu
+        call ov_lang
 .tn:    call pstr
         ld a,' '
         call pchar
@@ -30,10 +32,12 @@ ob_entry:
         ld (txt_fg),a
         ld de,o_brt
         jp pstr
-.n0:    ld de,o_tank
+.n0:    ld de,o_tank_hu
+        call ov_lang
         cp MT_TANK
         jr z,.cnt
-        ld de,o_dest
+        ld de,o_dest_hu
+        call ov_lang
         cp MT_DEST
         jr z,.cnt
         cp MT_SUB
@@ -41,16 +45,20 @@ ob_entry:
         ld de,bo_sub
         call bo_str
         jr .cnt
-.ns:    ld de,o_recon
+.ns:    ld de,o_recon_hu
+        call ov_lang
         cp MT_RECON
         jp z,pstr
-        ld de,o_land
+        ld de,o_land_hu
+        call ov_lang
         cp MT_LAND
         jp z,pstr
-        ld de,o_resc
+        ld de,o_resc_hu
+        call ov_lang
         cp MT_RESC
         jp z,pstr
-        ld de,o_run
+        ld de,o_run_hu
+        call ov_lang
         jp pstr
 .cnt:   call pstr
         ld a,3
@@ -88,7 +96,8 @@ al_entry:
 .ne:    ld a,(mis_rec+MR_FLAGS)
         and MF_SUBS|MF_FORCEK
         ret z
-        ld de,o_ally
+        ld de,o_ally_hu
+        call ov_lang
         ld b,16
         ld c,1
         ld a,2
@@ -101,7 +110,8 @@ al_entry:
         rrca
         add a,'0'
         call pchar
-        ld de,o_asubs
+        ld de,o_asubs_hu
+        call ov_lang
         call pstr
         ld a,(mis_rec+MR_FLAGS)
         and MF_FORCEK
@@ -113,12 +123,14 @@ al_entry:
         jr z,.r
         ld de,o_fk
         call pstr
-.r:     ld de,o_radio
+.r:     ld de,o_radio_hu
+        call ov_lang
         ld b,18
         ld c,2
         ld a,1
         call scr_text
-        ld de,o_radio2
+        ld de,o_radio2_hu
+        call ov_lang
         ld b,19
         ld c,2
         ld a,1
@@ -264,6 +276,7 @@ wx_entry:          ; new_game: weather, then maybe a hospital ship
         jp hi_entry
 wx_w:
         xor a
+        ld (rl_n),a             ; new mission: empty radio log
         ld (sea_state),a
         ld (fog),a
         ld a,(game_mode)
@@ -359,7 +372,8 @@ br_entry:
         xor a
         call scr_open
         MAPSEG SEG_PN
-        ld de,s_brief
+        ld de,s_brief_hu
+        call ov_lang
         ld b,1
         ld a,2
         call scr_ctext
@@ -378,7 +392,8 @@ br_entry:
         ld h,0
         ld b,2
         call pnum
-        ld de,s_misn
+        ld de,s_misn_hu
+        call ov_lang
         call pstr
 .nn:    ld de,txt_buf
         ld b,4
@@ -392,7 +407,8 @@ br_entry:
         ld a,(game_mode)
         cp GM_FREE
         jp z,.wait
-        ld de,s_obj
+        ld de,s_obj_hu
+        call ov_lang
         ld b,8
         ld c,1
         ld a,2
@@ -404,7 +420,8 @@ br_entry:
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
-        ld de,o_ret
+        ld de,o_ret_hu
+        call ov_lang
         ld b,10
         ld c,2
         ld a,1
@@ -424,21 +441,24 @@ br_entry:
 .nr:    ld a,(game_mode)
         cp GM_TUT
         jr z,.wait
-        ld de,o_limit
+        ld de,o_limit_hu
+        call ov_lang
         ld b,12
         ld c,2
         ld a,1
         call scr_text
         ld a,(mis_rec+MR_LIMIT)
         call .num
-        ld de,o_esc
+        ld de,o_esc_hu
+        call ov_lang
         ld b,13
         ld c,2
         ld a,1
         call scr_text
         ld a,(mis_rec+MR_NE)
         call .num
-        ld de,o_start
+        ld de,o_start_hu
+        call ov_lang
         ld b,14
         ld c,2
         ld a,1
@@ -459,7 +479,8 @@ br_entry:
         jr c,.ngt
         cp 20
         jr c,.nnt
-.ngt:   ld de,s_night
+.ngt:   ld de,s_night_hu
+        call ov_lang
         call pstr
 .nnt:   call al_entry
         call bb.id              ; a bonus task will follow (2026-12-21)

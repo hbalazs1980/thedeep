@@ -624,6 +624,7 @@ load_game:
         ld (last_frame),a
         xor a
         ld (tick_acc),a
+        ld (rl_n),a             ; the radio log is not saved
         ld (game_over),a
         call clock_tod
         call panel_init

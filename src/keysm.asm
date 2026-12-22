@@ -10,15 +10,18 @@ km_entry:
         call scr_open
         MAPSEG SEG_PN
         call keys_list
-        ld de,s_kt4
+        ld de,s_kt4_hu
+        call ov_lang
         ld b,20
         ld a,1
         call scr_ctext
-        ld de,s_kt1
+        ld de,s_kt1_hu
+        call ov_lang
         ld b,22
         ld a,2
         call scr_ctext
-        ld de,s_kt2
+        ld de,s_kt2_hu
+        call ov_lang
         ld b,23
         ld a,2
         call scr_ctext
@@ -83,7 +86,8 @@ keys_define:
         ld b,20
         ld a,1
         call scr_ctext
-        ld de,s_kt3
+        ld de,s_kt3_hu
+        call ov_lang
         ld b,20
         ld a,3
         call scr_ctext
@@ -152,7 +156,8 @@ keys_define:
         ld b,20
         ld a,1
         call scr_ctext
-        ld de,s_kt4
+        ld de,s_kt4_hu
+        call ov_lang
         ld b,20
         ld a,1
         jp scr_ctext

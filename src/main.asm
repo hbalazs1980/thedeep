@@ -765,6 +765,7 @@ slotc_end:
         ORG tx_block
 finc:
         INCLUDE "finp.asm"
+        INCLUDE "gen/ovs_fin.inc"
 finc_end:
         SAVEBIN "../build/dat/finc.bin",finc,finc_end-finc
         ASSERT finc_end-finc <= TX_LEN
@@ -796,6 +797,7 @@ boc_end:
         ORG tx_block
 keyc:
         INCLUDE "keysm.asm"
+        INCLUDE "gen/ovs_key.inc"
 keyc_end:
         SAVEBIN "../build/dat/keyc.bin",keyc,keyc_end-keyc
         ASSERT keyc_end-keyc <= TX_LEN

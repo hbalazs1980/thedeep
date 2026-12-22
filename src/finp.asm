@@ -11,11 +11,13 @@ fi_entry:
         call dat_load
         call pic_setup
         call pic_clear_text
-        ld de,s_fin1
+        ld de,s_fin1_hu
+        call ov_lang
         ld b,19
         ld a,2
         call scr_ctext
-        ld de,s_fin2
+        ld de,s_fin2_hu
+        call ov_lang
         ld b,20
         ld a,1
         call scr_ctext
@@ -28,11 +30,13 @@ fi_entry:
         ld (txt_fg),a
         ld hl,(car_tons)
         call ptons
-        ld de,s_fin3
+        ld de,s_fin3_hu
+        call ov_lang
         ld b,22
         ld a,2
         call scr_ctext
-        ld de,s_fin4
+        ld de,s_fin4_hu
+        call ov_lang
         ld b,23
         ld a,1
         call scr_ctext

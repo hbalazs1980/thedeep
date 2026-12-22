@@ -99,6 +99,9 @@ pspaces:
 ; print character A at txt_ptr, advance
 pchar:
         ld c,a
+        ld a,(rl_cap+1)         ; a radio message is being written: copy it
+        or a                    ; into the radio log (convrep.asm rl_ch)
+        call nz,rl_ch
         ld a,(lbl_on)
         or a
         jr z,.go

@@ -1211,7 +1211,6 @@ stat_inv_b:
         inc hl
         djnz .l
         ret
-stat_sh:    ds 40,0xFF
 
 ; ---------------------------------------------------------------------
 ; DE = message, A = colour (1 yellow, 2 red, 3 cyan)
@@ -1239,6 +1238,8 @@ post_msg:
         jr nc,.new
         ld hl,300
         ld (msg_timer),hl
+        xor a                   ; shown again: no new radio log entry
+        ld (rl_cap+1),a
         ; leave the text cursor after it, as a fresh post would: callers may
         ; append (a number, a name) in the same colour
         ld a,SEG_VA
@@ -1261,6 +1262,7 @@ post_msg:
 .new:   ld (pm_last),de
         ld a,c
         ld (pm_col),a
+        call rl_post            ; radio message: new radio log entry
         push de
         call msg_clr
         ld c,0

@@ -156,3 +156,272 @@ bn_tick:        ld a,(mis_state)
 .rf:            ld a,2
                 ld (mis_result),a
                 jp post_msg
+
+; DE = the HU text of an overlay text pair (gen.py OVS: label_hu, then its
+; EN text): in English DE = the EN text.  Keeps AF, BC, HL (2026-12-22).
+ov_lang:
+        push af
+        ld a,(lang)
+        or a
+        jr z,.r
+        push bc
+        push hl
+        ex de,hl
+        xor a
+        ld b,a
+        ld c,a
+        cpir
+        ex de,hl
+        pop hl
+        pop bc
+.r:     pop af
+        ret
+
+stat_sh:    ds 40,0xFF          ; (moved from panel.asm for room before the tables)
+
+; ---------------------------------------------------------------------
+; Radio log (Balázs 2026-12-22: "a H panelen ... az összeset, legújabb
+; legfelül, lapozás"): every message line that starts with "RÁDIÓ: "
+; (stored without it) or "MÁLTA:" becomes an entry, newest first; the
+; local "RÁDIÓ: NINCS MIRE FELELNI" does not.  pchar copies what is written
+; on the message row (also the appended bearing, name ...) while rl_cap
+; is set; post_msg starts an entry.  Not saved (load_game, wx_w clear it).
+RL_MAX  equ 16
+RL_TXT  equ 33                  ; "hh:mm " + 33 = 39 columns on the H page
+RL_SZ   equ 2+RL_TXT+1          ; minute, hour, text, 0
+rl_n:       db 0                ; entries
+rl_cap:     dw 0                ; text being captured (high byte 0 = none)
+rl_off:     db 0                ; message columns skipped ("RÁDIÓ: ")
+rl_pg:      db 0                ; H page: first entry shown
+scr_hook:   dw 0                ; scr_wait calls it (yc_hl) while set
+rl_buf:     ds RL_MAX*RL_SZ
+
+; post_msg (.new): DE = message (kept), clobbers AF, BC, HL
+rl_post:
+        xor a
+        ld (rl_cap+1),a
+        ld hl,y_rn7
+        sbc hl,de
+        ret z
+        ld hl,s_radio
+        ld b,7
+        call .cmp
+        ld c,7
+        jr z,.yes
+        ld hl,r_sortie
+        ld b,6
+        call .cmp
+        ld c,0
+        ret nz
+.yes:   ld a,c
+        ld (rl_off),a
+        push de
+        ld hl,rl_buf+(RL_MAX-1)*RL_SZ-1
+        ld de,rl_buf+RL_MAX*RL_SZ-1
+        ld bc,(RL_MAX-1)*RL_SZ
+        lddr
+        ld hl,(clk_min)         ; L = minute, H = hour
+        ld (rl_buf),hl
+        ld hl,rl_buf+2
+        ld (rl_cap),hl
+        ld b,RL_TXT+1
+        xor a
+.z:     ld (hl),a
+        inc hl
+        djnz .z
+        ld hl,rl_n
+        ld a,(hl)
+        cp RL_MAX
+        jr nc,.f
+        inc (hl)
+.f:     pop de
+        ret
+.cmp:   push de                 ; Z: B bytes of (DE) = (HL)
+.c:     ld a,(de)
+        cp (hl)
+        jr nz,.x
+        inc de
+        inc hl
+        djnz .c
+.x:     pop de
+        ret
+
+; pchar: C = character at txt_ptr; keeps BC, DE, HL
+rl_ch:  push hl
+        push de
+        ld hl,(txt_ptr)
+        ld de,-(WIN+(NICK_MSG&0x3FFF)+ROWB)
+        add hl,de
+        ld a,h
+        or a
+        jr nz,.off
+        ld a,l
+        cp 80
+        jr nc,.off
+        srl a
+        ld hl,rl_off
+        sub (hl)
+        jr c,.r
+        cp RL_TXT
+        jr nc,.r
+        ld hl,(rl_cap)
+        add a,l
+        ld l,a
+        jr nc,.s
+        inc h
+.s:     ld (hl),c
+        jr .r
+.off:   xor a                   ; written somewhere else: the message is complete
+        ld (rl_cap+1),a
+.r:     pop de
+        pop hl
+        ret
+
+; rows 17-21 (19-21 under the bonus rows): "RÁDIÓ:" and the page number,
+; then one entry a row ("hh:mm text"); also from rl_key (page 3 mapped here)
+rl_show:
+        MAPSEG SEG_PN
+        ld a,(rl_n)
+        or a
+        ret z
+        ld a,(bn_st)
+        or a
+        ld a,17
+        jr z,.h
+        ld a,19
+.h:     ld (rl_hr),a
+        ld b,a
+        ld a,21                 ; rows hdr+1 .. 21 (22 stays free above the footer)
+        sub b
+        ld (rl_pp),a            ; entries a page
+        ld de,s_radio
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,(rl_pp)
+        ld e,a
+        ld a,(rl_n)
+        cp e
+        jr z,.np
+        jr c,.np
+        ld a,(rl_hr)            ; "2/4 ▲▼" right on the header row
+        ld b,a
+        ld c,33
+        call at_panel
+        ld a,(rl_pg)
+        call .div
+        inc a
+        call .dig
+        ld a,'/'
+        call pchar
+        ld a,(rl_n)
+        dec a
+        call .div
+        inc a
+        call .dig
+        ld a,' '
+        call pchar
+        ld a,CH_UP
+        call pchar
+        ld a,CH_DOWN
+        call pchar
+.np:    ld a,(rl_pg)
+        ld (rl_i),a
+        ld a,(rl_hr)
+.row:   inc a
+        cp 22
+        ret nc
+        ld (rl_r),a
+        ld b,a
+        ld c,0
+        call at_panel
+        ld a,1
+        ld (txt_fg),a
+        ld b,40                 ; blank the row (an earlier page)
+.bl:    push bc
+        ld a,' '
+        call pchar
+        pop bc
+        djnz .bl
+        ld a,(rl_i)
+        ld hl,rl_n
+        cp (hl)
+        jr nc,.nx
+        ld hl,rl_buf-RL_SZ      ; HL = entry A
+        ld de,RL_SZ
+        inc a
+.ad:    add hl,de
+        dec a
+        jr nz,.ad
+        push hl
+        ld a,(rl_r)
+        ld b,a
+        ld c,0
+        call at_panel
+        ld a,2
+        ld (txt_fg),a
+        pop hl
+        push hl
+        inc hl
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum0
+        ld a,':'
+        call pchar
+        pop hl
+        push hl
+        ld l,(hl)
+        ld h,0
+        ld b,2
+        call pnum0
+        ld a,1
+        ld (txt_fg),a
+        ld a,' '
+        call pchar
+        pop de
+        inc de
+        inc de
+        call pstr
+        ld hl,rl_i
+        inc (hl)
+.nx:    ld a,(rl_r)
+        jr .row
+.div:   ld b,0                  ; A / entries a page
+        ld hl,rl_pp
+.dv:    sub (hl)
+        jr c,.dq
+        inc b
+        jr .dv
+.dq:    ld a,b
+        ret
+.dig:   add a,'0'
+        jp pchar
+; scr_wait hook while the H page is open: ▲▼ page the radio log
+rl_key: ld a,(rl_n)
+        or a
+        ret z
+        ld hl,rl_pg
+        KEYHIT K_UP
+        jr z,.d
+        ld a,(rl_pp)
+        ld e,a
+        ld a,(hl)
+        sub e
+        ret c
+        ld (hl),a
+        jp rl_show
+.d:     KEYHIT K_DOWN
+        ret z
+        ld a,(rl_pp)
+        add a,(hl)
+        ld de,rl_n
+        ex de,hl
+        cp (hl)
+        ret nc
+        ld (de),a
+        jp rl_show
+rl_hr:  db 0
+rl_pp:  db 0
+rl_i:   db 0
+rl_r:   db 0

@@ -193,7 +193,8 @@ ca_uniform:
         ld de,o_u10_hu
         call lgc
         call pstr
-.u2:    ld de,s_umis
+.u2:    ld de,s_umis_hu
+        call ov_lang
         ld b,21
         ld c,2
         ld a,1
@@ -220,7 +221,8 @@ ca_uniform:
         or a
         jr z,.nr
         push bc
-        ld de,s_promo
+        ld de,s_promo_hu
+        call ov_lang
         ld c,2
         ld a,2
         call scr_text
@@ -257,11 +259,13 @@ ca_uniform:
         ld e,(hl)
         inc hl
         ld d,(hl)
+        call ov_lang
         ld a,b
         cp 25
         jr nc,.skip
         push de
-        ld de,s_award
+        ld de,s_award_hu
+        call ov_lang
         ld c,1
         ld a,2
         call scr_text
@@ -289,7 +293,8 @@ ca_uniform:
         ld a,b
         cp 25
         jr nc,.bk
-        ld de,s_award
+        ld de,s_award_hu
+        call ov_lang
         ld c,1
         ld a,2
         call scr_text
@@ -316,7 +321,7 @@ ca_uniform:
 .bn:    inc c
         jr .bl
 .bw:    jp scr_wait
-medal_strs: dw d_0, d_1, d_2, d_3, d_4, d_5, d_6, d_7
+medal_strs: dw d_0_hu, d_1_hu, d_2_hu, d_3_hu, d_4_hu, d_5_hu, d_6_hu, d_7_hu
 
 ; 16-colour box: B = y, C = h, D = x byte, E = width bytes, A = colour index
 fill16:

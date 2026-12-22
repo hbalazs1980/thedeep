@@ -132,8 +132,8 @@ port_map:
 ; CONTACTS on: columns 23..39 = "D:12,4 KM 225° X1" (Balázs 2026-12-20:
 ; "D: ..." short, so X1 / X4 stays, moved to columns 38..39)
 ; -> NZ: done; Z: lbl.asm draws X1 / X4 at column 33
-; T: time warp one step up (X32 -> X1 again), ERASE: one step down, stops
-; at X1 (Balázs 2026-12-19) -> C: changed (sim.asm shows it on the panel); code3 (sim.asm calls it with yc_hl, flags kept)
+; T: time warp one step up (X32 -> X1 again), ERASE: one step down
+; (Balázs 2026-12-19); from X1 it goes round to X32 (2026-12-22) -> C: changed (sim.asm shows it on the panel); code3 (sim.asm calls it with yc_hl, flags kept)
 ts_keys:
         ld hl,time_scale
         KEYHIT K_ERASE
@@ -149,10 +149,10 @@ ts_keys:
         scf                     ; C: changed (KEYHIT's AND / OR A clear it)
         ret
 .dn:    ld a,(hl)
-        or a
-        ret z                   ; X1: stays (NC)
         dec a
-        jr .st
+        jp p,.st
+        ld a,4                  ; X1: round to X32, like T from X32 to X1
+        jr .st                  ; (Balázs 2026-12-22)
 
 ; outside view (view2.asm render_ext, before our hull, through yc_hl): a ship within
 ; 160 m is a dark hull at the surface, 80 m long (3 px/m like our boat),

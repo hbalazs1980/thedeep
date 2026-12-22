@@ -196,6 +196,10 @@ scr_wait:
         call wait_frame
         call kbd_edges
         call music_tick
+        ld hl,(scr_hook)        ; H page: radio log paging (helpo.asm rl_key)
+        ld a,h
+        or a
+        call nz,yc_hl
         KEYHIT K_ESC
         jr nz,.esc
         ld a,(scr_xk)           ; the key that opened the page (L, D, H, K)
@@ -213,8 +217,11 @@ scr_wait:
         KEYHIT K_ENTER
         jr z,scr_wait
 .ok:    xor a
+        ld (scr_hook+1),a
         ret
-.esc:   or 1
+.esc:   xor a
+        ld (scr_hook+1),a
+        inc a
         ret
 
 scr_xk:     db 0xFF,0       ; kpress offset + bit of the closing key, FF = none

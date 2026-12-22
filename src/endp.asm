@@ -23,7 +23,8 @@ debrief_stats:
         ld h,0
         ld b,4
         call pnum
-        ld de,s_dtons
+        ld de,s_dtons_hu
+        call ov_lang
         ld b,8
         ld c,4
         ld a,1
@@ -32,7 +33,8 @@ debrief_stats:
         ld (txt_fg),a
         ld hl,(score_t)
         call ptons
-        ld de,s_dtime
+        ld de,s_dtime_hu
+        call ov_lang
         ld b,10
         ld c,4
         ld a,1
@@ -65,7 +67,8 @@ debrief_page:
         xor a
         call scr_open
         MAPSEG SEG_PN
-        ld de,s_ok
+        ld de,s_ok_hu
+        call ov_lang
         ld a,(game_mode)
         cp GM_TUT
         jr nz,.t
@@ -86,11 +89,13 @@ fail_page:
         xor a
         call scr_open
         MAPSEG SEG_PN
-        ld de,s_fail
+        ld de,s_fail_hu
+        call ov_lang
         ld b,2
         ld a,3
         call scr_ctext
-        ld de,s_tout
+        ld de,s_tout_hu
+        call ov_lang
         ld a,(mis_rec+MR_TYPE)  ; reconnaissance: attacked before the report
         cp MT_RECON             ; (the alarm fails it at once, so with
         jr nz,.to               ; conv_alert set it was not the clock)
@@ -117,15 +122,18 @@ hosp_page:
         xor a
         call scr_open
         MAPSEG SEG_PN
-        ld de,s_hosp1
+        ld de,s_hosp1_hu
+        call ov_lang
         ld b,1
         ld a,3
         call scr_ctext
-        ld de,s_hosp2
+        ld de,s_hosp2_hu
+        call ov_lang
         ld b,3
         ld a,1
         call scr_ctext
-        ld de,s_hosp3
+        ld de,s_hosp3_hu
+        call ov_lang
         ld b,4
         ld a,1
         call scr_ctext
@@ -142,16 +150,19 @@ lost_page:
         call dat_load
         call pic_setup
         call pic_clear_text
-        ld de,s_lost
+        ld de,s_lost_hu
+        call ov_lang
         ld b,20
         ld a,3
         call scr_ctext
-        ld de,s_fail
+        ld de,s_fail_hu
+        call ov_lang
         ld b,21
         ld a,1
         call scr_ctext
 retry_ask:
-        ld de,s_retry
+        ld de,s_retry_hu
+        call ov_lang
         ld b,23
         ld a,2
         call scr_ctext
