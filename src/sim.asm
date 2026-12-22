@@ -642,17 +642,15 @@ sub_tick:
         ; --- depth ---
         ; target vz = (ballast-128)/2 + planes*|spd|/32  (a quarter of the
         ; old rates: 50 m in about 20 s real time at X1, Balazs 2026-12-15);
-        ; the ballast term in steps of 16: 120..135 (the bar at the red mark,
-        ; 2.5 px) is neutral (Balazs 2026-12-21: at the mark it still sank)
+        ; the ballast term in steps of 32: 112..143 (the bar within 2.5 px of
+        ; the red mark) is neutral (Balazs 2026-12-21: at the mark it still
+        ; sank; 2026-12-22 "még így is merülünk": 120..135 was too narrow
+        ; for +4 taps).  (b-112) is 9 bit (borrow = sign), so RRA, then
+        ; AND 0xF0 = floor((b-112)/32)*16
         ld a,(ballast)          ; <= 247 (flood, leak caps)
-        sub 120
-        sra a
-        sra a
-        sra a
-        sra a
-        add a,a
-        add a,a
-        add a,a
+        sub 112
+        rra
+        and 0xF0
         ld l,a
         rla
         sbc a,a

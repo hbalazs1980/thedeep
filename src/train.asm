@@ -606,8 +606,8 @@ tc_hold:    ld a,(sub_depth+1)  ; 10..20 m keel depth with the tanks near the re
             cp 11
             jr nc,tc_no
             ld a,(ballast)
-            sub 116
-            cp 25
+            sub 112
+            cp 32
             jr nc,tc_no
             jr tc_yes
 tc_periu:   ld a,(peri_up)

@@ -614,3 +614,4 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - sim.asm: W tap = KEYHIT (latched between loops) +4, held +2 a loop; flood cap now 243 (+4 max 247). code2_end 0xC000 = FULL.
   - planes spawn 12 km out (subp.asm ar_spawn) and AIR_SEE 12000: alarm at once; manual table times for 12 km (CANT ~170, SM.79 ~114, Ju 88 ~96, Stuka ~126 game s).
   - panel_gfx.py: seam x 222 only on the dial plate (y < 64); on the lower plate the text rows cut it into stray bars beside the tubes.
+- BUILD 259 (his "még így is merülünk", bar a hair past the red mark at 52 m): neutral ballast band 112..143 (was 120..135), slope 16 vz per 32 units (sim.asm: sub 112 / rra / and 0xF0, the borrow is the sign bit). train.asm tc_hold accepts 112..143. code2 0xBFF8.
