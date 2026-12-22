@@ -80,10 +80,10 @@ for x in (0, 223):
 DIAL_CY = 28
 DIAL_X = [28, 84, 140, 196]
 DIAL_R = 23
-# vertical seam between dial plate and chart (dial plate only: on the lower
-# plate the game's text rows cut it into stray bars, Balázs 2026-12-22 "ez hiba?")
-for y in range(64):
-    pp(222, y, P_BLACK)
+# no vertical seam between dial plate and chart: the chart's own black edge
+# is the border (the seam at x 222 made a double line; on the lower plate the
+# game's text rows cut it into stray bars; Balázs 2026-12-22 "ez hiba?",
+# "itt még vannak vonalak")
 # horizontal seam between dial plate and lower plate
 for x in range(0, 222):
     pp(x, 64 - 1, P_BLACK)
@@ -154,7 +154,7 @@ for i in range(3):
     prect(cx - 13, 40, cx + 12, 47, P_BLACK)
 # telegraph: red half-disc for astern zone already via tick; hub
 # label plates on text row 7 (y 56..63): black plates, cream text
-for c0, c1 in ((0, 6), (7, 13), (14, 20), (22, 27)):     # label plates on text row 7
+for c0, c1 in ((0, 6), (7, 13), (14, 20), (21, 27)):     # label plates on text row 7 (telegraph plate from col 21: no gap)
     prect(c0 * 8 + 1, 55, c1 * 8 + 6, 63, P_BLACK)
 
 # ---- tube gauges (rows 8..10)
