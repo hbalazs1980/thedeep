@@ -1048,8 +1048,7 @@ dock_check:
         ld a,1
         ld (docked),a
         ld de,m_dock
-        ld a,1
-        call post_msg
+        call dock_msg           ; convrep.asm: also ends the mission at once
 .sup:   ld hl,(fuel)
         ld de,500
         add hl,de

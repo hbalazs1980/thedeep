@@ -425,3 +425,12 @@ rl_hr:  db 0
 rl_pp:  db 0
 rl_i:   db 0
 rl_r:   db 0
+
+; sim.asm dock_check, the first second alongside: "docked" message, and the
+; mission check runs on the next tick instead of the next game minute
+; (Balázs 2026-12-22: "már egy ideje a dokkban állok, mire észreveszi")
+dock_msg:
+        ld a,0xFF
+        ld (prev_min),a
+        ld a,1
+        jp post_msg

@@ -625,3 +625,4 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Room: strings used only by endp/career/finp/keysm/brfl moved to OVS (label_hu + call ov_lang, page 0/1, keeps AF BC HL); stat_sh moved from panel.asm to convrep (before-the-tables room). prog_end 0x7F24. brfc is nearly full (TX_LEN 3931; o_fk, o_brt kept in page 0 for that).
   - ERASE (train.asm ts_keys .dn): one step down, from X1 to X32 (T goes round the other way).
   - Docs: manual "Rádiónapló"/"Radio log" paragraph, fig 27 = test/doc/gen67.py (v67_*_rl1/rl2).
+- BUILD 268 (his "lassan veszi észre, hogy vége a küldetésnek"): mission_tick checks objectives only when clk_min changes (up to a game minute = ~30 s real at X1 after docking). sim.asm dock_check now calls convrep.asm dock_msg on the first docked second: posts m_dock and sets prev_min = 0xFF, so the very next mission_tick runs the checks (win ~20 frames after docking; costs one extra mis_elapsed minute).
