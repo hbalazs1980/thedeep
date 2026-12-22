@@ -110,7 +110,12 @@ handle_input:
         jr z,.nd
         ld a,2
         ld (planes),a
-.nd:    ; ballast flood
+.nd:    ; ballast flood: held +2 a loop; a tap +4 even if it fell between two
+        ; loops (Balázs 2026-12-22: "30x megnyomom, mire ... elmozdul")
+        ld c,4
+        KEYHIT K_W
+        jr nz,.fl
+        ld c,2
         KEYTEST K_W
         jr nz,.fl
         ld a,(bl_flood)
@@ -118,9 +123,9 @@ handle_input:
         jr z,.nw
 .fl:
         ld a,(ballast)
-        cp 246                  ; <= 247: the depth code takes ballast-120 signed
+        cp 243                  ; <= 247: the depth code takes ballast-120 signed
         jr nc,.nw
-        add a,2
+        add a,c
         ld (ballast),a
 .nw:    ; blow
         KEYTEST K_S

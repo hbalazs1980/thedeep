@@ -80,8 +80,9 @@ for x in (0, 223):
 DIAL_CY = 28
 DIAL_X = [28, 84, 140, 196]
 DIAL_R = 23
-# vertical seam between dial plate and chart
-for y in range(PH):
+# vertical seam between dial plate and chart (dial plate only: on the lower
+# plate the game's text rows cut it into stray bars, Balázs 2026-12-22 "ez hiba?")
+for y in range(64):
     pp(222, y, P_BLACK)
 # horizontal seam between dial plate and lower plate
 for x in range(0, 222):

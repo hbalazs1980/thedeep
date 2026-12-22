@@ -90,18 +90,18 @@ ar_us:  xor a                   ; or us
         ld (pa_tgt),a
         call ar_tpos
         call rnd
-; A = bearing from the target where the plane appears, 9 km out
+; A = bearing from the target where the plane appears, 12 km out (9 km until 2026-12-22)
 ar_spawn:
         push af
         call sin_a
-        ld hl,9000
+        ld hl,12000
         call mulsin
         ld de,(pa_tx)
         add hl,de
         ld (pa_x),hl
         pop af
         call cos_a
-        ld hl,9000
+        ld hl,12000
         call mulsin
         ex de,hl
         ld hl,(pa_ty)

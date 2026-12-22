@@ -610,3 +610,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Difficulty kept in THEDEEP.KEY: magic digit '4' + (difficulty xor 1) ("K4" = normal, old files OK, "K5" easy, "K7" hard). key_load sets it, key_save (now after convrep.asm, page 0/1 tail) writes it, setm .diff calls key_save.
   - Room: ~40 tutorial texts and m_edge, m_objok, t_hunt1, s_hosp3 shorter. prog_end 0x7FED, code3 0xBFFE, airc 0x8A3E.
   - README + manual ch. 2: run the emulator with keyboard auto-repeat off (xset r off; ep128 ...; xset r on): with repeat a held key reaches the game as press/release pairs.
+- BUILD 258 (his "még mindig nincs elég idő lemerülni", "30x megnyomom (W), mire a ballaszt jelölő egyet elmozdul", screenshot "ez hiba?"):
+  - sim.asm: W tap = KEYHIT (latched between loops) +4, held +2 a loop; flood cap now 243 (+4 max 247). code2_end 0xC000 = FULL.
+  - planes spawn 12 km out (subp.asm ar_spawn) and AIR_SEE 12000: alarm at once; manual table times for 12 km (CANT ~170, SM.79 ~114, Ju 88 ~96, Stuka ~126 game s).
+  - panel_gfx.py: seam x 222 only on the dial plate (y < 64); on the lower plate the text rows cut it into stray bars beside the tubes.

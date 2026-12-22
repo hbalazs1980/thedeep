@@ -12,7 +12,7 @@
 ;  pa_dist to code2 air_st .. air_dist every loop for the charts / radar.
 ; =====================================================================
 F_AIR       equ 16              ; mission flag: heavy air attacks (missions.py AIR)
-AIR_SEE     equ 9000            ; lookouts spot a plane (6 km until 2026-12-22, Balázs: "szólj korábban")
+AIR_SEE     equ 12000           ; lookouts spot a plane (6 km until 2026-12-22, Balázs: "szólj korábban", "még mindig nincs elég idő")
 HB_COL      equ 1               ; bursts / smoke: dark, they show over sky and land
 HB_TIME     equ 200             ; harbour raid: 20 s of bursts, then smoke
 
