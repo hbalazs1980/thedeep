@@ -1318,49 +1318,47 @@ rain_ptr:                       ; HL = this buffer's list, A = 0
         ld hl,rain_buf+RAIN_SZ
         xor a
         ret
-; A = y, DE = x: 4 pixels down to the left, colour XOR 3
+; A = y, DE = x: 4 pixels down to the left, colour XOR 3 (the rows are
+; ROWB apart: one address, then +ROWB and one pixel left per step; was 11 %
+; of a rainy harbour frame, Balázs 2026-12-22 "a dokkban olyan lassú")
 rain_streak:
-        ld b,a
         inc de
         inc de
         inc de
-        ld c,4
-.p:     push bc
-        push de
-        ld a,e
-        and 3
-        ld c,a
-        srl d
-        rr e
-        srl d
-        rr e
-        ld l,b
+        ld l,a
         ld h,0
         add hl,hl
-        ld a,c
         ld bc,view_rowaddr
         add hl,bc
-        ld c,a
         ld a,(hl)
         inc hl
         ld h,(hl)
         ld l,a
+        ld a,e
+        and 3
+        ld b,a                  ; pixel 0..3 in its byte
+        srl d
+        rr e
+        srl d
+        rr e
         add hl,de
-        ld a,0x88               ; both bits of pixel 0..3 (XOR 3)
-        inc c
-.s:     dec c
+        ld a,0x88               ; both bits of pixel 0
+        inc b
+.s:     dec b
         jr z,.m
         rrca
-        and 0x77
         jr .s
-.m:     xor (hl)
+.m:     ld c,a
+        ld de,ROWB
+        ld b,4
+.p:     ld a,c
+        xor (hl)
         ld (hl),a
-        pop de
-        pop bc
-        dec de
-        inc b
-        dec c
-        jr nz,.p
+        add hl,de
+        rlc c                   ; one pixel left (0x88 -> 0x11: the byte before)
+        jr nc,.n
+        dec hl
+.n:     djnz .p
         ret
 
 ; =====================================================================

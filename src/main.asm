@@ -354,6 +354,8 @@ kadd2:  ld c,a
         ret
 
 ; key bindings: THEDEEP.KEY (magic "K4" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y; K3 = 32, before U and ;)
+; The magic's digit also keeps the difficulty (Balázs 2026-12-22): '4' + (difficulty xor 1),
+; so "K4" = normal (files from before), "K5" easy, "K7" hard
 key_load:
         ld hl,key_magic
         ld de,key_fname
@@ -364,7 +366,13 @@ key_load:
         ld de,'K'+'4'*256
         or a
         sbc hl,de
-        jr z,key_prepare
+        ld a,l
+        or a
+        jr nz,key_reset
+        ld a,h
+        xor 1
+        ld (difficulty),a
+        jr key_prepare
 key_reset:
         ld hl,key_def
         ld de,key_bind
@@ -373,12 +381,6 @@ key_reset:
         ld hl,'K'+'4'*256
         ld (key_magic),hl
         jr key_prepare
-key_save:
-        call key_prepare
-        ld hl,key_magic
-        ld de,key_fname
-        ld bc,N_ACT+2
-        jp file_write
 ; NZ if any key is redefined
 key_custom:
         ld hl,key_def
@@ -617,6 +619,16 @@ rnd:
         INCLUDE "vars.asm"
         INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
         INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
+key_save:
+        call key_prepare
+        ld a,(difficulty)
+        xor 1
+        add a,'4'
+        ld (key_magic+1),a
+        ld hl,key_magic
+        ld de,key_fname
+        ld bc,N_ACT+2
+        jp file_write
 
 prog_end:
         ASSERT prog_end <= 0x8000

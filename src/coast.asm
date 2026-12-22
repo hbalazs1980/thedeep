@@ -9,6 +9,33 @@ coast_draw:
         ld a,(sub_depth+1)
         cp 15
         ret nc
+        ; the cells' geometry (distance, bearing, size) only every 4th view,
+        ; after a zoom change, or when a DAT read went over the list: in
+        ; between, the recorded mounds are drawn again, moved by the view's
+        ; turn (the math was a sixth of a harbour frame, Balázs 2026-12-22
+        ; "a dokkban olyan lassú a játék, hogy élvezhetetlen")
+        ld hl,cd_q
+        dec (hl)
+        ld a,(hl)
+        and 3
+        jr z,.rec
+        ld a,(zoom)
+        ld hl,cd_zr
+        cp (hl)
+        jr nz,.rec
+        ld a,(CD_REC)
+        cp 0xA5
+        jp z,cd_play
+.rec:   ld a,(zoom)
+        ld (cd_zr),a
+        ld a,0xA5
+        ld (CD_REC),a
+        ld hl,CD_REC+1
+        ld (cd_rp),hl
+        ld hl,(view_brg)
+        ld (cd_vr),hl
+        xor a
+        ld (cd_rn),a
         ld a,(sub_y+1)
         call .c0
         ld (cd_cy),a
@@ -146,7 +173,25 @@ cd_cell:
         ld c,a
         ; row half width = w - inset, inset 2C px at the top .. -2C at the
         ; waterline: the sides slope, neighbouring mounds merge into a ridge
-.mnd:   ld a,c
+.mnd:   ld hl,cd_rn             ; record it: row, rows, centre, half width
+        inc (hl)                ; (6 x 6 cells, 2 mounds each: 433 bytes)
+        ld hl,(cd_rp)
+        ld (hl),b
+        inc hl
+        ld (hl),c
+        inc hl
+        ld de,(cd_xc)
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ld de,(cd_w)
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (cd_rp),hl
+.mdr:   ld a,c
         ld (cd_t),a
 .row:   push bc
         ld a,c
@@ -189,6 +234,51 @@ cd_cell:
         or a
         sbc hl,de
         ret
+; the recorded mounds again, shifted by the turn of the view since then
+cd_play:
+        ld hl,(cd_vr)
+        ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld b,5                  ; X1: >> 5, X4: >> 3 (as cd_at)
+        ld a,(zoom)
+        or a
+        jr z,.s
+        ld b,3
+.s:     sra h
+        rr l
+        djnz .s
+        ld (cd_sh),hl
+        ld a,(cd_rn)
+        or a
+        jp z,cd_harb
+        ld b,a
+        ld hl,CD_REC+1
+.l:     push bc
+        ld b,(hl)
+        inc hl
+        ld c,(hl)
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        ld hl,(cd_sh)
+        add hl,de
+        ld (cd_xc),hl
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld (cd_w),de
+        push hl
+        call cd_cell.mdr
+        pop hl
+        pop bc
+        djnz .l
+        jp cd_harb
 cd_zm:  ld a,(zoom)
         or a
         ret z
@@ -337,3 +427,9 @@ cd_cy:  db 0
 cd_d:   dw 0
 cd_xc:  dw 0
 cd_w:   dw 0
+cd_q:   db 0
+cd_zr:  db 0
+cd_rn:  db 0
+cd_rp:  dw 0
+cd_vr:  dw 0
+cd_sh:  dw 0

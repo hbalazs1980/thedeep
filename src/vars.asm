@@ -286,6 +286,7 @@ rad_plot:   ds MAX_SHIPS    ; radar fix per ship slot: game minute + 1 (0 = none
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN
 dat_buf:    ds DAT_BUFSZ
+CD_REC      equ dat_buf     ; coast.asm: 0xA5, then up to 80 mounds x 6 bytes (a DAT read overwrites it)
 
 ; redefinable keys (menu: KEYS).  key_bind must follow key_def at KB_OFS.
 N_ACT       equ 34

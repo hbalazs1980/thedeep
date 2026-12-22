@@ -12,7 +12,7 @@
 ;  pa_dist to code2 air_st .. air_dist every loop for the charts / radar.
 ; =====================================================================
 F_AIR       equ 16              ; mission flag: heavy air attacks (missions.py AIR)
-AIR_SEE     equ 6000            ; lookouts spot a plane
+AIR_SEE     equ 9000            ; lookouts spot a plane (6 km until 2026-12-22, Balázs: "szólj korábban")
 HB_COL      equ 1               ; bursts / smoke: dark, they show over sky and land
 HB_TIME     equ 200             ; harbour raid: 20 s of bursts, then smoke
 
@@ -549,22 +549,14 @@ dp3:
         inc a
         srl a
         ld e,a
-        ld b,a
-        xor a
-.k:     add a,c
-        djnz .k
-        push hl
-        ld hl,pl_y
-        add a,(hl)
-        pop hl
+        call pl_k
+        ld d,a
+        ld a,(pl_y)
+        add a,d
         ld d,a                  ; the row
         ld c,(hl)               ; rows
         inc hl
-        xor a
-        ld b,e
-.kr:    add a,c
-        djnz .kr                ; (K 0: 256 times, still 0)
-        or a
+        call pl_k               ; (Z: K 0)
         jr nz,.hk
         dec c
         jr nz,.skp
@@ -646,6 +638,17 @@ dp3:
         ld b,2
         jp sf_one.go
 
+; A = K x C (K = E, 0 .. 8); Z if 0.  K 0 must not loop: djnz from
+; B 0 ran 256 times per bar, and far planes made the game crawl
+; (2026-12-22, Balázs: "nem reagál semmire és szaggat")
+pl_k:   ld b,e
+        inc b
+        xor a
+        jr .kz
+.kl:    add a,c
+.kz:    djnz .kl
+        ret
+
 ; bomb bursts (first 20 s), then a smoke column over the harbour
 hb_draw:
         ld a,(hb_t)
@@ -668,21 +671,17 @@ hb_draw:
         push hl
         call approx_dist
         ld (ar_d),hl
-        ld de,300
-        or a
-        sbc hl,de
-        pop hl
-        pop de
-        ret c                   ; we are in it
-        push de
-        push hl
-        ld hl,(ar_d)
         ld de,(cur_vis)
         or a
         sbc hl,de
-        pop hl
+        ccf
+        jr c,.out               ; too far to see
+        add hl,de
+        ld de,300
+        sbc hl,de               ; we are in it
+.out:   pop hl
         pop de
-        ret nc                  ; too far to see
+        ret c
         call atan2
         ld de,(view_brg)
         or a

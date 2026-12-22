@@ -171,6 +171,7 @@ sm_run: xor a
         ret
 .diff:  ld hl,difficulty
         call .cyc
+        call key_save           ; kept in THEDEEP.KEY (Balázs 2026-12-22)
         xor a
         ret
 .lang:  call lang_toggle
