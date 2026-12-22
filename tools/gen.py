@@ -1044,7 +1044,9 @@ def seaq(c):
 def seaf(c):
     # sea band colour: where blue rounds to 0 the band goes black, so dawn/dusk get no
     # brown stripe (R only) far below the horizon that looks like a second horizon
-    return seaq(c) if round(c[2] * 3) > 0 else 0
+    # night (Balázs 2026-12-22, card "Egész éjjel sötétkék tenger"): no black part
+    # either: the darkest blue (0,0,1/3) instead, so no hard blue/black edge
+    return seaq(c) if round(c[2] * 3) > 0 else nick(0, 0, 1)
 pal = []
 for step in range(48):
     k = keyat(step / 2.0)
