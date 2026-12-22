@@ -409,6 +409,18 @@ br_entry:
         ld c,2
         ld a,1
         call scr_text
+        ld a,(mis_rec+MR_TYPE)  ; reconnaissance: no attack before the report
+        cp MT_RECON             ; (Balázs 2026-12-22)
+        jr nz,.nr
+        ld de,o_rcnb_hu
+        ld a,(lang)
+        or a
+        jr z,.rb
+        ld de,o_rcnb_en
+.rb:    ld b,11
+        ld c,2
+        ld a,3
+        call scr_text
 .nr:    ld a,(game_mode)
         cp GM_TUT
         jr z,.wait

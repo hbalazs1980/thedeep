@@ -8,10 +8,10 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld b,1
         ld a,2
         call scr_ctext
-        ld de,h_ofree
+        ld de,h_ofree_hu
         ld a,(game_mode)
         cp GM_FREE
-        jr z,.o
+        jr z,.oe
         or a                    ; GM_TUT: "KIKÉPZÉS, LECKE: n" (the number is
         jr z,.ln                ; written into the string, offset 17)
         ld a,(mis_rec+MR_TYPE)
@@ -23,6 +23,7 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld e,(hl)
         inc hl
         ld d,(hl)
+.oe:    call hp_lang            ; objective texts are overlay pairs (HU, EN)
         jr .o
 .ln:    ld a,(tut_les)
         inc a
@@ -53,6 +54,22 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         ld b,4
         ld c,1
         ld a,1
+        call scr_text
+        ld a,(mis_rec+MR_TYPE)  ; reconnaissance: no attack before the report
+        cp MT_RECON             ; (Balázs 2026-12-22)
+        jr nz,.nr
+        ld a,(mis_state)
+        or a
+        ld de,o_rcnno_hu
+        ld a,3
+        jr z,.rn
+        ld de,o_rcnok_hu
+        ld a,2
+.rn:    push af
+        call hp_lang
+        pop af
+        ld b,5
+        ld c,1
         call scr_text
 .nr:    ld de,h_prog
         ld b,6
@@ -143,7 +160,19 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         or a                    ; help.asm (texts are back); aground tip here
         ret z
         jp .tip
-h_objs: dw h_o0, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6, h_o7, h_o8
+h_objs: dw h_o0_hu, h_o1_hu, h_o2_hu, h_o3_hu, h_o4_hu, h_o5_hu, h_o6_hu, h_o7_hu, h_o8_hu
+; DE = the HU text of an overlay pair: in English the EN text that follows it
+hp_lang:
+        ld a,(lang)
+        or a
+        ret z
+        ex de,hl
+        xor a
+        ld b,a
+        ld c,a
+        cpir
+        ex de,hl
+        ret
 
 help_prog:
         ld a,(mis_rec+MR_TYPE)

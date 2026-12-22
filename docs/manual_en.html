@@ -237,7 +237,7 @@ In the same way, the <b>first</b> time you go to a new view in a lesson, the gam
 <ul>
 <li><b>Tonnage:</b> sink at least the given GRT.</li>
 <li><b>Tankers / destroyers:</b> sink the given number of tankers or destroyers.</li>
-<li><b>Reconnaissance:</b> find the convoy and shadow it within 6 km for 15 minutes.</li>
+<li><b>Reconnaissance:</b> find the convoy and shadow it within 6 km for 15 minutes. <b>No attack until the report is sent</b> (see <b>Reconnaissance: attack only after the report</b> below).</li>
 <li><b>Submarine hunt:</b> sink the given number of Italian submarines (chapter 14, “Italian submarines”). The briefing OBJECTIVE line says “SINK SUBMARINES: 1”, the <kbd>H</kbd> page “SINK THE ITALIAN SUBMARINE!”.</li>
 <li><b>Breakthrough:</b> reach the harbour (south-west corner of the chart).</li>
 <li><b>Fleet:</b> sink the given GRT together with the friendly units. Tonnage sunk by your comrades counts too (see chapter 15).</li>
@@ -245,6 +245,21 @@ In the same way, the <b>first</b> time you go to a new view in a lesson, the gam
 <li>If an Italian submarine is about, the briefing OBJECTIVE page warns you on a separate yellow line: “ITALIAN SUBMARINE IN THE AREA!”. She hunts you too.</li>
 <li>Many missions also require you to <b>return to the harbour</b> after the task. If the time limit runs out, the mission fails.</li>
 </ul>
+<p><b>Reconnaissance: attack only after the report.</b> In reconnaissance missions (3 Eyes At Sea, 16 Shadowing The Fleet, 21 Operation Vigorous, and random reconnaissance missions) HQ needs the convoy's route. A hasty attack would alarm the convoy: it would change course and the report would be worthless. So the rule is: <b>no attack until the report is sent</b>. If before that your torpedo hits a ship, you sink one (with the gun too), or a friendly boat attacks on your attack signal (radio <kbd>2</kbd>), the convoy raises the alarm and <b>the mission fails at once</b>. The report goes out when a merchant has been within 6 km for 15 game minutes in all. After that you may attack freely, and the tonnage you sink counts.</p>
+<p>The game tells you where you stand all the time:</p>
+<ul>
+<li>on the briefing's OBJECTIVE page a red line: "NO ATTACK BEFORE THE REPORT!" (Figure 8/b, left);</li>
+<li>when you sight the convoy, the message line: "TASK: SHADOW WITHIN 6 KM, HOLD FIRE!";</li>
+<li>in the first minute with a merchant within 6 km: "SHADOW IT 15 MIN, NO ATTACK UNTIL THEN!" (Figure 8/c, left);</li>
+<li>on the <kbd>H</kbd> page the task ("SHADOW THE CONVOY 15 MIN WITHIN 6 KM!"), under it in red "NO ATTACK BEFORE THE REPORT IS SENT!", and the minutes so far in the PROGRESS line ("3 / 15 MIN") (Figure 8/b, right);</li>
+<li>after the 15th minute first "OBJECTIVE DONE! BACK TO HARBOUR!", one game minute later "REPORT SENT! YOU MAY ATTACK NOW.", and on the <kbd>H</kbd> page in yellow "REPORT SENT: YOU MAY ATTACK NOW!" (Figure 8/c, right);</li>
+<li>if you attacked too early: "YOU ATTACKED BEFORE THE REPORT: FAILED!", then "ATTACK BEFORE THE REPORT" on the MISSION FAILED page (Figure 8/d). <kbd>SPACE</kbd> starts the mission again.</li>
+</ul>
+<figure class="half"><img src="img/v65_en_orders.png"> <img src="img/v65_en_h1.png">
+<figcaption>Figure 8/b – Reconnaissance. Left: the briefing of mission 3, under the OBJECTIVE in red "NO ATTACK BEFORE THE REPORT!". Right: the <kbd>H</kbd> page before the report: "NO ATTACK BEFORE THE REPORT IS SENT!", PROGRESS: 1 / 15 MIN.</figcaption></figure>
+<figure class="half"><img src="img/v65_en_msg1.png"> <img src="img/v65_en_h2.png">
+<figcaption>Figure 8/c – Left: the first minute within 6 km, at the bottom "SHADOW IT 15 MIN, NO ATTACK UNTIL THEN!". Right: after the report the <kbd>H</kbd> page says "REPORT SENT: YOU MAY ATTACK NOW!".</figcaption></figure>
+<figure><img src="img/v65_en_fail.png" style="width:50%"><figcaption>Figure 8/d – An attack before the report: the mission has failed.</figcaption></figure>
 <h3>Special missions</h3>
 <p>The boats of the 10th Flotilla did more than attack convoys. They carried commandos and beach survey parties to enemy shores (the COPP teams surveyed the Sicilian
 landing beaches from canoes), and they picked up aircrews who had ditched in the sea. The campaign has two such missions:</p>
@@ -656,7 +671,7 @@ The chart stops at the edge of the area, so a ship near the edge cannot be exact
 <p>The full-screen <b>information pages</b>, however, stop the game while they are open: task and hint (<kbd>H</kbd>), keys (<kbd>K</kbd>), damage report (<kbd>D</kbd>), echo sounder (<kbd>L</kbd>), save and load (<kbd>F1</kbd>/<kbd>F2</kbd>) and pause (<kbd>STOP</kbd>/<kbd>ESC</kbd>). You cannot see the sea there, so nothing can surprise you. <kbd>ESC</kbd> or the same key that opened the page closes it, and the game carries on where you left it. A switched-on echo sounder keeps pinging after you close its page.</p>
 <h3>Task, hint and key help during the game</h3>
 <p>During a mission the message line always tells you the next task as soon as it changes: <b>“TASK: FIND THE CONVOY!”</b> after leaving,
-<b>“SINK THE TARGETS!”</b> once you see or hear the targets (in reconnaissance: <b>“SHADOW THE CONVOY WITHIN 6 KM!”</b>),
+<b>“SINK THE TARGETS!”</b> once you see or hear the targets (in reconnaissance: <b>“SHADOW WITHIN 6 KM, HOLD FIRE!”</b>, because there is no attacking before the report),
 and finally <b>“RETURN TO THE HARBOUR!”</b> when the objective is done. In a breakthrough: <b>“REACH THE HARBOUR AT MALTA!”</b>.</p>
 <p><kbd>H</kbd> pauses the game and shows the objective, your progress (for example tonnage sunk against the target), the time left, the next step and a <b>hint</b>. In a mission with a bonus task the bottom of the page shows the bonus and its state (chapter 4, <b>Bonus tasks</b>).
 The hint follows the situation, the most urgent problem first: heavy damage, too deep, escorts hunting you, a low battery, low compressed air, no torpedoes left. If you have just run aground, that comes first: “AGROUND: GO ASTERN (A) AND STEER OFF THE SHOAL!”.

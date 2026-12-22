@@ -111,3 +111,48 @@ map_ray:
         ld a,c
         ld (mr_c+1),a
         jp mr_loop              ; panel.asm
+
+; moved here from code3 mission.asm 2026-12-22 (code3 room); still called
+; through yc_hl from mtick, so code3 (dm_go) is mapped
+; bonus task (2026-12-21): from mtick once a game minute; the first minute
+; after the objective of a bonus mission it is announced (helpo.asm bn_ann)
+; Reconnaissance (Balázs 2026-12-22): until the report is sent (objective
+; not done yet) an attack that alarms the convoy (torpedo hit, ship sunk,
+; conv_alert) fails the mission; the first shadowing minute posts the rule
+bn_tick:        ld a,(mis_state)
+                or a
+                jr z,.rc
+                ld a,(mis_rec+MR_TYPE)  ; reconnaissance done: one minute after
+                cp MT_RECON             ; "FELADAT KÉSZ" (which hides m_recon of
+                jr nz,.bn               ; mtick) say that attacking is allowed
+                ld hl,mis_rcn
+                ld a,(hl)
+                cp 15
+                ret nz
+                inc (hl)
+                ld de,m_recon
+                ld a,3
+                jp post_msg
+.bn:            ld a,(bn_st)
+                dec a
+                cp 10
+                ret nc          ; no bonus, or announced already
+                push hl
+                ld hl,bh.ann
+                jp dm_go
+.rc:            ld a,(mis_rec+MR_TYPE)
+                cp MT_RECON
+                ret nz
+                ld a,(conv_alert)
+                or a
+                ld de,m_rcnatk
+                jr nz,.rf
+                ld a,(mis_rcn)
+                dec a
+                ret nz
+                ld de,m_rcn1
+                ld a,3
+                jp post_msg
+.rf:            ld a,2
+                ld (mis_result),a
+                jp post_msg

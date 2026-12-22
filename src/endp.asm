@@ -91,7 +91,18 @@ fail_page:
         ld a,3
         call scr_ctext
         ld de,s_tout
-        ld b,4
+        ld a,(mis_rec+MR_TYPE)  ; reconnaissance: attacked before the report
+        cp MT_RECON             ; (the alarm fails it at once, so with
+        jr nz,.to               ; conv_alert set it was not the clock)
+        ld a,(conv_alert)
+        or a
+        jr z,.to
+        ld de,o_rcnf_hu
+        ld a,(lang)
+        or a
+        jr z,.to
+        ld de,o_rcnf_en
+.to:    ld b,4
         ld a,1
         call scr_ctext
         call debrief_stats

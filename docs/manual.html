@@ -240,7 +240,7 @@ A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodsz
 <ul>
 <li><b>Tonnatartalom:</b> süllyessz el legalább adott BRT-t.</li>
 <li><b>Tartályhajó / romboló:</b> süllyessz el adott számú tankert vagy rombolót.</li>
-<li><b>Felderítés:</b> találd meg a konvojt, és kövesd 6 km-en belül 15 percig.</li>
+<li><b>Felderítés:</b> találd meg a konvojt, és kövesd 6 km-en belül 15 percig. <b>Amíg a jelentés el nem megy, tilos támadni</b> (lásd lent, <b>Felderítés: támadás csak a jelentés után</b>).</li>
 <li><b>Tengeralattjáró-vadászat:</b> süllyessz el adott számú olasz tengeralattjárót (14. fejezet, „Olasz tengeralattjárók”). Az eligazítás FELADAT sora: „SÜLLYESSZ EL TENGERALATTJÁRÓT: 1”, a <kbd>H</kbd> lapon: „SÜLLYESZD EL AZ OLASZ TENGERALATTJÁRÓT!”.</li>
 <li><b>Áttörés:</b> juss el a kikötőbe (a térkép délnyugati sarka).</li>
 <li><b>Flotta:</b> a szövetséges egységekkel együtt süllyesszetek el adott BRT-t. A társak által elsüllyesztett tonna is beszámít (lásd a 15. fejezetet).</li>
@@ -248,6 +248,21 @@ A <kbd>SPACE</kbd> (tűzgomb) először a szöveget írja ki egyszerre, másodsz
 <li>Ha a körzetben olasz tengeralattjáró is jár, az eligazítás FELADAT lapja külön sorban, sárgával figyelmeztet: „OLASZ TENGERALATTJÁRÓ A KÖRZETBEN!”. Ilyenkor ő is rád vadászik.</li>
 <li>Sok küldetésnél a feladat után <b>vissza kell térni a kikötőbe</b>. Ha lejár az időkeret, a küldetés sikertelen.</li>
 </ul>
+<p><b>Felderítés: támadás csak a jelentés után.</b> A felderítő küldetésekben (3. Szemek a tengeren, 16. A flotta nyomában, 21. Vigorous hadművelet, és a véletlen felderítő küldetések) a főhadiszállásnak a konvoj útvonala kell. Egy elsietett támadás riadóztatná a konvojt: irányt váltana, és a jelentés hiábavaló lenne. Ezért a szabály: <b>amíg a jelentés el nem megy, nem szabad támadni</b>. Ha addig torpedód eltalál egy hajót, vagy elsüllyesztesz egyet (löveggel is), vagy a támadási jelre (rádió <kbd>2</kbd>) egy társhajó támad, a konvoj riadót fúj, és <b>a küldetés azonnal sikertelen</b>. A jelentés akkor megy el, amikor egy teherhajó összesen 15 játékpercig volt 6 km-en belül. Utána szabadon támadhatsz, az elsüllyesztett tonna is beszámít.</p>
+<p>A játék végig kiírja, hol tartasz:</p>
+<ul>
+<li>az eligazítás FELADAT lapján piros sor: „A JELENTÉSIG TILOS TÁMADNI!” (8/b. ábra, balra);</li>
+<li>amikor meglátod a konvojt, az üzenetsoron: „FELADAT: KÖVESD 6 KM-EN BELÜL, NE LŐJ!”;</li>
+<li>az első percben, amikor egy teherhajó 6 km-en belül van: „KÖVESD 15 PERCIG, ADDIG TILOS TÁMADNI!” (8/c. ábra, balra);</li>
+<li>a <kbd>H</kbd> lapon a feladat („KONVOJ 6 KM-EN BELÜL 15 PERCIG: KÖVESD!”), alatta pirossal „A JELENTÉS ELŐTT TILOS TÁMADNI!”, az ÁLLÁS sorban pedig az eltelt percek („3 / 15 PERC”) (8/b. ábra, jobbra);</li>
+<li>a 15. perc után előbb „FELADAT KÉSZ! VISSZA A KIKÖTŐBE!”, egy játékperccel később „JELENTÉS ELMENT! MOSTANTÓL TÁMADHATSZ.”, a <kbd>H</kbd> lapon pedig sárgán „JELENTÉS ELMENT: SZABAD TÁMADNI!” (8/c. ábra, jobbra);</li>
+<li>ha túl korán támadtál: „TÁMADTÁL A JELENTÉS ELŐTT: KUDARC!”, majd a KÜLDETÉS SIKERTELEN lapon „TÁMADÁS A JELENTÉS ELŐTT” (8/d. ábra). A küldetés a <kbd>SPACE</kbd>-szel újrakezdhető.</li>
+</ul>
+<figure class="half"><img src="img/v65_hu_orders.png"> <img src="img/v65_hu_h1.png">
+<figcaption>8/b. ábra – Felderítés. Balra: a 3. küldetés eligazítása, a FELADAT alatt pirossal „A JELENTÉSIG TILOS TÁMADNI!”. Jobbra: a <kbd>H</kbd> lap a jelentés előtt: „A JELENTÉS ELŐTT TILOS TÁMADNI!”, ÁLLÁS: 1 / 15 PERC.</figcaption></figure>
+<figure class="half"><img src="img/v65_hu_msg1.png"> <img src="img/v65_hu_h2.png">
+<figcaption>8/c. ábra – Balra: az első perc 6 km-en belül, alul „KÖVESD 15 PERCIG, ADDIG TILOS TÁMADNI!”. Jobbra: a jelentés után a <kbd>H</kbd> lapon „JELENTÉS ELMENT: SZABAD TÁMADNI!”.</figcaption></figure>
+<figure><img src="img/v65_hu_fail.png" style="width:50%"><figcaption>8/d. ábra – Támadás a jelentés előtt: a küldetés sikertelen.</figcaption></figure>
 <h3>Különleges küldetések</h3>
 <p>A 10. flottilla hajói nemcsak konvojokat támadtak. Kommandósokat és partfelderítőket vittek az ellenséges partokhoz (a COPP csapatok kajakkal mérték fel a szicíliai
 partraszállás strandjait), és kimentették a tengerre szállt repülők személyzetét. A hadjáratban két ilyen küldetés van:</p>
@@ -659,7 +674,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <p>A teljes képernyős <b>információs lapok</b> viszont megállítják a játékot, amíg nyitva vannak: a feladat és tipp (<kbd>H</kbd>), a billentyűk (<kbd>K</kbd>), a sérülésjelentés (<kbd>D</kbd>), a mélységmérő (<kbd>L</kbd>), a mentés és betöltés (<kbd>F1</kbd>/<kbd>F2</kbd>) és a szünet (<kbd>STOP</kbd>/<kbd>ESC</kbd>). Ilyenkor nem látod a tengert, ezért nem is érhet meglepetés. A lapot az <kbd>ESC</kbd> vagy ugyanaz a billentyű zárja be, amelyikkel megnyitottad, és a játék ott folytatódik, ahol abbahagytad. A bekapcsolt mélységmérő a lap bezárása után is pingel.</p>
 <h3>Feladat, tipp és billentyűsúgó játék közben</h3>
 <p>Küldetés közben az üzenetsor mindig megmondja a következő feladatot, amint az változik: <b>„FELADAT: KERESD MEG A KONVOJT!”</b> az indulás után,
-<b>„SÜLLYESZD EL A CÉLPONTOKAT!”</b>, amint meglátod vagy meghallod a célpontokat (felderítésben: <b>„KÖVESD A KONVOJT 6 KM-EN BELÜL!”</b>),
+<b>„SÜLLYESZD EL A CÉLPONTOKAT!”</b>, amint meglátod vagy meghallod a célpontokat (felderítésben: <b>„KÖVESD 6 KM-EN BELÜL, NE LŐJ!”</b>, mert a jelentésig tilos támadni),
 végül <b>„TÉRJ VISSZA A KIKÖTŐBE!”</b>, ha a feladat kész. Áttörésnél: <b>„JUSS BE A MÁLTAI KIKÖTŐBE!”</b>.</p>
 <p>A <kbd>H</kbd> megállítja a játékot, és megmutatja a feladatot, az állást (pl. elsüllyesztett tonna a kérthez képest), a hátralévő időt, a következő lépést és egy <b>tippet</b>. Bónuszfeladatos küldetésben a lap alján a bónusz állása és maga a feladat is ott van (4. fejezet, <b>Bónuszfeladatok</b>).
 A tipp a helyzethez igazodik, a legfontosabb gond kerül előre: súlyos sérülés, túl nagy mélység, üldöző kísérők, lemerülő akku, fogyó sűrített levegő, elfogyott torpedó. Ha nemrég zátonyra futottál, az kerül legelőre: „ZÁTONY: TOLASS HÁTRA (A) MAJD FORDULJ EL A PARTTÓL!”.

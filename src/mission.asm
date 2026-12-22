@@ -269,19 +269,6 @@ ptons:  ld b,5
         ld a,'0'
         jp pchar
 
-; bonus task (2026-12-21): from mtick once a game minute; the first minute
-; after the objective of a bonus mission it is announced (helpo.asm bn_ann)
-bn_tick:        ld a,(bn_st)
-                dec a
-                cp 10
-                ret nc          ; no bonus, or announced already
-                ld a,(mis_state)
-                or a
-                ret z
-                push hl
-                ld hl,bh.ann
-                jp dm_go
-
 rank_strs:  dw r_0, r_1, r_2, r_3, r_4, r_5
 
 new_rank:   db 0

@@ -134,6 +134,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Időgyorsítás (T):** X1 (a valós idő kétszerese), X4, X8, X16, X32; fontos eseménynél magától visszaáll X1-re.
 * **Tűz és füst:** az eltalált hajón lángnyelvek és sodródó füst, süllyedéskor a víz eloltja a lángokat.
 * **Hangok:** viharban és erős hullámzásban 20 m felett hallod a hajón átcsapó hullámokat, viharban a felszínen a szél süvítését is; az aknakábel csikorogva súrolja a hajótestet. Az összes zene és hangeffekt MP3-ban is meghallgatható (`hangok.zip`, `tools/jukebox.py` készíti az emulátorból).
+* **Felderítő küldetések** (3., 16., 21. és a véletlen felderítés): a konvojt 15 játékpercig 6 km-en belül kell követni, ekkor megy el a jelentés. **Addig tilos támadni:** egy torpedótalálat vagy elsüllyesztett hajó riadóztatja a konvojt, és a küldetés sikertelen. A jelentés után szabad támadni. Az eligazítás, az üzenetsor és a H lap végig kiírja, hol tartasz.
 * **Különleges küldetések:** a 13. küldetésben (Ember a vízben) egy lelőtt Beaufort személyzetét kell kimenteni a gumicsónakból, a 28.-ban (Husky) partfelderítőket kell éjjel kajakkal a szicíliai strand elé vinni. A ponton (fehér jel a térképen) a felszínen kell állni néhány percig.
 * **Kiképzés:** tíz lecke, mindegyik a feladatot és a billentyűt is kiírja, a H lap a lépés feladatát és tippjét mutatja.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
