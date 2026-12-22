@@ -94,6 +94,9 @@ fail_page:
         ld a,(mis_rec+MR_TYPE)  ; reconnaissance: attacked before the report
         cp MT_RECON             ; (the alarm fails it at once, so with
         jr nz,.to               ; conv_alert set it was not the clock)
+        ld a,(mis_state)        ; after the report attacks are allowed: then
+        or a                    ; it was the clock (Amiga thread, 2026-12-22)
+        jr nz,.to
         ld a,(conv_alert)
         or a
         jr z,.to
