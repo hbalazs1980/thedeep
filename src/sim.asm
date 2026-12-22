@@ -677,7 +677,10 @@ sub_tick:
         ld de,(sub_vz)
         or a
         sbc hl,de
-        sra h
+        jp m,.vneg              ; rising towards the target: round up, or
+        ld bc,7                 ; vz stuck at target-7 (slow rise at neutral;
+        add hl,bc               ; found by the Amiga port 2026-12-22)
+.vneg:  sra h
         rr l
         sra h
         rr l

@@ -1321,10 +1321,7 @@ rain_ptr:                       ; HL = this buffer's list, A = 0
 ; A = y, DE = x: 4 pixels down to the left, colour XOR 3 (the rows are
 ; ROWB apart: one address, then +ROWB and one pixel left per step; was 11 %
 ; of a rainy harbour frame, Balázs 2026-12-22 "a dokkban olyan lassú")
-rain_streak:
-        inc de
-        inc de
-        inc de
+rain_streak:                    ; (x 0..2: the lower pixels wrap to the row above's end)
         ld l,a
         ld h,0
         add hl,hl
@@ -1342,21 +1339,22 @@ rain_streak:
         srl d
         rr e
         add hl,de
-        ld a,0x88               ; both bits of pixel 0
-        inc b
-.s:     dec b
-        jr z,.m
-        rrca
-        jr .s
-.m:     ld c,a
+        ld a,0x08               ; the low bit of pixel 0 only: colour 0 <-> 2,
+        inc b                   ; grey (both bits gave colour 3, the golden
+        jr .t                   ; light at night; Balázs 2026-12-22 "miért arany
+.s:     rrca                    ; színű az eső éjjel?")
+.t:     djnz .s
+        ld c,a
         ld de,ROWB
         ld b,4
 .p:     ld a,c
         xor (hl)
         ld (hl),a
         add hl,de
-        rlc c                   ; one pixel left (0x88 -> 0x11: the byte before)
-        jr nc,.n
+        rlc c                   ; one pixel left (0x08 -> 0x01: the byte before)
+        bit 4,c
+        jr z,.n
+        ld c,1
         dec hl
 .n:     djnz .p
         ret
