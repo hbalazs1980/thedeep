@@ -99,7 +99,7 @@ rad_toggle:
         jr z,.ok
         ld de,y_rno
         ld a,2
-        jr rad_msg
+        jp rad_msg
 .ok:    ld de,y_ropen
 .set:   ld a,b
         ld (ext_view),a
@@ -112,13 +112,13 @@ rad_toggle:
         ld a,b
         and 2
         ld a,1
-        jr nz,rad_msg           ; opened: "SPACE = transmit on / off"
+        jp nz,rad_msg           ; opened: "SPACE = transmit on / off"
         ld a,(rad_tx)           ; closed: a reminder if it still transmits
         or a
         ret z
         ld de,y_ron
         ld a,2
-        jr rad_msg
+        jp rad_msg
 ; SPACE in the radar view (sp_fire, game.asm): transmitter on / off
 rad_txt:
         ld a,(rad_tx)
@@ -126,23 +126,11 @@ rad_txt:
         ld (rad_tx),a
         ld de,y_ron
         ld a,2
-        jr nz,rad_msg
+        jp nz,rad_msg
         ld de,y_roff
         ld a,1
 ; message line: DE = code3 text (copied to tut_buf, page 0/1), A = colour
-rad_msg:
-        push af
-        ld hl,tut_buf
-        ex de,hl
-.c:     ld a,(hl)
-        ld (de),a
-        inc hl
-        inc de
-        or a
-        jr nz,.c
-        pop af
-        ld de,tut_buf
-        jp post_msg
+; rad_msg moved to convrep.asm (2026-12-23: air alarms go to the radio log)
 
 rad_pal:
         ld hl,pal_buf

@@ -193,6 +193,7 @@ rl_n:       db 0                ; entries
 rl_cap:     dw 0                ; text being captured (high byte 0 = none)
 rl_off:     db 0                ; message columns skipped ("RÁDIÓ: ")
 rl_pg:      db 0                ; H page: first entry shown
+rl_frc:     db 0                ; rad_msg: log this message whole
 scr_hook:   dw 0                ; scr_wait calls it (yc_hl) while set
 rl_buf:     ds RL_MAX*RL_SZ
 
@@ -203,6 +204,10 @@ rl_post:
         ld hl,y_rn7
         sbc hl,de
         ret z
+        ld a,(rl_frc)           ; aircraft alarm / air raid (rad_msg)
+        or a
+        ld c,0
+        jr nz,.yes
         ld hl,s_radio
         ld b,7
         call .cmp
@@ -434,3 +439,34 @@ dock_msg:
         ld (prev_min),a
         ld a,1
         jp post_msg
+
+; copy a message (it may sit in a paged segment) to tut_buf and post it;
+; the aircraft messages y_apl0..y_afk also go to the radio log (Balázs
+; 2026-12-23: "nem látom a repülőre való figyelmeztetést a h panelen")
+rad_msg:
+        push af
+        ld a,e
+        sub y_apl0 & 0xFF
+        ld a,d
+        sbc a,y_apl0 >> 8
+        jr c,.cp
+        ld hl,y_afk
+        or a
+        sbc hl,de
+        jr c,.cp
+        ld a,1
+        ld (rl_frc),a
+.cp:    ld hl,tut_buf
+        ex de,hl
+.c:     ld a,(hl)
+        ld (de),a
+        inc hl
+        inc de
+        or a
+        jr nz,.c
+        pop af
+        ld de,tut_buf
+        call post_msg
+        xor a
+        ld (rl_frc),a
+        ret

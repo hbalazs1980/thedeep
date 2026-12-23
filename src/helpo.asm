@@ -121,7 +121,7 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         jp rl_show
 .tu:    ld a,(gr_hint)          ; training: the step's task and hint come from
         or a                    ; help.asm (texts are back); aground tip here
-        ret z
+        jp z,.wx                ; the radio log is shown in lessons too
         jp .tip
 h_objs: dw h_o0_hu, h_o1_hu, h_o2_hu, h_o3_hu, h_o4_hu, h_o5_hu, h_o6_hu, h_o7_hu, h_o8_hu
 
