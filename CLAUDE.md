@@ -688,3 +688,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 282 (his "térképen jelöljük a helyüket, a TAB-os térképen"): map_redraw `.lh` = a white 5 x 5 cross with a red middle at
   every light_tab entry, always (a real chart has them; not an aid_map mark). Room from mk_rows, mk_ring, pr_dep. code2 2 B free.
   Older chart pictures got the marks with test/doc/patchlh.py (finds zoom and origin from the land); new ones: gen82.py.
+- BUILD 284 (his "itt van egy kis bug", yellow smear in the chart's key row): map_redraw ignored map_xy's carry for our own
+  boat, so with the chart scrolled away she was drawn at a wrong place (left or bottom edge), also over the key row, which is
+  never redrawn. Now skipped; hline and pset are limited to 192 rows while the chart is drawn (hline_lim / pset_lim, back to
+  200 after). Test: tesztrobot btm.py old|new. code2 is FULL (0xC000 exactly).

@@ -290,7 +290,7 @@ vfill_rows:
 hline:
         ld (hl_col),a
         ld a,b
-        cp 200
+hline_lim: cp 200               ; 192 while the TAB chart is drawn (map_redraw)
         ret nc
         ld (hl_y),a
         ; track drawn row range
@@ -441,7 +441,7 @@ hline_nc:                       ; entry without clipping: DE<HL valid
 pset:
         ld (hl_col),a
         ld a,b
-        cp 200                  ; off the bitmap (also negative rows)
+pset_lim: cp 200                 ; off the bitmap (also negative rows); TAB chart: 192
         ret nc
         ld a,e
         and 3

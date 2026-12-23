@@ -945,9 +945,8 @@ map_open:
         xor a
 .cr:    push af
         ld b,44
-        call rose_pt
-        ld a,1
-        call pset
+        ld c,1
+        call rose_dot
         pop af
         push af
         and 31
@@ -955,15 +954,13 @@ map_open:
         pop af
         push af
         ld b,40
-        call rose_pt
-        ld a,1
-        call pset
+        ld c,1
+        call rose_dot
         pop af
         push af
         ld b,36
-        call rose_pt
-        ld a,3
-        call pset
+        ld c,3
+        call rose_dot
 .nt:    pop af
         add a,2
         jr nz,.cr
@@ -1009,7 +1006,6 @@ map_open:
         ld (map_sel),a
         ld a,1
         ld (map_fol),a
-        ld a,1
         ld (map_on),a
         xor a
         ld (map_t),a
@@ -1076,6 +1072,13 @@ smul8:
         sbc a,a
         ld h,a
         ret
+; the same point as a dot of colour C
+rose_dot:
+        ld hl,.c+1
+        ld (hl),c
+        call rose_pt
+.c:     ld a,0
+        jp pset
 rp_a:   db 0
 rp_r:   db 0
 ; TAB chart compass needles: heading (white, every 2nd pixel) and the VIEW
@@ -1131,22 +1134,19 @@ rad_dial:
         xor a
 .r:     push af                 ; ring
         ld b,13
-        call rose_pt
-        ld a,2
-        call pset
+        ld c,2
+        call rose_dot
         pop af
         add a,8
         jr nz,.r
         ld b,16                 ; north tick
-        call rose_pt
-        ld a,3
-        call pset
+        ld c,3
+        call rose_dot
         ld b,11                 ; aerial
 .n:     push bc
         ld a,(view_brg+1)
-        call rose_pt
-        ld a,3
-        call pset
+        ld c,3
+        call rose_dot
         pop bc
         djnz .n
         ld hl,ROSE_CX
@@ -1176,8 +1176,18 @@ map_step:
         jr map_redraw
 map_draw:
         ld a,1                  ; everything
+; nothing below row 191: a mark at the bottom edge used to leave a yellow smear
+; in the key row, which is never redrawn (Balázs 2026-12-23 "itt van egy kis bug")
 map_redraw:
         ld (ml_full),a
+        ld a,192
+        call .lim
+        call .all
+        ld a,200
+.lim:   ld (hline_lim+1),a
+        ld (pset_lim+1),a
+        ret
+.all:
         ld a,(frame_cnt)
         ld (map_t),a
         MAPSEG SEG_PN
@@ -1204,6 +1214,7 @@ map_redraw:
         ld hl,(sub_x)
         ld de,(sub_y)
         call map_xy
+        jr c,.hdx               ; the chart is scrolled away from her
         ld (mp_sx),de
         ld a,b
         ld (mp_sy),a
@@ -1553,6 +1564,7 @@ map_redraw:
         ld de,PORT_Y
         call map_xy
         ret c
+        dec b                   ; py 192 is still text row 23
         ld hl,port_map
         jp yc_hl
 .sc:    db "8421"
@@ -2057,9 +2069,8 @@ sel_pos:
 ; white 13 x 13 frame around the selected ship
 sel_frame:
         call sel_pos
-        call map_xy
+        call mk_at
         ret c
-        ld a,b
         cp 6
         ret c
         cp 186
@@ -2069,12 +2080,9 @@ sel_frame:
         ret c
         cp MAP_PX+186
         ret nc
-        ld (mk_x),de
         ld a,b
-        ld (mk_y),a
-        sub 6
-        ld c,13
-        call ml_mark
+        ld c,6
+        call mk_rows
         ld a,(mk_y)
         sub 6
         ld b,a
