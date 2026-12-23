@@ -1101,10 +1101,10 @@ map_ndl:
         ld (mn_hold),a
         ld c,2
         ld d,2
-.nd:    ld (.a+1),a             ; A = angle, C = colour, D = pixel step
+.nd:    ld b,32
+.ndb:   ld (.a+1),a             ; A = angle, B = radius, C = colour, D = pixel step
         ld a,c
         ld (.c+1),a
-        ld b,32
 .l:     push bc
         push de
 .a:     ld a,0
@@ -1149,6 +1149,7 @@ rad_dial:
         call rose_dot
         pop bc
         djnz .n
+rp_home:
         ld hl,ROSE_CX
         ld (rp_cx),hl
         ld hl,ROSE_CY
@@ -1234,58 +1235,29 @@ map_redraw:
         ; where we look (bridge, periscope, binoculars, sights): red, dense, with
         ; TÉRKÉPJELÖLÉSEK on (Balázs 2026-12-23, as on the cabin chart); the
         ; heading over it: white, every 4th pixel
+        ld hl,(mp_sx)           ; the needles' centre for a moment
+        ld (rp_cx),hl
+        ld a,(mp_sy)
+        ld l,a
+        ld h,0
+        ld (rp_cy),hl
         ld a,(aid_map)
         or a
         ld a,(view_brg+1)
-        ld bc,3*256+2
-        call nz,.ray
+        ld bc,16*256+3
+        ld d,2
+        call nz,map_ndl.ndb
         ld a,(sub_head+1)
-        ld bc,2*256+4
-        call .ray
-        jr .hdx
-.ray:   ld (.ra+1),a            ; A = angle, B = colour, C = step (px)
-        ld a,b
-        ld (.rc+1),a
-        ld a,c
-        ld (.rs+1),a
-        ld a,16
-.hdl:   ld (rp_r),a
-.ra:    ld a,0
-        push af
-        call sin_a
-        ld l,a
-        ld a,(rp_r)
-        call smul8
-        ld de,(mp_sx)
-        add hl,de
-        pop af
-        push hl
-        call cos_a
-        ld l,a
-        ld a,(rp_r)
-        call smul8
-        ld a,(mp_sy)
-        sub l
-        ld b,a
-        pop de
-.rc:    ld a,2
-        call pset
-        ld a,(rp_r)
-.rs:    sub 4
-        jr nz,.hdl
-        ret
+        ld bc,16*256+2
+        ld d,4
+        call map_ndl.ndb
+        call rp_home
 .hdx:   call sel_frame
         ; frame
         ld b,0
-        ld de,0
-        ld hl,196
-        ld a,1
-        call hline
+        call map_fl
         ld b,191
-        ld de,0
-        ld hl,196
-        ld a,1
-        call hline
+        call map_fl
         ; grid crosses every 8 km
         ld c,0
 .gy:    ld b,0
@@ -1978,6 +1950,10 @@ pr_dep: ld a,(sub_depth+1)
         ld h,0
         ld b,3
         jp pnum
+map_fl: ld de,0
+        ld hl,196
+        ld a,1
+        jp hline
 ; A = middle row, C = half height: a moving mark, its rows are redrawn next time
 mk_rows:
         sub c

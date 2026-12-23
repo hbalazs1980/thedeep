@@ -692,3 +692,8 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   boat, so with the chart scrolled away she was drawn at a wrong place (left or bottom edge), also over the key row, which is
   never redrawn. Now skipped; hline and pset are limited to 192 rows while the chart is drawn (hline_lim / pset_lim, back to
   200 after). Test: tesztrobot btm.py old|new. code2 is FULL (0xC000 exactly).
+- BUILD 285 (his "ha sokszor nyomogatom a nyilat, sokkal gyorsabban fordul, mintha nyomvatartom"): a tap changed sub_head by 1
+  degree at once, 7 taps a second = 7 deg/s at any speed, holding at 4 kn gave 2.6. Now one budget for both: per game second
+  rud_bud = |spd|/8 + 364 (halved with a bad stern); `helm` (sim.asm) turns by min(rud_want, rud_bud). A tap adds 182 to
+  rud_want and runs at once if the budget allows, else in the next seconds; holding sets rud_want large, letting go clears it.
+  Test: tesztrobot helm.py old|new. code2 room: map rays share map_ndl.ndb, rp_home, map_fl. 2 B free.

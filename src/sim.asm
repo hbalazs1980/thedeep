@@ -43,6 +43,38 @@ input_reset:
         ld (sp_down),a
         ld (sp_used),a
         ret
+; turn towards the ordered course: rud_want = still to go (signed),
+; rud_bud = what is left of this second's turn
+helm:   ld hl,0                 ; rud_want
+rud_want equ $-2
+        ld a,h
+        push af
+        call abs_hl
+        ld de,0                 ; rud_bud
+rud_bud equ $-2
+        or a
+        sbc hl,de
+        jr nc,.m
+        add hl,de
+        ex de,hl
+.m:     ld hl,(rud_bud)         ; DE = the smaller of the two
+        or a
+        sbc hl,de
+        ld (rud_bud),hl
+        pop af
+        ex de,hl
+        rla
+        call c,neg_hl
+        ex de,hl
+        ld hl,(rud_want)
+        or a
+        sbc hl,de
+        ld (rud_want),hl
+        ld hl,(sub_head)
+        add hl,de
+        ld (sub_head),hl
+        ret
+
 handle_input:
         call sh_tick            ; shell.asm
         ; --- held keys ---
@@ -64,25 +96,36 @@ handle_input:
         ld c,1
         KEYTEST K_RIGHT
         jr nz,.rk
-        ld (hl),-1              ; no arrow: next press is a new tap
+        ld a,(hl)               ; no arrow: next press is a new tap
+        ld (hl),-1
+        cp RUD_HOLD
+        jr nz,.nr
+        ld hl,0                 ; let go after a hold: rudder amidships
+        ld (rud_want),hl
         jr .nr
 .rk:    inc (hl)
         jr z,.st                ; -1 -> 0: first frame of a press
         ld a,(hl)
         cp RUD_HOLD
         jr c,.nr
-        dec (hl)                ; stay at the limit
+        ld (hl),RUD_HOLD        ; stay at the limit
         ld a,c
         add a,a
         ld (rudder),a
+        add a,a
+        add a,a
+        ld h,a                  ; always more than a second's turn to go
+        ld l,0
+        ld (rud_want),hl
         jr .nr
-.st:    ld hl,(sub_head)        ; tap: 1 degree (182 units)
-        ld de,182
+.st:    ld hl,(rud_want)        ; tap: 1 degree (182 units), at once if the boat
+        ld de,182               ; can turn that much, else in the next seconds
         dec c
         jr z,.rs
         ld de,-182
 .rs:    add hl,de
-        ld (sub_head),hl
+        ld (rud_want),hl
+        call helm
 .nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
         ld a,(map_on)
         ld hl,gs_on             ; gun sight: up/down set the range (gun.asm)
@@ -541,37 +584,23 @@ sub_tick:
         sbc hl,bc
 .sset:  ld (sub_spd),hl
 .spok:
-        ; --- turning: dh = rudder * |spd|/8 ---
+        ; --- turning: at most 2 degrees + |spd|/8 a game second, taps and
+        ; holding alike (Balázs 2026-12-23: tapping turned her much faster) ---
         ld hl,(sub_spd)
         call abs_hl
-        srl h
+        ld b,3
+.ts:    srl h
         rr l
-        srl h
-        rr l
-        srl h
-        rr l
-        ld a,(rudder)
-        or a
-        jr z,.noturn
-        ex de,hl
-        ld hl,(sub_head)
-        ld c,a
+        djnz .ts
+        ld de,364
+        add hl,de
         ld a,(sec_cond+4)       ; stern below 50%: half turn rate
         cp 50
-        ld a,c
         jr nc,.rf
-        srl d
-        rr e
-.rf:    bit 7,a
-        jr nz,.tl
-        add hl,de
-        add hl,de
-        jr .ts
-.tl:    or a
-        sbc hl,de
-        sbc hl,de
-.ts:    ld (sub_head),hl
-.noturn:
+        srl h
+        rr l
+.rf:    ld (rud_bud),hl
+        call helm
         ; --- move ---
         ld hl,(sub_spd)
         ld a,(sub_head+1)
@@ -682,12 +711,10 @@ sub_tick:
         jp m,.vneg              ; rising towards the target: round up, or
         ld bc,7                 ; vz stuck at target-7 (slow rise at neutral;
         add hl,bc               ; found by the Amiga port 2026-12-22)
-.vneg:  sra h
+.vneg:  ld b,3
+.vs:    sra h
         rr l
-        sra h
-        rr l
-        sra h
-        rr l
+        djnz .vs
         add hl,de
         ld (sub_vz),hl
         call floor_tick         ; seabed under the boat (land.asm)
