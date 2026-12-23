@@ -242,6 +242,14 @@ rp_p:       db 0            ; 1: paused (enemy close)
 rc_b:       db 0            ; last convoy radio report: bearing (byte angle)
 rc_t:       dw 0            ; and its time (minute, hour | 0x80; 0 = none)
 GS_END:
+; radio log (convrep.asm), saved since 2026-12-23 ("a h lapon lévő üzenetek
+; a ... visszatöltésekor is jöjjenek vissza"); last in the save, so an older
+; save without it still loads (load_game: end of file there = empty log)
+RL_MAX  equ 16
+RL_TXT  equ 33                  ; "hh:mm " + 33 = 39 columns on the H page
+RL_SZ   equ 2+RL_TXT+1          ; minute, hour, text, 0
+rl_n:       db 0                ; entries
+rl_buf:     ds RL_MAX*RL_SZ
 SAVE_END:
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state

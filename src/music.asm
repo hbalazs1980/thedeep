@@ -151,7 +151,7 @@ music_tick:
         ret
 
 ; gt_tick / gt_next: see convrep.asm tune_buf
-mus_gi:     db 0                ; tune now in tune_buf
+mus_gi:     db NGT-1            ; tune now in tune_buf (the first mission: tune0)
 mus_lp:     db 0                ; loops played (both channels count)
 gt_tick:
         ld a,(dc_seg)

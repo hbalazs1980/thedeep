@@ -611,7 +611,12 @@ load_game:
         ld bc,SAVE_END-save_magic-4
         EXOS 6
         or a
+        jr z,.rd
+        cp 0xE4                 ; .EOF: a save from before the radio log
         jr nz,.err
+        xor a
+        ld (rl_n),a
+.rd:
         ld a,CHAN
         EXOS 3
         call exos_leave
@@ -624,7 +629,6 @@ load_game:
         ld (last_frame),a
         xor a
         ld (tick_acc),a
-        ld (rl_n),a             ; the radio log is not saved
         ld (game_over),a
         call clock_tod
         call panel_init

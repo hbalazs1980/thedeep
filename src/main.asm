@@ -63,10 +63,6 @@ start:
         ld hl,str_block
         call dat_load
         jr nz,.daterr
-        ld a,D_TUNE0            ; in-mission tune (convrep.asm tune_buf)
-        ld b,0
-        ld hl,tune_buf
-        call dat_load
         ld a,(seg_x)
         ld b,a
         ld a,D_CODE2

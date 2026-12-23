@@ -186,17 +186,15 @@ stat_sh:    ds 40,0xFF          ; (moved from panel.asm for room before the tabl
 ; (stored without it) or "MÁLTA:" becomes an entry, newest first; the
 ; local "RÁDIÓ: NINCS MIRE FELELNI" does not.  pchar copies what is written
 ; on the message row (also the appended bearing, name ...) while rl_cap
-; is set; post_msg starts an entry.  Not saved (load_game, wx_w clear it).
-RL_MAX  equ 16
-RL_TXT  equ 33                  ; "hh:mm " + 33 = 39 columns on the H page
-RL_SZ   equ 2+RL_TXT+1          ; minute, hour, text, 0
-rl_n:       db 0                ; entries
+; is set; post_msg starts an entry.  rl_n / rl_buf are at the end of the
+; game save (vars.asm, Balázs 2026-12-23); wx_w clears the log.
+; RL_MAX / RL_TXT / RL_SZ: vars.asm (before rl_buf: a forward size in ds
+; shifted every later label between the passes)
 rl_cap:     dw 0                ; text being captured (high byte 0 = none)
 rl_off:     db 0                ; message columns skipped ("RÁDIÓ: ")
 rl_pg:      db 0                ; H page: first entry shown
 rl_frc:     db 0                ; rad_msg: log this message whole
 scr_hook:   dw 0                ; scr_wait calls it (yc_hl) while set
-rl_buf:     ds RL_MAX*RL_SZ
 
 ; post_msg (.new): DE = message (kept), clobbers AF, BC, HL
 rl_post:
