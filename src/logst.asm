@@ -39,10 +39,10 @@ ca_go:  jr ov_go
 uni_view:       push hl         ; main menu MY UNIFORM (Balázs 2026-12-19)
                 ld hl,ca_view
                 jr ca_ent
-; D damage report (src/dmg.asm, DAT dmgc)
+; D damage report (src/dmg.asm, DAT endc)
 dmg_show:       push hl
                 ld hl,dm_show
-                jr dm_go
+                jr en_go
 help_ov:        push hl         ; H page body (helpo.asm, same overlay)
                 ld hl,hp_entry
 dm_go:  push af
@@ -90,7 +90,7 @@ random_mission: push hl
 ; debriefing / fail pages (src/endp.asm, DAT endc)
 end_page:       push hl
                 ld hl,en_entry
-        push af
+en_go:  push af
         ld a,D_ENDC
         jr ov_go
 ; in-game K page (src/helpk.asm, in the keyc overlay)

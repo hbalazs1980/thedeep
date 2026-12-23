@@ -158,6 +158,101 @@ bn_tick:        call gt_tick
                 ld (mis_result),a
                 jp post_msg
 
+; IX = ship: NZ if it is a target of the mission (what you must sink or find)
+is_target:
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        jr z,.no
+        ld a,TF_ALLY
+        call ty_flag
+        jr nz,.no
+        call tgt_type           ; convrep.asm: the mission's, then the bonus task's
+        cp MT_TANK
+        jr z,.tk
+        cp MT_DEST
+        jr z,.dd
+        cp MT_SUB
+        jr z,.sb
+        cp MT_RUN
+        jr z,.no
+        cp TG_ANY
+        jr z,.yes
+        cp MT_LAND
+        jr nc,.no               ; run, landing, rescue: no targets
+        ; tonnage, reconnaissance, fleet: the merchants of the convoy
+        ld a,(ix+SH_TYPE)       ; (not an Italian submarine)
+        cp T_ESUB
+        jr z,.no
+        ld a,TF_ESCORT
+        call ty_flag
+        jr nz,.no
+.yes:   or 1
+        ret
+.sb:    ld a,(ix+SH_TYPE)
+        cp T_ESUB
+        jr z,.yes
+        jr .no
+.tk:    ld a,(ix+SH_TYPE)
+        cp T_TANKER
+        jr z,.yes
+.no:    xor a
+        ret
+.dd:    ld a,TF_ESCORT
+        jp ty_flag
+
+; A = the mission type whose ships are the targets now (is_target above;
+; keeps BC, HL).  Objective done: those of the announced bonus task until
+; it is fulfilled (Balázs 2026-12-23), else TG_NONE.
+TG_ANY      equ 14              ; any enemy ship
+TG_NONE     equ 15
+tgt_type:
+        ld a,(mis_state)
+        or a
+        ld a,(mis_rec+MR_TYPE)
+        ret z
+        ld a,(bn_st)
+        sub 0x41                ; announced: 0x41..0x4A
+        cp 10
+        ld a,TG_NONE
+        ret nc
+        push hl
+        push bc
+        ld a,(bn_st)
+        and 15
+        ld c,a
+        ld b,0
+        ld hl,tg_tab-1
+        add hl,bc
+        ld b,(hl)
+        ld a,b
+        and 15
+        ld c,a
+        cp MT_DEST
+        jr nz,.a
+        ld a,(kills+T_DESTROYER) ; escorts of the whole mission
+        ld hl,kills+T_TORPBOAT
+        add a,(hl)
+        jr .n
+.a:     cp TG_ANY
+        jr nz,.r
+        ld a,(score_n)          ; ships since the announcement
+        ld hl,bn_k
+        sub (hl)
+.n:     add a,a
+        add a,a
+        add a,a
+        add a,a
+        cp b                    ; fulfilled: no more targets
+        jr c,.r
+        ld c,TG_NONE
+.r:     ld a,c
+        pop bc
+        pop hl
+        ret
+; bonus task 1..10 (bonus.asm ktab): type + 16 * (how many - 1)
+tg_tab: db MT_DEST, MT_TONS, MT_SUB, MT_DEST, TG_NONE
+        db TG_ANY+16, TG_NONE, MT_DEST+16, TG_NONE, MT_DEST
+
 ; DE = the HU text of an overlay text pair (gen.py OVS: label_hu, then its
 ; EN text): in English DE = the EN text.  Keeps AF, BC, HL (2026-12-22).
 ov_lang:
@@ -479,3 +574,15 @@ rad_msg:
 TUNE_SZ     equ 132
 tune_game   equ tune_buf
 tune_buf:   ds TUNE_SZ
+
+; HL -> decimal without leading spaces (D and H pages: two
+; overlays since 2026-12-23, so it lives in page 0/1)
+dpnum:  call utoa
+        ld de,num_buf
+        ld b,4
+.s:     ld a,(de)
+        cp ' '
+        jr nz,.p
+        inc de
+        djnz .s
+.p:     jp pstr

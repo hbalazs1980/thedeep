@@ -718,12 +718,11 @@ carc_end:
         ASSERT carc_end-carc <= TX_LEN
 
 ; ---------------------------------------------------------------------
-;  D damage report: overlay over tx_block (DAT entry dmgc), called
-;  through the stub dmg_show in src/logst.asm
+;  H page and bonus announcement: overlay over tx_block (DAT entry dmgc),
+;  called through dm_go in src/logst.asm
 ; ---------------------------------------------------------------------
         ORG tx_block
 dmgc:
-        INCLUDE "dmg.asm"
         INCLUDE "helpo.asm"
         MODULE bh
         INCLUDE "bonus.asm"
@@ -788,6 +787,7 @@ rndc_end:
         ORG tx_block
 endc:
         INCLUDE "endp.asm"
+        INCLUDE "dmg.asm"
         MODULE be
         INCLUDE "bonus.asm"
         ENDMODULE

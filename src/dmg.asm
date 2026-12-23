@@ -1,5 +1,5 @@
 ; =====================================================================
-;  D = damage report page: DAT overlay over tx_block (dmgc), via the stub
+;  D = damage report page: DAT overlay over tx_block (endc, since 2026-12-23), via the stub
 ;  dmg_show in logst.asm.  The caller closes the full chart first.
 ; =====================================================================
 ; ---------------------------------------------------------------------
@@ -24,7 +24,8 @@ dm_show:
         call scr_lpt
         MAPSEG SEG_PN
         push ix
-        ld de,d_title
+        ld de,d_title_hu
+        call ov_lang
         ld b,0
         ld a,2
         call scr_ctext
@@ -189,8 +190,9 @@ dm_show:
         ld a,(dm_val)
         cp 25
         jr nc,.ef
-        ld de,d_e1b
-.ef:    ld a,(dm_row)
+        ld de,d_e1b_hu
+.ef:    call ov_lang
+        ld a,(dm_row)
         inc a
         ld b,a
         ld a,c
@@ -204,18 +206,19 @@ dm_show:
         ; repairs
         ld a,(damage)
         or a
-        ld de,d_allok
+        ld de,d_allok_hu
         jr z,.rp
         ld a,(docked)
         or a
         jr nz,.dk
         ld a,(rp_on)            ; at sea: key 6 repair party (subd.asm)
         or a
-        ld de,d_norep
+        ld de,d_norep_hu
         jr z,.rp
-        ld de,d_repon
+        ld de,d_repon_hu
         jr .rp
-.dk:    ld de,d_rep
+.dk:    ld de,d_rep_hu
+        call ov_lang
         ld b,22
         ld c,1
         ld a,2
@@ -254,7 +257,8 @@ dm_show:
         ld de,h_min
         call pstr
         jr .bk
-.rp:    ld b,22
+.rp:    call ov_lang
+        ld b,22
         ld c,1
         ld a,2
         call scr_text
@@ -289,22 +293,9 @@ sec_col:
         ret
 
 d_snames:   dw d_s0, d_s1, d_s2, d_s3, d_s4, d_s5
-d_effs:     dw d_e0, d_e1, d_e2, d_e3, d_e4, d_e5
+d_effs:     dw d_e0_hu, d_e1_hu, d_e2_hu, d_e3_hu, d_e4_hu, d_e5_hu
 dm_col:     db 0
 dm_row:     db 0
 dm_val:     db 0
 dm_nm:      db '1',0
         INCLUDE "gen/dmgsub.inc"
-
-; HL -> decimal without leading spaces (code3 copy of help.asm pnum_a)
-dpnum:  call utoa
-        ld de,num_buf
-        ld b,4
-.s:     ld a,(de)
-        cp ' '
-        jr nz,.p
-        inc de
-        djnz .s
-.p:     jp pstr
-
-
