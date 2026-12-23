@@ -227,9 +227,10 @@ dk_copy:
 .full:  ld a,DAT_CHAN
         DXOS 3
         ld hl,(dk_top)
-        ld a,h
+        ld a,(dk_top+2)         ; 12 full segments = 0x030000: the low word is 0
+        or h
         or l
-        jr z,.free
+        jp z,.free
         ; the routine and its tables into the first segment
         di
         ld a,(dk_segs)

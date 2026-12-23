@@ -670,3 +670,6 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 279 (his "ez nagyon nincs középre rendezve", orders page): the mission number is written into s_misn ("00. MISSION")
   and centred as one line; scr_ctext centres to half a character (odd lengths: txt_ptr + 1 byte). Page 0/1 before 0x4100 is
   FULL. Manual pictures of the orders page re-centred with test/doc/patchctr.py.
+- BUILD 280: since DC_MAX 13 (BUILD 276) the RAM copy was thrown away on machines with 12 free data segments (>= 512 KB):
+  dk_top = 0x030000 and only its low word was tested for "nothing read". Everything still worked, from disk, 5x slower.
+  After any change of DC_MAX or the DAT size check that dc_seg becomes non-zero at 320, 512 and 1024 KB (tesztrobot dc2.py).
