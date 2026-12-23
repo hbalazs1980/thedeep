@@ -56,10 +56,7 @@ land_at:                        ; cells of 1024 m (64 km area)
 
 ; IX = object (x at +3, y at +6): A = land class under it
 land_obj:
-        ld l,(ix+3)
-        ld h,(ix+4)
-        ld e,(ix+6)
-        ld d,(ix+7)
+        call obj_xy
         jr land_at
 
 ; ---------------------------------------------------------------------
@@ -165,14 +162,16 @@ draw_land:
         ld a,(sub_depth+1)
         cp 15
         ret nc                  ; only at periscope depth or on the surface
-        ; distances, sizes: recomputed every 8th frame or on a zoom change
+        ; distances, sizes: recomputed every 8th picture or on a zoom change
         ld a,(zoom)
         ld hl,dl_zoom
         cp (hl)
         ld (hl),a
         ld a,1
         jr nz,.u
-        ld a,(frame_cnt)
+        ld hl,dl_cnt            ; (it was frame_cnt: a steady 4-frame loop could
+        inc (hl)                ; miss frame 0 of 8 for ever, the coast stood still)
+        ld a,(hl)
         and 7
         ld a,1
         jr z,.u
@@ -228,13 +227,21 @@ draw_land:
         pop de
         call atan2
         ld (dl_brg),hl
-        ; visible?  four times the visual range (land is high and large)
-        ld hl,(cur_vis)
+        ; visible?  four times the visual range (land is high and large); on a
+        ; clear night 16 km, as far as the town lights: the lights must not
+        ; stand over bare water (Balázs 2026-12-23)
+        call is_night
+        jr nc,.day
+        ld a,(fog)
+        dec a
+        ld hl,16000
+        jr nz,.lim
+.day:   ld hl,(cur_vis)
         add hl,hl
         jr c,.vok
         add hl,hl
         jr c,.vok
-        ld de,(dl_d)
+.lim:   ld de,(dl_d)
         or a
         sbc hl,de
         jr c,.inv
@@ -291,19 +298,9 @@ draw_land:
         ld bc,7
         ldir
         ret
-.draw:  ; centre x
+.cx:    ; centre x of the feature in dl_brg / dl_w -> dl_xc, carry: off the view
         ld hl,(dl_brg)
-        ld de,(view_brg)
-        or a
-        sbc hl,de
-        ld b,5
-        ld a,(zoom)
-        or a
-        jr z,.sh
-        ld b,3
-.sh:    sra h
-        rr l
-        djnz .sh
+        call brg_px
         ; off screen?  |rel| > 160 + w
         push hl
         call abs_hl
@@ -316,10 +313,13 @@ draw_land:
         sbc hl,de               ; limit - |rel|
         pop hl
         ret c
-        ret z
         ld de,160
         add hl,de
         ld (dl_xc),hl
+        or a
+        ret
+.draw:  call .cx
+        ret c
         ld hl,(dl_w)
         ld h,l
         ld l,0
@@ -375,6 +375,7 @@ dl_h:       db 0
 dl_step:    dw 0
 dl_xc:      dw 0
 dl_upd:     db 0
+dl_cnt:     db 0
 dl_zoom:    db 0xFF
 dl_cp:      dw 0
 dl_cache:   ds 8*LAND_NF,0      ; per feature: visible, brg, w, h, step
@@ -514,6 +515,20 @@ fl_vis:
         ld (cur_vis),de
         ret
 
+; HL = bearing -> pixels right of the view's middle
+brg_px: ld de,(view_brg)
+        or a
+        sbc hl,de
+        ld b,5
+        ld a,(zoom)
+        or a
+        jr z,.sh
+        ld b,3
+.sh:    sra h
+        rr l
+        djnz .sh
+        ret
+
 ; HL = x, DE = y (m) -> carry if off the view, else HL = screen x, (nl_d) = dist
 nl_proj:
         ld bc,(sub_x)
@@ -528,17 +543,7 @@ nl_proj:
         pop hl
         pop de
         call atan2
-        ld de,(view_brg)
-        or a
-        sbc hl,de
-        ld b,5
-        ld a,(zoom)
-        or a
-        jr z,.sh
-        ld b,3
-.sh:    sra h
-        rr l
-        djnz .sh
+        call brg_px
         push hl
         call abs_hl
         ld de,158
@@ -598,17 +603,22 @@ night_lights:
 .ll:    push bc
         call .one
         pop bc
-        ld de,7
+        ld de,3
         add ix,de
         djnz .ll
-        ; towns: a few lights leaking through the blackout
-        ld ix,land_feat
+        ; towns: a few lights leaking through the blackout, on the silhouettes
+        ; that draw_land has just drawn (none where no land is in sight)
+        ld hl,dl_cache
         ld b,LAND_NF
 .tl:    push bc
-        call .town
+        push hl
+        ld a,(hl)
+        or a
+        call nz,.town
+        pop hl
+        ld de,8
+        add hl,de
         pop bc
-        ld de,9
-        add ix,de
         djnz .tl
         ; an air raid over Malta: flak bursts above the island
         ld a,(clk_min)
@@ -657,44 +667,17 @@ night_lights:
         cp 9
         jp nc,nl_dot
         jp nl_star
-.town:  ld l,(ix+0)
-        ld h,(ix+1)
-        ld e,(ix+2)
-        ld d,(ix+3)
-        call nl_proj
-        ret c
-        ld (nl_x),hl
-        ld hl,(nl_d)
-        ld de,16000
-        or a
-        sbc hl,de
-        ret nc
-        ; spread: half the silhouette width = K_w / (d / 64)
-        ld hl,(nl_d)
-        ld b,6
-.td:    srl h
-        rr l
-        djnz .td
-        ld a,h
-        or l
-        jr nz,.tdk
-        inc l
-.tdk:   ex de,hl
-        ld l,(ix+4)
-        ld h,(ix+5)
-        call div16
-        ld a,h
-        or a
-        jr z,.tw
-        ld l,150
-.tw:    ld a,l
-        cp 4
-        ret c
-        ld (nl_w),a
-        ; 6 lights at fixed pseudo-random spots, each one goes out at times
-        ld c,6
-        ld a,(ix+0)
+.town:  ld a,l
         ld (nl_seed),a
+        inc hl
+        ld de,dl_brg
+        ld bc,7
+        ldir
+        call draw_land.cx
+        ret c
+        ; 4 lights at fixed pseudo-random spots, each one goes out at times
+        ; in the inner half of the silhouette, at its foot: always on the land
+        ld c,4
 .tp:    push bc
         ld a,(nl_seed)
         ld b,a
@@ -704,11 +687,13 @@ night_lights:
         add a,37
         ld (nl_seed),a          ; seed*5+37
         ld e,a
-        ld a,(nl_w)
+        ld a,(dl_w)
         ld d,a
         call mul8x8_de          ; HL = seed * w
+        srl h
         ld l,h
         ld h,0
+        call draw_land.zm
         ld a,(nl_seed)
         rra
         jr c,.tpp
@@ -716,7 +701,7 @@ night_lights:
         ld hl,0
         or a
         sbc hl,de               ; left of the centre
-.tpp:   ld de,(nl_x)
+.tpp:   ld de,(dl_xc)
         add hl,de
         ex de,hl
         ld hl,clk_sec           ; steady; now and then one goes out for a second
@@ -727,7 +712,7 @@ night_lights:
         jr z,.tpn
         ld a,b
         and 1
-        add a,HORIZON-3
+        add a,HORIZON-2
         ld b,a
         ld hl,1
         add hl,de
@@ -737,38 +722,34 @@ night_lights:
         dec c
         jr nz,.tp
         ret
-.one:   ; lit?
-        ld a,(ix+6)
-        or a
-        jr nz,.axis
-        ; ours: lit for us when we are coming home (within 9 km of the harbour)
-        ld hl,(sub_x)
-        ld de,PORT_X
-        call dsub
-        ex de,hl
-        ld hl,(sub_y)
-        ld bc,PORT_Y
-        call dsub_bc
-        call approx_dist
-        ld de,9000
-        or a
-        sbc hl,de
+.one:   ; light_tab: x, y (256 m), period (s) << 2 | flashes - 1
+        ld a,(sub_x+1)          ; more than 22 km east or west: out of sight
+        sub (ix+0)
+        jr nc,.dx
+        neg
+.dx:    cp 86
         ret nc
+        ; lit?  Malta and Gozo: for us, when we are near the island
+        ld a,(ix+1)
+        cp 0xC0
+        jr c,.axis
+        bit 7,(ix+0)
+        jr nz,.axis
+        ld a,(sub_x+1)
+        cp 51                   ; 13 km
+        ret nc
+        ld a,(sub_y+1)
+        cp 191                  ; 49 km
+        ret c
         jr .lit
-.axis:  ld hl,(conv_wait)   ; theirs: while their convoy is at sea
+.axis:  ld hl,(conv_wait)       ; theirs: while their convoy is at sea
         ld a,h
         or l
         ret nz
-.lit:   ; flash
-        ld a,(frame_cnt)
-        add a,(ix+5)
-        and (ix+4)
-        cp 7
-        ret nc
-        ld l,(ix+0)
-        ld h,(ix+1)
-        ld e,(ix+2)
-        ld d,(ix+3)
+.lit:   ld h,(ix+0)
+        ld d,(ix+1)
+        ld e,a                  ; (within 256 m: any low byte)
+        ld l,e
         call nl_proj
         ret c
         ld de,(nl_d)
@@ -777,6 +758,54 @@ night_lights:
         or a
         sbc hl,de
         pop hl
+        ret c
+        ; its headland: a light never stands over bare water, also where the
+        ; coast itself is too far to be drawn
+        push hl
+        ex de,hl
+        ld b,HORIZON-4
+.hr:    push bc
+        push de
+        ld a,b
+        sub HORIZON-5
+        add a,a
+        add a,a
+        ld l,a
+        ld h,0
+        push hl
+        add hl,de
+        ex (sp),hl
+        ex de,hl
+        or a
+        sbc hl,de
+        ex de,hl                ; DE = x - w
+        pop hl                  ; HL = x + w
+        ld a,2
+        call hline
+        pop de
+        pop bc
+        inc b
+        ld a,b
+        cp HORIZON
+        jr nz,.hr
+        pop hl
+        ; its own rhythm: n flashes of a second, a second apart, in a period
+        ld a,(ix+2)
+        ld c,a
+        and 3
+        add a,a
+        inc a
+        ld b,a                  ; 2n - 1
+        srl c
+        srl c
+        ld a,(clk_sec)
+        add a,(ix+0)            ; not all in step
+.pm:    sub c
+        jr nc,.pm
+        add a,c
+        cp b
+        ret nc
+        rra
         ret c
         ld b,HORIZON-5
 ; B = top row, HL = x: a bright light, 3 rows
@@ -912,7 +941,6 @@ fl_t:       db 0
 fl_x:       dw 0
 fl_y:       dw 0
 nl_d:       dw 0
-nl_x:       dw 0
 nl_w:       db 0
 nl_seed:    db 0
 ; D * E -> HL

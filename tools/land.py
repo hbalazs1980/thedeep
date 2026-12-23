@@ -77,23 +77,35 @@ for c in range(16000 // CELL, 48640 // CELL + 1):
 FEAT = [
     (1000, 61000, 7200, 250, 110),    # Malta
     (800, 51200, 3000, 170, 120),     # Gozo
+    (3200, 55200, 3400, 150, 110),    # north-west Malta (2.6..10 km away the coast there was bare sea)
     (4600, 63500, 2600, 120, 110),    # south-east Malta (Balázs: the bay's south shore was missing
                                       # 2.6..8 km away, beyond the near-coast cells)
     (4000, 0, 12800, 600, 200),       # Sicily coast hills (K_w must stay < 65536)
+    (10500, 3500, 5000, 260, 180),    # Sicily, the eastern cape
     (1600, 0, 6400, 1100, 255),       # Sicilian mountains
     (58800, 57400, 5600, 130, 70),    # Lampedusa
     (54200, 49600, 1400, 190, 230),   # Linosa
 ]
 
 
-# lighthouses (cell x, cell y, flash mask, phase, side): side 0 = Malta (lit for our
-# boat coming home), 1 = Axis (lit while their convoy is at sea).  Wartime: dark otherwise.
+# lighthouses (x, y in 256 m = 4 per cell, period s, flashes, name): real ones, all built before
+# the war (docs: manual, "Világítótornyok").  Malta and Gozo are lit when our boat is near
+# (13 km), the Axis ones (x or y beyond Malta's corner) while their convoy is at sea.
+# The rhythm is today's published character, rounded to whole seconds.
+# Fort St Elmo's own tower was pulled down when the war began: the harbour lights stand
+# on the two breakwaters (1908).
 LIGHTS = [
-    (1, 49, 127, 0, 0),     # Giordan, Gozo
-    (6, 57, 63, 20, 0),     # Fort St Elmo, Valletta
-    (6, 61, 255, 90, 0),    # Delimara, Malta
-    (62, 55, 127, 50, 1),   # Capo Grecale, Lampedusa
-    (9, 6, 255, 160, 1),    # Sicilian coast light
+    (6, 198, 8, 1, 'Giordan'),              # Gozo, 1853
+    (27, 230, 2, 1, 'St Elmo'),             # Grand Harbour breakwater, 1908
+    (26, 245, 2, 1, 'Ricasoli'),            # Grand Harbour breakwater, 1908
+    (26, 251, 15, 1, 'Delimara'),           # 1855
+    (250, 222, 5, 1, 'Capo Grecale'),       # Lampedusa, 1855
+    (202, 226, 10, 2, 'Lampione'),          # islet west of Lampedusa, 1935
+    (214, 193, 20, 4, 'Beppe Tuccio'),      # Linosa, 1890
+    (14, 34, 10, 2, 'Capo Rossello'),       # Sicily, 1859
+    (30, 30, 5, 1, 'San Giacomo'),          # Licata, 1895
+    (46, 22, 10, 3, 'Scoglitti'),           # Sicily, early 1900s
+    (58, 18, 8, 2, 'Capo Scaramia'),        # Punta Secca, 1859
 ]
 
 # minefields: cell rectangle (x0, y0, x1, y1 inclusive), mines moored down to this depth (m),
@@ -176,12 +188,13 @@ def emit(path):
         kh = h * 326 // 64
         assert kw < 65536 and kh < 65536
         out.append('        dw %d,%d,%d,%d : db %d' % (x, y, kw, kh, sh))
-    out.append('; lighthouses: x, y (m), flash mask, phase, side')
+    out.append('; lighthouses: x, y (256 m), period (s) << 2 | flashes - 1')
     out.append('LIGHT_N equ %d' % len(LIGHTS))
     out.append('light_tab:')
-    for cx, cy, mask, ph, side in LIGHTS:
-        assert grid[cy][cx] > 0, ('lighthouse in the sea', cx, cy)
-        out.append('        dw %d,%d : db %d,%d,%d' % (cx * 1024 + 512, cy * 1024 + 512, mask, ph, side))
+    for x, y, per, n, name in LIGHTS:
+        assert grid[y // 4][x // 4] > 0, ('lighthouse in the sea', name)
+        assert per < 64 and n <= 4 and 2 * n <= per
+        out.append('        db %d,%d,%d     ; %s' % (x, y, per << 2 | n - 1, name))
     out.append('; seabed banks: cell x0, y0, x1, y1, depth (m) cap, or 0x80 | minimum (land.asm floor_tick)')
     out.append('BANK_N equ %d' % len(BANKS))
     out.append('bank_tab:')

@@ -93,13 +93,7 @@ fire_gun:
         ld de,m_ghit
         ld a,1
         jp post_msg
-.sink:  ld (iy+SH_STATE),ST_SINK
-        ld (iy+SH_SINK),0
-        ld e,(iy+SH_TONS)
-        ld d,0
-        ld hl,(score_t)
-        add hl,de
-        ld (score_t),hl
+.sink:  call torp_hit.sunk      ; sinking, her tons into the score
         ld a,1
         ld (conv_alert),a
         ld de,m_gsink
@@ -232,11 +226,8 @@ air_pos:
 ; TAB chart: the plane as a red cross (his wish)
 map_air:
         call air_pos
-        call map_xy
+        call mk_at
         ret c
-        ld (mk_x),de
-        ld a,b
-        ld (mk_y),a
         sub 2
         jr nc,.y
         xor a
@@ -258,10 +249,7 @@ map_torps:
         ld a,(ix+0)
         or a
         jr z,.tn
-        ld l,(ix+3)
-        ld h,(ix+4)
-        ld e,(ix+6)
-        ld d,(ix+7)
+        call obj_xy
         call .dot
 .tn:    pop bc
         ld de,TP_SIZE

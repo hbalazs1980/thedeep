@@ -673,3 +673,15 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 280: since DC_MAX 13 (BUILD 276) the RAM copy was thrown away on machines with 12 free data segments (>= 512 KB):
   dk_top = 0x030000 and only its low word was tested for "nothing read". Everything still worked, from disk, 5x slower.
   After any change of DC_MAX or the DAT size check that dc_seg becomes non-zero at 320, 512 and 1024 KB (tesztrobot dc2.py).
+- BUILD 281 (his "Fort St Elmo light over the water", "legyen több világítótorony, ha a valóságban is voltak", "itt is jelöld, hogy
+  merre nézek"): `LIGHTS` in tools/land.py = 11 real pre-war lighthouses, light_tab 3 bytes each: x, y (256 m), period << 2 |
+  flashes - 1 (one-second flashes of clk_sec, phase = x). Every lit light draws its own small headland, so it never stands on
+  bare water. Malta/Gozo lit when sub_x < 13 km and sub_y > 49 km; the Axis ones while conv_wait = 0. Sources: ibiblio.org
+  lighthouse directory (Malta, Sicily, Lampedusa), Wikipedia. Fort St Elmo's own tower was demolished at the start of the war:
+  never put a light on it. Capo Ponente (Lampedusa) left out: no building year found.
+  Land silhouettes reach 16 km on a clear night (4 x cur_vis = 10 km left town lights over water); town lights use dl_cache,
+  inner half of the silhouette, rows HORIZON-2/-1. New FEATs: NW Malta (was bare sea from 2.6 km), eastern cape of Sicily.
+  dl_upd now counts pictures (dl_cnt): with frame_cnt & 7 a steady 4-frame loop could keep a stale coast for ever.
+- TAB chart: map_draw `.ray` = red dots every 2 px towards view_brg (aid_map), heading white every 4 px over it.
+- code2 room came from shared helpers: obj_xy (IX position), mk_at (map_xy + mk_x/mk_y), brg_px, torp_hit.sunk. 7 B free.
+- Tests: tesztrobot lh.py (every light from 8 sides at 3 and 9 km), nz.py, spd.py old|new; manual pictures test/doc/gen81.py.

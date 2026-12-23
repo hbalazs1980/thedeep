@@ -1231,38 +1231,50 @@ map_redraw:
         dec de
         ld a,2
         call fill_box
-        ld b,4
-.hdl:   push bc
-        ld a,b
-        add a,a
-        add a,a
-        ld (rp_r),a
+        ; where we look (bridge, periscope, binoculars, sights): red, dense, with
+        ; TÉRKÉPJELÖLÉSEK on (Balázs 2026-12-23, as on the cabin chart); the
+        ; heading over it: white, every 4th pixel
+        ld a,(aid_map)
+        or a
+        ld a,(view_brg+1)
+        ld bc,3*256+2
+        call nz,.ray
         ld a,(sub_head+1)
+        ld bc,2*256+4
+        call .ray
+        jr .hdx
+.ray:   ld (.ra+1),a            ; A = angle, B = colour, C = step (px)
+        ld a,b
+        ld (.rc+1),a
+        ld a,c
+        ld (.rs+1),a
+        ld a,16
+.hdl:   ld (rp_r),a
+.ra:    ld a,0
+        push af
         call sin_a
         ld l,a
         ld a,(rp_r)
         call smul8
         ld de,(mp_sx)
         add hl,de
+        pop af
         push hl
-        ld a,(sub_head+1)
         call cos_a
         ld l,a
         ld a,(rp_r)
         call smul8
-        ex de,hl
         ld a,(mp_sy)
-        ld l,a
-        ld h,0
-        or a
-        sbc hl,de
-        ld b,l
+        sub l
+        ld b,a
         pop de
-        ld a,2
+.rc:    ld a,2
         call pset
-        pop bc
-        djnz .hdl
-        call sel_frame
+        ld a,(rp_r)
+.rs:    sub 4
+        jr nz,.hdl
+        ret
+.hdx:   call sel_frame
         ; frame
         ld b,0
         ld de,0
@@ -1300,6 +1312,8 @@ map_redraw:
         ld de,PORT_Y
         call map_xy
         jr c,.nh
+        push bc
+        push de
         ld a,b
         sub 3
         ld b,a
@@ -1311,12 +1325,9 @@ map_redraw:
         dec de
         ld a,2
         call fill_box
-        ld hl,PORT_X
-        ld de,PORT_Y
-        call map_xy
-        ld a,b
-        dec a
-        ld b,a
+        pop de
+        pop bc
+        dec b
         ld c,3
         ld hl,2
         add hl,de
@@ -1371,15 +1382,9 @@ map_redraw:
         add a,60
 .rp:    cp 3
         jp nc,.sn
-.sk:    ld l,(ix+3)
-        ld h,(ix+4)
-        ld e,(ix+6)
-        ld d,(ix+7)
-        call map_xy
+.sk:    call obj_xy
+        call mk_at
         jp c,.sn
-        ld (mk_x),de
-        ld a,b
-        ld (mk_y),a
         sub 3
         jr nc,.mk0
         xor a
@@ -1553,6 +1558,20 @@ map_redraw:
 .sc:    db "8421"
 
 ; needle of the compass: A = heading, C = colour
+
+; map_xy, kept in mk_x / mk_y for mk_box; carry: off the chart, A = B = py
+mk_at:  call map_xy
+        ret c
+        ld (mk_x),de
+        ld a,b
+        ld (mk_y),a
+        ret
+; IX = ship or torpedo -> HL = x, DE = y (m)
+obj_xy: ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(ix+6)
+        ld d,(ix+7)
+        ret
 
 ; world HL = x, DE = y -> DE = px x, B = px y
 map_xy:                         ; HL = x, DE = y (m) -> DE = px, B = py; carry: off the chart
@@ -2008,10 +2027,7 @@ half_hd:
 sel_pos:
         call sel_ix
         jr z,.own
-        ld l,(ix+3)
-        ld h,(ix+4)
-        ld e,(ix+6)
-        ld d,(ix+7)
+        call obj_xy
         ret
 .own:   ld hl,(sub_x)
         ld de,(sub_y)
@@ -2223,11 +2239,8 @@ mp_sy:      db 0
 map_wp:
         call wp_pos
         ret c
-        call map_xy
+        call mk_at
         ret c
-        ld (mk_x),de
-        ld a,b
-        ld (mk_y),a
         sub 5
         jr nc,.m0
         xor a
@@ -2254,11 +2267,8 @@ map_spot:
         cp MT_SUB
         ret z
         call sp_point
-        call map_xy
+        call mk_at
         ret c
-        ld (mk_x),de
-        ld a,b
-        ld (mk_y),a
         sub 4
         jr nc,.m0
         xor a
