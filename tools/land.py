@@ -75,11 +75,13 @@ for c in range(16000 // CELL, 48640 // CELL + 1):
 
 # horizon features: x m, y m, radius m, height m, shape (255 = peak, 120 = plateau)
 FEAT = [
-    (1000, 61000, 7200, 250, 110),    # Malta
+    # Malta: four overlapping hills, fitted to the chart (Balázs 2026-12-23: "A dokktól
+    # jobbra miért ér véget a hegy?": there were sky notches between the older ones)
+    (1000, 62700, 7000, 250, 70),     # south, behind the harbour
+    (600, 59200, 7300, 215, 70),      # middle and west
+    (4000, 55000, 3400, 150, 90),     # north-west
+    (4900, 63200, 3300, 120, 70),     # the bay's south shore
     (800, 51200, 3000, 170, 120),     # Gozo
-    (3200, 55200, 3400, 150, 110),    # north-west Malta (2.6..10 km away the coast there was bare sea)
-    (4600, 63500, 2600, 120, 110),    # south-east Malta (Balázs: the bay's south shore was missing
-                                      # 2.6..8 km away, beyond the near-coast cells)
     (4000, 0, 12800, 600, 200),       # Sicily coast hills (K_w must stay < 65536)
     (10500, 3500, 5000, 260, 180),    # Sicily, the eastern cape
     (1600, 0, 6400, 1100, 255),       # Sicilian mountains

@@ -900,6 +900,17 @@ subr_end:
         ASSERT subr_end <= WIN+(NICK_LPT&0x3FFF)
         ASSERT WIN+(NICK_MSG&0x3FFF)+10*ROWB <= subr
 
+; ---------------------------------------------------------------------
+;  extp: patrol-view overlay in SEG_PN behind the panel bitmap, loaded by
+;  panel_init (screw noise scan, hull + damage of the outside view)
+; ---------------------------------------------------------------------
+        ORG PN_COPY_END
+extp:
+        INCLUDE "extp.asm"
+extp_end:
+        SAVEBIN "../build/dat/extp.bin",extp,extp_end-extp
+        ASSERT extp_end <= ml_dirty
+
         ORG tx_block
 trm:
         INCLUDE "trainm.asm"

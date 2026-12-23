@@ -8,6 +8,9 @@ MAP_CX      equ 272
 MAP_CY      equ 48
 PN_COPY     equ WIN+0x2080          ; copy of panel rows 0..95 (FD segment)
 PN_COPY_ROWS equ 96
+PN_COPY_FULL equ 48                 ; rows 0..47 whole (dials), 48..95 only the chart's 24 bytes:
+PN_COPY2    equ PN_COPY+PN_COPY_FULL*ROWB
+PN_COPY_END equ PN_COPY2+(PN_COPY_ROWS-PN_COPY_FULL)*(ROWB-MAP_X0/4) ; the extp overlay follows
 DIAL_CY     equ 28
 NEEDLE_L    equ 16
 TUBE_W      equ 40          ; (56 until 2026-12-19: BALLASZT needs 8 columns)
@@ -23,6 +26,10 @@ panel_init:
         xor a                   ; D_PANEL = 0
         ld b,SEG_PN
         ld hl,WIN
+        call dat_load
+        ld a,D_EXTP             ; the patrol-view overlay behind the bitmap
+        ld b,SEG_PN
+        ld hl,extp
         call dat_load
         ld a,(lang)             ; row 13 (RADAR / ECHO lamps) and the row gaps
         add a,D_PROW_HU
@@ -61,8 +68,15 @@ panel_init:
 .lbe:   ; keep a clean copy
         ld hl,WIN
         ld de,PN_COPY
-        ld bc,PN_COPY_ROWS*ROWB
+        ld bc,PN_COPY_FULL*ROWB
         ldir
+        ld a,PN_COPY_ROWS-PN_COPY_FULL ; below the dials only the cabin chart changes
+.cp:    ld c,MAP_X0/4           ; (B = 0)
+        add hl,bc
+        ld c,ROWB-MAP_X0/4
+        ldir
+        dec a
+        jr nz,.cp
         xor a
         ld (map_frame),a
         ld (mp_cnt),a
@@ -356,54 +370,6 @@ needle_draw:
         ld c,3
         ld a,C_BLACK
         jp fill_box
-
-; restore panel rect from the copy: B = y0, C = rows, E = byte x0, D = bytes
-restore_rect:
-        ld a,b
-        cp PN_COPY_ROWS
-        ret nc
-        ld a,d
-        or a
-        ret z
-.lp:    push bc
-        push de
-        ld l,b
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl               ; *16
-        push hl
-        add hl,hl
-        add hl,hl               ; *64
-        pop bc
-        add hl,bc               ; *80
-        ld c,e
-        ld b,0
-        add hl,bc
-        push hl
-        ld bc,PN_COPY
-        add hl,bc
-        pop bc
-        push hl
-        ld hl,WIN
-        add hl,bc
-        ex de,hl                ; DE = dest
-        pop hl                  ; HL = src
-        pop bc
-        push bc
-        ld c,b
-        ld b,0
-        ldir
-        pop de
-        pop bc
-        inc b
-        ld a,b
-        cp PN_COPY_ROWS
-        ret nc
-        dec c
-        jr nz,.lp
-        ret
 
 ; Bresenham line in the mapped panel: nd_x0,nd_y0 -> nd_x1,nd_y1, colour A
 draw_line:
@@ -1335,10 +1301,7 @@ engine_sound:
         ld c,a
         ld a,220
         sub c
-        ld l,a
-        ld h,0
-        ld (engine_frq),hl
-        ret
+        jr .fq
 .el:    xor a
         ld (engine_pulse),a
         ld a,b
@@ -1350,10 +1313,10 @@ engine_sound:
         ld c,a
         ld a,90
         sub c
-        ld l,a
+.fq:    ld l,a
         ld h,0
         ld (engine_frq),hl
-        ret
+        jp prop_go              ; screws of a ship near us (allies.asm)
 
 db_px:      dw 0
 db_y:       db 0

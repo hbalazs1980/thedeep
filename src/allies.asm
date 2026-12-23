@@ -55,7 +55,68 @@ zc_go:  ld (.t+1),a
 ; the same with the subr overlay (page 3 = SEG_VA; ally_tick above falls
 ; into zc_hl, so this one stays after it)
 zq_hl:  ld a,SEG_VA
-        jr zc_go
+        jp zc_go
+; panel.asm: restore a panel rect from the copy: B = y0, C = rows, E = byte x0,
+; D = bytes (rows 48.. : chart bytes only)
+restore_rect:
+        ld a,d
+        or a
+        ret z
+.lp:    ld a,b
+        cp PN_COPY_ROWS
+        ret nc
+        push bc
+        push de
+        ld l,b
+        ld h,0
+        ld d,h
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; *8
+        ld c,l
+        ld b,h
+        add hl,hl
+        push hl                 ; *16
+        add hl,bc               ; *24
+        ld bc,PN_COPY2-PN_COPY_FULL*(ROWB-MAP_X0/4)-MAP_X0/4
+        add hl,bc
+        add hl,de               ; chart source
+        ld c,l
+        ld b,h
+        pop hl
+        push bc
+        ld c,l
+        ld b,h
+        add hl,hl
+        add hl,hl
+        add hl,bc               ; *80
+        add hl,de
+        ld bc,WIN
+        add hl,bc
+        ex de,hl                ; DE = dest
+        pop hl
+        cp PN_COPY_FULL
+        jr nc,.go
+        ld hl,PN_COPY-WIN
+        add hl,de
+.go:    pop bc
+        push bc
+        ld c,b                  ; bytes
+        ld b,0
+        ldir
+        pop de
+        pop bc
+        inc b
+        dec c
+        jr nz,.lp
+        ret
+prop_go:
+        ld a,(pic_on)           ; screws of a ship near us (extp.asm); on the chart
+        or a                    ; page the overlay is not there: silent
+        ret nz
+        ld hl,prop_scan
+        ld a,SEG_PN
+        jp zc_go
 ; IX = ship: NZ if it is a submerged enemy submarine (A only)
 es_sub: ld a,(ix+SH_TYPE)
         cp T_ESUB

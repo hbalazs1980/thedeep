@@ -149,7 +149,7 @@ snd_voice:
         ld a,c
         cp 2
         jr nz,.mute
-        ld de,0                 ; noise idle: only the engine
+        call prop_beat          ; noise idle: the engine and a near ship's screws
         jp .noise
 .mute:  ld hl,mus_ch+MC_FRQ   ; tone channel free: music
         or a

@@ -296,3 +296,40 @@ hl_wide:
         xor (hl)
         ld (hl),a
         ret
+
+; the screws of the nearest ship under water (extp.asm prop_scan): one beat per
+; prop_per frames, dying away -> E, D = left, right volume, HL = noise clock
+prop_beat:
+        ld de,0
+        ld a,(pic_on)
+        ld hl,title_mode
+        or (hl)
+        ret nz
+        ld hl,prop_ph
+        inc (hl)
+        ld a,(hl)
+        inc hl                  ; prop_per
+        cp (hl)
+        ld b,(hl)
+        jr c,.r
+        dec hl
+        xor a
+        ld (hl),a
+.r:     ld de,(prop_vl)
+        srl a
+        bit 4,b                 ; slow beat (16 frames or more): it rings twice as long
+        jr z,.f
+        srl a
+.f:     ld hl,(prop_frq)
+        ld b,a
+        inc b
+        jr .d
+.h:     srl e
+        srl d
+.d:     djnz .h
+        ret
+
+prop_ph:    db 0
+prop_per:   db 10
+prop_vl:    dw 0                ; left, right
+prop_frq:   dw 0

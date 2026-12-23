@@ -528,7 +528,10 @@ render_ext:
         call hline
 .nw:    ld hl,ext_ships         ; train.asm (code3): ships at the surface,
         call yc_hl              ; behind our boat
-        ld hl,ext_hull
+        ld hl,ex_build          ; hull + damage + Lewis gun -> a list in dat_buf
+        ld a,SEG_PN             ; (extp.asm)
+        call zc_go
+        ld hl,dat_buf
 .hl:    ld a,(hl)
         cp 0x80
         jr z,.hd
@@ -863,50 +866,12 @@ rad_prof:
         ldir
         ret
 
-; hull profile: dy, x0, x1 (signed bytes, centre 160), colour
-        MACRO HROW dy, x0, x1, c
-            db dy, x0, x1, c
-        ENDM
-ext_hull:
-        HROW -16, -10, 12, 1        ; bridge / conning tower
-        HROW -15, -12, 14, 1
-        HROW -14, -12, 14, 1
-        HROW -13, -12, 15, 1
-        HROW -12, -12, 16, 1
-        HROW -11, -13, 17, 1
-        HROW -10, -14, 18, 1
-        HROW -9, -16, 20, 1
-        HROW -12, 30, 35, 1         ; 12-pounder: sights, breech + barrel
-        HROW -11, 29, 46, 1
-        HROW -10, 29, 37, 1
-        HROW -9, 31, 35, 1          ; pedestal
-        HROW -8, -66, 70, 2         ; casing
-        HROW -7, -70, 74, 2
-        HROW -6, -72, 78, 1
-        HROW -5, -74, 80, 1
-        HROW -4, -76, 80, 1
-        HROW -3, -76, 80, 1
-        HROW -2, -76, 79, 1
-        HROW -1, -76, 78, 1
-        HROW 0, -75, 76, 1
-        HROW 1, -74, 72, 1
-        HROW 2, -72, 68, 1
-        HROW 3, -68, 62, 1
-        HROW 4, -60, 52, 1
-        HROW -4, -84, -78, 1        ; rudder / screws
-        HROW -3, -84, -78, 1
-        HROW -2, -83, -78, 1
-        HROW -1, -83, -78, 1
-        HROW 0, -82, -78, 1
-        HROW 1, -82, -78, 1
-        HROW 2, -82, -78, 1
-        HROW -3, 70, 78, 2          ; bow planes
 ; Lewis gun on the bridge, only while it is shipped for action: code3
 ; gun_tick writes 0x80 here (stowed: the table ends) or -20 (first row)
 ext_lew: db 0x80, 7, 12, 1          ; pan magazine
-        HROW -19, 5, 16, 1          ; gun, muzzle forward
-        HROW -18, 10, 12, 1         ; pillar
-        HROW -17, 10, 12, 1
+        db -19, 5, 16, 1            ; gun, muzzle forward
+        db -18, 10, 12, 1           ; pillar
+        db -17, 10, 12, 1
         db 0x80
 
 EXT_Y0      equ 52              ; boat row when surfaced (= surface row)

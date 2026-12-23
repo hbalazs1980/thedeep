@@ -1250,6 +1250,7 @@ print('generated', len(CHARS), 'glyphs,', len(STRINGS), 'strings')
 
 # ---------------------------------------------------------------- cabin panel graphics
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_gfx.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extdmg.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tours.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())

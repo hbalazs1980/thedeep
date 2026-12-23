@@ -1,0 +1,293 @@
+; =====================================================================
+;  extp: overlay in SEG_PN behind the panel bitmap and its clean copy (PN_COPY_END; the
+;  end must stay below the chart's ml_dirty).  DAT entry extp, loaded by
+;  panel_init: full-screen pages use the whole segment, so it is only there
+;  while the patrol view is on (pic_on = 0).  Run through zc_go with
+;  A = SEG_PN (page 2 = code2).  No drawing here: page 3 is not the view.
+;  2026-12-23, Balázs: "A mélyben lévő tengeralattjáróból nem lehetett
+;  hallani a ... közel elmenő hajók motorzúgását?" and "oldalnézetben
+;  lehessen látni a hajónk sérüléseit".
+; =====================================================================
+; ---- outside view: hull rows, damage, bubbles, Lewis gun -> list in dat_buf
+; (dy, x0, x1, colour; 0x80 ends it).  The first byte is never 0xA5, so the
+; coast cache kept there (coast.asm CD_REC) is seen as invalid.
+ex_build:
+        push ix
+        ld de,dat_buf
+        ld hl,ext_hull
+        call ex_cp
+        ld ix,xd_tab
+        ld hl,sec_cond
+        ld b,6
+.s:     push bc
+        ld a,(hl)
+        inc hl
+        push hl
+        cp 75
+        jr nc,.n
+        ld bc,2                 ; stage 1
+        cp 50
+        jr nc,.st
+        ld c,4
+        cp 25
+        jr nc,.st
+        ld c,6
+.st:    push af
+        push ix
+        pop hl
+        add hl,bc
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        call ex_cp
+        pop af
+        cp 50
+        call c,ex_rise
+.n:     ld bc,8
+        add ix,bc
+        pop hl
+        pop bc
+        djnz .s
+        ld hl,ext_lew           ; stowed: its first byte is 0x80
+        call ex_cp
+        ld a,0x80
+        ld (de),a
+        pop ix
+        ret
+ex_cp:  ld a,(hl)
+        cp 0x80
+        ret z
+        ldi
+        ldi
+        ldi
+        ldi
+        dec hl
+        ld a,(hl)
+        inc hl
+        cp 4                    ; a plate gone from the outline: the water line
+        jr nz,ex_cp             ; shows there in its row
+        push hl
+        ld hl,-4
+        add hl,de
+        ld a,(ext_by)
+        add a,(hl)
+        ld hl,ext_ys
+        cp (hl)
+        ld a,3
+        jr z,.w
+        xor a
+.w:     pop hl
+        dec de
+        ld (de),a
+        inc de
+        jr ex_cp
+; a holed section: bubbles rise under water, thin smoke on the surface
+ex_rise:
+        ld b,3
+.l:     push bc
+        ld hl,dat_buf+DAT_BUFSZ-32
+        or a
+        sbc hl,de
+        jr c,.q                 ; the list is full
+        call rnd
+        ld b,a                  ; B: random height, C: random place
+        call rnd
+        and 7
+        ld c,a
+        ld a,(sub_depth+1)
+        cp 6
+        jr c,.sm
+        ld a,b
+        and 63                  ; bubbles: up to 63 rows, not above the water
+        neg
+        add a,(ix+1)
+        ld b,a
+        ld hl,ext_by
+        add a,(hl)
+        ld l,a
+        ld a,(ext_ys)
+        inc a
+        jr z,.dr
+        cp l
+        jr nc,.q
+.dr:    ld h,3                  ; white, 2 px
+        ld a,(ix+0)
+        add a,c
+        ld c,a
+        ld l,2
+        jr .put
+.sm:    ld a,b                  ; smoke: up to 31 rows, drifts aft, wider higher up
+        and 31
+        ld l,a
+        neg
+        add a,(ix+1)
+        ld b,a
+        ld a,(ix+0)
+        add a,c
+        srl l
+        sub l
+        ld c,a
+        srl l
+        inc l
+        inc l
+        ld h,2
+.put:   call .row               ; two rows of L px from x C, colour H
+        inc b
+        call .row
+.q:     pop bc
+        djnz .l
+        ret
+.row:   ld a,b
+        ld (de),a
+        inc de
+        ld a,c
+        ld (de),a
+        inc de
+        add a,l
+        ld (de),a
+        inc de
+        ld a,h
+        ld (de),a
+        inc de
+        ret
+
+; ---- screw noise of the nearest ship (engine_sound calls it every loop)
+PROP_RNG    equ 1500            ; m
+prop_scan:
+        push ix
+        ld de,PROP_RNG
+        ld hl,0
+        ld a,(sub_depth+1)
+        cp 6
+        jr c,.none
+        ld ix,ships
+        ld b,MAX_SHIPS
+.l:     push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        jr z,.n
+        cp T_ALLYSUB            ; submarines creep on their motors
+        jr z,.n
+        cp T_ESUB
+        jr z,.n
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        jr z,.n
+        ld a,(ix+SH_SPD+1)
+        or a
+        jr z,.n                 ; stopped
+        ld c,(ix+SH_DIST)
+        ld b,(ix+SH_DIST+1)
+        ld a,c
+        sub e
+        ld a,b
+        sbc a,d
+        jr nc,.n
+        ld e,c
+        ld d,b
+        push ix
+        pop hl
+.n:     ld bc,SH_SIZE
+        add ix,bc
+        pop bc
+        djnz .l
+        ld a,h
+        or l
+        jr nz,.y
+.none:  ld hl,0                 ; silence
+        ld (prop_vl),hl
+        pop ix
+        ret
+.y:     push hl
+        pop ix
+        ld a,(ix+SH_TYPE)       ; merchants: a deep slow thud, warships: a fast swish
+        ld hl,PROP_FM
+        ld c,200
+        cp T_FREIGHTER
+        jr z,.k
+        cp T_TANKER
+        jr z,.k
+        cp T_HOSP
+        jr z,.k
+        ld hl,PROP_FE
+        ld c,150
+.k:     ld (prop_frq),hl
+        ld b,(ix+SH_SPD+1)      ; frames a beat = C / knots (50 / (kn/4) or 50 / (kn/3))
+        ld a,c
+        ld c,0
+.dv:    inc c
+        sub b
+        jr nc,.dv
+        ld a,c
+        cp 4
+        jr nc,.ok
+        ld a,4
+.ok:    ld (prop_per),a
+        ex de,hl                ; volume 56 right above us .. 10 at 1500 m
+        add hl,hl
+        add hl,hl
+        add hl,hl               ; H = distance / 32
+        ld a,56
+        sub h
+        ld e,a
+        ld d,a
+        push de
+        call pan_of_ship        ; like the ASDIC pings
+        pop de
+        ld a,b
+        cp PAN_L
+        jr nz,.nl
+        srl d
+        srl d
+.nl:    cp PAN_R
+        jr nz,.nr
+        srl e
+        srl e
+.nr:    ld (prop_vl),de
+        pop ix
+        ret
+PROP_FM     equ 300             ; noise clock: deep
+PROP_FE     equ 110
+
+; hull profile: dy, x0, x1 (signed bytes, centre 160), colour
+        MACRO HROW dy, x0, x1, c
+            db dy, x0, x1, c
+        ENDM
+ext_hull:
+        HROW -16, -10, 12, 1        ; bridge / conning tower
+        HROW -15, -12, 14, 1
+        HROW -14, -12, 14, 1
+        HROW -13, -12, 15, 1
+        HROW -12, -12, 16, 1
+        HROW -11, -13, 17, 1
+        HROW -10, -14, 18, 1
+        HROW -9, -16, 20, 1
+        HROW -12, 30, 35, 1         ; 12-pounder: sights, breech + barrel
+        HROW -11, 29, 46, 1
+        HROW -10, 29, 37, 1
+        HROW -9, 31, 35, 1          ; pedestal
+        HROW -8, -66, 70, 2         ; casing
+        HROW -7, -70, 74, 2
+        HROW -6, -72, 78, 1
+        HROW -5, -74, 80, 1
+        HROW -4, -76, 80, 1
+        HROW -3, -76, 80, 1
+        HROW -2, -76, 79, 1
+        HROW -1, -76, 78, 1
+        HROW 0, -75, 76, 1
+        HROW 1, -74, 72, 1
+        HROW 2, -72, 68, 1
+        HROW 3, -68, 62, 1
+        HROW 4, -60, 52, 1
+        HROW -4, -84, -78, 1        ; rudder / screws
+        HROW -3, -84, -78, 1
+        HROW -2, -83, -78, 1
+        HROW -1, -83, -78, 1
+        HROW 0, -82, -78, 1
+        HROW 1, -82, -78, 1
+        HROW 2, -82, -78, 1
+        HROW -3, 70, 78, 2          ; bow planes
+        db 0x80
+        INCLUDE "gen/extdmg.inc"
+        ASSERT 4*(36+XD_MAX+5)+1 <= DAT_BUFSZ-32    ; the rest is for ex_rise, which stops when it is full
