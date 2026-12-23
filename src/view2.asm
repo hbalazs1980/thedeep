@@ -209,11 +209,7 @@ draw_hydro:
         call at_rowcol
         ld de,s_depth
         call pstr
-        ld a,(sub_depth+1)
-        ld l,a
-        ld h,0
-        ld b,3
-        call pnum
+        call pr_dep
         ld de,s_m
         jp pstr
 .gfx:   ; baseline + ticks
@@ -769,11 +765,7 @@ render_ext:
         call pstr
         ld a,' '
         call pchar
-        ld a,(sub_depth+1)
-        ld l,a
-        ld h,0
-        ld b,3
-        call pnum
+        call pr_dep
         ld a,'M'
         call pchar
         jp swap_view
@@ -1215,11 +1207,8 @@ map_redraw:
         ld (mp_sx),de
         ld a,b
         ld (mp_sy),a
-        sub 17
-        jr nc,.bm
-        xor a
-.bm:    ld c,35
-        call ml_mark
+        ld c,17
+        call mk_rows
         ld a,(mp_sy)
         ld b,a
         ld c,4
@@ -1307,6 +1296,30 @@ map_redraw:
         add a,32
         ld c,a
         jr nc,.gy
+        ; lighthouses (Balázs 2026-12-23): white cross with a red middle, always
+        ; shown, as on a real chart
+        ld ix,light_tab
+        ld b,LIGHT_N
+.lh:    push bc
+        ld h,(ix+0)
+        ld d,(ix+1)
+        ld l,128
+        ld e,l
+        call mk_at
+        jr c,.ln
+        ld bc,0x0200
+        ld a,2
+        call mk_box
+        ld bc,0x0002
+        ld a,2
+        call mk_box
+        ld bc,0
+        ld a,3
+        call mk_box
+.ln:    pop bc
+        ld de,3
+        add ix,de
+        djnz .lh
         ; harbour
         ld hl,PORT_X
         ld de,PORT_Y
@@ -1385,21 +1398,15 @@ map_redraw:
 .sk:    call obj_xy
         call mk_at
         jp c,.sn
-        sub 3
-        jr nc,.mk0
-        xor a
-.mk0:   ld c,7
-        call ml_mark
+        ld c,3
+        call mk_rows
         ld a,TF_ALLY
         call ty_flag
         jr z,.en
         ; friendly: sand ring 5 x 5
         ld bc,0x0202
         ld a,1
-        call mk_box
-        ld bc,0x0101
-        xor a
-        call mk_box
+        call mk_ring
         jr .sn
 .en:    ld a,(ix+SH_TYPE)
         cp T_HOSP
@@ -1423,10 +1430,7 @@ map_redraw:
         jr nz,.nhu
         ld bc,0x0404
         ld a,3
-        call mk_box
-        ld bc,0x0303
-        xor a
-        call mk_box
+        call mk_ring
 .nhu:   call is_target
         jr z,.nt
         ; mission target: white frame around the red mark
@@ -1509,11 +1513,7 @@ map_redraw:
         ld b,16
         ld c,27
         call at_panel
-        ld a,(sub_depth+1)
-        ld l,a
-        ld h,0
-        ld b,3
-        call pnum
+        call pr_dep
         ld a,' '
         call pchar
         ld a,'M'
@@ -1960,6 +1960,28 @@ ml_mark:
 .r1:    ld a,b
         pop bc
         ret
+; our depth in m, 3 characters
+pr_dep: ld a,(sub_depth+1)
+        ld l,a
+        ld h,0
+        ld b,3
+        jp pnum
+; A = middle row, C = half height: a moving mark, its rows are redrawn next time
+mk_rows:
+        sub c
+        jr nc,.y
+        xor a
+.y:     sla c
+        inc c
+        jp ml_mark
+; as mk_box, only a 1 px frame, sea inside
+mk_ring:
+        push bc
+        call mk_box
+        pop bc
+        dec b
+        dec c
+        xor a
 ; mark centred on (mk_x, mk_y): B = half width, C = half height, A = colour
 mk_box:
         push af
@@ -2241,17 +2263,11 @@ map_wp:
         ret c
         call mk_at
         ret c
-        sub 5
-        jr nc,.m0
-        xor a
-.m0:    ld c,11
-        call ml_mark
+        ld c,5
+        call mk_rows
         ld bc,0x0404
         ld a,2
-        call mk_box
-        ld bc,0x0303
-        xor a
-        jp mk_box
+        jp mk_ring
 
 ; special mission: white ring with a dot at the meeting point
 map_spot:
@@ -2269,17 +2285,11 @@ map_spot:
         call sp_point
         call mk_at
         ret c
-        sub 4
-        jr nc,.m0
-        xor a
-.m0:    ld c,9
-        call ml_mark
+        ld c,4
+        call mk_rows
         ld bc,0x0303
         ld a,2
-        call mk_box
-        ld bc,0x0202
-        xor a
-        call mk_box
+        call mk_ring
         ld bc,0x0101
         ld a,2
         jp mk_box

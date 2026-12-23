@@ -685,3 +685,6 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - TAB chart: map_draw `.ray` = red dots every 2 px towards view_brg (aid_map), heading white every 4 px over it.
 - code2 room came from shared helpers: obj_xy (IX position), mk_at (map_xy + mk_x/mk_y), brg_px, torp_hit.sunk. 7 B free.
 - Tests: tesztrobot lh.py (every light from 8 sides at 3 and 9 km), nz.py, spd.py old|new; manual pictures test/doc/gen81.py.
+- BUILD 282 (his "térképen jelöljük a helyüket, a TAB-os térképen"): map_redraw `.lh` = a white 5 x 5 cross with a red middle at
+  every light_tab entry, always (a real chart has them; not an aid_map mark). Room from mk_rows, mk_ring, pr_dep. code2 2 B free.
+  Older chart pictures got the marks with test/doc/patchlh.py (finds zoom and origin from the land); new ones: gen82.py.

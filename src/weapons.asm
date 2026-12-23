@@ -228,11 +228,8 @@ map_air:
         call air_pos
         call mk_at
         ret c
-        sub 2
-        jr nc,.y
-        xor a
-.y:     ld c,5
-        call ml_mark
+        ld c,2
+        call mk_rows
         ld bc,0x0200            ; wings 5 x 1
         ld a,3
         call mk_box
