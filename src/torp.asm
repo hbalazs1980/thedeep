@@ -120,10 +120,13 @@ torp_one:
         jr c,.r
         cp T_HOSP
         jr z,.r
-        ld de,45
+        cp T_DESTROYER          ; (until 2026-12-24 this test was missing: destroyers
+        ld e,45                 ; had the torpedo boat's 35 m, hits near their ends ran by)
         jr z,.r
-        ld de,35                ; torpedo boat
-.r:     or a
+        ld e,35                 ; torpedo boat
+.r:     ld a,e                  ; half the ship's length (hit_frac)
+        ld (hf_r),a
+        or a
         sbc hl,de
         jr nc,.nx
         pop bc
@@ -211,8 +214,8 @@ torp_hit:
         call snd_play
         pop ix
         ld (iy+SH_FLASH),30     ; flash + water column at the ship (land.asm ship_lights)
-        ld a,(ix+8)
-        call set_ping           ; torpedo heading = bearing of the impact (flash_x)
+        call hit_frac           ; where her hull and the track cross (below)
+        call set_ping
         xor a
         ld (time_scale),a
         ld de,m_hit
@@ -262,6 +265,97 @@ torp_hit:
         inc (hl)
         ld (iy+SH_TX+1),0xFF    ; counted (never a real target position)
         ret
+
+; our torpedo IX strikes ship IY -> A = the place on her hull, 1 = stern .. 128
+; amidships .. 255 = bow: her centreline crossed with the torpedo's track, so
+; it is right wherever we look from (Balázs 2026-12-24, PC: "nem a torpedó
+; becsapódásának helyén van a robbanás"; it was the torpedo's course taken as
+; a bearing from us, wrong as soon as the boat had moved since firing).
+; P = ship -> torpedo, T = its course, H = the ship's: s = |P| sin(T-P) / sin(T-H)
+hit_frac:
+        ld l,(ix+3)
+        ld h,(ix+4)
+        ld e,(iy+3)
+        ld d,(iy+4)
+        call dsub
+        push hl
+        ld l,(ix+6)
+        ld h,(ix+7)
+        ld e,(iy+6)
+        ld d,(iy+7)
+        call dsub
+        pop de
+        push de
+        push hl
+        call approx_dist
+        ld a,l
+        pop hl
+        pop de
+        push af
+        call atan2
+        ld b,h                  ; B = bearing of P
+        ld a,(ix+8)
+        sub (iy+SH_HEAD)
+        call sin_a
+        ld c,a                  ; C = sin(T-H)
+        ld a,(ix+8)
+        sub b
+        call sin_a
+        ld e,a                  ; E = sin(T-P)
+        call .abs
+        ld d,a
+        ld a,c
+        call .abs
+        cp 24
+        jr c,.end               ; end on: the nearer end
+        ld l,a
+        ld a,c
+        xor e
+        ld c,a                  ; bit 7: aft
+        pop af
+        ld e,a
+        push hl
+        push bc
+        call mul8x8_de          ; |P| * |sin|
+        pop bc
+        ex (sp),hl
+        ld e,l
+        ld a,(hf_r)             ; half length
+        ld d,a
+        push bc
+        call mul8x8_de
+        add hl,hl
+        ld e,h                  ; |sin(T-H)| * half / 128
+        ld d,0
+        pop bc
+        pop hl
+        push bc                 ; (div16 loses BC)
+        call div16              ; metres * 128 / half
+        pop bc
+        ld b,c
+        ld a,h
+        or a
+        ld a,l
+        jr nz,.cl
+        cp 118
+        jr c,.sg
+.cl:    ld a,118
+.sg:    bit 7,b
+        jr z,.fw
+        neg
+.fw:    add a,128
+        ret
+.end:   pop af
+        ld a,b
+        sub (iy+SH_HEAD)
+        add a,64                ; 0 .. 127: ahead of her middle
+        ld b,a
+        jr .cl
+.abs:   or a
+        ret p
+        neg
+        ret
+hf_r:   db 70
 
 ; fire a torpedo (called from input)
 fire_torpedo:

@@ -152,6 +152,99 @@ ex_rise:
         inc de
         ret
 
+; radar: land class every RAD_STEP m along the view bearing -> rad_pf
+; (scl_tab is free scratch while the radar is shown)
+rad_prof:
+        ld hl,(sub_head)        ; antenna bearing = view bearing
+        ld de,(peri_rel)
+        add hl,de
+        ld (view_brg),hl
+        ld hl,sub_obj
+        ld de,rad_obj
+        ld bc,8
+        ldir
+        ld ix,rad_obj
+        ld iy,rad_pf
+        ld b,RAD_NP
+.l:     push bc
+        ld b,RAD_STEP/125       ; move_obj takes a signed 8.8 distance
+.m:     push bc
+        ld a,(view_brg+1)
+        ld hl,125*256
+        call move_obj
+        pop bc
+        djnz .m
+        call land_obj
+        ld (iy+0),a
+        inc iy
+        pop bc
+        djnz .l
+        ld hl,air_st            ; the patrol plane (code2 vars) for code3
+        ld de,rad_air
+        ld bc,6
+        ldir
+        ret
+
+; band palette: sky above the surface row, water below, darker with depth
+ext_palette:
+        ld ix,ext_pal
+        ld b,0                  ; band
+.lp:    ld a,b
+        add a,a
+        add a,a                 ; y
+        ld c,a
+        ld a,(ext_ys)
+        cp 0xFF
+        jr z,.water
+        cp c
+        jr c,.water
+        jr z,.water
+        ; sky: colour of the top band of the time-of-day palette
+        push bc
+        ld a,(tod_idx)
+        ld l,a
+        ld h,0
+        ld de,PAL_STRIDE
+        call mul_hl_de
+        ld de,pal_tod+4
+        add hl,de
+        ld a,(hl)
+        pop bc
+        jr .set
+.water: ; depth of this band = depth + y - boat row
+        push bc
+        ld hl,ext_by
+        ld a,(sub_depth+1)
+        add a,c
+        jr c,.dp
+        sub (hl)
+        jr nc,.d0
+        xor a
+        jr .d0
+.dp:    sub (hl)
+.d0:    srl a
+        srl a
+        srl a
+        srl a                   ; level 0..15
+        ld l,a
+        ld h,0
+        ld de,ext_water
+        add hl,de
+        ld a,(hl)
+        pop bc
+.set:   ld (ix+0),a
+        inc ix
+        inc b
+        ld a,b
+        cp NB_VIEW
+        jr c,.lp
+        ld hl,ext_pal
+        ld de,ext_shared
+        call set_view_palette
+        xor a
+        ld (need_pal),a
+        ret
+
 ; ---- screw noise of the nearest ship (engine_sound calls it every loop)
 PROP_RNG    equ 1500            ; m
 prop_scan:

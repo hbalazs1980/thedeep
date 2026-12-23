@@ -709,3 +709,14 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Screw noise: prop_scan (extp, called by engine_sound through prop_go every loop) picks the nearest moving, not sinking surface ship within 1500 m, keel >= 6 m: volume 56 - d/32, frames per beat 150/kn (warships) or 200/kn (merchants, hospital ship), pan_of_ship; prop_beat (fast.asm, in the interrupt) plays it on the noise voice when no effect runs, the louder of it and the engine is heard. Silent while pic_on or title_mode.
   - Malta's far hills refitted to the chart (land.py FEAT; test robot lcov.py counts directions with land but no hill, lopt.py searches, lsh.py pictures).
   - Test robot: xdm.py (all damage stages), prp.py (screw noise wav, beats, sides), dmsh.py (manual pictures v69_*).
+- BUILD 290 (his x86 "nem a torpedó becsapódásának helyén van a robbanás", checked here too): the column and fires stood at the torpedo's
+  COURSE taken as a bearing from us (wrong once the boat had moved since firing, also at the hull's ends), on warships always at the
+  forward gun. Older notes above on SH_PING = bearing are out of date:
+  - torp.asm `hit_frac`: s = |P| sin(T-P) / sin(T-H) (P = ship -> torpedo, T = its course, H = the ship's) in half lengths, clamped to
+    118/128 -> SH_PING = 128 + s, 1 = STERN .. 255 = BOW (no longer from the left end of the picture; fire.asm imp_m mirrors by rs_mir).
+    |sin(T-H)| < 24/127: end on, the nearer end.
+  - Warships struck by our torpedo: SH_DROPS = 0xFF says SH_PING is the impact, not the ASDIC timer (they have 1 HP and sink at once);
+    imp_k tests it. Shells on merchants: fire.asm imp_x turns sh_tb (now in vars.asm) into the fraction on the first frame.
+  - torp_one: `cp T_DESTROYER` was missing, destroyers had the torpedo boat's 35 m hit distance instead of 45.
+  - rad_prof and ext_palette moved from code2 to extp (~1.1 KB free there).
+  - Test: tesztrobot tpe.py new|dir (end-on, crossing, boat moved aside, shells), tph.py (pictures), evc.py (outside view + radar).

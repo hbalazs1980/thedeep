@@ -267,6 +267,7 @@ rs_left:    dw 0
 rs_wl:      db 0
 rs_off:     db 0
 rs_mir:     db 0
+sh_tb:      dw 0            ; our shell: the target's bearing (shell.asm)
 rs_rowstep: dw 0
 rs_racc:    dw 0
 rs_dy:      db 0

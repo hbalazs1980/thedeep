@@ -294,15 +294,13 @@ hosp_mark:                      ; rs_y = y0, rs_h = H (sprite rows 0..31)
         pop bc
         ret
 
-; flash / water column of the ship at IX (land.asm ship_lights) -> HL = x0.  Merchants (only torpedo hits flash on them): where the torpedo
-; struck, from its heading (torp_hit keeps it in SH_PING: bearing of the impact
-; seen from us); warships: their gun, at the forward part.
+; flash / water column of the ship at IX (land.asm ship_lights) -> HL = x0.  Merchants: where our
+; shell struck, from the aim bearing (torpedoes: fire.asm imp_x); warships: their gun, at the forward part.
 flash_x:
         ld a,(ix+SH_TYPE)
         cp T_DESTROYER
         jr nc,.gun
-        ld h,(ix+SH_PING)
-        ld l,0
+        ld hl,(sh_tb)
         ld de,(view_brg)
         or a
         sbc hl,de

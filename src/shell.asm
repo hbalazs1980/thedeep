@@ -220,7 +220,7 @@ sh_spl: db 0                    ; splash frames left
 sh_p:   db 0
 sh_q:   db 0
 sh_tgt: dw 0
-sh_tb:  dw 0
+; sh_tb: vars.asm (page 0/1: view.asm flash_x reads it under code3)
 sh_d:   dw 0
 sh_x:   dw 0
 sh_old: ds 8

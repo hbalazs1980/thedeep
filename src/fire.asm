@@ -39,9 +39,8 @@ sf_one:
         ld b,2                  ; damaged: two
         ; where the fires burn: merchants around the torpedo's impact point
         ; (SH_PING = fraction of the hull, imp_x), others at a fixed place
-.go:    ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
-        jr nc,.esc
+.go:    call imp_k
+        jr nz,.esc
         call imp_f
         srl a
         ld c,a
@@ -411,25 +410,19 @@ sf_fade:    db 0
 sf_band:    ds 17
 
 ; ---------------------------------------------------------------------
-; land.asm ship_lights (code2) -> HL = x0 of the 5 px water column, kept
-; on the hull.  First frame of a torpedo hit (SH_FLASH 30 -> 29): the ship
-; burns (SH_GUN + 1); for merchants the impact x (from the torpedo's
-; bearing, flash_x) is stored as a fraction of the hull in SH_PING, so the
-; column and the fires stay where the torpedo struck (Balázs).
+; HL = x0 of the flash / water column on the ship at IX (land.asm
+; ship_lights).  SH_PING = the impact on the hull, 1 = stern .. 255 = bow
+; (torpedo: torp.asm hit_frac; shell on a merchant: from the aim bearing on
+; the first frame), so the column and the fires stay where it struck and
+; follow the hull.  First frame of a torpedo hit (SH_FLASH 30 -> 29): the
+; ship burns (SH_GUN + 1).  Warships' own guns: flash_x.
 ; ---------------------------------------------------------------------
 imp_x:
         ld a,(ix+SH_FLASH)
         cp 39                   ; shell hit on a merchant (weapons.asm fire_gun)
         jr nz,.tp
         ld (ix+SH_FLASH),8      ; the usual short flash from now on
-        jr .cv
-.tp:    cp 29
-        jr nz,.fr
-        inc (ix+SH_GUN)
-        ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
-        jr nc,.fr
-.cv:    call flash_x            ; screen x of the torpedo's bearing
+        call flash_x            ; screen x of the shot
         ld de,(rs_left)
         or a
         sbc hl,de
@@ -439,36 +432,45 @@ imp_x:
         inc hl
         ld de,(rs_l)
         call div_frac           ; A = x * 256 / L (255 past the end)
-        or a
-        jr nz,.st
-        inc a
-.st:    ld (ix+SH_PING),a
-.fr:    ld a,(ix+SH_TYPE)
-        cp T_DESTROYER
-        jp nc,flash_x           ; escorts: as before
+        call imp_m
+        ld (ix+SH_PING),a
+        jr .fr
+.tp:    cp 29
+        jr nz,.fr
+        inc (ix+SH_GUN)
+.fr:    call imp_k
+        jp nz,flash_x
         call imp_f
         ld hl,(rs_l)
         call mulfrac            ; HL = L * f / 256
+        dec hl                  ; 5 px wide, its middle on the impact
         dec hl
-        dec hl
-        bit 7,h
-        jr z,.c1
-        ld hl,0
-.c1:    ex de,hl                ; DE = column x on the hull
-        ld hl,(rs_l)
-        ld bc,-5
-        add hl,bc
-        or a
-        sbc hl,de
-        jr nc,.c2
-        add hl,de
-        ex de,hl                ; DE = L - 5
-.c2:    ld hl,(rs_left)
+        ld de,(rs_left)
         add hl,de
         ret
-; A = merchant's impact fraction (SH_PING), 128 (middle) if never hit
+; Z if SH_PING is an impact: merchants, or a warship our torpedo struck
+imp_k:  ld a,(ix+SH_TYPE)
+        cp T_DESTROYER
+        sbc a,a
+        inc a
+        ret z
+        ld a,(ix+SH_DROPS)
+        inc a
+        ret
+; A = the impact as a fraction of the hull from its left end in the picture,
+; 128 (middle) if never hit
 imp_f:  ld a,(ix+SH_PING)
         or a
-        ret nz
+        jr nz,imp_m
         ld a,128
+; fraction from the stern <-> from the left end (0 -> 1)
+imp_m:  ld c,a
+        ld a,(rs_mir)
+        or a
+        ld a,c
+        jr nz,.r                ; bow to the right
+        cpl
+.r:     or a
+        ret nz
+        inc a
         ret

@@ -80,12 +80,12 @@ fire_gun:
         ret
 .hit:   ld (iy+SH_FLASH),8      ; hit (on arrival): flash on the hull, then it burns
         ld a,(iy+SH_TYPE)       ; merchants burn where the shell struck: the aim
-        cp T_DESTROYER          ; bearing goes to SH_PING, fire.asm imp_x turns it
-        jr nc,.he               ; into a hull fraction on the first frame (40)
-        ld a,(sh_tb+1)
+        cp T_DESTROYER          ; bearing (sh_tb) is turned into a place on the hull
+        jr nc,.he               ; by fire.asm imp_x on the first frame (40)
+        ld a,128                ; (amidships until it is drawn)
         call set_ping
         ld (iy+SH_FLASH),40
-.he:        inc (iy+SH_GUN)
+.he:    inc (iy+SH_GUN)
         call gun_limit
         cp (iy+SH_GUN)
         jr z,.sink
@@ -335,5 +335,10 @@ set_ping:
         jr z,.f
         ld a,(iy+SH_PING)
 .f:     ld (iy+SH_DROPS),a
+        ld a,(iy+SH_TYPE)       ; the others go down at the first torpedo: 0xFF =
+        cp T_DESTROYER          ; SH_PING is the impact, not the ASDIC timer
+        jr c,.m
+        ld (iy+SH_DROPS),0xFF
+.m:
         ld (iy+SH_PING),c
         ret
