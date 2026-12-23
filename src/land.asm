@@ -899,6 +899,9 @@ ship_lights:
 
 ; IX = ship: NZ if it is a target of the mission (what you must sink or find)
 is_target:
+        ld a,(mis_state)        ; objective done: nothing left that must be sunk
+        or a
+        jr nz,.no
         ld a,(ix+SH_STATE)
         cp ST_SINK
         jr z,.no
@@ -932,10 +935,7 @@ is_target:
 .no:    xor a
         ret
 .dd:    ld a,TF_ESCORT
-        call ty_flag
-        jr nz,.yes
-        xor a
-        ret
+        jp ty_flag
 
 fl_t:       db 0
 fl_x:       dw 0

@@ -47,7 +47,18 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         jr z,.np
         or a                    ; GM_TUT: the step's task and hint
         jp z,.tu
-        ld a,(mis_rec+MR_FLAGS)
+        ld a,(mis_rec+MR_TYPE)  ; tankers, escorts: how many ("... HADIHAJÓT: 1")
+        dec a
+        cp MT_DEST
+        jr nc,.n1
+        ld a,3
+        ld (txt_fg),a
+        ld a,' '
+        call pchar
+        ld a,(mis_rec+MR_GOAL)
+        add a,'0'
+        call pchar
+.n1:    ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
         ld de,h_ret

@@ -796,8 +796,9 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:'),
        'dmg': [
                # H page objective lines (moved from page 0/1 2026-12-22; helpo.asm picks by lang)
                ('h_o0', 'SÜLLYESZD EL A KONVOJ TEHERHAJÓIT!', "SINK THE CONVOY'S MERCHANT SHIPS!"),
-               ('h_o1', 'SÜLLYESZD EL A TARTÁLYHAJÓKAT!', 'SINK THE TANKERS!'),
-               ('h_o2', 'SÜLLYESZD EL A KÍSÉRŐ HADIHAJÓKAT!', 'SINK THE ESCORTING WARSHIPS!'),
+               # the number (MR_GOAL) follows these two: one is often enough (Balázs 2026-12-23)
+               ('h_o1', 'SÜLLYESSZ EL TARTÁLYHAJÓT:', 'SINK TANKERS:'),
+               ('h_o2', 'SÜLLYESSZ EL KÍSÉRŐ HADIHAJÓT:', 'SINK ESCORTING WARSHIPS:'),
                ('h_o3', 'KONVOJ 6 KM-EN BELÜL 15 PERCIG: KÖVESD!', 'SHADOW THE CONVOY 15 MIN WITHIN 6 KM!'),
                ('h_o4', 'JUSS BE A MÁLTAI KIKÖTŐBE!', 'REACH THE HARBOUR AT MALTA!'),
                ('h_o5', 'A FLOTTÁVAL SÜLLYESSZÉTEK EL A KONVOJT!', 'SINK THE CONVOY WITH THE FLEET!'),
