@@ -771,6 +771,14 @@ finc_end:
         ASSERT finc_end-finc <= TX_LEN
 
         ORG tx_block
+cinc:
+        INCLUDE "cine.asm"
+cinc_end:
+        SAVEBIN "../build/dat/cinc.bin",cinc,cinc_end-cinc
+        ASSERT cinc_end-cinc <= TX_LEN
+        ASSERT tx_block+TX_LEN-ci_data >= CINE_TMAX && ci_data == CINE_BASE  ; tools/cine.py
+
+        ORG tx_block
 rndc:
         INCLUDE "rndm.asm"
 rndc_end:
@@ -912,4 +920,5 @@ ECH_TXT:                                ; e_N texts (DAT ech_hu / ech_en) loaded
 ;  in-mission tunes: DAT entries tune0.., each assembled at tune_buf
 ; ---------------------------------------------------------------------
         INCLUDE "gen/gtunes.inc"
+        INCLUDE "gen/ztunes.inc"        ; tunes of the history scenes
         ASSERT D_TUNE5 == D_TUNE0+5 && NGT == 6

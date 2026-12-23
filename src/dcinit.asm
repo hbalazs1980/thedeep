@@ -8,7 +8,7 @@
 ;  With too little memory nothing changes: dat_load reads the disk.
 ;  Entries beyond the RAM copy (partial copy) also come from the disk.
 ; =====================================================================
-DC_MAX  equ 11                  ; 1 + 10 x 16 KB (the DAT is ~145 KB)
+DC_MAX  equ 13                  ; 1 + 12 x 16 KB: all but the history scenes (cine.asm seeks to those)
 
 ; EXOS returns into the program's own page-2 segment, not into this
 ; overlay: EXOS is called through a trampoline copied to page 1 (the

@@ -7,7 +7,7 @@ A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos 
 ## Rendszerkövetelmény
 
 * **Enterprise 128 (128 KB RAM)**, bővítés nem kell (bővített gépen is fut). Induláskor a játék ellenőrzi, hogy megkapja-e a három videoszegmenst és két szabad szegmenst; ha nem, kiírja: „128 KB SZABAD RAM KELL”.
-* **Több memória:** 128 KB-nál nagyobb gépen a játék induláskor az egész THEDEEP.DAT-ot a memóriába másolja (kb. 190 KB szabad memória kell hozzá; kevesebbnél a fájl elejét), és játék közben nem olvas a lemezről. 128 KB-on marad a lemezes betöltés.
+* **Több memória:** 128 KB-nál nagyobb gépen a játék induláskor a THEDEEP.DAT-ot a memóriába másolja (kb. 225 KB szabad memória kell hozzá; kevesebbnél a fájl elejét; a történelmi átvezetőket az indulásukkor olvassa), és küldetés közben nem olvas a lemezről. 128 KB-on marad a lemezes betöltés.
 * EXOS 2.x, IS-BASIC, és egy háttértár, ahonnan a két fájl betölthető (SD kártya / SDEXT, lemez).
 
 ## Mit kell kimásolni az SD kártyára
@@ -47,14 +47,15 @@ xset r off; ep128 ~/ep128emu/games/thedeep; xset r on
 ## Menük
 
 * **Nyitókép:** tengeri csata képe, „NYOMD MEG A SPACE-T!”, közben már szól a címzene.
-* **Főmenü:** karrier folytatása (ha van karrier), új játék, játékállás (betöltés, mentés), előrehaladás (csak aktív karrierrel: napló és dicsőséglista, zubbonyom), beállítások (nehézség, nyelv, irányítás, billentyűk, zene, segédek), kilépés. Minden almenü legalsó pontja a VISSZA.
-* **Beállítások:** zene, célzási segéd (sárga ▼, a cél sebességét törtcsomóra számolja, ezért nem ugrál; az O a következő hajóra váltja és ott tartja), térképjelölések, égbolt rajza, szonárcsippanás, játékzene (küldetés közben hat váltakozó dallam). A kényelmi segédek kikapcsolhatók, ha valósághűbben játszanál. Az F3 bárhol ki-be kapcsolja a zenét.
+* **Főmenü:** karrier folytatása (ha van karrier), új játék, játékállás (betöltés, mentés), előrehaladás (csak aktív karrierrel: napló és dicsőséglista, zubbonyom, történelem), beállítások (nehézség, nyelv, irányítás, billentyűk, zene, segédek), kilépés. Minden almenü legalsó pontja a VISSZA.
+* **Beállítások:** zene, célzási segéd (sárga ▼, a cél sebességét törtcsomóra számolja, ezért nem ugrál; az O a következő hajóra váltja és ott tartja), térképjelölések, égbolt rajza, szonárhang, játékzene (küldetés közben hat váltakozó dallam), történelem (átvezetők). A kényelmi segédek kikapcsolhatók, ha valósághűbben játszanál. Az F3 bárhol ki-be kapcsolja a zenét.
 * **Billentyűk átdefiniálása:** a játék 34 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük, a joystick és a rögzített 4/5/6/7 gomb (sortűz, olajcsel, vészjavítás, rádióválasz) nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.
 * **Mentés és kilépés:** játék közben F1 ment, F2 tölt: mindkettő előbb az öt mentési hely közül választat (játékmód, küldetés, nap és óra látszik). A főmenü JÁTÉKÁLLÁS almenüje betölt és ment: a menüből mentett állás a karriert (kapitány, karrier, hadinapló) menti, betöltése után a főmenüben folytatod; karrier nélkül: „CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.” A küldetés közben mentett állás a küldetést folytatja. Kilépés: ESC/STOP (szünet) → M (főmenü) → KILÉPÉS.
 * **Játékmód:** kiképzés (külön menü tíz leckével: kezelőszervek, tájékozódás, merülés és mélységmérő, támadás, hazatérés, fegyverek, rejtőzés a repülő elől, társas küldetés, vészjavítás, olasz tengeralattjáró; az üzenetsor mindig kiírja a billentyűt is), szabad őrjárat (beállítható időjárás, napszak, hajók, repülők, olasz tengeralattjárók), véletlen küldetés, karrier (35 küldetés).
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 35. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
+* **Történelmi átvezetők:** nyolc, kb. 15 másodperces animációs jelenet zenével és hangokkal: az 1., 6., 11., 16., 21., 26. és 31. karrierküldetés előtt (Taranto, Kerkennah, Force K, Málta ostroma, a júniusi konvojok, El Alamein, Tunisz) és a 35. után (hazatérés). SPACE átugorja, ismételt küldetésnél nem jön újra, a BEÁLLÍTÁSOK-ban kikapcsolható, az ELŐREHALADÁS → TÖRTÉNELEM menüben újranézhető.
 * **Műszerfal:** a ballaszttartályok csöve felirata BALLASZT (korábban TANK).
-* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene; célzási segéd, térképjelölések (a térképen a futó torpedóid is), égbolt rajza, szonárcsippanás, játékzene.
+* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene; célzási segéd, térképjelölések (a térképen a futó torpedóid is), égbolt rajza, szonárhang, játékzene, történelem.
 * **Zubbonyom** (főmenü): a mentett karrier szolgálati lapja bármikor, a rendfokozattal és a kitüntetésekkel, ünnepi zenével; karrier nélkül: „CSAK KARRIER ESETÉN ÉRHETŐ EL.”
 * **Hadinapló és dicsőséglista** (főmenü → előrehaladás): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
 * Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.

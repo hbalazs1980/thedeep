@@ -492,7 +492,7 @@ STRINGS = [
  ('t_15', '@U: KÜLSŐ NÉZET, ÚJRA: VISSZA', '@U: OUTSIDE VIEW, AGAIN: BACK'),
  ('u_15', 'KÍVÜLRŐL A HAJÓD.', 'YOUR BOAT, OUTSIDE.'),
  ('t_16', '@|: RADAR, SPACE: ADÁS, @P @Q: DNY-RA', '@|: RADAR, SPACE: TX, @P @Q: SW'),
- ('u_16', 'MÁLTA CSÚCSA 4-8 KM-EN', 'MALTA IS THE PEAK, 4-8 KM'),
+ ('u_16', 'MÁLTA CSÚCSA 4-8 KM-EN', 'MALTA PEAK AT 4-8 KM'),
  ('t_17', '@|: VISSZA A HÍDRA', '@|: BACK TO THE BRIDGE'),
  ('u_17', 'A RADAR LÁMPA MUTATJA.', 'THE RADAR LAMP SHOWS IT.'),
  ('t_18', '@▒: ADÁS KI, A HÍDRÓL IS', '@▒: TX OFF, FROM THE BRIDGE TOO'),
@@ -568,7 +568,7 @@ STRINGS = [
  ('t_53', '4: SORTŰZ, @K: TŰZ!', '4: SALVO, @K: FIRE!'),
  ('u_53', '2-4 TORPEDÓ LEGYEZŐBEN.', '2-4 TORPEDOES IN A FAN.'),
  ('t_54', 'TORPEDÓ! MERÜLJ 20 M ALÁ!', 'TORPEDO! DIVE BELOW 20 M!'),
- ('u_54', 'V: NÉZD, AHOGY ELHÚZ.', 'V: WATCH IT PASS OVER YOU.'),
+ ('u_54', 'V: NÉZD, AHOGY ELHÚZ.', 'V: WATCH IT PASS.'),
  ('t_55', '5: OLAJ- ÉS RONCSCSEL!', '5: OIL AND DEBRIS DECOY!'),
  ('u_55', 'A KÍSÉRŐK ELHIHETIK, HOGY ODA VAGY.', 'ESCORTS MAY THINK YOU SANK.'),
  ('t_56', 'TALÁLAT! A HAJÓ SÜLLYED.', 'A HIT! THE SHIP IS SINKING.'),
@@ -585,14 +585,14 @@ STRINGS = [
  ('y_rnoa', 'NINCS VÁLASZ', 'NO ANSWER'),
  ('y_rn7', 'RÁDIÓ: NINCS MIRE FELELNI', 'RADIO: NOTHING TO ANSWER'),
  ('y_rcom', 'RÁDIÓ: VETTEM, JÖVÜNK, KÖVESSÉTEK!', 'RADIO: ROGER, COMING, SHADOW THEM!'),
- ('y_rhom', 'RÁDIÓ: VETTEM, JÓ UTAT HAZA!', 'RADIO: ROGER, SAFE TRIP HOME!'),
+ ('y_rhom', 'RÁDIÓ: VETTEM, JÓ UTAT HAZA!', 'RADIO: ROGER, SAFE TRIP HOME'),
  ('y_rack', 'RÁDIÓ: VETTEM!', 'RADIO: ROGER!'),
  ('y_rno', 'NINCS RADAR 1943 ELŐTT', 'NO RADAR BEFORE 1943'),
  ('y_ron', 'RADARADÁS: AZ ELLENSÉG BEMÉRHETI!', 'TRANSMITTING: ENEMY MAY DETECT IT!'),
  ('y_ropen', 'SPACE: RADARADÁS BE / KI', 'SPACE: TRANSMIT ON / OFF'),
  ('y_eon', 'MÉLYSÉGMÉRŐ BE: KÍSÉRŐK HALLJÁK!', 'ECHO SOUNDER ON: ESCORTS HEAR!'),
  ('y_eoff', 'MÉLYSÉGMÉRŐ KI', 'ECHO SOUNDER OFF'),
- ('y_roff', 'RADARADÁS KI', 'TRANSMITTER OFF'),
+ ('y_roff', 'RADARADÁS KI', 'TRANSMIT OFF'),
  ('y_apl0', 'CANT Z.506 HIDROPLÁN! MERÜLJ!', 'CANT Z.506 SEAPLANE! CRASH DIVE?'),
  ('y_apl1', 'SM.79 BOMBÁZÓ! MERÜLJ!', 'SM.79 BOMBER! CRASH DIVE?'),
  ('y_apl2', 'JU 88 BOMBÁZÓ! MERÜLJ!', 'JU 88 BOMBER! CRASH DIVE?'),
@@ -600,14 +600,15 @@ STRINGS = [
  ('y_ahrb', 'LÉGITÁMADÁS: BOMBÁK A KIKÖTŐRE!', 'AIR RAID: BOMBS ON THE HARBOUR!'),
  ('y_abomb', 'BOMBA ÉRTE A TÁRSHAJÓT!', 'FRIENDLY SHIP BOMBED!'),
  ('y_asunk', 'TÁRSHAJÓ ELSÜLLYEDT!', 'FRIENDLY SHIP SUNK!'),
- ('y_aturn', 'A HIDROPLÁN VISSZAFORDUL!', 'THE FLOATPLANE TURNS BACK!'),
- ('y_afk', 'A FORCE K LELŐTTE A GÉPET!', 'FORCE K SHOT THE PLANE DOWN!'),
+ ('y_aturn', 'A HIDROPLÁN VISSZAFORDUL!', 'THE SEAPLANE TURNS BACK!'),
+ ('y_afk', 'A FORCE K LELŐTTE A GÉPET!', 'FORCE K SHOT IT DOWN!'),
  ('y_rm', ' M', ' M'),
  ('y_sky', 'ÉGBOLT RAJZA: ', 'SKY GRAPHICS: '),     # settings: label + y_off / y_on (menu.asm .tg)
  ('y_aim', 'CÉLZÁSI SEGÉD: ', 'AIMING AID: '),
  ('y_map', 'TÉRKÉPJELÖLÉSEK: ', 'CHART CONTACTS: '),
- ('y_son', 'SZONÁRCSIPPANÁS: ', 'SONAR PING: '),
+ ('y_son', 'SZONÁRHANG: ', 'SONAR PING: '),
  ('y_gmus', 'JÁTÉKZENE: ', 'GAME MUSIC: '),
+ ('y_cin', 'TÖRTÉNELEM: ', 'HISTORY: '),       # animated history scenes (cine.asm)
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
@@ -831,7 +832,8 @@ OVS = {'end': [('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:'),
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'MENTÉS', 'SAVE GAME'),
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
-               ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER')],
+               ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER'),
+               ('o_cin', 'TÖRTÉNELEM', 'HISTORY')],
        'fin': [
                ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
                ('s_fin2', 'A HMS UNDERTOW HAZATÉRT MÁLTÁRA', 'HMS UNDERTOW IS HOME IN MALTA'),
@@ -1252,6 +1254,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'),
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trainpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'splashpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template
 NICK_VA, NICK_STAT, NICK_MSG, NICK_LPT, NICK_PANEL = 0x0000, 0x2800, 0x2C00, 0x3000, 0x4000

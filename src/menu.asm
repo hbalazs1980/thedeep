@@ -9,6 +9,7 @@ MS_AIM      equ 5
 MS_MAP      equ 6
 MS_SON      equ 7
 MS_GMUS     equ 8               ; music during the mission (mus_game)
+MS_CIN      equ 9               ; history scenes (cin_on)
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -217,6 +218,7 @@ ms_tab:     dw sky_on, y_sky
             dw aid_map, y_map
             dw son_on, y_son
             dw mus_game, y_gmus
+            dw cin_on, y_cin
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
 diff_strs:  dw s_diff0, s_diff1, s_diff2
 

@@ -291,6 +291,8 @@ mus_game:   db 1            ; SETTINGS: music during the mission (F3 toggles it)
 sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
 aid_aim:    db 1            ; SETTINGS: aiming aid (aim.asm) - not in reality
 aid_map:    db 1            ; SETTINGS: chart contacts + who detected us
+cin_on:     db 1            ; SETTINGS: animated history scenes (cine.asm)
+cin_last:   db 0xFF         ; mis_no whose scene was shown last (0xFF = none, new career)
 rad_plot:   ds MAX_SHIPS    ; radar fix per ship slot: game minute + 1 (0 = none)
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard
 str_block:  ds STR_LEN

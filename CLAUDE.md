@@ -638,3 +638,22 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   "MÁLTA:" and filled the radio log: no hint / local message may begin with "MÁLTA:" / "RÁDIÓ: ". (4) EN y_apl0 was 34
   characters, RL_TXT is 33. code2 is at 0xC000 = FULL. tools/balance.py runs again. Test pitfalls: while EXOS runs (disk
   I/O) peeks of paged variables read garbage and frame_cnt stands still for a while; that is no hang.
+
+## History scenes (2026-12-23, Balázs: "az első küldetés előtt és utána 5 küldetésenként ... animációs átvezetés történelmi történéssel")
+- Eight scenes of ~15 s: before career missions 1, 6, 11, 16, 21, 26, 31 and after 35. SPACE/ENTER/ESC/fire skips;
+  `cin_last` = mission whose scene was played (a repeat does not replay it; new career = 0xFF); `cin_on` = SETTINGS page 2
+  TÖRTÉNELEM/HISTORY; PROGRESS -> TÖRTÉNELEM replays the ones already reached.
+- Code: src/cine.asm = DAT overlay `cinc` at tx_block (stub `cine` in logst.asm). A = 0 career, 0xFE replay menu, 7 closing
+  scene. mission.asm mission_again tests mis_no mod 5 BEFORE loading the overlay (loading it always cost 4 s on 128 KB).
+- Data: tools/cine.py (generator: backgrounds, sprites, timed `act()` events) + tools/cinescn.py (the scenes, texts, 3 tunes).
+  Two buffers, only the sprite rectangles are restored from the clean background. If code3 / tx_block / cine.asm changes size,
+  set `CI_BASE, CI_TMAX` in tools/cine.py to m.sym `ci_data` and (tx_block + TX_LEN - ci_data), rebuild (ASSERT in main.asm).
+- PITFALL: only mis_tab .. spr_buf+4*70 (~0x8A46) is free page-2 buffer; the stubs (cine, log_load, ov_go) follow right after.
+- Disk: scene data are at the end of the DAT and stay out of the RAM copy (DC_MAX 13 segments in dcinit.asm; ZC0B must begin
+  below 12*16384 = 196608). They are reached with EXOS 10 (seek); on an error the loader reads through instead. The skip
+  routine runs from tune_buf because page 2 belongs to EXOS while reading. Seek not yet tried on real EXDOS/SD hardware.
+- Facts checked: Taranto (Wikipedia: Illustrious, 3 battleships damaged), Tarigo convoy (Wikipedia: 5 transports + 3 escorts,
+  Mohawk lost), Force K arrival 21 Oct 1941 (Wikipedia), 263 raids in Jan 1942 (Wikipedia, siege of Malta), Harpoon /
+  Vigorous June 1942 (Wikipedia), El Alamein 21:40 (IWM), Tunis 7 May 1943 (historyofwar.org), 10th Flotilla (Wikipedia).
+  The homecoming scene is invented, and the manual says so.
+- Pictures: test/doc/gen68.py. Every test that starts mission 1/6/11/... meets the scene first: SPACE skips it.

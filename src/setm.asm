@@ -53,6 +53,8 @@ career_menu:                    ; NEW GAME -> CAREER: always a new career
         jr z,.back
         ld a,GM_CAREER
         ld (game_mode),a
+        ld a,0xFF               ; and its opening scene plays again (cine.asm)
+        ld (cin_last),a
         jp mission_start
 .back:  ld a,3                  ; the NEW GAME menu, on CAREER
         jp mode_menu2.again
@@ -101,14 +103,23 @@ mm_run: call career_load        ; Z: there is one
         ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
         ld (game_mode),a        ; next mission wrote an empty log over it,
         jp mission_start        ; Balázs 2026-12-21)
-.pr:    xor a                   ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
+.pr:                            ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
+        ld hl,pr_def+5
+        ld de,o_cin_hu
+        call lsp
         ld hl,pr_def
         ld de,y_mprog
+        xor a
         call menu_run
         cp 2
+        jr z,.pc
         jr nc,.pb               ; BACK / ESC: the main menu, on PROGRESS
         add a,2
         ret
+.pc:    ld hl,xj_title_screen   ; HISTORY SCENES (cine.asm loads over this overlay)
+        push hl
+        ld a,0xFE
+        jp cine
 .pb:    ld a,MM_PROG
         ld (mm_l),a
         jr mm_run
@@ -119,7 +130,7 @@ mm_d4:      db 4 : dw s_mnew, y_mgame, y_mset, s_mexit
 mm_m4:      db 0, 1, 4, 5
 mm_d6:      db 6 : dw s_mccont, s_mnew, y_mgame, y_mprog, y_mset, s_mexit
 mm_m6:      db MM_CONT, 0, 1, MM_PROG, 4, 5
-pr_def:     db 3 : dw s_mlog, y_muni, s_mback
+pr_def:     db 4 : dw s_mlog, y_muni, 0, s_mback
 cf_def:     db 2 : dw o_crepl_hu, s_mback
             db 2 : dw o_crepl_en, s_mback
 
@@ -138,11 +149,20 @@ lsel:   ld a,(lang)
         add hl,de
         ret
 
+; DE = an overlay pair: its text in the language into the menu def at HL
+lsp:    call ov_lang
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        ret
+
 ; ---- SETTINGS -------------------------------------------------------
 sm_run: xor a
 .p1:    push af
+        ld hl,st_p1+11
+        ld de,o_next_hu
+        call lsp
         ld hl,st_p1
-        call lsel
         pop af
         ld de,y_mset
         call menu_run
@@ -195,16 +215,16 @@ sm_run: xor a
         ret
 .p2a:   xor a
 .p2:    push af
+        ld hl,st_p2+13
+        ld de,o_prev_hu
+        call lsp
         ld hl,st_p2
-        call lsel
         pop af
         ld de,y_mset
         call menu_run
         cp 7
         jr nc,.back
         cp 6
-        jr z,.back
-        cp 5
         jr nz,.tg
         xor a                   ; PREVIOUS PAGE
         jp .p1
@@ -225,11 +245,9 @@ sm_run: xor a
 .back:  ld a,4                  ; main menu, on SETTINGS
         jp main_menu.again
 
-st_p1:      db 7 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, o_next_hu, s_mback
-            db 7 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, o_next_en, s_mback
-st_p2:      db 7 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, o_prev_hu, s_mback
-            db 7 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, o_prev_en, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game
+st_p1:      db 7 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, 0, s_mback
+st_p2:      db 8 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, MS_CIN, 0, s_mback
+st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game, cin_on
 
 ; ---- SAVED GAMES / CAREER --------------------------------------------
 ; LOAD GAME / SAVE GAME (Balázs 2026-12-19): the 5 slots of F1/F2.  Saved

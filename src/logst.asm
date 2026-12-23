@@ -3,6 +3,13 @@
 ;  tx_block (DAT entry logc), loaded for each call; the code3 texts are
 ;  loaded back afterwards (tx_load).  Registers in and out are kept.
 ; =====================================================================
+; animated history scenes (src/cine.asm, DAT cinc): A = 0 mission 1, 6 ..,
+; 0xFE replay menu, 7 the closing one
+cine:           push hl
+                ld hl,ci_entry
+        push af
+        ld a,D_CINC
+        jr ca_go
 log_load:       push hl
                 ld hl,lo_load
                 jr lg_ov

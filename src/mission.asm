@@ -57,12 +57,17 @@ mission_again:
         cp GM_CAREER
         jr nz,.nc
         ld a,(mis_no)
+        push af                 ; a history scene before missions 1, 6, 11 ..
+.m5:    sub 5                   ; (A = 0: cine.asm decides if it plays)
+        jr nc,.m5
+        add a,5
+        call z,cine
         jr .rec
 .nc:    cp GM_TUT
         jr nz,.nt
         ld a,NMIS               ; the training record after the career
-.rec:   ; record from missions table
         push af
+.rec:   ; record from missions table
         ld a,D_MISSIONS
         ld hl,mis_tab
         call dat_p2
@@ -253,6 +258,8 @@ career_load:
 CAR_LEN     equ car_ships+2-mis_no
 
 career_done:
+        ld a,7                  ; the homecoming scene
+        call cine
         call fin_page           ; DAT overlay finc (src/finp.asm)
         call hof_show
         call scr_close
