@@ -6,7 +6,7 @@
 ;  bn_st (vars.asm): 0 none, bits 0-3 task 1..10, bit 6 announced, bit 7 done.
 ; =====================================================================
 ; task kinds (high nibble of ktab) and how many (low nibble)
-K_ESC   equ 0           ; escorts sunk since the announcement
+K_ESC   equ 0           ; escorts sunk in the whole mission (since 2026-12-23)
 K_AIR   equ 1           ; aircraft shot down since then
 K_SHIP  equ 2           ; ships sunk since then
 K_MERCH equ 3           ; every merchant of the mission sunk (whole mission)
@@ -153,7 +153,9 @@ task:   ld a,(bn_st)
 ; the first game minute after the objective (logst.asm bn_tick): note the
 ; counter and the time, tell the task on the message line
 ann:    call kn
-        call cnt
+        ld a,b                  ; escorts: those sunk before count too (Balázs
+        or a                    ; 2026-12-23: "először elsüllyesztettem 1 db
+        call nz,cnt             ; rombolót, utána 2 tankert"): bn_k = 0
         ld (bn_k),a
         ld hl,(mis_elapsed)
         ld (bn_t0),hl
