@@ -312,7 +312,8 @@ main_menu:
         call z,log_load
         call subc_load
         call air_load
-        call music_game
+        call gt_next            ; the in-mission tune: tune_buf is empty until the
+        call music_game         ; first mission (2026-12-23: a loaded game was silent)
         ld a,1
         ld (in_reset),a
         jp xj_game_loop

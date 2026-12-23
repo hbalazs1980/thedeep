@@ -2,9 +2,9 @@
 # career balance check: python3 tools/balance.py  (rough model, see CLAUDE.md)
 import sys, math
 sys.path.insert(0,'tools')
-g={'wbin':lambda *a,**k:None,'u8':lambda *a,**k:None}
+g={'wbin':lambda *a,**k:None,'w':lambda *a,**k:None,'u8':lambda *a,**k:None}
 s=open('tools/missions.py').read(); s=s[:s.index('def textblock')]; exec(s, g)
-names='TONS TANK DEST RECON RUN FLEET LAND RESC'.split()
+names='TONS TANK DEST RECON RUN FLEET LAND RESC SUB'.split()
 SUBV=10*0.5144   # m/s, 10 kn
 print("no type goal  nm ne sk lim  start      dir cspd wait | lat_avg lat_max  sub_t(min) conv_arr(min) passes  1pass_GRT goal_GRT ratio torps")
 for i,(r,hu,en) in enumerate(g['M']):

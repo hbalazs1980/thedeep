@@ -632,3 +632,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 272 (his "igy még merülünk", bar in the red mark, 15 m, night, sea up): land.asm wx_heave added random kicks to sub_vz once a game second -> depth random-walked metres (sea 3: 15 m -> 8 m in a minute). Now kick = r - last r (hv_last, after SAVE_END), so the kicks sum to the last r: the boat heaves about +-1 m around its depth. code2 0xBFFF (FULL), prog_end 0x7FEC.
 - BUILD 273 (his card: escorts sunk before the bonus announcement count too): bonus.asm ann stores bn_k = 0 for K_ESC (missions 5, 12, 27, 33); K_AIR / K_SHIP still count from the announcement.
 - BUILD 274 (his "a h lapon lévő üzenetek ... visszatöltésekor is jöjjenek vissza"): rl_n / rl_buf moved from convrep.asm to vars.asm between GS_END and SAVE_END (save 1363 -> 1940 bytes, same magic). load_game: EXOS 6 returning .EOF (0xE4) = an older save without the log: loads, rl_n = 0. RL_MAX/RL_TXT/RL_SZ must be defined in vars.asm BEFORE the ds: a forward-referenced ds size shifted every later label between sjasmplus passes (garbled panel/status, no error!). Startup tune0 load removed for room (mus_gi starts at NGT-1, the first mission loads tune0).
+- BUILD 275 (his "csinálj egy mélyreható tesztet"): (1) mission_tick returned before the time limit while the objective was
+  not done, since the first version: LEJÁRT AZ IDŐ only came on the way home; now `jr z,.tl`. (2) a game loaded from the
+  main menu had no in-mission music (tune_buf empty, BUILD 271): gt_next in main_menu.ld2. (3) lesson 2's hint began with
+  "MÁLTA:" and filled the radio log: no hint / local message may begin with "MÁLTA:" / "RÁDIÓ: ". (4) EN y_apl0 was 34
+  characters, RL_TXT is 33. code2 is at 0xC000 = FULL. tools/balance.py runs again. Test pitfalls: while EXOS runs (disk
+  I/O) peeks of paged variables read garbage and frame_cnt stands still for a while; that is no hang.

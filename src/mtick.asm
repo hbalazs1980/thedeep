@@ -36,7 +36,8 @@ mission_tick:
         or a
         jr nz,.ret
         call objective_done
-        ret z                   ; not yet
+        jr z,.tl                ; not yet: only the time limit (2026-12-23: it was
+                                ; never checked before the objective was done)
         ld a,(game_mode)
         cp GM_TUT
         ret z                   ; tutorial ends by its own steps
