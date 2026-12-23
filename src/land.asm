@@ -1141,13 +1141,16 @@ wx_heave:
 .m:     call rnd
         and b
         srl b
-        sub b                   ; -b/2 .. +b/2 (m/256 s)
-        ld e,a
-        ld d,0
-        bit 7,a
-        jr z,.p
-        dec d
-.p:     ld hl,(sub_vz)
+        sub b                   ; r = -b/2 .. +b/2 (m/256 s)
+        ld hl,hv_last           ; kick r - (last r): the kicks add up to the
+        ld c,(hl)               ; last r only, so the boat heaves around its
+        ld (hl),a               ; depth (2026-12-23 "igy még merülünk": the
+        sub c                   ; random kicks walked it metres off, at sea 3
+        ld e,a                  ; from 15 m to 8 m in a minute)
+        rla
+        sbc a,a
+        ld d,a
+        ld hl,(sub_vz)
         add hl,de
         ld (sub_vz),hl
         ret

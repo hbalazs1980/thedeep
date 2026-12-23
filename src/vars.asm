@@ -243,6 +243,7 @@ rc_b:       db 0            ; last convoy radio report: bearing (byte angle)
 rc_t:       dw 0            ; and its time (minute, hour | 0x80; 0 = none)
 GS_END:
 SAVE_END:
+hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
