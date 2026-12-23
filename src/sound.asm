@@ -53,8 +53,6 @@ snd_init:
         inc hl
         djnz .c
         ld (engine_vol),a
-        ld hl,300
-        ld (engine_frq),hl
         ret
 
 ; A = effect, B = pan
@@ -151,35 +149,8 @@ snd_voice:
         ld a,c
         cp 2
         jr nz,.mute
-        ; noise idle -> engine
-        ld hl,(engine_frq)
-        ld a,(engine_pulse)
-        or a
-        ld a,(engine_vol)
-        jr z,.ep
-        ; diesel: one thump per engine_pulse frames
-        push hl
-        ld hl,engine_ph
-        inc (hl)
-        ld b,(hl)
-        ld hl,engine_pulse
-        ld e,a
-        ld a,b
-        cp (hl)
-        ld a,e
-        jr c,.ep0
-        xor a
-        ld (engine_ph),a
-        ld a,e
-        add a,12
-        jr .ep1
-.ep0:   srl a
-        ld e,a
-        srl a
-        add a,e                 ; 3/4 between thumps
-.ep1:   pop hl
-.ep:    ld b,PAN_C
-        jp .out
+        ld de,0                 ; noise idle: only the engine
+        jp .noise
 .mute:  ld hl,mus_ch+MC_FRQ   ; tone channel free: music
         or a
         jr z,.m0
@@ -279,7 +250,43 @@ snd_voice:
         ld c,a
         out (c),d
         ret
-.noise: ld a,l
+.noise: ; the engine runs under the effects: the louder of the two is heard, so a
+        ; breaking sea or a distant bang never cuts holes into it. D,E = effect volume
+        push hl
+        ld hl,engine_pulse
+        ld a,(hl)
+        inc hl                  ; engine_ph
+        ld b,a
+        or a
+        ld a,(engine_vol)
+        jr z,.ev                ; electric: steady
+        ; diesel: one thump per engine_pulse frames, dying away in 3 frames
+        ld c,a
+        inc (hl)
+        ld a,(hl)
+        cp b
+        jr c,.et
+        xor a
+        ld (hl),a
+.et:    add a,a
+        add a,a
+        sub 12
+        jr c,.eu
+        xor a
+.eu:    neg
+        srl c
+        add a,c
+        srl c
+        add a,c                 ; 3/4 between thumps
+.ev:    pop hl
+        cp e
+        jr c,.fx
+        cp d
+        jr c,.fx
+        ld e,a
+        ld d,a
+        ld hl,(engine_frq)
+.fx:    ld a,l
         out (0xA4),a
         ld a,h
         and 0x0F
@@ -380,11 +387,11 @@ sc_far:     db 4 : dw 400 : db 30,0,0
             db 60 : dw 700 : db 30,0,6
             db 0
 ; storm: a breaking sea swells up and washes over the boat
-sc_wave:    db 8 : dw 900 : db 8,0,0
-            db 8 : dw 800 : db 16,0,0
-            db 8 : dw 700 : db 24,0,0
-            db 10 : dw 600 : db 32,0,0
-            db 50 : dw 600 : db 34,0,12
+sc_wave:    db 8 : dw 64 : db 8,0,0          ; hiss: below ~1 kHz the noise breaks up into clicks
+            db 8 : dw 52 : db 14,0,0
+            db 10 : dw 42 : db 20,0,0
+            db 26 : dw 34 : db 25,0,1
+            db 25 : dw 60 : db 25,1,1
             db 0
 ; gale: the wind howls in the bridge rails and the periscope standards
 sc_wind:    db 25 : dw 150 : db 8,0,-1

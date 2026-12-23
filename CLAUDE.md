@@ -660,3 +660,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 276 did not build from a fresh clone ("Label not found: D_ZTUNE0", his report): ztuneN.bin are written by the
   assembler, after the --inc pass. mkdat.py `_ASM` names them now. RULE: before every release build a fresh `git clone` of the
   bundle in an empty directory and compare COM and DAT with the released files.
+- BUILD 278 (his "a motorhang akadozik, a zene szól szépen"): the storm wave (sc_wave) took the noise voice from the engine
+  for 1.7 s at a time, and at codes 600+ (~200 Hz) Dave noise breaks into clicks. Now sound.asm .noise plays the louder of
+  effect and engine every frame (thumps come through the wave), the thump dies away in 3 frames (12, 8, 4), and the wave is
+  a hiss (codes 64..34). Keep noise effects that should sound continuous below code ~150.
+- BUILD 278 (his "éjszaka a partnál ugráló fénypontok"): night_lights drew the flak over Malta as one dot at a new random
+  place in every picture. Now one burst per 32 frames at a fixed place (nl_star flash, then a dot; place from the table
+  bytes at 0x4100/0x4200); town lights are steady, one goes out for a game second (clk_sec + seed). code2 ends 0xBFFA.

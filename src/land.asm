@@ -589,22 +589,7 @@ night_lights:
         xor a
 .fy:    ld b,a
         pop hl
-        push hl
-        push bc
-        dec hl
-        call nl_dot
-        pop bc
-        pop hl
-        push hl
-        push bc
-        inc b
-        call nl_dot
-        pop bc
-        pop hl
-        inc b
-        inc b
-        dec hl
-        call nl_dot
+        call nl_star
 .nfl:   call is_night
         ret nc
         ; lighthouses
@@ -634,30 +619,44 @@ night_lights:
         or a
         sbc hl,de
         ret nc
-        call rnd
-        cp 50
+        ; one burst every 0.64 s: it stays where it is, a flash and then a spark
+        ; (a new random place in every picture looked like a jumping dot)
+        ld a,(frame_cnt)
+        ld c,a
+        and 31
+        cp 16
         ret nc
+        ld (nl_w),a
+        xor c
+        ld hl,clk_min
+        add a,(hl)
+        ld l,a
+        ld h,0x41               ; bytes of the tables at 0x4100 as fixed random numbers
+        ld c,(hl)
+        inc h
+        ld b,(hl)
+        push bc
         ld hl,3000
         ld de,60000
         call nl_proj
+        pop bc
         ret c
-        push hl
-        call rnd
+        ld a,c
         and 63
         sub 32
         ld e,a
         rla
         sbc a,a
         ld d,a
-        pop hl
         add hl,de
-        call rnd
+        ld a,b
         and 15
-        ld c,a
-        ld a,HORIZON-12
-        sub c
+        add a,HORIZON-27
         ld b,a
-        jp nl_dot
+        ld a,(nl_w)
+        cp 9
+        jp nc,nl_dot
+        jp nl_star
 .town:  ld l,(ix+0)
         ld h,(ix+1)
         ld e,(ix+2)
@@ -692,7 +691,7 @@ night_lights:
         cp 4
         ret c
         ld (nl_w),a
-        ; 6 lights at fixed pseudo-random spots, each one flickers
+        ; 6 lights at fixed pseudo-random spots, each one goes out at times
         ld c,6
         ld a,(ix+0)
         ld (nl_seed),a
@@ -719,18 +718,17 @@ night_lights:
         sbc hl,de               ; left of the centre
 .tpp:   ld de,(nl_x)
         add hl,de
-        push hl
-        call rnd
-        cp 230
-        pop hl
-        jr nc,.tpn              ; flicker
-        ld a,(nl_seed)
-        and 1
-        ld b,a
-        ld a,HORIZON-2
-        sub b
-        ld b,a
         ex de,hl
+        ld hl,clk_sec           ; steady; now and then one goes out for a second
+        ld a,(nl_seed)
+        ld b,a
+        add a,(hl)
+        and 15
+        jr z,.tpn
+        ld a,b
+        and 1
+        add a,HORIZON-3
+        ld b,a
         ld hl,1
         add hl,de
         ld a,3
@@ -781,23 +779,23 @@ night_lights:
         pop hl
         ret c
         ld b,HORIZON-5
-        push hl
-        call nl_dot
-        pop hl
+; B = top row, HL = x: a bright light, 3 rows
+nl_star:
+        call .d
+        inc b
         dec hl
-        ld b,HORIZON-4
-        push hl
-        call nl_dot
-        pop hl
+        call .d
         inc hl
         inc hl
-        ld b,HORIZON-4
-        push hl
-        call nl_dot
-        pop hl
+        call .d
+        inc b
         dec hl
-        ld b,HORIZON-3
-        jp nl_dot
+.d:     push hl
+        push bc
+        call nl_dot
+        pop bc
+        pop hl
+        ret
 
 ; render_ship ends here: gun flash, fires, the shaded stern light
 ship_lights:
