@@ -93,6 +93,7 @@ mission_again:
         call xc_new_game
         call apply_mission
         call air_load
+        call gt_next            ; the next in-mission tune (convrep.asm)
         call music_game
         ld a,1
         ld (in_reset),a

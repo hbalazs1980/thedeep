@@ -119,7 +119,8 @@ map_ray:
 ; Reconnaissance (Balázs 2026-12-22): until the report is sent (objective
 ; not done yet) an attack that alarms the convoy (torpedo hit, ship sunk,
 ; conv_alert) fails the mission; the first shadowing minute posts the rule
-bn_tick:        ld a,(mis_state)
+bn_tick:        call gt_tick
+                ld a,(mis_state)
                 or a
                 jr z,.rc
                 ld a,(mis_rec+MR_TYPE)  ; reconnaissance done: one minute after
@@ -470,3 +471,13 @@ rad_msg:
         xor a
         ld (rl_frc),a
         ret
+
+; ---- in-mission tunes (2026-12-23, Balázs: "Lehetne több zene is
+; küldetések közben. Most egy van és az már marha unalmas"): NGT tunes in
+; the DAT (tune0..), one at a time in tune_buf.  Every mission starts the
+; next one (gt_next from mission.asm); with the DAT in RAM (more than 128 KB)
+; the tune also changes after it has played twice (gt_tick, every game
+; minute from bn_tick; a disk read would overwrite dat_buf = the coast data)
+TUNE_SZ     equ 132
+tune_game   equ tune_buf
+tune_buf:   ds TUNE_SZ

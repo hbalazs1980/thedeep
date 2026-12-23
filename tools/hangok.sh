@@ -92,7 +92,12 @@ while read -r wav mp3; do
 done <<'LIST'
 m_title zene_01_cimkep
 m_brief zene_02_eligazitas
-m_game zene_03_orjarat
+m_game0 zene_03_orjarat
+m_game1 zene_03b_csendes_melyseg
+m_game2 zene_03c_orjarat_indulo
+m_game3 zene_03d_vadaszat
+m_game4 zene_03e_hajnal
+m_game5 zene_03f_malta
 m_victory zene_04_gyozelem
 m_sad zene_05_kudarc
 m_funeral zene_06_gyaszindulo

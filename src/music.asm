@@ -110,6 +110,9 @@ music_frame:
         ret
 .nf:    cp 0xFF
         jr nz,.nl
+        ld a,(mus_lp)           ; convrep.asm gt_tick: change the tune
+        inc a
+        ld (mus_lp),a
         ld l,(ix+MC_START)
         ld h,(ix+MC_START+1)
         ld a,(hl)
@@ -145,6 +148,37 @@ music_frame:
 
 ; music_tick: kept for the callers in the main loops (nothing to do)
 music_tick:
+        ret
+
+; gt_tick / gt_next: see convrep.asm tune_buf
+mus_gi:     db 0                ; tune now in tune_buf
+mus_lp:     db 0                ; loops played (both channels count)
+gt_tick:
+        ld a,(dc_seg)
+        or a
+        ret z
+        ld a,(mus_lp)
+        cp 4
+        ret c
+        ld a,(mus_tune)
+        cp low tune_game
+        ret nz
+        call gt_next
+        jp music_game
+gt_next:
+        call music_stop
+        ld a,(mus_gi)
+        inc a
+        cp NGT
+        jr c,.k
+        xor a
+.k:     ld (mus_gi),a
+        add a,D_TUNE0
+        ld b,0
+        ld hl,tune_buf
+        call dat_load
+        xor a
+        ld (mus_lp),a
         ret
 
 mus_act:    db 0

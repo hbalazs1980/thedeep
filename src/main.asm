@@ -63,6 +63,10 @@ start:
         ld hl,str_block
         call dat_load
         jr nz,.daterr
+        ld a,D_TUNE0            ; in-mission tune (convrep.asm tune_buf)
+        ld b,0
+        ld hl,tune_buf
+        call dat_load
         ld a,(seg_x)
         ld b,a
         ld a,D_CODE2
@@ -907,3 +911,9 @@ ECH_TXT:                                ; e_N texts (DAT ech_hu / ech_en) loaded
         SAVEBIN "../build/dat/echoc.bin",echoc,echoc_end-echoc
         ASSERT echoc_end-echoc+ECH_LEN <= TX_LEN
         ASSERT D_ECH_EN == D_ECH_HU+1
+
+; ---------------------------------------------------------------------
+;  in-mission tunes: DAT entries tune0.., each assembled at tune_buf
+; ---------------------------------------------------------------------
+        INCLUDE "gen/gtunes.inc"
+        ASSERT D_TUNE5 == D_TUNE0+5 && NGT == 6
