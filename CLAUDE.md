@@ -657,3 +657,6 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   Vigorous June 1942 (Wikipedia), El Alamein 21:40 (IWM), Tunis 7 May 1943 (historyofwar.org), 10th Flotilla (Wikipedia).
   The homecoming scene is invented, and the manual says so.
 - Pictures: test/doc/gen68.py. Every test that starts mission 1/6/11/... meets the scene first: SPACE skips it.
+- BUILD 276 did not build from a fresh clone ("Label not found: D_ZTUNE0", his report): ztuneN.bin are written by the
+  assembler, after the --inc pass. mkdat.py `_ASM` names them now. RULE: before every release build a fresh `git clone` of the
+  bundle in an empty directory and compare COM and DAT with the released files.

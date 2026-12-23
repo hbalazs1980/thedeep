@@ -12,7 +12,9 @@ if os.path.exists(os.path.join(BIN, 'trm.bin')):
     _c = open(os.path.join(BIN, 'trm.bin'), 'rb').read()
     for _l in ('hu', 'en'):
         open(os.path.join(BIN, 'txm_%s.bin' % _l), 'wb').write(_c + open(os.path.join(BIN, 'txmt_%s.bin' % _l), 'rb').read())
-extra = sorted(f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS)
+# ztuneN come from the assembler (SAVEBIN), so on a fresh clone they do not exist yet in the --inc pass
+_ASM = {'ztune%d' % i for i in range(3)}
+extra = sorted(_ASM | {f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS})
 ENTRIES += extra
 def write_inc():
     with open(os.path.join(ROOT, 'src', 'gen', 'dat.inc'), 'w') as f:
