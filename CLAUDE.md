@@ -697,3 +697,9 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   rud_bud = |spd|/8 + 364 (halved with a bad stern); `helm` (sim.asm) turns by min(rud_want, rud_bud). A tap adds 182 to
   rud_want and runs at once if the budget allows, else in the next seconds; holding sets rud_want large, letting go clears it.
   Test: tesztrobot helm.py old|new. code2 room: map rays share map_ndl.ndb, rp_home, map_fl. 2 B free.
+- BUILD 288 (his "nézd át, hogy nem lehetne-e valahol esetleg gyorsítani?" and "még csak most írja, hogy keressem meg a konvojt"):
+  - src/fast.asm (page 0/1): `fast_row` draws a source row of a ship that is wholly inside the view (scale table holds x + shift, no 16-bit clipping), `vf_col` (hydrophone bars, counter in B' - the interrupt never touches BC' DE' HL', but it DOES use AF'), `hl_wide` (spans of 32+ bytes pushed with SP). hline_nc / hl_span, pchar, lbl_tchar rewritten. rad_lamps draws on change only; port_lbl makes its text every 8th loop (pl_n, pl_z). The ship sort stops when in order.
+  - Loops per 500 frames before -> after: convoy of 6 from the bridge 91 -> 131, periscope X4 76 -> 100, coast 194 -> 228, open sea 362 -> 428, X8 warp 489 -> 913, TAB chart 2054 -> 4831.
+  - Check after any change there: test robot hlt.py (Z80 core, pip z80): old build against new, pixel for pixel, with T-state totals; pf.py = loops and profile per scene.
+  - kills / score_n are counted in torp_hit.sunk (ship starts to sink), marked with SH_TX+1 = 0xFF; ship_sinking counts only unmarked ones (lessons, old saves). H page phase: help.asm help_task.ph asks objective_done itself. The phase scan (subr mp_b) uses en_near: any convoy ship seen, not only the targets.
+  - H page hints t_gr..t_torp live in OVS 'dmg' now (ov_lang when the pointer is >= 0x8000).

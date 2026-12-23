@@ -189,7 +189,7 @@ help_task:                      ; body in the dmgc overlay (helpo.asm hp_entry)
         ld a,(game_mode)
         or a
         jr z,.ns                ; GM_TUT: none of these is shown
-        call mis_phase
+        call .ph
         ld (hp_ph),a
         call hunted
         ld (hp_hu),a
@@ -221,6 +221,17 @@ help_task:                      ; body in the dmgc overlay (helpo.asm hp_entry)
         ld b,23
         ld a,1
         jp scr_ctext
+; the phase for the H page: the objective may be done already, mission_tick
+; sees it only at the next game minute
+.ph:    ld a,(game_mode)
+        cp GM_FREE
+        jp z,mis_phase
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
+        call nz,objective_done
+        ld a,3
+        ret nz
+        jp mis_phase
 ; training: task and hint of the current step (t_N / u_N, keys filled in);
 ; the H page also completes the "H: task and hint" step (tc_flag)
 help_tut:

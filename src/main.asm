@@ -619,6 +619,7 @@ rnd:
         INCLUDE "vars.asm"
         INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
         INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
+        INCLUDE "fast.asm"          ; page 0/1, 2026-12-23
 key_save:
         call key_prepare
         ld a,(difficulty)

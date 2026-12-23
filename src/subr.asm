@@ -65,12 +65,12 @@ mp_b:
         or a
         jr z,.n
         ld a,(ix+SH_SEEN)
-        or a
-        jr z,.n
+        or (ix+SH_STATE)        ; or it hunts us (ST_HUNT; a sinking one is not
+        jr z,.n                 ; counted by en_near)
         ld a,(ix+SH_DIST+1)
         cp 9000/256
         jr nc,.n
-        call is_target
+        call en_near            ; help.asm: any ship of the convoy
         jr z,.n
         ld a,(game_mode)
         cp GM_FREE

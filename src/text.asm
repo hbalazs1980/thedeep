@@ -153,46 +153,43 @@ pchar:
         ld a,(hl)
         xor c
         ld c,a                  ; C = fg^bg
-        ld hl,(txt_ptr)
-        ld b,8
-.row:   ld a,(de)
-        inc de
-        push de
-        ld e,a
-        rrca
-        rrca
-        rrca
-        rrca
-        and 15
-        push hl
-        ld hl,tbl_nibmask
-        add a,l
-        ld l,a
-        ld a,(hl)
-        pop hl
-        and c
-        ld d,a
         ld a,(txt_bgp)
-        xor d
+        ld (.b1+1),a
+        ld (.b2+1),a
+        ld hl,(txt_ptr)
+.row:   ld a,(de)               ; left nibble doubled = pixel mask
+        and 0xF0
+        ld b,a
+        rrca
+        rrca
+        rrca
+        rrca
+        or b
+        and c
+.b1:    xor 0
         ld (hl),a
         inc hl
-        ld a,e
-        and 15
-        push hl
-        ld hl,tbl_nibmask
-        add a,l
-        ld l,a
-        ld a,(hl)
-        pop hl
+        ld a,(de)
+        and 0x0F
+        ld b,a
+        rlca
+        rlca
+        rlca
+        rlca
+        or b
         and c
-        ld d,a
-        ld a,(txt_bgp)
-        xor d
+.b2:    xor 0
         ld (hl),a
-        ld de,ROWB-1
-        add hl,de
-        pop de
-        djnz .row
+        ld a,l
+        add a,ROWB-1
+        ld l,a
+        jr nc,.nc
+        inc h
+.nc:    inc de
+        ld a,e                  ; a glyph starts at font_data & 7
+        and 7
+        cp low font_data & 7
+        jr nz,.row
         ld hl,(txt_ptr)
         inc hl
         inc hl
@@ -217,43 +214,51 @@ lbl_tchar:
         ld l,a
         ld c,(hl)               ; C = foreground pattern
         ld hl,(txt_ptr)
-        ld b,8
-.r:     ld a,(de)
-        inc de
-        push de
-        ld e,a
+.r:     ld a,(de)               ; one byte: (old AND NOT mask) OR (fg AND mask),
+        and 0xF0                ; empty halves of a glyph row are skipped
+        jr z,.n1
+        ld b,a
         rrca
         rrca
         rrca
         rrca
-        call .n
+        or b
+        ld b,a
+        ld a,c
+        xor (hl)
+        and b
+        xor (hl)
+        ld (hl),a
+.n1:    inc hl
+        ld a,(de)
+        and 0x0F
+        jr z,.n2
+        ld b,a
+        rlca
+        rlca
+        rlca
+        rlca
+        or b
+        ld b,a
+        ld a,c
+        xor (hl)
+        and b
+        xor (hl)
+        ld (hl),a
+.n2:    ld a,l
+        add a,ROWB-1
+        ld l,a
+        jr nc,.nc
+        inc h
+.nc:    inc de
         ld a,e
-        call .n
-        ld de,ROWB-2
-        add hl,de
-        pop de
-        djnz .r
+        and 7
+        cp low font_data & 7
+        jr nz,.r
         ld hl,(txt_ptr)
         inc hl
         inc hl
         ld (txt_ptr),hl
-        ret
-.n:     and 15                  ; one byte: (old AND NOT mask) OR (fg AND mask)
-        push hl
-        ld hl,tbl_nibmask
-        add a,l
-        ld l,a
-        ld d,(hl)
-        pop hl
-        ld a,d
-        cpl
-        and (hl)
-        ld (hl),a
-        ld a,d
-        and c
-        or (hl)
-        ld (hl),a
-        inc hl
         ret
 
 ; print HL as unsigned decimal, B = field width (1..5), right aligned

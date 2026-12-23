@@ -243,6 +243,24 @@ torp_hit:
         ld hl,(score_t)
         add hl,de
         ld (score_t),hl
+        ; she counts for the objective at once, like her tons (Balázs 2026-12-23:
+        ; "még csak most írja, hogy keressem meg a konvojt": the last escort was
+        ; still going down); in a lesson only when she is gone (ship_sinking)
+        ld a,(game_mode)
+        or a
+        ret z
+        ld a,(iy+SH_TYPE)
+        cp T_ALLYSUB
+        jr c,.ct
+        cp T_ESUB
+        ret nz
+.ct:    ld e,a
+        ld hl,kills
+        add hl,de
+        inc (hl)
+        ld hl,score_n
+        inc (hl)
+        ld (iy+SH_TX+1),0xFF    ; counted (never a real target position)
         ret
 
 ; fire a torpedo (called from input)

@@ -261,9 +261,24 @@ port_lbl:
         ld a,(aid_map)
         or a
         ret z
-        ld b,12
-        ld c,23
-        call at_rowcol
+        ld hl,pl_z              ; the text: every 8th loop or on a zoom change
+        ld a,(zoom)             ; (atan2, divisions: 8% of a calm picture)
+        cp (hl)
+        ld (hl),a
+        jr nz,.mk
+        ld a,(loop_cnt)
+        and 7
+        jr z,.mk
+        ld a,(lbl_on)           ; see-through labels are drawn every time
+        dec a
+        jr nz,.dr
+        ld hl,pl_n              ; both view buffers have it already
+        cp (hl)
+        jr z,.ok
+        dec (hl)
+        jr .dr
+.mk:    ld a,1
+        ld (pl_n),a
         ld hl,ps_buf
         ld (hl),'D'
         inc hl
@@ -288,11 +303,16 @@ port_lbl:
 .z:     ld (hl),a
         inc hl
         ld (hl),0
+.dr:    ld b,12
+        ld c,23
+        call at_rowcol
         ld de,ps_buf
         call pstr
-        or 1
+.ok:    or 1
         ret
-.no:    xor a
+.no:    ld a,0xFF               ; written again when it is back
+        ld (pl_z),a
+        inc a
         ret
 ps_deg: dw 0
 ; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
@@ -816,4 +836,3 @@ tp_flags:                       ; C = bit0 (dud) on entry
 .ne:    ret
 
 ps_buf: ds 19
-        ASSERT high ps_buf == high (ps_buf+18)

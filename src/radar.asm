@@ -51,30 +51,6 @@ rad_keys:                       ; A = map_on
         ld de,y_eoff
         ld a,1
         jp rad_msg
-; panel row 13 (SEG_VA, NICK_PROW = panel row 24 while FC is mapped):
-; RADAR lamp red while transmitting, ECHO lamp red while the sounder pings
-rad_lamps:
-        ld a,(cur_p3)
-        push af
-        ld a,SEG_VA
-        ld (cur_p3),a
-        out (0xB3),a
-        ld a,(rad_tx)
-        ld c,6
-        call .one
-        ld a,(echo_on)
-        ld c,25
-        call .one
-        pop af
-        ld (cur_p3),a
-        out (0xB3),a
-        ret
-.one:   or a
-        ld a,C_RED
-        jr nz,.on
-        ld a,C_BLACK
-.on:    ld b,(NICK_PROW&0x3FFF)/640
-        jp lamp
 ; Z: a radar is fitted (career: only from 1943, mission 25)
 rad_fitted:
         ld a,(game_mode)

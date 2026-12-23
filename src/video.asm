@@ -324,85 +324,85 @@ hline_lim: cp 200               ; 192 while the TAB chart is drawn (map_redraw)
         ret z
         add hl,de
 hline_nc:                       ; entry without clipping: DE<HL valid
-        dec hl
+        dec hl                  ; (rewritten for speed 2026-12-23)
+        ex de,hl                ; L = x0, E = last pixel
         ld a,l
         and 3
-        ld (hl_p1),a
-        srl h
-        rr l
-        srl h
-        rr l                    ; L = last byte
+        ld c,a
         ld a,e
         and 3
-        ld (hl_p0),a
+        ld b,a
+        srl h                   ; x < 320: H is 0 after one shift
+        rr l
+        srl l                   ; L = first byte
         srl d
         rr e
-        srl d
-        rr e                    ; E = first byte
-        ld a,l
-        sub e
-        ld (hl_n),a
-        ; row address
+        srl e                   ; E = last byte
+        ld a,e
+        sub l
+        ld (.n+1),a
+        ld d,high tbl_lmask
+        ld a,c
+        add a,low tbl_lmask
+        ld e,a
+        ld a,(de)
+        ld c,a                  ; C = left mask
+        ld a,b
+        add a,low tbl_rmask
+        ld e,a
+        ld a,(de)
+        ld b,a                  ; B = right mask
+        ld e,l                  ; row address
         ld a,(hl_y)
         ld l,a
         ld h,0
         add hl,hl
-        ld bc,view_rowaddr
-        add hl,bc
+        ld a,l
+        add a,low view_rowaddr
+        ld l,a
+        ld a,h
+        adc a,high view_rowaddr
+        ld h,a
         ld a,(hl)
         inc hl
         ld h,(hl)
+        add a,e
         ld l,a
-        ld d,0
-        add hl,de
-        ; colour pattern
-        ld a,(hl_col)
+        jr nc,.nc
+        inc h
+.nc:    ld a,(hl_col)           ; colour pattern
         ld de,tbl_colpat
         add a,e
         ld e,a
         ld a,(de)
         ld e,a                  ; E = pattern
-        ld a,(hl_n)
-        or a
+.n:     ld a,0
+hl_span:                        ; HL = first byte, A = more bytes, B, C = right and
+        or a                    ; left mask, E = pattern (also fast.asm)
         jr nz,.multi
-        ; single byte
-        push hl
-        ld hl,tbl_lmask
-        ld a,(hl_p0)
-        add a,l
-        ld l,a
-        ld c,(hl)
-        ld hl,tbl_rmask
-        ld a,(hl_p1)
-        add a,l
-        ld l,a
-        ld a,(hl)
+        ld a,b                  ; single byte
         and c
         ld c,a
-        pop hl
         ld a,e
         xor (hl)
         and c
         xor (hl)
         ld (hl),a
         ret
-.multi: push hl
-        ld hl,tbl_lmask
-        ld a,(hl_p0)
-        add a,l
-        ld l,a
-        ld c,(hl)
-        pop hl
+.multi: ld d,a
         ld a,e
         xor (hl)
         and c
         xor (hl)
         ld (hl),a
         inc hl
-        ld a,(hl_n)
-        dec a
+        ld c,b
+        dec d
         jr z,.right
-        ld b,a                  ; fill 4 bytes a turn
+        ld a,d
+        cp 32
+        jp nc,hl_wide           ; coast, clouds: with the stack (fast.asm)
+        ld b,d                  ; fill 4 bytes a turn
         srl b
         jr nc,.m1
         ld (hl),e
@@ -423,14 +423,7 @@ hline_nc:                       ; entry without clipping: DE<HL valid
         ld (hl),e
         inc hl
         djnz .mid
-.right: push hl
-        ld hl,tbl_rmask
-        ld a,(hl_p1)
-        add a,l
-        ld l,a
-        ld c,(hl)
-        pop hl
-        ld a,e
+.right: ld a,e
         xor (hl)
         and c
         xor (hl)
@@ -592,41 +585,14 @@ vfill:
         push hl
         push bc
         ld a,(vf_m1)
-        call .col
+        call vf_col
         pop bc
         pop hl
         ld a,(vf_m2)
         or a
         ret z
         inc hl
-.col:   ; A = byte mask, HL = top byte, B = rows
-        ld d,a
-        ld a,(vf_c)
-        push hl
-        ld hl,tbl_colpat
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld a,(hl)
-        pop hl
-        and d
-        ld e,a                  ; pattern
-        ld a,d
-        cpl
-        ld d,a                  ; keep mask
-.row:   ld a,(hl)
-        and d
-        or e
-        ld (hl),a
-        ld a,l
-        add a,ROWB
-        ld l,a
-        jr nc,.nc
-        inc h
-.nc:    djnz .row
-        ret
+        jp vf_col
 vf_run: db 0x80,0xC0,0xE0,0xF0
 vf_c:   db 0
 vf_w:   db 0

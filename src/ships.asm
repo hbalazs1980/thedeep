@@ -762,6 +762,9 @@ ship_sinking:
         ld a,TF_ALLY
         call ty_flag
         jr nz,.ally
+        ld a,(ix+SH_TX+1)
+        inc a
+        jr z,.cntd              ; ours, counted when she was hit (torp_hit)
         ld a,(ix+SH_LOST)
         cp 0xA5                 ; sunk by a friendly unit
         jr z,.team
@@ -773,9 +776,9 @@ ship_sinking:
         ld hl,kills
         add hl,de
         inc (hl)
-        ld (ix+SH_TYPE),0
         ld hl,score_n
         inc (hl)
+.cntd:  ld (ix+SH_TYPE),0
         ld de,m_sunk
         ld a,2
         jp post_msg

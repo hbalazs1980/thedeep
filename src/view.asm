@@ -423,6 +423,8 @@ draw_periscope:
         jr c,.draw
         ld b,a
 .pass:  push bc
+        xor a
+        ld (vs_sw),a
         ld a,(vis_n)
         dec a
         ld b,a
@@ -452,10 +454,15 @@ draw_periscope:
         ld (hl),a
         dec hl
         ld (hl),c
+        ld a,1
+        ld (vs_sw),a
 .nsw:   inc hl
         pop bc
         djnz .cmp
         pop bc
+        ld a,(vs_sw)            ; in order already
+        or a
+        jr z,.draw
         djnz .pass
 .draw:  ld a,(vis_n)
         or a
@@ -648,20 +655,20 @@ render_ship:
         add hl,hl
         ld b,h
         ld c,l                  ; step
-        ld de,0
-        ld hl,scl_tab
-        ld a,16
+        call fast_chk           ; H = shift of the first entry (fast.asm)
+        ld de,scl_tab
 .st:
         DUP 8
-        ld (hl),d
-        inc hl
-        ex de,hl
+        ld a,h
+        ld (de),a
+        inc e
         add hl,bc
-        ex de,hl
         EDUP
-        dec a
+        ld a,e
+        cp low (scl_tab+128)
         jr nz,.st
-        ld (hl),d
+        ld a,h
+        ld (de),a
         ; sprite
         ld a,(rs_type)
         cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
@@ -825,6 +832,10 @@ draw_ship_row:
         or a
         ret z
         ld b,a
+        ld a,(rs_fast)
+        or a
+        ld a,b
+        jp nz,fast_row
         inc hl
 .sp:    push bc
         ld a,(hl)
@@ -1084,6 +1095,8 @@ lbl_inval:
         push af
         push hl
         push bc
+        ld a,2
+        ld (pl_n),a             ; port_lbl: write it again
         ld a,(back_buf)
         ld hl,lbl_sh
         or a

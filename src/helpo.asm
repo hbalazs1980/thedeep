@@ -116,11 +116,15 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         call scr_text
         call help_hint
         push hl
+        bit 7,d                 ; an overlay text pair, else a page-0/1 text
+        call nz,ov_lang
         ld b,12
         ld c,1
         ld a,1
         call scr_text
         pop de
+        bit 7,d
+        call nz,ov_lang
         ld b,13
         ld c,1
         ld a,1
@@ -238,38 +242,38 @@ help_hint:
         ld a,(gr_hint)          ; ran aground lately (land.asm)
         or a
         jr z,.h0
-        ld de,t_gr1
-        ld hl,t_gr2
+        ld de,t_gr1_hu
+        ld hl,t_gr2_hu
         ret
 .h0:    ld a,(damage)
         cp 60
         jr c,.h1
-        ld de,t_dmg1
-        ld hl,t_dmg2
+        ld de,t_dmg1_hu
+        ld hl,t_dmg2_hu
         ret
 .h1:     ld a,(sub_depth+1)
         cp 95
         jr c,.h2
-        ld de,t_deep1
-        ld hl,t_deep2
+        ld de,t_deep1_hu
+        ld hl,t_deep2_hu
         ret
 .h2:     ld a,(hp_hu)
         or a
         jr z,.h3
-        ld de,t_hunt1
-        ld hl,t_hunt2
+        ld de,t_hunt1_hu
+        ld hl,t_hunt2_hu
         ret
 .h3:     ld a,(battery+1)
         cp 0x30
         jr nc,.h4
-        ld de,t_bat1
-        ld hl,t_bat2
+        ld de,t_bat1_hu
+        ld hl,t_bat2_hu
         ret
 .h4:     ld a,(air)
         cp 40
         jr nc,.h5
-        ld de,t_air1
-        ld hl,t_air2
+        ld de,t_air1_hu
+        ld hl,t_air2_hu
         ret
 .h5:     ld a,(reserve)
         ld hl,tubes
@@ -279,8 +283,8 @@ help_hint:
         djnz .tb
         or a
         jr nz,.h6
-        ld de,t_torp1
-        ld hl,t_torp2
+        ld de,t_torp1_hu
+        ld hl,t_torp2_hu
         ret
 .h6:     ld a,(hp_ph)
         ld de,t_src1
