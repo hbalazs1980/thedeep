@@ -667,3 +667,6 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 278 (his "éjszaka a partnál ugráló fénypontok"): night_lights drew the flak over Malta as one dot at a new random
   place in every picture. Now one burst per 32 frames at a fixed place (nl_star flash, then a dot; place from the table
   bytes at 0x4100/0x4200); town lights are steady, one goes out for a game second (clk_sec + seed). code2 ends 0xBFFA.
+- BUILD 279 (his "ez nagyon nincs középre rendezve", orders page): the mission number is written into s_misn ("00. MISSION")
+  and centred as one line; scr_ctext centres to half a character (odd lengths: txt_ptr + 1 byte). Page 0/1 before 0x4100 is
+  FULL. Manual pictures of the orders page re-centred with test/doc/patchctr.py.

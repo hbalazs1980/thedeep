@@ -381,20 +381,26 @@ br_entry:
         ld a,(game_mode)
         cp GM_CAREER
         jr nz,.nn
-        ld b,3
-        ld c,15
-        call at_panel
-        ld a,1
-        ld (txt_fg),a
+        ld de,s_misn_hu         ; "00. MISSION": the number goes into the text,
+        call ov_lang            ; so the line is centred as one
         ld a,(mis_no)
         inc a
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum
-        ld de,s_misn_hu
-        call ov_lang
-        call pstr
+        ld h,d
+        ld l,e
+        ld (hl),'0'-1
+.ten:   inc (hl)
+        sub 10
+        jr nc,.ten
+        add a,'0'+10
+        inc hl
+        ld (hl),a
+        ld a,(de)
+        cp '0'
+        jr nz,.two
+        inc de
+.two:   ld b,3
+        ld a,1
+        call scr_ctext
 .nn:    ld de,txt_buf
         ld b,4
         ld a,3
@@ -404,9 +410,6 @@ br_entry:
         ld a,2
         call scr_ctext          ; date / place
         ; objective
-        ld a,(game_mode)
-        cp GM_FREE
-        jp z,.wait
         ld de,s_obj_hu
         call ov_lang
         ld b,8

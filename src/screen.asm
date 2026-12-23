@@ -154,37 +154,43 @@ scr_close:
 
 ; text helpers for pages: B = row (0..24), C = column, DE = string, A = colour
 scr_text:
-        ld (txt_fg),a
+        call .at
+.ps:    jp pstr
+.at:    ld (txt_fg),a
         xor a
         ld (txt_bg),a
         push de
         call at_panel
         pop de
-        jp pstr
-; centred
+        ret
+; centred, to half a character (Balázs 2026-12-23: the orders page was off)
 scr_ctext:
         push af
-        push bc
         push de
         call strlen
         pop de
-        pop bc
-        ld c,a
-        ld a,40
-        sub c
+        cpl
+        add a,41                ; 40 - length
         srl a
         ld c,a
+        pop hl
+        ld a,h
+        push af                 ; carry = an odd length
+        call scr_text.at
         pop af
-        jr scr_text
+        jr nc,scr_text.ps
+        ld hl,txt_ptr           ; even address: no carry into the high byte
+        inc (hl)
+        jr scr_text.ps
 
 ; print a 0-terminated list of 0-terminated lines (ends with 0xFF) from row B
 scr_lines:
 .l:     ld a,(de)
-        cp 0xFF
+        inc a
         ret z
         push bc
-        ld c,1
         ld a,1
+        ld c,a
         call scr_text
         inc de                  ; skip terminator
         pop bc
