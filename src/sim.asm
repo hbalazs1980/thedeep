@@ -645,10 +645,12 @@ sub_tick:
         ; the ballast term in steps of 32: 112..143 (the bar within 2.5 px of
         ; the red mark) is neutral (Balazs 2026-12-21: at the mark it still
         ; sank; 2026-12-22 "még így is merülünk": 120..135 was too narrow
-        ; for +4 taps).  (b-112) is 9 bit (borrow = sign), so RRA, then
-        ; AND 0xF0 = floor((b-112)/32)*16
+        ; for +4 taps).  (b-116) is 9 bit (borrow = sign), so RRA, then
+        ; AND 0xF0 = floor((b-116)/32)*16
+        ; 2026-12-23 ("igy süllyedünk", bar end inside the 3 px red mark =
+        ; ballast 128..147 sank at 144..147): band 116..147, i.e. px 18..22
         ld a,(ballast)          ; <= 247 (flood, leak caps)
-        sub 112
+        sub 116
         rra
         and 0xF0
         ld l,a
