@@ -74,8 +74,7 @@ ar_act:
         ld a,(hl)
         dec a                   ; it hit the water: one more shot down (air_k:
         jr nz,.s2               ; debriefing, patrol log; Balazs 2026-12-17)
-        ld hl,air_k
-        inc (hl)
+        jp ev_air               ; trail.asm
 .s2:    cp 29
         ret c
         xor a

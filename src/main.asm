@@ -465,6 +465,7 @@ K_F     equ 0x0C
 K_Y     equ 0x12
 K_SEMI  equ 0x33
 ; scr_xk values (kpress offset | bit<<8): the key that also closes its page
+KX_R    equ (K_R>>3) | ((1<<(K_R&7))<<8)
 KX_D    equ (K_D>>3) | ((1<<(K_D&7))<<8)
 KX_L    equ (K_L>>3) | ((1<<(K_L&7))<<8)
 KX_H    equ (K_H>>3) | ((1<<(K_H&7))<<8)
@@ -583,10 +584,6 @@ wait_frame:
 ; =====================================================================
 ;  random
 ; =====================================================================
-rnd_seed:
-        ld a,r
-        ld (rnd_state),a
-        ret
         INCLUDE "video.asm"
         INCLUDE "text.asm"
         INCLUDE "math.asm"
@@ -599,6 +596,7 @@ rnd_seed:
         INCLUDE "screen.asm"
         INCLUDE "music.asm"
         INCLUDE "tour.asm"
+        INCLUDE "trailm.asm"
 
 ; =====================================================================
 ;  data
@@ -617,6 +615,7 @@ rnd_seed:
         INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
         INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
         INCLUDE "fast.asm"          ; page 0/1, 2026-12-23
+        INCLUDE "trail.asm"         ; page 0/1, 2026-12-25 (route, mission code)
 key_save:
         call key_prepare
         ld a,(difficulty)
@@ -778,9 +777,30 @@ cinc_end:
         ORG tx_block
 rndc:
         INCLUDE "rndm.asm"
+        INCLUDE "gen/ovs_rnd.inc"
 rndc_end:
         SAVEBIN "../build/dat/rndc.bin",rndc,rndc_end-rndc
         ASSERT rndc_end-rndc <= TX_LEN
+
+        ORG tx_block
+repc:
+        MODULE rep
+        INCLUDE "replay.asm"
+        ENDMODULE
+        INCLUDE "gen/ovs_rep.inc"
+repc_end:
+        SAVEBIN "../build/dat/repc.bin",repc,repc_end-repc
+        ASSERT repc_end-repc <= TX_LEN
+
+        ORG tx_block
+flgc:
+        MODULE flg
+        INCLUDE "flag.asm"
+        ENDMODULE
+        INCLUDE "gen/ovs_flg.inc"
+flgc_end:
+        SAVEBIN "../build/dat/flgc.bin",flgc,flgc_end-flgc
+        ASSERT flgc_end-flgc <= TX_LEN
 
         ORG tx_block
 endc:

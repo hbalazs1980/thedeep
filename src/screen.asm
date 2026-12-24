@@ -183,20 +183,6 @@ scr_ctext:
         inc (hl)
         jr scr_text.ps
 
-; print a 0-terminated list of 0-terminated lines (ends with 0xFF) from row B
-scr_lines:
-.l:     ld a,(de)
-        inc a
-        ret z
-        push bc
-        ld a,1
-        ld c,a
-        call scr_text
-        inc de                  ; skip terminator
-        pop bc
-        inc b
-        jr .l
-
 ; wait for SPACE / fire / ENTER (Z) or ESC (NZ), music keeps playing
 scr_wait:
         call wait_frame

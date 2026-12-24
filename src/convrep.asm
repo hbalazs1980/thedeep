@@ -120,6 +120,7 @@ map_ray:
 ; not done yet) an attack that alarms the convoy (torpedo hit, ship sunk,
 ; conv_alert) fails the mission; the first shadowing minute posts the rule
 bn_tick:        call gt_tick
+                call rt_tick            ; trail.asm: route, two radio messages
                 ld a,(mis_state)
                 or a
                 jr z,.rc

@@ -88,7 +88,9 @@ mission_again:
         jr z,.brief
 .rnd:   ld a,(retry_f)
         or a
-        call z,random_mission
+        jr nz,.brief
+        call random_mission     ; its code page (rndc): ESC = back
+        jp nz,mission_end.menu
 .brief: call briefing
         jp nz,mission_end.menu  ; ESC on the orders page (career: already saved)
         ; start
@@ -154,7 +156,7 @@ briefing:
         ld a,(game_mode)
         or a                    ; GM_TUT: the goal of the lesson (code3 texts)
         call z,les_goal
-        jp scr_wait             ; NZ = ESC: back to the main menu (mission_start)
+        jp cd_wait              ; NZ = ESC: back to the main menu (mission_start)
 .ov:    push hl
         ld hl,br_entry
         jp bf_ov
@@ -179,7 +181,7 @@ mission_end:
         ld a,(mis_result)
         cp 2
         jr c,.ok
-        call end_page           ; lost / failed / court martial (DAT endc)
+        call me_fail            ; lost / failed / court martial (DAT endc; trail.asm)
         jr nz,.menu
         ld a,1
         ld (retry_f),a
@@ -189,8 +191,7 @@ mission_end:
         ld a,(game_mode)
         or a                    ; GM_TUT
         jp z,train_done
-        xor a
-        call end_page           ; debriefing page
+        call me_ok              ; debriefing page, replay (trail.asm)
         ld a,(game_mode)
         cp GM_CAREER
         jr nz,.menu

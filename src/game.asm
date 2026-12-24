@@ -50,37 +50,6 @@ demo_pos:
         dw 32900,29200, 30200,28800, 35500,31000, 28500,33500
         dw 33800,34900, 31100,35800, 27800,30300, 36500,33000
 
-title_panel:
-        ld a,SEG_PN
-        call clear_seg
-        ld hl,title_lines
-.lp:    ld a,(hl)
-        cp 0xFF
-        ret z
-        ld b,a
-        inc hl
-        ld a,(hl)
-        ld (txt_fg),a
-        inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        push hl
-        push de
-        call strlen
-        ld c,a
-        ld a,40
-        sub c
-        srl a
-        ld c,a
-        call at_panel
-        xor a
-        ld (txt_bg),a
-        pop de
-        call pstr
-        pop hl
-        jr .lp
 ; code3 texts (tutorial, echo sounder, save slots) of the current language
 tx_load:
         ld a,(seg_y)
@@ -93,20 +62,6 @@ tx_load:
 .l:     ld hl,WIN+(tx_block-0x8000)
         jp dat_load
 lang:   db 0
-
-title_lines:
-        db 0,2 : dw s_help7
-        db 2,1 : dw s_help1
-        db 3,1 : dw s_help2
-        db 4,1 : dw s_help3
-        db 5,1 : dw s_help4
-        db 6,1 : dw s_help5
-        db 7,1 : dw s_help6
-        db 8,1 : dw s_help9
-        db 9,2 : dw s_help8
-        db 10,1 : dw s_lang
-        db 12,3 : dw s_title_start
-        db 0xFF
 
 draw_title_overlay:
         cp 2
@@ -213,6 +168,8 @@ new_game:
         ld a,b
         or c
         jr nz,.c
+        call rt_init
+        call rn_set             ; random mission: from its code
         ld hl,wx_init           ; code3 stub -> brfc overlay
         call yc_hl
         call panel_init
@@ -428,67 +385,6 @@ game_loop:
         jp title_screen
 ts_ticks:   db 1,4,8,16,32
 
-game_over_screen:
-        ld a,FX_DCHG
-        ld b,PAN_C
-        call snd_play
-        xor a
-        ld (engine_vol),a
-        ld a,2
-        ld (title_mode),a
-        ; sinking view: hydrophone/underwater
-        ld a,1
-        ld (peri_up),a
-        ld a,200
-        ld (sub_depth+1),a
-        ld a,SEG_PN
-        call clear_seg
-        ld a,1
-        ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
-        ld b,3
-        ld c,4
-        call at_panel
-        ld de,s_dships           ; (same text as s_over2 was)
-        call pstr
-        ld a,3
-        ld (txt_fg),a
-        ld a,(score_n)
-        ld l,a
-        ld h,0
-        ld b,4
-        call pnum
-        ld a,1
-        ld (txt_fg),a
-        ld b,5
-        ld c,4
-        call at_panel
-        ld de,s_over3
-        call pstr
-        ld a,3
-        ld (txt_fg),a
-        ld hl,(score_t)
-        ld de,100
-        call mul_hl_de
-        ld b,5
-        call pnum
-        ld a,2
-        ld (txt_fg),a
-        ld b,9
-        ld c,12
-        call at_panel
-        ld de,s_over4
-        call pstr
-.w:     call wait_frame
-        call kbd_edges
-        call render_view
-        KEYHIT K_SPACE
-        jr z,.w
-        xor a
-        ld (title_mode),a
-        jp title_screen
-
 ; =====================================================================
 ;  EXOS interface (save / load) - the game runs with EXOS switched off,
 ;  for file access we give the machine back to EXOS for a moment.
@@ -610,16 +506,18 @@ load_game:
         inc hl
         inc de
         djnz .cmp
+        ld a,b
+        ld (rl_n),a
+        ld (rn_code),a
+        call rt_init
         ld a,CHAN
         ld de,save_magic+4
         ld bc,SAVE_END-save_magic-4
         EXOS 6
         or a
         jr z,.rd
-        cp 0xE4                 ; .EOF: a save from before the radio log
-        jr nz,.err
-        xor a
-        ld (rl_n),a
+        cp 0xE4                 ; .EOF: an older, shorter save (no radio log,
+        jr nz,.err              ; no route: emptied above)
 .rd:
         ld a,CHAN
         EXOS 3
@@ -740,28 +638,6 @@ exos_irq:   ds 3
 exos_st:    ds 8
 loop_cnt:   dw 0
 last_rend:  db 0
-prof_t:     db 0
-prof_r:     dw 0
-prof_p:     dw 0
-prof_s:     dw 0
-prof_r2:    dw 0
-prof_r3:    dw 0
-; add frames elapsed since prof_t to (HL), restart timer
-prof_acc:
-        ld a,(frame_cnt)
-        ld b,a
-        ld a,(prof_t)
-        ld c,a
-        ld a,b
-        ld (prof_t),a
-        sub c
-        add a,(hl)
-        ld (hl),a
-        ret nc
-        inc hl
-        inc (hl)
-        ret
-
 ; alarm bell and the flashing alarm lamp in the status line
 alarm_tick:
         ld a,(alarm_t)
@@ -921,6 +797,7 @@ xc_render_view: call map_x
                 jr map_y
 xc_new_game:    call map_x
                 call new_game
+                call rn_set             ; submarines, friends (am_entry)
                 jr map_y
 xc_load_game:   call map_x
                 call load_game
@@ -936,6 +813,10 @@ xj_title_screen: call map_x
 xc_rv_panel:    call map_x            ; mission_end: the panel's chart calls code2
                 call render_view
                 call panel_step
+                jp map_y
+; from an overlay in code3: HL = a routine of code2 (no registers in)
+xc_hl:          call map_x
+                call yc_hl.j
                 jp map_y
 xj_game_loop:   call map_x
                 jp game_loop

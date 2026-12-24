@@ -104,7 +104,7 @@ mm_run: call career_load        ; Z: there is one
         ld (game_mode),a        ; next mission wrote an empty log over it,
         jp mission_start        ; Balázs 2026-12-21)
 .pr:                            ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
-        ld hl,pr_def+5
+        ld hl,pr_def+7
         ld de,o_cin_hu
         call lsp
         ld hl,pr_def
@@ -112,6 +112,8 @@ mm_run: call career_load        ; Z: there is one
         xor a
         call menu_run
         cp 2
+        jr z,.pf
+        cp 3
         jr z,.pc
         jr nc,.pb               ; BACK / ESC: the main menu, on PROGRESS
         add a,2
@@ -120,9 +122,12 @@ mm_run: call career_load        ; Z: there is one
         push hl
         ld a,0xFE
         jp cine
+.pf:    ld hl,xj_title_screen   ; MY JOLLY ROGER
+        push hl
+        jp flag_view
 .pb:    ld a,MM_PROG
         ld (mm_l),a
-        jr mm_run
+        jp mm_run
 MM_PROG     equ 0xFD
 MM_CONT     equ 0xFE
 mm_mp:      dw 0
@@ -130,7 +135,7 @@ mm_d4:      db 4 : dw s_mnew, y_mgame, y_mset, s_mexit
 mm_m4:      db 0, 1, 4, 5
 mm_d6:      db 6 : dw s_mccont, s_mnew, y_mgame, y_mprog, y_mset, s_mexit
 mm_m6:      db MM_CONT, 0, 1, MM_PROG, 4, 5
-pr_def:     db 4 : dw s_mlog, y_muni, 0, s_mback
+pr_def:     db 5 : dw s_mlog, y_muni, y_flag, 0, s_mback
 cf_def:     db 2 : dw o_crepl_hu, s_mback
             db 2 : dw o_crepl_en, s_mback
 

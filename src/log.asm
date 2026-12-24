@@ -80,25 +80,36 @@ lo_mission:
         inc hl
         inc hl
         set 7,(hl)
-.nb:    call log_ent
-        ld de,(score_t)
-        ld (hl),e
+.nb:    ld a,(kills+T_DESTROYER) ; warships sunk: bits 13-15 of the tons (at
+        ld hl,kills+T_TORPBOAT  ; most 3100), for MY JOLLY ROGER (flag.asm)
+        add a,(hl)
+        ld hl,kills+T_ESUB
+        add a,(hl)
+        call .p7
+        ld hl,score_t+1
+        or (hl)
+        ld b,a
+        call log_ent
+        ld a,(score_t)
+        ld (hl),a
         inc hl
-        ld (hl),d
+        ld (hl),b
         inc hl
         ld a,(air_k)            ; planes shot down: bits 5-7 of the ships
-        cp 8                    ; byte (ships < 32 a patrol), 7 at most;
-        jr c,.a7                ; old logs read 0 planes
-        ld a,7
-.a7:    rrca
-        rrca
-        rrca
+        call .p7                ; byte (ships < 32 a patrol); old logs: 0
         ld b,a
         ld a,(score_n)
         and 31
         or b
         ld (hl),a
 .sv:    jp log_save
+.p7:    cp 8                    ; A, 7 at most, to bits 5-7
+        jr c,.a7
+        ld a,7
+.a7:    rrca
+        rrca
+        rrca
+        ret
 
 ; new career: ask the name, new id, empty log
 lo_new:
@@ -246,28 +257,20 @@ name_entry:
         call scr_ctext
         ld de,n_ask
         ld b,8
-        ld a,1
-        call scr_ctext
+        call lo_c1
         ld de,n_h1
         ld b,16
-        ld a,1
-        call scr_ctext
+        call lo_c1
         ld de,n_h2
         ld b,17
-        ld a,1
-        call scr_ctext
+        call lo_c1
         ld de,n_h3
         ld b,18
-        ld a,1
-        call scr_ctext
+        call lo_c1
         ld de,o_ndel_hu
-        ld a,(lang)
-        or a
-        jr z,.dh
-        ld de,o_ndel_en
-.dh:    ld b,19
-        ld a,1
-        call scr_ctext
+        call ov_lang
+    ld b,19
+        call lo_c1
         xor a
         ld (ne_pos),a
         ld (txt_bg),a
@@ -396,6 +399,14 @@ name_entry:
 .done:  call xc_beep
         ret
 
+lo_space:                       ; the footer
+        ld de,s_space
+        ld b,23
+        ld a,2
+        jp scr_ctext
+lo_c1:  ld a,1
+        jp scr_ctext
+
 ne_ptr: ld a,(ne_pos)
         ld e,a
         ld d,0
@@ -447,12 +458,8 @@ lo_view:
         call scr_ctext
         ld de,l_none
         ld b,10
-        ld a,1
-        call scr_ctext
-        ld de,s_space
-        ld b,23
-        ld a,2
-        call scr_ctext
+        call lo_c1
+        call lo_space
         call scr_wait
         ret nz
         jp lo_hofshow
@@ -552,15 +559,9 @@ lo_view:
         ld a,1
         ld (txt_fg),a
         ld de,o_lair_hu
-        ld a,(lang)
-        or a
-        jr z,.lh
-        ld de,o_lair_en
-.lh:    call pstr
-        ld de,s_space
-        ld b,23
-        ld a,2
-        call scr_ctext
+        call ov_lang
+        call pstr
+        call lo_space
         call scr_wait
         ret nz
         ; another page?
@@ -632,7 +633,9 @@ lg_row:
         call lg_entry
         ld e,(hl)
         inc hl
-        ld d,(hl)
+        ld a,(hl)
+        and 0x1F                ; (warships above)
+        ld d,a
         inc hl
         ld a,(hl)
         push af
@@ -820,10 +823,7 @@ lo_hofshow:
         ld a,c
         cp 6
         jp c,.e
-        ld de,s_space
-        ld b,23
-        ld a,2
-        call scr_ctext
+        call lo_space
         jp scr_wait
 
 ; one hall of fame entry (IX; the row and place are on the stack) - pnum uses IX

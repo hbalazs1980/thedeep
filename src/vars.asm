@@ -30,9 +30,6 @@ klatch_age: db 0
 
 hl_col:     db 0
 hl_y:       db 0
-hl_p0:      db 0
-hl_p1:      db 0
-hl_n:       db 0
 hl_ymin:    db 0
 hl_ymax:    db 0
 fb_col:     db 0
@@ -250,6 +247,22 @@ RL_TXT  equ 33                  ; "hh:mm " + 33 = 39 columns on the H page
 RL_SZ   equ 2+RL_TXT+1          ; minute, hour, text, 0
 rl_n:       db 0                ; entries
 rl_buf:     ds RL_MAX*RL_SZ
+; route and events of the patrol (trail.asm, replay.asm; BUILD 295) and the
+; code of a random mission; also missing from older saves
+RT_MAX  equ 112                 ; points (even)
+RT_EV   equ 24                  ; events
+rt_n:       db 0                ; points  (rt_n .. rt_b: zeroed by rt_init)
+rt_en:      db 0                ; events
+rt_f:       db 0                ; bit 0 main task noted, bit 1 the convoy left
+rt_b:       db 0                ; counters at the last look at the bonus task
+rt_iv:      db 1                ; minutes between points
+rt_c:       db 1                ; minutes to the next one
+rn_code:    ds 5                ; "XXXX",0; 0 = none
+            db 0xFF             ; MUST be at rt_ev-4 (rt_add: no event before)
+rn_seed:    dw 0
+            db 0
+rt_ev:      ds 4*RT_EV          ; point index, TE_*, x, y (256 m)
+rt_p:       ds 2*RT_MAX         ; x, y (256 m)
 SAVE_END:
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state
@@ -272,7 +285,9 @@ rs_dy:      db 0
 rs_spr:     dw 0
 rs_type:    db 0
             ds 2            ; an interrupt during the push loop writes here (view.asm)
-scl_tab:    ds 130
+lbl_sh:     ds 80,0xFF
+cld_bb:     ds 12,0xFF      ; bands 5..16: 0 = a white cloud body there (land.asm cld_mk, fire.asm fire_pal)
+scl_tab:    ds 130              ; must not cross a page boundary at +128 (fast.asm)
 scl_key:    dw 0xFFFF       ; what scl_tab holds: 2 * length, shift (view.asm)
 rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes
 rad_obj     equ scl_tab+RAD_NP
@@ -281,7 +296,7 @@ RAD_NP      equ 64
 RAD_STEP    equ 250
 
 ; hall of fame (not in the game save; file THEDEEP.HOF)
-hof:        ds 5*16
+hof         equ echo_buf        ; only outside a mission (echo_buf: during one)
 log_name:   db 11,"THEDEEP.LOG"
 hof_name:   db 11,"THEDEEP.HOF"
 ctrl_mode:  db 1
@@ -310,7 +325,6 @@ key_bind:   ds N_ACT
             ASSERT key_bind == key_def+KB_OFS
 key_fname:  db 11,"THEDEEP.KEY"
 kmap_on:    db 0
-cld_bb:     ds 12,0xFF      ; bands 5..16: 0 = a white cloud body there (land.asm cld_mk, fire.asm fire_pal)
 kphys:      ds 10
 kmap_n:     db 0
 kmap_list:  ds 2*N_ACT
@@ -321,7 +335,6 @@ rad_tx:     db 0            ; radar transmitting (SPACE in the radar view)
 lbl_tr:     db 0            ; 1 = label row cleared this frame (see-through labels)
 lbl_col:    db 0
 lbl_ptr:    dw lbl_sh
-lbl_sh:     ds 80,0xFF
 RAIN_N      equ 12
 RAIN_SZ     equ 1+3*RAIN_N
 rain_buf:   ds 2*RAIN_SZ    ; land.asm rain_erase/rain_draw, per view buffer

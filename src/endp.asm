@@ -47,11 +47,8 @@ debrief_stats:
         ld b,4
         call pnum
         ld de,o_dair_hu         ; planes shot down (Balazs 2026-12-17)
-        ld a,(lang)
-        or a
-        jr z,.ah
-        ld de,o_dair_en
-.ah:    ld b,12
+        call ov_lang
+    ld b,12
         ld c,4
         ld a,1
         call scr_text
@@ -82,7 +79,7 @@ debrief_page:
         ld b,23
         ld a,2
         call scr_ctext
-        jp scr_wait
+        jp cd_wait              ; + the mission code (trail.asm)
 
 fail_page:
         call music_sad
@@ -106,10 +103,7 @@ fail_page:
         or a
         jr z,.to
         ld de,o_rcnf_hu
-        ld a,(lang)
-        or a
-        jr z,.to
-        ld de,o_rcnf_en
+        call ov_lang
 .to:    ld b,4
         ld a,1
         call scr_ctext
@@ -161,6 +155,13 @@ lost_page:
         ld a,1
         call scr_ctext
 retry_ask:
+        ld a,(rt_n)             ; R: the replay (trail.asm me_fail)
+        cp 2
+        ld de,s_rrep_hu
+        call ov_lang
+        ld b,22
+        ld a,2
+        call nc,scr_ctext
         ld de,s_retry_hu
         call ov_lang
         ld b,23

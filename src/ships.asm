@@ -567,6 +567,7 @@ convoy_tick:
         ret
 .spawn: ld hl,900
         ld (conv_wait),hl
+        call rn_set             ; random mission: from its code
         call convoy_spawn
         jr msg_convoy
 .alive: call conv_rep
@@ -700,9 +701,7 @@ ship_tick:
         call ty_flag
         jp nz,destroyer_tick
         jp merchant_tick
-.gone:  ld (ix+SH_TYPE),0
-        ; last ship leaving?
-        ret
+.gone:  jp rt_gone              ; trail.asm: the last merchant leaving?
 .outchk: ; carry if HL outside 600..65400
         ld de,600
         or a
@@ -776,8 +775,9 @@ ship_sinking:
         ld hl,kills
         add hl,de
         inc (hl)
-        ld hl,score_n
-        inc (hl)
+        push ix
+        pop iy
+        call ev_sunk            ; score_n
 .cntd:  ld (ix+SH_TYPE),0
         ld de,m_sunk
         ld a,2
@@ -1383,8 +1383,7 @@ dc_one:
 add_damage:
         ld c,0xFF
 add_damage_z:
-        ld hl,alarm_t
-        ld (hl),ALARM_T
+        call ev_dmg             ; alarm; the route's event (trail.asm)
         ; difficulty: easy half damage, hard one and a half
         ld b,a
         ld a,(difficulty)

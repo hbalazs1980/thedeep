@@ -337,3 +337,87 @@ hp_phs: add a,a                 ; A = phase -> DE = its text (copy of ph_str)
         ld d,(hl)
         ret
 hp_ptab: dw p_srch, p_atk, p_shad, p_home, p_run, p_land, p_resc, p_patr
+
+; from rt_tick (trail.asm): the two radio messages (Balázs 2026-12-24): the
+; convoy has left the area; the announced bonus task is done (once: bn_st bit 5)
+rt_chk: ld hl,rt_f
+        bit 1,(hl)
+        jr z,.b
+        res 1,(hl)
+        ld de,x_cleft_hu
+        call .say
+.b:     ld a,(bn_st)
+        bit 5,a
+        ret nz
+        call bh.test
+        ret z
+        ld hl,bn_st
+        set 5,(hl)
+        ld a,TE_BON
+        call rt_own
+        ld de,x_bdone_hu
+.say:   call ov_lang
+        ld hl,tut_buf
+        call bh.cpy
+        ld de,tut_buf
+        ld a,3
+        jp post_msg
+
+; from rt_tick: the route is full: every second point goes, the interval doubles
+rt_half:
+        ld a,RT_MAX/2
+        ld (rt_n),a
+        ld b,a
+        ld hl,rt_p
+        ld d,h
+        ld e,l
+.l:     ld a,(hl)
+        ld (de),a
+        inc hl
+        inc de
+        ld a,(hl)
+        ld (de),a
+        inc de
+        inc hl
+        inc hl
+        inc hl
+        djnz .l
+        ld hl,rt_iv
+        sla (hl)
+        ld hl,rt_ev
+        ld de,4
+        ld b,RT_EV
+.e:     srl (hl)
+        add hl,de
+        djnz .e
+        ret
+
+; from cd_wait (trailm.asm): the mission code of a random mission with the
+; difficulty on row 20 of the orders and debriefing pages
+cd_line:
+        ld a,(rn_code)
+        or a
+        ret z
+        ld de,s_code
+        ld b,20
+        ld c,6
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld de,rn_code
+        call pstr
+        ld a,(difficulty)
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,diff_strs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld b,20
+        ld c,18
+        ld a,1
+        jp scr_text
+

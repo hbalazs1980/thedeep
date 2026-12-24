@@ -261,8 +261,7 @@ torp_hit:
         ld hl,kills
         add hl,de
         inc (hl)
-        ld hl,score_n
-        inc (hl)
+        call ev_sunk            ; score_n
         ld (iy+SH_TX+1),0xFF    ; counted (never a real target position)
         ret
 
@@ -430,8 +429,7 @@ fire_torpedo:
         ld hl,tp_flags          ; train.asm (code3): B, C -> C
         call yc_hl
         ld (ix+11),c
-        ld a,60
-        ld (fired_t),a
+        call ev_fire            ; escorts alerted; the route's event (trail.asm)
         ld de,m_fire
         ld a,1
         call game_msg
@@ -439,4 +437,20 @@ fire_torpedo:
         ld b,PAN_C
         jp snd_play
 
-
+; events for the replay (trail.asm).  Keep IX, IY.
+ev_fire:                        ; torp.asm: a torpedo left the tube
+        ld a,60
+        ld (fired_t),a
+        xor a
+        jp rt_own
+ev_sunk:                        ; IY = ship: counted as ours
+        ld hl,score_n
+        inc (hl)
+        ld d,(iy+4)
+        ld e,(iy+7)
+        ld a,(iy+SH_TYPE)
+        cp T_DESTROYER
+        ld a,TE_MER
+        jp c,rt_add
+        inc a
+        jp rt_add

@@ -100,11 +100,11 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>CONTINUE CAREER</td><td>Only there (at the top, selected) when a career is saved (THEDEEP.CAR): starts with the briefing of the career's next mission (Figure 1d).</td></tr>
 <tr><td>NEW GAME</td><td>Choose a game mode (chapter 4). CAREER (35 MISSIONS) here always starts a new career.</td></tr>
 <tr><td>SAVED GAMES</td><td>Submenu: LOAD SAVED GAME and SAVE GAME to one of the five save slots; a save made from the menu saves the career (see below).</td></tr>
-<tr><td>PROGRESS</td><td>Only there when a career is saved. Submenu: <b>LOG AND HALL OF FAME</b> (the patrol log of your career and the five best careers, chapter 4), <b>MY UNIFORM</b> (the service record of the career: your jacket with rank and medals, with festive music, see below), <b>HISTORY</b> (watch the history scenes you have already seen again, chapter 4) and BACK (Figure 1e).</td></tr>
+<tr><td>PROGRESS</td><td>Only there when a career is saved. Submenu: <b>LOG AND HALL OF FAME</b> (the patrol log of your career and the five best careers, chapter 4), <b>MY UNIFORM</b> (the service record of the career: your jacket with rank and medals, with festive music, see below), <b>MY JOLLY ROGER</b> (the results of the career on a Jolly Roger, see below), <b>HISTORY</b> (watch the history scenes you have already seen again, chapter 4) and BACK (Figure 1e).</td></tr>
 <tr><td>SETTINGS</td><td>Submenu on two pages: difficulty, language, controls, redefine keys, music, then aiming aid, chart contacts, sky graphics, sonar ping, game music and the history scenes (see below).</td></tr>
 <tr><td>EXIT GAME</td><td>Back to IS-BASIC.</td></tr>
 </table>
-<figure class="half"><img src="img/v68_en_prog.png"> <img src="img/v68_en_hist.png"><figcaption>Figure 1e – Left, the PROGRESS submenu: LOG AND HALL OF FAME, MY UNIFORM, HISTORY, BACK. Right, the HISTORY list at mission 16: four scenes can be watched again. ESC and BACK return to the main menu, on PROGRESS.</figcaption></figure>
+<figure class="half"><img src="img/v95_en_prog.png"> <img src="img/v68_en_hist.png"><figcaption>Figure 1e – Left, the PROGRESS submenu: LOG AND HALL OF FAME, MY UNIFORM, MY JOLLY ROGER, HISTORY, BACK. Right, the HISTORY list at mission 16: four scenes can be watched again. ESC and BACK return to the main menu, on PROGRESS.</figcaption></figure>
 <h3>Settings: two pages</h3>
 <p>The <b>SETTINGS</b> item of the main menu opens a submenu on two pages (the items no longer fitted on one). <kbd>↑</kbd> <kbd>↓</kbd> select, <kbd>SPACE</kbd>/<kbd>ENTER</kbd> changes the selected item (for example ON ↔ OFF, or EASY → NORMAL → HARD), <b>NEXT PAGE</b> turns to the second page and <b>PREVIOUS PAGE</b> back to the first, <b>BACK</b> or <kbd>ESC</kbd> returns to the main menu. A change takes effect at once, also in a mission already started. The first four items used to be in the main menu.</p>
 <table><tr><th style="width:32%%">Page 1</th><th>What it sets</th></tr>
@@ -127,6 +127,16 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <p>The <b>PROGRESS → MY UNIFORM</b> item of the main menu shows the service record of the saved career (THEDEEP.CAR) at any time: your jacket with the rank rings and the medal ribbons, below it the rank, the number of missions completed and the total GRT sunk. The festive finale tune plays meanwhile. <kbd>SPACE</kbd> returns to the main menu. With two captains you see the jacket of the one whose career you loaded or played last. Without a career the PROGRESS item is not shown in the main menu at all. Start a career with CAREER in the GAME MODE menu.</p>
 <figure><img src="img/v53_en_uniform.png" style="width:60%">
 <figcaption>Figure 1c – MY UNIFORM: a lieutenant's jacket with three medals (16 missions, 38,500 GRT).</figcaption></figure>
+<h3>My Jolly Roger</h3>
+<p><b>PROGRESS → MY JOLLY ROGER</b> shows the Jolly Roger of the saved career. British submarines really did come home from a successful patrol flying such a flag, sewn by the crew, and every ship sunk added a new mark. Your flag shows the results of your <b>successful missions</b>:</p>
+<table><tr><th style="width:30%%">Mark</th><th>Meaning</th></tr>
+<tr><td>White bar (MERCHANTS)</td><td>One freighter or tanker sunk.</td></tr>
+<tr><td>Red bar (WARSHIPS)</td><td>One destroyer, torpedo boat or submarine sunk.</td></tr>
+<tr><td>Aircraft</td><td>One aircraft shot down.</td></tr>
+<tr><td>Dagger (ACTIONS)</td><td>The two special missions: Man in the Water and Husky.</td></tr>
+<tr><td>Star (BONUS TASKS)</td><td>One bonus task done.</td></tr></table>
+<figure><img src="img/v95_en_flag.png" style="width:60%"><figcaption>Figure 1f – MY JOLLY ROGER after 18 missions. The exact number of each mark is given below the flag.</figcaption></figure>
+<p>If there are more marks than the flag can hold, the numbers below are still exact. Missions completed before BUILD 295 did not log warships separately, so all their ships get white bars. At the start of a new career the flag is empty.</p>
 <h3>Redefining the keys</h3>
 <p>The <b>REDEFINE KEYS</b> item of the SETTINGS menu lists the 34 game functions in two columns with their keys. <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> select,
 and after <kbd>ENTER</kbd> (or <kbd>SPACE</kbd>) the game asks: <b>“PRESS THE NEW KEY!”</b>. The key you press now belongs to the selected function.
@@ -166,7 +176,7 @@ The saves go to the files <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b>, where you
 The career progress (THEDEEP.CAR) is also saved on its own: when a new career starts, after every successful mission, and at every <kbd>F1</kbd> save during a career (then the patrol log, THEDEEP.LOG, too).
 <b>Career saves: captain, career and patrol log together.</b> A save made during a career also holds the whole career: the captain's name, the career progress (mission, rank, decorations, total GRT and ships) and the patrol log. When you load such a save, the game makes that career the current one: it writes it over THEDEEP.CAR and THEDEEP.LOG, so CONTINUE CAREER and the LOG in the main menu show this captain too. So you can <b>switch between the careers of two (or five) captains</b>: give each one its own save slot and load the one you want to play. The hall of fame (THEDEEP.HOF) is shared; loading does not change it.
 While saving, the game briefly hands the machine back to EXOS, so the picture may stop for a moment.
-Saves of earlier versions cannot be loaded by this version (a save now also holds the captain, the patrol log and the radio line of the H page).
+A save also holds your route so far (chapter 4, <b>Replay of your route</b>). Saves of BUILD 294 can be loaded; the route then starts at the moment of loading.
 There are now 35 missions in a new order, so a career begun with an older version is best restarted (a new career also restarts the patrol log).</p>
 <figure><img src="img/v51_en_slots.png" style="width:60%"><figcaption>Figure 3 – The save slots when loading: the careers of two captains, BALAZS in slot 1 and SXA in slot 2; the other slots are empty.</figcaption></figure>
 <h3>Saved games / career menu: saving from the main menu</h3>
@@ -179,9 +189,13 @@ There are now 35 missions in a new order, so a career begun with an older versio
 <table><tr><th style="width:32%%">Game mode</th><th>What it is</th></tr>
 <tr><td>TRAINING</td><td>Ten short lessons on handling the boat, chosen in their own menu. For every step the message line says <b>which key</b> does what, and the game waits until you do it (see below).</td></tr>
 <tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another. Before you sail, you set up the patrol in a menu (see below).</td></tr>
-<tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit).</td></tr>
+<tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit). It has a four-character <b>mission code</b>, which gives anyone the same mission (see below).</td></tr>
 <tr><td>CAREER (35 MISSIONS)</td><td>The story: 35 linked missions of rising difficulty, from November 1940 to 1944. Early missions take about 1–3 hours of real time (less with time acceleration); the big fleet missions at the end of the campaign can take 3–6 hours (the 64 km area means more sailing). Game time is much longer (time acceleration).</td></tr>
 </table>
+<h3>Random mission: the mission code</h3>
+<p><b>RANDOM MISSION</b> first shows the code of the mission in four large letters or digits. <kbd>SPACE</kbd> starts this mission, <kbd>ESC</kbd> returns to the main menu. If somebody gave you a code, simply <b>type it in</b>: the red character is the next one, <kbd>←</kbd> <kbd>→</kbd> move to another. If you mistype the code, the game says "NO SUCH CODE!".</p>
+<p>The same code gives everybody <b>the same objective, time limit, starting weather and convoy</b>, so you can compare who does better. What follows depends on your decisions and on luck. The code is also on the briefing and the debriefing, next to the <b>difficulty</b>. The difficulty is not part of the code, so agree on it for a contest. Codes never contain I, O, 0 or 1, which are easily confused. A code only works between Enterprise versions: the PC and Amiga versions make a different mission from the same code.</p>
+<figure class="half"><img src="img/v95_en_code.png"> <img src="img/v95_en_ordc.png"><figcaption>Figure 4k – Left, the mission code page. Right, the orders of mission CETW, with the code and the difficulty at the bottom.</figcaption></figure>
 <h3>Setting up the free patrol</h3>
 <p>In the game mode menu, <b>FREE PATROL</b> first opens a setup menu. <kbd>↑</kbd> <kbd>↓</kbd> select a line, <kbd>SPACE</kbd> (or <kbd>ENTER</kbd>, fire) steps the value of the selected line round. <b>START</b> begins the patrol (after the briefing), <b>BACK</b> or <kbd>ESC</kbd> returns to the game mode menu. The settings are kept until you exit the game; the defaults give the free patrol as it was before.</p>
 <table><tr><th style="width:26%%">Line</th><th>Values and their effect</th></tr>
@@ -365,6 +379,8 @@ These pictures show the jacket at every point of the campaign where something ch
 </table>
 <figure class="half"><img src="img/v62_en_uni35.png"> <img src="img/uni/bmedals.png">
 <figcaption>Figure 34e – At the end of the campaign with all 10 bonus tasks: under the regular ribbons and medals, the row of bonus ribbons and the row of bonus medals (from the left: OBE, Greek War Cross, Polish Cross of Valour, Croix de Guerre, Legion of Merit) and two emblems on the DSO ribbon. Right: enlarged.</figcaption></figure>
+<p>As soon as the bonus task is done the radio tells you: <b>"RADIO: BONUS TASK DONE!"</b>, and the message also goes into the radio log of the <kbd>H</kbd> page. With the time bonus this is known when you dock.</p>
+<figure class="half"><img src="img/v95_en_bdone.png"> <img src="img/v95_en_hlog.png"><figcaption>Figure 34h – Left, the bonus task done on the message line. Right, on the <kbd>H</kbd> page: BONUS TASK: DONE, with the radio log below.</figcaption></figure>
 <p>In the <b>patrol log</b> a yellow <b>B</b> after the TRIES column marks a bonus task done (Figure 34f). Bonus tasks are kept in THEDEEP.LOG; old careers and saved games still load (without bonus tasks).</p>
 <figure><img src="img/v62_en_log.png" style="width:60%"><figcaption>Figure 34f – The patrol log: the bonus tasks of missions 5, 7 and 12 were done (B).</figcaption></figure>
 
@@ -387,6 +403,19 @@ These pictures show the jacket at every point of the campaign where something ch
 <tr><td>after 35</td><td>Malta, 1944</td><td>An invented scene: HMS UNDERTOW comes home. The 10th Flotilla really did sink more than 400,000 tons of shipping in 1941–42.</td></tr>
 </table>
 <figure><img src="img/v68_en_cine.png" style="width:100%"><figcaption>Figure 12b – A moment from each of the eight scenes: Taranto, Kerkennah, Force K, the siege of Malta, the June convoys, El Alamein, Tunis, homecoming.</figcaption></figure>
+
+<h3>Replay of your route</h3>
+<p>After the debriefing of a successful mission the chart <b>replays your patrol</b>: it draws the way you went from the harbour to the end, and the events appear on it one by one. The legend at the right counts them, and the elapsed time runs at the top. The chart chooses its scale so that the whole route fits; the scale bar is at the bottom of the legend.</p>
+<table><tr><th style="width:26%%">Mark</th><th>Event</th></tr>
+<tr><td>TORPEDO</td><td>You fired a torpedo here (shots in quick succession share one mark).</td></tr>
+<tr><td>MERCHANT, WARSHIP</td><td>The ship you hit went down here.</td></tr>
+<tr><td>AIRCRAFT</td><td>You shot down an aircraft here.</td></tr>
+<tr><td>DAMAGE</td><td>Your boat was damaged here.</td></tr>
+<tr><td>OBJECTIVE, BONUS</td><td>The objective or the bonus task was completed here.</td></tr></table>
+<p><kbd>SPACE</kbd> jumps to the end, and pressed again goes on, <kbd>R</kbd> starts again, <kbd>ESC</kbd> leaves. If the mission <b>failed</b>, the line <b>R: REPLAY OF YOUR ROUTE</b> under the picture of the boat brings up the same page, so you can see where things went wrong. It works in the career, in random missions and on free patrol, but not in training.</p>
+<figure class="half"><img src="img/v95_en_rep1.png"> <img src="img/v95_en_rep2.png"><figcaption>Figure 12c – The replay after mission 5: left, halfway; right, at the end.</figcaption></figure>
+<figure><img src="img/v95_en_fail.png" style="width:48%"><figcaption>Figure 12d – When the boat is lost, R shows the route.</figcaption></figure>
+<p>At first the game notes your position every minute. On long missions it does so less often (every 2, 4 or 8 minutes), so small turns are smoothed out there. It keeps at most 24 events. The route is saved with the game.</p>
 
 <h3>The end of the campaign</h3>
 <p>After mission 35 and the final promotion the closing scene is played first (see above), then a march of its own plays and the finale appears: HMS UNDERTOW comes home to Malta's Grand Harbour in the evening.
@@ -706,9 +735,10 @@ and finally <b>“RETURN TO THE HARBOUR!”</b> when the objective is done. In a
 The hint follows the situation, the most urgent problem first: heavy damage, too deep, escorts hunting you, a low battery, low compressed air, no torpedoes left. If you have just run aground, that comes first: “AGROUND: GO ASTERN (A) AND STEER OFF THE SHOAL!”.
 In <b>training</b> the page shows the current step: <b>TASK</b> (the same as on the message line, with your keys) and <b>HINT</b> (what it means), so if you forget what to do, you always find it here.
 If all is well it advises on the next step of the task. <kbd>K</kbd> shows the key layout; its last line is the <kbd>4</kbd>/<kbd>5</kbd>/<kbd>6</kbd>/<kbd>7</kbd> keys (salvo, decoy, repair, radio answer).</p>
-<p><b>Repeated convoy reports.</b> After the first report the radio gives <b>a new report on the convoy every 30 game minutes</b> ("CONVOY IN THE AREA, BEARING …", with its fresh bearing) until you have found it: until one of its ships is within 9 km (there the chart and the hydrophone show it too). So if you have sailed past it, the next report tells you where to turn. This is how it was: reconnaissance aircraft from Malta (Marylands, later Baltimores and Wellingtons) shadowed the convoys and reported by radio. Every report switches off the time warp. There are no repeated reports in training.
+<p><b>Repeated convoy reports.</b> After the first report the radio gives <b>a new report on the convoy every 30 game minutes</b> ("CONVOY IN THE AREA, BEARING …", with its fresh bearing) until you have found it: until one of its ships is within 9 km (there the chart and the hydrophone show it too). So if you have sailed past it, the next report tells you where to turn. This is how it was: reconnaissance aircraft from Malta (Marylands, later Baltimores and Wellingtons) shadowed the convoys and reported by radio. Every report switches off the time warp. There are no repeated reports in training. When the last merchant of a reported convoy has left the area, the radio tells you that too: <b>"RADIO: THE CONVOY HAS LEFT THE AREA"</b>. Then stop searching and wait for the next report (Figure 28b).
 <b>Hint:</b> do not chase a convoy, get ahead of it. The reported bearing holds at the moment of the report and the convoy has moved on since. Steer towards the bearing, but a little ahead of its course. Once it is within 9 km, dive below 15 m and find it on the hydrophone.</p>
 <p><b>Radio log.</b> Radio messages are shown only briefly on the message line. So that you can read them again later, the bottom of the <kbd>H</kbd> page, under the <b>RADIO:</b> heading, keeps <b>all radio messages</b> with their times, <b>newest at the top</b>: "10:34 CONVOY IN THE AREA, BEARING 042°" (without the "RADIO: " prefix). Every message that starts with "RADIO:" or "MALTA:" goes in: convoy reports, messages from friendly boats and Force K, status reports, your own contact report and attack signal, your answers and Malta's acknowledgements. <b>Aircraft alarms</b> go in too ("SM.79 BOMBER! CRASH DIVE?"), with the other air-raid messages (bombs on the harbour or on a friendly ship, the floatplane turning back, a plane shot down). The log is shown on the H page of the lessons too. The local "RADIO: NOTHING TO ANSWER" does not. One page holds 4 messages (2 in missions with a bonus task, whose lines take rows 17–18). With more messages the page number shows at the right of the heading ("1/2 ▲▼"), and <kbd>▲</kbd> <kbd>▼</kbd> turn the pages. The log keeps at most <b>16 messages</b> (older ones drop out); it is emptied by a new mission. <b>Saving the game</b> (<kbd>F1</kbd>) saves the log too, and loading (<kbd>F2</kbd>) brings it back; a save from before BUILD 274 loads with an empty log. The bearings were taken from your boat at the time of each report, and the convoy has moved on since; if you have gone far, allow for it.</p>
+<figure><img src="img/v95_en_cleft.png" style="width:60%"><figcaption>Figure 28b – The convoy has left the area.</figcaption></figure>
 <figure><img src="img/v46_en_keys.png" style="width:60%"><figcaption>Figure 28/a – The last line of the <kbd>K</kbd> page, the fixed keys: “4/5/6/7 SALVO,DECOY,REPAIR,ROGER”.</figcaption></figure>
 <figure><img src="img/v11_en_task.png" style="width:72%"><figcaption>Figure 26 – The message line with the next task.</figcaption></figure>
 <figure class="half"><img src="img/v67_en_rl1.png"> <img src="img/v67_en_rl2.png"><figcaption>Figure 27 – The <kbd>H</kbd> page in mission 3: objective, progress, time left, the next step, the hint, the weather, and at the bottom the radio log, newest message at the top. Left: page 1 ("1/2 ▲▼"); right: after <kbd>▼</kbd>, page 2 with the two oldest reports.</figcaption></figure>

@@ -161,19 +161,8 @@ def enc(s):
 STRINGS = [
  ('s_title_sub', 'TENGERALATTJÁRÓ-SZIMULÁTOR', 'SUBMARINE SIMULATOR'),
  ('s_title_ent', 'ENTERPRISE 128', 'ENTERPRISE 128'),
- ('s_title_start', 'SPACE: INDULÁS', 'SPACE: START'),
- ('s_help1', 'BAL/JOBB  KORMÁNY      W/S  BALLASZT', 'LEFT/RIGHT RUDDER      W/S  BALLAST'),
- ('s_help2', 'FEL/LE    MÉLYSÉGI K.  Q/A  GÉPTELEGRÁF', 'UP/DOWN   DIVE PLANES  Q/A  TELEGRAPH'),
- ('s_help3', 'E  DÍZEL/VILLANY       C  KOMPRESSZOR', 'E  DIESEL/ELECTRIC     C  COMPRESSOR'),
- ('s_help4', 'P PERISZKÓP Z/X FORGAT R ELŐRE N NAGYÍT', 'P PERISCOPE Z/X TURN R AHEAD N ZOOM'),
  # Balázs 2026-12-21 (card): shorter Hungarian texts make room for the Grand Harbour skyline
 # Balázs 2026-12-21 (card "Rövidebb magyar üzenetek"): more shortenings for the ship in the outside view + O key
- ('s_help5', 'SPACE TORPEDÓ  M TÉRKÉP  T GYORSÍT', 'SPACE TORPEDO  M MAP  T TIME WARP'),
- ('s_help6', 'STOP/ESC SZÜNET', 'STOP/ESC PAUSE'),
- ('s_help7', 'SÜLLYESZD EL A KONVOJOK HAJÓIT!', 'SINK THE SHIPS OF THE CONVOYS!'),
- ('s_help8', 'UTÁNPÓTLÁS: KIKÖTŐ A DNY-I SAROKBAN', 'SUPPLIES: HARBOUR IN THE SW CORNER'),
- ('s_help9', 'F1 MENT  F2 BETÖLT', 'F1 SAVE   F2 LOAD'),
- ('s_lang', 'L: NYELV - MAGYAR', 'L: LANGUAGE - ENGLISH'),
  ('s_depth', 'MÉLYS:', 'DEPTH:'),
  ('s_m', 'M', 'M'),
  ('s_tel0', 'HÁTRA ', 'ASTERN'),
@@ -247,8 +236,6 @@ STRINGS = [
  ('m_keel', 'VÍZ A GERINC ALATT: ', 'UNDER THE KEEL: '),
  ('s_spm', ' M', ' M'),
  ('s_over1', 'A HAJÓ ELVESZETT', 'THE SUBMARINE IS LOST'),
- ('s_over3', 'ÖSSZES BRT:', 'TONNAGE SUNK:'),
- ('s_over4', 'SPACE: ÚJ ŐRJÁRAT', 'SPACE: NEW PATROL'),
  ('m_saved', 'JÁTÉKÁLLÁS ELMENTVE.', 'GAME SAVED.'),
  ('m_saveerr', 'HIBA A MENTÉSNÉL!', 'SAVE FAILED!'),
  ('m_loaded', 'JÁTÉKÁLLÁS BETÖLTVE.', 'GAME LOADED.'),
@@ -310,7 +297,7 @@ STRINGS = [
  ('m_aground', 'ZÁTONY! HÁTRA, AZTÁN FORDULJ!', 'AGROUND! GO ASTERN, THEN TURN!'),
  ('m_tshore', 'A TORPEDÓ PARTNAK FUTOTT', 'THE TORPEDO RAN ASHORE'),
  ('m_flare', 'VILÁGÍTÓLÖVEDÉK FELETTÜNK!', 'STAR SHELL OVERHEAD!'),
- ('s_radio', 'RÁDIÓ: ', 'RADIO: '),
+ ('s_radio', 'RÁDIÓ: ', 'RADIO: '), ('s_code', 'KÓD: ', 'CODE: '),
  ('o_fk', 'FORCE K', 'FORCE K'),
  ('o_brt', ' BRT-T', ' GRT'),
  ('r_cont', ': KONVOJ', ': CONVOY'),
@@ -586,7 +573,7 @@ STRINGS = [
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
- ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'),
+ ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'), ('y_flag', 'KALÓZLOBOGÓM', 'MY JOLLY ROGER'),
  ('y_mprog', 'ELŐREHALADÁS', 'PROGRESS'),     # main menu: log + uniform, only with a career (Balázs 2026-12-21)
  ('y_mgame', 'JÁTÉKÁLLÁS', 'SAVED GAMES'),   # main menu + its submenu title (Balázs 2026-12-19)          # main menu: the service record page (Balázs 2026-12-19)
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
@@ -756,6 +743,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('s_dtons', 'ÖSSZES BRT:', 'TONNAGE (GRT):'),
                ('s_dtime', 'IDŐ A TENGEREN (ÓRA):', 'TIME AT SEA (HOURS):'),
                ('s_retry', 'SPACE: ÚJRA   ESC: MENÜ', 'SPACE: RETRY   ESC: MENU'),
+               ('s_rrep', 'R: AZ ÚTVONAL VISSZAJÁTSZÁSA', 'R: REPLAY OF YOUR ROUTE'),
                ('s_hosp1', 'HADBÍRÓSÁG', 'COURT MARTIAL'),
                ('s_hosp2', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL EL.', 'YOU SANK A HOSPITAL SHIP.'),
                ('s_hosp3', 'AZ ŐRJÁRAT NEM SZÁMÍT: ÚJRA!', 'THE PATROL DOES NOT COUNT: AGAIN!'),
@@ -811,6 +799,9 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('h_o7', 'MENTSD KI A GUMICSÓNAK PILÓTÁIT!', 'RESCUE THE AIRMEN IN THEIR DINGHY!'),
                ('h_o8', 'SÜLLYESSZ EL OLASZ TENGERALATTJÁRÓT:', 'SINK ITALIAN SUBMARINES:'),
                ('h_ofree', 'SZABAD ŐRJÁRAT: SÜLLYESSZ EL MINDENT!', 'FREE PATROL: SINK WHAT YOU CAN!'),
+               # rt_chk, max. 33 characters after "RÁDIÓ: "
+               ('x_bdone', 'RÁDIÓ: BÓNUSZFELADAT TELJESÍTVE!', 'RADIO: BONUS TASK DONE!'),
+               ('x_cleft', 'RÁDIÓ: A KONVOJ ELHAGYTA A KÖRZETET', 'RADIO: THE CONVOY HAS LEFT THE AREA'),
                ('o_rcnno', 'A JELENTÉS ELŐTT TILOS TÁMADNI!', 'NO ATTACK BEFORE THE REPORT IS SENT!'),
                ('o_rcnok', 'JELENTÉS ELMENT: SZABAD TÁMADNI!', 'REPORT SENT: YOU MAY ATTACK NOW!')],
        'car': [
@@ -840,6 +831,21 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
                ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER'),
                ('o_cin', 'TÖRTÉNELEM', 'HISTORY')],
+       'rep': [('rp_t1', 'AZ ÚTVONALAD', 'YOUR ROUTE'), ('rp_t2', 'ELTELT:', 'ELAPSED:'),
+               ('rp_e0', 'TORPEDÓ', 'TORPEDO'), ('rp_e1', 'TEHERHAJÓ', 'MERCHANT'), ('rp_e2', 'HADIHAJÓ', 'WARSHIP'),
+               ('rp_e3', 'REPÜLŐGÉP', 'AIRCRAFT'), ('rp_e4', 'SÉRÜLÉS', 'DAMAGE'), ('rp_e5', 'FELADAT', 'OBJECTIVE'),
+               ('rp_e6', 'BÓNUSZ', 'BONUS'), ('rp_hb', 'KIKÖTŐ', 'HARBOUR'),
+               ('rp_k', 'SPACE: TOVÁBB   R: ÚJRA', 'SPACE: CONTINUE   R: AGAIN')],
+       'rnd': [('rn_t', 'KÜLDETÉSKÓD', 'MISSION CODE'),
+               ('rn_1', 'EZZEL A KÓDDAL MINDENKI UGYANAZT', 'WITH THIS CODE EVERYBODY GETS'),
+               ('rn_2', 'A KÜLDETÉST KAPJA.', 'THE SAME MISSION.'),
+               ('rn_3', 'KAPTÁL EGY KÓDOT? ÍRD BE!', 'GOT A CODE? TYPE IT IN!'),
+               ('rn_4', 'SPACE: INDULÁS   ESC: VISSZA', 'SPACE: START   ESC: BACK'),
+               ('rn_bad', 'NINCS ILYEN KÓD!', 'NO SUCH CODE!')],
+       'flg': [('fg_e0', 'TEHERHAJÓ', 'MERCHANTS'), ('fg_e1', 'HADIHAJÓ', 'WARSHIPS'),
+               ('fg_e2', 'REPÜLŐGÉP', 'AIRCRAFT'), ('fg_e3', 'KÜLÖN AKCIÓ', 'ACTIONS'),
+               ('fg_e4', 'BÓNUSZFELADAT', 'BONUS TASKS'),
+               ('fg_no', 'A SIKERES KÜLDETÉSEK TÖLTIK MEG.', 'YOUR SUCCESSFUL MISSIONS FILL IT.')],
        'fin': [
                ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
                ('s_fin2', 'A HMS UNDERTOW HAZATÉRT MÁLTÁRA', 'HMS UNDERTOW IS HOME IN MALTA'),
@@ -1319,7 +1325,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'RAD_C0 equ 0x%02X' % nick(0,1,0), 'RAD_C1 equ 0x%02X' % nick(0,3,0), 'RAD_C2 equ 0x%02X' % nick(1,5,1), 'RAD_C3 equ 0x%02X' % nick(5,7,2), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'FL_BLUE equ 0x%02X' % nick(1,2,2), 'FL_RED equ 0x%02X' % nick(7,1,0), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'RAD_C0 equ 0x%02X' % nick(0,1,0), 'RAD_C1 equ 0x%02X' % nick(0,3,0), 'RAD_C2 equ 0x%02X' % nick(1,5,1), 'RAD_C3 equ 0x%02X' % nick(5,7,2), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*%d' % LPT_NPANEL, 'LPT_NREST equ %d' % (LPT_NPANEL + 1), 'NICK_PROW equ 0x%04X' % NICK_PROW, 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

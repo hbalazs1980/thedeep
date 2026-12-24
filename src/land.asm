@@ -641,7 +641,7 @@ night_lights:
         ld hl,clk_min
         add a,(hl)
         ld l,a
-        ld h,0x41               ; bytes of the tables at 0x4100 as fixed random numbers
+        ld h,high tbl_sin       ; bytes of the tables (whole pages) as fixed random numbers
         ld c,(hl)
         inc h
         ld b,(hl)

@@ -9,7 +9,7 @@ import math as _m, random as _r
 
 CI_TPS = 25                             # steps a second (ci_loop)
 CI_SPA, CI_SPB = 0x4000 - 12160, 0x3A00 - 12160 - 152   # sprite room in SEG_VB / SEG_VA
-CI_BASE, CI_TMAX = 0x938A, 2083         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
+CI_BASE, CI_TMAX = 0x938E, 2083         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
 KEY = (255, 0, 254)                     # transparent in sprites
 GA, GB = (1, 255, 2), (2, 255, 1)       # glints on the water: slots 3 / 4 of the band, exchanged by swap()
 
