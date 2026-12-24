@@ -734,3 +734,6 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   (main.asm asserts it).  Tests in tesztrobot: wfail.py (FILE:, THEDEEP.CAR/.LOG replaced by a directory), xd.py ro|rw|full (the game from
   a 720K image under real EXDOS 1.3; mkimg.py makes the image, ephd.cpp = headless emulator with floppy, build line: g++ -O2 -w
   -DENABLE_SDEXT -DENABLE_RESID -DHAVE_STDINT_H -DZ80_ENABLE_CMOS + the ep128emu libs), h18.py (H page of a mission).
+- BUILD 293 (his picture, "Ebben a fekete sávban éjjel esőben megjelennek aranyszinű esőcseppek"): the streaks flipped colour 1 to 3 on the
+  bridge rail (last 8 rows), the gun and hulls: golden at night.  rain_streak now leaves colours 1 and 3 alone (tests the low colour bit,
+  which it never changes, so the erase is exact).  Tests: tesztrobot rnc.py tag hour, rnb.py.
