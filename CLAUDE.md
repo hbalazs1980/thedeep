@@ -720,3 +720,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - torp_one: `cp T_DESTROYER` was missing, destroyers had the torpedo boat's 35 m hit distance instead of 45.
   - rad_prof and ext_palette moved from code2 to extp (~1.1 KB free there).
   - Test: tesztrobot tpe.py new|dir (end-on, crossing, boat moved aside, shells), tph.py (pictures), evc.py (outside view + radar).
+- BUILD 291 (his "csinálj egy mélységi tesztet az összes funkcióval"): lessons 4 and 10 wait for a sinking and could not be finished once
+  all 8 torpedoes were gone, lesson 6 the same with the 120 shells: in GM_TUT the reserve does not go down (torp.asm) and the last shell
+  stays (weapons.asm).  Nothing else found.  Test robot (tesztrobot/): fn.py sail|views|weap|world|sky|radio (every key and function by its
+  effect), mn.py ram (settings, keys, restart), les2.py n hu|en (lessons played), rlog.py mn (radio log text), ovcheck.py (calls between
+  overlays), chg.py (bytes changed in code2/code3 during mis.py runs), sub2.py (submarine duel), joy.py, amm.py.
+  Test pitfalls: SH_FLASH is set before the rest of torp_hit (peek a few frames later); poked allies need SH_TONS 0..4 (name index);
+  emu.boot pokes dc_seg = 0 (disk mode: keys are lost while the chart closes, ~2 s, as on 128 KB).

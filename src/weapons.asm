@@ -14,7 +14,13 @@ fire_gun:
         or a
         jp z,.noammo
         dec a
-        ld (gun_ammo),a
+        jr nz,.st
+        ld a,(game_mode)        ; lesson 6 waits for a sinking by gun: a lesson
+        sub GM_TUT              ; keeps its last shell (deep test 2026-12-24)
+        jr z,.kp
+        xor a
+.st:    ld (gun_ammo),a
+.kp:
         ld a,FX_GUN
         ld b,PAN_C
         call snd_play
