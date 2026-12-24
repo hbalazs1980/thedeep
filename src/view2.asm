@@ -212,7 +212,15 @@ draw_hydro:
         call pr_dep
         ld de,s_m
         jp pstr
-.gfx:   ; baseline + ticks
+.gfx:   ; baseline + ticks: when the picture was cleared, else every 8th
+        ; loop (a bubble may have left a hole)
+        ld a,(WIN+105*ROWB)
+        or a
+        jr z,.btk
+        ld a,(loop_cnt)
+        and 6
+        jr nz,.nbt
+.btk:
         ld b,104
         ld de,0
         ld hl,320
@@ -233,7 +241,7 @@ draw_hydro:
         or a
         sbc hl,de
         jr nz,.tk
-        ld b,96
+.nbt:   ld b,96
         ld c,16
         ld de,159
         ld l,2
@@ -407,9 +415,7 @@ draw_hydro:
 
 ; hydrophone clear: the bars' band and the bubbles drawn last time into this
 ; buffer (the scale, baseline and centre mark are redrawn every frame)
-hy_clear:
-        ld a,12
-        call vclear
+hy_clear:                       ; (nothing is drawn above the labels here)
         call hy_slot
         ld a,(hl)               ; top bar row last time
         push hl

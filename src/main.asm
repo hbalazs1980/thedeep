@@ -220,15 +220,26 @@ isr_palette:
 ; =====================================================================
 kbd_scan:
         ld hl,kbd
-        ld b,10
-        ld c,0
+        ld bc,0x0A00
+        ld d,0xFF
 .lp:    ld a,c
         out (0xB5),a
         in a,(0xB5)
         ld (hl),a
+        and d
+        ld d,a
         inc hl
         inc c
         djnz .lp
+        ld hl,kbd_busy          ; bit 1: a key is down or an external joystick
+        ld a,(ctrl_mode)        ; is on, bit 0: work left from before
+        and 2
+        inc d
+        jr z,.nk
+        ld a,2
+.nk:    or (hl)
+        ld (hl),a
+        ret z                   ; nothing: kbd_latch has nothing to do either
         ld a,(kmap_on)
         or a
         call nz,kbd_remap
@@ -501,6 +512,9 @@ kbd_edges:
 
 ; interrupt: latch new presses (1 = up before AND down now); old ones expire
 kbd_latch:
+        ld a,(kbd_busy)
+        or a
+        ret z
         ld hl,kbd
         ld de,kbd_prev
         ld ix,klatch
@@ -520,9 +534,12 @@ kbd_latch:
         inc de
         inc ix
         djnz .lp
+        ld hl,kbd_busy          ; keys were down now: one more round for
+        srl (hl)                ; kbd_prev; latched: until it is taken
         ld a,c
         or a
         ret z
+        ld (hl),1
         ld hl,klatch_age
         inc (hl)
         ld a,(hl)
@@ -535,6 +552,8 @@ kbd_latch:
         inc hl
         djnz .cl
         ret
+
+kbd_busy:   db 1
 
         MACRO KEYHIT code       ; NZ if newly pressed this frame
             ld a,(kpress+(code>>3))
@@ -568,28 +587,6 @@ rnd_seed:
         ld a,r
         ld (rnd_state),a
         ret
-; A = random byte (16-bit xorshift)
-rnd:
-        push hl
-        ld hl,(rnd_state)
-        ld a,h
-        rra
-        ld a,l
-        rra
-        xor h
-        ld h,a
-        ld a,l
-        rra
-        ld a,h
-        rra
-        xor l
-        ld l,a
-        xor h
-        ld h,a
-        ld (rnd_state),hl
-        pop hl
-        ret
-
         INCLUDE "video.asm"
         INCLUDE "text.asm"
         INCLUDE "math.asm"

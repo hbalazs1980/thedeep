@@ -737,3 +737,18 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 - BUILD 293 (his picture, "Ebben a fekete sávban éjjel esőben megjelennek aranyszinű esőcseppek"): the streaks flipped colour 1 to 3 on the
   bridge rail (last 8 rows), the gun and hulls: golden at night.  rain_streak now leaves colours 1 and 3 alone (tests the low colour bit,
   which it never changes, so the erase is exact).  Tests: tesztrobot rnc.py tag hour, rnb.py.
+- BUILD 294 (Balázs 2026-12-24 "A tenger ne legyen inkább fekete éjszaka? Próbáljuk ki!" + "próbálj még gyorsítani a játékon, ahol csak
+  lehet. Minden % számíthat."): night palettes (steps 43..47, 0..8 in gen.py) = black sea under a dark blue sky.
+  Speed, loops per 500 frames 293 -> 294: open sea 429 -> 549, convoy 136 -> 197, periscope X4 97 -> 116, periscope 149 -> 196, hydrophone
+  247 -> 331, dock 280 -> 341, Malta coast 229 -> 284, Sicily 217 -> 243, X8 641 -> 705, rain 112 -> 125, gale 113 -> 135.
+  - swap_wait (video.asm): the VINT bit is on in every LPT line under the view (gen.py), so port B4 bit 4 says "beam has left the view" and
+    the swap is done at once there; the interrupt still comes at the end of the VINT lines, as before.
+  - render_ship: rs_racc/rs_rowstep are operands in the loop, no waterline test per row, scale table built with push from the top down and
+    kept while scl_key is the same (.full and the radar invalidate it; 2 spare bytes before scl_tab for the interrupt's push).
+  - .part clears rows 10-11 and the old band only; band_hi/hl_ymax/gs_on tell draw_reticle whether the lower bar is still there (its last 10
+    rows are always drawn: the bridge guns wipe them); hydrophone baseline every 8th loop or when it is gone; keyboard work skipped when
+    no key is down (kbd_busy); fast_row's mirror test is a patched jump.  rnd and tour_one live in fast.asm (no room before the tables).
+  - Fixed: after a full redraw in the rain one buffer kept that picture's streaks (rain_erase forgot both lists, now only its own).
+  - Tests: tesztrobot ghost.py new|dir seed n (random scenes and turns, compared with a complete redraw), rnf.py new|dir, star.py, nsea.py,
+    hlt.py, pf.py.  Pitfall: variables in code2/code3 (cld_n) cannot be poked by name, the bank may be out.  Pictures: test/doc/gen94.py.
+  - Room: prog_end 0x7FE3 of 0x7FEE, code before the tables 18 B, code2 25 B, code3 ~20 B.

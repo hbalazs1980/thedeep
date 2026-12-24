@@ -134,8 +134,11 @@ render_view:
 .ff:    dec a
         ld (force_full),a
 .full:  call lbl_clr
+        ld a,0xFF               ; (the radar uses the table's room)
+        ld (scl_key+1),a
         call sky_inval
         ld a,VIEW_H
+        ld (band_hi),a
         call vclear
         jr .cl
 .hyc:   call hy_clear           ; hydrophone: only what was drawn
@@ -143,9 +146,7 @@ render_view:
 .part:  ld a,(frame_cnt)
         and 31
         call z,lbl_inval        ; now and then repaint the labels anyway
-        ld a,12
-        call vclear
-        ; band drawn last time into this buffer
+        ; band drawn last time into this buffer (rows 10, 11: bearing marks)
         ld a,(back_buf)
         add a,a
         ld e,a
@@ -158,13 +159,22 @@ render_view:
         cp 20
         call c,lbl_clr          ; something was drawn over the label row:
         jr nc,.lo               ; clear it all (rows 12-19), labels see-through
-        ld a,12
-.lo:    ld b,a
+        cp 10
+        jr c,.lo1
+        ld a,10
+        jr .lo1
+.lo:    push af
+        push bc
+        ld bc,0x0A02
+        call vclear_rows
+        pop bc
+        pop af
+.lo1:   ld b,a
         ld a,c
         cp 20
         jr nc,.hi
         ld a,19
-.hi:
+.hi:    ld (band_hi),a          ; (draw_reticle)
         sub b
         jr c,.cl
         inc a
@@ -208,6 +218,7 @@ render_view:
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
+band_hi:    db 0                ; last row cleared in this picture
 
 ; ---------------------------------------------------------------------
 ; Red crosses of the hospital ship.  The view has only 4 colours and 1..3 are
@@ -654,19 +665,50 @@ render_ship:
         ld b,h
         ld c,l                  ; step
         call fast_chk           ; H = shift of the first entry (fast.asm)
-        ld de,scl_tab
+        ld a,h                  ; the last ship's table may still fit
+        add a,a
+        or b
+        ld d,a
+        ld e,c
+        push hl
+        ld hl,(scl_key)
+        or a
+        sbc hl,de
+        pop hl
+        jr z,.same
+        ld (scl_key),de
+        ld a,b                  ; entry 128, then down to 0 with the stack
+        rra
+        ld a,c
+        rra
+        ld d,a
+        ld a,l                  ; (L = 0)
+        rra
+        ld e,a
+        add hl,de
+        ld a,h
+        ld (scl_tab+128),a
+        xor a
+        sub c
+        ld c,a
+        sbc a,a
+        sub b
+        ld b,a
+        ld (.sp+1),sp
+        ld sp,scl_tab+128
+        ld a,16
 .st:
-        DUP 8
-        ld a,h
-        ld (de),a
-        inc e
+        DUP 4
         add hl,bc
+        ld d,h
+        add hl,bc
+        ld e,h
+        push de
         EDUP
-        ld a,e
-        cp low (scl_tab+128)
+        dec a
         jr nz,.st
-        ld a,h
-        ld (de),a
+.sp:    ld sp,0
+.same:
         ; sprite
         ld a,(rs_type)
         cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
@@ -700,7 +742,9 @@ render_ship:
         call z,hosp_mark
         ld hl,0
         ld (rs_racc),hl
+        ld hl,rs_off            ; rows down to the waterline
         ld a,(rs_h)
+        sub (hl)
         ld (rs_dy),a
         ld a,0xFF
         ld (rs_last),a
@@ -744,14 +788,8 @@ render_ship:
         inc a
         ld (rs_bn),a
 .row:   ld a,(rs_y)
-        ld b,a
-        ld a,(rs_wl)
-        ld c,a
-        ld a,b
-        bit 7,a
-        jr nz,.skip             ; negative
-        cp c
-        jr nc,.done             ; below waterline
+        rla
+        jr c,.skip              ; negative
         ld a,(rs_racc+1)
         ld hl,rs_last
         cp (hl)
@@ -760,8 +798,9 @@ render_ship:
         call dup_ship_row
         jr .skip
 .new:   call draw_ship_row
-.skip:  ld hl,(rs_racc)
-        ld de,(rs_rowstep)
+.skip:
+.ra:    ld hl,0
+.rp:    ld de,0
         add hl,de
         ld (rs_racc),hl
         ld hl,rs_y
@@ -776,6 +815,9 @@ render_ship:
         or a
         ret z
         ret
+
+rs_racc     equ render_ship.ra+1
+rs_rowstep  equ render_ship.rp+1
 
 ; copy the ship's byte range from the row above (same source row)
 dup_ship_row:
@@ -978,9 +1020,19 @@ draw_reticle:
         ld hl,WIN+20*ROWB+39
         ld b,26
         call vbar
+        ; the lower bar is still there unless rows were cleared or drawn there
+        ld a,(hl_ymax)          ; (the gun sight's box overwrites it)
+        ld hl,band_hi
+        or (hl)
+        ld hl,gs_on
+        or (hl)
+        cp 64                   ; both rows < 64: only its end, where the
+        ld hl,WIN+(HORIZON+44)*ROWB+39  ; guns on the bridge wipe their old box
+        ld b,10
+        jr c,.nlb
         ld hl,WIN+(HORIZON+14)*ROWB+39
         ld b,40
-        call vbar
+.nlb:   call vbar
         ; horizon ticks
         ld b,HORIZON
         ld de,120

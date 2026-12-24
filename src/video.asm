@@ -163,12 +163,23 @@ swap_view:
         ret
 
 ; wait until a requested swap has happened (before drawing again)
+; The beam is under the view for 146 of the 312 lines (VINT level, port B4
+; bit 4, tools/gen.py): the swap is done at once there, the new LPT base is
+; taken at the frame reload and the old buffer is free to draw into
+; (2026-12-24, Balázs: "Minden % számíthat"; the wait took 5..12 % of a loop)
 swap_wait:
 .w:     ld a,(swap_req)
         or a
         ret z
-        halt
-        jr .w
+        in a,(0xB4)
+        and 0x10
+        jr z,.w
+        di
+        ld a,(swap_req)         ; the interrupt may just have done it
+        or a
+        call nz,isr_swap
+        ei
+        ret
 
 ; clear rows 0..A-1 of the mapped view buffer (A = 1..128)
 vclear:

@@ -79,29 +79,4 @@ tour_go:
         ld a,(frame_cnt)
         ld (last_frame),a
         jp input_reset
-; A = tour: load engine + texts and run it -> A = 1 if skipped
-tour_one:
-        push af
-        ld a,(seg_y)
-        ld b,a
-        ld a,D_TOURC
-        ld hl,WIN+(tx_block-0x8000)
-        call dat_load
-        pop af
-        add a,a
-        add a,D_TOUR0_EN+1      ; HU entry (entries: tourN_en, tourN_hu)
-        ld hl,lang
-        sub (hl)
-        ld b,a
-        ld a,(seg_y)
-        ld c,a
-        ld a,b
-        ld b,c
-        ld hl,WIN+(TOUR_TXT-0x8000)
-        call dat_load
-        call map_y
-        call tour_main
-        jp map_x                ; keeps AF
-tr_seen:    db 0
-tr_last:    db 0xFF
-tr_wait:    db 0
+; tour_one: fast.asm (behind the tables, 2026-12-24)

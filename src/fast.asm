@@ -91,9 +91,7 @@ fast_row:
         ld e,(hl)               ; colour
         inc hl
         push hl
-        ld a,(rs_mir)
-        or a
-        jr z,.nm
+.mj:    jr .nm                  ; (fast_chk sets the distance: 0 = mirrored)
         ld a,(rs_fm)            ; mirrored: L - x (both with the shift)
         ld d,a
         sub c
@@ -167,6 +165,11 @@ fast_chk:
         jr c,.no
         add a,h
         ld (rs_fm),a
+        ld a,(rs_mir)
+        dec a                   ; 1 = mirrored
+        jr z,.m
+        ld a,fast_row.nm-fast_row.mj-2
+.m:     ld (fast_row.mj+1),a
         ld a,1
         ld (rs_fast),a
         ret
@@ -333,3 +336,53 @@ prop_ph:    db 0
 prop_per:   db 10
 prop_vl:    dw 0                ; left, right
 prop_frq:   dw 0
+
+; moved here: no room before the tables (tbl_sin stays at 0x4100)
+; A = random byte (16-bit xorshift)
+rnd:
+        push hl
+        ld hl,(rnd_state)
+        ld a,h
+        rra
+        ld a,l
+        rra
+        xor h
+        ld h,a
+        ld a,l
+        rra
+        ld a,h
+        rra
+        xor l
+        ld l,a
+        xor h
+        ld h,a
+        ld (rnd_state),hl
+        pop hl
+        ret
+
+; A = tour: load engine + texts and run it -> A = 1 if skipped
+tour_one:
+        push af
+        ld a,(seg_y)
+        ld b,a
+        ld a,D_TOURC
+        ld hl,WIN+(tx_block-0x8000)
+        call dat_load
+        pop af
+        add a,a
+        add a,D_TOUR0_EN+1      ; HU entry (entries: tourN_en, tourN_hu)
+        ld hl,lang
+        sub (hl)
+        ld b,a
+        ld a,(seg_y)
+        ld c,a
+        ld a,b
+        ld b,c
+        ld hl,WIN+(TOUR_TXT-0x8000)
+        call dat_load
+        call map_y
+        call tour_main
+        jp map_x                ; keeps AF
+tr_seen:    db 0
+tr_last:    db 0xFF
+tr_wait:    db 0

@@ -1235,13 +1235,11 @@ wx_text:
 rain_erase:
         call rain_ptr
         ld a,(need_pal)         ; full redraw follows: just forget them
-        ld b,a
-        ld a,(force_full)
-        or b
+        ld b,a                  ; (this buffer's only: the second picture of a
+        ld a,(force_full)       ; full redraw forgot the first one's new streaks
+        or b                    ; too, they stood in the sky after the rain)
         jr z,.e
-        xor a
-        ld (rain_buf),a
-        ld (rain_buf+RAIN_SZ),a
+        ld (hl),0
         ret
 .e:     ld b,(hl)
         ld (hl),a

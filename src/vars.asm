@@ -268,14 +268,12 @@ rs_wl:      db 0
 rs_off:     db 0
 rs_mir:     db 0
 sh_tb:      dw 0            ; our shell: the target's bearing (shell.asm)
-rs_rowstep: dw 0
-rs_racc:    dw 0
 rs_dy:      db 0
 rs_spr:     dw 0
 rs_type:    db 0
-rs_sink:    db 0
-rs_maxy:    db 0
+            ds 2            ; an interrupt during the push loop writes here (view.asm)
 scl_tab:    ds 130
+scl_key:    dw 0xFFFF       ; what scl_tab holds: 2 * length, shift (view.asm)
 rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes
 rad_obj     equ scl_tab+RAD_NP
 rad_air     equ scl_tab+RAD_NP+8 ; copy of air_st, air_seen, air_brg, air_alt, air_dist

@@ -1073,6 +1073,9 @@ for step in range(48):
     k = keyat(step / 2.0)
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [seaf(lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
+    if step <= 8 or step >= 43:   # 21:30..04:29 (Balázs 2026-12-24 "A tenger ne legyen inkább fekete éjszaka?"):
+        # black sea under a dark blue sky, so the horizon shows and ships stand out as black silhouettes
+        sky, sea = [nick(0, 0, 1)] * NB_SKY, [nick(0, 0, 0)] * NB_SEA
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
 # star shell over a night sea: 48 = bright, 49 = fading
 for k in (((0.12, 0.12, 0.16), (0.60, 0.60, 0.48), (0.40, 0.40, 0.34), (0.02, 0.04, 0.10), (0.0, 0.0, 0.0), (0.30, 0.30, 0.30), (1.0, 1.0, 0.8)),
@@ -1304,6 +1307,10 @@ rest += ent(2, MB4, LM, RM, NICK_PROW + 800, PANEL_PAL)     # plain gap under ro
 rest += ent(8, MB4, LM, RM, NICK_PROW, PANEL_PAL)           # row 13: RADAR / ECHO lamps
 LPT_NPANEL = 13
 rest += ent(10, MB4, LM, RM, NICK_MSG, MSG_PAL)
+# VINT on every line under the view: the interrupt still comes when it ends (after the 0x92
+# line block below), but port B4 bit 4 now says "the beam has left the view" (video.asm swap_wait)
+for i in range(1, len(rest), 16):
+    rest[i] |= 0x80
 # border / sync part (as used by EXOS)
 # 20 lines fewer than EXOS's (the panel got 20 lines taller): top border 34 -> 14 lines,
 # so the picture ends on the same TV line as before and starts 26 lines after vsync
