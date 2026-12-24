@@ -629,6 +629,9 @@ STRINGS = [
  # ---- save slots page (code3, slots.asm)
  ('y_tsave', 'MENTÉS: VÁLASSZ HELYET!', 'SAVE: CHOOSE A SLOT'),
  ('y_tauto', 'AUTOMENTÉS: VÁLASSZ HELYET!', 'AUTO SAVE: CHOOSE A SLOT'),
+ ('y_fail1', 'A LEMEZ NEM ÍRHATÓ VAGY MEGTELT.', 'THE DISK IS FULL OR WRITE-PROTECTED.'),
+ ('y_fail2', 'A KARRIERED MÉG NINCS ELMENTVE!', 'YOUR CAREER IS NOT SAVED YET!'),
+ ('y_ffoot', 'ENTER: ÚJRA   ESC: TOVÁBB MENTÉS NÉLKÜL', 'ENTER: TRY AGAIN   ESC: GO ON UNSAVED'),
  ('y_tload', 'BETÖLTÉS: MELYIK ÁLLÁST?', 'LOAD: WHICH SAVED GAME?'),
  ('y_inmenu', 'A FŐMENÜBEN', 'IN THE MAIN MENU'),     # career saved from the menu (day 0xFF)
  ('y_over', 'A MENTÉS FELÜLÍRJA, AMI OTT VOLT.', 'SAVING OVERWRITES WHAT WAS THERE.'),
@@ -676,7 +679,7 @@ _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
 YS = [x for x in STRINGS if _re.match(r'y_\w+$', x[0])]
-_SLY = ('y_tauto', 'y_tsave', 'y_tload', 'y_inmenu', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark')
+_SLY = ('y_tauto', 'y_tsave', 'y_tload', 'y_inmenu', 'y_over', 'y_empty', 'y_mis', 'y_day', 'y_car', 'y_foot', 'y_sp2', 'y_colon', 'y_mark', 'y_fail1', 'y_fail2', 'y_ffoot')
 SLS = [x for x in YS if x[0] in _SLY]    # save slots page: inside its DAT overlay (slotc)
 YS = [x for x in YS if x[0] not in _SLY]
 # training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,
@@ -806,7 +809,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('h_o5', 'A FLOTTÁVAL SÜLLYESSZÉTEK EL A KONVOJT!', 'SINK THE CONVOY WITH THE FLEET!'),
                ('h_o6', 'TEDD PARTRA A FELDERÍTŐKET ÉJJEL!', 'LAND THE BEACH PARTY AT NIGHT!'),
                ('h_o7', 'MENTSD KI A GUMICSÓNAK PILÓTÁIT!', 'RESCUE THE AIRMEN IN THEIR DINGHY!'),
-               ('h_o8', 'SÜLLYESZD EL AZ OLASZ TENGERALATTJÁRÓT!', 'SINK THE ITALIAN SUBMARINE!'),
+               ('h_o8', 'SÜLLYESSZ EL OLASZ TENGERALATTJÁRÓT:', 'SINK ITALIAN SUBMARINES:'),
                ('h_ofree', 'SZABAD ŐRJÁRAT: SÜLLYESSZ EL MINDENT!', 'FREE PATROL: SINK WHAT YOU CAN!'),
                ('o_rcnno', 'A JELENTÉS ELŐTT TILOS TÁMADNI!', 'NO ATTACK BEFORE THE REPORT IS SENT!'),
                ('o_rcnok', 'JELENTÉS ELMENT: SZABAD TÁMADNI!', 'REPORT SENT: YOU MAY ATTACK NOW!')],

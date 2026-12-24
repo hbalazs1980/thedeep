@@ -31,6 +31,8 @@ sl_entry:                       ; overlay entry: texts in the language
         MAPSEG SEG_PN
         ld de,y_tsave
         ld a,(sl_mode)
+        cp 5                    ; the automatic save failed
+        jp z,.fail
         cp 4                    ; automatic save after a mission, all full
         jr nz,.t0
         ld de,y_tauto
@@ -298,6 +300,36 @@ sl_entry:                       ; overlay entry: texts in the language
         add a,'1'
         ret
 .esc:   xor a
+        ret
+
+; mode 5: could not write -> A = 0 ESC (go on without saving), 1 try again
+.fail:  ld de,m_saveerr
+        ld b,8
+        ld a,2
+        call scr_ctext
+        ld de,y_fail1
+        ld b,11
+        ld a,1
+        call scr_ctext
+        ld de,y_fail2
+        ld b,12
+        ld a,1
+        call scr_ctext
+        ld de,y_ffoot
+        ld b,23
+        ld a,3
+        call scr_ctext
+.fw:    call wait_frame
+        call kbd_edges
+        call music_tick
+        KEYHIT K_ESC
+        jr nz,.esc
+        KEYHIT K_ENTER
+        jr nz,.fy
+        KEYHIT K_SPACE
+        jr z,.fw
+.fy:    call xc_beep
+        ld a,1
         ret
 
 ; A = slot -> HL = its sl_info entry (16 bytes)

@@ -341,16 +341,13 @@ gm_write:
 ; ---- automatic save after a won career mission (Balázs 2026-12-19) ----
 ; into the slot holding this captain's menu save, else the first free slot,
 ; else the slot page ("AUTOMATIKUS MENTÉS: VÁLASSZ HELYET!", ESC: no save)
-as_run: ld hl,mis_no            ; the career just saved (THEDEEP.CAR, .LOG)
-        ld de,car_name
-        ld bc,CAR_LEN
-        call file_read
-        ret nz
-        ld hl,car_cap
-        ld de,log_name
-        ld bc,LOG_LEN
-        call file_read
-        call nz,log_clear0
+; First the career files themselves; the disk not writable (Amiga deep test
+; 2026-12-24: it stayed silent): a page says so, ENTER tries again
+as_run: call car_files          ; mis_no.., car_cap.. from memory
+        jr nz,.bad
+        ld a,(mis_no)
+        cp NMIS
+        ret nc                  ; the career is over: no slot
         ld bc,'5'               ; B = 0 (no free slot yet), C = slot digit
 .l:     ld a,c
         ld (SAVE_SLOT),a
@@ -389,11 +386,16 @@ as_run: ld hl,mis_no            ; the career just saved (THEDEEP.CAR, .LOG)
         ld c,a
 .go:    ld a,c
         ld (SAVE_SLOT),a
-        jp gm_write
+.wr:    call gm_write
+        ret z
+.bad:   ld a,5
+        call gm_slot
+        jr nz,as_run
+        ret
 .pick:  ld a,4                  ; all five taken: the player chooses
         call gm_slot
         ret z                   ; ESC: no automatic save
-        jp gm_write
+        jr .wr
 
 ; A = 0 save / 3 load: the slot page -> Z on ESC, else SAVE_SLOT set; the
 ; page is closed

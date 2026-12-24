@@ -727,3 +727,10 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   overlays), chg.py (bytes changed in code2/code3 during mis.py runs), sub2.py (submarine duel), joy.py, amm.py.
   Test pitfalls: SH_FLASH is set before the rest of torp_hit (peek a few frames later); poked allies need SH_TONS 0..4 (name index);
   emu.boot pokes dc_seg = 0 (disk mode: keys are lost while the chart closes, ~2 s, as on 128 KB).
+- BUILD 292 (found by the Amiga deep test): the save after a won career mission failed silently, and as_run even read the OLD THEDEEP.CAR
+  back, so the won mission had to be played again.  Now as_run writes the career files itself (car_files -> Z = written) and slot page
+  mode 5 (slots.asm .fail) offers ENTER: again / ESC: go on.  file_write also returns the status of the close (EXDOS writes its last
+  sectors there).  H page prints the number for MT_SUB too (mission 18: two).  tx_block moved by -8: CI_BASE in tools/cine.py follows it
+  (main.asm asserts it).  Tests in tesztrobot: wfail.py (FILE:, THEDEEP.CAR/.LOG replaced by a directory), xd.py ro|rw|full (the game from
+  a 720K image under real EXDOS 1.3; mkimg.py makes the image, ephd.cpp = headless emulator with floppy, build line: g++ -O2 -w
+  -DENABLE_SDEXT -DENABLE_RESID -DHAVE_STDINT_H -DZ80_ENABLE_CMOS + the ep128emu libs), h18.py (H page of a mission).

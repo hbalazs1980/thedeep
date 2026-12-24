@@ -159,6 +159,8 @@ Each slot shows what it holds: the game mode (training, free patrol, random miss
 Saving overwrites the old game in the chosen slot. An empty slot cannot be loaded.</p>
 <p><b>Automatic save.</b> After every won career mission (after the service record page) the game also saves the career into a save slot by itself, as if you had saved it from the menu (SAVE GAME). If this captain already has a career saved from the menu, that slot is overwritten; otherwise the first empty slot is used. If all five slots are taken, the save page opens with the title <b>AUTO SAVE: CHOOSE A SLOT</b> (Figure 3k): choose a slot, or skip the save with <kbd>ESC</kbd>. After mission 35 there is no automatic save (the career is over).</p>
 <figure><img src="img/v57_en_autosave.png" style="width:60%"><figcaption>Figure 3k – Automatic save with all five slots taken: choose one (ENTER) or skip it (ESC).</figcaption></figure>
+<p><b>If the disk cannot be written.</b> If the career cannot be saved after a won mission (the disk is write-protected or full), a page of its own tells you: <b>SAVE FAILED!</b> (Figure 3l). Remove the write protection or free some space and try again with <kbd>ENTER</kbd>; <kbd>ESC</kbd> goes on without saving, and after switching off you can continue only from the last saved state.</p>
+<figure><img src="img/v58_en_savefail.png" style="width:60%"><figcaption>Figure 3l – The career could not be saved: ENTER: try again, ESC: go on unsaved.</figcaption></figure>
 <p>The <b>LOAD SAVED GAME</b> item of the main menu's <b>SAVED GAMES</b> submenu opens the same page. The page starts on the slot used last, so <kbd>F1</kbd> + <kbd>ENTER</kbd> always saves to the same place.
 The saves go to the files <b>THEDEEP1.SAV</b> … <b>THEDEEP5.SAV</b>, where you loaded the game from (on the SD card: the same directory).
 The career progress (THEDEEP.CAR) is also saved on its own: when a new career starts, after every successful mission, and at every <kbd>F1</kbd> save during a career (then the patrol log, THEDEEP.LOG, too).
@@ -239,7 +241,7 @@ In the same way, the <b>first</b> time you go to a new view in a lesson, the gam
 <li><b>Tonnage:</b> sink at least the given GRT.</li>
 <li><b>Tankers / destroyers:</b> sink the given number of tankers or destroyers.</li>
 <li><b>Reconnaissance:</b> find the convoy and shadow it within 6 km for 15 minutes. <b>No attack until the report is sent</b> (see <b>Reconnaissance: attack only after the report</b> below).</li>
-<li><b>Submarine hunt:</b> sink the given number of Italian submarines (chapter 14, “Italian submarines”). The briefing OBJECTIVE line says “SINK SUBMARINES: 1”, the <kbd>H</kbd> page “SINK THE ITALIAN SUBMARINE!”.</li>
+<li><b>Submarine hunt:</b> sink the given number of Italian submarines (chapter 14, “Italian submarines”). The briefing OBJECTIVE line says “SINK SUBMARINES: 1”, the <kbd>H</kbd> page “SINK ITALIAN SUBMARINES: 1”.</li>
 <li><b>Breakthrough:</b> reach the harbour (south-west corner of the chart).</li>
 <li><b>Fleet:</b> sink the given GRT together with the friendly units. Tonnage sunk by your comrades counts too (see chapter 15).</li>
 <li><b>Landing, rescue:</b> special missions, see below.</li>

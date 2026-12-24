@@ -44,13 +44,16 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         call scr_text
         ld a,(game_mode)
         cp GM_FREE
-        jr z,.np
+        jp z,.np
         or a                    ; GM_TUT: the step's task and hint
         jp z,.tu
-        ld a,(mis_rec+MR_TYPE)  ; tankers, escorts: how many ("... HADIHAJÓT: 1")
+        ld a,(mis_rec+MR_TYPE)  ; tankers, escorts, submarines: how many ("... HADIHAJÓT: 1")
+        cp MT_SUB
+        jp z,.gn
         dec a
         cp MT_DEST
         jr nc,.n1
+.gn:
         ld a,3
         ld (txt_fg),a
         ld a,' '

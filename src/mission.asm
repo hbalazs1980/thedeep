@@ -195,11 +195,8 @@ mission_end:
         cp GM_CAREER
         jr nz,.menu
         call career_award       ; + service record page
-        call career_save
         call hof_update
-        ld a,(mis_no)
-        cp NMIS
-        call c,auto_save        ; into a save slot too (menu.asm -> setm.asm)
+        call auto_save          ; the career files + a save slot (menu.asm -> setm.asm)
         ld a,(mis_no)
         cp NMIS
         jr nc,career_done

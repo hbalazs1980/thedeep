@@ -561,28 +561,32 @@ save_game:                      ; (file_write: create, or overwrite in place)
         ld de,save_name
         ld bc,SAVE_END-save_magic
         call file_write
-        ld de,m_saveerr
-        ld a,2
-        jp nz,post_msg
-        call car_files          ; a career save: the career files follow it
+        call z,car_files        ; a career save: the career files follow it
         ld de,m_saved
         ld a,3
-        jp post_msg
+        jr z,.p
+        ld de,m_saveerr
+        dec a
+.p:     jp post_msg
 
 ; career mode: write THEDEEP.CAR (mis_no..car_ships) and THEDEEP.LOG
 ; (car_cap..car_log) from memory (after F1 save / F2 load; Balázs 2026-12-18)
+; -> Z: written (or not a career)
 car_files:
         ld a,(game_mode)
-        cp GM_CAREER
-        ret nz
+        sub GM_CAREER
+        jr nz,.no
         ld hl,mis_no
         ld de,car_name
         ld bc,CAR_LEN
         call file_write
+        ret nz
         ld hl,car_cap
         ld de,log_name
         ld bc,LOG_LEN
         jp file_write
+.no:    xor a
+        ret
 
 load_game:
         call exos_enter
@@ -837,9 +841,13 @@ fw_close:
         push af
         ld a,CHAN
         EXOS 3
+        pop hl                  ; EXDOS keeps the last sectors until the close:
+        ld l,a                  ; a full or write-protected disk may only show
+        push hl                 ; there, so its status counts too
         call exos_leave
-        pop af
-        or a
+        pop hl
+        ld a,h
+        or l
         ret
 file_read:
         ld (fw_hl),hl
