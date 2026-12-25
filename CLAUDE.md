@@ -824,3 +824,7 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Room: page 0/1 131 B, code2 102, code3 170, gamc + texts ~0, tutc ~370, menc ~290, nwsc ~480, subc 2, subd 18, mex 3.  THEDEEP.COM 32379 bytes.
   - Tests (tesztrobot): sca.py ram lang (schooners), prt.py seed pair depth [run|stop|half] (damage with / without pairs), nws.py k ram lang (paper +
     balance against a model), mxn.py seed ram lang (random keys with schooner and hunters).  nlib.P3 wrote nothing before 299 (command is pokep).
+
+## Version list in the manuals (BUILD 300)
+
+Chapter 23 of both manuals ("Mi változott? Funkciók verziónként" / "What changed? Features by version") comes from `tools/versions.py`, which `docs.sh` runs. Every release with something the player can see gets a new row on top of `ROWS` (HU + EN, with the chapter number in brackets). Commit the regenerated `manual*.html` too.

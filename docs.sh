@@ -15,6 +15,7 @@ fi
 python3 tools/shipsvg.py >/dev/null
 python3 tools/gunsvg.py >/dev/null
 python3 tools/extrasvg.py >/dev/null
+python3 tools/versions.py
 # promo poster + cassette J-card (HU/EN) into $OUT/promo; also renders docs/img/cover_*.png,
 # the manuals' title pages. Needs Pillow and img2pdf (pip install img2pdf).
 BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
