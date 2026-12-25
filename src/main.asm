@@ -627,8 +627,12 @@ key_save:
         ld bc,N_ACT+2
         jp file_write
 
+        db 0                    ; see the ASSERT below
 prog_end:
         ASSERT prog_end <= 0x8000
+        ; a file of exactly 32502 bytes fails to LOAD about every other time on a
+        ; 1 MB machine in ep128emu, whatever it holds (tesztrobot lg4.py)
+        ASSERT prog_end-0x00F0 != 32502
         SAVEBIN "../build/thedeep.com",0x00F0,prog_end-0x00F0
 
 ; =====================================================================
@@ -801,6 +805,14 @@ flgc:
 flgc_end:
         SAVEBIN "../build/dat/flgc.bin",flgc,flgc_end-flgc
         ASSERT flgc_end-flgc <= TX_LEN
+
+        ORG tx_block
+wxc:
+        INCLUDE "wxch.asm"
+        INCLUDE "gen/ovs_wxc.inc"
+wxc_end:
+        SAVEBIN "../build/dat/wxc.bin",wxc,wxc_end-wxc
+        ASSERT wxc_end-wxc <= TX_LEN
 
         ORG tx_block
 endc:

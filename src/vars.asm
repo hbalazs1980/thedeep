@@ -260,7 +260,7 @@ rt_c:       db 1                ; minutes to the next one
 rn_code:    ds 5                ; "XXXX",0; 0 = none
             db 0xFF             ; MUST be at rt_ev-4 (rt_add: no event before)
 rn_seed:    dw 0
-            db 0
+wx_t:       db 0                ; minutes to the next look at the weather (wxch.asm; 0 = 256)
 rt_ev:      ds 4*RT_EV          ; point index, TE_*, x, y (256 m)
 rt_p:       ds 2*RT_MAX         ; x, y (256 m)
 SAVE_END:

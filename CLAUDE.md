@@ -770,3 +770,12 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
     rndc ~2.9 KB (loaded on demand, from the disk at 128 KB).
   - Tests (tesztrobot): nlib.py (start a mission, warp), rnd2.py, rte.py, rts.py, flg.py, lgw.py, nmk.py, batch.sh (4 at a time);
     pictures: test/doc/gen95.py.
+- BUILD 296 (his "A változó időjárást tedd bele"): the weather changes during a mission.  src/wxch.asm (overlay `wxc`, ~3 KB free, stub `wx_go`
+  in trail.asm) runs when `wx_t` (saved, minutes; in rt_tick) is up: 90 min after the start, then every 60..187.  One step of the sea (0-1-2-3)
+  or the sky (fog - clear - overcast - rain) at a time, a Markov walk whose chances keep the shares of the start weather (tesztrobot wxm.py is
+  the same in Python).  Fixed in the lessons, career mission 1 and a free patrol with a chosen weather.  GM_RAND: rnd_state is replaced by
+  rn_seed + mis_elapsed for the draw and put back, so the code fixes the weather to the end.
+  - THEDEEP.COM of exactly 32502 bytes fails to LOAD about every other time on a 1 MB machine in ep128emu, whatever it holds: ASSERT in
+    main.asm.  tesztrobot lg4.py dir pad n ram boots n times.
+  - Room: prog_end 0x7FE7, before the tables ~3 B, brfc 2 B, code2 / code3 full.
+  - Tests: wxz.py (Z80 core against the model), wxt.py ram lang view (every step in the game), wxc.py (same code, same weather); test/doc/gen96.py.

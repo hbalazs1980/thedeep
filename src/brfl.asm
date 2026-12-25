@@ -279,6 +279,8 @@ wx_w:
         ld (rl_n),a             ; new mission: empty radio log
         ld (sea_state),a
         ld (fog),a
+        ld a,90                 ; the first change (wxch.asm)
+        ld (wx_t),a
         ld a,(game_mode)
         cp GM_TUT
         ret z

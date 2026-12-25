@@ -23,6 +23,9 @@ rt_tick:
         ld a,(game_mode)
         or a                    ; GM_TUT
         ret z
+        ld hl,wx_t
+        dec (hl)
+        call z,wx_go
         ld hl,rt_f
         ld a,(mis_state)
         or a

@@ -13,6 +13,13 @@ TE_DONE     equ 5           ; main task done
 TE_BON      equ 6           ; bonus task done
 TE_N        equ 7
 
+; the weather changes (src/wxch.asm)
+wx_go:  push hl
+        ld hl,wc_entry
+        push af
+        ld a,D_WXC
+        jp ov_go
+
 ; events.  Keep IX, IY.
 ev_dmg:                         ; ships.asm add_damage: keeps AF, BC
         ld hl,alarm_t

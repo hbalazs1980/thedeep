@@ -197,12 +197,12 @@ A küldetések száma 35-re nőtt, és a sorrendjük megváltozott, ezért egy r
 </table>
 <h3>Véletlen küldetés: a küldetéskód</h3>
 <p>A <b>VÉLETLEN KÜLDETÉS</b> először a küldetés kódját mutatja, négy nagy betűvel vagy számjeggyel. A <kbd>SPACE</kbd> elindítja ezt a küldetést, az <kbd>ESC</kbd> visszavisz a főmenübe. Ha valakitől kódot kaptál, egyszerűen <b>gépeld be</b>: a piros karakter az, amelyik következik, a <kbd>←</kbd> <kbd>→</kbd> átlép egy másikra. Elgépelt kódnál a játék kiírja: „NINCS ILYEN KÓD!”.</p>
-<p>Ugyanaz a kód mindenkinek <b>ugyanazt a feladatot, időkeretet, indulási időjárást és konvojt</b> adja, így össze lehet mérni, ki teljesíti jobban. A folytatás már a ti döntéseiteken és a szerencsén múlik. A kód az eligazításon és az értékelésen is ott van, mellette a <b>nehézséggel</b>. A nehézség nincs benne a kódban, ezért versenyhez egyeztessétek. A kódban nincs I, O, 0 és 1, mert könnyű összetéveszteni őket. A kód csak az Enterprise-változatok között működik: a PC-s és az Amiga-változat ugyanabból a kódból más küldetést készít.</p>
+<p>Ugyanaz a kód mindenkinek <b>ugyanazt a feladatot, időkeretet, időjárást és konvojt</b> adja (az időjárás a küldetés végéig ugyanúgy változik), így össze lehet mérni, ki teljesíti jobban. A folytatás már a ti döntéseiteken és a szerencsén múlik. A kód az eligazításon és az értékelésen is ott van, mellette a <b>nehézséggel</b>. A nehézség nincs benne a kódban, ezért versenyhez egyeztessétek. A kódban nincs I, O, 0 és 1, mert könnyű összetéveszteni őket. A kód csak az Enterprise-változatok között működik: a PC-s és az Amiga-változat ugyanabból a kódból más küldetést készít.</p>
 <figure class="half"><img src="img/v95_hu_code.png"> <img src="img/v95_hu_ordc.png"><figcaption>4/k. ábra – Balra a küldetéskód oldala, jobbra a CETW kódú küldetés parancsa, alul a kóddal és a nehézséggel.</figcaption></figure>
 <h3>A szabad őrjárat beállítása</h3>
 <p>A játékmódok közül a <b>SZABAD ŐRJÁRAT</b> előbb egy beállító menüt nyit. A <kbd>↑</kbd> <kbd>↓</kbd> választ sort, a <kbd>SPACE</kbd> (vagy <kbd>ENTER</kbd>, tűzgomb) a kijelölt sor értékét lépteti körbe. Az <b>INDULÁS</b> elindítja az őrjáratot (előtte még az eligazítás jön), a <b>VISSZA</b> vagy az <kbd>ESC</kbd> visszavisz a játékmód menübe. A beállítások megmaradnak, amíg ki nem lépsz a játékból; az alapértékek a korábbi szabad őrjáratot adják.</p>
 <table><tr><th style="width:26%%">Sor</th><th>Értékek és hatásuk</th></tr>
-<tr><td>IDŐJÁRÁS</td><td><b>VÉLETLEN</b> (alap, mint eddig) · <b>DERÜLT</b>: sima tenger, tiszta ég · <b>KÖD</b>: 2,5 km-es látótávolság · <b>BORÚS</b>: enyhe hullámzás, szürke ég · <b>ESŐ</b>: hullámzás, eső, a látótávolság háromnegyede · <b>VIHAR</b>: viharos tenger és eső, nincs repülő, a felszínen lassabb a hajó (10. fejezet).</td></tr>
+<tr><td>IDŐJÁRÁS</td><td><b>VÉLETLEN</b> (alap: az őrjárat közben változik) · <b>DERÜLT</b>: sima tenger, tiszta ég · <b>KÖD</b>: 2,5 km-es látótávolság · <b>BORÚS</b>: enyhe hullámzás, szürke ég · <b>ESŐ</b>: hullámzás, eső, a látótávolság háromnegyede · <b>VIHAR</b>: viharos tenger és eső, nincs repülő, a felszínen lassabb a hajó (18. fejezet). Ha nem a véletlent választod, az időjárás végig olyan marad, amilyet beállítottál.</td></tr>
 <tr><td>NAPSZAK</td><td>Az indulás ideje: <b>HAJNAL, 05:00</b> (alap) · <b>NAPPAL, 10:00</b> · <b>ALKONY, 18:00</b> · <b>ÉJSZAKA, 23:00</b> · <b>VÉLETLEN</b> (a négy közül egy). Utána az idő a szokásos módon telik.</td></tr>
 <tr><td>ELLENSÉGES HAJÓK</td><td>Egy konvoj mérete: <b>EGYRE TÖBB</b> (alap: az első konvoj 2 teherhajó és 1 kísérő, aztán mindegyik nagyobb, legfeljebb 5 + 3) · vagy állandó: <b>2</b> (1 + 1) · <b>3</b> (2 + 1) · <b>5</b> (3 + 2) · <b>6</b> (4 + 2) · <b>8</b> (5 teherhajó + 3 kísérő) minden konvojban.</td></tr>
 <tr><td>KÓRHÁZHAJÓ</td><td><b>VÉLETLEN</b> (alap: az esetek felében jár egy) · <b>VAN</b> · <b>NINCS</b>. A kórházhajót nem szabad megtámadni (14. fejezet).</td></tr>
@@ -1295,7 +1295,7 @@ Egy küldetés játékbeli 15–30 óráját így időgyorsítással kb. 1–3 �
 <figure class="half"><img src="img/v56_hu_sinkx1.png"> <img src="img/v56_hu_sinkx4.png"><figcaption>58/c. ábra – Süllyedő teherhajó, amelynek már kb. harmada víz alatt van: a tűz kialudt, csak a füst száll. Balra szabad szemmel a hídról (X1), jobbra binokulárral (X4): mindkét nézetben ugyanaz látszik.</figcaption></figure>
 
 <h3>Időjárás: hullámzás, borús ég, eső és köd</h3>
-<p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles őrjárata mindig sima tengeren indul). Az üzenetsor az első percben kiírja
+<p>Minden küldetés elején kisorsolódik az időjárás (a karrier első éles őrjárata mindig sima tengeren indul, és ott az idő végig jó marad). Az üzenetsor az első percben kiírja
 (pl. „IDŐJÁRÁS: ERŐS HULLÁMZÁS”), és a <kbd>H</kbd> oldalán is látszik. A Földközi-tenger télen is tud viharos lenni, a köd viszont ritka. A hullámzás mellé külön sorsolódik az ég: lehet <b>borús</b> vagy <b>esős</b> (bármilyen tengeren), nyugodt időben ritkán <b>ködös</b>.</p>
 <table><tr><th style="width:22%">Időjárás</th><th>Esély</th><th>Hatás</th></tr>
 <tr><td>Sima tenger</td><td>kb. 40%</td><td>nincs</td></tr>
@@ -1311,6 +1311,16 @@ a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
 <figcaption>59. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámzás periszkópmélységben is dobálja a hajót, a periszkóp lencséjét eső veri.</figcaption></figure>
 <figure class="half"><img src="img/v24_hu_ovc.png"> <img src="img/v24_hu_rain.png">
 <figcaption>59/b. ábra – Borús ég a periszkópban: szürke, beborult ég, alacsony felhők, nap sehol. Eső a hídon: a fehér csíkok a lehulló esőcseppek.</figcaption></figure>
+<h3>Változó időjárás</h3>
+<p>Az időjárás <b>küldetés közben is változik</b>. Az első változás legkorábban másfél játékóra után jön, utána egy-három óránként fordulhat az idő; egy egész napos őrjáraton kb. nyolcszor. Az üzenetsor mindig kiírja, mi történt:</p>
+<table><tr><th style="width:22%">Mi változik</th><th>Üzenetek</th></tr>
+<tr><td>A tenger</td><td>„ÉLÉNKÜL A SZÉL: ENYHE HULLÁMZÁS”, „ERŐSÖDIK A HULLÁMZÁS”, „KITÖRT A VIHAR!”, majd „ELÜLT A VIHAR, ERŐS A HULLÁMZÁS”, „GYENGÜL A HULLÁMZÁS”, „LECSENDESEDETT A TENGER”</td></tr>
+<tr><td>Az ég</td><td>„BEBORULT AZ ÉG”, „ELEREDT AZ ESŐ”, „ELÁLLT AZ ESŐ”, „KITISZTULT AZ ÉG”, „KÖD SZÁLLT LE”, „FELSZÁLLT A KÖD”</td></tr></table>
+<p>Egyszerre mindig csak egy lépés jön: vihar előtt erősödik a hullámzás, eső előtt beborul az ég. Így van időd felkészülni. Köd csak sima vagy enyhén hullámzó tengerre ereszkedik, és felszáll, mielőtt a hullámzás megerősödne. Az új időjárás a fenti táblázat szerint azonnal hat a látótávolságra, a hallótávolságra, a sebességre és a repülőkre is. A <kbd>H</kbd> oldal mindig a mostani időt mutatja, és a mentés is megőrzi.</p>
+<figure class="half"><img src="img/v96_hu_ovc.png"> <img src="img/v96_hu_rain.png"><figcaption>59/c. ábra – Fordul az idő: előbb beborul az ég (balra), később elered az eső (jobbra).</figcaption></figure>
+<figure class="half"><img src="img/v96_hu_gale.png"> <img src="img/v96_hu_fog.png"><figcaption>59/d. ábra – Balra kitört a vihar, jobbra köd szállt le. Az üzenetsor mindkettőt jelzi.</figcaption></figure>
+<p><b>Mikor nem változik?</b> A kiképzésben, a karrier első küldetésében, és ha a szabad őrjárat menüjében magad választottál időjárást. A véletlen küldetésben a kód az időjárás változásait is meghatározza: aki ugyanazt a kódot játssza, ugyanakkor kap vihart.</p>
+<p>Tanács: használd ki az időt! Ha a rombolók nyomodban vannak, a közeledő vihar segít elszakadni tőlük, mert az ASDIC rosszabbul hall. Ha a konvojt keresed, ködben a hidrofonra hagyatkozz.</p>
 <p><b>A vihar hangja.</b> Erős hullámzásnál és viharban 20 m-nél sekélyebben hallod a tengert: a hajón átcsapó hullámok zúgását, viharban gyakrabban.
 A felszínen viharban a szél is süvít a torony korlátjain és a periszkópállványon. 20 m alatt csend van.</p>
 <p>Tanács: viharban menj 25 m alá, ott már nem érzed a hullámzást, és a rombolók is nehezen találnak meg. Ködben nappal is támadhatsz a felszínről, mint éjszaka.</p>
