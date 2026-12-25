@@ -849,7 +849,7 @@ Chapter 23 of both manuals ("Mi változott? Funkciók verziónként" / "What cha
 
 ## BUILD 303 (his "Mind a 4-et, de ezekhez uj kuldetesek is kellenenek", 2026-12-25): special operations, smooth movement
 
-Rules, numbers, all texts: melyseg/.wip/kulonleges_szabalyok.md.  Only with a live career (career file, car_rank < 5); own menu item, never in the career list.
+Rules, numbers, all texts: melyseg/.wip/kulonleges_szabalyok.md.  Only with a live career (career file, car_rank < 5); own menu item (since BUILD 305 under CONTINUE CAREER), never in the career list.
 - Types MT_MINE 9, MT_PHOTO 10, MT_CHAR 11, MT_RAID 12, MT_PHOTH 13 (photo in the harbour); MR_GOAL = operation 0..5; sp_on = type - 8 (0 = none).
 - `gm_area` (GM_SZ 1350) now also holds one of five overlays sp_mine / sp_photo / sp_photh / sp_char / sp_raid (+ texts hu / en, mkdat.py SPK, gen.py SPT)
   INSTEAD of gam: gam_load picks it.  Each starts with the jump table of spcom.asm (+0 second, +3 progress, +9 objective, +12 ENTER, +15 draw, +18 chart,
@@ -882,3 +882,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - Tests (tesztrobot): ttf.py ram lang (switch, file, rates, signs), tdr.py ram seed (course against the bow), ter.py seed ram sea taps (rates).
   les2.py 9 hu can stick at step 53: the robot's aim misses the submarine at 2 km by 40..60 m (303 too), not a game bug.
   Pictures: test/doc/gen104.py lang.
+
+## BUILD 305 (Balázs 2026-12-25 23:41): SPECIAL OPERATIONS under CONTINUE CAREER
+- Main menu KARRIER FOLYTATÁSA opens a submenu: KÖVETKEZŐ KARRIERKÜLDETÉS, KÜLÖNLEGES BEVETÉSEK, VISSZA (menu.asm `cont_menu`, called from setc's mm_run
+  with its return address on the stack).  Only with car_rank < 5; a finished career goes straight on as before.  NEW GAME has 5 lines again (md_live, sp_live gone).
+- career_menu moved from setm.asm to menu.asm: setc is limited by pal16 (62 B left), menc has about 150 B left in gm_area.
+- Tests: ctm.py ram lang (new), sp1 / sp2 / spl adapted.  mn.py: NEXT PAGE is line 6 since 304.  rnd2.py is stale ("in game": one key short, also on 303).
+  Picture: test/doc/gen105.py lang.

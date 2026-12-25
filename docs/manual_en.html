@@ -101,9 +101,10 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <figcaption>Figure 1 – The main menu while there is no career (NEW GAME, SAVED GAMES, SETTINGS, EXIT GAME) and the game mode menu.</figcaption></figure>
 <figure class="half"><img src="img/v66_en_m1.png"> <img src="img/v61_en_cf.png">
 <figcaption>Figure 1d – Left: with a saved career, the first item of the main menu is CONTINUE CAREER, and PROGRESS appears too. Right: then NEW GAME → CAREER (35 MISSIONS) first warns that the current career is lost if it was not saved.</figcaption></figure>
+<figure><img src="img/v105_en_cont.png" style="width:36%"><figcaption>Figure 1g – The CONTINUE CAREER submenu: the next career mission, the special operations and BACK.</figcaption></figure>
 
 <table><tr><th style="width:32%%">Main menu</th><th>Function</th></tr>
-<tr><td>CONTINUE CAREER</td><td>Only there (at the top, selected) when a career is saved (THEDEEP.CAR): starts with the briefing of the career's next mission (Figure 1d).</td></tr>
+<tr><td>CONTINUE CAREER</td><td>Only there (at the top, selected) when a career is saved (THEDEEP.CAR). A submenu (Figure 1g): <b>NEXT CAREER MISSION</b> (starts with the briefing of the next mission), <b>SPECIAL OPERATIONS</b> (six separate operations, chapter 4) and BACK (to the main menu). A career finished with mission 35 has no submenu.</td></tr>
 <tr><td>NEW GAME</td><td>Choose a game mode (chapter 4). CAREER (35 MISSIONS) here always starts a new career.</td></tr>
 <tr><td>SAVED GAMES</td><td>Submenu: LOAD SAVED GAME and SAVE GAME to one of the five save slots; a save made from the menu saves the career (see below).</td></tr>
 <tr><td>PROGRESS</td><td>Only there when a career is saved. Submenu: <b>LOG AND HALL OF FAME</b> (the patrol log of your career and the five best careers, chapter 4), <b>MY UNIFORM</b> (the service record of the career: your jacket with rank and medals, with festive music, see below), <b>MY JOLLY ROGER</b> (the results of the career on a Jolly Roger, see below), <b>HISTORY</b> (watch the history scenes you have already seen again, chapter 4) and BACK (Figure 1e).</td></tr>
@@ -171,7 +172,7 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <div class="note warn"><b>Quitting:</b> in the game <kbd>ESC</kbd> or <kbd>STOP</kbd> = pause → while paused <kbd>M</kbd> = main menu → <b>EXIT GAME</b> = back to IS-BASIC.
 Save first (<kbd>F1</kbd>) if you want to go on later!</div>
 <p>In the game <kbd>ESC</kbd> or <kbd>STOP</kbd> pauses. While paused, <kbd>M</kbd> leaves the mission for the main menu, any other key resumes.</p>
-<p><b>Career and quitting.</b> You do not have to save the career yourself: the game saves it after every successful mission (THEDEEP.CAR). If you quit to the main menu during a mission, <b>CONTINUE CAREER</b> starts that mission again from its briefing. To keep the state in the middle of the mission too, save with <kbd>F1</kbd> before you quit and load it later. You can also save the career to a slot from the main menu (SAVED GAMES → SAVE GAME, see below).</p>
+<p><b>Career and quitting.</b> You do not have to save the career yourself: the game saves it after every successful mission (THEDEEP.CAR). If you quit to the main menu during a mission, <b>CONTINUE CAREER</b> → NEXT CAREER MISSION starts that mission again from its briefing. To keep the state in the middle of the mission too, save with <kbd>F1</kbd> before you quit and load it later. You can also save the career to a slot from the main menu (SAVED GAMES → SAVE GAME, see below).</p>
 <h3>Saving and loading: five save slots</h3>
 <p>During the game <kbd>F1</kbd> <b>saves</b> and <kbd>F2</kbd> <b>loads</b>. Both first open a page with the <b>five save slots</b>.
 Each slot shows what it holds: the game mode (training, free patrol, random mission, career), in the career the captain's name ("CAREER: BALAZS") and the mission number, and the day and time in game time. An empty slot reads "– EMPTY –".
@@ -200,7 +201,6 @@ There are now 35 missions in a new order, so a career begun with an older versio
 <tr><td>TRAINING</td><td>Ten short lessons on handling the boat, chosen in their own menu. For every step the message line says <b>which key</b> does what, and the game waits until you do it (see below).</td></tr>
 <tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another. Before you sail, you set up the patrol in a menu (see below).</td></tr>
 <tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit). It has a four-character <b>mission code</b>, which gives anyone the same mission (see below).</td></tr>
-<tr><td>SPECIAL OPERATIONS</td><td>Only there with a live career: six separate operations (photography, minelaying, human torpedoes, harbour raid) with decorations of their own (see below).</td></tr>
 <tr><td>CAREER (35 MISSIONS)</td><td>The story: 35 linked missions of rising difficulty, from November 1940 to 1944. Early missions take about 1–3 hours of real time (less with time acceleration); the big fleet missions at the end of the campaign can take 3–6 hours (the 64 km area means more sailing). Game time is much longer (time acceleration).</td></tr>
 </table>
 <h3>Random mission: the mission code</h3>
@@ -406,14 +406,14 @@ These pictures show the jacket at every point of the campaign where something ch
 
 <!--303-->
 <h3>Special operations</h3>
-<p><b>NEW GAME → SPECIAL OPERATIONS</b> offers six separate operations beside your career, with <b>four new kinds of task</b>: photography through the periscope, minelaying, human torpedoes and a harbour raid. They do not change the order or the number of the 35 missions, and they have decorations of their own.</p>
+<p><b>CONTINUE CAREER → SPECIAL OPERATIONS</b> offers six separate operations beside your career, with <b>four new kinds of task</b>: photography through the periscope, minelaying, human torpedoes and a harbour raid. They do not change the order or the number of the 35 missions, and they have decorations of their own.</p>
 <ul>
-<li>They need a <b>live career</b>: the menu item is there when you have a saved career that has not reached its end. After mission 35 the career is closed, so complete the operations <b>before</b> that!</li>
+<li>They need a <b>live career</b>: the submenu of CONTINUE CAREER is there when you have a saved career that has not reached its end. With a new career it is there as soon as you have entered the name. After mission 35 the career is closed, so complete the operations <b>before</b> that!</li>
 <li>You can start any of them at any time, <b>in any order</b>, and again after a failure. Losing the boat here does not touch your career.</li>
 <li>Those completed are marked <b>DONE</b> in the list. You can play them again, but the decoration is given only once.</li>
 <li>Tonnage sunk here is not added to the career total; the <b>decoration and a dagger on the Jolly Roger</b> are.</li>
 <li>You can save during an operation (<kbd>F1</kbd>), and each one ends with the <b>return to Malta</b>.</li></ul>
-<figure class="half"><img src="img/v103_en_mode.png"> <img src="img/v103_en_list.png"><figcaption>Figure 4r – Left, the game mode menu with a live career; right, the list of the six operations, two of them done.</figcaption></figure>
+<figure class="half"><img src="img/v105_en_cont.png"> <img src="img/v103_en_list.png"><figcaption>Figure 4r – Left, the CONTINUE CAREER submenu; right, the list of the six operations, two of them done.</figcaption></figure>
 <table style="page-break-inside:avoid"><tr><th style="width:27%">Operation</th><th style="width:19%">Start, time limit</th><th>Task</th></tr>
 <tr><td><b>PORTRAIT OF A CONVOY</b><br>February 1941</td><td>08:00, 14 hours</td><td>Photograph 3 different merchant ships of a convoy.</td></tr>
 <tr><td><b>THE MINE BARRIER</b><br>October 1941</td><td>02:00, 18 hours</td><td>Lay mines on the route of the convoy in the open sea; 2 ships must hit them.</td></tr>
@@ -530,7 +530,7 @@ The crew is on deck, a cheering crowd fills the quay, and fireworks rise over Va
 <figure><img src="img/v10_en_finale.png" style="width:72%"><figcaption>Figure 12 – The victory finale after mission 35.</figcaption></figure>
 
 <h3>Commander's name, patrol log, hall of fame</h3>
-<p>A <b>new career</b> is started by NEW GAME → CAREER (35 MISSIONS). If there is a career already, the game first warns: "THE CURRENT CAREER IS LOST IF NOT SAVED!", and only <b>START A NEW CAREER</b> starts the new one (BACK keeps the old one; Figure 1d). You can keep the old one first with SAVED GAMES → SAVE GAME and load it back from there later. An existing career is continued with CONTINUE CAREER in the main menu. When you start a new career the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
+<p>A <b>new career</b> is started by NEW GAME → CAREER (35 MISSIONS). If there is a career already, the game first warns: "THE CURRENT CAREER IS LOST IF NOT SAVED!", and only <b>START A NEW CAREER</b> starts the new one (BACK keeps the old one; Figure 1d). You can keep the old one first with SAVED GAMES → SAVE GAME and load it back from there later. An existing career is continued with CONTINUE CAREER → NEXT CAREER MISSION in the main menu. When you start a new career the game asks for the commander's name (up to 10 letters). You can <b>type the letters</b>, or <kbd>↑</kbd> <kbd>↓</kbd>
 (joystick up/down) steps the current letter (space, A–Z, Hungarian accented letters, digits). <kbd>→</kbd> or fire moves to the next letter, <kbd>←</kbd> goes back, <kbd>ERASE</kbd> or <kbd>DEL</kbd> rubs out the previous letter (to correct it), <kbd>ENTER</kbd> finishes. <kbd>ESC</kbd> cancels the name entry and takes you back to the CAREER menu; your old career and patrol log are kept.</p>
 <p>The main menu item <b>PROGRESS → LOG AND HALL OF FAME</b> first shows the <b>patrol log</b>: every mission of the career with its date, the tonnage and number of ships sunk, the number of aircraft shot down (AIR column) and
 how many tries it took; a yellow <b>B</b> after the tries marks a bonus task done. The mission in progress shows "UNDER WAY" and the tries so far. Totals (tonnage, ships, planes) are at the bottom. With more than 15 missions <kbd>SPACE</kbd> turns to the next page.</p>
@@ -1719,6 +1719,7 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <h2 class="brk">23. What changed? Features by version</h2>
 <p>The newest version is on top. The number of your own version is in the top right corner of the opening screen (after “BUILD”). The number in brackets is the chapter of this manual that describes the feature. The list has the new things you can see in the game and the important fixes; the full list is in <code>changelog.txt</code> (in Hungarian) and in the git history. Versions before BUILD 195 did not show their number yet.</p>
 <table class="recog"><tr><th style="width:21%">Version</th><th>New features</th></tr>
+<tr><td><b>BUILD 305</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>CONTINUE CAREER opens a submenu: next career mission, special operations, back (3)</li><li>SPECIAL OPERATIONS moved here from the NEW GAME menu (4)</li></ul></td></tr>
 <tr><td><b>BUILD 304</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>TORPEDO FAULTS: ON / OFF switch in the settings, ON by default (3, 11)</li><li>Half as many faulty torpedoes: about 5% duds, about 1.6% erratic on normal difficulty (11)</li><li>An erratic torpedo is shown by a bell, a message and a sand coloured mark on the chart, and time goes back to X1 (8, 11)</li></ul></td></tr>
 <tr><td><b>BUILD 303</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>SPECIAL OPERATIONS menu item with a live career: six new operations (4)</li><li>Photography through the periscope, minelaying, human torpedoes, a harbour raid; new key: ENTER (4)</li><li>A Sicilian harbour with ships at anchor, a net and guard boats (4)</li><li>Four new decorations on the jacket, daggers on the Jolly Roger, three new headlines in the Malta Dispatch (3, 4)</li><li>Ships and aircraft move evenly in the picture, not in jumps once a second (7)</li><li>Fix: the newspaper after a random mission shows the mission's own date (4)</li></ul></td></tr>
 <tr><td><b>BUILD 302</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Smooth turning: the view turns in every picture, not in jumps (10)</li><li>About a third more pictures a second near ships on machines with at least 320 KB of memory (20)</li></ul></td></tr>

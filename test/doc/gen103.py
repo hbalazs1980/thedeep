@@ -5,9 +5,8 @@ sys.path.insert(0, '/tmp/dt'); from spl import *
 lang, part = sys.argv[1], sys.argv[2]
 def save(n): e.shot(n); shutil.copy(e.d + '/%s.png' % n, '/tmp/sub/docs/img/v103_%s_%s.png' % (lang, n)); print(n, flush=True)
 if part == 'menu':                                                # mode menu, list with two of them done, orders
-    e = game(1024, lang, 9, 'g103m', stop='menu'); setlog(e, (0, 3)); e.goto(1); e.key('SPACE', 400)
-    for _ in range(3): e.key('DOWN', 30)
-    save('mode'); e.key('SPACE', 700); e.key('DOWN', 40); save('list')
+    e = game(1024, lang, 9, 'g103m', stop='menu'); setlog(e, (0, 3)); e.goto(0); e.key('SPACE', 400)
+    e.key('DOWN', 30); e.key('SPACE', 700); e.key('DOWN', 40); save('list')
     for i in range(2): e.key('SPACE', 1300); save('ord%d' % i)
 elif part == 'net':                                               # the harbour from the south by day: buoys of the net, anchored ships, town
     e = sp(2, 1024, lang, (0,), name='g103n')

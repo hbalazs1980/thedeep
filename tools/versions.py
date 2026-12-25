@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('305', '2026. dec. 25.', '25 Dec 2026',
+  ['A KARRIER FOLYTATÁSA almenüt nyit: következő karrierküldetés, különleges bevetések, vissza (3)', 'A KÜLÖNLEGES BEVETÉSEK az ÚJ JÁTÉK menüből ide került át (4)'],
+  ['CONTINUE CAREER opens a submenu: next career mission, special operations, back (3)', 'SPECIAL OPERATIONS moved here from the NEW GAME menu (4)']),
  ('304', '2026. dec. 25.', '25 Dec 2026',
   ['TORPEDÓHIBÁK: BE / KI kapcsoló a beállításokban, alapból BE (3, 11)', 'Feleannyi hibás torpedó: kb. 5% nem robban, normál nehézségen kb. 1,6% kóborol el (11)',
    'Az elkóborolt torpedót csengő, üzenet és homokszínű jel mutatja a térképen, az idő X1-re áll (8, 11)'],

@@ -840,6 +840,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'MENTÉS', 'SAVE GAME'),
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
+               ('o_cnext', 'KÖVETKEZŐ KARRIERKÜLDETÉS', 'NEXT CAREER MISSION'),
                ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER'),
                ('o_cin', 'TÖRTÉNELEM', 'HISTORY')],
        'rep': [('rp_t1', 'AZ ÚTVONALAD', 'YOUR ROUTE'), ('rp_t2', 'ELTELT:', 'ELAPSED:'),

@@ -12,33 +12,11 @@
         jp as_run               ; mis_tab+9: automatic save after a mission
         jp mm_run               ; mis_tab+12: main menu items
 
-career_menu:                    ; NEW GAME -> CAREER: always a new career
-        call career_load        ; (CONTINUE CAREER is in the main menu since
-        jr nz,.new              ; 2026-12-20, Balázs); one exists: confirm
-        ld hl,cf_def
-        call lsel
-        xor a
-        ld de,s_mcnew
-        call menu_run
-        or a
-        jr nz,.back             ; BACK / ESC
-.new:   call career_new
-        ld a,(ne_cancel)        ; name entry left with ESC
-        dec a
-        jr z,.back
-        ld a,GM_CAREER
-        ld (game_mode),a
-        ld a,0xFF               ; and its opening scene plays again (cine.asm)
-        ld (cin_last),a
-        jp mission_start
-.back:  ld a,4                  ; the NEW GAME menu, on CAREER
-        jp mode_menu2.again
-
 ; ---- MAIN MENU items (from menu.asm main_menu): with a career on the disk
 ; (THEDEEP.CAR) CONTINUE CAREER comes first (Balázs 2026-12-20: continuing
 ; it from NEW GAME -> CAREER was not logical).  A = line, in the 6-item
 ; numbering -> A = chosen line in the same numbering, 0xFF = ESC; CONTINUE
-; CAREER starts the next career mission from here.
+; CAREER opens its own menu (BUILD 305): the next mission, special operations.
 mm_run: call career_load        ; Z: there is one
         ld hl,mm_d4             ; no career: NEW GAME, SAVED GAMES, SETTINGS,
         ld de,mm_m4             ; EXIT (Balázs 2026-12-21: PROGRESS only with
@@ -73,11 +51,7 @@ mm_run: call career_load        ; Z: there is one
         jr z,.pr
         cp MM_CONT
         ret nz
-        pop hl                  ; CONTINUE CAREER: not back to main_menu
-        call log_load           ; the patrol log with the captain's name (was only
-        ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
-        ld (game_mode),a        ; next mission wrote an empty log over it,
-        jp mission_start        ; Balázs 2026-12-21)
+        jp cont_menu            ; CONTINUE CAREER (menu.asm)
 .pr:                            ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
         ld hl,pr_def+7
         ld de,o_cin_hu

@@ -319,70 +319,87 @@ set_ov: push hl
 mode_menu:                      ; NEW GAME and CAREER menus: setc overlay
         ld hl,mis_tab+6         ; (setm.asm, moved for code3 room 2026-12-19)
         jr set_ov
-; NEW GAME.  A = line in the 6-item numbering; the special operations (3) are
-; there only with a live career (Balázs 2026-12-25: "csak élő karrier esetén"),
-; it is setc's (career_menu, fp_menu's stub)
+; NEW GAME.  A = line
 mode_menu2:
         xor a
-.again: push af
-        call sp_live
-        pop bc
-        ld hl,md_live
-        ld a,b
-        jr c,.m
-        ld hl,md_def
-        cp 3
-        jr c,.m
-        dec a
-.m:     push hl
+.again: ld hl,md_def
         ld de,s_mmode
         call menu_run
-        pop hl
-        cp 5                    ; ESC (0xFF)
+        cp 4                    ; back, ESC (0xFF)
         jp nc,main_menu
-        ld c,a
-        ld a,(hl)
-        cp 6
-        ld a,c
-        jr z,.l
         cp 3
-        jr c,.l
-        inc a
-.l:     cp 5
-        jp nc,main_menu         ; back
-        cp 4
         jp z,career_menu
         or a
         jp z,train_menu
-        ld hl,sp_rq
+        ld hl,sp_rq             ; no special operation (setm.asm mm_run)
         ld (hl),0
         dec a
         jr nz,.gm
-        push hl
         call fp_menu            ; free patrol: setup first (fills mis_rec)
-        pop hl
         inc a
         ld a,1
-        jp z,.again             ; back: the free patrol line stays selected
+        jr z,.again             ; back: the free patrol line stays selected
         xor a
 .gm:    inc a
-        cp 3                    ; a special operation: a random mission with
-        jr nz,.g                ; another page before it (rndm.asm)
-        dec a
-        ld (hl),a
-.g:     ld (game_mode),a
+        ld (game_mode),a
         jp mission_start
-; carry: there is a career, and it is not over (captain)
-sp_live:
-        call career_load
-        ld a,5
-        jr nz,.n
-        ld a,(car_rank)
-.n:     cp 5
-        ret
 sp_rq:      db 0
 md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
-md_live:    db 6 : dw s_mtut, s_mfree, s_mrand, y_spec, s_mcar, s_mback
+career_menu:                    ; NEW GAME -> CAREER: always a new career
+        call career_load        ; (CONTINUE CAREER is in the main menu since
+        jr nz,.new              ; 2026-12-20, Balázs); one exists: confirm
+        ld hl,cf_def
+        call lsel
+        xor a
+        ld de,s_mcnew
+        call menu_run
+        or a
+        jr nz,.back             ; BACK / ESC
+.new:   call career_new
+        ld a,(ne_cancel)        ; name entry left with ESC
+        dec a
+        jr z,.back
+        ld a,GM_CAREER
+        ld (game_mode),a
+        ld a,0xFF               ; and its opening scene plays again (cine.asm)
+        ld (cin_last),a
+        jp mission_start
+.back:  ld a,3                  ; the NEW GAME menu, on CAREER
+        jp mode_menu2.again
+
+; CONTINUE CAREER, from setc's mm_run (its return address on the stack).  With a
+; live career (not yet captain) a menu (Balázs 2026-12-25): the next mission,
+; SPECIAL OPERATIONS, back; a finished one goes straight on
+cont_menu:
+        call career_load
+        ld a,(car_rank)
+        cp 5
+        jr nc,.c
+        ld hl,ct_def+1
+        ld de,o_cnext_hu
+        call lsp
+        ld hl,ct_def
+        ld de,s_mccont
+        xor a
+        call menu_run
+        cp 2
+        jr c,.g
+        xor a                   ; BACK / ESC: the main menu, on this line
+        ld (mm_l),a
+        jp mm_run
+.g:     or a
+        jr z,.c
+        ld (sp_rq),a            ; a special operation: a random mission with
+        pop hl                  ; another page before it (rndm.asm)
+        ld a,GM_RAND
+        jr .go
+.c:     pop hl                  ; not back to main_menu
+        call log_load           ; the patrol log with the captain's name (was only
+        ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
+.go:    ld (game_mode),a        ; next mission wrote an empty log over it,
+        jp mission_start        ; Balázs 2026-12-21)
+ct_def:     db 3 : dw 0, y_spec, s_mback
+
 ; main menu items (setc mm_run): with a career, CONTINUE CAREER first
 mm_pick:
         ld (mm_l),a             ; (set_ov loses A)
