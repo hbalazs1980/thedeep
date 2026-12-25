@@ -4,95 +4,50 @@
 K_F2    equ 0x26
 
 ; ---------------------------------------------------------------------
-title_screen:
-        call new_game_state
-        ; demo scene: sunset, ships around
-        ld a,18
-        ld (clk_hour),a
-        ld a,40
-        ld (clk_min),a
-        call clock_tod
-        ld hl,32000
-        ld (sub_x),hl
-        ld (sub_y),hl
-        call convoy_spawn
-        ; place demo ships around the sub at 2-6 km
-        ld ix,ships
-        ld iy,demo_pos
-        ld b,MAX_SHIPS
-.dp:    ld a,(ix+SH_TYPE)
-        or a
-        jr z,.dn
-        ld l,(iy+0)
-        ld h,(iy+1)
-        ld (ix+3),l
-        ld (ix+4),h
-        ld l,(iy+2)
-        ld h,(iy+3)
-        ld (ix+6),l
-        ld (ix+7),h
-.dn:    ld de,SH_SIZE
-        add ix,de
-        ld de,4
+; special mission point (MR_GOAL indexes sp_tab) -> HL = x, DE = y (m), IY -> record
+sp_point:
+        ld a,(mis_rec+MR_GOAL)
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        ld iy,sp_tab
         add iy,de
-        djnz .dp
-        ld a,1
-        ld (title_mode),a
-        xor a
-        ld (msg_timer),a
-        ld (msg_timer+1),a
-        ld a,(mus_tune)         ; the title tune may already play (opening screen)
-        cp low tune_title
-        call nz,music_title
-        jp yj_main_menu
+        ld h,(iy+0)
+        ld l,0
+        ld d,(iy+1)
+        ld e,l
+        ret
+; x, y (256 m; 64 km area), minutes (+0x80: only at night), radius (16 m)
+sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Husky)
+        db 162,106,3,25         ; 1: the airmen's dinghy
 
-demo_pos:
-        dw 32900,29200, 30200,28800, 35500,31000, 28500,33500
-        dw 33800,34900, 31100,35800, 27800,30300, 36500,33000
-
-; code3 texts (tutorial, echo sounder, save slots) of the current language
+; the overlay at tx_block of the current language: code3 texts and, before
+; them, the training texts (GM_TUT) or the mission extension (src/mex.asm)
 tx_load:
         ld a,(seg_y)
         ld b,a
-        ld a,(lang)
+        ld a,(game_mode)
         or a
-        ld a,D_TX_HU
-        jr z,.l
-        ld a,D_TX_EN
-.l:     ld hl,WIN+(tx_block-0x8000)
+        ld a,(lang)
+        jr nz,.m
+        add a,D_TX_HU-D_MEX_HU
+.m:     add a,D_MEX_HU
+        ld hl,WIN+(tx_block-0x8000)
         jp dat_load
 lang:   db 0
 
-draw_title_overlay:
-        cp 2
-        jr z,.over
-        ld a,3
-        ld (txt_fg),a
+; HL = a routine of the mission extension, called from code2; training and
+; the title picture: nothing, A = 0, Z, NC, HL = the range of the gun sight
+mx_go:  ld a,(game_mode)
+        or a
+        jr z,.no
+        ld a,(title_mode)
+        or a
+        jp z,yc_hl
         xor a
-        ld (txt_bg),a
-        ld de,s_name
-        push de
-        call strlen
-        add a,a
-        neg
-        add a,40
-        ld c,a
-        ld b,20
-        pop de
-        call pbig
-        ld b,40
-        ld de,s_title_sub
-        call pcentre_view
-        ld b,118
-        ld de,s_title_ent
-        jp pcentre_view
-.over:  ld a,3
-        ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
-        ld b,30
-        ld de,s_over1
-        jp pcentre_view
+.no:    ld hl,(gs_rng)
+        ret
 
 ; ---------------------------------------------------------------------
 new_game_state:
@@ -533,6 +488,7 @@ load_game:
         ld (tick_acc),a
         ld (game_over),a
         call clock_tod
+        call tx_load            ; the other mode's overlay (mex / training)
         call panel_init
         call status_bar
         ; a career save carries its captain, career and patrol log (Balázs:

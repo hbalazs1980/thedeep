@@ -278,9 +278,44 @@ rt_ev:      ds 4*RT_EV          ; point index, TE_*, x, y (256 m)
 rt_p:       ds 2*RT_MAX         ; x, y (256 m)
 th_rec:     ds TH_MAX*TH_SZ     ; (in place of 20 points: the save's layout stays)
 th_h:       db 0                ; hits of the mission (0 at its first torpedo)
-th_n:       db 0                ; torpedoes fired; LAST in the save: older ones
-                                ; end before it (0 = none, rt_init)
+th_n:       db 0                ; torpedoes fired; saves before BUILD 297 end
+                                ; before it (0 = none, rt_init)
+; mission extension (mex.asm, BUILD 298); saves of BUILD 297 end before it
+tg_h:       ds 4                ; coast targets: hits, bit 6 the train was hit,
+                                ; bit 7 destroyed
+tg_al:      db 0                ; minutes the coast battery stays alarmed
+tg_ms:      db 0                ; bits 0-3: target reported, 7: battery reported
+td_r:       ds 7                ; director at the last shot: 1, then angle, range,
+                                ; speed set, angle (byte), range, speed in truth
+tg_cnt:     db 0                ; coast targets destroyed (a train counts too)
 SAVE_END:
+td_f:       db 0                ; director field: 0 off, 1 type .. 4 speed, 5 ready
+bt_on:      db 0                ; on the bottom: 1 silent, 2 noisy, stuck
+tg_sh:      db 0                ; our shell at a coast target: 1 miss, 2 hit
+tg_fl:      db 0                ; frames of its burst / of the battery's flash
+tg_mf:      db 0
+MX_Z        equ $-th_n          ; zeroed by rt_init
+td_ty:      db 0
+td_an:      db 0
+td_rg:      db 0
+td_sp:      db 0
+td_ln:      db 0                ; th_n at the last look
+tg_n:       db 0xFF             ; nearest coast target within 7 km, 0xFF none
+tg_d:       dw 0                ; its distance
+cr_rl:      db 180              ; crew: reload time (s); cr_rp MUST follow
+cr_rp:      db 120              ; repair at sea, s a per cent
+cr_hy:      dw 7000             ; hydrophone range (m)
+cr_lv:      db 0
+cr_ol:      db 0
+; x, y (256 m): three viaducts of the Sicilian coast railway, Lampedusa
+TG_N        equ 4
+cg_tab:     db 59,13,0, 38,27,0, 18,35,0, 229,217,0 ; (0: view2.asm, no lighthouse)
+; mex.asm tables (here for room): ship types of the director; the fuel depot
+td_vt:  db 8,8,9,9,10           ; usual speeds
+td_sz:  db 16,18,13,9,7         ; TY_SIZE of the types
+tg_sd:  db -26,-11,0x86,6,  -7,8,0x88,8,  12,25,0x86,6
+        db -26,-11,2,2,  -7,8,2,2,  12,25,2,2,  -20,-18,9,4
+        db 40,45,3,3,  0x7F
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state
 tut_air:    db 0            ; 1: the weapons lesson wants the plane

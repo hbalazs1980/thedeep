@@ -7,7 +7,8 @@ hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.as
         ld bc,21*256
         ld a,1
         call scr_text
-        jr .e
+        ld b,22
+        jr .d
 .std:   ld de,k_title
         ld b,1
         ld a,2
@@ -20,7 +21,7 @@ hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.as
         inc hl
         ld a,d
         or e
-        jr z,.e
+        jr z,.d
         push hl
         push bc
         ld c,0
@@ -30,7 +31,12 @@ hk_entry:                       ; K page: keyc overlay, stub help_keys (logst.as
         pop hl
         inc b
         jr .l
-.e:     ld de,h_back
+.d:     ld de,s_kt5_hu          ; torpedo director (mex.asm), fixed keys as well
+        call ov_lang
+        ld c,0
+        ld a,1
+        call scr_text
+        ld de,h_back
         ld b,23
         ld a,1
         jp scr_ctext

@@ -228,7 +228,8 @@ help_task:                      ; body in the dmgc overlay (helpo.asm hp_entry)
         jp z,mis_phase
         ld a,(mis_rec+MR_TYPE)
         cp MT_RUN
-        call nz,objective_done
+        ld hl,objective_done
+        call nz,mx_go
         ld a,3
         ret nz
         jp mis_phase
@@ -267,16 +268,6 @@ help_tut:
         ld a,1
         jp scr_text
 ; print HL without leading spaces
-pnum_a:
-        call utoa
-        ld de,num_buf
-        ld b,4
-.s:     ld a,(de)
-        cp ' '
-        jr nz,.p
-        inc de
-        djnz .s
-.p:     jp pstr
 hp_pg:      db 0
 ph_last:    db 0xFF
 

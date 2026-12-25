@@ -35,12 +35,10 @@ mission_tick:
         ld a,(mis_state)
         or a
         jr nz,.ret
-        call objective_done
+        ld hl,objective_done    ; mex.asm (training: Z)
+        call mx_go
         jr z,.tl                ; not yet: only the time limit (2026-12-23: it was
                                 ; never checked before the objective was done)
-        ld a,(game_mode)
-        cp GM_TUT
-        ret z                   ; tutorial ends by its own steps
         ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.win
@@ -75,192 +73,6 @@ mission_tick:
         ld de,m_misok
         ld a,3
         jp post_msg
-
-; NZ when the objective of mis_rec is fulfilled
-objective_done:
-        ld a,(mis_rec+MR_TYPE)
-        or a
-        jr nz,.n0
-        ; tonnage: score_t (hundreds) >= goal * 10
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        ld de,10
-        call mul_hl_de
-        ex de,hl
-        ld hl,(score_t)
-        or a
-        sbc hl,de
-        jr nc,.yes
-        jr .no
-.n0:    ld b,a
-        ld hl,kills+T_TANKER
-        cp MT_TANK
-        jr z,.cnt
-        cp MT_DEST
-        jr nz,.nd
-        ld a,(kills+T_DESTROYER)
-        ld hl,kills+T_TORPBOAT
-        add a,(hl)
-        jr .cnt1
-.nd:    ld hl,kills+T_ESUB
-        cp MT_SUB
-        jr z,.cnt
-        cp MT_FLEET
-        jr z,.fleet
-        cp MT_RECON
-        jr z,.recon
-        cp MT_LAND
-        jr nc,.spec
-        ; run: reach the harbour
-        ld a,(docked)
-        or a
-        ret
-.cnt:   ld a,(hl)
-.cnt1:  ld c,a
-        ld a,(mis_rec+MR_GOAL)
-        ld b,a
-        ld a,c
-        cp b
-        jr nc,.yes
-.no:    xor a
-        ret
-.yes:   or 1
-        ret
-.fleet: ; own + friendly tonnage >= goal * 10
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
-        ld h,0
-        ld de,10
-        call mul_hl_de
-        ex de,hl
-        push de
-        ld hl,(score_t)
-        ld de,(team_t)
-        add hl,de
-        pop de
-        or a
-        sbc hl,de
-        jr nc,.yes
-        jr .no
-.recon: ; a merchant within 6 km for 15 game minutes
-        ld ix,ships
-        ld b,MAX_SHIPS
-.rl:    ld a,(ix+SH_TYPE)
-        or a
-        jr z,.rn
-        cp T_DESTROYER
-        jr nc,.rn
-        ld l,(ix+SH_DIST)
-        ld h,(ix+SH_DIST+1)
-        ld de,6000
-        or a
-        sbc hl,de
-        jr c,.near
-.rn:    ld de,SH_SIZE
-        add ix,de
-        djnz .rl
-        jr .no
-.near:  ld hl,mis_rcn
-        inc (hl)
-        ld a,(hl)
-        cp 15
-        jr c,.no
-        ld de,m_recon
-        ld a,3
-        call post_msg
-        jr .yes
-.spec:  ; special: lie stopped on the surface at the point (at night if asked)
-        call sp_point
-        push de
-        ld de,(sub_x)
-        call dsub
-        pop de
-        push hl
-        ld hl,(sub_y)
-        ex de,hl
-        call dsub
-        ex de,hl
-        pop hl
-        call approx_dist
-        push hl
-        call sp_point
-        pop hl
-        ld e,(iy+3)
-        ld d,0
-        ex de,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ex de,hl
-        or a
-        sbc hl,de
-        jp nc,.no               ; not at the point yet
-        ld de,t_spsurf
-        ld a,(sub_depth+1)
-        cp 6
-        jr nc,.sph
-        ld a,(sub_spd+1)
-        or a
-        jr z,.sst
-        inc a
-        jr nz,.sph
-.sst:   bit 7,(iy+2)
-        jr z,.snt
-        call is_night
-        ld de,t_spdark
-        jr nc,.sph
-.snt:   ld a,(mis_rcn)
-        or a
-        jr nz,.sp1
-        ld de,m_landgo
-        ld a,(mis_rec+MR_TYPE)
-        cp MT_LAND
-        jr z,.sg
-        ld de,m_rescgo
-.sg:    ld a,1
-        call post_msg
-.sp1:   ld hl,mis_rcn
-        inc (hl)
-        ld b,(hl)
-        push bc
-        call sp_point
-        pop bc
-        ld a,(iy+2)
-        and 0x7F
-        dec a
-        cp b
-        jp nc,.no
-        ld de,m_landok
-        ld a,(mis_rec+MR_TYPE)
-        cp MT_LAND
-        jr z,.so
-        ld de,m_rescok
-.so:    ld a,3
-        call post_msg
-        jp .yes
-.sph:   ld a,2
-        call post_msg
-        jp .no
-
-; special mission point (MR_GOAL indexes sp_tab) -> HL = x, DE = y (m), IY -> record
-sp_point:
-        ld a,(mis_rec+MR_GOAL)
-        add a,a
-        add a,a
-        ld e,a
-        ld d,0
-        ld iy,sp_tab
-        add iy,de
-        ld h,(iy+0)
-        ld l,0
-        ld d,(iy+1)
-        ld e,l
-        ret
-; x, y (256 m; 64 km area), minutes (+0x80: only at night), radius (16 m)
-sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Husky)
-        db 162,106,3,25         ; 1: the airmen's dinghy
 
 ; ---------------------------------------------------------------------
 ; training (KIKÉPZÉS): the step logic is in code3 (src/train.asm); the tour
@@ -330,6 +142,157 @@ echo_tick:
         xor a
 .p:     ld l,a
         ld h,0
-        call pnum_a
+        call dpnum
         ld de,s_spm
         jp pstr
+
+; ---------------------------------------------------------------------
+; the title picture (moved from game.asm 2026-12-25: room in page 0/1)
+title_screen:
+        call new_game_state
+        ; demo scene: sunset, ships around
+        ld a,18
+        ld (clk_hour),a
+        ld a,40
+        ld (clk_min),a
+        call clock_tod
+        ld hl,32000
+        ld (sub_x),hl
+        ld (sub_y),hl
+        call convoy_spawn
+        ; place demo ships around the sub at 2-6 km
+        ld ix,ships
+        ld iy,demo_pos
+        ld b,MAX_SHIPS
+.dp:    ld a,(ix+SH_TYPE)
+        or a
+        jr z,.dn
+        ld l,(iy+0)
+        ld h,(iy+1)
+        ld (ix+3),l
+        ld (ix+4),h
+        ld l,(iy+2)
+        ld h,(iy+3)
+        ld (ix+6),l
+        ld (ix+7),h
+.dn:    ld de,SH_SIZE
+        add ix,de
+        ld de,4
+        add iy,de
+        djnz .dp
+        ld a,1
+        ld (title_mode),a
+        xor a
+        ld (msg_timer),a
+        ld (msg_timer+1),a
+        ld a,(mus_tune)         ; the title tune may already play (opening screen)
+        cp low tune_title
+        call nz,music_title
+        jp yj_main_menu
+
+demo_pos:
+        dw 32900,29200, 30200,28800, 35500,31000, 28500,33500
+        dw 33800,34900, 31100,35800, 27800,30300, 36500,33000
+
+draw_title_overlay:
+        cp 2
+        jr z,.over
+        ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld de,s_name
+        push de
+        call strlen
+        add a,a
+        neg
+        add a,40
+        ld c,a
+        ld b,20
+        pop de
+        call pbig
+        ld b,40
+        ld de,s_title_sub
+        call pcentre_view
+        ld b,118
+        ld de,s_title_ent
+        jp pcentre_view
+.over:  ld a,3
+        ld (txt_fg),a
+        xor a
+        ld (txt_bg),a
+        ld b,30
+        ld de,s_over1
+        jp pcentre_view
+
+
+; ---------------------------------------------------------------------
+;  On the bottom: stopped, heavy, everything off -> bt_on 1: the escorts'
+;  hydrophones and ASDIC reach a quarter (land.asm wx_sonar).  2: something
+;  runs again, she is stuck in the mud until the ballast is blown.
+; code2, called by mx_tick: carry = message DE (mex.asm text), colour A
+bt_tick:
+        ld hl,sub_depth+1
+        ld a,(floor_d)
+        dec a
+        cp (hl)
+        jr c,.fl                ; depth >= floor
+.off:   ld hl,bt_on
+        ld a,(hl)
+        or a
+        ret z
+        ld (hl),0
+        ld de,mx_bup
+        jr .m1
+.fl:    ld a,(ballast)
+        cp 148                  ; neutral or light: she does not settle
+        jr c,.off
+        ld a,(hl)
+        cp 15
+        ccf
+        ret nc
+        ld a,(sub_spd+1)
+        inc a
+        cp 2
+        ld hl,bt_on
+        jr c,.slow
+        ld a,(hl)               ; under way over the bottom
+        or a
+        ret z
+.slow:  ld a,(telegraph)
+        dec a
+        ld c,a
+        ld a,(engine)
+        or c
+        ld c,a
+        ld a,(echo_on)
+        or c
+        jr z,.q
+        ld a,(hl)               ; not silent
+        or a
+        ret z
+        cp 2
+        jr z,.hold
+        ld (hl),2
+        ld de,mx_bnoi
+        ld a,(telegraph)
+        dec a
+        jr z,.m2
+        ld de,mx_bstk
+.m2:    ld a,3
+        jr .m
+.hold:  ld hl,0
+        ld (sub_spd),hl
+        ret                     ; NC
+.q:     ld a,(hl)
+        cp 1
+        jr z,.hold
+        ld (hl),1
+        ld a,FX_CREAK
+        ld b,PAN_C
+        call snd_play
+        ld de,mx_bon
+.m1:    ld a,1
+.m:     call .hold
+        scf
+        ret

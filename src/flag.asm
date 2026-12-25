@@ -50,6 +50,11 @@ fl_count:
         djnz .z
         pop af
         ld (hl),a
+        ld ix,car_log+1+28*4    ; targets on the coast (mex.asm tg_win): 7 bits
+        ld b,7
+        call ts_get.nb
+        ld a,l
+        ld (fl_n+3),a
         ld a,(mis_no)
         or a
         ret z

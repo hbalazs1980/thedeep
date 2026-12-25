@@ -10,11 +10,19 @@ rt_init:
 .z:     ld (hl),a
         inc hl
         djnz .z
-        ld (th_n),a
         inc a
         ld (hl),a               ; rt_iv = 1 minute
         inc hl
         ld (hl),a               ; rt_c
+        ld hl,th_n              ; torpedoes, mission extension
+        ld b,MX_Z
+.y:     ld (hl),0
+        inc hl
+        djnz .y
+        ld hl,120*256+180       ; an average crew (mex.asm cr_set changes it)
+        ld (cr_rl),hl
+        ld hl,7000
+        ld (cr_hy),hl
         ret
 
 ; once a game minute, from bn_tick (code3 mapped): a point every rt_iv
@@ -164,3 +172,74 @@ flag_view:
         push af
         ld a,D_FLGC
         jp ov_go
+
+; the weather changes (src/wxch.asm)
+wx_go:  push hl
+        ld hl,wc_entry
+        push af
+        ld a,D_WXC
+        jp ov_go
+
+; events.  Keep IX, IY.
+ev_dmg:                         ; ships.asm add_damage: keeps AF, BC
+        ld hl,alarm_t
+        ld (hl),ALARM_T
+        push af
+        push bc
+        ld a,TE_DMG
+        call rt_own
+        pop bc
+        pop af
+        ret
+ev_air: ld hl,air_k
+        inc (hl)
+        ld a,TE_AIR
+; A = event, at our own place
+rt_own: ld de,(sub_x)
+        ld hl,(sub_y)
+        ld e,h
+; A = event, D, E = x, y (256 m)
+rt_add: ld c,a
+        ld a,(game_mode)
+        or a
+        ret z
+        ld a,(rt_en)
+        cp RT_EV
+        ret nc
+        ld l,a
+        ld h,0
+        add hl,hl
+        add hl,hl
+        push de
+        ld de,rt_ev-4
+        add hl,de               ; the last event (0xFF, .. before the first)
+        pop de
+        ld a,c
+        and 3
+        jr nz,.new
+        ld a,(rt_en)            ; torpedoes and damage leave room for the rest
+        cp RT_EV-6
+        ret nc
+        ld a,(rt_n)
+        cp (hl)
+        jr nz,.new
+        inc hl
+        ld a,(hl)
+        dec hl
+        cp c
+        ret z
+.new:   inc hl
+        inc hl
+        inc hl
+        inc hl
+        ld a,(rt_n)
+        ld (hl),a
+        inc hl
+        ld (hl),c
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),e
+        ld hl,rt_en
+        inc (hl)
+        ret

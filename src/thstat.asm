@@ -8,8 +8,8 @@ ts_get: ld ix,car_log+1+10*4
         call .n
         ld (ts_h),hl
         ret
-.n:     ld hl,0
-        ld b,11
+.n:     ld b,11
+.nb:    ld hl,0
         ld de,-4
 .l:     ld a,(ix+0)
         rrca

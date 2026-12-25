@@ -5,13 +5,24 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en'] + ['tune%d' % i for i in range(6)]
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en', 'mex_hu', 'mex_en', 'tx_hu', 'tx_en'] + ['tune%d' % i for i in range(6)]
 # txm_hu / txm_en: the training-menu overlay code (trm) + that language's texts
-_PARTS = ('trm', 'txmt_hu', 'txmt_en')
+_PARTS = ('trm', 'txmt_hu', 'txmt_en', 'mex', 'mext_hu', 'mext_en')
 if os.path.exists(os.path.join(BIN, 'trm.bin')):
     _c = open(os.path.join(BIN, 'trm.bin'), 'rb').read()
     for _l in ('hu', 'en'):
         open(os.path.join(BIN, 'txm_%s.bin' % _l), 'wb').write(_c + open(os.path.join(BIN, 'txmt_%s.bin' % _l), 'rb').read())
+# mex_hu / mex_en: the mission extension (src/mex.asm) + its texts in the place of the
+# training texts, then the y_* texts of tx_hu / tx_en where they always are
+if os.path.exists(os.path.join(BIN, 'mex.bin')) and '--inc' not in sys.argv:
+    import re
+    _room = int(re.search(r'MEX_ROOM equ (\d+)', open(os.path.join(ROOT, 'src', 'gen', 'tut.inc')).read()).group(1))
+    _c = open(os.path.join(BIN, 'mex.bin'), 'rb').read()
+    for _l in ('hu', 'en'):
+        _d = _c + open(os.path.join(BIN, 'mext_%s.bin' % _l), 'rb').read()
+        assert len(_d) <= _room, 'mex too long: %d > %d' % (len(_d), _room)
+        open(os.path.join(BIN, 'mex_%s.bin' % _l), 'wb').write(
+            _d + bytes(_room - len(_d)) + open(os.path.join(BIN, 'tx_%s.bin' % _l), 'rb').read()[_room:])
 # ztuneN come from the assembler (SAVEBIN), so on a fresh clone they do not exist yet in the --inc pass
 _ASM = {'ztune%d' % i for i in range(3)}
 extra = sorted(_ASM | {f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS})

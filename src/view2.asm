@@ -84,6 +84,13 @@ set_shape:
 view_overlay:
         call gun_draw           ; gund.asm: deck gun / Lewis gun from the bridge
         call aim_draw           ; aim.asm (page 0/1): aiming aid mark, gun
+        ld hl,mx_draw           ; mex.asm: coast targets, torpedo director
+        call mx_go
+        jr nc,.nt
+        ld hl,td_rec3           ; a shot with the director (extp.asm)
+        ld a,SEG_PN
+        call zc_go
+.nt:
         ld a,(cur_shape)
         cp VS_RECT
         jr z,bridge_front
@@ -1166,6 +1173,11 @@ map_redraw:
         ; shown, as on a real chart
         ld ix,light_tab
         ld b,LIGHT_N
+        call .lh
+        ld ix,cg_tab            ; targets on the coast (mex.asm): red bars
+        ld b,TG_N
+        call .lh
+        jr .lx
 .lh:    push bc
         ld h,(ix+0)
         ld d,(ix+1)
@@ -1173,20 +1185,25 @@ map_redraw:
         ld e,l
         call mk_at
         jr c,.ln
-        ld bc,0x0200
+        ld a,(ix+2)
+        or a
+        ld bc,0x0201
+        jr z,.lt
+        dec c
         ld a,2
         call mk_box
         ld bc,0x0002
         ld a,2
         call mk_box
         ld bc,0
-        ld a,3
+.lt:    ld a,3
         call mk_box
 .ln:    pop bc
         ld de,3
         add ix,de
         djnz .lh
-        ; harbour
+        ret
+.lx:    ; harbour
         ld hl,PORT_X
         ld de,PORT_Y
         call map_xy
@@ -1732,7 +1749,7 @@ ml_x0:      dw 0
 ml_full:    db 1
 ml_lox:     dw 0xFFFF
 ml_loy:     dw 0
-ml_dirty    equ WIN+0x3E80      ; SEG_PN below the 200 shown lines, by remaining-row count (1..64)
+ml_dirty    equ WIN+0x3E7F      ; SEG_PN 0x3E80..0x3EBF, below the 200 shown lines: by remaining-row count (1..64)
 
 ; A = top pixel row, C = height: redraw those chart rows next second
 ml_mark:

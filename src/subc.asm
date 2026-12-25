@@ -472,3 +472,50 @@ ar_spot:
         ld a,FX_PLANE
         ld b,PAN_C
         jp snd_play
+
+; ---------------------------------------------------------------------
+; (run by mex.asm mx_tick, zc_hl)
+;  The crew: career missions won = experience.  0 green, 1 trained (5),
+;  2 seasoned (12), 3 veteran (22).  Reload 180 - 20 s, repair 120 - 15 s a
+;  per cent, hydrophone 7.0 + 0.7 km a level.  Other modes: level 0.
+cr_set: ld a,(game_mode)
+        cp GM_CAREER
+        ld b,0
+        jr nz,.s
+        ld a,(mis_no)
+        cp 5
+        jr c,.s
+        inc b
+        cp 12
+        jr c,.s
+        inc b
+        cp 22
+        jr c,.s
+        inc b
+.s:     ld a,b
+        ld (cr_lv),a
+        ld hl,7000
+        ld de,700
+        inc b
+        jr .n
+.l:     add hl,de
+.n:     djnz .l
+        ld (cr_hy),hl
+        add a,a
+        add a,a
+        ld b,a                  ; 4 * level
+        add a,a
+        add a,a
+        ld c,a                  ; 16
+        ld a,180
+        sub b
+        sub c
+        ld (cr_rl),a            ; 180, 160, 140, 120
+        ld a,(cr_lv)
+        ld b,a
+        ld a,120
+        sub c
+        add a,b
+        ld (cr_rp),a            ; 120, 105, 90, 75
+        ret
+

@@ -543,3 +543,73 @@ esi_rnd:
         add a,0x20
         ld d,a
         ret
+
+; ---- a torpedo left while the director was set (mex.asm mx_draw; C = byte
+; bearing of its gate): keep the estimate and the truth, i.e. the nearest
+; enemy within 20 degrees, for the torpedo analysis
+td_rec3:
+        ld b,MAX_SHIPS
+        ld ix,ships
+        ld iy,0
+        ld e,15
+.l:     ld a,(ix+SH_TYPE)
+        or a
+        jr z,.n
+        cp T_ALLYSUB
+        jr c,.t
+        cp T_HOSP
+        jr c,.n
+.t:     ld a,(ix+SH_SEEN)
+        dec a
+        jr nz,.n
+        ld a,(ix+SH_BRG+1)
+        sub c
+        jp p,.p
+        neg
+.p:     cp e
+        jr nc,.n
+        ld e,a
+        push ix
+        pop iy
+.n:     push de
+        ld de,SH_SIZE
+        add ix,de
+        pop de
+        djnz .l
+        ld a,iyh
+        or iyl
+        ret z
+        ld hl,td_r
+        ld (hl),1
+        inc hl
+        ld a,(td_an)
+        ld (hl),a
+        inc hl
+        ld a,(td_rg)
+        ld (hl),a
+        inc hl
+        ld a,(td_sp)
+        ld (hl),a
+        inc hl
+        ld a,(iy+SH_BRG+1)      ; angle: 128 - (course - bearing)
+        sub (iy+SH_HEAD)
+        add a,128
+        ld (hl),a
+        inc hl
+        push hl
+        ld l,(iy+SH_DIST)
+        ld h,(iy+SH_DIST+1)
+        ld de,50
+        add hl,de
+        ld de,100
+        call div16
+        ld a,l
+        pop hl
+        ld (hl),a
+        inc hl
+        ld a,(iy+SH_SPD)
+        rla
+        ld a,(iy+SH_SPD+1)
+        adc a,0
+        ld (hl),a
+        ret

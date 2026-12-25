@@ -397,8 +397,9 @@ fire_torpedo:
         ld a,(reserve)
         or a
         jr z,.nores
-        ld (hl),180             ; reload time (s)
         ld b,a
+        ld a,(cr_rl)            ; reload time (s), by the crew (mex.asm)
+        ld (hl),a
         ld a,(game_mode)        ; a lesson never runs out of torpedoes: 4 and 10
         cp GM_TUT               ; wait for a sinking, with all 8 gone they could
         jr z,.nores             ; not be finished (deep test 2026-12-24)

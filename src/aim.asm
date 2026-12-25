@@ -20,9 +20,6 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ld a,(cur_shape)
         cp 2                    ; VS_BINO: no mark in the binoculars
         ret z
-        ld a,(gs_on)            ; nor in the gun / Lewis sights: no torpedo
-        or a                    ; from there (Balázs 2026-12-22)
-        ret nz
         ld a,0xFF
         ld (aim_best),a
         ld a,(aim_sl)           ; C = the last target's slot counter (+0x80: locked)
@@ -88,6 +85,9 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ld a,(aim_best)
         inc a
         ret z
+        ld a,(gs_on)            ; no mark in the gun / Lewis sights: no torpedo
+        or a                    ; from there (Balázs 2026-12-22); gs_draw prints
+        ret nz                  ; the range of the ship picked here
         ld ix,(aim_ix)
         ; lead (1/65536 turns) = Vt * sin(course - bearing) * 117 / 64
         ld a,(ix+SH_BRG+1)

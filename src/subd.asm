@@ -113,9 +113,10 @@ rp_tick:
 .go:    ld (hl),0
         ld hl,rp_acc
         inc (hl)
-        ld a,(hl)
-        cp 120
-        ret c
+        ld a,(cr_rp)            ; 120 s, less with a good crew (mex.asm)
+        dec a
+        cp (hl)
+        ret nc
         ld (hl),0
         call rp_low
         jr z,.done

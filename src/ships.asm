@@ -608,8 +608,10 @@ msg_convoy:
         set 7,h                 ; bit 7: a report exists
         ld (rc_t),hl
         call deg_from_byte      ; HL = degrees
-        push hl
         ld de,m_convoy
+; DE = message, HL = degrees to print after it; normal time, a beep
+msg_brg:
+        push hl
         ld a,1
         call game_msg
         ld a,' '
@@ -726,7 +728,7 @@ ship_seen_check:
         jr c,.hyd
         ld (ix+SH_SEEN),1
         ret
-.hyd:   ld hl,7000
+.hyd:   ld hl,(cr_hy)           ; 7000 m, more with a good crew (mex.asm)
         or a
         sbc hl,de
         ret c

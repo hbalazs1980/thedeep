@@ -58,18 +58,94 @@ tq_page:
         cp GM_CAREER
         jr nz,.k
         ld de,tq_k_hu
-        ld b,22
+        ld b,23
         ld c,1
         call tq_lab
         call ts_get
         ld hl,(ts_f)
         ld de,(ts_h)
         call tq_cn2
-.k:     ld de,s_space
+.k:     call tq_dir
+        ld de,s_space
         ld b,24
         ld a,2
         call scr_ctext
         jp scr_wait
+
+; the last shot with our own torpedo director (mex.asm, extp.asm td_rec3):
+; the estimate and the truth
+tq_dir: ld a,(td_r)
+        or a
+        ret z
+        ld de,tq_e_hu
+        ld b,21
+        ld c,1
+        call tq_lab
+        ld a,(td_r+1)           ; 10 degrees; 19..35: 170..10 to the left
+        cp 19
+        ld c,0
+        jr c,.r
+        neg
+        add a,36
+        inc c
+.r:     ld l,a
+        ld h,0
+        ld de,10
+        push bc
+        call mul_hl_de
+        pop bc
+        ld ix,td_r+2
+        call .row
+        ld de,tq_v_hu
+        ld b,22
+        ld c,1
+        call tq_lab
+        ld a,(td_r+4)           ; byte angle, + = to the right
+        ld c,0
+        or a
+        jp p,.p
+        neg
+        inc c
+.p:     ld l,a
+        ld h,0
+        ld de,45
+        push bc
+        call mul_hl_de
+        ld de,16
+        add hl,de
+        ld de,32
+        call div16
+        pop bc
+        ld ix,td_r+5
+.row:   push ix                 ; HL = degrees, C = 1: left; IX: range, speed
+        push bc
+        ld a,2
+        ld (txt_fg),a
+        ld b,3
+        call pnum
+        pop bc
+        ld de,tq_dr_hu
+        dec c
+        jr nz,.s
+        ld de,tq_dl_hu
+.s:     call tq_str
+        pop ix
+        push ix
+        ld l,(ix+0)
+        ld h,0
+        ld de,100
+        call mul_hl_de
+        ld b,5
+        call pnum
+        ld de,tq_m
+        call pstr
+        pop ix
+        ld l,(ix+1)
+        ld h,0
+        ld b,4
+        call pnum
+        ld de,tq_kn_hu
+        jp tq_str
 
 ; label DE (pair) at B, C in colour 1
 tq_lab: call ov_lang

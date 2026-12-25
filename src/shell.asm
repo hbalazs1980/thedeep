@@ -53,7 +53,10 @@ sh_land:
 .ms:    ld l,(iy+SH_BRG)        ; a miss: the column at her (short: in front,
         ld h,(iy+SH_BRG+1)      ; over: behind her, gs_sb)
         ld (sh_tb),hl
-.nm:    ld b,0
+.nm:    ld hl,mx_land           ; mex.asm: on a target of the coast
+        call mx_go
+        ret c
+        ld b,0
         ld a,FX_SPLASH          ; the splash
         call snd_play
         ld a,40

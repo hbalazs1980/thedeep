@@ -946,7 +946,7 @@ mine_tick:
         push bc
         ld l,c
         ld h,0
-        call pnum_a
+        call dpnum
         ld de,m_minem
         call pstr
         pop bc
@@ -1091,7 +1091,14 @@ wx_vis:
 
 ; HL = asdic range -> rough sea: x3/4, gale: x1/2
 wx_sonar:
-        ld a,(sea_state)
+        ld a,(bt_on)            ; silent on the bottom (mex.asm): a quarter
+        dec a
+        jr nz,.w
+        srl h
+        rr l
+        srl h
+        rr l
+.w:     ld a,(sea_state)
         cp 2
         ret c
         ld d,h
@@ -2230,19 +2237,25 @@ floor_tick:
 ; A = dx -> NZ if land at (cx + dx, cy + dy); off the map = sea
 .test:  ld hl,(fl_cell)
         add a,l
-        add a,a
-        inc a
-        ld l,a
+        cp 64
+        jr nc,.sea
+        add a,a                 ; cell -> 256 m: x 4 (until BUILD 297 x 2, the
+        add a,a                 ; scale of the former 32 km area: the seabed did
+        ld l,a                  ; not follow the coasts)
         ld a,(fl_dy)
         add a,h
+        cp 64
+        jr nc,.sea
         add a,a
-        inc a
+        add a,a
         ld d,a
         ld e,0
         ld h,l
         ld l,e
         call land_at
         or a
+        ret
+.sea:   xor a
         ret
 ; A = (cx*7 xor cy*13) and 255
 .hash:  ld hl,(fl_cell)

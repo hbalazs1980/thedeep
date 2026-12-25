@@ -37,7 +37,9 @@ fire_gun:
         ld (sh_tgt),hl
         xor a
         ld (gs_res),a
-        ld hl,(gs_rng)          ; no ship there: it falls at the set range
+        ld hl,mx_fire           ; no ship there: a target on the coast (mex.asm)
+        call mx_go              ; or it falls at the set range
+        xor a
         jr .fly
 .tg:    ld (sh_tgt),iy
         ld hl,gs_chk            ; subc.asm: set range against her range

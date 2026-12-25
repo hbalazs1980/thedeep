@@ -791,3 +791,18 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Room: code2 2 B, code3 full, prog_end 0x7FE9 of 0x7FEE, subc ~73 B, subd ~20 B, extp ~800 B, repc ~780 B, logc ~20 B, flgc ~2.4 KB, wxc ~3 KB.
   - Tests (tesztrobot): tqa.py ram lang (every outcome, save / load, counters), tqb.py (fail page, log file), tqc.py (ashore, chart open, salvo,
     hospital ship), al.py (friendly units at the start).  Pictures: test/doc/gen97.py (language-neutral), gen97t.py hu|en.
+- BUILD 298 (his "Mindet csinald meg"): own torpedo director, coast targets, lying on the bottom, experienced crew.  Rules and numbers:
+  docs of the project folder, .wip/negy_funkcio_szabalyok.md.
+  - `mex.asm` = overlay in the place of the training texts (tx_hu / tx_en, 3036 bytes: MEX_ROOM); DAT entries mex_hu / mex_en = its code + the
+    one-language texts (gen.py MEX) + the y_* texts, joined by tools/mkdat.py.  `tx_load` (game.asm) picks mex_* or, in a lesson, tx_*.
+    `mx_go` = HL a mex routine, from code2 (in lessons / title: A = 0, Z, NC).  From mex only code3 and, by xc_hl, code2 may be called.
+  - Director keys 8 / 9 / 0 are fixed (td_keys), drawing mx_draw (from view2), estimate record td_rec3 (extp), analysis rows in torpq.asm.
+  - Coast targets tg_* : state tg_h (4), tg_al, tg_ms saved; career counter = bit 12 of the tons words car_log 22..28 (7 bits).
+  - Bottom: bt_tick (mtick.asm); escorts' submerged range / 4 in land.asm wx_sonar.  Crew: cr_set (subc.asm) at the mission start: cr_rl, cr_rp, cr_hy.
+  - OLD BUGS FIXED: (1) floor_tick read land_map at half scale since the 64 km area, so the depths did not follow the coasts;
+    (2) TARGET AT in the gun sight kept the ship picked before the sight was opened; (3) CRASH: ml_dirty was WIN+0x3E80 and is indexed 1..64, so a
+    mark in the top row of the X1 chart overwrote the first byte of subp (0xFEC0), which runs when a plane may start.  Now 0x3E7F.
+  - Room: prog_end 20 B, code2 4, subc 2, subd 18, mex 14 B.  THEDEEP.COM 32490 bytes.
+  - Tests (tesztrobot): mxa / mxb / mxc / mxs / mxe ram lang, mxd.py seed n (director hits), mxm.py seed ram lang [x] (random keys; x = names the key
+    after which it hangs), flr.py (seabed against land.py), kp.py (K page).  BD=<build dir>/ in emu.py runs an older build.
+    A pc / stack trace at the instruction level (emulator commands `step`, `bt`) found the crash.  Pictures: test/doc/gen98.py lang a|b.

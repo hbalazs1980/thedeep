@@ -735,6 +735,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('d_norep', '6: VÉSZJAVÍTÁS 60%-IG, TÖBB A DOKKBAN', '6: REPAIR AT SEA TO 60%, MORE IN DOCK'),
                ('d_repon', 'JAVÍTÓCSAPAT MUNKÁBAN (60%-IG)', 'REPAIR PARTY AT WORK (UP TO 60%)'),
                ('d_allok', 'A HAJÓ ÉP, NINCS SÉRÜLÉS.', 'THE BOAT IS UNDAMAGED.'),
+               ('o_dcst', 'PARTI CÉLPONTOK:', 'COAST TARGETS:'),
                ('o_dair', 'LELŐTT REPÜLŐGÉPEK:', 'AIRCRAFT SHOT DOWN:'),
                ('s_ok', 'KÜLDETÉS TELJESÍTVE', 'MISSION ACCOMPLISHED'),
                ('s_fail', 'KÜLDETÉS SIKERTELEN', 'MISSION FAILED'),
@@ -818,7 +819,9 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('d_7', 'EMLÍTÉS A HADIJELENTÉSBEN', 'MENTIONED IN DESPATCHES'),
                ('o_utit', 'ZUBBONYOM', 'MY UNIFORM'), ('o_unone', 'CSAK KARRIER ESETÉN ÉRHETŐ EL.', 'AVAILABLE IN A CAREER ONLY.'),
                ('o_unone2', 'KEZDJ KARRIERT A JÁTÉKMÓD MENÜBEN!', 'START ONE IN THE GAME MODE MENU!'),
-               ('o_ubon', 'BÓNUSZFELADATOK: ', 'BONUS TASKS: '), ('o_u10', '/10', '/10'),
+               ('o_ubon', 'BÓNUSZ: ', 'BONUS: '),
+               ('o_ucr', 'LEGÉNYSÉG: ', 'CREW: '), ('o_cr0', 'KEZDŐ', 'GREEN'), ('o_cr1', 'GYAKORLOTT', 'TRAINED'),
+               ('o_cr2', 'TAPASZTALT', 'SEASONED'), ('o_cr3', 'VETERÁN', 'VETERAN'), ('o_u10', '/10', '/10'),
                # bonus-only medals (2026-12-21, career.asm bheld); 'KITÜNTETÉS: ' + name <= 39
                ('o_m0', 'GÖRÖG HÁBORÚS KERESZT', 'GREEK WAR CROSS'),
                ('o_m1', 'LENGYEL VITÉZSÉGI KERESZT', 'POLISH CROSS OF VALOUR'),
@@ -855,7 +858,10 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('tq_o8', 'MELLÉ: RENDELLENESEN FUTOTT', 'MISSED: IT RAN WILD'),
                ('tq_s0', ' M-REL AZ ORRA ELŐTT', ' M AHEAD OF HER BOW'),
                ('tq_s1', ' M-REL A FARA MÖGÖTT', ' M ASTERN OF HER'),
-               ('tq_s2', ' M-RE MELLETTE', ' M ALONGSIDE')],
+               ('tq_s2', ' M-RE MELLETTE', ' M ALONGSIDE'),
+               # the last shot with our own director
+               ('tq_e', 'BECSLÉS: ', 'ESTIMATE:'), ('tq_v', 'VALÓS:   ', 'ACTUAL:  '),
+               ('tq_dr', '° JOBBRA', '° RIGHT '), ('tq_dl', '° BALRA ', '° LEFT  '), ('tq_kn', ' CS', ' KN')],
        'rnd': [('rn_t', 'KÜLDETÉSKÓD', 'MISSION CODE'),
                ('rn_1', 'EZZEL A KÓDDAL MINDENKI UGYANAZT', 'WITH THIS CODE EVERYBODY GETS'),
                ('rn_2', 'A KÜLDETÉST KAPJA.', 'THE SAME MISSION.'),
@@ -890,6 +896,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('s_kt2', 'F1: ALAPHELYZET  ESC: MENTÉS, VISSZA', 'F1: DEFAULTS   ESC: SAVE AND BACK'),
                ('s_kt3', 'NYOMJ ÚJ BILLENTYŰT!', 'PRESS THE NEW KEY!'),
                ('s_kt4', 'A JOYSTICK ÉS A MENÜK NEM VÁLTOZNAK.', 'JOYSTICK AND MENUS ARE NOT CHANGED.'),
+               ('s_kt5', '8/9/0     TORPEDÓIRÁNYÍTÓ: MEZŐ, -, +', '8/9/0     TORPEDO DIRECTOR: FIELD, -, +'),
                ],
        'log': [('o_lair', ' GÉP', ' PLANES'), ('o_ndel', 'ERASE/DEL: TÖRLÉS   ESC: MÉGSE', 'ERASE/DEL: RUB OUT   ESC: CANCEL')]}
 # bonus tasks (2026-12-21, src/bonus.asm): task texts by number 1..10 and the common
@@ -944,6 +951,52 @@ for lab, hu, en in TMS:
 _tl.append('TXM_LEN equ %d' % len(_mh))
 wbin('txmt_hu.bin', _mh)
 wbin('txmt_en.bin', _me)
+# mission extension (src/mex.asm, BUILD 298): its texts, one language at a time, both
+# padded alike; tools/mkdat.py joins code + these + the y_* texts of tx_hu / tx_en
+MEX = [
+ ('mx_crew', 'A LEGÉNYSÉG TAPASZTALTABB LETT!', 'THE CREW HAS GAINED EXPERIENCE!'),
+ ('mx_bon', 'A FENÉKEN FEKSZÜNK. CSEND A HAJÓN.', 'ON THE BOTTOM. SILENCE IN THE BOAT.'),
+ ('mx_bup', 'ELEMELKEDTÜNK A FENÉKRŐL.', 'WE ARE OFF THE BOTTOM.'),
+ ('mx_bstk', 'FÚJD KI A BALLASZTOT (S): FENÉKEN ÜLSZ', 'BLOW THE BALLAST (S): ON THE BOTTOM'),
+ ('mx_bnoi', 'ZAJ A HAJÓN: MEGHALLHATNAK!', 'NOISE IN THE BOAT: THEY MAY HEAR US!'),
+ ('mx_tty', '9/0 TÍPUS: ', '9/0 TYPE: '),
+ ('mx_tan', '9/0 SZÖG: ', '9/0 ANGLE: '),
+ ('mx_trg', '9/0 TÁVOLSÁG: ', '9/0 RANGE: '),
+ ('mx_tsp', '9/0 SEBESSÉG: ', '9/0 SPEED: '),
+ ('mx_trdy', 'ELŐTARTÁS ', 'LEAD '),
+ ('mx_tfar', 'TÚL MESSZE: 4,5 KM-T FUT', 'TOO FAR: IT RUNS 4.5 KM'),
+ ('mx_trun', '°  FUTÁS ', '°  RUN '),
+ ('mx_ts', ' S', ' S'),
+ ('mx_tm', ' M', ' M'),
+ ('mx_tkn', ' CS', ' KN'),
+ ('mx_tr', ' JOBBRA', ' RIGHT'),
+ ('mx_tl', ' BALRA', ' LEFT'),
+ ('mx_n0', 'TEHERHAJÓ', 'FREIGHTER'),
+ ('mx_n1', 'TARTÁLYHAJÓ', 'TANKER'),
+ ('mx_n2', 'ROMBOLÓ', 'DESTROYER'),
+ ('mx_n3', 'TORPEDÓNASZÁD', 'TORPEDO BOAT'),
+ ('mx_n4', 'TENGERALATTJÁRÓ', 'SUBMARINE'),
+ ('mx_gbr', 'VASÚTI HÍD A PARTON:', 'RAILWAY BRIDGE ON THE COAST:'),
+ ('mx_gde', 'ÜZEMANYAGTÁROLÓ A PARTON:', 'FUEL DEPOT ON THE COAST:'),
+ ('mx_gtr', 'VONAT KÖZELEDIK A HÍDHOZ!', 'A TRAIN IS COMING TO THE BRIDGE!'),
+ ('mx_gbat', 'PARTI ÜTEG LŐ RÁNK! MERÜLJ, VAGY EL!', 'A SHORE BATTERY! DIVE OR GET AWAY!'),
+ ('mx_gtrn', 'A LŐSZERVONAT FELROBBANT!', 'THE AMMUNITION TRAIN BLEW UP!'),
+ ('mx_gho', 'TALÁLAT A HÍDON!', 'A HIT ON THE BRIDGE!'),
+ ('mx_ghd', 'TALÁLAT A TÁROLÓN!', 'A HIT ON THE DEPOT!'),
+ ('mx_gxb', 'A HÍD LEOMLOTT!', 'THE BRIDGE IS DOWN!'),
+ ('mx_gxd', 'A TÁROLÓ LÁNGOKBAN ÁLL!', 'THE DEPOT IS ON FIRE!'),
+]
+_xh, _xe = [], []
+for lab, hu, en in MEX:
+    assert len(hu) <= 40 and len(en) <= 40, lab
+    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    _tl.append('%s equ MEX_BASE+%d' % (lab, len(_xh)))
+    _xh += e_hu + [0] * (n - len(e_hu))
+    _xe += e_en + [0] * (n - len(e_en))
+_tl += ['MEX_TLEN equ %d' % len(_xh), 'MEX_ROOM equ %d' % _offs['y_radar']]
+wbin('mext_hu.bin', _xh)
+wbin('mext_en.bin', _xe)
 w('tut.inc', _tl)
 wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)

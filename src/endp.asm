@@ -55,7 +55,20 @@ debrief_stats:
         ld a,3
         ld (txt_fg),a
         ld a,(air_k)
-        ld l,a
+        call .n4
+        ld a,(tg_cnt)           ; targets on the coast (mex.asm)
+        or a
+        ret z
+        ld de,o_dcst_hu
+        call ov_lang
+        ld b,17
+        ld c,4
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,(tg_cnt)
+.n4:    ld l,a
         ld h,0
         ld b,4
         jp pnum

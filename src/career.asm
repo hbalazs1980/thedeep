@@ -193,7 +193,28 @@ ca_uniform:
         ld de,o_u10_hu
         call lgc
         call pstr
-.u2:    ld de,s_umis_hu
+.u2:    ld de,o_ucr_hu          ; the crew by the missions won (subc.asm cr_set)
+        call lgc
+        ld b,20
+        ld c,18
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,(mis_no)
+        ld de,o_cr0_hu
+        cp 5
+        jr c,.cr
+        ld de,o_cr1_hu
+        cp 12
+        jr c,.cr
+        ld de,o_cr2_hu
+        cp 22
+        jr c,.cr
+        ld de,o_cr3_hu
+.cr:    call lgc
+        call pstr
+        ld de,s_umis_hu
         call ov_lang
         ld b,21
         ld c,2

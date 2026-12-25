@@ -903,7 +903,7 @@ subp:
 subp_end:
         SAVEBIN "../build/dat/subp.bin",subp,subp_end-subp
         ASSERT subp_end <= WIN+0x4000
-        ASSERT ml_dirty+64 <= subp
+        ASSERT ml_dirty+64 < subp     ; index 1..64 (64 hit the first byte of subp until BUILD 297: crash)
 
 ; ---------------------------------------------------------------------
 ;  subq: in-game overlay in SEG_VA after LPT A (0x3950-0x39FF, video_init
@@ -938,7 +938,7 @@ extp:
         INCLUDE "extp.asm"
 extp_end:
         SAVEBIN "../build/dat/extp.bin",extp,extp_end-extp
-        ASSERT extp_end <= ml_dirty
+        ASSERT extp_end <= ml_dirty+1
 
         ORG tx_block
 trm:
@@ -947,6 +947,14 @@ trm_end:
 TXM_BASE:                               ; texts follow (tools/mkdat.py joins txmt_hu/en)
         SAVEBIN "../build/dat/trm.bin",trm,trm_end-trm
         ASSERT trm_end-trm+TXM_LEN <= TX_LEN
+
+        ORG tx_block
+mex:
+        INCLUDE "mex.asm"
+mex_end:
+MEX_BASE:                               ; texts follow (tools/mkdat.py: mext_hu/en, then
+        SAVEBIN "../build/dat/mex.bin",mex,mex_end-mex ; the y_* texts at y_radar)
+        ASSERT mex_end-mex+MEX_TLEN <= MEX_ROOM
 
         ORG tx_block
 echoc:

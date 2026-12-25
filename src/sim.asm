@@ -442,6 +442,10 @@ sim_tick:
         call mine_tick
         call wx_heave
         call son_tick
+        ld hl,cr_set            ; subc.asm: the crew
+        call zc_hl
+        ld hl,mx_tick           ; mex.asm: bottom, crew, coast targets
+        call mx_go
         ld hl,nf_tick           ; decoy, repair, (subd.asm)
         call zc_hl
         ld hl,air3              ; enemy aircraft (air.asm overlay)
