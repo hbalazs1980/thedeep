@@ -13,7 +13,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
- ('299–300', '2026. dec. 25.', '25 Dec 2026',
+ ('299–301', '2026. dec. 25.', '25 Dec 2026',
   ['Vitorlás szkúnerek, némelyik rejtett ágyúval (14)', 'Nehéz fokozaton két romboló összehangoltan támad (14)',
    'Máltai Hírlap: újságoldal a küldetésedről (4)', 'Az utánpótlás mérlege: a sikereid gyengítik, a sikertelenség erősíti a következő kíséretet (4)',
    'Részletesebb parti löveg (14)', 'Ez a fejezet a kézikönyvben (23)'],
