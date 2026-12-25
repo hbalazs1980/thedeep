@@ -75,6 +75,45 @@ rud_bud equ $-2
         ld (sub_head),hl
         ret
 
+; every loop, after the ticks: this picture's share of the second's turn
+; (BUILD 302: she turned in one jump a game second, 11..22 pixels twice a
+; second, however fast the pictures came).  rud_pool = not yet handed out,
+; the rest of it goes over the 24 - tick_acc frames until the next tick.
+rud_step:
+        ld hl,0                 ; rud_pool
+rud_pool equ $-2
+        ld a,h
+        or l
+        ret z
+        ld a,(tick_acc)
+        cpl
+        add a,25                ; 24 - tick_acc
+        ld e,a
+        ld d,0
+        ld a,0                  ; frames since the last loop
+rud_df  equ $-1
+        cp e
+        jr nc,.all
+        ld l,a
+        ld h,d
+        call div_frac
+        ld hl,(rud_pool)
+        call mulfrac
+.all:   ex de,hl                ; DE = the share
+        ld hl,(rud_pool)
+        or a
+        sbc hl,de
+        ld (rud_pool),hl
+        ld hl,(rud_bud)         ; kept from before: one tap (1 degree)
+        ld bc,182
+        sbc hl,bc
+        jr c,.s
+        ld hl,0
+.s:     add hl,bc
+        add hl,de
+        ld (rud_bud),hl
+        jr helm
+
 handle_input:
         call sh_tick            ; shell.asm
         ; --- held keys ---
@@ -603,8 +642,16 @@ sub_tick:
         jr nc,.rf
         srl h
         rr l
-.rf:    ld (rud_bud),hl
+.rf:    ld a,(time_scale)       ; up to X8 the second's turn is spread over the
+        cp 3                    ; pictures (rud_step), else all of it now
+        jr nc,.rn
+        ld de,(rud_pool)
+        add hl,de
+        ld (rud_pool),hl
+        jr .rd
+.rn:    ld (rud_bud),hl
         call helm
+.rd:
         ; --- move ---
         ld hl,(sub_spd)
         ld a,(sub_head+1)

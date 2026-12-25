@@ -237,7 +237,8 @@ game_loop:
 .cap:   cp c
         jr c,.ok
         ld a,c
-.ok:    ld hl,tick_acc
+.ok:    ld (rud_df),a
+        ld hl,tick_acc
         add a,(hl)
         ld (hl),a
 .tl:    ld a,(tick_acc)
@@ -262,7 +263,8 @@ game_loop:
         jr z,.tk1
         djnz .tk
 .tk1:   jr .tl
-.rend:  ld a,(map_on)
+.rend:  call rud_step           ; the helm (sim.asm)
+        ld a,(map_on)
         or a
         jr z,.rv
         call map_step

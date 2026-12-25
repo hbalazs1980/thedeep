@@ -252,6 +252,34 @@ dk_copy:
         ei
         ld a,(dk_segs)
         ld (dc_seg),a           ; from now on dat_load reads RAM
+        ; one more segment for the ships' pictures (sprc.asm), if EXOS still
+        ; has another one after it
+        DXOS 24
+        cp 1
+        ret nc                  ; none left (or the shared one)
+        ld a,c
+        cp SEG_VA
+        ret nc
+        push bc
+        DXOS 24
+        or a                    ; (0x7F: the shared segment)
+        push af
+        call z,.gb              ; it was only a look: give it back
+        pop af
+        pop bc
+        jr nz,.gb
+        push bc
+        ld b,c
+        ld hl,WIN+(sprc-0x8000)
+        ld a,D_SPRC
+        call dat_load
+        pop bc
+        ld a,c
+        jr c,.on
+        jr nz,.gb
+.on:    ld (sc_seg),a
+        ret
+.gb:    DXOS 25
         ret
 .free:  ; not enough: give every segment back
         ld a,(dk_n)

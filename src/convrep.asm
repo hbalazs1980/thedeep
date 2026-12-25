@@ -588,3 +588,24 @@ dpnum:  call utoa
         inc de
         djnz .s
 .p:     jp pstr
+
+; render_ship: a ready picture of the ship (sprc.asm, more than 128 KB only)
+; carry set = drawn; BC, HL are kept
+sc_go:  ld a,0
+sc_seg  equ $-1
+        or a
+        ret z
+        push bc
+        push hl
+        call sc_p2
+        call sc_main
+        pop hl
+        pop bc
+        ret
+; called from there: draw the usual way, then back to it
+sc_draw:
+        call rs_draw
+        ld a,(sc_seg)
+sc_p2:  ld (cur_p2),a
+        out (0xB2),a
+        ret

@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('302', '2026. dec. 25.', '25 Dec 2026',
+  ['Sima fordulás: a kép minden képkockán fordul, nem ugrásokban (10)', 'Hajók közelében kb. harmadával több kép másodpercenként, ha a gépben legalább 320 KB memória van (20)'],
+  ['Smooth turning: the view turns in every picture, not in jumps (10)', 'About a third more pictures a second near ships on machines with at least 320 KB of memory (20)']),
  ('299–301', '2026. dec. 25.', '25 Dec 2026',
   ['Vitorlás szkúnerek, némelyik rejtett ágyúval (14)', 'Nehéz fokozaton két romboló összehangoltan támad (14)',
    'Máltai Hírlap: újságoldal a küldetésedről (4)', 'Az utánpótlás mérlege: a sikereid gyengítik, a sikertelenség erősíti a következő kíséretet (4)',

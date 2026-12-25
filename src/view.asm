@@ -665,6 +665,13 @@ render_ship:
         ld b,h
         ld c,l                  ; step
         call fast_chk           ; H = shift of the first entry (fast.asm)
+        call sc_go              ; a picture kept ready? (sprc.asm)
+        call nc,rs_draw
+.done:  call map_x              ; back to the in-game code
+        jp ship_lights
+
+; BC = 2 * length, HL = 256 * shift: the scale table, then row by row
+rs_draw:
         ld a,h                  ; the last ship's table may still fit
         add a,a
         or b
@@ -756,7 +763,7 @@ render_ship:
 .cl0:   ld de,320
         or a
         sbc hl,de
-        jr nc,.done             ; completely right of the view
+        ret nc                  ; completely right of the view
         add hl,de
         srl h
         rr l
@@ -768,7 +775,7 @@ render_ship:
         ld de,(rs_l)
         add hl,de
         bit 7,h
-        jr nz,.done             ; completely left
+        ret nz                  ; completely left
         ld de,320
         or a
         sbc hl,de
@@ -784,7 +791,7 @@ render_ship:
         ld b,a
         ld a,l
         sub b
-        jr c,.done
+        ret c
         inc a
         ld (rs_bn),a
 .row:   ld a,(rs_y)
@@ -808,16 +815,10 @@ render_ship:
         ld hl,rs_dy
         dec (hl)
         jr nz,.row
-.done:  call map_x              ; back to the in-game code
-        call ship_lights
-        ; smoke/fire for sinking ships
-        ld a,(rs_sinking)
-        or a
-        ret z
         ret
 
-rs_racc     equ render_ship.ra+1
-rs_rowstep  equ render_ship.rp+1
+rs_racc     equ rs_draw.ra+1
+rs_rowstep  equ rs_draw.rp+1
 
 ; copy the ship's byte range from the row above (same source row)
 dup_ship_row:
@@ -1183,7 +1184,6 @@ rs_x1:      db 0
 rs_c:       db 0
 rs_sx0:     db 0
 rs_sx1:     db 0
-rs_sinking: db 0
 rs_last:    db 0
 rs_b0:      db 0
 rs_bn:      db 0

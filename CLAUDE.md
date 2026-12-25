@@ -828,3 +828,21 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
 ## Version list in the manuals (BUILD 300)
 
 Chapter 23 of both manuals ("Mi változott? Funkciók verziónként" / "What changed? Features by version") comes from `tools/versions.py`, which `docs.sh` runs. Every release with something the player can see gets a new row on top of `ROWS` (HU + EN, with the chapter number in brackets). Commit the regenerated `manual*.html` too.
+
+## BUILD 302 (his "Nezd meg alaposan tudunk e valahol meg gyorsitani", 2026-12-25): speed
+
+- Smooth helm: sim.asm sub_tick puts the second's turn into `rud_pool` (X1..X8), `rud_step` (called by game_loop after the ticks, A share = frames /
+  frames left until the next tick) hands it out every loop, `helm` turns.  X16 / X32 turn at the tick as before.  Rates unchanged (helm.py).
+  Before, the heading jumped 11..22 pixels twice a second whatever the frame rate was: 200 frames of turning showed 18..28 different pictures, now 77..137.
+- Ready ship pictures: sprc.asm (DAT entry sprc, ORG 0x8000+41*80) runs in page 2 in its own segment `sc_seg` (operand in convrep.asm sc_go; 0 = none:
+  128 and 256 KB).  dcinit.asm claims it after the DAT copy if EXOS has one more free segment after it.  render_ship: geometry, fast_chk, `sc_go`;
+  carry = drawn, else `rs_draw` (the old scale table + row loop).  Key: type (+16 from mission 25), height, length, sunk rows, mirror + shift.  First
+  time only noted, second time drawn on colour 0 and on colour 3 into the work bitmap (page 3 = the same segment) -> mask + pixels, then copied.
+  Not for: hospital ship, ships cut by the view's edge, more than 40 rows / 40 bytes / 1200 bytes (X4 close-ups).  Store full = all forgotten.
+  Changing a ship sprite or rs_draw needs nothing here.
+- Loops in 300 frames, simulation stopped (bnc.py): convoy of 6 123 -> 163 (turning 115 -> 139), one ship 182 -> 207; sea, harbour, X4 unchanged.
+- Measured and left out: skipping far lighthouses before the projection (< 1 %); skipping the redraw while nothing changes (no visible gain).
+- Tests (tesztrobot): scx.py seed n (ready pictures against drawn ones, pixel for pixel, simulation stopped; it prints how many were copied: 0 means the
+  test proves nothing), bnc.py / bn2.py new|dir, stat.py / stat2.py (how many DIFFERENT pictures are shown), scseg.py (segments by RAM size).
+  Never poke `zoom` during a picture: it garbles the label row.  tqa.py "erratic pass" fails at random (also on 301).
+- Room: page 0/1 104 B, code before the tables 18 B, code2 24, code3 170.
