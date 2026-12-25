@@ -151,6 +151,8 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Parti célpontok:** három vasúti híd Szicília partján és egy üzemanyagtároló Lampedusán (a térképen piros csík), löveggel rombolhatók. Éjjel lőszervonat jár a hidakon, a célpontokat parti üteg védi. Nem kötelezők; az értékelésben és a kalózlobogón látszanak.
 * **Vitorlás szkúnerek:** bármelyik küldetésen feltűnhet egy kis vitorlás. A torpedó átfut alatta, löveggel 3–4 találat süllyeszti el. Némelyik ágyút rejt: 1800 m-en belül leveti az álcát és tüzel.
 * **Két kísérő együtt (nehéz fokozaton):** az egyik lassan kering és hallgat, a másik az ő irányítása szerint, ping nélkül támad, aztán cserélnek.
+* **Különleges bevetések** (új játék → különleges bevetések, csak élő karrierrel): hat önálló bevetés négyféle feladattal. **Fényképezés a periszkópon át** (közelről, oldalról, nappal), **aknarakás** a konvoj pontozott útjára, **emberi torpedók** egy szicíliai kikötő ellen, és **kikötői rajtaütés** a háló kapuján át. Az új billentyű az ENTER. Négy saját kitüntetés jár értük a zubbony másik oldalán, és tőrök a kalózlobogón; a karrier küldetéseit nem változtatják meg.
+* **Egyenletes mozgás:** a hajók és a repülők minden képkockán haladnak a képen, nem másodpercenként ugranak.
 * **Máltai Hírlap:** a karrier és a véletlen küldetés után a sziget lapja a te eredményedről ír, képpel, valódi számokkal.
 * **Utánpótlási mérleg:** a karrierben az utolsó négy teljesített küldetés tonnái döntik el, erősödik vagy gyengül-e a következő küldetés kísérete; a mérleg az újság alján látszik.
 * **Fenékre ülés:** 15–100 m mély vízben, állva, elárasztott ballaszttal a hajó lefekszik a tengerfenékre, és a kísérők csak a szokásos távolság negyedéről veszik észre, amíg csend van a hajón.

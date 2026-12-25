@@ -13,6 +13,13 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('303', '2026. dec. 25.', '25 Dec 2026',
+  ['KÜLÖNLEGES BEVETÉSEK menüpont élő karrierrel: hat új bevetés (4)', 'Fényképezés a periszkópon át, aknarakás, emberi torpedók, kikötői rajtaütés; új billentyű: ENTER (4)',
+   'Szicíliai kikötő horgonyzó hajókkal, hálóval és őrnaszádokkal (4)', 'Négy új kitüntetés a zubbonyon, tőrök a kalózlobogón, három új főcím a Máltai Hírlapban (3, 4)',
+   'A hajók és a repülők egyenletesen mozognak a képen, nem másodpercenként ugranak (7)', 'Javítás: a véletlen küldetés újságján a küldetés saját dátuma áll (4)'],
+  ['SPECIAL OPERATIONS menu item with a live career: six new operations (4)', 'Photography through the periscope, minelaying, human torpedoes, a harbour raid; new key: ENTER (4)',
+   'A Sicilian harbour with ships at anchor, a net and guard boats (4)', 'Four new decorations on the jacket, daggers on the Jolly Roger, three new headlines in the Malta Dispatch (3, 4)',
+   'Ships and aircraft move evenly in the picture, not in jumps once a second (7)', "Fix: the newspaper after a random mission shows the mission's own date (4)"]),
  ('302', '2026. dec. 25.', '25 Dec 2026',
   ['Sima fordulás: a kép minden képkockán fordul, nem ugrásokban (10)', 'Hajók közelében kb. harmadával több kép másodpercenként, ha a gépben legalább 320 KB memória van (20)'],
   ['Smooth turning: the view turns in every picture, not in jumps (10)', 'About a third more pictures a second near ships on machines with at least 320 KB of memory (20)']),

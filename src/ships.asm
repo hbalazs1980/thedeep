@@ -469,7 +469,9 @@ ship_tick:
         and 3
         jr nz,.cached
         jr .full
-.ts:    ; ships beyond 4 km: every other second (odd/even slots alternate)
+.ts:    or a                    ; X1: always (smooth bearings, sb_brg)
+        jr z,.full
+        ; ships beyond 4 km: every other second (odd/even slots alternate)
         ld a,(ix+SH_DIST+1)
         cp 16
         jr c,.full
@@ -528,7 +530,7 @@ ship_tick:
         call ty_flag
         jp nz,destroyer_tick
         jp merchant_tick
-.scn:   ld hl,sc_tick           ; gamc.asm -> A = knots
+.scn:   ld hl,gm_sc           ; gamc.asm -> A = knots
         call mx_go
         ld h,a
         ld l,0
@@ -751,7 +753,7 @@ destroyer_tick:
         ; ---- hunting ----
         ld a,(difficulty)       ; hard: two of them work together (gamc.asm)
         cp 2
-        ld hl,pr_tick
+        ld hl,gm_pr
         ld a,0
         call nc,mx_go
         jp c,.lis

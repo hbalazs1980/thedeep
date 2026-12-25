@@ -846,3 +846,24 @@ Chapter 23 of both manuals ("Mi változott? Funkciók verziónként" / "What cha
   test proves nothing), bnc.py / bn2.py new|dir, stat.py / stat2.py (how many DIFFERENT pictures are shown), scseg.py (segments by RAM size).
   Never poke `zoom` during a picture: it garbles the label row.  tqa.py "erratic pass" fails at random (also on 301).
 - Room: page 0/1 104 B, code before the tables 18 B, code2 24, code3 170.
+
+## BUILD 303 (his "Mind a 4-et, de ezekhez uj kuldetesek is kellenenek", 2026-12-25): special operations, smooth movement
+
+Rules, numbers, all texts: melyseg/.wip/kulonleges_szabalyok.md.  Only with a live career (career file, car_rank < 5); own menu item, never in the career list.
+- Types MT_MINE 9, MT_PHOTO 10, MT_CHAR 11, MT_RAID 12, MT_PHOTH 13 (photo in the harbour); MR_GOAL = operation 0..5; sp_on = type - 8 (0 = none).
+- `gm_area` (GM_SZ 1350) now also holds one of five overlays sp_mine / sp_photo / sp_photh / sp_char / sp_raid (+ texts hu / en, mkdat.py SPK, gen.py SPT)
+  INSTEAD of gam: gam_load picks it.  Each starts with the jump table of spcom.asm (+0 second, +3 progress, +9 objective, +12 ENTER, +15 draw, +18 chart,
+  +21 task text, +23 now).  Schooners and escort pairs do not exist in these operations.  splane.asm = convoy on a fixed route, spharb.asm = harbour.
+- State in `sp_st` = ship slot 14 (S_* in spcom.asm), so game saves carry it without a new layout; slots 14 / 15 are free here because there are no schooners.
+  Not free ships: every loop over the ships must see type 0 there.
+- Done marks: bit 12 of the tons word of car_log entries 29..34 (bit 12 of 0..21 torpedoes, 22..28 coast targets are taken: all 35 used now).
+  sp_award (career.asm ca_spec) reads THEDEEP.CAR / .LOG again and writes only if car_id is the same career.  so_op saves the operation before the
+  career file is read: that read overwrites mis_rec.
+- "MOST: " / "NOW: " texts on the H page: at most 33 / 34 characters (assert in gen.py).
+- Smooth bearings: convrep.asm sb_brg (ships, table sb_t in extp.asm sb_get3) and pl_set / pl_brg (aircraft): last second's change * tick_acc / 24, X1 time only.
+  Aircraft bearings have 16 bits now (pl_b16); pa_brg stays for charts and rules.
+- Old bug fixed: the newspaper after a random mission showed the date of the career mission.
+- Room: page 0/1 9 B, code2 15, code3 46, subc 2, subd 18, mex 5, sp_char 19, sp_photh 174.  THEDEEP.COM 32501 bytes.
+- Tests (tesztrobot): sp1.py op ram lang [sv] (whole operation, award, log, uniform), sp2.py ram lang (menus, refusals, failures, other career on the disk),
+  spm.py seed (random keys), smt.py / smp.py (steps of ships / aircraft on the screen), osv.py (save of an older build), sp1pic.py op lang (pictures kept).
+  flg.py counts the daggers.  Pictures: test/doc/gen103.py lang menu|net|full, crop103.py.

@@ -6,7 +6,10 @@
 ; seed's hex digits XORed, XOR 5).  The seed gives the mission, the start
 ; weather and the convoy (trail.asm rn_set).  NZ = ESC: back.
 rm_entry:
-        call rnd                ; a fresh code
+        ld a,(sp_rq)            ; SPECIAL OPERATIONS (menu.asm)
+        or a
+        jp nz,so_page
+.code:  call rnd                ; a fresh code
         ld h,a
         ld a,r
         ld l,a
@@ -14,7 +17,7 @@ rm_entry:
         xor l
         ld l,a
         or h
-        jr z,rm_entry
+        jr z,.code
         call rc_enc
         call rc_page
         ret nz
@@ -322,3 +325,160 @@ rc_txt: db 4 : dw rn_t_hu : db 1
 
 
 rn_rec:   db MT_TONS,0,0, 0,0,0, 5,0, 35,219,32, 1,0xFF,0, 8,0   ; free patrol / random base record
+
+; ---------------------------------------------------------------------
+; the six special operations (BUILD 303): titles, a medal to win, what is done
+; already -> Z: mis_rec set; NZ: back
+SO_ROW  equ 5                   ; first title, two rows each
+so_page:
+        ld hl,car_cap           ; the patrol log: bit 12 of the tons of
+        ld de,log_name          ; entries 29..34 = operation 0..5 done
+        ld bc,LOG_LEN
+        call file_read
+        ret nz
+        xor a
+        call scr_open
+        MAPSEG SEG_PN
+        ld de,y_spec
+        ld b,1
+        ld a,2
+        call scr_ctext
+        ld de,so_1_hu
+        ld b,2
+        ld a,1
+        call .ct
+        ld de,so_2_hu
+        ld b,3
+        ld a,1
+        call .ct
+        ld de,so_k_hu
+        ld b,23
+        ld a,2
+        call .ct
+.draw:  ld bc,SO_ROW*256        ; B = row, C = operation
+        ld de,sp_tit
+        ld a,(lang)
+        or a
+        jr z,.it
+        ld de,sp_tit_en
+.it:    push bc
+        push de
+        ld a,(so_sel)
+        cp c
+        ld a,1
+        jr nz,.n
+        ld a,3
+.n:     push bc
+        ld c,4
+        call scr_text
+        pop bc
+        push bc
+        ld a,(so_sel)           ; the cursor
+        cp c
+        ld de,so_cur
+        jr z,.c
+        ld de,so_nc
+.c:     ld c,2
+        ld a,3
+        call scr_text
+        pop bc
+        push bc
+        ld a,c                  ; its kind, or "done"
+        call so_done
+        ld de,so_dn_hu
+        ld a,2
+        jr nz,.d
+        ld hl,so_kind
+        ld b,0
+        add hl,bc
+        ld a,(hl)
+        ld de,so_k0_hu
+        or a
+        jr z,.k
+        ld de,so_k1_hu
+        dec a
+        jr z,.k
+        ld de,so_k2_hu
+.k:     ld a,1
+.d:     pop bc
+        inc b
+        ld c,6
+        call ov_lang
+        call scr_text
+        pop de
+        pop bc
+.sk:    ld a,(de)               ; the next title
+        inc de
+        or a
+        jr nz,.sk
+        inc b
+        inc b
+        inc b
+        inc c
+        ld a,c
+        cp SP_N
+        jr c,.it
+.lp:    call wait_frame
+        call kbd_edges
+        call music_tick
+        KEYHIT K_ESC
+        ret nz
+        KEYHIT K_SPACE
+        jr nz,.go
+        KEYHIT K_ENTER
+        jr nz,.go
+        ld hl,so_sel
+        KEYHIT K_UP
+        jr z,.nu
+        ld a,(hl)
+        dec a
+        jp p,.mv
+        ld a,SP_N-1
+        jr .mv
+.nu:    KEYHIT K_DOWN
+        jr z,.lp
+        ld a,(hl)
+        inc a
+        cp SP_N
+        jr c,.mv
+        xor a
+.mv:    ld (hl),a
+        call xc_beep
+        jp .draw
+.go:    ld a,(so_sel)
+        add a,a
+        add a,a
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,sp_recs
+        add hl,de
+        ld de,mis_rec
+        ld bc,16
+        ldir
+        ld h,b
+        ld l,c
+        ld (rn_seed),hl         ; no code, the weather and the convoy by chance
+        xor a
+        ld (rn_code),a
+        ret
+.ct:    call ov_lang
+        jp scr_ctext
+; A = operation -> NZ: done.  Keeps BC
+so_done:
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,car_log+29*4+1
+        add hl,de
+        bit 4,(hl)
+        ret
+so_sel: db 0
+so_cur: db ">",0
+so_nc:  db " ",0
+so_kind: db 0,1,0,2,1,2
+sp_tit:
+        INCLUDE "gen/sptit.inc"
+        INCLUDE "gen/sprec.inc"

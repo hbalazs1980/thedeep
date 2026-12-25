@@ -2166,6 +2166,8 @@ map_spot:
         ret c
         cp MT_SUB
         ret z
+        ld hl,gm_map            ; special operations (spcom.asm)
+        jp nc,yc_hl
         call sp_point
         call mk_at
         ret c

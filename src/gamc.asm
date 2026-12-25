@@ -6,6 +6,9 @@
 ;  It is loaded once per mission, so its own variables last until the end
 ;  of it.  ships.asm calls it through mx_go (game mode and title checked).
 ; =====================================================================
+        jp sc_sec               ; gm_sec, gm_pr, gm_sc: the places of spcom.asm
+        jp pr_tick
+        jp sc_tick
 ; ---------------------------------------------------------------------
 ;  Schooners (T_SCHOON), slot 15 or 14, one at a time.  SH_TIMER = flags:
 SCB_ARMED   equ 0               ; she hides a gun

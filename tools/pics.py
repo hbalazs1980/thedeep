@@ -21,13 +21,15 @@ COL = {
  'woodd': nick(2, 1, 0), 'white': nick(7, 7, 3), 'black': nick(0, 0, 0), 'grey': nick(4, 4, 2),
  'red': nick(6, 0, 0), 'dkblue': nick(0, 1, 2), 'ltblue': nick(3, 5, 3), 'sand': nick(6, 5, 1),
  'bronze': nick(5, 3, 0), 'silver': nick(5, 5, 2), 'dkgrey': nick(2, 2, 1), 'navym': nick(1, 1, 1),
- 'blue': nick(1, 2, 3), 'green': nick(1, 4, 1),
+ 'blue': nick(1, 2, 3), 'green': nick(1, 4, 1), 'orange': nick(7, 3, 0),
 }
 # band palettes by role
 P_GEN = ['navy', 'navyd', 'gold', 'wood', 'woodd', 'white', 'black', 'grey']
 P_RIB = ['navy', 'navyd', 'gold', 'red', 'dkblue', 'white', 'ltblue', 'sand']
 # bonus-only ribbons, band RIB_BAND+3 (career.asm draw_brow, 2026-12-21)
-P_RIB2 = ['navy', 'navyd', 'white', 'black', 'red', 'blue', 'green', 'grey']
+# (index 3 was a second black; orange since BUILD 303: the special operations' ribbons on the
+# other breast are in the same band)
+P_RIB2 = ['navy', 'navyd', 'white', 'orange', 'red', 'blue', 'green', 'grey']
 P_MED = ['navy', 'navyd', 'gold', 'bronze', 'silver', 'white', 'red', 'dkgrey']
 RIB_BAND, RIB_X, RIB_Y = 6, 45, 48           # x in bytes, y in lines
 
@@ -144,7 +146,16 @@ SPR = [
  ['.rwrrwr.', '.rwrrwr.', '..bbbb..', '..bbbb..', '..bbbb..', 'bbbddbbb', 'bbdssdbb', 'bbbddbbb', '..bbbb..', '..bbbb..', '..bbbb..'],   # Polish
  ['.drrrrd.', '.drrrrd.', '..bbbb..', '.bbbbbb.', 'd.bbbb.d', 'b..bb..b', 'bbbddbbb', 'b..bb..b', 'd.bbbb.d', '.bbbbbb.', '..bbbb..'],   # Croix
  ['.wrrrrw.', '.wrrrrw.', '...rr...', '..rwwr..', '..rwwr..', 'rrrwwrrr', '.rwggwr.', '..rggr..', '.rwrrwr.', '.rw..wr.', '.r....r.'],   # LoM
+ # special operations (career.asm draw_smed, so_med): photographs, mines, harbours
+ ['...bb...', '..bbbb..', '..bbbb..', 'b..bb..b', 'bb.bb.bb', 'bbbddbbb', 'bbbddbbb', 'bb.bb.bb', 'b..bb..b', '..bbbb..', '..bbbb..'],   # Dutch Bronze Cross
+ ['..rrrr..', '..rrrr..', '...ss...', '..ssss..', '.ssddss.', 'ssddddss', 'ssdssdss', 'ssddddss', '.ssddss.', '..ssss..', '........'],   # George Medal
+ ['..rrrr..', '..rrrr..', '...gg...', '...ww...', 'w..ww..w', '.wwggww.', '..gggg..', '.wwggww.', 'ww.ww.ww', 'w..ww..w', '........'],   # Legion of Honour
 ]
+# all six operations: the gold submarine badge, 24 x 9 px, in three sprites side by side
+_BDG = ['...........gg...........', '...........gg...........', '..........gggg..........', '..........gggg..........',
+        '..ggggggggggggggggggg...', 'gggggggggggggggggggggggg', '.ggggddggddggddggddgggg.', '....ggggggggggggggg.....',
+        '.......gggggggggg.......', '........................', '........................']
+SPR += [[r[i:i + 8] for r in _BDG] for i in (0, 8, 16)]
 wbin('uniform.bin', ubytes + upals + sum((sprite(r) for r in SPR), []))
 # ribbons, 8 px = 4 bytes (career.asm rib_*/rb_*): regular ones in P_RIB, bonus in P_RIB2
 RI = {n: i for i, n in enumerate(P_RIB)}
@@ -164,6 +175,9 @@ RIBS = {
  'POL': rib(R2, 'red white red red red red white red'),
  'CRX': rib(R2, 'red green red green green red green red'),
  'LOM': rib(R2, 'white red red red red red red white'),
+ 'NLB': rib(R2, 'orange orange orange blue blue orange orange orange'),
+ 'GEO': rib(R2, 'red blue red blue red blue red blue'),
+ 'LDH': rib(R2, 'red red red red red red red red'),
 }
 RIB_INC = ['R_%s_%d equ 0x%02X' % (k, i, b) for k, v in RIBS.items() for i, b in enumerate(v)]
 RIB_INC += ['PX_L equ 0x%02X' % enc16(15, 0), 'PX_R equ 0x%02X' % enc16(0, 15),

@@ -28,6 +28,8 @@ phase_tick:
 .go:    push ix
         call mis_phase
         pop ix
+        cp 8                    ; special operations tell it themselves
+        ret nc
         ld hl,ph_last
         cp (hl)
         ret z

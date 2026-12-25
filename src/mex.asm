@@ -15,7 +15,7 @@ K_0     equ 0x2C
 ; ---------------------------------------------------------------------
 ; once a game second (sim_tick)
 mx_tick:
-        call sc_sec             ; gamc.asm: the schooners
+        call gm_sec             ; gamc.asm: the schooners, or spcom.asm
         ld hl,bt_tick           ; mtick.asm
         call xc_hl
         call c,post_msg
@@ -844,6 +844,8 @@ tg_win: ld hl,tg_cnt
 ; NZ when the objective of mis_rec is fulfilled
 objective_done:
         ld a,(mis_rec+MR_TYPE)
+        cp MT_MINE
+        jp nc,gm_obj
         or a
         jr nz,.n0
         ld de,0                 ; own tonnage >= goal * 10 (hundreds)
@@ -902,11 +904,8 @@ objective_done:
         jr z,.rn
         cp T_DESTROYER
         jr nc,.rn
-        ld l,(ix+SH_DIST)
-        ld h,(ix+SH_DIST+1)
-        ld de,6000
-        or a
-        sbc hl,de
+        ld a,(ix+SH_DIST+1)
+        cp 6000/256
         jr c,.near
 .rn:    ld de,SH_SIZE
         add ix,de

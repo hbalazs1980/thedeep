@@ -48,7 +48,7 @@ td img.mk { width: 46pt; border: 1px solid #889; image-rendering: pixelated; }
 figure.quad img { width: 24%; }
 table.recog tr { page-break-inside: avoid; }
 td img.rc { width: 100%; image-rendering: pixelated; }
-h4 { margin: 9pt 0 3pt 0; color: #0d3b5e; }
+h4 { page-break-after: avoid; margin: 9pt 0 3pt 0; color: #0d3b5e; }
 p.cap { font-size: 8.6pt; color: #556; }
 td img.mkw { width: 100%; border: 1px solid #889; image-rendering: pixelated; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
@@ -142,7 +142,7 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>Fehér csík (TEHERHAJÓ)</td><td>Egy elsüllyesztett teherhajó vagy tartályhajó.</td></tr>
 <tr><td>Piros csík (HADIHAJÓ)</td><td>Egy elsüllyesztett romboló, torpedónaszád vagy tengeralattjáró.</td></tr>
 <tr><td>Repülőgép</td><td>Egy lelőtt repülőgép.</td></tr>
-<tr><td>Tőr (KÜLÖN AKCIÓ)</td><td>A két különleges küldetés (az Ember a vízben és a Husky) és minden lerombolt <b>parti célpont</b> (11. fejezet).</td></tr>
+<tr><td>Tőr (KÜLÖN AKCIÓ)</td><td>A két különleges küldetés (az Ember a vízben és a Husky) és minden lerombolt <b>parti célpont</b> (11. fejezet) és minden teljesített <b>különleges bevetés</b> (4. fejezet).</td></tr>
 <tr><td>Csillag (BÓNUSZFELADAT)</td><td>Egy teljesített bónuszfeladat.</td></tr>
 <tr><td>TALÁLAT %</td><td>A karrierben kilőtt torpedóid közül ennyi talált és robbant. A sikertelen próbálkozásaid is beleszámítanak. Régebbi karriernél a BUILD 297 előtti lövések hiányoznak belőle.</td></tr></table>
 <figure><img src="img/v95_hu_flag.png" style="width:60%"><figcaption>1/f. ábra – A KALÓZLOBOGÓM 18 küldetés után. Alul minden jel mellett a pontos darabszám áll.</figcaption></figure>
@@ -202,6 +202,7 @@ A küldetések száma 35-re nőtt, és a sorrendjük megváltozott, ezért egy r
 <tr><td>KIKÉPZÉS</td><td>Tíz rövid lecke a hajó kezeléséről, külön menüben választhatók. Az üzenetsor minden lépésnél kiírja, <b>melyik billentyűvel</b> mit kell tenned, és a játék megvárja, amíg végrehajtod (lásd lent).</td></tr>
 <tr><td>SZABAD ŐRJÁRAT</td><td>Nincs parancs és nincs időkorlát. A konvojok egymás után érkeznek. Indulás előtt egy menüben beállítod a pályát (lásd lent).</td></tr>
 <tr><td>VÉLETLEN KÜLDETÉS</td><td>Egy véletlenszerűen összeállított feladat (célpont, kíséret, napszak, időkeret). Négy karakteres <b>küldetéskód</b> tartozik hozzá, amellyel bárki ugyanazt a küldetést kapja (lásd lent).</td></tr>
+<tr><td>KÜLÖNLEGES BEVETÉSEK</td><td>Csak élő karrierrel jelenik meg: hat önálló bevetés (fényképezés, aknarakás, emberi torpedók, kikötői rajtaütés), saját kitüntetésekkel (lásd lent).</td></tr>
 <tr><td>KARRIER (35 KÜLDETÉS)</td><td>A történet: 35 egymásra épülő, egyre nehezebb küldetés 1940 novemberétől 1944-ig. Az első küldetések kb. 1–3 óra valós játékidőt kérnek (időgyorsítással kevesebbet), a hadjárat végén a nagy flottás küldetések 3–6 órát is (a 64 km-es körzetben többet kell hajózni). A játékbeli idő ennél sokkal több (időgyorsítás).</td></tr>
 </table>
 <h3>Véletlen küldetés: a küldetéskód</h3>
@@ -405,6 +406,68 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <p>A <b>hadinaplóban</b> a teljesített bónuszt egy sárga <b>B</b> jelzi a PRÓBA oszlop után (34/f. ábra). A bónuszok a THEDEEP.LOG fájlba kerülnek, a régi karrierek és mentések továbbra is betölthetők (bónusz nélkül).</p>
 <figure><img src="img/v62_hu_log.png" style="width:60%"><figcaption>34/f. ábra – A hadinapló: az 5., 7. és 12. küldetés bónuszfeladata teljesült (B).</figcaption></figure>
 
+<!--303-->
+<h3>Különleges bevetések</h3>
+<p>Az <b>ÚJ JÁTÉK → KÜLÖNLEGES BEVETÉSEK</b> hat önálló bevetést kínál a karriered mellett, <b>négy új feladattal</b>: fényképezés a periszkópon át, aknarakás, emberi torpedók és kikötői rajtaütés. A 35 küldetés sorrendje és száma nem változik tőlük, saját kitüntetéseik vannak.</p>
+<ul>
+<li><b>Csak élő karrierrel</b> játszhatók: a menüpont akkor jelenik meg, ha van mentett karriered, és még nem értél a végére. A 35. küldetés után a karrier lezárul, ezért a bevetéseket <b>előtte</b> teljesítsd!</li>
+<li>Bármelyiket bármikor és <b>bármilyen sorrendben</b> elindíthatod, kudarc után is újra. Ha elveszted a hajót, a karrieredet az nem érinti.</li>
+<li>A listában a teljesítettek alatt <b>TELJESÍTVE</b> áll. Újra is játszhatók, de a kitüntetés csak egyszer jár.</li>
+<li>A süllyesztett tonna itt nem számít bele a karrier összesítésébe, a <b>kitüntetés és a tőr a kalózlobogón</b> viszont igen.</li>
+<li>Menteni közben is lehet (<kbd>F1</kbd>), és mindegyik végén <b>vissza kell térni Máltára</b>.</li></ul>
+<figure class="half"><img src="img/v103_hu_mode.png"> <img src="img/v103_hu_list.png"><figcaption>4/r. ábra – Balra a játékmód menü élő karrierrel, jobbra a hat bevetés listája: kettő már teljesítve.</figcaption></figure>
+<table style="page-break-inside:avoid"><tr><th style="width:27%">Bevetés</th><th style="width:19%">Indulás, idő</th><th>Feladat</th></tr>
+<tr><td><b>A KONVOJ ARCKÉPE</b><br>1941. február</td><td>08:00, 14 óra</td><td>Fényképezz le 3 különböző teherhajót egy konvojból.</td></tr>
+<tr><td><b>AKNAZÁR</b><br>1941. október</td><td>02:00, 18 óra</td><td>Rakj aknákat a konvoj útjába a nyílt tengeren, és 2 hajó fusson rájuk.</td></tr>
+<tr><td><b>KIKÖTŐ A LENCSEVÉGEN</b><br>1942. december</td><td>07:00, 14 óra</td><td>Fényképezd le a szicíliai kikötőben horgonyzó 4 hajót.</td></tr>
+<tr><td><b>EMBERI TORPEDÓK</b><br>1943. január</td><td>21:00, 14 óra</td><td>Juttasd be a búvárokat a kikötőbe, aztán vedd fel őket.</td></tr>
+<tr><td><b>ZÁR A KIKÖTŐ ELŐTT</b><br>1943. március</td><td>01:00, 20 óra</td><td>Zárd el aknákkal a hajnalban kifutó konvoj útját, 2 hajó fusson rájuk.</td></tr>
+<tr><td><b>BENT A KIKÖTŐBEN</b><br>1943. június</td><td>01:00, 14 óra</td><td>Menj be a háló kapuján, süllyessz el 2 horgonyzó hajót, és gyere ki.</td></tr></table>
+<p>Az új billentyű az <kbd>ENTER</kbd>: a bevetéstől függően <b>fényképez</b>, <b>aknát rak</b> vagy <b>vízre teszi az emberi torpedókat</b>. Ha valamiért nem lehet, az üzenetsor megmondja, miért. A <kbd>H</kbd> lap a teljesítés állását és a <b>MOST</b> sorban a következő teendőt mutatja.</p>
+<h4>Fényképezés a periszkópon át</h4>
+<p>Emeld fel a periszkópot, állítsd a teherhajót a <b>kép közepére</b> (a függőleges vonalhoz, 4°-on belül), és nyomd meg az <kbd>ENTER</kbd>-t. A kép akkor jó, ha:</p>
+<ul><li>elég közel van: X1 nagyításnál <b>1 km</b>, X4-nél (<kbd>N</kbd>) <b>3 km</b>;</li><li><b>oldalról</b> látod: az orrától és a farától legalább 30°-ra;</li><li><b>nappal</b> van;</li><li>erről a hajóról még nincs képed.</li></ul>
+<p>Amíg a képek nincsenek meg, <b>nem támadhatsz</b>: egy torpedótámadás után a bevetés elbukik („TÁMADÁS A FÉNYKÉPEK ELŐTT”). Ha csak észrevesznek, az még nem baj, de rád vadásznak. A képek után már szabad a vadászat.</p>
+<figure class="half"><img src="img/v103_hu_photo.png"> <img src="img/v103_hu_hphoto.png"><figcaption>4/s. ábra – Balra: a konvoj második hajója oldalról, X1-ben („FÉNYKÉP KÉSZ: 2/3”). Jobbra: horgonyzó hajó a kikötőben X4-es nagyítással, 2,4 km-ről.</figcaption></figure>
+<h4>Aknarakás</h4>
+<p>A hajó <b>8 aknát</b> visz, tartaléktorpedó nincs. A teljes térképen (<kbd>TAB</kbd>) <b>fehér pontsor</b> mutatja a konvoj útját: ezen végig egyenesen haladnak.</p>
+<ul><li>Az <kbd>ENTER</kbd> lerak egy aknát, <b>legfeljebb 30 m</b> mélyről. A következőt a legénység 1 perc alatt készíti elő.</li>
+<li>A konvoj több oszlopban jön, ezért az aknákat <b>keresztben</b> rakd, kb. 100–200 m-enként, ne egymás mögé.</li>
+<li>Az akna <b>10 perc múlva élesedik</b>, és onnantól rád is veszélyes: 60 m-en belül a te hajódat is felrobbantja. A térképen a lerakott aknák is látszanak.</li>
+<li>Az a hajó fut aknára, amelyik 120 m-re megközelíti. <b>Málta rádión szól</b>, akármilyen messze vagy. A kísérő is számít.</li>
+<li>Ha az első konvoj átjutott, később jön egy következő ugyanazon az úton.</li></ul>
+<figure class="half"><img src="img/v103_hu_mine.png"> <img src="img/v103_hu_lane2.png"><figcaption>4/t. ábra – Balra: az első akna a vízben, még hét van. Jobbra: a ZÁR A KIKÖTŐ ELŐTT térképe a konvoj pontozott útjával; a hajó éppen most rakta le rajta az aknákat.</figcaption></figure>
+<h4>A szicíliai kikötő</h4>
+<p>A térkép bal felső részén lévő öbölben <b>négy teherhajó horgonyoz</b>. A bejáratot <b>acélháló</b> zárja, amelyet a felszínen úszó bóják tartanak. Előtte két torpedónaszád járőrözik, mindegyik a háló egy-egy felén.</p>
+<ul><li>A naszádok csak <b>1 km-en belül</b> vesznek észre. Ha riasztottad őket (például torpedóval, vagy mert a hálónak mentél), már messzebbről is hallanak.</li>
+<li>A <b>háló megállítja a hajót</b>, és a naszádok meghallják. Hátramenetben jössz le róla.</li>
+<li>Keletre <b>olasz aknamező</b> van, a térképen piros pontozás. Nyugat felől vagy délről közelíts!</li></ul>
+<figure><img src="img/v103_hu_net99.png" style="width:60%"><figcaption>4/u. ábra – A kikötő délről, nappal: a hegyek előtt a horgonyzó hajók és a parti épületek. A kis térképen fent a négy hajó, alattuk a két őrnaszád.</figcaption></figure>
+<h4>Emberi torpedók</h4>
+<p>A „chariot” kétszemélyes, lassú víz alatti jármű: két búvár lovagol rajta, az orrában robbanótöltettel. A bevetés menete:</p>
+<ol><li><b>Éjjel, a felszínen, álló hajóval</b>, a háló közepétől 1–4 km-re nyomj <kbd>ENTER</kbd>-t. A vízre tétel <b>5 perc</b>, addig maradj a felszínen, állva. Legbiztosabb kb. 3 km-ről, mert ott nem érnek rád az őrnaszádok.</li>
+<li>A búvárok <b>40 perc</b> alatt odaérnek, és két hajó alá töltetet tesznek. Ezalatt tűnj el a mélyben. Az indulás helyét a térkép fehér ponttal jelöli.</li>
+<li>„ROBBANÁSOK A KIKÖTŐBEN!”: a két hajó elsüllyed, a feladat kész. A naszádok ettől riadót fújnak.</li>
+<li>Menj vissza az <b>indulás helyére</b> (500 m-en belül), és állj 3 percig a felszínen: „MIND A NÉGY BÚVÁR A FEDÉLZETEN!”. Ha 50 percig nem érsz oda, a búvárok fogságba esnek. A bevetés akkor is sikeres.</li></ol>
+<figure class="half"><img src="img/v103_hu_char.png"> <img src="img/v103_hu_boom.png"><figcaption>4/v. ábra – Balra: a felszínen, állva, a kikötő előtt; az üzenetsor megmondja, mire vár. Jobbra: a robbanások után világítógránátok égnek a kikötő felett.</figcaption></figure>
+<h4>Kikötői rajtaütés</h4>
+<p>Az utolsó bevetésen a hálónak van egy <b>600 m széles, nyitott kapuja</b>, a déli oldalán, nagyjából a közepén (a két nyugati horgonyzó hajó között, tőlük délre). Azon át merülve be lehet menni. Bent süllyessz el <b>legalább kettőt</b> a négy hajóból, aztán ugyanazon a kapun gyere ki.</p>
+<ul><li>A <b>torpedó is megakad a hálóban</b>, kintről tehát nem lehet belőni.</li><li>A hajók nem mozognak, ezért nem kell előretartás: célozz a hajótest közepére.</li><li>A torpedó csak 510 m megtétele után élesedik: ne menj túl közel!</li><li>Az első találat után riadó van. Már lövés előtt döntsd el, merre mész kifelé.</li></ul>
+<figure class="half"><img src="img/v103_hu_raid.png"> <img src="img/v103_hu_help.png"><figcaption>4/w. ábra – Balra: találat a háló mögött horgonyzó hajón, hátul a kikötő a világítógránátok fényében. Jobbra: a H lap, amikor már bent vagy.</figcaption></figure>
+<figure class="half"><img src="img/v103_hu_news0.png"> <img src="img/v103_hu_news3.png"><figcaption>4/x. ábra – A Máltai Hírlap a bevetésekről: „KÉPEK AZ ELLENSÉGRŐL” és „RAJTAÜTÉS A KIKÖTŐBEN”. Az aknazárnak is saját főcíme van.</figcaption></figure>
+<h3>A különleges bevetések kitüntetései</h3>
+<p>Ezek a zubbony <b>jobb mellén</b> vannak (a képen bal oldalt), a karrier kitüntetéseivel szemben. A rang alatt áll a számuk: „KÜLÖNLEGES BEVETÉS: 3 / 6”. A bevetés végén a zubbony lapja azonnal bejelenti, mit kaptál, és a karrierrel együtt el is mentődik.</p>
+<table style="page-break-inside:avoid"><tr><th style="width:14%">Szalag és érem</th><th style="width:26%">Kitüntetés</th><th style="width:24%">Miért jár</th><th>Mit jelent, hogyan néz ki</th></tr>
+<tr><td><img class="ins" src="img/uni/sp_dutch.png"></td><td>Holland Bronzkereszt (Bronzen Kruis)</td><td>egy fényképes bevetés</td><td>Hollandia 1940-ben alapította az ellenséggel szembeni bátorságért; holland tengeralattjárók is harcoltak a Földközi-tengeren. Bronz kereszt, narancs szalag, közepén kék csík.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_george.png"></td><td>György-érem (George Medal)</td><td>egy aknarakó bevetés</td><td>Brit bátorsági érem 1940 óta, sok aknával dolgozó tengerész kapta meg. Ezüst érem, piros szalag öt keskeny kék csíkkal.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_legion.png"></td><td>Francia Becsületrend (Légion d'honneur)</td><td>egy kikötői bevetés (EMBERI TORPEDÓK vagy BENT A KIKÖTŐBEN)</td><td>Franciaország legmagasabb rendje. Fehér zománcos csillag arany középpel, egyszínű piros szalag.</td></tr>
+<tr><td>(fehér sáv)</td><td>Pánt</td><td>ugyanannak a fajtának a másik bevetése is</td><td>A szalag közepén fehér sáv jelzi, hogy másodszor is kiérdemelted: „+ PÁNT”.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_gold.png" style="height:auto;width:62pt"></td><td>Arany tengeralattjáró</td><td>mind a hat bevetés</td><td>Arany jelvény a szalagok felett. <b>A játék saját jelvénye</b>, a háborúban ilyen brit kitüntetés nem volt.</td></tr></table>
+<figure class="half"><img src="img/v103_hu_uni0.png"> <img src="img/v103_hu_uni6.png"><figcaption>4/y. ábra – Balra: az első fényképes bevetésért a Holland Bronzkereszt. Jobbra: a hatodik bevetés után három szalag fehér sávval, három érem, felettük az arany tengeralattjáró.</figcaption></figure>
+<h3>A teljes zubbony: minden, amit el lehet érni</h3>
+<p>Így fest a zubbony, ha a 35 küldetésen, a 10 bónuszfeladaton és a 6 különleges bevetésen is túl vagy. Ennél több nincs a játékban.</p>
+<figure><img src="img/uni/hu_full.png" style="width:100%"><figcaption>4/z. ábra – A teljes zubbony. <b>Ujjak:</b> sorhajókapitány, a legmagasabb rang (négy csík). <b>A képen jobbra, fent:</b> Viktória-kereszt, DSO két jelvénnyel (harmadszor), DSC jelvénnyel (másodszor), 1939–45 Csillag tölgylevéllel (említés a hadijelentésben), Afrika Csillag. <b>Jobbra, lent, a bónuszfeladatokért:</b> OBE, Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt, Amerikai Érdemlégió. <b>Balra, a különleges bevetésekért:</b> az arany tengeralattjáró, alatta a Holland Bronzkereszt, a György-érem és a Francia Becsületrend, mindegyik szalagján fehér sávval. Lent: BÓNUSZ 10/10, 35 küldetés, VETERÁN legénység, KÜLÖNLEGES BEVETÉS 6 / 6.</figcaption></figure>
+<!--/303-->
 <h3>Történelmi átvezetők</h3>
 <p>A karrier 1. küldetése előtt, utána pedig minden ötödik küldetés után (a 6., 11., 16., 21., 26. és 31. előtt) egy kb. 15 másodperces <b>animációs jelenet</b> mutatja meg, mi történt közben a Földközi-tengeren; a nyolcadik a 35. küldetés után zárja a hadjáratot. Mozgó hajók, repülőgépek, robbanások, zene és hangok, alattuk három rövid szöveg (12/b. ábra).</p>
 <ul>
@@ -452,7 +515,7 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <p>Kiképzésen nincs elemzés. A lövések adatai a játékállással együtt mentődnek.</p>
 
 <h3>A Máltai Hírlap</h3>
-<p>A karrier és a véletlen küldetés végén, az értékelés és a visszajátszás után megjelenik a sziget (kitalált) napilapja, a <b>MÁLTAI HÍRLAP</b>, és <b>arról ír, amit te csináltál</b>. A főcím, a kép és a rövid hír a küldetésedtől függ: szétvert konvoj, elsüllyesztett hadihajó vagy tengeralattjáró, lerombolt parti célpont, partraszállás, mentés, felderítés, áttörés a blokádon. A kép mellett a valódi számaid állnak: hajók, tonnatartalom, repülők, parti célpontok. Ha a hajód odaveszett, a lap a veszteséget közli, és utána jön az újrakezdés oldala. Tovább: <kbd>SPACE</kbd>, <kbd>ENTER</kbd> vagy <kbd>ESC</kbd>.</p>
+<p>A karrier és a véletlen küldetés végén, az értékelés és a visszajátszás után megjelenik a sziget (kitalált) napilapja, a <b>MÁLTAI HÍRLAP</b>, és <b>arról ír, amit te csináltál</b>. A főcím, a kép és a rövid hír a küldetésedtől függ: szétvert konvoj, elsüllyesztett hadihajó vagy tengeralattjáró, lerombolt parti célpont, partraszállás, mentés, felderítés, áttörés a blokádon, különleges bevetés. A kép mellett a valódi számaid állnak: hajók, tonnatartalom, repülők, parti célpontok. Ha a hajód odaveszett, a lap a veszteséget közli, és utána jön az újrakezdés oldala. Tovább: <kbd>SPACE</kbd>, <kbd>ENTER</kbd> vagy <kbd>ESC</kbd>.</p>
 <p>A hajód neve helyén „NÉV: CENZÚRÁZVA” áll. A háborús lapok a cenzúra miatt tényleg nem írhatták le, melyik tengeralattjáró volt az; a nevet legfeljebb a veszteséglista közölte.</p>
 <figure class="half"><img src="img/v99_hu_newsd.png"> <img src="img/v99_hu_newsc.png"><figcaption>4/p. ábra – Balra: egy őrjárat négy elsüllyesztett hajóval. Jobbra: egy romboló elsüllyesztése után; alul az utánpótlás mérlege.</figcaption></figure>
 <h3>Az utánpótlás mérlege</h3>
@@ -548,6 +611,7 @@ A hidrofon körbe hallgat: a képernyő a teljes kört kiterítve mutatja, a saj
 
 
 <h2 class="brk">7. Nézetek és a térkép</h2>
+<p>A hajók és a repülők <b>egyenletesen haladnak</b> a képen: a játék két másodperc között is kiszámolja, hol járnak. Korábban másodpercenként egyet ugrottak, ami közeli hajónál és repülőnél volt feltűnő. Időgyorsítás közben (X4-től) továbbra is lépésekben mozognak.</p>
 <p>A kémlelőnyílásban mindig az látszik, amit a helyzeted enged:</p>
 <table><tr><th style="width:24%%">Nézet</th><th>Mikor, hogyan</th></tr>
 <tr><td><b>HÍD</b></td><td>A felszínen. A híd peremén át előre nézel. A <kbd>Z</kbd> <kbd>X</kbd> forgatja a nézési irányt, az <kbd>R</kbd> visszaállítja előre. Szabad szemmel nézel, mindig X1-gyel: négyszeres nagyításhoz a binokulár (<kbd>B</kbd>) kell; a periszkóp X4-e felszínre emelkedéskor nem marad meg.</td></tr>
@@ -675,6 +739,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><img class="mk" src="img/v82_m_light.png"></td><td><b>Világítótorony:</b> kis fehér kereszt piros középpel. Mind a 11 torony helye rajta van, nappal és éjjel is, akkor is, ha éppen nem ég. A nevük és a villogásuk a 18. fejezet táblázatában.</td><td>Mindig, minden nagyításnál.</td></tr>
 <tr><td><img class="mk" src="img/v98_m_coast.png"></td><td><b>Parti célpont:</b> kis piros téglalap a partvonalon: három vasúti híd Szicílián és az üzemanyagtároló Lampedusán (11. fejezet).</td><td>Mindig, akkor is, ha már leromboltad.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_land.png"></td><td><b>Szárazföld:</b> homokszín = alacsony part, homok-kék kockás = dombok, homok-piros (barnás) kockás = hegyek.</td><td>Mindig. A kockás minta csak X1-nél látszik, X2-től minden szárazföld egyszínű homok.</td></tr>
+<tr><td>(fehér pontsor)</td><td><b>A konvoj útja</b> az aknarakó különleges bevetéseken, a lerakott aknákkal együtt; az EMBERI TORPEDÓK bevetésen egy fehér pont az indulás helye (4/t. ábra).</td><td>Csak ezeken a bevetéseken, végig.</td></tr>
 <tr><td>(apró pont)</td><td><b>Rácspont:</b> halvány homokszínű pont 8 km-enként, minden nagyításnál. A felső és az alsó homokszínű vonal a térkép széle.</td><td>Mindig.</td></tr>
 <tr><td>(a fenti jelek)</td><td><b>Radarkontakt 9 km-en túl:</b> a hajó szokásos jele ott, ahol a radar az utolsó 3 percben mérte (legfeljebb 16 km-ig). Ha a hajó azóta haladt, kicsit arrébb lehet.</td><td>TJ; 3 perc után eltűnik, ha a radar nem frissíti.</td></tr>
 </table>
@@ -756,6 +821,7 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><kbd>2</kbd></td><td>Rádió: támadási jel – a konvojt követő társ-tengeralattjárók támadnak</td></tr>
 <tr><td><kbd>3</kbd></td><td>Rádió: helyzetjelentést kér a következő szövetséges egységtől</td></tr>
 <tr><td><kbd>4</kbd></td><td><b>Sortűz</b> mérete: 1 → 2 → 3 → 4 torpedó → 1 … A <kbd>SPACE</kbd> ennyi torpedót indít legyezőben (11. fejezet)</td></tr>
+<tr><td><kbd>ENTER</kbd></td><td>Csak a KÜLÖNLEGES BEVETÉSEKEN: fényképezés / aknarakás / az emberi torpedók vízre tétele (4. fejezet). Fix billentyű.</td></tr>
 <tr><td><kbd>5</kbd></td><td><b>Olaj- és roncscsel</b> a mélységi bombázók ellen, csak 15 m alatt; őrjáratonként 2 (14. fejezet)</td></tr>
 <tr><td><kbd>6</kbd></td><td><b>Vészjavítás</b> be/ki: a javítócsapat a legrosszabb szakaszt 60%-ig javítja (10. fejezet)</td></tr>
 <tr><td><kbd>7</kbd></td><td>Rádió: <b>válasz</b> a legutóbb vett üzenetre („RÁDIÓ: VETTEM!”); a társ konvojjelentésére: „VETTEM, JÖVÜNK, KÖVESSÉTEK!” (15. fejezet)</td></tr>
@@ -1657,6 +1723,7 @@ a hidrofon csíkjai gyors függőleges kitöltéssel készülnek; a 4 km-nél t�
 <h2 class="brk">23. Mi változott? Funkciók verziónként</h2>
 <p>A legújabb változat van felül. A saját változatod számát a nyitókép jobb felső sarkában látod („BUILD” után). A zárójeles szám a kézikönyvnek az a fejezete, ahol a funkció leírása van. A lista a játékban látható újdonságokat és a fontosabb javításokat tartalmazza; a teljes lista a <code>changelog.txt</code> fájlban és a git-előzményben van. A BUILD 195 előtti változatok még nem írták ki a számukat.</p>
 <table class="recog"><tr><th style="width:21%">Verzió</th><th>Új funkciók</th></tr>
+<tr><td><b>BUILD 303</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>KÜLÖNLEGES BEVETÉSEK menüpont élő karrierrel: hat új bevetés (4)</li><li>Fényképezés a periszkópon át, aknarakás, emberi torpedók, kikötői rajtaütés; új billentyű: ENTER (4)</li><li>Szicíliai kikötő horgonyzó hajókkal, hálóval és őrnaszádokkal (4)</li><li>Négy új kitüntetés a zubbonyon, tőrök a kalózlobogón, három új főcím a Máltai Hírlapban (3, 4)</li><li>A hajók és a repülők egyenletesen mozognak a képen, nem másodpercenként ugranak (7)</li><li>Javítás: a véletlen küldetés újságján a küldetés saját dátuma áll (4)</li></ul></td></tr>
 <tr><td><b>BUILD 302</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>Sima fordulás: a kép minden képkockán fordul, nem ugrásokban (10)</li><li>Hajók közelében kb. harmadával több kép másodpercenként, ha a gépben legalább 320 KB memória van (20)</li></ul></td></tr>
 <tr><td><b>BUILD 299–301</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>Vitorlás szkúnerek, némelyik rejtett ágyúval (14)</li><li>Nehéz fokozaton két romboló összehangoltan támad (14)</li><li>Máltai Hírlap: újságoldal a küldetésedről (4)</li><li>Az utánpótlás mérlege: a sikereid gyengítik, a sikertelenség erősíti a következő kíséretet (4)</li><li>Részletesebb parti löveg (14)</li><li>Ez a fejezet a kézikönyvben (23)</li></ul></td></tr>
 <tr><td><b>BUILD 298</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>Saját torpedóirányító: te becsülöd meg a cél adatait (11)</li><li>Parti célpontok: három vasúti híd, éjjeli lőszervonat, üzemanyagtároló, parti löveg (11)</li><li>A hajó lefektethető a tengerfenékre (10)</li><li>Tapasztalatot szerző legénység a karrierben (4)</li><li>Javítás: a teljes térkép X1 nagyításnál lefagyhatott</li></ul></td></tr>

@@ -15,6 +15,9 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         or a                    ; GM_TUT: "KIKÉPZÉS, LECKE: n" (the number is
         jr z,.ln                ; written into the string, offset 17)
         ld a,(mis_rec+MR_TYPE)
+        cp MT_MINE              ; special operation (spcom.asm)
+        ld de,(gm_task)
+        jr nc,.o
         add a,a
         ld l,a
         ld h,0
@@ -158,6 +161,8 @@ help_prog:
         jr z,.sub
         cp MT_RECON
         jr z,.rcn
+        cp MT_MINE
+        jr nc,.so
         cp MT_LAND
         jr nc,.spc
         ld a,'-'
@@ -184,14 +189,18 @@ help_prog:
         ld hl,kills+T_TORPBOAT
         add a,(hl)
         jr .c1
+.so:    ld bc,(gm_goal)
+        ld a,(sp_st+1)          ; S_HIT
+        jr .c2
 .sub:   ld a,(kills+T_ESUB)
-.c1:    ld l,a
+.c1:    ld bc,(mis_rec+MR_GOAL)
+.c2:    push bc
+        ld l,a
         ld h,0
         call dpnum
         ld de,h_of
         call pstr
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
+        pop hl
         ld h,0
         jp dpnum
 .spc:   ld a,(hp_sp)
@@ -294,8 +303,8 @@ help_hint:
         ld hl,t_src2
         or a
         ret z
-        cp 7                    ; to the patrol point: look out on the way
-        ret z
+        cp 7                    ; to the patrol point, or a special operation:
+        ret nc                  ; look out on the way
         ld de,t_atk1
         ld hl,t_atk2
         dec a
@@ -327,7 +336,9 @@ ptons_a:
         ld a,'0'
         jp pchar
 
-hp_phs: add a,a                 ; A = phase -> DE = its text (copy of ph_str)
+hp_phs: cp 8                    ; special operation
+        jp nc,gm_now
+        add a,a                 ; A = phase -> DE = its text (copy of ph_str)
         ld l,a
         ld h,0
         ld de,hp_ptab

@@ -15,6 +15,9 @@ GN_LX   equ 112                 ; Lewis: ~20 degrees right of the bow
 ; and the outside view's Lewis rows on or off (code2 ext_lew via page 3)
 gun_tick:
         push af
+        ld a,(sp_on)            ; special operations: ENTER
+        or a
+        call nz,gm_key
         ld a,(sub_depth+1)      ; dived: the gun went below with the crew
         cp 6
         jr c,.sf

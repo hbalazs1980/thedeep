@@ -48,7 +48,23 @@ map_tp:
         ld h,(ix+4)
         ld e,(ix+6)
         ld d,(ix+7)
+        ld a,(ix+11)            ; bit 7: an enemy torpedo -> red (3),
+        rlca                    ; ours white (2) (Balázs 2026-12-20)
+        ld a,2
+        adc a,0
         push ix
+        call mt_hl
+        pop ix
+.n:     pop bc
+        ld de,TP_SIZE
+        add ix,de
+        djnz .l
+        jp map_air
+; a filled 5 x 5 disc (his wish: not a square like a merchant's mark) at
+; x = BC (HL), y = DE, colour A
+mt_pt:  ld h,b
+        ld l,c
+mt_hl:  push af
         call map_xy
         jr c,.p
         ld (mk_x),de
@@ -59,22 +75,15 @@ map_tp:
         xor a
 .y:     ld c,5
         call ml_mark
-        ld a,(ix+11)            ; bit 7: an enemy torpedo -> red (3),
-        rlca                    ; ours white (2) (Balázs 2026-12-20)
-        ld a,2
-        adc a,0
-        ld bc,0x0201            ; a filled 5 x 5 disc (his wish: not a square
-        push af                 ; like a merchant's mark)
+        pop af
+        push af
+        ld bc,0x0201
         call mk_box
         pop af                  ; (fill_box loses A)
         ld bc,0x0102
-        call mk_box
-.p:     pop ix
-.n:     pop bc
-        ld de,TP_SIZE
-        add ix,de
-        djnz .l
-        jp map_air
+        jp mk_box
+.p:     pop af
+        ret
 
 ; end of scr_close (A = 0): a page or the TAB chart wiped the message row,
 ; so the next post of the same message must print it again in full; the
@@ -609,3 +618,56 @@ sc_draw:
 sc_p2:  ld (cur_p2),a
         out (0xB2),a
         ret
+
+; Smooth movement (Balázs 2026-12-25): between two game seconds the bearings
+; of ships and aircraft move on by the last change of a second * the part of
+; the second gone by; only at X1.
+; IX = ship -> HL = her bearing now (code2 mapped, the patrol view drawn)
+sb_brg: ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
+        ld a,(title_mode)
+        ld b,a
+        ld a,(time_scale)
+        or b
+        ret nz
+        ld a,SEG_PN
+        ld hl,sb_get3           ; extp.asm
+        jp zc_go
+; HL = the new bearing of the plane (air.asm, once a game second)
+pl_set: ld a,h
+        ld (pa_brg),a
+        ld de,(pl_b16)
+        ld (pl_b16),hl
+        call sb_dif
+        ld (pl_db),hl
+        ret
+; -> HL = its bearing now
+pl_brg: ld de,(pl_b16)
+        ld hl,(pl_db)
+        ld a,(time_scale)
+        or a
+        jr nz,sb_fr.a
+; DE + HL * tick_acc / 24
+sb_fr:  ld a,(tick_acc)
+        ld b,a
+        add a,a
+        add a,a
+        add a,b
+        push de
+        call smul               ; HL * A / 128
+        pop de
+        add hl,de
+        ret
+.a:     ex de,hl
+        ret
+; HL -= DE; more than 11 degrees: 0 (not the same thing seen again)
+sb_dif: or a
+        sbc hl,de
+        ld a,h
+        add a,8
+        cp 16
+        ret c
+        ld hl,0
+        ret
+pl_b16: dw 0
+pl_db:  dw 0

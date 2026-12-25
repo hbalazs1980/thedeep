@@ -336,12 +336,18 @@ cd_at:
 ; Grand Harbour from the sea (Balazs: from 1 km the dock must be seen):
 ; a dark skyline of 16 m units around the harbour mark, within 4 km
 cd_harb:
-        ld hl,PORT_Y
+        ld a,(sp_on)            ; special operations: the enemy's
+        or a
+        call nz,gm_draw
+        ld hl,PORT_X
+        ld de,PORT_Y
+; HL = x, DE = y of the mark
+cd_hb:  push hl
+        ex de,hl
         ld de,(sub_y)
         or a
         sbc hl,de
-        push hl
-        ld hl,PORT_X
+        ex (sp),hl
         ld de,(sub_x)
         or a
         sbc hl,de

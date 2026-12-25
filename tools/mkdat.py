@@ -5,9 +5,11 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en', 'mex_hu', 'mex_en', 'tx_hu', 'tx_en', 'nwsc', 'menc', 'tutc', 'gam_hu', 'gam_en', 'sprc'] + ['tune%d' % i for i in range(6)]
+SPK = ('mine', 'photo', 'char', 'raid', 'photh')    # special operations, by type - 9
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en', 'mex_hu', 'mex_en', 'tx_hu', 'tx_en', 'nwsc', 'menc', 'tutc', 'gam_hu', 'gam_en'] + ['sp%s_%s' % (k, l) for k in SPK for l in ('hu', 'en')] + ['sprc'] + ['tune%d' % i for i in range(6)]
 # txm_hu / txm_en: the training-menu overlay code (trm) + that language's texts
-_PARTS = ('trm', 'txmt_hu', 'txmt_en', 'mex', 'mext_hu', 'mext_en', 'gamc', 'gamt_hu', 'gamt_en')
+_PARTS = ('trm', 'txmt_hu', 'txmt_en', 'mex', 'mext_hu', 'mext_en', 'gamc', 'gamt_hu', 'gamt_en') + tuple('spc_' + k for k in SPK) + tuple(
+    'spt_%s_%s' % (k, l) for k in SPK for l in ('hu', 'en'))
 if os.path.exists(os.path.join(BIN, 'trm.bin')):
     _c = open(os.path.join(BIN, 'trm.bin'), 'rb').read()
     for _l in ('hu', 'en'):
@@ -17,6 +19,12 @@ if os.path.exists(os.path.join(BIN, 'gamc.bin')):
     _c = open(os.path.join(BIN, 'gamc.bin'), 'rb').read()
     for _l in ('hu', 'en'):
         open(os.path.join(BIN, 'gam_%s.bin' % _l), 'wb').write(_c + open(os.path.join(BIN, 'gamt_%s.bin' % _l), 'rb').read())
+# spmine_hu ..: the special operations (src/spcom.asm): the same
+for _k in SPK:
+    if os.path.exists(os.path.join(BIN, 'spc_%s.bin' % _k)):
+        _c = open(os.path.join(BIN, 'spc_%s.bin' % _k), 'rb').read()
+        for _l in ('hu', 'en'):
+            open(os.path.join(BIN, 'sp%s_%s.bin' % (_k, _l)), 'wb').write(_c + open(os.path.join(BIN, 'spt_%s_%s.bin' % (_k, _l)), 'rb').read())
 # mex_hu / mex_en: the mission extension (src/mex.asm) + its texts in the place of the
 # training texts, then the y_* texts of tx_hu / tx_en where they always are
 if os.path.exists(os.path.join(BIN, 'mex.bin')) and '--inc' not in sys.argv:

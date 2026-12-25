@@ -45,21 +45,28 @@ ob_entry:
         ld de,bo_sub
         call bo_str
         jr .cnt
-.ns:    ld de,o_recon_hu
-        call ov_lang
-        cp MT_RECON
-        jp z,pstr
-        ld de,o_land_hu
-        call ov_lang
-        cp MT_LAND
-        jp z,pstr
-        ld de,o_resc_hu
-        call ov_lang
-        cp MT_RESC
-        jp z,pstr
-        ld de,o_run_hu
+.ns:    cp MT_MINE              ; special operation: the text after its orders
+        jr nc,.sp
+        ld hl,.ob
+.l:     ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        cp (hl)
+        inc hl
+        jr nz,.l
         call ov_lang
         jp pstr
+.sp:    ld hl,txt_buf
+        ld bc,512
+        ld a,0xFF
+        cpir
+        ex de,hl
+        jp pstr
+.ob:    dw o_recon_hu : db MT_RECON
+        dw o_land_hu : db MT_LAND
+        dw o_resc_hu : db MT_RESC
+        dw o_run_hu : db MT_RUN
 .cnt:   call pstr
         ld a,3
         ld (txt_fg),a
@@ -356,9 +363,15 @@ br_entry:
         jr z,.id
         inc b
         cp GM_RAND
-        jr z,.id
-        ld a,(mis_no)
-        ld b,a
+        jr nz,.car
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_MINE
+        jr c,.id
+        ld a,(mis_rec+MR_GOAL)
+        add a,BR_SPEC
+        jr .b
+.car:   ld a,(mis_no)
+.b:     ld b,a
 .id:    ld a,(lang)
         or a
         ld a,D_BR_HU_00
@@ -435,11 +448,8 @@ br_entry:
         cp MT_RECON             ; (Balázs 2026-12-22)
         jr nz,.nr
         ld de,o_rcnb_hu
-        ld a,(lang)
-        or a
-        jr z,.rb
-        ld de,o_rcnb_en
-.rb:    ld b,11
+        call ov_lang
+        ld b,11
         ld c,2
         ld a,3
         call scr_text
@@ -491,11 +501,8 @@ br_entry:
         call bb.id              ; a bonus task will follow (2026-12-21)
         call nz,bb.brow
 .wait:  ld de,o_bsp_hu            ; SPACE starts, ESC goes back to the main menu
-        ld a,(lang)
-        or a
-        jr z,.wh
-        ld de,o_bsp_en
-.wh:    ld b,23
+        call ov_lang
+        ld b,23
         ld a,2
         call scr_ctext
         or 1                    ; NZ: the stub adds the lesson goal and waits

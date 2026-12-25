@@ -17,6 +17,13 @@ MT_LAND     equ 6
 MT_RESC     equ 7
 MT_SUB      equ 8           ; sink Italian submarines (kills+T_ESUB), 2026-12-16
 
+; special operations (spcom.asm): type - 8 = kind, MR_GOAL = number 0..5
+MT_MINE     equ 9
+MT_PHOTO    equ 10
+MT_CHAR     equ 11
+MT_RAID     equ 12
+MT_PHOTH    equ 13              ; photographs in the harbour
+
 MR_TYPE     equ 0
 MR_GOAL     equ 1
 MR_FLAGS    equ 2
@@ -108,16 +115,39 @@ apply_mission:
 ; the overlay at gm_area (main.asm): menus / a lesson or a mission
 men_load:
         ld a,D_MENC
+        ld b,0
         jr gm_go
 gam_load:
+        ld b,0
         ld a,(game_mode)
         or a
         ld a,D_TUTC
         jr z,gm_go
-        ld a,(lang)
+        ld a,(mis_rec+MR_TYPE)
+        sub 8
+        jr c,.n
+        ld b,a
+.n:     ld a,(lang)             ; gam_hu, gam_en, then those of kind 1..4
         add a,D_GAM_HU
-gm_go:  ld hl,gm_area
+        add a,b
+        add a,b
+gm_go:  ld hl,sp_on
+        ld (hl),b
+        ld hl,gm_area
         jp dat_p2
+sp_on:  db 0                    ; kind of special operation, 0 = none
+gm_sec  equ gm_area
+gm_pr   equ gm_area+3
+gm_sc   equ gm_area+6
+gm_obj  equ gm_area+9
+gm_key  equ gm_area+12
+gm_draw equ gm_area+15
+gm_map  equ gm_area+18
+gm_task equ gm_area+21
+gm_now  equ gm_area+23
+gm_goal equ gm_area+26
+sp_st   equ ships+14*SH_SIZE    ; what is saved of it (spcom.asm)
+        ASSERT D_SPMINE_HU == D_GAM_HU+2 && D_SPRAID_HU == D_GAM_HU+8
 
 ; load a saved game: SAVE_SLOT set by setm.asm (SAVED GAMES / CAREER menu)
 load_start:

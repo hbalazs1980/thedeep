@@ -984,6 +984,7 @@ mine_tick:
         or a
         sbc hl,de
         ret nc
+mine_hit:                       ; (and by our own, spmine.asm)
         ld a,FX_BOOM
         ld b,PAN_C
         call snd_play

@@ -108,14 +108,21 @@ fail_page:
         call ov_lang
         ld a,(mis_rec+MR_TYPE)  ; reconnaissance: attacked before the report
         cp MT_RECON             ; (the alarm fails it at once, so with
-        jr nz,.to               ; conv_alert set it was not the clock)
+        ld hl,o_rcnf_hu         ; conv_alert set it was not the clock)
+        jr z,.r
+        ld hl,o_phf_hu          ; photographs (spfoto.asm) the same
+        cp MT_PHOTO
+        jr z,.r
+        cp MT_PHOTH
+        jr nz,.to
+.r:
         ld a,(mis_state)        ; after the report attacks are allowed: then
         or a                    ; it was the clock (Amiga thread, 2026-12-22)
         jr nz,.to
         ld a,(conv_alert)
         or a
         jr z,.to
-        ld de,o_rcnf_hu
+        ex de,hl
         call ov_lang
 .to:    ld b,4
         ld a,1

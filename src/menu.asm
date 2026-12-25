@@ -317,16 +317,80 @@ set_ov: push hl
 mode_menu:                      ; NEW GAME and CAREER menus: setc overlay
         ld hl,mis_tab+6         ; (setm.asm, moved for code3 room 2026-12-19)
         jr set_ov
+; NEW GAME.  A = line in the 6-item numbering; the special operations (3) are
+; there only with a live career (Balázs 2026-12-25: "csak élő karrier esetén"),
+; it is setc's (career_menu, fp_menu's stub)
+mode_menu2:
+        xor a
+.again: push af
+        call sp_live
+        pop bc
+        ld hl,md_live
+        ld a,b
+        jr c,.m
+        ld hl,md_def
+        cp 3
+        jr c,.m
+        dec a
+.m:     push hl
+        ld de,s_mmode
+        call menu_run
+        pop hl
+        cp 5                    ; ESC (0xFF)
+        jp nc,main_menu
+        ld c,a
+        ld a,(hl)
+        cp 6
+        ld a,c
+        jr z,.l
+        cp 3
+        jr c,.l
+        inc a
+.l:     cp 5
+        jp nc,main_menu         ; back
+        cp 4
+        jp z,career_menu
+        or a
+        jp z,train_menu
+        ld hl,sp_rq
+        ld (hl),0
+        dec a
+        jr nz,.gm
+        push hl
+        call fp_menu            ; free patrol: setup first (fills mis_rec)
+        pop hl
+        inc a
+        ld a,1
+        jp z,.again             ; back: the free patrol line stays selected
+        xor a
+.gm:    inc a
+        cp 3                    ; a special operation: a random mission with
+        jr nz,.g                ; another page before it (rndm.asm)
+        dec a
+        ld (hl),a
+.g:     ld (game_mode),a
+        jp mission_start
+; carry: there is a career, and it is not over (captain)
+sp_live:
+        call career_load
+        ld a,5
+        jr nz,.n
+        ld a,(car_rank)
+.n:     cp 5
+        ret
+sp_rq:      db 0
+md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
+md_live:    db 6 : dw s_mtut, s_mfree, s_mrand, y_spec, s_mcar, s_mback
 ; main menu items (setc mm_run): with a career, CONTINUE CAREER first
 mm_pick:
         ld (mm_l),a             ; (set_ov loses A)
         ld hl,mis_tab+12
-        jr set_ov
+        jp set_ov
 mm_l:   db 0
 ; after a won career mission (mission.asm): automatic save into a slot
 auto_save:
         ld hl,mis_tab+9
-        jr set_ov
+        jp set_ov
 
 mn_def:     dw 0
 mn_title:   dw 0

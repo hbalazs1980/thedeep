@@ -194,8 +194,7 @@ ar_rel:
         pop hl
         pop de
         call atan2
-        ld a,h
-        ld (pa_brg),a
+        call pl_set             ; pa_brg (convrep.asm)
         ld a,(pa_seen)
         or a
         ret nz
@@ -443,9 +442,7 @@ dp3:
         or a
         sbc hl,de
         ret nc
-        ld a,(pa_brg)           ; relative bearing (16 bit)
-        ld h,a
-        ld l,0
+        call pl_brg             ; relative bearing (16 bit, convrep.asm)
         ld de,(view_brg)
         or a
         sbc hl,de

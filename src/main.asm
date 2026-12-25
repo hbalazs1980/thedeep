@@ -668,7 +668,7 @@ code3:
 ; gm_area: one of three overlays: the menus (menc), the steps of a lesson
 ; (tutc) or the additions of the other missions (gam_hu / gam_en); men_load
 ; and gam_load in mission.asm
-GM_SZ   equ 1290
+GM_SZ   equ 1350
 gm_area:
         INCLUDE "menu.asm"
         INCLUDE "mflow.asm"
@@ -989,7 +989,45 @@ gamc_end:
 GAM_BASE:                               ; texts follow (tools/mkdat.py: gamt_hu/en)
         SAVEBIN "../build/dat/gamc.bin",gamc,gamc_end-gamc
         ASSERT gamc_end-gamc+GAM_TLEN <= GM_SZ
-        ASSERT D_GAM_EN == D_GAM_HU+1
+        ASSERT D_GAM_EN == D_GAM_HU+1 && D_SPPHOTH_EN == D_GAM_HU+11
+
+; the special operations in the same place (spcom.asm), each a module
+        ORG gm_area
+        MODULE sp_mine
+code:   INCLUDE "spmine.asm"
+        SAVEBIN "../build/dat/spc_mine.bin",code,txb-code
+        DISPLAY "sp_mine left ",/D,GM_SZ-(txb-code)-TLEN
+        ASSERT txb-code+TLEN <= GM_SZ
+        ENDMODULE
+        ORG gm_area
+        MODULE sp_photo
+code:   INCLUDE "spfoto.asm"
+        SAVEBIN "../build/dat/spc_photo.bin",code,txb-code
+        DISPLAY "sp_photo left ",/D,GM_SZ-(txb-code)-TLEN
+        ASSERT txb-code+TLEN <= GM_SZ
+        ENDMODULE
+        ORG gm_area
+        MODULE sp_char
+code:   INCLUDE "spchar.asm"
+        SAVEBIN "../build/dat/spc_char.bin",code,txb-code
+        DISPLAY "sp_char left ",/D,GM_SZ-(txb-code)-TLEN
+        ASSERT txb-code+TLEN <= GM_SZ
+        ENDMODULE
+        ORG gm_area
+        MODULE sp_raid
+code:   INCLUDE "spraid.asm"
+        SAVEBIN "../build/dat/spc_raid.bin",code,txb-code
+        DISPLAY "sp_raid left ",/D,GM_SZ-(txb-code)-TLEN
+        ASSERT txb-code+TLEN <= GM_SZ
+        ENDMODULE
+        ORG gm_area
+        DEFINE SP_HARBOUR
+        MODULE sp_photh
+code:   INCLUDE "spfoto.asm"
+        SAVEBIN "../build/dat/spc_photh.bin",code,txb-code
+        DISPLAY "sp_photh left ",/D,GM_SZ-(txb-code)-TLEN
+        ASSERT txb-code+TLEN <= GM_SZ
+        ENDMODULE
 
         ORG tx_block
 mex:

@@ -573,7 +573,7 @@ STRINGS = [
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),
- ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'), ('y_flag', 'KALÓZLOBOGÓM', 'MY JOLLY ROGER'),
+ ('y_spec', 'KÜLÖNLEGES BEVETÉSEK', 'SPECIAL OPERATIONS'), ('y_muni', 'ZUBBONYOM', 'MY UNIFORM'), ('y_flag', 'KALÓZLOBOGÓM', 'MY JOLLY ROGER'),
  ('y_mprog', 'ELŐREHALADÁS', 'PROGRESS'),     # main menu: log + uniform, only with a career (Balázs 2026-12-21)
  ('y_mgame', 'JÁTÉKÁLLÁS', 'SAVED GAMES'),   # main menu + its submenu title (Balázs 2026-12-19)          # main menu: the service record page (Balázs 2026-12-19)
  ('y_les0', 'KEZELŐSZERVEK, IRÁNYÍTÁS', 'CONTROLS AND STEERING'),
@@ -748,7 +748,8 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('s_hosp1', 'HADBÍRÓSÁG', 'COURT MARTIAL'),
                ('s_hosp2', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL EL.', 'YOU SANK A HOSPITAL SHIP.'),
                ('s_hosp3', 'AZ ŐRJÁRAT NEM SZÁMÍT: ÚJRA!', 'THE PATROL DOES NOT COUNT: AGAIN!'),
-               ('o_rcnf', 'TÁMADÁS A JELENTÉS ELŐTT', 'ATTACK BEFORE THE REPORT')],
+               ('o_rcnf', 'TÁMADÁS A JELENTÉS ELŐTT', 'ATTACK BEFORE THE REPORT'),
+               ('o_phf', 'TÁMADÁS A FÉNYKÉPEK ELŐTT', 'ATTACK BEFORE THE PICTURES')],
        'brf': [
                ('o_fleet', 'FLOTTÁVAL SÜLLYESSZETEK EL', 'WITH THE FLOTILLA, SINK'),
                ('o_ally', 'VELÜNK: ', 'WITH US: '),
@@ -828,7 +829,13 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('o_m2', 'FRANCIA HADIKERESZT (PÁLMA)', 'CROIX DE GUERRE WITH PALM'),
                ('o_m3', 'AMERIKAI ÉRDEMLÉGIÓ', 'LEGION OF MERIT (USA)'),
                ('o_m4', 'BRIT BIRODALOM RENDJE (OBE)', 'ORDER OF THE BRITISH EMPIRE'),
-               ('o_m5', 'DSO HARMADSZOR (SZALAGSÁV)', 'SECOND BAR TO THE DSO')],
+               ('o_m5', 'DSO HARMADSZOR (SZALAGSÁV)', 'SECOND BAR TO THE DSO'),
+               ('o_s0', 'HOLLAND BRONZKERESZT', 'DUTCH BRONZE CROSS'),
+               ('o_s1', 'GYÖRGY-ÉREM', 'GEORGE MEDAL'),
+               ('o_s2', 'FRANCIA BECSÜLETREND', 'LEGION OF HONOUR'),
+               ('o_s3', 'ARANY TENGERALATTJÁRÓ', 'GOLD SUBMARINE BADGE'),
+               ('o_sbar', ' + PÁNT', ' + BAR'),
+               ('o_sops', 'KÜLÖNLEGES BEVETÉS: ', 'SPECIAL OPERATIONS: ')],
        'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'MENTÉS', 'SAVE GAME'),
                ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
@@ -867,7 +874,12 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('rn_2', 'A KÜLDETÉST KAPJA.', 'THE SAME MISSION.'),
                ('rn_3', 'KAPTÁL EGY KÓDOT? ÍRD BE!', 'GOT A CODE? TYPE IT IN!'),
                ('rn_4', 'SPACE: INDULÁS   ESC: VISSZA', 'SPACE: START   ESC: BACK'),
-               ('rn_bad', 'NINCS ILYEN KÓD!', 'NO SUCH CODE!')],
+               ('rn_bad', 'NINCS ILYEN KÓD!', 'NO SUCH CODE!'),
+               ('so_1', 'HAT BEVETÉS A KARRIERED MELLETT,', 'SIX OPERATIONS BESIDE YOUR CAREER,'),
+               ('so_2', 'SAJÁT KITÜNTETÉSEKÉRT', 'FOR MEDALS OF THEIR OWN'),
+               ('so_k0', 'FÉNYKÉPEZÉS', 'PHOTOGRAPHY'), ('so_k1', 'AKNARAKÁS', 'MINELAYING'),
+               ('so_k2', 'KIKÖTŐI RAJTAÜTÉS', 'HARBOUR RAID'), ('so_dn', 'TELJESÍTVE', 'DONE'),
+               ('so_k', 'SPACE: INDULÁS   ESC: VISSZA', 'SPACE: START   ESC: BACK')],
        'flg': [('fg_e0', 'TEHERHAJÓ', 'MERCHANTS'), ('fg_e1', 'HADIHAJÓ', 'WARSHIPS'),
                ('fg_e2', 'REPÜLŐGÉP', 'AIRCRAFT'), ('fg_e3', 'KÜLÖN AKCIÓ', 'ACTIONS'),
                ('fg_e4', 'BÓNUSZFELADAT', 'BONUS TASKS'), ('fg_e5', 'TALÁLAT %', 'HIT RATE %'),
@@ -906,6 +918,15 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('nw_h10', 'NYUGTALAN VIZEK MÁLTA KÖRÜL', 'UNEASY WATERS AROUND MALTA'),
                ('nw_a10', 'A VISSZATÉRT TENGERALATTJÁRÓ', 'THE BOAT THAT CAME HOME'),
                ('nw_b10', 'NEM JELENTETT SÜLLYESZTÉST.', 'REPORTED NO SINKINGS.'),
+               ('nw_h11', 'AKNÁRA FUTOTT A KONVOJ', 'CONVOY RUNS ONTO MINES'),
+               ('nw_a11', 'OTT, AHOL AZ ELLENSÉG', 'WHERE THE ENEMY THOUGHT'),
+               ('nw_b11', 'BIZTOS ÚTNAK HITTE.', 'THE WAY WAS SAFE.'),
+               ('nw_h12', 'KÉPEK AZ ELLENSÉGRŐL', 'THE ENEMY IN PICTURES'),
+               ('nw_a12', 'A PERISZKÓP MÖGÜL', 'TAKEN THROUGH THE'),
+               ('nw_b12', 'KÉSZÜLT FELVÉTELEK.', 'EYE OF A PERISCOPE.'),
+               ('nw_h13', 'RAJTAÜTÉS A KIKÖTŐBEN', 'HARBOUR RAIDED'),
+               ('nw_a13', 'A HÁLÓ MÖGÖTT SEM VOLTAK', 'SHIPS WERE NOT SAFE'),
+               ('nw_b13', 'BIZTONSÁGBAN A HAJÓK.', 'EVEN BEHIND THE NETS.'),
                ('nw_s0', 'SÜLLYESZTÉST', 'NO SINKINGS'),
                ('nw_s0b', 'NEM JELENTETTEK', 'REPORTED'),
                ('nw_s1', 'ELSÜLLYESZTVE:', 'SUNK:'),
@@ -1063,6 +1084,62 @@ for lab, hu, en in GAM:
 _tl += ['GAM_TLEN equ %d' % len(_xh)]
 wbin('gamt_hu.bin', _xh)
 wbin('gamt_en.bin', _xe)
+# special operations (src/sp*.asm, BUILD 303), the same way: labels from the end of the code
+SX_NET = ('sx_net', 'HÁLÓ! NEM JUTUNK ÁT, RIASZTOTTAK!', 'THE NET! NO WAY, THEY ARE WARNED!')
+SPT = {
+ 'mine': [
+  ('sx_mtask', 'FUSSON 2 HAJÓ AZ AKNÁIDRA', '2 SHIPS MUST HIT YOUR MINES'),
+  ('sx_mlaid', 'AKNA A VÍZBEN, 10 PERC MÚLVA ÉLES. MÉG ', 'MINE LAID, LIVE IN 10 MINUTES. LEFT: '),
+  ('sx_mno', 'NINCS TÖBB AKNA', 'NO MINES LEFT'),
+  ('sx_mwait', 'A KÖVETKEZŐ AKNÁT MÉG KÉSZÍTIK', 'THE NEXT MINE IS NOT READY YET'),
+  ('sx_mdeep', 'AKNÁT CSAK 30 M-IG RAKHATSZ', 'MINES ONLY DOWN TO 30 M'),
+  ('sx_mhit', 'MÁLTA: HAJÓ FUTOTT AZ AKNÁDRA! ', 'MALTA: A SHIP HIT YOUR MINE! '),
+  ('sx_mnow1', 'AKNÁT A PONTOZOTT ÚTRA: ENTER', 'LAY MINES ACROSS THE DOTS (ENTER)'),
+  ('sx_mnow2', 'MENJ ODÉBB, ÉS VÁRD A KONVOJT', 'MOVE OFF AND WAIT FOR THE CONVOY'),
+ ],
+ 'photo': [
+  ('sx_ptask', 'FÉNYKÉPEZD LE A TEHERHAJÓKAT', 'PHOTOGRAPH THE MERCHANT SHIPS'),
+  ('sx_pgood', 'FÉNYKÉP KÉSZ: ', 'PICTURE TAKEN: '),
+  ('sx_pnone', 'NINCS TEHERHAJÓ A KÉP KÖZEPÉN', 'NO MERCHANT IN THE MIDDLE'),
+  ('sx_pfar', 'TÚL MESSZE: 1 KM, NAGYÍTÁSSAL 3 KM', 'TOO FAR: 1 KM, WITH ZOOM 3 KM'),
+  ('sx_pang', 'OLDALRÓL FÉNYKÉPEZD LE!', 'TAKE HER FROM THE SIDE!'),
+  ('sx_pold', 'ERRŐL A HAJÓRÓL MÁR VAN KÉP', 'YOU HAVE THIS SHIP ALREADY'),
+  ('sx_pdark', 'SÖTÉT VAN A FÉNYKÉPHEZ', 'TOO DARK FOR A PICTURE'),
+  ('sx_pnow', 'KÖZEL, OLDALRÓL, NAPPAL: ENTER', 'CLOSE, ON HER BEAM, BY DAY: ENTER'),
+ ],
+ 'char': [
+  ('sx_ctask', 'JUTTASD BE A BÚVÁROKAT', 'GET THE DIVERS IN'),
+  ('sx_cprep', 'A TORPEDÓK VÍZRE SZÁLLNAK: 5 PERC', 'LAUNCHING THE CHARIOTS: 5 MINUTES'),
+  ('sx_cgo', 'A BÚVÁROK ELINDULTAK. 40 PERC', 'THE DIVERS ARE AWAY. 40 MINUTES'),
+  ('sx_cboom', 'ROBBANÁSOK A KIKÖTŐBEN! VÁRD ŐKET!', 'EXPLOSIONS IN THE HARBOUR! WAIT!'),
+  ('sx_cback', 'MIND A NÉGY BÚVÁR A FEDÉLZETEN!', 'ALL FOUR DIVERS ARE ON BOARD!'),
+  ('sx_clost', 'A BÚVÁROK NEM JÖTTEK VISSZA', 'THE DIVERS DID NOT COME BACK'),
+  ('sx_cnow0', 'ÉJJEL, ÁLLVA, 1-4 KM-RŐL: ENTER', 'NIGHT, STOPPED, 1-4 KM OFF: ENTER'),
+  ('sx_cnow2', 'REJTŐZZ EL, AMÍG DOLGOZNAK', 'HIDE WHILE THEY WORK'),
+  ('sx_cnow3', 'ÁLLJ AZ INDULÁS HELYÉN 3 PERCIG', 'STOP WHERE THEY LEFT FOR 3 MINUTES'),
+  SX_NET,
+ ],
+ 'raid': [
+  ('sx_rtask', 'SÜLLYESSZ EL 2 HAJÓT A KIKÖTŐBEN', 'SINK 2 SHIPS IN THE HARBOUR'),
+  ('sx_rnow1', 'MENJ BE A HÁLÓ KAPUJÁN', 'GO IN THROUGH THE GATE OF THE NET'),
+  ('sx_rnow2', 'BENT VAGY: SÜLLYESZTS, ÉS KIFELÉ!', 'YOU ARE INSIDE: SINK THEM, GET OUT'),
+  SX_NET,
+ ],
+}
+SPT['photh'] = SPT['photo'] + [SX_NET]
+for _k, _l in SPT.items():
+    _xh, _xe, _il = [], [], []
+    for lab, hu, en in _l:
+        assert len(hu) <= 40 and len(en) <= 40, lab
+        assert 'now' not in lab or len(hu) <= 33 and len(en) <= 34, lab     # after MOST: / NOW: on the H page
+        e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+        n = max(len(e_hu), len(e_en))
+        _il.append('%s equ txb+%d' % (lab, len(_xh)))
+        _xh += e_hu + [0] * (n - len(e_hu))
+        _xe += e_en + [0] * (n - len(e_en))
+    w('sp_%s.inc' % _k, _il + ['TLEN equ %d' % len(_xh), 'txb:'])
+    wbin('spt_%s_hu.bin' % _k, _xh)
+    wbin('spt_%s_en.bin' % _k, _xe)
 w('tut.inc', _tl)
 wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)

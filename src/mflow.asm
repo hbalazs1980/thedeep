@@ -90,7 +90,7 @@ mis_end2:
         call me_ok              ; debriefing page, replay (trail.asm)
         ld a,(game_mode)
         cp GM_CAREER
-        jr nz,.menu
+        jr nz,.sp
         call career_award       ; + service record page
         call hof_update
         call auto_save          ; the career files + a save slot (menu.asm -> setm.asm)
@@ -98,6 +98,11 @@ mis_end2:
         cp NMIS
         jr nc,career_done
         jp mission_start
+.sp:    ld a,(mis_rec+MR_TYPE)  ; a special operation: its medal
+        cp MT_MINE
+        jr c,.menu
+        call sp_award
+        call z,auto_save
 .menu:  call scr_close
         jp xj_title_screen
 

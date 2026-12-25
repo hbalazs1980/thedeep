@@ -140,8 +140,9 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         sra d
         rr e                    ; DE = err * 128 (0.7 degrees)
         add hl,de
-.ne:    ld e,(ix+SH_BRG)
-        ld d,(ix+SH_BRG+1)
+.ne:    push hl
+        call sb_brg             ; as she is drawn (convrep.asm)
+        pop de
         add hl,de               ; aim bearing
         ld de,(view_brg)
         or a

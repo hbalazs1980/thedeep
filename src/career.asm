@@ -4,6 +4,8 @@
 ; =====================================================================
 ; award after a successful career mission: rank, medals
 ca_award:                       ; award, then the service record page
+        xor a
+        ld (new_sm),a
         call ca_aw
         call bnew
         jp ca_uniform
@@ -101,6 +103,7 @@ ca_view:
         ld (new_rank),a
         ld (new_medals),a
         ld (new_bm),a
+        ld (new_sm),a
         call music_finale
         call ca_uniform
         jp music_title
@@ -151,6 +154,7 @@ ca_uniform:
         ld bc,4*SPR_LEN
         ldir
         call draw_bmed          ; bonus medals straight from the loaded file
+        call draw_smed          ; and those of the special operations
         call pic_setup
         call pic_clear_text
         call draw_rank
@@ -341,7 +345,87 @@ ca_uniform:
         inc b
 .bn:    inc c
         jr .bl
-.bw:    jp scr_wait
+.bw:    ld a,(new_sm)           ; the special operation just done
+        or a
+        jr z,.sw
+        dec a
+        call .aw
+        jr nz,.sb
+        ld a,(new_sm)           ; its second one: a bar
+        dec a
+        ld l,a
+        ld h,0
+        ld de,so_cnt
+        add hl,de
+        ld a,(hl)
+        dec a
+        jr z,.s1
+        push bc
+        ld de,o_sbar_hu
+        call lgc
+        call pstr
+        pop bc
+.s1:    inc b
+        ld a,(so_all)           ; all six
+        cp SP_N
+        jr nz,.sw
+        ld a,3
+        call .aw
+.sb:    inc b
+.sw:    ld a,(so_all)           ; how many are done
+        or a
+        jr z,.se
+        ld a,b
+        cp 25
+        jr nc,.se
+        ld de,o_sops_hu
+        call lgc
+        ld c,2
+        ld a,1
+        call scr_text
+        ld a,3
+        ld (txt_fg),a
+        ld a,(so_all)
+        add a,'0'
+        call pchar
+        ld de,o_sof
+        call pstr
+.se:    jp scr_wait
+; "AWARD: " + name A on row B; NZ: no room.  Keeps B
+.aw:    ld c,a
+        ld a,24
+        cp b
+        ld a,b
+        jr c,.no
+        push bc
+        ld de,s_award_hu
+        call ov_lang
+        ld c,1
+        ld a,2
+        call scr_text
+        ld a,1
+        ld (txt_fg),a
+        ld a,' '
+        call pchar
+        pop bc
+        push bc
+        ld a,c
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,so_strs
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call lgc
+        call pstr
+        pop bc
+        xor a
+        ret
+.no:    or 1
+        ret
+so_strs: dw o_s0_hu, o_s1_hu, o_s2_hu, o_s3_hu
 medal_strs: dw d_0_hu, d_1_hu, d_2_hu, d_3_hu, d_4_hu, d_5_hu, d_6_hu, d_7_hu
 
 ; 16-colour box: B = y, C = h, D = x byte, E = width bytes, A = colour index
@@ -585,7 +669,8 @@ spr11:  ld c,11
 setmk:  ld (mk_o),a
         ld a,c
         ld (mk_m),a
-        ld b,RIB_Y+3
+        ld a,(mk_row)
+        ld b,a
         call .one
         inc b
 .one:   push bc
@@ -609,6 +694,7 @@ setmk:  ld (mk_o),a
         ret
 mk_o:   db 0
 mk_m:   db 0
+mk_row: db RIB_Y+3
 
 ; medal bit, ribbon, sprite, bar bit
 med_order:
@@ -781,3 +867,169 @@ rb_grk:     db R_GRK_0,R_GRK_1,R_GRK_2,R_GRK_3
 rb_pol:     db R_POL_0,R_POL_1,R_POL_2,R_POL_3
 rb_crx:     db R_CRX_0,R_CRX_1,R_CRX_2,R_CRX_3
 rb_lom:     db R_LOM_0,R_LOM_1,R_LOM_2,R_LOM_3
+
+; ---------------------------------------------------------------------
+; Special operations (BUILD 303, Balázs 2026-12-25 "A zubbonyon is kapjunk
+; érte különleges medált"): a medal for the first operation of a kind, a
+; white bar on its ribbon for the second, a gold badge for all six.  Done =
+; bit 12 of the tons of patrol log entries 29..34 (0..21 hold the torpedo
+; totals, 22..28 the coast targets).
+; after a won operation: the career as it is on the disk now (an old game
+; save must not turn it back) -> NZ: it is not this career
+ca_spec:
+        ld hl,(car_id)
+        push hl
+        ld a,(mis_rec+MR_GOAL)  ; (mis_rec is in the career file too)
+        ld (so_op),a
+        ld hl,mis_no
+        ld de,car_name
+        ld bc,CAR_LEN
+        call file_read
+        jr nz,.no
+        ld hl,car_cap
+        ld de,log_name
+        ld bc,LOG_LEN
+        call file_read
+        jr nz,.no
+        pop de
+        ld hl,(car_id)
+        or a
+        sbc hl,de
+        ret nz
+        xor a
+        ld (new_rank),a
+        ld (new_medals),a
+        ld (new_bm),a
+        ld (new_sm),a
+        ld a,GM_CAREER          ; auto_save (setm.asm) writes the career
+        ld (game_mode),a
+        ld a,(so_op)
+        ld e,a
+        ld d,0
+        ld hl,so_knd
+        add hl,de
+        ld c,(hl)               ; 1 photographs, 2 mines, 3 harbours
+        ld hl,car_log+29*4+1
+        add hl,de
+        add hl,de
+        add hl,de
+        add hl,de
+        bit 4,(hl)
+        set 4,(hl)
+        jr nz,.old              ; done before: nothing new
+        ld a,c
+        ld (new_sm),a
+.old:   call ca_uniform
+        xor a
+        ret
+.no:    pop hl
+        or 1
+        ret
+so_knd: db 1,2,1,3,2,3
+; count them: so_cnt by kind, so_all
+so_get: ld hl,0
+        ld (so_cnt),hl
+        ld (so_cnt+2),hl        ; (so_all)
+        ld ix,car_log+29*4+1
+        ld hl,so_knd
+        ld b,SP_N
+.l:     bit 4,(ix+0)
+        jr z,.n
+        ld a,(hl)
+        push hl
+        add a,low so_cnt-1
+        ld l,a
+        ld a,high (so_cnt-1)
+        adc a,0
+        ld h,a
+        inc (hl)
+        ld hl,so_all
+        inc (hl)
+        pop hl
+.n:     ld de,4
+        add ix,de
+        inc hl
+        djnz .l
+        ret
+SO_X    equ 19                  ; the other breast: ribbons, medals, the badge
+SO_Y    equ 72                  ; (colour bands of the bonus rows)
+SO_BY   equ 56
+draw_smed:
+        call so_get
+        ld a,SO_X
+        ld (dm_x),a
+        ld hl,WIN+PIC_BYTES+PIC_BANDS*8+9*SPR_LEN
+        ld ix,so_rib
+        ld de,so_cnt
+        ld b,3
+.l:     push bc
+        push de
+        ld a,(de)
+        or a
+        jr z,.x
+        push af
+        push hl
+        ld l,(ix+0)
+        ld h,(ix+1)
+        ld b,SO_Y
+        ld c,7
+        call rib4
+        pop hl
+        push hl
+        ld b,SO_Y+8
+        call spr11
+        pop hl
+        pop af
+        dec a
+        jr z,.x
+        push hl                 ; the bar
+        ld a,SO_Y+3
+        ld (mk_row),a
+        ld a,1
+        ld c,PX_L
+        call setmk
+        ld a,2
+        ld c,PX_R
+        call setmk
+        ld a,RIB_Y+3
+        ld (mk_row),a
+        pop hl
+.x:     ld a,(dm_x)             ; each has its own place
+        add a,4
+        ld (dm_x),a
+        ld de,SPR_LEN
+        add hl,de
+        inc ix
+        inc ix
+        pop de
+        inc de
+        pop bc
+        djnz .l
+        ld a,(so_all)
+        cp SP_N
+        ret nz
+        ld a,SO_X
+        ld (dm_x),a
+        ld b,3                  ; the badge: three sprites
+.b:     push bc
+        push hl
+        ld b,SO_BY
+        call spr11
+        pop hl
+        ld de,SPR_LEN
+        add hl,de
+        ld a,(dm_x)
+        add a,4
+        ld (dm_x),a
+        pop bc
+        djnz .b
+        ret
+so_rib:     dw rs_nlb, rs_geo, rs_ldh
+rs_nlb:     db R_NLB_0,R_NLB_1,R_NLB_2,R_NLB_3
+rs_geo:     db R_GEO_0,R_GEO_1,R_GEO_2,R_GEO_3
+rs_ldh:     db R_LDH_0,R_LDH_1,R_LDH_2,R_LDH_3
+so_cnt:     db 0,0,0
+so_all:     db 0
+new_sm:     db 0
+so_op:      db 0
+o_sof:      db " / 6",0

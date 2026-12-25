@@ -8,34 +8,9 @@
 ; =====================================================================
         jp sm_run               ; mis_tab+0: SETTINGS
         jp gm_run               ; mis_tab+3: SAVED GAMES / CAREER
-        jp mode_menu2           ; mis_tab+6: NEW GAME (and CAREER)
+        jp mode_menu2           ; mis_tab+6: NEW GAME (menu.asm)
         jp as_run               ; mis_tab+9: automatic save after a mission
         jp mm_run               ; mis_tab+12: main menu items
-
-; ---- NEW GAME / CAREER (from menu.asm) ------------------------------
-mode_menu2:
-        xor a
-.again: ld hl,md_def
-        ld de,s_mmode
-        call menu_run
-        cp 4
-        jp nc,main_menu         ; back or ESC (0xFF)
-        cp 3
-        jr z,career_menu
-        or a
-        jp z,train_menu
-        dec a
-        jr nz,.gm
-        call fp_menu            ; free patrol: setup first (fills mis_rec)
-        inc a
-        ld a,1
-        jr z,.again             ; back: the free patrol line stays selected
-        xor a
-.gm:    inc a
-        ld (game_mode),a
-        jp mission_start
-
-md_def:     db 5 : dw s_mtut, s_mfree, s_mrand, s_mcar, s_mback
 
 career_menu:                    ; NEW GAME -> CAREER: always a new career
         call career_load        ; (CONTINUE CAREER is in the main menu since
@@ -56,7 +31,7 @@ career_menu:                    ; NEW GAME -> CAREER: always a new career
         ld a,0xFF               ; and its opening scene plays again (cine.asm)
         ld (cin_last),a
         jp mission_start
-.back:  ld a,3                  ; the NEW GAME menu, on CAREER
+.back:  ld a,4                  ; the NEW GAME menu, on CAREER
         jp mode_menu2.again
 
 ; ---- MAIN MENU items (from menu.asm main_menu): with a career on the disk

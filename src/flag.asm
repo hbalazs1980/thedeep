@@ -54,6 +54,14 @@ fl_count:
         ld b,7
         call ts_get.nb
         ld a,l
+        ld ix,car_log+1+29*4    ; special operations (career.asm)
+        ld b,SP_N
+        ld de,4
+.sp:    bit 4,(ix+0)
+        jr z,.sn
+        inc a
+.sn:    add ix,de
+        djnz .sp
         ld (fl_n+3),a
         ld a,(mis_no)
         or a

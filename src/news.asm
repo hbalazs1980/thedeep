@@ -18,9 +18,16 @@ nw_entry:
         cp GM_RAND
         ret nz
 .ok:    ld c,BR_RAND            ; the date: second line of the orders' text
-        jr nz,.d
+        ld a,(game_mode)
+        cp GM_CAREER
         ld a,(mis_no)
-        ld c,a
+        jr z,.i
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_MINE
+        jr c,.d
+        ld a,(mis_rec+MR_GOAL)
+        add a,BR_SPEC
+.i:     ld c,a
 .d:     ld a,(lang)
         or a
         ld a,D_BR_HU_00
@@ -202,7 +209,20 @@ nw_pick:
         ld a,(mis_result)
         cp 3
         ret z
-        add ix,de               ; targets on the coast
+        ld a,(mis_rec+MR_TYPE)  ; special operations
+        sub MT_MINE
+        jr c,.ns
+        ld hl,nw_sk
+        ld c,a
+        ld b,0
+        add hl,bc
+        ld b,(hl)
+        ld ix,nw_ts
+.s:     dec b
+        ret z
+        add ix,de
+        jr .s
+.ns:    add ix,de               ; targets on the coast
         ld a,(tg_cnt)
         or a
         ret nz
@@ -249,6 +269,10 @@ nw_t:   db 4 : dw nw_h0_hu,nw_a0_hu,nw_b0_hu
         db 3 : dw nw_h8_hu,nw_a8_hu,nw_b8_hu
         db 0 : dw nw_h9_hu,nw_a9_hu,nw_b9_hu
         db 1 : dw nw_h10_hu,nw_a10_hu,nw_b10_hu
+nw_sk:  db 1,2,3,3,2            ; mines, photographs, divers, raid, photographs
+nw_ts:  db 0 : dw nw_h11_hu,nw_a11_hu,nw_b11_hu
+        db 1 : dw nw_h12_hu,nw_a12_hu,nw_b12_hu
+        db 2 : dw nw_h13_hu,nw_a13_hu,nw_b13_hu
 
 ; the numbers, right of the picture
 nw_side:

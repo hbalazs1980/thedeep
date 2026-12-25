@@ -613,3 +613,39 @@ td_rec3:
         adc a,0
         ld (hl),a
         ret
+
+; ---- IX = ship -> HL = her bearing at this moment (convrep.asm sb_brg)
+sb_get3:
+        push iy
+        push ix
+        pop hl
+        ld de,-ships
+        add hl,de
+        ld iy,sb_t
+        ld de,-SH_SIZE
+        ld bc,5
+.l:     add hl,de
+        jr nc,.f
+        add iy,bc
+        jr .l
+.f:     ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
+        ld a,(clk_sec)
+        cp (iy+0)
+        jr z,.s
+        ld (iy+0),a             ; a new game second: how far it has turned
+        ld e,(iy+1)
+        ld d,(iy+2)
+        ld (iy+1),l
+        ld (iy+2),h
+        push hl
+        call sb_dif
+        ld (iy+3),l
+        ld (iy+4),h
+        pop hl
+.s:     ex de,hl
+        ld l,(iy+3)
+        ld h,(iy+4)
+        pop iy
+        jp sb_fr
+sb_t:   ds 5*MAX_SHIPS,0xFF     ; second, bearing, change

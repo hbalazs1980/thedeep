@@ -48,7 +48,7 @@ td img.mk { width: 46pt; border: 1px solid #889; image-rendering: pixelated; }
 figure.quad img { width: 24%; }
 table.recog tr { page-break-inside: avoid; }
 td img.rc { width: 100%; image-rendering: pixelated; }
-h4 { margin: 9pt 0 3pt 0; color: #0d3b5e; }
+h4 { page-break-after: avoid; margin: 9pt 0 3pt 0; color: #0d3b5e; }
 p.cap { font-size: 8.6pt; color: #556; }
 td img.mkw { width: 100%; border: 1px solid #889; image-rendering: pixelated; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
@@ -139,7 +139,7 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>White bar (MERCHANTS)</td><td>One freighter or tanker sunk.</td></tr>
 <tr><td>Red bar (WARSHIPS)</td><td>One destroyer, torpedo boat or submarine sunk.</td></tr>
 <tr><td>Aircraft</td><td>One aircraft shot down.</td></tr>
-<tr><td>Dagger (ACTIONS)</td><td>The two special missions (Man in the Water and Husky) and every <b>coast target</b> destroyed (chapter 11).</td></tr>
+<tr><td>Dagger (ACTIONS)</td><td>The two special missions (Man in the Water and Husky) and every <b>coast target</b> destroyed (chapter 11), and every <b>special operation</b> completed (chapter 4).</td></tr>
 <tr><td>Star (BONUS TASKS)</td><td>One bonus task done.</td></tr>
 <tr><td>HIT RATE %</td><td>The share of the torpedoes fired in the career that hit and exploded. Failed tries count too. In an older career the shots made before BUILD 297 are missing from it.</td></tr></table>
 <figure><img src="img/v95_en_flag.png" style="width:60%"><figcaption>Figure 1f – MY JOLLY ROGER after 18 missions. The exact number of each mark is given below the flag.</figcaption></figure>
@@ -199,6 +199,7 @@ There are now 35 missions in a new order, so a career begun with an older versio
 <tr><td>TRAINING</td><td>Ten short lessons on handling the boat, chosen in their own menu. For every step the message line says <b>which key</b> does what, and the game waits until you do it (see below).</td></tr>
 <tr><td>FREE PATROL</td><td>No orders and no time limit. Convoys arrive one after another. Before you sail, you set up the patrol in a menu (see below).</td></tr>
 <tr><td>RANDOM MISSION</td><td>A randomly assembled task (target, escort, time of day, time limit). It has a four-character <b>mission code</b>, which gives anyone the same mission (see below).</td></tr>
+<tr><td>SPECIAL OPERATIONS</td><td>Only there with a live career: six separate operations (photography, minelaying, human torpedoes, harbour raid) with decorations of their own (see below).</td></tr>
 <tr><td>CAREER (35 MISSIONS)</td><td>The story: 35 linked missions of rising difficulty, from November 1940 to 1944. Early missions take about 1–3 hours of real time (less with time acceleration); the big fleet missions at the end of the campaign can take 3–6 hours (the 64 km area means more sailing). Game time is much longer (time acceleration).</td></tr>
 </table>
 <h3>Random mission: the mission code</h3>
@@ -402,6 +403,68 @@ These pictures show the jacket at every point of the campaign where something ch
 <p>In the <b>patrol log</b> a yellow <b>B</b> after the TRIES column marks a bonus task done (Figure 34f). Bonus tasks are kept in THEDEEP.LOG; old careers and saved games still load (without bonus tasks).</p>
 <figure><img src="img/v62_en_log.png" style="width:60%"><figcaption>Figure 34f – The patrol log: the bonus tasks of missions 5, 7 and 12 were done (B).</figcaption></figure>
 
+<!--303-->
+<h3>Special operations</h3>
+<p><b>NEW GAME → SPECIAL OPERATIONS</b> offers six separate operations beside your career, with <b>four new kinds of task</b>: photography through the periscope, minelaying, human torpedoes and a harbour raid. They do not change the order or the number of the 35 missions, and they have decorations of their own.</p>
+<ul>
+<li>They need a <b>live career</b>: the menu item is there when you have a saved career that has not reached its end. After mission 35 the career is closed, so complete the operations <b>before</b> that!</li>
+<li>You can start any of them at any time, <b>in any order</b>, and again after a failure. Losing the boat here does not touch your career.</li>
+<li>Those completed are marked <b>DONE</b> in the list. You can play them again, but the decoration is given only once.</li>
+<li>Tonnage sunk here is not added to the career total; the <b>decoration and a dagger on the Jolly Roger</b> are.</li>
+<li>You can save during an operation (<kbd>F1</kbd>), and each one ends with the <b>return to Malta</b>.</li></ul>
+<figure class="half"><img src="img/v103_en_mode.png"> <img src="img/v103_en_list.png"><figcaption>Figure 4r – Left, the game mode menu with a live career; right, the list of the six operations, two of them done.</figcaption></figure>
+<table style="page-break-inside:avoid"><tr><th style="width:27%">Operation</th><th style="width:19%">Start, time limit</th><th>Task</th></tr>
+<tr><td><b>PORTRAIT OF A CONVOY</b><br>February 1941</td><td>08:00, 14 hours</td><td>Photograph 3 different merchant ships of a convoy.</td></tr>
+<tr><td><b>THE MINE BARRIER</b><br>October 1941</td><td>02:00, 18 hours</td><td>Lay mines on the route of the convoy in the open sea; 2 ships must hit them.</td></tr>
+<tr><td><b>HARBOUR IN FOCUS</b><br>December 1942</td><td>07:00, 14 hours</td><td>Photograph the 4 ships at anchor in the Sicilian harbour.</td></tr>
+<tr><td><b>HUMAN TORPEDOES</b><br>January 1943</td><td>21:00, 14 hours</td><td>Get the divers into the harbour, then pick them up.</td></tr>
+<tr><td><b>BLOCKADE BY MINES</b><br>March 1943</td><td>01:00, 20 hours</td><td>Mine the way of the convoy that sails at dawn; 2 ships must hit them.</td></tr>
+<tr><td><b>INSIDE THE HARBOUR</b><br>June 1943</td><td>01:00, 14 hours</td><td>Go in through the gate of the net, sink 2 ships at anchor, and get out.</td></tr></table>
+<p>The new key is <kbd>ENTER</kbd>: depending on the operation it <b>takes a picture</b>, <b>lays a mine</b> or <b>launches the human torpedoes</b>. If it cannot be done, the message line says why. The <kbd>H</kbd> page shows the progress and, in the <b>NOW</b> line, what to do next.</p>
+<h4>Photography through the periscope</h4>
+<p>Raise the periscope, bring the merchant ship to the <b>middle of the picture</b> (to the vertical line, within 4°) and press <kbd>ENTER</kbd>. The picture is good if:</p>
+<ul><li>she is close enough: <b>1 km</b> at X1, <b>3 km</b> at X4 (<kbd>N</kbd>);</li><li>you see her <b>from the side</b>: at least 30° off her bow and stern;</li><li>it is <b>daylight</b>;</li><li>you do not have this ship yet.</li></ul>
+<p>Until the pictures are done <b>you must not attack</b>: a torpedo attack fails the operation (“ATTACK BEFORE THE PICTURES”). Being seen is not a failure, but they will hunt you. After the pictures you are free to attack.</p>
+<figure class="half"><img src="img/v103_en_photo.png"> <img src="img/v103_en_hphoto.png"><figcaption>Figure 4s – Left: the second ship of the convoy from the side at X1 (“PICTURE TAKEN: 2/3”). Right: a ship at anchor in the harbour at X4, from 2.4 km.</figcaption></figure>
+<h4>Minelaying</h4>
+<p>The boat carries <b>8 mines</b> and no reserve torpedoes. On the full chart (<kbd>TAB</kbd>) a <b>row of white dots</b> shows the route of the convoy, which keeps to it in a straight line.</p>
+<ul><li><kbd>ENTER</kbd> lays one mine, from a depth of <b>30 m at most</b>. The crew needs 1 minute to get the next one ready.</li>
+<li>The convoy comes in several columns, so lay the mines <b>across</b> the route, about 100–200 m apart, not one behind the other.</li>
+<li>A mine is <b>live after 10 minutes</b>, and from then on it is dangerous to you too: within 60 m it blows up your own boat. The chart shows the mines you have laid.</li>
+<li>A ship that comes within 120 m hits the mine. <b>Malta tells you by radio</b>, however far away you are. An escort counts too.</li>
+<li>If the first convoy got through, another one follows later on the same route.</li></ul>
+<figure class="half"><img src="img/v103_en_mine.png"> <img src="img/v103_en_lane2.png"><figcaption>Figure 4t – Left: the first mine is in the water, seven left. Right: the chart of BLOCKADE BY MINES with the dotted route of the convoy; the boat has just laid its mines on it.</figcaption></figure>
+<h4>The Sicilian harbour</h4>
+<p>In the bay at the top left of the chart <b>four merchant ships lie at anchor</b>. A <b>steel net</b> carried by buoys closes the entrance. Two torpedo boats patrol in front of it, each along one half of the net.</p>
+<ul><li>The torpedo boats notice you only <b>within 1 km</b>. Once alarmed (by a torpedo, or because you ran into the net) they hear you from further away.</li>
+<li>The <b>net stops the boat</b>, and the torpedo boats hear it. Go astern to come free.</li>
+<li>To the east there is an <b>Italian minefield</b>, red dots on the chart. Approach from the west or the south!</li></ul>
+<figure><img src="img/v103_en_net99.png" style="width:60%"><figcaption>Figure 4u – The harbour from the south by day: ships at anchor and buildings in front of the hills. On the small chart the four ships at the top, the two guards below them.</figcaption></figure>
+<h4>Human torpedoes</h4>
+<p>A “chariot” is a slow underwater craft for two: the divers ride on it, with an explosive charge in the bow. How it goes:</p>
+<ol><li><b>At night, on the surface, stopped</b>, 1–4 km from the middle of the net, press <kbd>ENTER</kbd>. Launching takes <b>5 minutes</b>: stay on the surface and do not move. It is safest at about 3 km, out of the guards' reach.</li>
+<li>The divers need <b>40 minutes</b> to get in and put charges under two ships. Meanwhile disappear into the deep. A white dot on the chart marks where they left.</li>
+<li>“EXPLOSIONS IN THE HARBOUR!”: the two ships sink and the task is done. The guards are alarmed now.</li>
+<li>Go back to <b>where they left</b> (within 500 m) and lie stopped on the surface for 3 minutes: “ALL FOUR DIVERS ARE ON BOARD!”. If you do not get there in 50 minutes, the divers are taken prisoner. The operation still counts as a success.</li></ol>
+<figure class="half"><img src="img/v103_en_char.png"> <img src="img/v103_en_boom.png"><figcaption>Figure 4v – Left: on the surface, stopped, off the harbour; the message line says what it is waiting for. Right: after the explosions star shells burn over the harbour.</figcaption></figure>
+<h4>Harbour raid</h4>
+<p>In the last operation the net has an <b>open gate, 600 m wide</b>, on its south side, near the middle (south of the gap between the two western ships). You can go in through it submerged. Inside, sink <b>at least two</b> of the four ships, then come out by the same gate.</p>
+<ul><li>The <b>net stops torpedoes too</b>, so you cannot shoot from outside.</li><li>The ships do not move, so no aim-off is needed: aim at the middle of the hull.</li><li>A torpedo arms only after 510 m; do not go too close!</li><li>The first hit raises the alarm. Decide your way out before you fire.</li></ul>
+<figure class="half"><img src="img/v103_en_raid.png"> <img src="img/v103_en_help.png"><figcaption>Figure 4w – Left: a hit on a ship at anchor behind the net, the harbour behind her in the light of star shells. Right: the H page once you are inside.</figcaption></figure>
+<figure class="half"><img src="img/v103_en_news0.png"> <img src="img/v103_en_news3.png"><figcaption>Figure 4x – The Malta Dispatch on the operations: “THE ENEMY IN PICTURES” and “HARBOUR RAIDED”. The mines have a headline of their own too.</figcaption></figure>
+<h3>Decorations for special operations</h3>
+<p>These are on the <b>right breast</b> of the jacket (on the left in the picture), opposite those of the career. Their number is below the rank: “SPECIAL OPERATIONS: 3 / 6”. At the end of an operation the jacket page announces at once what you were awarded, and it is saved with the career.</p>
+<table style="page-break-inside:avoid"><tr><th style="width:14%">Ribbon and medal</th><th style="width:26%">Decoration</th><th style="width:24%">Given for</th><th>What it means, what it looks like</th></tr>
+<tr><td><img class="ins" src="img/uni/sp_dutch.png"></td><td>Dutch Bronze Cross (Bronzen Kruis)</td><td>one photographic operation</td><td>Founded by the Netherlands in 1940 for bravery in the face of the enemy; Dutch submarines fought in the Mediterranean too. A bronze cross, orange ribbon with a blue stripe in the middle.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_george.png"></td><td>George Medal</td><td>one minelaying operation</td><td>A British medal for bravery since 1940, given to many sailors who worked with mines. A silver medal, red ribbon with five narrow blue stripes.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_legion.png"></td><td>French Legion of Honour (Légion d'honneur)</td><td>one harbour operation (HUMAN TORPEDOES or INSIDE THE HARBOUR)</td><td>The highest order of France. A white enamelled star with a gold centre, plain red ribbon.</td></tr>
+<tr><td>(white bar)</td><td>Bar</td><td>the other operation of the same kind as well</td><td>A white bar in the middle of the ribbon shows that you have earned it twice: “+ BAR”.</td></tr>
+<tr><td><img class="ins" src="img/uni/sp_gold.png" style="height:auto;width:62pt"></td><td>Gold submarine badge</td><td>all six operations</td><td>A gold badge above the ribbons. <b>It is the game's own badge</b>; there was no such British award in the war.</td></tr></table>
+<figure class="half"><img src="img/v103_en_uni0.png"> <img src="img/v103_en_uni6.png"><figcaption>Figure 4y – Left: the Dutch Bronze Cross for the first photographic operation. Right: after the sixth operation, three ribbons with white bars, three medals and the gold submarine above them.</figcaption></figure>
+<h3>The complete jacket: everything there is to earn</h3>
+<p>This is your jacket after all 35 missions, all 10 bonus tasks and all 6 special operations. There is nothing more in the game than this.</p>
+<figure><img src="img/uni/en_full.png" style="width:100%"><figcaption>Figure 4z – The complete jacket. <b>Sleeves:</b> captain, the highest rank (four rings). <b>Right in the picture, top:</b> Victoria Cross, DSO with two marks (third award), DSC with a mark (second award), 1939–45 Star with oak leaf (mention in despatches), Africa Star. <b>Right, below, for bonus tasks:</b> OBE, Greek War Cross, Polish Cross of Valour, French Croix de guerre, American Legion of Merit. <b>Left, for special operations:</b> the gold submarine, below it the Dutch Bronze Cross, the George Medal and the Legion of Honour, each ribbon with a white bar. Below: BONUS 10/10, 35 missions, VETERAN crew, SPECIAL OPERATIONS 6 / 6.</figcaption></figure>
+<!--/303-->
 <h3>History scenes</h3>
 <p>Before mission 1 of the career, and then after every five missions (before missions 6, 11, 16, 21, 26 and 31), an <b>animated scene</b> of about 15 seconds shows what was happening in the Mediterranean; the eighth closes the campaign after mission 35. Moving ships, aircraft, explosions, music and sound, with three short texts below (Figure 12b).</p>
 <ul>
@@ -449,7 +512,7 @@ These pictures show the jacket at every point of the campaign where something ch
 <p>There is no analysis in training. The data of the shots is saved with the game.</p>
 
 <h3>The Malta Dispatch</h3>
-<p>At the end of a career or random mission, after the debriefing and the replay, the island's (fictitious) daily paper appears, the <b>MALTA DISPATCH</b>, and <b>it writes about what you did</b>. The headline, the picture and the short report depend on your mission: a smashed convoy, a warship or submarine sunk, a coast target destroyed, a landing, a rescue, reconnaissance, a run through the blockade. Beside the picture are your real numbers: ships, tonnage, aircraft, coast targets. If your boat was lost, the paper reports the loss, and the page to try again follows. Continue with <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or <kbd>ESC</kbd>.</p>
+<p>At the end of a career or random mission, after the debriefing and the replay, the island's (fictitious) daily paper appears, the <b>MALTA DISPATCH</b>, and <b>it writes about what you did</b>. The headline, the picture and the short report depend on your mission: a smashed convoy, a warship or submarine sunk, a coast target destroyed, a landing, a rescue, reconnaissance, a run through the blockade, a special operation. Beside the picture are your real numbers: ships, tonnage, aircraft, coast targets. If your boat was lost, the paper reports the loss, and the page to try again follows. Continue with <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or <kbd>ESC</kbd>.</p>
 <p>In place of your boat's name it says “NAME: CENSORED”. Because of the censor, wartime papers really could not print which submarine it was; at most the casualty list gave the name.</p>
 <figure class="half"><img src="img/v99_en_newsd.png"> <img src="img/v99_en_newsc.png"><figcaption>Figure 4/p – Left: a patrol with four ships sunk. Right: after sinking a destroyer; at the bottom the supply balance.</figcaption></figure>
 <h3>The supply balance</h3>
@@ -545,6 +608,7 @@ The hydrophone listens all around: the display shows the whole circle unrolled, 
 
 
 <h2 class="brk">7. Views and the chart</h2>
+<p>Ships and aircraft <b>move evenly</b> in the picture: the game works out where they are between two seconds as well. They used to jump once a second, which showed most with ships and aircraft close by. During time acceleration (X4 and up) they still move in steps.</p>
 <p>The eyepiece always shows what your situation allows:</p>
 <table><tr><th style="width:24%%">View</th><th>When and how</th></tr>
 <tr><td><b>BRIDGE</b></td><td>On the surface. You look ahead over the bridge coaming. <kbd>Z</kbd> <kbd>X</kbd> turn the view, <kbd>R</kbd> resets it forward. This is the naked eye, always X1: for 4x use the binoculars (<kbd>B</kbd>); the periscope's X4 does not carry over when you surface.</td></tr>
@@ -672,6 +736,7 @@ The chart stops at the edge of the area, so a ship near the edge cannot be exact
 <tr><td><img class="mk" src="img/v82_m_light.png"></td><td><b>Lighthouse:</b> a small white cross with a red middle. All 11 are marked, by day and by night, also when they are not lit. Their names and rhythms are in the table of chapter 18.</td><td>Always, at every zoom.</td></tr>
 <tr><td><img class="mk" src="img/v98_m_coast.png"></td><td><b>Coast target:</b> a small red bar on the coastline: three railway bridges on Sicily and the fuel depot on Lampedusa (chapter 11).</td><td>Always, even after you have destroyed it.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_land.png"></td><td><b>Land:</b> sand = low coast, sand/blue checks = hills, sand/red (brownish) checks = mountains.</td><td>Always. The checks show only at X1; from X2 all land is plain sand.</td></tr>
+<tr><td>(row of white dots)</td><td><b>The route of the convoy</b> in the minelaying operations, with the mines you have laid; in HUMAN TORPEDOES one white dot is the place where the divers left (Figure 4t).</td><td>Only in these operations, all the time.</td></tr>
 <tr><td>(tiny dot)</td><td><b>Grid point:</b> a faint sand dot every 8 km, at every zoom. The sand lines at the top and bottom are the edge of the chart.</td><td>Always.</td></tr>
 <tr><td>(the marks above)</td><td><b>Radar contact beyond 9 km:</b> the ship's usual mark where the radar measured it in the last 3 minutes (out to 16 km). If the ship has moved since, it may be a little off.</td><td>CC; it goes after 3 minutes unless the radar refreshes it.</td></tr>
 </table>
@@ -753,6 +818,7 @@ The chart stops at the edge of the area, so a ship near the edge cannot be exact
 <tr><td><kbd>2</kbd></td><td>Radio: attack signal – the friendly submarines shadowing the convoy attack</td></tr>
 <tr><td><kbd>3</kbd></td><td>Radio: ask the next friendly unit for a status report</td></tr>
 <tr><td><kbd>4</kbd></td><td><b>Salvo</b> size: 1 → 2 → 3 → 4 torpedoes → 1 … <kbd>SPACE</kbd> fires that many in a fan (chapter 11)</td></tr>
+<tr><td><kbd>ENTER</kbd></td><td>Only in SPECIAL OPERATIONS: take a picture / lay a mine / launch the human torpedoes (chapter 4). Fixed key.</td></tr>
 <tr><td><kbd>5</kbd></td><td><b>Oil and debris decoy</b> against depth-charging escorts, only below 15 m; 2 per patrol (chapter 14)</td></tr>
 <tr><td><kbd>6</kbd></td><td><b>Emergency repairs</b> on/off: the repair party mends the worst section up to 60% (chapter 10)</td></tr>
 <tr><td><kbd>7</kbd></td><td>Radio: <b>answer</b> the last message received ("RADIO: ROGER!"); to a friend's convoy report: "ROGER, COMING, SHADOW THEM!" (chapter 15)</td></tr>
@@ -1650,6 +1716,7 @@ the hydrophone bars use a fast vertical fill; ships beyond 4 km update their bea
 <h2 class="brk">23. What changed? Features by version</h2>
 <p>The newest version is on top. The number of your own version is in the top right corner of the opening screen (after “BUILD”). The number in brackets is the chapter of this manual that describes the feature. The list has the new things you can see in the game and the important fixes; the full list is in <code>changelog.txt</code> (in Hungarian) and in the git history. Versions before BUILD 195 did not show their number yet.</p>
 <table class="recog"><tr><th style="width:21%">Version</th><th>New features</th></tr>
+<tr><td><b>BUILD 303</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>SPECIAL OPERATIONS menu item with a live career: six new operations (4)</li><li>Photography through the periscope, minelaying, human torpedoes, a harbour raid; new key: ENTER (4)</li><li>A Sicilian harbour with ships at anchor, a net and guard boats (4)</li><li>Four new decorations on the jacket, daggers on the Jolly Roger, three new headlines in the Malta Dispatch (3, 4)</li><li>Ships and aircraft move evenly in the picture, not in jumps once a second (7)</li><li>Fix: the newspaper after a random mission shows the mission's own date (4)</li></ul></td></tr>
 <tr><td><b>BUILD 302</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Smooth turning: the view turns in every picture, not in jumps (10)</li><li>About a third more pictures a second near ships on machines with at least 320 KB of memory (20)</li></ul></td></tr>
 <tr><td><b>BUILD 299–301</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Sailing schooners, some with a hidden gun (14)</li><li>On hard, two destroyers attack together (14)</li><li>Malta Dispatch: a newspaper page about your mission (4)</li><li>The supply balance: your successes weaken the next escort, poor results strengthen it (4)</li><li>More detailed coast battery (14)</li><li>This chapter in the manual (23)</li></ul></td></tr>
 <tr><td><b>BUILD 298</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Your own torpedo director: you estimate the target yourself (11)</li><li>Targets on the coast: three railway bridges, a night ammunition train, a fuel depot, coast batteries (11)</li><li>The boat can lie on the sea bottom (10)</li><li>The crew gains experience in the career (4)</li><li>Fix: the full chart could freeze at X1 zoom</li></ul></td></tr>

@@ -554,8 +554,7 @@ render_ship:
         inc a
 .h1:    ld (rs_h),a
         ; centre x = 160 + rel >> shift
-        ld l,(ix+SH_BRG)
-        ld h,(ix+SH_BRG+1)
+        call sb_brg             ; (convrep.asm)
         ld de,(view_brg)
         or a
         sbc hl,de
