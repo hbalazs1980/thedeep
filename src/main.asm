@@ -830,12 +830,12 @@ wxc_end:
         SAVEBIN "../build/dat/wxc.bin",wxc,wxc_end-wxc
         ASSERT wxc_end-wxc <= TX_LEN
 
-        ORG 0x8000+41*80        ; a segment of its own, after the work bitmap
+        ORG 0x8000+57*80        ; a segment of its own, after the work bitmap
 sprc:
         INCLUDE "sprc.asm"
 sprc_end:
         SAVEBIN "../build/dat/sprc.bin",sprc,sprc_end-sprc
-        ASSERT SC_H+1 == 41 && 0xC000-sprc_end > 8000
+        ASSERT SC_H+1 == 57 && 0xC000-sprc_end > 8000
 
         ORG tx_block
 nwsc:

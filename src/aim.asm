@@ -26,10 +26,10 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ld c,a
         ld ix,ships
         ld b,MAX_SHIPS
-.l:     push bc
-        ld a,(ix+SH_TYPE)
+.l:     ld a,(ix+SH_TYPE)
         or a
-        jr z,.n
+        jr z,.n0
+        push bc
         ld a,(ix+SH_SEEN)       ; 1 = in sight
         dec a
         jr nz,.n
@@ -79,7 +79,7 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         or d
         ld (aim_sl),a
 .n:     pop bc
-        ld de,SH_SIZE
+.n0:    ld de,SH_SIZE
         add ix,de
         djnz .l
         ld a,(aim_best)

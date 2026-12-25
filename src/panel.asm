@@ -86,6 +86,8 @@ panel_init:
 .dv:    ld (hl),a               ; invalidate
         add hl,de
         djnz .dv
+        ld a,16                 ; draw every gauge once
+        ld (ps_force),a
         ret
 
 ; row, col, fg, bg, string
@@ -114,6 +116,9 @@ panel_step:
         inc a
         and 15
         ld (panel_phase),a
+        cp 12
+        call c,ps_chk           ; nothing changed on that gauge: fast.asm
+        ret c
         push af
         ld a,SEG_PN
         ld (cur_p3),a
@@ -209,10 +214,6 @@ ps_compass:
         push bc
         ld b,5
         call at_panel
-        ld a,C_CREAM
-        ld (txt_fg),a
-        ld a,C_BLACK
-        ld (txt_bg),a
         pop bc
         pop hl
         push ix
@@ -228,10 +229,6 @@ dial_counter:
         push bc
         ld b,5
         call at_panel
-        ld a,C_CREAM
-        ld (txt_fg),a
-        ld a,C_BLACK
-        ld (txt_bg),a
         pop bc
         pop hl
         push ix
@@ -257,10 +254,6 @@ ps_tele:
         ld b,7
         ld c,22
         call at_panel
-        ld a,C_CREAM
-        ld (txt_fg),a
-        ld a,C_BLACK
-        ld (txt_bg),a
         ld a,(telegraph)
         add a,a
         ld l,a
@@ -608,8 +601,6 @@ ps_torp:
         ld b,11
         ld c,9
         call at_panel
-        ld a,C_CREAM
-        ld (txt_fg),a
         ld a,(tdepth)
         ld e,a
         ld d,0

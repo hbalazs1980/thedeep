@@ -39,11 +39,20 @@ coast_draw:
         ld a,(sub_y+1)
         call .c0
         ld (cd_cy),a
-        ld b,6                  ; 6 x 6 cells round the nearest cell corner
-.ry:    push bc
+        ld d,a
         ld a,(sub_x+1)
         call .c0
+        ld e,a
+        ld hl,(cd_ek)           ; the same cells as last time, all sea
+        or a
+        sbc hl,de
+        jp z,cd_harb
+        ld (cd_ek),de
+        ld b,6                  ; 6 x 6 cells round the nearest cell corner
+.ry:    push bc
+        ld a,e
         ld (cd_cx),a
+        push de
         ld b,6                  ; hold every cell within 2.6 km
 .rx:    push bc
         call cd_cell
@@ -53,6 +62,7 @@ coast_draw:
         djnz .rx
         ld hl,cd_cy
         inc (hl)
+        pop de
         pop bc
         djnz .ry
         jp cd_harb
@@ -64,45 +74,10 @@ coast_draw:
         ret
 
 cd_cell:
-        ld a,(cd_cx)
-        cp 64
-        ret nc                  ; off the map (also -1, -2)
-        ld c,a
-        ld a,(cd_cy)
-        cp 64
-        ret nc
-        ld l,a                  ; land_map is code2 data: read it via page 3
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld a,c
-        srl a
-        srl a
-        ld e,a
-        ld d,0
-        add hl,de
-        ld de,land_map+0x4000
-        add hl,de
-        di
-        ld a,(seg_x)
-        out (0xB3),a
-        ld b,(hl)
-        ld a,(cur_p3)
-        out (0xB3),a
-        ei
-        ld a,c
-        and 3
-        ld c,a
-        ld a,b
-        jr z,.m
-.r:     rrca
-        rrca
-        dec c
-        jr nz,.r
-.m:     and 3
+        call cd_look            ; fast.asm
         ret z                   ; sea
+        ld hl,cd_ek+1           ; not an empty place
+        ld (hl),0x80
         ld (cd_t),a             ; 1 low land, 2 hills, 3 mountains
         ; centre of the cell relative to the boat
         ld a,(cd_cy)
@@ -430,6 +405,7 @@ cd_kt:  dw 1200, 2250, 3750      ; low land / hills / mountains: rows = K / (d/8
 cd_t:   db 0
 cd_cx:  db 0
 cd_cy:  db 0
+cd_ek:  dw 0x8080              ; cells (y, x) of a list without any land
 cd_d:   dw 0
 cd_xc:  dw 0
 cd_w:   dw 0

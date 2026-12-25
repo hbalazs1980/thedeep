@@ -351,8 +351,14 @@ so_page:
         ld b,3
         ld a,1
         call .ct
+        ld hl,so_sel            ; on the last one chosen, or the next still open
+        dec (hl)
+        ld d,1
+        call so_step
         ld de,so_k_hu
-        ld b,23
+        jr nz,.hint
+        ld de,so_ka_hu          ; all six done: nothing to start
+.hint:  ld b,23
         ld a,2
         call .ct
 .draw:  ld bc,SO_ROW*256        ; B = row, C = operation
@@ -363,6 +369,12 @@ so_page:
         ld de,sp_tit_en
 .it:    push bc
         push de
+        ld a,c                  ; done: its title is yellow too and the cursor
+        call so_done            ; passes it (Balázs 2026-12-25)
+        pop de
+        push de
+        ld a,2
+        jr nz,.n
         ld a,(so_sel)
         cp c
         ld a,1
@@ -427,25 +439,19 @@ so_page:
         jr nz,.go
         KEYHIT K_ENTER
         jr nz,.go
-        ld hl,so_sel
+        ld d,-1
         KEYHIT K_UP
-        jr z,.nu
-        ld a,(hl)
-        dec a
-        jp p,.mv
-        ld a,SP_N-1
-        jr .mv
-.nu:    KEYHIT K_DOWN
+        jr nz,.mv
+        ld d,1
+        KEYHIT K_DOWN
         jr z,.lp
-        ld a,(hl)
-        inc a
-        cp SP_N
-        jr c,.mv
-        xor a
-.mv:    ld (hl),a
+.mv:    call so_step
+        jr z,.lp
         call xc_beep
         jp .draw
 .go:    ld a,(so_sel)
+        cp SP_N
+        jr nc,.lp
         add a,a
         add a,a
         add a,a
@@ -465,6 +471,34 @@ so_page:
         ret
 .ct:    call ov_lang
         jp scr_ctext
+; so_sel to the next operation not done yet, D = 1 / -1; Z: there is none (0x80)
+so_step:
+        ld hl,so_sel
+        ld c,(hl)
+        ld b,SP_N
+.l:     ld a,c
+        add a,d
+        cp SP_N
+        jr c,.i
+        inc d                   ; past the end: round
+        ld a,SP_N-1             ; up
+        jr z,.u
+        xor a                   ; down
+.u:     dec d
+.i:     ld c,a
+        push de
+        push hl
+        call so_done
+        pop hl
+        pop de
+        jr z,.f
+        djnz .l
+        ld (hl),0x80
+        xor a
+        ret
+.f:     ld (hl),c
+        or 1
+        ret
 ; A = operation -> NZ: done.  Keeps BC
 so_done:
         add a,a

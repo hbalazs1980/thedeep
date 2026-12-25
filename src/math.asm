@@ -2,29 +2,24 @@
 ;  math helpers
 ; =====================================================================
 
-; DE * A -> C:HL (unsigned 24-bit)
-mul16x8:
-        ld hl,0
-        ld c,l
+; mul16x8, div16: fast.asm
+
+; HL = min, DE = max (0 < max < 32768) -> A = min * 256 / max (255 if min >= max)
+div_frac:
         or a
-        ret z
-        ld b,8
-        ; skip leading zero bits (small multipliers are common)
-.z:     dec b
-        add a,a
-        jr nc,.z
-        ld h,d          ; top set bit: HL = DE
-        ld l,e
-        inc b
-        jr .n
-.l:     add hl,hl
-        rl c
-        add a,a
-        jr nc,.n
+        sbc hl,de
         add hl,de
-        jr nc,.n
-        inc c
-.n:     djnz .l
+        ld a,255
+        ret nc
+.go:                            ; min <= max for sure
+        DUP 8
+        add hl,hl
+        sbc hl,de
+        jr nc,$+3
+        add hl,de
+        rla
+        EDUP
+        cpl
         ret
 
 ; HL = (HL * A) >> 8   (unsigned, A 0..255)
@@ -89,46 +84,22 @@ abs_hl:
         ret z
         jr neg_hl
 
-; HL / DE -> HL (unsigned), DE <> 0.  remainder in DE? (not kept)
-div16:
-        ld a,h
-        ld c,l
-        ld hl,0
-        ld b,16
-.l:     sla c
-        rla
-        adc hl,hl
-        sbc hl,de
-        jr nc,.s
-        add hl,de
-        jr .n
-.s:     inc c
-.n:     djnz .l
-        ld h,a
-        ld l,c
-        ret
-
-; HL = min, DE = max (min <= max, max > 0) -> A = min*256/max (clamped 255)
-div_frac:
-        ld b,8
+; HL = list of values (n, then address and last value of each) -> C = how many
+; are new, the last values set
+sg_cmp: ld b,(hl)
+        inc hl
         ld c,0
-.l:     add hl,hl
-        jr c,.one
-        or a
-        sbc hl,de
-        jr nc,.ones
-        add hl,de
-        or a
-        rl c
+.l:     ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld a,(de)
+        cp (hl)
+        jr z,.e
+        ld (hl),a
+        inc c
+.e:     inc hl
         djnz .l
-        ld a,c
-        ret
-.one:   or a
-        sbc hl,de
-.ones:  scf
-        rl c
-        djnz .l
-        ld a,c
         ret
 
 ; atan2: DE = dx (east +), HL = dy (south +), signed -> HL = bearing16 (0 = north, clockwise)
@@ -153,12 +124,12 @@ atan2:
         add hl,de
         jr nc,.xbig             ; |dx| >= |dy|
         ; |dx| < |dy|: theta = atan(|dx|/|dy|)
-        call div_frac           ; HL=min=|dx|, DE=max=|dy|
+        call div_frac.go        ; HL=min=|dx|, DE=max=|dy|
         call .tbl
         jr .quad
 .xbig:  ; theta = 16384 - atan(|dy|/|dx|)
         ex de,hl
-        call div_frac
+        call div_frac.go
         call .tbl
         ex de,hl
         ld hl,16384

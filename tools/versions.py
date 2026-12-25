@@ -13,6 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('306', '2026. dec. 26.', '26 Dec 2026',
+  ['Gyorsabb játék: nyílt tengeren kb. 50%-kal, konvoj mellett, a partnál és a periszkópban kb. 30%-kal, a kikötőben 20%-kal, a hidrofonon 12%-kal több kép (20)',
+   'A fölöttünk elmenő hajó a külső nézetben a saját rajzával látszik: teherhajó, romboló, szkúner, kórházhajó, bármi (7)',
+   'A teljesített különleges bevetés sárgán a listában marad, de nem választható; a sikertelen újra próbálható (4)',
+   'Javítás: magas árboc mellett a felirat betűinek teteje nem tűnik el (7)'],
+  ['Faster game: about 50% more pictures at open sea, 30% near a convoy, at the coast and in the periscope, 20% in harbour, 12% on the hydrophone (20)',
+   'A ship passing over us shows in the outside view with its own drawing: freighter, destroyer, schooner, hospital ship, any type (7)',
+   'A completed special operation stays in the list in yellow but cannot be chosen; a failed one can be tried again (4)',
+   'Fix: the tops of the label letters no longer vanish beside a tall mast (7)']),
  ('305', '2026. dec. 25.', '25 Dec 2026',
   ['A KARRIER FOLYTATÁSA almenüt nyit: következő karrierküldetés, különleges bevetések, vissza (3)', 'A KÜLÖNLEGES BEVETÉSEK az ÚJ JÁTÉK menüből ide került át (4)'],
   ['CONTINUE CAREER opens a submenu: next career mission, special operations, back (3)', 'SPECIAL OPERATIONS moved here from the NEW GAME menu (4)']),

@@ -649,3 +649,241 @@ sb_get3:
         pop iy
         jp sb_fr
 sb_t:   ds 5*MAX_SHIPS,0xFF     ; second, bearing, change
+
+; ---- a ship over us in the outside view (train.asm ext_ships): IX = ship ->
+; her side profile in dat_buf (ex_build fills it with our hull afterwards)
+ex_shp: ld de,dat_buf
+        ld a,(ix+SH_TYPE)
+        cp T_SCHOON
+        jr nz,.n
+        ld hl,ext_sch
+        ld bc,EXT_SHN
+        ldir
+        ret
+; every other type: her own drawing, the one of the bridge view and of the
+; manual (Balázs 2026-12-26: "a játékban előforduló rajza legyen látható az
+; oldalnézetben. Legyen az szkuner, teherhajó, romboló vagy bármi").  The
+; 128 x 32 picture (spr_table, code3 = page 2 here), the
+; hull under the water added; x and widths in the list are half pixels
+.n:     cp T_ESUB
+        jr nz,.s
+        ld a,(ix+SH_LOST)       ; an Italian submarine under water: nothing up there
+        or a
+        ld a,0x80
+        ld (de),a
+        ret nz
+        ld a,T_ESUB
+.s:     cp T_CRUISER            ; Dido class from mission 25, as in view.asm
+        jr nz,.t
+        ld a,(mis_no)
+        cp 24
+        ld a,T_CRUISER
+        jr c,.t
+        ld a,11
+.t:     dec a
+        add a,a
+        ld c,a
+        ld b,0
+        ld hl,ex_wt
+        add hl,bc
+        ld a,(hl)
+        ld (.wb),a
+        inc hl
+        ld a,(hl)
+        ld (.dr+1),a
+        ld hl,spr_table
+        add hl,bc
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld bc,64                ; behind the row table: the rows in order
+        add hl,bc
+        push hl
+        ld a,(.wb)
+        ld l,a
+        ld h,b
+        add hl,hl
+        push hl                 ; 2 * length: one step of the picture, 8.8 half pixels
+        add hl,hl
+        ld (.rs+1),hl           ; a row of the picture: twice that in rows
+        srl a                   ; height = length / 4
+        ld b,a
+        ld e,(ix+SH_SINK)       ; sinking: she goes down as in the bridge view
+        ld d,0
+        push bc
+        call mul16x8
+        pop bc
+        ld a,h
+        ld (.yb+1),a            ; the water line
+        sub b
+        ld h,a
+        ld l,0
+        ld (.y0+1),hl
+        ld a,(sub_head+1)       ; our bow is to the right: is hers too?
+        ld c,a
+        ld a,(ix+SH_HEAD)
+        sub c
+        call cos_a
+        pop de                  ; (the picture's bow is to the left)
+        ld h,b                  ; column 0 of the picture is +length/2
+        rla
+        jr c,.lf
+        xor a                   ; bow to the right: count down
+        sub e
+        ld e,a
+        sbc a,a
+        sub d
+        ld d,a
+        jr .ta
+.lf:    xor a
+        sub h
+        ld h,a
+.ta:    ld l,0                  ; column 0..128 -> half pixels from her middle, in the
+        ld bc,scl_tab           ; scale table of the bridge view (it is made anew there)
+        ld a,129
+.tl:    ex af,af'
+        ld a,h
+        ld (bc),a
+        inc c
+        add hl,de
+        ex af,af'
+        dec a
+        jr nz,.tl
+        dec a
+        ld (scl_key),a          ; 0xFFFF is no length
+        ld (scl_key+1),a
+        pop hl
+        ld de,dat_buf
+        ld b,32
+.r:     push bc
+        push hl
+.y0:    ld hl,0                 ; 8.8 row
+        ld a,h
+        ld (.yr+1),a
+.rs:    ld bc,0
+        add hl,bc
+        ld (.y0+1),hl
+        neg
+        add a,h
+        ld (.yn+1),a
+        pop hl
+        ld a,(hl)               ; spans
+        inc hl
+        or a
+        jr z,.nr
+.sp:    push af
+.yr:    ld a,0
+        ld (de),a
+        inc de
+        inc hl
+        inc hl
+        ld a,(hl)               ; colour
+        dec a
+        rrca
+        rrca
+.yn:    or 0
+        ld (de),a
+        inc de
+        dec hl
+        ld a,(hl)               ; x1
+        dec hl
+        add a,low scl_tab
+        ld c,a
+        ld b,high scl_tab
+        ld a,(bc)
+        push af
+        ld a,(hl)               ; x0
+        add a,low scl_tab
+        ld c,a
+        ld a,(bc)
+        ld b,a
+        pop af
+        ld c,a
+        sub b
+        jp p,.o
+        ld b,c                  ; turned round
+        neg
+.o:     jr nz,.w1
+        inc a
+.w1:    ld c,a
+        ld a,b
+        ld (de),a
+        inc de
+        ld a,c
+        ld (de),a
+        inc de
+        inc hl
+        inc hl
+        inc hl
+        pop af
+        dec a
+        jr nz,.sp
+.nr:    pop bc
+        djnz .r
+        dec de                  ; the hull under the water: as long as the last row
+        ld a,(de)
+        ld c,a
+        dec de
+        ld a,(de)
+        ld b,a
+        inc de
+        inc de
+        ld h,3                  ; three steps, narrower downwards
+.b:
+.yb:    ld a,0
+        ld (de),a
+        inc de
+.dr:    ld l,0                  ; rows of one step
+        add a,l
+        ld (.yb+1),a
+        ld a,l
+        ld (de),a
+        inc de
+        ld a,b
+        ld (de),a
+        inc de
+        add a,3
+        ld b,a
+        ld a,c
+        ld (de),a
+        inc de
+        sub 6
+        ld c,a
+        dec h
+        jr nz,.b
+        ld a,0x80
+        ld (de),a
+        ret
+.wb:    db 0                    ; length in half pixels
+; length in half pixels, a little under our boat's scale, so that masts and funnel are
+; in the picture from 18-20 m on (height = length / 4); rows of one of the three steps
+; under the water
+ex_wt:  db 110,4, 118,5, 108,3, 84,2, 78,3, 124,4, 108,3, 124,4, 78,3, 0,0, 124,4
+; the schooner, 35 m = 105 px (Balázs 2026-12-26: "azt oldalnézeti képen egy
+; másmilyen rajzzal kellene mutatni"): two masts with gaff sails and a jib
+; (rows + 64: colour 2; x, width: half pixels), a round hull of 3 m draught, no screw
+ext_sch:
+        db -5, 5, -25, 48       ; hull above the water
+        db -8, 3, 15, 10        ; bow, higher
+        db -7, 2, -26, 8       ; stern rail
+        db -9, 2, 24, 10        ; bowsprit
+        db 0, 5, -24, 46        ; hull under the water
+        db 5, 4, -21, 37        ; the long keel
+        db 0, 9, -26, 2         ; rudder
+        db -9, 4, -17, 7       ; deck house
+        db -60, 55, -7, 1      ; mainmast
+        db -54, 49, 9, 1       ; foremast
+        db -52, 64+9, -15, 8   ; mainsail, wider downwards
+        db -43, 64+9, -18, 11
+        db -34, 64+10, -21, 14
+        db -24, 64+9, -24, 17
+        db -48, 64+9, 2, 7     ; foresail
+        db -39, 64+10, 0, 9
+        db -29, 64+14, -3, 12
+        db -46, 64+8, 10, 2     ; jib
+        db -38, 64+8, 10, 6
+        db -30, 64+8, 10, 10
+        db -22, 64+8, 10, 14
+        db 0x80
+EXT_SHN equ $-ext_sch

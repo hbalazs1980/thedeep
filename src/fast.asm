@@ -235,6 +235,308 @@ vf_col:   ; A = byte mask, HL = top byte, B = rows
         jr nz,.l
         ret
 
+; ---------------------------------------------------------------------
+; arithmetic without loops (BUILD 306; math.asm has no room before the tables)
+; ---------------------------------------------------------------------
+; DE * A -> C:HL (unsigned 24-bit), B, DE kept.  The product grows in A:HL from
+; the right while the multiplier leaves A on the left
+mul16x8:
+        ld hl,0
+        ld c,l
+        or a
+        ret z
+        add a,a
+        jr nc,.n
+        ld h,d
+        ld l,e
+.n:
+        DUP 7
+        add hl,hl
+        adc a,a
+        jr nc,$+5
+        add hl,de
+        adc a,0
+        EDUP
+        ld c,a
+        ret
+
+; HL / DE -> HL (unsigned; / 0 = 0xFFFF).  The carry after a step is the quotient
+; bit turned over: it goes into C as it is, the whole is inverted at the end
+div16:
+        ld a,d
+        or a
+        jr z,.b
+        ld c,l                  ; DE >= 256: the quotient fits in 8 bits, the
+        ld l,h                  ; first 8 steps could not subtract
+        ld h,0
+        DUP 8
+        rl c
+        adc hl,hl
+        sbc hl,de
+        jr nc,$+3
+        add hl,de
+        EDUP
+        rl c
+        ld a,c
+        cpl
+        ld l,a
+        ld h,0
+        ret
+.b:     ld b,16                 ; DE < 256: the remainder fits in A
+.l:     add hl,hl
+        rla
+        jr c,.s
+        cp e
+        jr c,.n
+.s:     sub e
+        inc l
+.n:     djnz .l
+        ret
+
+; ---------------------------------------------------------------------
+; the rows of a far coast (land.asm draw_land): half width (dl_w) round (dl_xc),
+; (dl_step) narrower in every row up from HORIZON-1, (dl_h) rows of colour 2
+; ---------------------------------------------------------------------
+ld_rows:
+        ld hl,hl_ymax
+        ld a,HORIZON-1
+        cp (hl)
+        jr c,.y1
+        ld (hl),a
+.y1:    dec hl
+        ld a,(dl_h)
+        ld b,a
+        ld a,HORIZON
+        sub b
+        cp (hl)
+        jr nc,.y2
+        ld (hl),a
+.y2:    ld hl,WIN+(HORIZON-1)*ROWB
+        ld (.ra+1),hl
+        ld a,(dl_w)
+        ld h,a
+        ld l,0                  ; HL = half width 8.8
+.row:   push bc
+        push hl
+        ld l,h
+        ld h,0
+        call draw_land.zm
+        ex de,hl
+        ld hl,(dl_xc)
+        push hl
+        add hl,de               ; x1
+        bit 7,h
+        jr nz,.no
+        ld bc,319
+        or a
+        sbc hl,bc
+        jr c,.k
+        ld hl,0
+.k:     add hl,bc
+        ex (sp),hl
+        or a
+        sbc hl,de               ; x0
+        bit 7,h
+        jr z,.p
+        ld hl,0
+.p:     pop de
+        ex de,hl
+        or a
+        sbc hl,de
+        jr c,.sk                ; right of the view
+        add hl,de               ; HL = last pixel, DE = first
+        ld b,high tbl_lmask
+        ld a,l
+        and 3
+        add a,low tbl_rmask
+        ld c,a
+        ld a,(bc)
+        ld (.rm+1),a
+        ld a,e
+        and 3
+        add a,low tbl_lmask
+        ld c,a
+        ld a,(bc)
+        ld c,a
+        srl h
+        rr l
+        srl l
+        srl d
+        rr e
+        srl e
+        ld a,l
+        sub e
+.ra:    ld hl,0
+        add hl,de
+.rm:    ld b,0
+        ld e,0x0F               ; colour 2
+        call hl_span
+.sk:    ld hl,(.ra+1)
+        ld de,-ROWB
+        add hl,de
+        ld (.ra+1),hl
+        pop hl
+        ld de,(dl_step)
+        or a
+        sbc hl,de
+        jr nc,.nw
+        ld hl,0
+.nw:    pop bc
+        djnz .row
+        ret
+.no:    pop hl
+        jr .sk
+
+; ---------------------------------------------------------------------
+; A = gauge 0..11 (panel_step): CF = its values are what it already shows, keep A.
+; The panel is loaded again by panel_init only, which asks for a full round.
+; ---------------------------------------------------------------------
+ps_chk: push af
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,ps_sig
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        call sg_cmp
+        ld hl,ps_force
+        ld a,(hl)
+        or a
+        jr z,.k
+        dec (hl)
+        inc c
+.k:     pop de
+        ld a,c
+        cp 1                    ; CF: nothing new
+        ld a,d
+        ret
+; the label row (view.asm draw_reticle): both view buffers have it already ->
+; nothing to do; port_lbl makes its text in loop 0 of 8 and draws it in 0 and 1
+lbl_q:  ld hl,lb_sg
+        call sg_cmp
+        ld hl,lb_n
+        ld a,c
+        or a
+        jr z,.o
+        ld (hl),2
+.o:     ld a,(lbl_tr)           ; see-through: every time
+        ld c,a
+        ld a,(gs_on)
+        or c
+        jr nz,.d
+        ld a,(loop_cnt)
+        and 6
+        jr z,.d
+        ld a,(hl)
+        or a
+        ret z
+        dec (hl)
+.d:     jp lbl_draw
+lb_n:   db 2
+        db 0                    ; (the COM must not be 32502 bytes long)
+lb_sg:  db 5
+        dw view_brg+1
+        db 0
+        dw sub_depth+1
+        db 0
+        dw bino
+        db 0
+        dw zoom
+        db 0
+        dw aid_map
+        db 0
+; land_map at cell (cd_cx), (cd_cy) -> A = 0 sea (or off the map), 1..3 land; Z
+cd_look:
+        ld a,(cd_cx)
+        ld c,a
+        ld a,(cd_cy)
+        ld l,a
+        or c
+        cp 64
+        ld a,0
+        jr nc,.z                ; off the map (also -1, -2)
+        ld h,a                  ; land_map is code2 data: read it via page 3
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld a,c
+        srl a
+        srl a
+        ld e,a
+        ld d,0
+        add hl,de
+        ld de,land_map+0x4000
+        add hl,de
+        di
+        ld a,(seg_x)
+        out (0xB3),a
+        ld b,(hl)
+        ld a,(cur_p3)
+        out (0xB3),a
+        ei
+        ld a,c
+        and 3
+        ld c,a
+        ld a,b
+        jr z,.m
+.r:     rrca
+        rrca
+        dec c
+        jr nz,.r
+.m:     and 3
+.z:     or a
+        ret
+ps_force:   db 16               ; so many steps draw in any case
+; number of values, then the address and the last value of each
+ps_sig: dw .de,.sp,.co,.te,.ba,.ai,.ox,.fu,.bl,.dm,.to,.la
+        MACRO PSV a
+        dw a
+        db 0
+        ENDM
+.de:    db 1
+        PSV sub_depth+1
+.sp:    db 2
+        PSV sub_spd
+        PSV sub_spd+1
+.co:    db 1
+        PSV sub_head+1
+.te:    db 1
+        PSV telegraph
+.ba:    db 1
+        PSV battery+1
+.ai:    db 1
+        PSV air
+.ox:    db 1
+        PSV oxygen+1
+.fu:    db 1
+        PSV fuel+1
+.bl:    db 1
+        PSV ballast
+.dm:    db 1
+        PSV damage
+.to:    db 6
+        PSV tubes
+        PSV tubes+1
+        PSV tubes+2
+        PSV tubes+3
+        PSV reserve
+        PSV tdepth
+.la:    db 10
+        PSV rudder
+        PSV planes
+        PSV engine
+        PSV compressor
+        PSV peri_up
+        PSV time_scale
+        PSV map_scale
+        PSV gun_ammo
+        PSV mg_rnd
+        PSV mg_rnd+1
+
 ; IX = ship: NZ if it is one of the enemies the mission sends us to: the whole
 ; convoy (it is found when any of it is seen, Balázs 2026-12-23), in a
 ; submarine hunt the submarine

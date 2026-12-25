@@ -242,7 +242,7 @@ vclear_rows:
         di
         ld (vc_sp),sp
         ld sp,hl
-        ld hl,0
+.v:     ld hl,0                 ; (vfill_rows: the pattern)
 .lp:
         DUP 40
         push hl
@@ -252,45 +252,15 @@ vclear_rows:
         ei
         ret
 
-; fill rows of the mapped buffer with byte pattern: B = first row, C = count, A = byte
+; fill rows of the mapped buffer with byte pattern: B = first row (> 0), C = count
+; (> 0), A = byte.  Pushed, about 4 times as fast as the ldir until BUILD 305
 vfill_rows:
-        push af
-        ld a,b
+        ld h,a
         ld l,a
-        ld h,0
-        add hl,hl
-        ld de,view_rowaddr
-        add hl,de
-        ld a,(hl)
-        inc hl
-        ld h,(hl)
-        ld l,a
-        ; bytes = C*80
-        push hl
-        ld l,c
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld d,h
-        ld e,l
-        add hl,hl
-        add hl,hl
-        add hl,de
-        ld b,h
-        ld c,l
-        pop hl
-        pop af
-        ld (hl),a
-        dec bc
-        ld a,b
-        or c
-        ret z
-        ld d,h
-        ld e,l
-        inc de
-        ldir
+        ld (vclear_rows.v+1),hl
+        call vclear_rows
+        ld hl,0
+        ld (vclear_rows.v+1),hl
         ret
 
 ; ---------------------------------------------------------------------

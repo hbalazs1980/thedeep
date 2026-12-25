@@ -140,11 +140,13 @@ render_view:
         ld a,VIEW_H
         ld (band_hi),a
         call vclear
+        xor a
+        ld (band_lo),a
         jr .cl
 .hyc:   call hy_clear           ; hydrophone: only what was drawn
         jr .cl
-.part:  ld a,(frame_cnt)
-        and 31
+.part:  ld a,(loop_cnt)         ; (two loops in a row: both buffers; frame_cnt
+        and 30                  ; could miss it for ever in a steady rhythm)
         call z,lbl_inval        ; now and then repaint the labels anyway
         ; band drawn last time into this buffer (rows 10, 11: bearing marks)
         ld a,(back_buf)
@@ -169,7 +171,8 @@ render_view:
         call vclear_rows
         pop bc
         pop af
-.lo1:   ld b,a
+.lo1:   ld (band_lo),a
+        ld b,a
         ld a,c
         cp 20
         jr nc,.hi
@@ -218,6 +221,7 @@ render_view:
         jp swap_view
 
 band_tab:   db 0,VIEW_H-1,0,VIEW_H-1
+band_lo:    db 0                ; first row cleared (draw_reticle), 0 also: sky drawn
 band_hi:    db 0                ; last row cleared in this picture
 
 ; ---------------------------------------------------------------------
@@ -385,10 +389,10 @@ draw_periscope:
         ld ix,ships
         ld b,MAX_SHIPS
         ld c,0
-.col:   push bc
-        ld a,(ix+SH_TYPE)
+.col:   ld a,(ix+SH_TYPE)
         or a
-        jr z,.nx
+        jr z,.n0
+        push bc
         ; in visual range?
         ld e,(ix+SH_DIST)
         ld d,(ix+SH_DIST+1)
@@ -422,7 +426,7 @@ draw_periscope:
         push bc
         ld (hl),c
 .nx:    pop bc
-        ld de,SH_SIZE
+.n0:    ld de,SH_SIZE
         add ix,de
         inc c
         djnz .col
@@ -628,12 +632,14 @@ render_ship:
 .wl:    ld (rs_wl),a
         ; sink offset
         ld a,(ix+SH_SINK)
+        or a
+        jr z,.ns                ; afloat: 0
         ld e,a
         ld d,0
         ld a,(rs_h)
         call mul16x8
         ld a,h
-        ld (rs_off),a
+.ns:    ld (rs_off),a
         ; tiny?
         ld a,(rs_h)
         cp 3
@@ -870,8 +876,11 @@ draw_ship_row:
         ld l,a
         ld a,(hl)               ; span count
         or a
-        ret z
-        ld b,a
+        jr nz,.on
+        dec a                   ; empty: nothing to repeat either (dup_ship_row
+        ld (rs_last),a          ; copied the row above, also the label row's
+        ret                     ; letters, under a tall mast: BUILD 306)
+.on:    ld b,a
         ld a,(rs_fast)
         or a
         ld a,b
@@ -1017,9 +1026,14 @@ draw_reticle:
         ld (hl_ymin),hl
         ret
 .draw:  ; vertical line (pixels 159,160: byte 39 pixel 3, byte 40 pixel 0)
-        ld hl,WIN+20*ROWB+39
-        ld b,26
-        call vbar
+        ld hl,WIN+20*ROWB+39    ; rows 20-45: still there unless something was
+        ld b,26/2               ; cleared or drawn above row 46
+        ld a,(hl_ymin)
+        cp 46
+        jr c,.up
+        ld a,(band_lo)
+        cp 46
+.up:    call c,vbar
         ; the lower bar is still there unless rows were cleared or drawn there
         ld a,(hl_ymax)          ; (the gun sight's box overwrites it)
         ld hl,band_hi
@@ -1028,22 +1042,30 @@ draw_reticle:
         or (hl)
         cp 64                   ; both rows < 64: only its end, where the
         ld hl,WIN+(HORIZON+44)*ROWB+39  ; guns on the bridge wipe their old box
-        ld b,10
+        ld b,10/2
         jr c,.nlb
         ld hl,WIN+(HORIZON+14)*ROWB+39
-        ld b,40
+        ld b,40/2
 .nlb:   call vbar
-        ; horizon ticks
-        ld b,HORIZON
-        ld de,120
-        ld hl,150
-        ld a,3
-        call hline
-        ld b,HORIZON
-        ld de,170
-        ld hl,200
-        ld a,3
-        call hline
+        ; horizon ticks: x 120..149 and 170..199 of row HORIZON, bytes at once
+        ld hl,WIN+HORIZON*ROWB+30
+        ld a,0xFF
+        DUP 7
+        ld (hl),a
+        inc l                   ; (the row does not cross a page)
+        EDUP
+        ld a,(hl)
+        or 0xCC
+        ld (hl),a
+        ld l,low (WIN+HORIZON*ROWB+42)
+        ld a,(hl)
+        or 0x33
+        ld (hl),a
+        ld a,0xFF
+        DUP 7
+        inc l
+        ld (hl),a
+        EDUP
         ; bearing scale marks every 1024 units
         ld a,(zoom)
         or a
@@ -1069,70 +1091,57 @@ draw_reticle:
         sbc hl,de
         jr nc,.back
         add hl,de
-.mk:    call rt_mark
-        ld de,(rt_step)
-        add hl,de
-        ld de,320
-        or a
-        sbc hl,de
-        add hl,de
-        jr c,.mk
+        call rt_marks
         ; labels (code2 lbl_draw: changed characters only, or see-through
         ; over land when the label row was cleared this frame)
-        jp lbl_draw
+        jp lbl_q                ; fast.asm: only when there is anything new
 
-; bearing mark: 2 pixels of colour 3 at x = HL (0..319), rows 10 and 11 (keeps HL)
-rt_mark:
-        push hl
+; bearing marks: 2 pixels of colour 3 at x = L and every (rt_step), rows 10 and 11
+; (both rows lie in one page: only L moves)
+rt_marks:
+        ld a,(rt_step)
+        rrca
+        rrca
+        ld b,a
+        ld a,ROWB
+        sub b
+        ld b,a                  ; B = ROWB - bytes from mark to mark
         ld a,l
         and 3
-        ld c,a
-        srl h
-        rr l
         srl l
-        ld de,WIN+10*ROWB
-        add hl,de
-        ld de,ROWB
-        ld a,c
-        cp 3
-        jr z,.two
+        srl l
+        set 5,l                 ; + low (WIN+10*ROWB) = 0x20: the byte is below 32
+        ld h,high (WIN+10*ROWB)
+        ld c,0xCC
+        or a
+        jr z,.l
+        cp 2
+        ld c,0x66
+        jr c,.l
+        ld c,0x33
+        jr z,.l
+        ld c,0x11               ; across two bytes
         push hl
-        ld hl,rt_m
-        add a,l
+        call .l
+        pop hl
+        inc l
+        ld c,0x88
+.l:     ld a,(hl)
+        or c
+        ld (hl),a
+        ld a,l
+        add a,ROWB
         ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld c,(hl)
-        pop hl
         ld a,(hl)
         or c
         ld (hl),a
-        add hl,de
-        ld a,(hl)
-        or c
-        ld (hl),a
-        pop hl
+        ld a,l
+        sub b
+        ld l,a
+        cp low (WIN+11*ROWB)
+        jr c,.l
         ret
-.two:   ld a,(hl)
-        or 0x11
-        ld (hl),a
-        inc hl
-        ld a,(hl)
-        or 0x88
-        ld (hl),a
-        dec hl
-        add hl,de
-        ld a,(hl)
-        or 0x11
-        ld (hl),a
-        inc hl
-        ld a,(hl)
-        or 0x88
-        ld (hl),a
-        pop hl
-        ret
-rt_m:   db 0xCC,0x66,0x33
+        ASSERT low (WIN+10*ROWB) == 0x20
 
 ; the label row is cleared this frame: draw the labels see-through (keeps A, F)
 lbl_clr:
@@ -1147,6 +1156,7 @@ lbl_inval:
         push bc
         ld a,2
         ld (pl_n),a             ; port_lbl: write it again
+        ld (lb_n),a
         ld a,(back_buf)
         ld hl,lbl_sh
         or a
@@ -1164,14 +1174,17 @@ lbl_inval:
 ; ---------------------------------------------------------------------
 ; HL = address of byte 39 in first row, B = rows: colour 3 at x 159..160
 vbar:   ld de,ROWB-1
-.l:     ld a,(hl)
-        or 0x11
+        ld c,0x11
+.l:     DUP 2                   ; (inc l: byte 39 of a row is never at 0xFF)
+        ld a,(hl)
+        or c
         ld (hl),a
-        inc hl
+        inc l
         ld a,(hl)
         or 0x88
         ld (hl),a
         add hl,de
+        EDUP
         djnz .l
         ret
 

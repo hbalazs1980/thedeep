@@ -197,6 +197,7 @@ def emit(path):
         assert grid[y // 4][x // 4] > 0, ('lighthouse in the sea', name)
         assert per < 64 and n <= 4 and 2 * n <= per
         out.append('        db %d,%d,%d     ; %s' % (x, y, per << 2 | n - 1, name))
+    out.append('light_c: ds 3*LIGHT_N,1     ; bearing, spare: right behind the table (land.asm night_lights; bit 0: too far)')
     out.append('; seabed banks: cell x0, y0, x1, y1, depth (m) cap, or 0x80 | minimum (land.asm floor_tick)')
     out.append('BANK_N equ %d' % len(BANKS))
     out.append('bank_tab:')

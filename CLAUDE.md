@@ -889,3 +889,21 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - career_menu moved from setm.asm to menu.asm: setc is limited by pal16 (62 B left), menc has about 150 B left in gm_area.
 - Tests: ctm.py ram lang (new), sp1 / sp2 / spl adapted.  mn.py: NEXT PAGE is line 6 since 304.  rnd2.py is stale ("in game": one key short, also on 303).
   Picture: test/doc/gen105.py lang.
+
+## BUILD 306 (Balázs 2026-12-25 23:51 .. 2026-12-26 00:24): speed, operations list, ships over us
+- Speed (loops in 500 frames, 305 -> 306): sea 465 -> 709, convoy 152 -> 197, harbour 339 -> 410, coast 284 -> 368, periscope 154 -> 199, hydrophone 329 -> 370.
+  fast.asm: unrolled mul16x8 / div16; `ps_chk` / `ps_force` (gauges redrawn only when their values change); `lbl_q` / `lb_n` / `lb_sg` (label row likewise);
+  `cd_look`, `ld_rows`.  math.asm div_frac unrolled.  video.asm vfill_rows shares vclear_rows' push loop (B > 0).  land.asm: features and light bearings
+  every 8th picture (`light_c`).  coast.asm `cd_ek`: "all 36 cells are sea".  sprc.asm: pictures packed per row, copied with POP, interrupts every 8 rows.
+  Anything that draws over the panel or the label row must set ps_force = 16 / lb_n = 2 (lbl_inval does the latter).
+- draw_ship_row: an empty source row sets rs_last = 0xFF (dup_ship_row copied the row above and cut the label letters under a tall mast).
+- Special operations page (rndm.asm): completed ones stay, yellow, the cursor skips them (`so_step`); all six done: so_sel = 0x80, hint so_ka.
+  The done bit is only set after a won operation, so a failed one can be tried again.
+- Outside view: `ex_shp` (extp.asm) turns the 128 x 32 picture of the bridge view (spr_table, code3 in page 2) into the box list ext_ships draws; `ex_wt` =
+  length in HALF pixels and rows per step of the hull under water.  The list's x and widths are half pixels.  Uses scl_tab as scratch, so it sets scl_key = 0xFFFF.
+  Bow by the course relative to ours, SH_SINK lowers her, a submerged Italian submarine is not shown.  The schooner has a list of her own (ext_sch).
+- COM must not be 32502 bytes (now 32503, a spare db 0 after lb_n).
+- Room: page 0/1 7 B, code2 1, code3 40, subc 2, subd 18, mex 5, extp about 110 B, key page overlay 'key' (k_0..k_14).
+- Tests (tesztrobot): so.py ram lang, sch.py ram (all types over us), mth.py, ldr.py, scx.py (against BUILD 305), inv.py seed n (picture against a complete
+  redraw), pc.py / pcx.py / ephlc (true inclusive profile), pf.py (speed).  A strip of garbage under the horizon in inv.py / gar2.py comes from the robot: it
+  pokes a ship's type to 0 while she is being drawn (rs_type = 0).  helm.py is stale.  Pictures: test/doc/gen106.py lang.

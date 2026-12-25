@@ -177,12 +177,29 @@ draw_land:
         jr z,.u
         xor a
 .u:     ld (dl_upd),a
-        ld hl,dl_cache
+        or a
+        call nz,.upd
+        ld hl,dl_cache          ; only what is in sight
+        ld b,LAND_NF
+.g:     ld a,(hl)
+        or a
+        jr z,.gn
+        push bc
+        push hl
+        call .vis
+        pop hl
+        pop bc
+.gn:    ld de,8
+        add hl,de
+        djnz .g
+        ld hl,coast_draw        ; the near coast on top (coast.asm, code3)
+        jp yc_hl
+.upd:   ld hl,dl_cache
         ld (dl_cp),hl
         ld ix,land_feat
         ld b,LAND_NF
 .f:     push bc
-        call .one
+        call .calc
         ld hl,(dl_cp)
         ld de,8
         add hl,de
@@ -191,20 +208,14 @@ draw_land:
         ld de,9
         add ix,de
         djnz .f
-        ld hl,coast_draw        ; the near coast on top (coast.asm, code3)
-        jp yc_hl
-.one:   ld a,(dl_upd)
-        or a
-        call nz,.calc
-        ld hl,(dl_cp)
-        ld a,(hl)
-        or a
-        ret z                   ; out of sight
-        inc hl
+        ret
+.vis:   inc hl
         ld de,dl_brg
         ld bc,7
         ldir                    ; dl_brg, dl_w, dl_h, dl_step
-        jp .draw
+.draw:  call .cx
+        ret c
+        jp ld_rows              ; fast.asm
 .inv:   ld hl,(dl_cp)
         ld (hl),0
         ret
@@ -318,43 +329,6 @@ draw_land:
         ld (dl_xc),hl
         or a
         ret
-.draw:  call .cx
-        ret c
-        ld hl,(dl_w)
-        ld h,l
-        ld l,0
-        ld (dl_hw),hl           ; half width 8.8
-        ld b,HORIZON-1
-        ld a,(dl_h)
-        ld c,a
-.row:   push bc
-        ld a,(dl_hw+1)
-        ld l,a
-        ld h,0
-        call .zm                ; half width in pixels
-        ex de,hl
-        ld hl,(dl_xc)
-        push hl
-        or a
-        sbc hl,de
-        ex (sp),hl              ; x0 on the stack
-        add hl,de
-        inc hl                  ; x1
-        pop de
-        ld a,2
-        call hline
-        ld hl,(dl_hw)
-        ld de,(dl_step)
-        or a
-        sbc hl,de
-        jr nc,.nw
-        ld hl,0
-.nw:    ld (dl_hw),hl
-        pop bc
-        dec b
-        dec c
-        jr nz,.row
-        ret
 .zm:    ld a,(zoom)
         or a
         ret z
@@ -379,7 +353,6 @@ dl_cnt:     db 0
 dl_zoom:    db 0xFF
 dl_cp:      dw 0
 dl_cache:   ds 8*LAND_NF,0      ; per feature: visible, brg, w, h, step
-dl_hw:      dw 0
 
 ; =====================================================================
 ;  Night: wartime blackout.  Ships show only a dim shaded stern light,
@@ -531,19 +504,8 @@ brg_px: ld de,(view_brg)
 
 ; HL = x, DE = y (m) -> carry if off the view, else HL = screen x, (nl_d) = dist
 nl_proj:
-        ld bc,(sub_x)
-        call dsub_bc
-        ex de,hl
-        ld bc,(sub_y)
-        call dsub_bc ; DE = dx, HL = dy
-        push de
-        push hl
-        call approx_dist
-        ld (nl_d),hl
-        pop hl
-        pop de
-        call atan2
-        call brg_px
+        call nl_db
+nl_px:  call brg_px
         push hl
         call abs_hl
         ld de,158
@@ -556,6 +518,20 @@ nl_proj:
         add hl,de
         or a
         ret
+; HL = x, DE = y -> (nl_d) = distance, HL = bearing
+nl_db:
+        ld bc,(sub_x)
+        call dsub_bc
+        ex de,hl
+        ld bc,(sub_y)
+        call dsub_bc ; DE = dx, HL = dy
+        push de
+        push hl
+        call approx_dist
+        ld (nl_d),hl
+        pop hl
+        pop de
+        jp atan2
 
 ; B = y, HL = x: a small light (2 px, 4 px zoomed)
 nl_dot:
@@ -610,15 +586,16 @@ night_lights:
         ; that draw_land has just drawn (none where no land is in sight)
         ld hl,dl_cache
         ld b,LAND_NF
-.tl:    push bc
-        push hl
-        ld a,(hl)
+.tl:    ld a,(hl)
         or a
-        call nz,.town
+        jr z,.ts
+        push bc
+        push hl
+        call .town
         pop hl
-        ld de,8
-        add hl,de
         pop bc
+.ts:    ld de,8
+        add hl,de
         djnz .tl
         ; an air raid over Malta: flak bursts above the island
         ld a,(clk_min)
@@ -746,18 +723,26 @@ night_lights:
         ld a,h
         or l
         ret nz
-.lit:   ld h,(ix+0)
+.lit:   ld a,(dl_upd)           ; its bearing every 8th picture (BUILD 306)
+        or a
+        jr z,.c
+        ld h,(ix+0)
         ld d,(ix+1)
         ld e,a                  ; (within 256 m: any low byte)
         ld l,e
-        call nl_proj
-        ret c
-        ld de,(nl_d)
-        push hl
-        ld hl,22000
-        or a
-        sbc hl,de
-        pop hl
+        call nl_db
+        ld a,(nl_d+1)
+        cp 22000/256+1
+        res 0,l
+        jr c,.ne
+        inc l                   ; too far
+.ne:    ld (ix+light_c-light_tab),l
+        ld (ix+light_c-light_tab+1),h
+.c:     ld l,(ix+light_c-light_tab)
+        ld h,(ix+light_c-light_tab+1)
+        bit 0,l
+        ret nz
+        call nl_px
         ret c
         ; its headland: a light never stands over bare water, also where the
         ; coast itself is too far to be drawn
@@ -905,16 +890,9 @@ nl_w:       db 0
 nl_seed:    db 0
 ; D * E -> HL
 mul8x8_de:
-        ld hl,0
         ld a,d
         ld d,0
-        ld b,8
-.m:     add hl,hl
-        rla
-        jr nc,.n
-        add hl,de
-.n:     djnz .m
-        ret
+        jp mul16x8
 rs_ship:    dw 0
 
         INCLUDE "gen/land.inc"
@@ -1475,7 +1453,8 @@ draw_sky:
         inc a
         ld c,a
         call vclear_rows
-.nw:    ld hl,cld_bb            ; new sky: forget the cloud bands
+.nw:    call lbl_inval          ; (clouds go through the label row)
+        ld hl,cld_bb            ; new sky: forget the cloud bands
         ld b,12
 .z:     ld (hl),0xFF
         inc hl
@@ -1488,10 +1467,10 @@ draw_sky:
         ld (sky_lo),a
         dec a
         ld (sky_hi),a
-.draw:  ld a,255
-        ld (hl_ymin),a
-        xor a
-        ld (hl_ymax),a
+.draw:  ld hl,0x00FF
+        ld (hl_ymin),hl
+        ld a,h
+        ld (band_lo),a
         call sky_draw
         ld a,(sky_lo)
         or a

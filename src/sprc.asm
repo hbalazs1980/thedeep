@@ -13,9 +13,9 @@
 ;  Segment: +0 work bitmap (rows of 80 bytes, row 0 unused), code, key table,
 ;  store up to the end.
 ; =====================================================================
-SC_H    equ 40                  ; most rows
-SC_W    equ 40                  ; most bytes a row
-SC_MAX  equ 1200                ; most bytes of a picture (w * rows; two are stored)
+SC_H    equ 56                  ; most rows
+SC_W    equ 56                  ; most bytes a row
+SC_MAX  equ 1900                ; most bytes of a picture (w * rows; two are stored)
 SC_KN   equ 64                  ; keys (8 bytes: 5 key, pointer or 0, spare)
 
 ; carry set = drawn; all registers may change
@@ -135,11 +135,21 @@ sc_main:
         sbc hl,de
         ret nc                  ; too big
         add hl,de
+        add hl,hl               ; the raw pairs, behind the room for the headers
+        ex de,hl
+        ld a,(sc_dy)
+        ld l,a
+        ld h,0
+        ld b,h
+        ld c,l
         add hl,hl
-        inc hl
-        inc hl
-        ld (sc_len),hl
-        ld de,(sc_free)
+        add hl,hl
+        add hl,bc               ; rows * 5
+        ld bc,8
+        add hl,bc
+        ld bc,(sc_free)
+        add hl,bc
+        ld (sc_raw),hl
         add hl,de
         jr c,.full
         ld de,0xC000
@@ -176,9 +186,7 @@ sc_main:
         ld c,a
         call vclear_rows
         call .draw
-        ld hl,(sc_free)
-        inc hl
-        inc hl
+        ld hl,(sc_raw)
         inc hl
         call .walk              ; its pixels, 0 elsewhere
 .s1:    ld a,(hl)
@@ -195,9 +203,7 @@ sc_main:
         ld a,0xFF
         call vfill_rows
         call .draw
-        ld hl,(sc_free)
-        inc hl
-        inc hl
+        ld hl,(sc_raw)
         call .walk
 .s2:    inc de
         ld a,(de)
@@ -222,8 +228,9 @@ sc_main:
         ld (rs_left),hl
         ld a,c
         inc a
-        ret z                   ; nothing at all (carry clear)
-        dec c
+        jr nz,.sm
+        ld bc,0x0101            ; nothing at all: an empty picture (until BUILD 305
+.sm:    dec c                   ; it was made again in every loop)
         dec b
         ld hl,(sc_free)
         ld (hl),c
@@ -235,9 +242,12 @@ sc_main:
         ld (hl),e
         inc hl
         ld (hl),d
-        ld hl,(sc_len)
-        add hl,de
-        ld (sc_free),hl
+        push de
+        inc de
+        inc de
+        call sc_pack
+        ld (sc_free),de
+        pop de
         jp sc_blit
 .draw:  ld hl,(rs_l)            ; what rs_draw expects
         add hl,hl
@@ -264,6 +274,119 @@ sc_main:
         inc h
 .nc:    dec c
         ret
+
+; the raw rows (sc_raw) -> DE = the finished picture (BUILD 306): for each row the
+; way from the last byte drawn, the entry into the copy loop, then mask and
+; pixels only from the first to the last byte with anything in it
+sc_pack:
+        ld hl,(sc_raw)
+        ld (.rd+1),hl
+        ld bc,0
+        ld (.adv+1),bc
+        ld a,(sc_dy)
+        ld (.rows),a
+.rw:
+.rd:    ld hl,0
+        ld a,(sc_w)
+        ld b,a                  ; B = bytes left
+        ld c,0                  ; C = empty bytes on the left
+.a:     ld a,(hl)
+        inc hl
+        inc a
+        jr nz,.f
+        ld a,(hl)
+        or a
+        jr nz,.f
+        inc hl
+        inc c
+        djnz .a
+        ld (.rd+1),hl           ; an empty row
+        ld hl,(.adv+1)
+        ld bc,ROWB
+        add hl,bc
+        ld (.adv+1),hl
+        jr .nx
+.f:     dec hl                  ; HL = first pair to keep, B pairs to the end
+        push hl
+        push bc
+        ld c,b
+        ld b,0
+        add hl,bc
+        add hl,bc
+        ld (.rd+1),hl
+        pop bc
+.b:     dec hl                  ; the empty ones on the right
+        ld a,(hl)
+        or a
+        jr nz,.g
+        dec hl
+        ld a,(hl)
+        inc a
+        jr nz,.g
+        djnz .b                 ; (stops at the first pair)
+.g:     push bc                 ; B = pairs, C = left
+        ld b,0
+.adv:   ld hl,0
+        add hl,bc
+        ex de,hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ex de,hl
+        pop bc
+        ld a,ROWB               ; from here to the start of the next row
+        sub b
+        sub c
+        ld l,a
+        ld h,0
+        ld (.adv+1),hl
+        ld c,b
+        ld b,0
+        push bc
+        ld h,b                  ; entry = end - 6 * pairs
+        ld l,c
+        add hl,hl
+        add hl,bc
+        add hl,hl
+        ld b,h
+        ld c,l
+        ld hl,sc_blit.end
+        or a
+        sbc hl,bc
+        ex de,hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ex de,hl
+        pop bc
+        pop hl
+        sla c
+        ldir
+.nx:    ld hl,.rows
+        dec (hl)
+        ld a,(hl)
+        ld bc,sc_blit.fin
+        jr z,.hd
+        and 7                   ; let the interrupts in every 8 rows
+        jp nz,.rw
+        ld bc,sc_blit.brk
+        call .hd
+        jp .rw
+.hd:    ex de,hl
+        xor a
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        inc hl
+        ld (hl),c
+        inc hl
+        ld (hl),b
+        inc hl
+        ex de,hl
+        ret
+.rows:  db 0
 
 ; DE = picture: copy it to the view
 sc_blit:
@@ -296,50 +419,39 @@ sc_blit:
         srl h
         rr l
         srl l
-        add hl,de
-        ex de,hl                ; DE = first byte
-        ld a,(sc_w)
-        ld c,a
-        ld l,a                  ; 7 bytes of code a byte
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld a,l
-        sub c
-        ld l,a
-        jr nc,.n8
-        dec h
-.n8:    ex de,hl
-        push hl
-        ld hl,.end
-        or a
-        sbc hl,de
-        ld (.jp+1),hl
+        add hl,de               ; HL = first byte of the view
         pop de
-        ld a,80
-        sub c
-        ld c,a                  ; C = to the next row
-        ld a,(sc_dy)
-        ld b,a
-        pop hl                  ; HL = mask, pixels, mask, ...
-.jp:    jp 0
+        ld (.sp+1),sp
+        di
+        ex de,hl
+        ld sp,hl                ; SP = the picture
+        ex de,hl
+        pop de
+        add hl,de
+        ret                     ; into the loop
         DUP SC_W
-        ld a,(de)
-        and (hl)
+        pop bc                  ; C = mask, B = pixels
+        ld a,(hl)
+        and c
+        or b
+        ld (hl),a
         inc hl
-        or (hl)
-        inc hl
-        ld (de),a
-        inc de
         EDUP
-.end:   ld a,e
-        add a,c
-        ld e,a
-        jr nc,.nc
-        inc d
-.nc:    dec b
-        jp nz,.jp
+.end:   pop de                  ; way to the next row's first byte
+        add hl,de
+        ret                     ; its entry (or .brk, .fin)
+.brk:   ld (.sv+1),sp
+        ld sp,(.sp+1)
+        ei
+        nop
+        di
+.sv:    ld sp,0
+        pop de
+        add hl,de
+        ret
+.fin:
+.sp:    ld sp,0
+        ei
         scf
         ret
 
@@ -360,7 +472,7 @@ sc_dy:      db 0
 sc_y0:      db 0
 sc_sh:      db 0
 sc_w:       db 0
-sc_len:     dw 0
+sc_raw:     dw 0
 sc_kp:      dw 0
 sc_free:    dw sc_store
 sc_keys:    ds (SC_KN+4)*8

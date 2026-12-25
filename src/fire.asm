@@ -158,6 +158,8 @@ sf_one:
         sub l
         ld h,a
         ld (hl),1
+        ld a,2
+        ld (sf_any),a
 .m1:    inc b
         dec c
         jr nz,.mk
@@ -303,6 +305,10 @@ sf_one:
 fire_pal:
         call hosp_pal           ; NZ: the flash owns the palette (Z otherwise)
         ret nz
+        ld hl,sf_any            ; nothing burns, nothing burnt last time
+        or (hl)
+        ret z
+        dec (hl)
         ld ix,sf_bt
 .b:     ld e,(ix+0)
         ld a,e
@@ -407,6 +413,7 @@ sf_y:       db 0
 sf_ph:      db 0
 sf_row:     db 0
 sf_fade:    db 0
+sf_any:     db 2
 sf_band:    ds 17
 
 ; ---------------------------------------------------------------------

@@ -196,7 +196,8 @@ pchar:
         ld (txt_ptr),hl
         ret
 
-; pchar with lbl_on 2: C = character, drawn in txt_fg, background kept
+; pchar with lbl_on 2: C = character, drawn in colour 3 (the view's labels, the
+; only ones of this kind), background kept
 lbl_tchar:
         ld a,c
         sub 32
@@ -208,42 +209,30 @@ lbl_tchar:
         ld de,font_data
         add hl,de
         ex de,hl                ; DE = glyph
-        ld a,(txt_fg)
-        ld hl,tbl_colpat
-        add a,l
-        ld l,a
-        ld c,(hl)               ; C = foreground pattern
         ld hl,(txt_ptr)
-.r:     ld a,(de)               ; one byte: (old AND NOT mask) OR (fg AND mask),
-        and 0xF0                ; empty halves of a glyph row are skipped
+        ld b,8
+.r:     ld a,(de)               ; empty halves of a glyph row are skipped
+        and 0xF0
         jr z,.n1
-        ld b,a
+        ld c,a
         rrca
         rrca
         rrca
         rrca
-        or b
-        ld b,a
-        ld a,c
-        xor (hl)
-        and b
-        xor (hl)
+        or c
+        or (hl)
         ld (hl),a
-.n1:    inc hl
+.n1:    inc l                   ; (a character begins at an even address)
         ld a,(de)
         and 0x0F
         jr z,.n2
-        ld b,a
+        ld c,a
         rlca
         rlca
         rlca
         rlca
-        or b
-        ld b,a
-        ld a,c
-        xor (hl)
-        and b
-        xor (hl)
+        or c
+        or (hl)
         ld (hl),a
 .n2:    ld a,l
         add a,ROWB-1
@@ -251,10 +240,7 @@ lbl_tchar:
         jr nc,.nc
         inc h
 .nc:    inc de
-        ld a,e
-        and 7
-        cp low font_data & 7
-        jr nz,.r
+        djnz .r
         ld hl,(txt_ptr)
         inc hl
         inc hl
