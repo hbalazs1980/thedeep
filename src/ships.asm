@@ -33,7 +33,8 @@ T_CRUISER   equ 6       ; own: Force K light cruiser
 T_ALLYDD    equ 7       ; own: Force K destroyer
 T_HOSP      equ 8       ; Italian hospital ship: protected, lit, sails alone
 T_ESUB      equ 9       ; Italian submarine (subd.asm): SH_LOST = 1 submerged
-NTYPES      equ 9
+T_SCHOON    equ 10      ; Italian schooner (gamc.asm): gun targets, some armed
+NTYPES      equ 10
 
 ; per-type data (8 bytes): turn/tick, accel (kn/256 per tick), hunt speed kn,
 ; depth-charge pattern, gun range (100 m), size (16 = destroyer-ish), hit points, flags
@@ -58,6 +59,7 @@ ty_tab:
         db 5,0x40,32,0, 60,13,2,TF_ALLY           ; L-class destroyer
         db 2,0x10, 0,0,  0,20,2,TF_HOSP           ; hospital ship (converted liner, ~12 kn)
         db 3,0x20, 0,0,  0, 7,1,0                 ; Italian submarine (Adua / Marcello class)
+        db 2,0x10, 0,0, 30, 7,1,0                 ; schooner, 35 m
 
 ; IY = ship -> A = shell hits (12-pounder equivalents) that sink it
 gun_limit:
@@ -77,7 +79,13 @@ gun_limit:
         cp T_CRUISER
         ld a,12
         ret z
+        ld a,(iy+SH_TYPE)
+        cp T_SCHOON
         ld a,8
+        ret nz
+        ld a,(iy+SH_TIMER)
+        and 1<<SCB_ARMED
+        add a,3
         ret
 
 ; A = field -> A = value for the ship at IX (preserves BC, DE, HL)
@@ -220,193 +228,6 @@ ship_move:
         call move_obj
         jp ship_land
 
-; ---------------------------------------------------------------------
-; spawn a convoy
-convoy_spawn:
-        ld hl,conv_num
-        inc (hl)
-        ld a,(mis_rec+MR_CFG)   ; free patrol setup: fixed convoy size
-        and 7
-        jr z,.grow
-        dec a
-        ld (hl),a
-.grow:
-        xor a
-        ld (rep_on),a
-        ld (atk_sig),a
-        ld (conv_alert),a
-        ld (conv_seen),a
-        ; clear ships
-        ld hl,ships
-        ld bc,CONV_SLOTS*SH_SIZE
-.clr:   ld (hl),0
-        inc hl
-        dec bc
-        ld a,b
-        or c
-        jr nz,.clr
-        ; direction
-        call rnd
-        and 3
-        ld b,a
-        ld a,(mis_rec+MR_CDIR)
-        cp 4
-        jr c,.dm
-        ld a,b
-.dm:    ld (cs_dir),a
-        call rnd
-        and 31
-        sub 16
-        ld b,a                  ; heading variation
-        call rnd
-        ld l,a
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl               ; 0..32640
-        ld de,16000
-        add hl,de               ; cross position 16000..48640
-        ex de,hl
-        ld ix,conv_obj
-        xor a
-        ld (ix+2),a
-        ld (ix+5),a
-        ld a,(cs_dir)
-        or a
-        jr nz,.d1
-        ; W -> E
-        ld hl,2400
-        ld (ix+3),l
-        ld (ix+4),h
-        ld (ix+6),e
-        ld (ix+7),d
-        ld a,64
-        jr .dset
-.d1:    dec a
-        jr nz,.d2
-        ; E -> W
-        ld hl,62600
-        ld (ix+3),l
-        ld (ix+4),h
-        ld (ix+6),e
-        ld (ix+7),d
-        ld a,192
-        jr .dset
-.d2:    dec a
-        jr nz,.d3
-        ; N -> S
-        ld hl,2400
-        ld (ix+6),l
-        ld (ix+7),h
-        ld (ix+3),e
-        ld (ix+4),d
-        ld a,128
-        jr .dset
-.d3:    ; S -> N
-        ld hl,62600
-        ld (ix+6),l
-        ld (ix+7),h
-        ld (ix+3),e
-        ld (ix+4),d
-        xor a
-.dset:  add a,b
-        ld (conv_head),a
-        ld (cs_base),a
-        call rnd
-        and 3
-        add a,7
-        ld h,a
-        ld l,0
-        ld a,(mis_rec+MR_CSPD)
-        or a
-        jr z,.rs
-        ld h,a
-.rs:    ld (conv_spd),hl
-        ld hl,500
-        ld (conv_zig),hl
-        ; number of merchants: 2 + conv_num (max 5)
-        ld a,(conv_num)
-        inc a
-        cp 6
-        jr c,.nm
-        ld a,5
-.nm:    ld (cs_nm),a
-        ; escorts: 1 + conv_num/2 (max 3)
-        ld a,(conv_num)
-        srl a
-        inc a
-        cp 4
-        jr c,.ne
-        ld a,3
-.ne:    ld (cs_ne),a
-        ld a,(game_mode)
-        cp GM_FREE
-        jr z,.cnt
-        ld a,(mis_rec+MR_NM)
-        ld (cs_nm),a
-        ld a,(mis_rec+MR_NE)
-        ld (cs_ne),a
-        xor a
-        ld b,a
-        ld a,(mis_rec+MR_TYPE)
-        cp MT_TANK
-        jr nz,.ft
-        ld a,(mis_rec+MR_GOAL)
-        ld b,a
-.ft:    ld a,b
-        ld (cs_ft),a
-.cnt:   ; create ships
-        ld ix,ships
-        ld iy,form_merchant
-        ld a,(cs_nm)
-        or a
-        jr z,.mkd
-        ld b,a
-.mk:    push bc
-        ld a,(cs_ft)
-        or a
-        jr z,.nft
-        dec a
-        ld (cs_ft),a
-        ld a,T_TANKER
-        jr .tk
-.nft:   call rnd
-        cp 80
-        ld a,T_TANKER
-        jr c,.tk
-        ld a,T_FREIGHTER
-.tk:    call place_ship
-        pop bc
-        ld de,SH_SIZE
-        add ix,de
-        ld de,4
-        add iy,de
-        djnz .mk
-.mkd:   ld iy,form_escort
-        ld a,(cs_ne)
-        or a
-        ret z
-        ld b,a
-.me:    push bc
-        ; the Italian escort forces relied heavily on torpedo boats
-        call rnd
-        cp 110
-        ld a,T_TORPBOAT
-        jr c,.mt
-        ld a,T_DESTROYER
-.mt:    call place_ship
-        pop bc
-        ld de,SH_SIZE
-        add ix,de
-        ld de,4
-        add iy,de
-        djnz .me
-        ret
-
 ; A = type, IX = ship slot, IY -> (along, across) words
 place_ship:
         ld (ix+SH_TYPE),a
@@ -514,11 +335,6 @@ smul:
         jp neg_hl
 .p:     jp mulsin
 
-form_merchant:
-        dw 0,0, 0,-700, 0,700, -800,-350, -800,350
-form_escort:
-        dw 1600,0, -300,-1500, -300,1500, -1800,0
-
 ; ---------------------------------------------------------------------
 ; per tick
 ships_tick:
@@ -568,7 +384,8 @@ convoy_tick:
 .spawn: ld hl,900
         ld (conv_wait),hl
         call rn_set             ; random mission: from its code
-        call convoy_spawn
+        ld hl,convoy_spawn      ; conspawn.asm (code3)
+        call yc_hl
         jr msg_convoy
 .alive: call conv_rep
         ; move centre
@@ -698,11 +515,25 @@ ship_tick:
         ld a,(ix+SH_TYPE)
         cp T_HOSP
         jp z,hosp_tick
-        call enemy_gun
+        ld a,(sub_depth+1)
+        cp 7
+        jr nc,.ng
+        ld a,(clk_sec)
+        and 7
+        call z,enemy_gun        ; egun.asm
+.ng:    ld a,(ix+SH_TYPE)
+        cp T_SCHOON
+        jr z,.scn
         ld a,TF_ESCORT
         call ty_flag
         jp nz,destroyer_tick
         jp merchant_tick
+.scn:   ld hl,sc_tick           ; gamc.asm -> A = knots
+        call mx_go
+        ld h,a
+        ld l,0
+        call speed_toward
+        jp ship_move
 .gone:  jp rt_gone              ; trail.asm: the last merchant leaving?
 .outchk: ; carry if HL outside 600..65400
         ld de,600
@@ -881,6 +712,7 @@ ship_ram:
         ld b,PAN_C
         jp snd_play
 
+pr_v:   db 0
 destroyer_tick:
         ; detection every 4 ticks (staggered)
         ld a,(clk_sec)
@@ -917,6 +749,13 @@ destroyer_tick:
         cp ST_HUNT
         jp nz,.cruise
         ; ---- hunting ----
+        ld a,(difficulty)       ; hard: two of them work together (gamc.asm)
+        cp 2
+        ld hl,pr_tick
+        ld a,0
+        call nc,mx_go
+        jp c,.lis
+        ld (pr_v),a             ; the attacker's speed, 0 = as usual
         ; asdic ping
         dec (ix+SH_PING)
         jp p,.np
@@ -950,6 +789,11 @@ destroyer_tick:
         ; close to target: start a pattern
         ld hl,(dt_d)
         ld de,140
+        ld a,(pr_v)
+        or a
+        jr z,.d140
+        ld e,60                 ; slow run: later, straight above it
+.d140:
         or a
         sbc hl,de
         jr nc,.drop
@@ -958,7 +802,14 @@ destroyer_tick:
         jr nz,.drop
         ld a,TY_DCS
         call ty_get
-        ld (ix+SH_DROPS),a
+        ld hl,pr_v              ; slow run: half as many again
+        inc (hl)
+        dec (hl)
+        jr z,.dn
+        ld b,a
+        srl a
+        add a,b
+.dn:    ld (ix+SH_DROPS),a
         ld (ix+SH_TIMER),50
 .drop:  ld a,(ix+SH_DROPS)
         or a
@@ -968,12 +819,20 @@ destroyer_tick:
         jr nz,.fast
         dec (ix+SH_DROPS)
         call drop_charge
-.fast:  ld a,TY_HUNT
+.fast:  ld a,(pr_v)
+        or a
+        jr nz,.v
+        ld a,TY_HUNT
         call ty_get
-        ld h,a
+.v:     ld h,a
         ld l,0
         call speed_toward
         jp ship_move
+.lis:   push af                 ; the listener: slow, SH_THEAD
+        ld a,(ix+SH_THEAD)
+        call turn_toward
+        pop af
+        jr .v
 .cruise:
         ; Force K in action: the escorts turn against it
         ld a,(fk_eng)

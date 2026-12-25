@@ -71,6 +71,8 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 |---|---|---|---|
 | Ellenség ügyessége (észlelés, repülők gyakorisága) | a küldetésé −1 | a küldetésé | a küldetésé +1 |
 | Kapott sérülés | fele | normál | másfélszeres |
+| Két kísérő összehangoltan vadászik | nem | nem | igen |
+| Felfegyverzett szkúner | minden 4. | minden 3. | minden 2. |
 
 ## A kabin (játékképernyő)
 
@@ -147,6 +149,10 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Hajófelismerő könyv a kézikönyvben:** a 14. fejezetben minden hajótípus körvonala, ismertetőjegyei, adatai, távolságbecslés a célkereszttel, irányszög, éjszakai sziluettek.
 * **Torpedóirányító (8, 9, 0):** a ▼ jel helyett magad is becsülhetsz: a 8 lépteti a mezőket (típus, szög, távolság, sebesség), a 9 és a 0 csökkenti, növeli az értéket. Két jel mutatja, mekkorának kellene látszania a hajónak a beállított távolságon, a horizonton pedig egy kapu, hova kell érnie a célnak a lövéskor. A torpedóelemzés összeveti a becslésedet a valósággal.
 * **Parti célpontok:** három vasúti híd Szicília partján és egy üzemanyagtároló Lampedusán (a térképen piros csík), löveggel rombolhatók. Éjjel lőszervonat jár a hidakon, a célpontokat parti üteg védi. Nem kötelezők; az értékelésben és a kalózlobogón látszanak.
+* **Vitorlás szkúnerek:** bármelyik küldetésen feltűnhet egy kis vitorlás. A torpedó átfut alatta, löveggel 3–4 találat süllyeszti el. Némelyik ágyút rejt: 1800 m-en belül leveti az álcát és tüzel.
+* **Két kísérő együtt (nehéz fokozaton):** az egyik lassan kering és hallgat, a másik az ő irányítása szerint, ping nélkül támad, aztán cserélnek.
+* **Máltai Hírlap:** a karrier és a véletlen küldetés után a sziget lapja a te eredményedről ír, képpel, valódi számokkal.
+* **Utánpótlási mérleg:** a karrierben az utolsó négy teljesített küldetés tonnái döntik el, erősödik vagy gyengül-e a következő küldetés kísérete; a mérleg az újság alján látszik.
 * **Fenékre ülés:** 15–100 m mély vízben, állva, elárasztott ballaszttal a hajó lefekszik a tengerfenékre, és a kísérők csak a szokásos távolság negyedéről veszik észre, amíg csend van a hajón.
 * **Tapasztalt legénység:** a karrierben 5, 12 és 22 teljesített küldetés után a legénység gyorsabban tölt újra és javít, és messzebbről hallja a hajókat (kezdő, gyakorlott, tapasztalt, veterán).
 * **Rádió:** jelzi, ha a bónuszfeladat teljesült, és ha a jelentett konvoj elhagyta a körzetet.

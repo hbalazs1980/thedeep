@@ -872,6 +872,54 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('fg_e2', 'REPÜLŐGÉP', 'AIRCRAFT'), ('fg_e3', 'KÜLÖN AKCIÓ', 'ACTIONS'),
                ('fg_e4', 'BÓNUSZFELADAT', 'BONUS TASKS'), ('fg_e5', 'TALÁLAT %', 'HIT RATE %'),
                ('fg_no', 'A SIKERES KÜLDETÉSEK TÖLTIK MEG.', 'YOUR SUCCESSFUL MISSIONS FILL IT.')],
+       'nws': [('nw_name', 'M Á L T A I   H Í R L A P', 'M A L T A   D I S P A T C H'),
+               ('nw_h0', 'EGY TENGERALATTJÁRÓNK NEM TÉRT VISSZA', 'ONE OF OUR SUBMARINES IS MISSING'),
+               ('nw_a0', 'A HMS UNDERTOW NEM TÉRT VISSZA,', 'HMS UNDERTOW IS OVERDUE AND MUST'),
+               ('nw_b0', 'ELVESZETTNEK KELL TEKINTENI.', 'BE PRESUMED LOST.'),
+               ('nw_h1', 'TENGERALATTJÁRÓNK A PARTOT LŐTTE', 'SUBMARINE SHELLS ENEMY COAST'),
+               ('nw_a1', 'LÖVEGTŰZ ÉRT EGY PARTI CÉLPONTOT.', 'GUNFIRE HIT A TARGET ON THE SHORE.'),
+               ('nw_b1', 'A HAJÓ EZUTÁN NYOMTALANUL ELTŰNT.', 'THE BOAT THEN VANISHED.'),
+               ('nw_h2', 'SZÉTVERT KONVOJ A TENGEREN', 'ENEMY CONVOY SMASHED'),
+               ('nw_a2', 'EGYETLEN HAJÓNK EGYETLEN ÚTJÁN', 'ONE BOAT, ONE PATROL: SEVERAL'),
+               ('nw_b2', 'TÖBB TEHERHAJÓT SÜLLYESZTETT EL.', 'SUPPLY SHIPS SENT TO THE BOTTOM.'),
+               ('nw_h3', 'ELSÜLLYEDT EGY OLASZ TENGERALATTJÁRÓ', 'ITALIAN SUBMARINE SUNK'),
+               ('nw_a3', 'TENGERALATTJÁRÓ GYŐZÖTT', 'SUBMARINE BEATS SUBMARINE'),
+               ('nw_b3', 'TENGERALATTJÁRÓ FELETT.', 'IN THE MEDITERRANEAN.'),
+               ('nw_h4', 'ELSÜLLYEDT EGY OLASZ HADIHAJÓ', 'ITALIAN WARSHIP SUNK'),
+               ('nw_a4', 'A KÍSÉRETBŐL VESZTETT HAJÓT', 'THE ITALIAN NAVY LOST'),
+               ('nw_b4', 'AZ OLASZ FLOTTA.', 'ONE OF ITS ESCORTS.'),
+               ('nw_h5', 'SIKERES AKCIÓ AZ ELLENSÉG PARTJÁN', 'BOLD ACTION ON ENEMY COAST'),
+               ('nw_a5', 'EMBEREINK PARTRA SZÁLLTAK, A HAJÓ', 'OUR MEN WENT ASHORE AND THE BOAT'),
+               ('nw_b5', 'PEDIG VISSZATÉRT A TENGERRE.', 'SLIPPED BACK TO SEA.'),
+               ('nw_h6', 'KIMENTETTÜK A LEZUHANT REPÜLŐKET!', 'AIRMEN SAVED FROM THE SEA!'),
+               ('nw_a6', 'A GUMICSÓNAKBAN SODRÓDÓKAT', 'THE CREW IN THE DINGHY WAS PICKED UP'),
+               ('nw_b6', 'TENGERALATTJÁRÓ VETTE FEL.', 'BY A SUBMARINE.'),
+               ('nw_h7', 'FELDERÍTETTÜK AZ ELLENSÉG KONVOJÁT', 'ENEMY CONVOY SIGHTED'),
+               ('nw_a7', 'A JELENTÉS IDŐBEN MEGÉRKEZETT:', 'THE REPORT CAME IN TIME:'),
+               ('nw_b7', 'TUDJUK, MERRE TARTANAK.', 'WE KNOW WHERE THEY ARE HEADING.'),
+               ('nw_h8', 'ÁTTÖRT A BLOKÁDON!', 'THROUGH THE BLOCKADE!'),
+               ('nw_a8', 'TENGERALATTJÁRÓ ÉRKEZETT MÁLTÁRA.', 'A SUBMARINE HAS REACHED MALTA.'),
+               ('nw_b8', 'A SZIGET KITART!', 'THE ISLAND HOLDS OUT!'),
+               ('nw_h9', 'ÚJABB CSAPÁS AZ UTÁNPÓTLÁSRA', 'ANOTHER BLOW TO AXIS SUPPLIES'),
+               ('nw_a9', 'TEHERHAJÓT VESZTETT AZ ELLENSÉG', 'THE ENEMY HAS LOST SHIPPING'),
+               ('nw_b9', 'AZ AFRIKAI ÚTVONALON.', 'ON THE ROUTE TO AFRICA.'),
+               ('nw_h10', 'NYUGTALAN VIZEK MÁLTA KÖRÜL', 'UNEASY WATERS AROUND MALTA'),
+               ('nw_a10', 'A VISSZATÉRT TENGERALATTJÁRÓ', 'THE BOAT THAT CAME HOME'),
+               ('nw_b10', 'NEM JELENTETT SÜLLYESZTÉST.', 'REPORTED NO SINKINGS.'),
+               ('nw_s0', 'SÜLLYESZTÉST', 'NO SINKINGS'),
+               ('nw_s0b', 'NEM JELENTETTEK', 'REPORTED'),
+               ('nw_s1', 'ELSÜLLYESZTVE:', 'SUNK:'),
+               ('nw_s2', ' HAJÓ', ' SHIP(S)'),
+               ('nw_s3', ' TONNA', ' TONS'),
+               ('nw_s4', 'REPÜLŐ:', 'AIRCRAFT:'),
+               ('nw_s5', 'PARTI CÉL:', 'ON SHORE:'),
+               ('nw_s6', 'NÉV: CENZÚRÁZVA', 'NAME: CENSORED'),
+               ('nw_l', 'CÉLBA ÉRT UTÁNPÓTLÁS: ', 'SUPPLIES THAT ARRIVE: '),
+               ('nw_e0', 'ERŐSÖDIK AZ ELLENSÉG: NEHEZEBB ÚT JÖN', 'THE ENEMY GROWS: A HARDER TRIP AHEAD'),
+               ('nw_e1', 'AZ ELLENSÉG EREJE NEM VÁLTOZOTT', 'ENEMY STRENGTH IS UNCHANGED'),
+               ('nw_e2', 'FOGY AZ OLAJUK: KÖNNYEBB ÚT JÖN', 'THEY LACK FUEL: AN EASIER TRIP AHEAD'),
+               ('nw_f1', 'TAKARÉKOSKODJUNK A PETRÓLEUMMAL!', 'SAVE KEROSENE!'),
+               ('nw_f2', 'LÉGIRIADÓ ESETÉN: ÓVÓHELYRE!', 'AIR RAID: GO TO THE SHELTER!')],
        'wxc': [# the weather changes (wxch.asm)
                ('wc_u1', 'ÉLÉNKÜL A SZÉL: ENYHE HULLÁMZÁS', 'THE WIND PICKS UP: SLIGHT SEA'),
                ('wc_u2', 'ERŐSÖDIK A HULLÁMZÁS', 'THE SEA IS GETTING ROUGH'),
@@ -997,6 +1045,24 @@ for lab, hu, en in MEX:
 _tl += ['MEX_TLEN equ %d' % len(_xh), 'MEX_ROOM equ %d' % _offs['y_radar']]
 wbin('mext_hu.bin', _xh)
 wbin('mext_en.bin', _xe)
+# additions of a mission (src/gamc.asm, BUILD 299), as MEX
+GAM = [
+ ('gx_seen', 'VITORLÁS SZKÚNER, IRÁNY', 'SAILING SCHOONER, BEARING'),
+ ('gx_stop', 'A SZKÚNER MEGÁLLT, CSÓNAKBA SZÁLLNAK.', 'THE SCHOONER STOPS, CREW IN THE BOATS.'),
+ ('gx_trap', 'CSAPDA! A SZKÚNER ÁGYÚVAL LŐ RÁNK!', 'A TRAP! THE SCHOONER HAS A GUN!'),
+ ('gx_pair', 'KETTEN VADÁSZNAK RÁNK, ÖSSZEHANGOLTAN!', 'TWO ESCORTS HUNT US TOGETHER!'),
+]
+_xh, _xe = [], []
+for lab, hu, en in GAM:
+    assert len(hu) <= 40 and len(en) <= 40, lab
+    e_hu, e_en = enc(hu) + [0], enc(en) + [0]
+    n = max(len(e_hu), len(e_en))
+    _tl.append('%s equ GAM_BASE+%d' % (lab, len(_xh)))
+    _xh += e_hu + [0] * (n - len(e_hu))
+    _xe += e_en + [0] * (n - len(e_en))
+_tl += ['GAM_TLEN equ %d' % len(_xh)]
+wbin('gamt_hu.bin', _xh)
+wbin('gamt_en.bin', _xe)
 w('tut.inc', _tl)
 wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)
@@ -1302,6 +1368,15 @@ def ship_img(kind):
             d.rectangle([cx - 4, cy - 1, cx + 4, cy + 1], fill=2)
             d.rectangle([cx - 1, cy - 4, cx + 1, cy + 4], fill=2)
         d.rectangle([66, 1, 68, 3], fill=2)                              # cross on the funnel
+    elif kind == 'schooner':   # Italian motor-schooner, 35 m: hull 60 of the 128 columns
+        d.polygon([(34, 26), (40, 31), (90, 31), (95, 26), (95, 25), (62, 27), (40, 26)], fill=1)
+        d.line([(24, 22), (38, 26)], fill=1)                             # bowsprit
+        d.line([(52, 2), (52, 26)], fill=1); d.line([(73, 0), (73, 26)], fill=1)   # masts
+        d.polygon([(54, 7), (64, 3), (69, 23), (54, 24)], fill=2)        # foresail
+        d.polygon([(75, 5), (89, 1), (99, 22), (75, 24)], fill=2)        # mainsail
+        d.polygon([(50, 5), (50, 23), (40, 24)], fill=2)                 # jibs
+        d.polygon([(43, 11), (39, 22), (27, 22)], fill=2)
+        d.rectangle([82, 24, 88, 26], fill=1)                            # deckhouse
     else:  # Italian destroyer (Soldati class): one big funnel, twin turrets fore and aft
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)
@@ -1317,7 +1392,9 @@ def ship_img(kind):
     return im
 
 ship_lines = []
-for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp'):
+for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp', 'schooner'):
+    if kind == 'schooner':          # in the mission overlay (src/gamc.asm)
+        _shl, ship_lines = ship_lines, []
     im = ship_img(kind)
     px = im.load()
     rows = []
@@ -1344,7 +1421,9 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_allysub, spr_dido')
+w('schooner.inc', ship_lines)
+ship_lines = _shl
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_allysub, spr_schooner, spr_dido')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x
@@ -1357,6 +1436,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tours.py'), 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'missions.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newspic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trainpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'splashpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
@@ -1415,7 +1495,7 @@ tail = [(0xF2, 0x92, 0x3F, 0x00), (0xFD, 0x10, 0x3F, 0x00), (0xFC, 0x10, 0x06, 0
 for t in tail:
     rest += list(t) + [0] * 12
 LPT_SIZE = len(head) + 16 * VIEW_LINES + len(rest)
-w('lpt.inc', ['SCR_C0 equ 0x%02X' % nick(0,0,1), 'FL_BLUE equ 0x%02X' % nick(1,2,2), 'FL_RED equ 0x%02X' % nick(7,1,0), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'RAD_C0 equ 0x%02X' % nick(0,1,0), 'RAD_C1 equ 0x%02X' % nick(0,3,0), 'RAD_C2 equ 0x%02X' % nick(1,5,1), 'RAD_C3 equ 0x%02X' % nick(5,7,2), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
+w('lpt.inc', ['NW_PAPER equ 0x%02X' % nick(7,6,2), 'NW_GREY equ 0x%02X' % nick(3,3,1), 'NW_LITE equ 0x%02X' % nick(5,5,2), 'NW_RED equ 0x%02X' % nick(5,0,0), 'SCR_C0 equ 0x%02X' % nick(0,0,1), 'FL_BLUE equ 0x%02X' % nick(1,2,2), 'FL_RED equ 0x%02X' % nick(7,1,0), 'SCR_C1 equ 0x%02X' % nick(7,7,3), 'SCR_C2 equ 0x%02X' % nick(7,6,0), 'SCR_C3 equ 0x%02X' % nick(7,1,0), 'ALARM_COL equ 0x%02X' % nick(6,0,0), 'DMG_C1 equ 0x%02X' % nick(1,6,0), 'ECH_C0 equ 0x%02X' % nick(7,6,2), 'ECH_C1 equ 0x%02X' % nick(2,1,0), 'ECH_C2 equ 0x%02X' % nick(0,1,3), 'ECH_C3 equ 0x%02X' % nick(6,0,0), 'DMG_C2 equ 0x%02X' % nick(7,6,0), 'DMG_C3 equ 0x%02X' % nick(7,1,0), 'MAP_C0 equ 0x%02X' % nick(0,1,2), 'MAP_C1 equ 0x%02X' % nick(5,4,1), 'MAP_C2 equ 0x%02X' % nick(7,7,3), 'MAP_C3 equ 0x%02X' % nick(7,1,0), 'RAD_C0 equ 0x%02X' % nick(0,1,0), 'RAD_C1 equ 0x%02X' % nick(0,3,0), 'RAD_C2 equ 0x%02X' % nick(1,5,1), 'RAD_C3 equ 0x%02X' % nick(5,7,2), 'EXT_C1 equ 0x%02X' % nick(1,1,1), 'EXT_C2 equ 0x%02X' % nick(3,3,2), 'EXT_C3 equ 0x%02X' % nick(6,7,3), 'FONT_DEG equ %d' % CODE['°'], 'LPT_SIZE equ %d' % LPT_SIZE, 'LPT_NVIEW equ %d' % VIEW_LINES, 'LPT_E_VIEW equ NICK_LPT+16',
               'LPT_E_PANEL equ NICK_LPT+16*(1+LPT_NVIEW)', 'BORDER_COL equ 0x%02X' % BORDER_COL,
               'LPT_E_MSG equ LPT_E_PANEL+16*%d' % LPT_NPANEL, 'LPT_NREST equ %d' % (LPT_NPANEL + 1), 'NICK_PROW equ 0x%04X' % NICK_PROW, 'LPT_LM0 equ %d' % LM, 'LPT_MB equ 0x%02X' % MB4,
               'lpt_head:'] + dbrow(head, 16) + ['lpt_rest:'] + dbrow(rest, 16) +

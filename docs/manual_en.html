@@ -160,6 +160,8 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <table><tr><th style="width:32%%"></th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
 <tr><td>Enemy skill (destroyer detection, how often aircraft appear)</td><td>mission’s −1</td><td>mission’s</td><td>mission’s +1</td></tr>
 <tr><td>Damage taken</td><td>half</td><td>normal</td><td>one and a half</td></tr>
+<tr><td>Two escorts hunt together (chapter 14)</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr><td>Armed schooner (chapter 14)</td><td>every 4th</td><td>every 3rd</td><td>every 2nd</td></tr>
 <tr><td>Oil decoy success (destroyers fooled)</td><td>75%</td><td>50%</td><td>33%</td></tr>
 <tr><td>Error of the aiming aid's ▼ mark</td><td>exact</td><td>about ±1°</td><td>about ±2°</td></tr>
 <tr><td>Erratic torpedoes (chapter 11)</td><td>about 1.6%</td><td>about 3%</td><td>about 4.7%</td></tr>
@@ -446,6 +448,17 @@ These pictures show the jacket at every point of the campaign where something ch
 <figure><img src="img/v98_en_deb1.png" style="width:60%"><figcaption>Figure 12e – At the bottom the last shot fired with the director: the estimate and the truth.</figcaption></figure>
 <p>There is no analysis in training. The data of the shots is saved with the game.</p>
 
+<h3>The Malta Dispatch</h3>
+<p>At the end of a career or random mission, after the debriefing and the replay, the island's (fictitious) daily paper appears, the <b>MALTA DISPATCH</b>, and <b>it writes about what you did</b>. The headline, the picture and the short report depend on your mission: a smashed convoy, a warship or submarine sunk, a coast target destroyed, a landing, a rescue, reconnaissance, a run through the blockade. Beside the picture are your real numbers: ships, tonnage, aircraft, coast targets. If your boat was lost, the paper reports the loss, and the page to try again follows. Continue with <kbd>SPACE</kbd>, <kbd>ENTER</kbd> or <kbd>ESC</kbd>.</p>
+<p>In place of your boat's name it says “NAME: CENSORED”. Because of the censor, wartime papers really could not print which submarine it was; at most the casualty list gave the name.</p>
+<figure class="half"><img src="img/v99_en_newsd.png"> <img src="img/v99_en_newsc.png"><figcaption>Figure 4/p – Left: a patrol with four ships sunk. Right: after sinking a destroyer; at the bottom the supply balance.</figcaption></figure>
+<h3>The supply balance</h3>
+<p><b>In reality</b> the war in Africa was decided at sea: when enough fuel and ammunition reached Libya, Rommel attacked; when it did not, he stopped. <b>In the career</b>, from the 3rd completed mission on, it matters how much shipping you send to the bottom. The bar <b>SUPPLIES THAT ARRIVE</b> at the foot of the paper is worked out from your last four completed missions: the more you sank compared with your orders, the lower it is.</p>
+<table><tr><th style="width:24%">Arrived</th><th style="width:38%">In the paper</th><th>On the next mission</th></tr>
+<tr><td>75% or more</td><td>THE ENEMY GROWS: A HARDER TRIP AHEAD</td><td>One more escort (4 at most), and they are more skilled.</td></tr>
+<tr><td>51–74%</td><td>ENEMY STRENGTH IS UNCHANGED</td><td>The mission's original strength.</td></tr>
+<tr><td>50% or less</td><td>THEY LACK FUEL: AN EASIER TRIP AHEAD</td><td>One escort fewer (one always remains), and they are less skilled.</td></tr></table>
+<p>The orders page already shows the new number of escorts. Where a mission has no escorts, nothing changes. The balance is worked out from the patrol log, so it works at once in an older career too, and a repeated mission is as strong as before. Hint: when the objective is done but you still have a torpedo, one last freighter makes your next trip easier too.</p>
 <h3>The end of the campaign</h3>
 <p>After mission 35 and the final promotion the closing scene is played first (see above), then a march of its own plays and the finale appears: HMS UNDERTOW comes home to Malta's Grand Harbour in the evening.
 She flies the Jolly Roger (British submarines really did fly it when returning from a successful patrol, the white bars count the ships sunk) and the White Ensign at the stern.
@@ -1101,6 +1114,8 @@ the Italian ships and ran them with German crews under new designations (TA, KT)
 <tr><td><b>Destroyer</b> (Soldati, Navigatori classes)</td><td>1,700–1,900 t, designed for over 38 kn, four to six 120 mm guns, depth charges.</td><td>32 kn when hunting, patterns of 6 depth charges, sonar. Opens fire at 4.5–6 km. One torpedo or 5 deck-gun hits.</td></tr>
 <tr><td><b>Torpedo boat</b> (Spica class)</td><td>About 700 t, 34 kn, three 100 mm guns, 4 torpedo tubes, depth charges. The main convoy escorts.</td><td>Smaller and handier than a destroyer, 30 kn, patterns of 4 charges. 3 deck-gun hits sink it. Most escorts of bigger convoys are torpedo boats.</td></tr>
 <tr><td><b>Submarine</b> (e.g. Tricheco, Millo, Saint-Bon)</td><td>Ocean-going and coastal submarines of 600–1,500 t with 533 mm torpedoes. They watched Malta and hunted British submarines too.</td><td>Hunts you and fires torpedoes; submerged she can only be heard. See below: “Italian submarines”.</td></tr>
+<tr><td><b>Sailing schooner</b> (goletta)</td><td>Two-masted wooden ships of 100–300 GRT. They carried oil, flour and ammunition along the coast when steamers were running out. A few were armed in secret.</td><td>Sails alone at 5 knots. A torpedo passes under her; 3–4 hits with the gun. She may be a trap! See below.</td></tr>
+<tr><td><b>Coast battery</b></td><td>The coasts and the railway were defended by guns of 76–152 mm, often old naval guns in concrete pits.</td><td>One stands beside each of the four coast targets. It cannot be destroyed, only avoided. See below.</td></tr>
 <tr><td><b>Aircraft</b></td><td>Cant Z.506 floatplanes, Ju 88 and other bombers from Sicily and Sardinia.</td><td>Patrol by day and bomb boats on the surface or shallow.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
@@ -1148,6 +1163,28 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <figcaption>Figure 52 – <b>The same at night</b>: the hospital ship sails fully lit while every other ship is blacked out.</figcaption></figure>
 <figure><img src="img/v17_en_hospmap.png" style="width:72%"><figcaption>Figure 53 – On the full chart the white square with the red cross is the hospital ship.</figcaption></figure>
 <figure><img src="img/v17_en_court.png" style="width:60%"><figcaption>Figure 54 – Court martial: you sank a hospital ship, and the patrol must be started again.</figcaption></figure>
+<h3>Sailing schooners: harmless or a trap?</h3>
+<p><b>In reality.</b> The Axis also used small sailing ships to carry supplies. They were not worth a torpedo, so British submarines surfaced and sank them with the gun, often after the crew had taken to the boats. This was the gun's most common work. But it was not without danger: some of these ships hid a gun under crates or canvas and opened fire at close range.</p>
+<p><b>In the game.</b> You may meet one on any mission (not in training): after about 20 game minutes, then every 40 minutes, there is a chance that one appears beyond the horizon. Not in a gale. You know her from far away by her two masts and pale sails, and the lookout reports “SAILING SCHOONER, BEARING …”. She has no propeller, so the <b>hydrophone does not hear her</b>.</p>
+<ul>
+<li><b>Torpedo:</b> a waste, it runs under the shallow ship.</li>
+<li><b>Gun</b> (<kbd>G</kbd>): 3 hits, 4 if she is armed. After the first hit a harmless schooner stops: “THE SCHOONER STOPS, CREW IN THE BOATS.”</li>
+<li><b>Trap:</b> on easy every fourth, on normal every third, on hard every second of them carries a gun. If you come within 1800 m on the surface, or hit her, she drops the disguise: “A TRAP! THE SCHOONER HAS A GUN!”. You have about 10 seconds, then she fires every 8 seconds, up to 3 km, and about one shot in ten hits.</li>
+<li><b>Advice:</b> shoot from 2–3 km, where surprise does not help her. If she turns out to be a trap close by, dive.</li>
+<li><b>What is she worth?</b> 100–300 GRT; she counts among the ships and tons sunk.</li>
+</ul>
+<figure class="ship"><img src="img/ships/schooner.svg" style="width:62%">
+<figcaption>Figure 54/j – <b>Italian schooner (goletta)</b>, about 35 m, 200 GRT: two masts with gaff sails, headsails forward, a small deckhouse aft.</figcaption></figure>
+<figure class="ig"><img src="img/ingame/schooner.png">
+<figcaption>Figure 54/k – <b>A schooner in the game</b>, from 700 m, in the binoculars (X4).</figcaption></figure>
+<figure class="half"><img src="img/v99_en_trapmsg.png"> <img src="img/v99_en_stop.png"><figcaption>Figure 54/l – Left: the schooner uncovers her gun. Right: an unarmed schooner after the first hit; her crew takes to the boats.</figcaption></figure>
+<h3>The coast battery</h3>
+<p><b>In reality.</b> The shores of Sicily and Lampedusa were guarded by a line of gun positions: old naval guns and pieces of 76–152 mm in concrete pits under camouflage nets, with a magazine and an observation post beside them. A single hole was enough to keep a submarine from diving again, so captains preferred to leave after a few minutes of firing.</p>
+<p><b>In the game</b> one stands beside each of the four coast targets (chapter 11): to the right of the bridge or the depot, a low dark position with the line of its barrel. When it fires you see a flash at the muzzle. By day it opens fire by itself within 4 km, at night only after you have fired. It cannot be destroyed: do your work quickly, then dive or go beyond 4 km.</p>
+<figure class="ship"><img src="img/ships/battery.svg" style="width:62%">
+<figcaption>Figure 54/m – <b>Italian coast gun</b> (102 mm, a former naval gun) in a concrete pit under a camouflage net; on the left the magazine and the observation slit.</figcaption></figure>
+<figure class="ig"><img src="img/ingame/battery.png">
+<figcaption>Figure 54/n – <b>A coast battery in the game</b>, from 1.3 km, X4 zoom, at the moment of firing; on the left the end of the bridge.</figcaption></figure>
 <h3>German ships (September 1943 – 1944)</h3>
 <table><tr><th style="width:22%">Type</th><th style="width:36%">Real history</th><th>In the game</th></tr>
 <tr><td><b>TA torpedo boats</b></td><td>Seized Italian torpedo boats and destroyers with German crews.</td><td>Torpedo boat / destroyer; German escorts are more skilled.</td></tr>
@@ -1158,17 +1195,19 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <p><b>How to recognise a ship, step by step:</b></p>
 <ol>
 <li><b>Is she white?</b> A white ship with red crosses is a hospital ship: leave her alone.</li>
+<li><b>Has she sails?</b> Two masts with pale sails: a schooner. Do not waste a torpedo on her, and beware, she may be a trap.</li>
 <li><b>Where is the funnel?</b> Aft: a freighter or a tanker. Amidships: a warship.</li>
 <li><b>What is on the deck?</b> Derricks: a freighter. A long, empty deck: a tanker. Guns: a warship.</li>
 <li><b>How many funnels?</b> Two: the Force K cruiser, so a friend. One: a destroyer or a torpedo boat.</li>
 <li><b>How big is she?</b> At the same range a torpedo boat is two thirds of the size of a destroyer.</li>
 </ol>
-<table class="recog"><tr><th style="width:27%">Outline</th><th style="width:31%">How to recognise her</th><th style="width:11%">Size</th><th style="width:11%">Torpedoes</th><th style="width:9%">Gun hits</th><th style="width:11%">Fills the cross</th></tr>
+<table class="recog" style="break-before:page"><tr><th style="width:27%">Outline</th><th style="width:31%">How to recognise her</th><th style="width:11%">Size</th><th style="width:11%">Torpedoes</th><th style="width:9%">Gun hits</th><th style="width:11%">Fills the cross</th></tr>
 <tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Freighter</b><br>a low funnel on top of the bridge, <b>aft</b>; forward of it two masts, both with <b>derricks</b>. A high, stout hull.</td><td>4,200–5,700 GRT</td><td>1</td><td>8</td><td>2.5 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tanker</b><br>bridge and funnel right <b>aft</b>; forward of them a long, <b>empty deck</b> with low hatches, and a small house with one mast near the bow. No derricks.</td><td>7,800–9,300 GRT</td><td>2 shallow or 1 deep</td><td>8</td><td>2.9 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Destroyer</b><br><b>one thick, dark funnel</b> amidships, a tall bridge with a cross-shaped mast forward of it; guns fore and aft. A long, low hull.</td><td>1,700 t</td><td>1 (shallow only)</td><td>5</td><td>2.1 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedo boat</b><br>a small copy of the destroyer: the same layout, but <b>two thirds of the size</b>, with a thinner funnel and a very low hull.</td><td>700 t</td><td>1 (shallow only)</td><td>3</td><td>1.4 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Italian submarine (surfaced)</b><br>only a thin, dark line on the water, with the <b>tower</b> and its periscope in the middle and the gun forward of it.</td><td>900 t</td><td>1 (on the surface only)</td><td>3</td><td>1.1 km</td></tr>
+<tr><td><img class="rc" src="img/v99_id_schooner.png" style="width:100%"></td><td><b>Sailing schooner</b><br><b>two masts</b>, pale <b>sails</b>, a low, short hull. No funnel, no smoke.</td><td>100–300 GRT</td><td>passes under</td><td>3–4</td><td>0.7 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Hospital ship – <b>FORBIDDEN!</b></b><br>a <b>white</b>, tall liner with two red crosses on her side and one on her superstructure. Lit up at night.</td><td>–</td><td><b>hold fire!</b></td><td>–</td><td>3.2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cruiser (until autumn 1942)</b><br>a big hull, <b>two funnels</b> side by side, a block-like bridge forward of them.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cruiser (from autumn 1942)</b><br>two straight, tall funnels, <b>three gun turrets in steps</b> forward.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
@@ -1198,6 +1237,9 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <p><b>Destroyers</b>: fast, and they search with sonar (ASDIC). Once they detect you (“DETECTED! DESTROYER ATTACKING!”), they hunt you,
 ping, and drop depth charges. The charges explode at their set depth and cause heavy damage at close range.
 Any surface ship, destroyers and torpedo boats included, runs into you if it passes within 45 m while you are <b>shallower than 14 m</b> (on the surface or at periscope depth), even while it is dropping depth charges (“COLLISION!”). The collision hits the tower: it can break the periscope and knock out the radio, and the rest damages the hull. If it catches you on the surface within 4.5 km, it opens fire with its <b>guns</b> (“SHELLFIRE - WE ARE HIT!”).</p>
+<p><b>Two escorts together (HARD only).</b> By the middle of the war escorts had learned to hunt in pairs, because a ship attacking alone always lost contact just before dropping her charges. If on hard at least two of them hunt you within 3 km, they work together: “TWO ESCORTS HUNT US TOGETHER!”. One circles you slowly at 8 knots, 250–750 m away, and <b>listens</b>. The other runs in on her directions: the last three quarters of a kilometre at 12 knots, <b>without a ping</b>, and drops half as many charges again as usual. Then they change places. So the ping does not tell you when the attacker comes: watch the hydrophone for the bar that grows.</p>
+<p><b>What can you do?</b> The pair works only while the listener hears you. Slow down, go below 80 m, release the oil decoy (<kbd>5</kbd>) or lie on the bottom: if the listener loses you for about half a minute, they search separately again.</p>
+<figure><img src="img/v99_en_pair.png" style="width:60%"><figcaption>Figure 54/o – Two destroyers hunt the boat at 45 m: two bright bars on the hydrophone, two red dots on the small chart.</figcaption></figure>
 <div class="note"><b>What is ASDIC?</b> The British wartime name for a ship's <b>active sonar</b>, a kind of underwater “sound radar” (the American name SONAR, “SOund Navigation And Ranging”, spread around 1943). The abbreviation is traditionally expanded as <b>Allied Submarine Detection Investigation Committee</b>. Historians consider this expansion invented afterwards: the Royal Navy simply called the device ASDIC, and the expansion only spread after the war.
 <ul>
 <li><b>How it works:</b> a trainable transducer under the ship's hull sends a short, sharp sound pulse into the water: the typical <b>“ping”</b>. If the sound hits a submarine, it is reflected. The time of the echo gives the <b>range</b>, the transducer's position the <b>bearing</b>. The operator listened to ping and echo in headphones and conned the destroyer over the submarine for the depth-charge attack.</li>

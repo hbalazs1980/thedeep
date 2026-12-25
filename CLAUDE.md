@@ -806,3 +806,21 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
   - Tests (tesztrobot): mxa / mxb / mxc / mxs / mxe ram lang, mxd.py seed n (director hits), mxm.py seed ram lang [x] (random keys; x = names the key
     after which it hangs), flr.py (seabed against land.py), kp.py (K page).  BD=<build dir>/ in emu.py runs an older build.
     A pc / stack trace at the instruction level (emulator commands `step`, `bt`) found the crash.  Pictures: test/doc/gen98.py lang a|b.
+- BUILD 299 (his "Mindet csinald meg", 2026-12-25): schooners, escorts in pairs, newspaper, supply balance.  Rules and numbers: .wip/hadjarat_szabalyok.md.
+  - NEW LAYOUT: `gm_area` (0x8000, start of code3, GM_SZ 1290 bytes) holds one of three DAT overlays: `menc` (menu.asm + mflow.asm: everything
+    between missions), `tutc` (tut.asm: lesson steps), `gam_hu` / `gam_en` (gamc.asm + texts GAM of gen.py: additions of a mission).  men_load is
+    called by yj_main_menu and mission_end, gam_load by mis_go, load_start, load_game.  NEVER call menu.asm / mflow.asm code during a mission.
+    train.asm keeps the rest of the training; conspawn.asm (convoy_spawn) is in code3 (yc_hl); egun.asm (enemy_gun) in page 0/1.
+    tx_block moved: tools/cine.py CI_BASE must equal ci_data (ASSERT).  tune_buf's low byte must differ from the other tunes (ASSERT, one pad byte).
+  - Schooner T_SCHOON 10 (gamc.asm sc_*): slot 15 or 14, flags in SH_TIMER (SCB_*), kills index 8, gun_limit 3 / 4, no screws (SH_SEEN 2 cleared).
+    sc_sec runs from mex.asm mx_tick; its variables last one mission (overlay loaded once), so a loaded save starts the 20 minutes again.
+  - Pairs (gamc.asm pr_tick from destroyer_tick, hard only): CARRY = listener, A = speed; NC A = attacker's speed, 0 = hunts as usual.  Every return
+    must set the carry on purpose: a leftover carry once stopped single destroyers dead.  ships.asm: pattern at 60 m and half as many charges again
+    when pr_v is set.
+  - news.asm = overlay nwsc over tx_block (news_page, nw_bal in trailm.asm): page, nw_through (balance), nw_balance (changes mis_rec before the
+    orders).  Pictures tools/newspic.py -> newsp0..4 (2880 bytes, 4 tones), loaded into the last rows of the page and moved up.
+  - Orders texts must not name a number of escorts (the balance changes it).  Coast battery has a pit, shield and barrel (tg_sb, tg_sd).
+  - Drawings tools/extrasvg.py (schooner, battery).  Pictures test/doc/gen99.py lang a..e.
+  - Room: page 0/1 131 B, code2 102, code3 170, gamc + texts ~0, tutc ~370, menc ~290, nwsc ~480, subc 2, subd 18, mex 3.  THEDEEP.COM 32379 bytes.
+  - Tests (tesztrobot): sca.py ram lang (schooners), prt.py seed pair depth [run|stop|half] (damage with / without pairs), nws.py k ram lang (paper +
+    balance against a model), mxn.py seed ram lang (random keys with schooner and hunters).  nlib.P3 wrote nothing before 299 (command is pokep).

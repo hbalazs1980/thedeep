@@ -489,6 +489,8 @@ load_game:
         ld (game_over),a
         call clock_tod
         call tx_load            ; the other mode's overlay (mex / training)
+        ld hl,gam_load
+        call yc_hl
         call panel_init
         call status_bar
         ; a career save carries its captain, career and patrol log (Balázs:
@@ -715,6 +717,7 @@ map_p2: ld (cur_p2),a
         ret
 ; into code3
 yj_main_menu:   call map_y
+                call men_load
                 jp main_menu
 yj_mission_end: call map_y
                 jp mission_end
@@ -760,7 +763,7 @@ xc_load_game:   call map_x
                 jr map_y
 xc_clock_tod:   call map_x
                 call clock_tod
-                jr map_y
+                jp map_y
 xc_allies_init: call map_x
                 call allies_init
                 jp map_y

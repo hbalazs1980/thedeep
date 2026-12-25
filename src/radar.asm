@@ -473,7 +473,7 @@ rad_esm:
 
 ; range limit by ship type (x 256 m): freighter, tanker, destroyer,
 ; torpedo boat, ally sub, cruiser, ally destroyer, hospital ship
-rad_rmax:   db 13000/256, 14000/256, 10000/256, 9000/256, 4000/256, 14000/256, 10000/256, 13000/256
+rad_rmax:   db 13000/256, 14000/256, 10000/256, 9000/256, 4000/256, 14000/256, 10000/256, 13000/256, 5000/256, 4000/256
 rad_f:      db 0
 rad_c:      db 0
 rad_bh:     db 0            ; height of the strongest ship/plane echo

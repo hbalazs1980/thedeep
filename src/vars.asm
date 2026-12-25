@@ -315,7 +315,7 @@ td_vt:  db 8,8,9,9,10           ; usual speeds
 td_sz:  db 16,18,13,9,7         ; TY_SIZE of the types
 tg_sd:  db -26,-11,0x86,6,  -7,8,0x88,8,  12,25,0x86,6
         db -26,-11,2,2,  -7,8,2,2,  12,25,2,2,  -20,-18,9,4
-        db 40,45,3,3,  0x7F
+        db 38,49,2,2,  41,46,4,2,  36,41,4,1,  0x7F
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state
 tut_air:    db 0            ; 1: the weapons lesson wants the plane

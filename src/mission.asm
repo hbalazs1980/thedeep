@@ -47,53 +47,10 @@ dat_p2:
         ld b,c
         jp dat_load
 
-; ---------------------------------------------------------------------
-; set up mis_rec for the chosen mode, show the briefing, start the game
-mission_start:
-        xor a
-        ld (retry_f),a
-mission_again:
-        ld a,(game_mode)
-        cp GM_CAREER
-        jr nz,.nc
-        ld a,(mis_no)
-        push af                 ; a history scene before missions 1, 6, 11 ..
-.m5:    sub 5                   ; (A = 0: cine.asm decides if it plays)
-        jr nc,.m5
-        add a,5
-        call z,cine
-        jr .rec
-.nc:    cp GM_TUT
-        jr nz,.nt
-        ld a,NMIS               ; the training record after the career
-        push af
-.rec:   ; record from missions table
-        ld a,D_MISSIONS
-        ld hl,mis_tab
-        call dat_p2
-        pop af
-        ld l,a
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld de,mis_tab
-        add hl,de
-        ld de,mis_rec
-        ld bc,16
-        ldir
-        jr .brief
-.nt:    cp GM_FREE              ; free patrol: mis_rec comes from the setup menu
-        jr z,.brief
-.rnd:   ld a,(retry_f)
-        or a
-        jr nz,.brief
-        call random_mission     ; its code page (rndc): ESC = back
-        jp nz,mission_end.menu
-.brief: call briefing
-        jp nz,mission_end.menu  ; ESC on the orders page (career: already saved)
-        ; start
+; the orders are read (mflow.asm): the additions of this kind of mission take
+; the place of the menus and of the caller
+mis_go:
+        call gam_load
         xor a
         ld (title_mode),a
         call scr_close
@@ -148,21 +105,41 @@ apply_mission:
         ld hl,am_entry
         jp bf_ov
 
-; ---------------------------------------------------------------------
-; briefing page
-briefing:
-        call .ov                ; the pages: DAT overlay brfc (src/brfl.asm)
-        ret z                   ; free patrol: no orders page
+; the overlay at gm_area (main.asm): menus / a lesson or a mission
+men_load:
+        ld a,D_MENC
+        jr gm_go
+gam_load:
         ld a,(game_mode)
-        or a                    ; GM_TUT: the goal of the lesson (code3 texts)
-        call z,les_goal
-        jp cd_wait              ; NZ = ESC: back to the main menu (mission_start)
-.ov:    push hl
-        ld hl,br_entry
-        jp bf_ov
+        or a
+        ld a,D_TUTC
+        jr z,gm_go
+        ld a,(lang)
+        add a,D_GAM_HU
+gm_go:  ld hl,gm_area
+        jp dat_p2
 
+; load a saved game: SAVE_SLOT set by setm.asm (SAVED GAMES / CAREER menu)
+load_start:
+        xor a                   ; SAVE_SLOT set (also from setm.asm)
+        ld (title_mode),a
+        call xc_new_game
+        call xc_load_game
+        call gam_load
+        ld a,(game_over)
+        or a
+        jp nz,xj_title_screen
+        ld a,(game_mode)
+        cp GM_CAREER
+        call z,log_load
+        call subc_load
+        call air_load
+        call gt_next            ; the in-mission tune: tune_buf is empty until the
+        call music_game         ; first mission (2026-12-23: a loaded game was silent)
+        ld a,1
+        ld (in_reset),a
+        jp xj_game_loop
 
-; objective_line, ally_lines: DAT overlay brfc (src/brfl.asm), stubs in logst.asm
 
 ; mission over (mis_result set, or the boat was lost)
 mission_end:
@@ -177,109 +154,10 @@ mission_end:
         call xc_rv_panel
         pop bc
         djnz .w
-        call log_mission
-        ld a,(mis_result)
-        cp 2
-        jr c,.ok
-        call me_fail            ; lost / failed / court martial (DAT endc; trail.asm)
-        jr nz,.menu
-        ld a,1
-        ld (retry_f),a
-        jp mission_again
-.ok:    ; success
-        call music_victory
-        ld a,(game_mode)
-        or a                    ; GM_TUT
-        jp z,train_done
-        call me_ok              ; debriefing page, replay (trail.asm)
-        ld a,(game_mode)
-        cp GM_CAREER
-        jr nz,.menu
-        call career_award       ; + service record page
-        call hof_update
-        call auto_save          ; the career files + a save slot (menu.asm -> setm.asm)
-        ld a,(mis_no)
-        cp NMIS
-        jr nc,career_done
-        jp mission_start
-.menu:  call scr_close
-        jp xj_title_screen
+        call men_load
+        jp mis_end2             ; mflow.asm
 
-; debriefing / fail pages: DAT overlay endc (src/endp.asm), stub in logst.asm
-
-; after loading a 16-colour picture into FD: palettes -> page LPT, clear the text rows
-pic_setup:
-        MAPSEG SEG_PN
-        ld hl,WIN+PIC_BYTES
-        ld de,pal16
-        ld bc,PIC_BANDS*8
-        ldir
-        ld hl,pal16
-        ld (scr_p16),hl
-        ld a,PIC_BANDS
-        ld (scr_n16),a
-        jp scr_lpt
-; clear page rows from the end of the picture (B = first text row)
-pic_clear_text:
-        MAPSEG SEG_PN
-        ld hl,WIN+PIC_BYTES
-        ld de,WIN+PIC_BYTES+1
-        ld bc,0x3FFF-PIC_BYTES
-        ld (hl),0
-        ldir
-        ret
-
-; ---------------------------------------------------------------------
-; career
-career_new  equ log_new         ; lo_new zeroes and saves the career (ESC keeps the old one)
-
-
-; career progress file
-career_save:
-        ld hl,mis_no
-        ld de,car_name
-        ld bc,CAR_LEN
-        jp file_write
-career_load:
-        ld hl,mis_no
-        ld de,car_name
-        ld bc,CAR_LEN
-        call file_read
-        ret nz
-        ld a,(mis_no)
-        cp NMIS
-        jr c,.ok
-        xor a
-        ld (mis_no),a
-.ok:    xor a
-        ret
-CAR_LEN     equ car_ships+2-mis_no
-
-career_done:
-        ld a,7                  ; the homecoming scene
-        call cine
-        call fin_page           ; DAT overlay finc (src/finp.asm)
-        call hof_show
-        call scr_close
-        jp xj_title_screen
-
-
-; print HL hundreds of tons
-ptons:  ld b,5
-        ld a,h
-        or l
-        jp z,pnum
-        call pnum
-        ld a,'0'
-        call pchar
-        ld a,'0'
-        jp pchar
-
-rank_strs:  dw r_0, r_1, r_2, r_3, r_4, r_5
-
-new_rank:   db 0
-new_medals: db 0
-retry_f:    db 0
+diff_strs:  dw s_diff0, s_diff1, s_diff2
 mis_tab:    ds (NMIS+1)*16
 txt_buf:    ds 512
 pal16:      ds PIC_BANDS*8

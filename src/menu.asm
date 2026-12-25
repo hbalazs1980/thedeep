@@ -220,7 +220,6 @@ ms_tab:     dw sky_on, y_sky
             dw mus_game, y_gmus
             dw cin_on, y_cin
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
-diff_strs:  dw s_diff0, s_diff1, s_diff2
 
 ; one frame of the title demo
 title_frame:
@@ -301,25 +300,6 @@ main_menu:
 .log:   call log_view
 .lg2:   call scr_close
         jp xj_title_screen
-; load a saved game: SAVE_SLOT set by setm.asm (SAVED GAMES / CAREER menu)
-.ld2:   xor a                   ; SAVE_SLOT set (also from setm.asm)
-        ld (title_mode),a
-        call xc_new_game
-        call xc_load_game
-        ld a,(game_over)
-        or a
-        jp nz,xj_title_screen
-        ld a,(game_mode)
-        cp GM_CAREER
-        call z,log_load
-        call subc_load
-        call air_load
-        call gt_next            ; the in-mission tune: tune_buf is empty until the
-        call music_game         ; first mission (2026-12-23: a loaded game was silent)
-        ld a,1
-        ld (in_reset),a
-        jp xj_game_loop
-
 mm_msg:     dw 0
 
 ; SETTINGS: DAT overlay setc (src/setm.asm) over mis_tab

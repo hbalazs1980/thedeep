@@ -182,8 +182,8 @@ is_target:
         jr nc,.no               ; run, landing, rescue: no targets
         ; tonnage, reconnaissance, fleet: the merchants of the convoy
         ld a,(ix+SH_TYPE)       ; (not an Italian submarine)
-        cp T_ESUB
-        jr z,.no
+        cp T_ESUB               ; or a schooner
+        jr nc,.no
         ld a,TF_ESCORT
         call ty_flag
         jr nz,.no
@@ -573,6 +573,7 @@ rad_msg:
 ; the tune also changes after it has played twice (gt_tick, every game
 ; minute from bn_tick; a disk read would overwrite dat_buf = the coast data)
 TUNE_SZ     equ 132
+            ds 1                ; its low byte must differ from the other tunes (music.asm ASSERT)
 tune_game   equ tune_buf
 tune_buf:   ds TUNE_SZ
 

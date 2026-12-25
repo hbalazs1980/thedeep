@@ -163,6 +163,8 @@ Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd
 <table><tr><th style="width:32%%"></th><th>Könnyű</th><th>Normál</th><th>Nehéz</th></tr>
 <tr><td>Az ellenség ügyessége (rombolók észlelése, repülők gyakorisága)</td><td>a küldetésé −1</td><td>a küldetésé</td><td>a küldetésé +1</td></tr>
 <tr><td>A kapott sérülés</td><td>fele</td><td>normál</td><td>másfélszeres</td></tr>
+<tr><td>Két kísérő összehangoltan vadászik (14. fejezet)</td><td>nem</td><td>nem</td><td>igen</td></tr>
+<tr><td>Felfegyverzett szkúner (14. fejezet)</td><td>minden 4.</td><td>minden 3.</td><td>minden 2.</td></tr>
 <tr><td>Az olajfoltos csali sikere (rombolók bedőlnek)</td><td>75%</td><td>50%</td><td>33%</td></tr>
 <tr><td>A célzási segéd ▼ jelének tévedése</td><td>pontos</td><td>kb. ±1°</td><td>kb. ±2°</td></tr>
 <tr><td>Rendellenesen futó torpedó (11. fejezet)</td><td>kb. 1,6%</td><td>kb. 3%</td><td>kb. 4,7%</td></tr>
@@ -449,6 +451,17 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <figure><img src="img/v98_hu_deb1.png" style="width:60%"><figcaption>12/e. ábra – Alul az utolsó, irányítóval leadott lövés: a becslés és a valóság.</figcaption></figure>
 <p>Kiképzésen nincs elemzés. A lövések adatai a játékállással együtt mentődnek.</p>
 
+<h3>A Máltai Hírlap</h3>
+<p>A karrier és a véletlen küldetés végén, az értékelés és a visszajátszás után megjelenik a sziget (kitalált) napilapja, a <b>MÁLTAI HÍRLAP</b>, és <b>arról ír, amit te csináltál</b>. A főcím, a kép és a rövid hír a küldetésedtől függ: szétvert konvoj, elsüllyesztett hadihajó vagy tengeralattjáró, lerombolt parti célpont, partraszállás, mentés, felderítés, áttörés a blokádon. A kép mellett a valódi számaid állnak: hajók, tonnatartalom, repülők, parti célpontok. Ha a hajód odaveszett, a lap a veszteséget közli, és utána jön az újrakezdés oldala. Tovább: <kbd>SPACE</kbd>, <kbd>ENTER</kbd> vagy <kbd>ESC</kbd>.</p>
+<p>A hajód neve helyén „NÉV: CENZÚRÁZVA” áll. A háborús lapok a cenzúra miatt tényleg nem írhatták le, melyik tengeralattjáró volt az; a nevet legfeljebb a veszteséglista közölte.</p>
+<figure class="half"><img src="img/v99_hu_newsd.png"> <img src="img/v99_hu_newsc.png"><figcaption>4/p. ábra – Balra: egy őrjárat négy elsüllyesztett hajóval. Jobbra: egy romboló elsüllyesztése után; alul az utánpótlás mérlege.</figcaption></figure>
+<h3>Az utánpótlás mérlege</h3>
+<p><b>A valóságban</b> az afrikai háborút a tengeren döntötték el: ha elég olaj és lőszer ért át Líbiába, Rommel támadott, ha nem, megállt. <b>A karrierben</b> a 3. teljesített küldetéstől számít, mennyi hajóteret küldesz a fenékre. Az újság alján a <b>CÉLBA ÉRT UTÁNPÓTLÁS</b> sáv az utolsó négy teljesített küldetésed eredményéből készül: minél többet süllyesztettél a feladatokhoz képest, annál alacsonyabb.</p>
+<table><tr><th style="width:24%">Célba ért</th><th style="width:38%">Az újságban</th><th>A következő küldetésen</th></tr>
+<tr><td>75% vagy több</td><td>ERŐSÖDIK AZ ELLENSÉG: NEHEZEBB ÚT JÖN</td><td>Eggyel több kísérő (legfeljebb 4), és ügyesebbek.</td></tr>
+<tr><td>51–74%</td><td>AZ ELLENSÉG EREJE NEM VÁLTOZOTT</td><td>A küldetés eredeti ereje.</td></tr>
+<tr><td>50% vagy kevesebb</td><td>FOGY AZ OLAJUK: KÖNNYEBB ÚT JÖN</td><td>Eggyel kevesebb kísérő (egy mindig marad), és kevésbé ügyesek.</td></tr></table>
+<p>A kísérők új száma már az eligazítás FELADAT lapján is ott van. Ahol a küldetésben nincs kísérő, ott nem változik semmi. A mérleg a hadinaplóból számol, ezért egy régebbi karrierben is azonnal működik, és egy megismételt küldetés ugyanolyan erős lesz. Tipp: ha a küldetés célja már megvan, de maradt torpedód, egy utolsó teherhajó a következő utadat is könnyíti.</p>
 <h3>A hadjárat vége</h3>
 <p>A 35. küldetés és a végső előléptetés után előbb a záró átvezető játszódik le (lásd fent), majd saját induló szól, és megjelenik a záróképünk: a HMS UNDERTOW este hazatér a máltai Grand Harbourba.
 Az árbocon a kalózlobogó (a brit tengeralattjárók valóban ezzel futottak be sikeres őrjárat után, a fehér csíkok az elsüllyesztett hajókat jelzik), a tatján a hadilobogó.
@@ -1037,7 +1050,7 @@ a <b>hajó orrirányába</b> indul, bármerre nézel (lásd lent). 20 m-nél mé
 <li>Jó időben kb. 7 km-ről látszanak, ködben, esőben és éjjel közelebbről. Ekkor az üzenetsor szól: „VASÚTI HÍD A PARTON: 270°” vagy „ÜZEMANYAGTÁROLÓ A PARTON: …”.</li>
 <li>Csak a <b>löveggel</b> (<kbd>G</kbd>) rombolhatók, a megszokott módon: irány, lőtáv, <kbd>SPACE</kbd>. A torpedó a parton elakad. A <b>hídhoz 6, a tárolóhoz 4 találat</b> kell: „A HÍD LEOMLOTT!”, „A TÁROLÓ LÁNGOKBAN ÁLL!”.</li>
 <li><b>A lőszervonat.</b> Este fél tíz és hajnali öt között negyedóránként vonat megy át a hidakon. Egy perccel előtte, ha a hidat már láttad: „VONAT KÖZELEDIK A HÍDHOZ!”. Ha a hidat akkor találod el, amikor a vonat rajta van, <b>egyetlen lövés</b> felrobbantja a szerelvényt; a híd két találatot kap, és a vonat külön célpontnak számít. Azon a hídon abban a küldetésben több vonat nem jön.</li>
-<li><b>A parti üteg.</b> Minden célpontot löveg véd. Nappal 4 km-en belül magától lő a felszínen lévő hajóra, éjjel csak azután, hogy te már lőttél (félóráig, 5 km-en belül). Az első lövése mindig mellé megy: „PARTI ÜTEG LŐ RÁNK! MERÜLJ, VAGY EL!”. Utána 8 másodpercenként jön egy lövés, nappal kb. minden tizedik, éjjel minden huszadik talál. Merülj le, vagy menj távolabb.</li>
+<li><b>A parti üteg.</b> Minden célpontot löveg véd. Nappal 4 km-en belül magától lő a felszínen lévő hajóra, éjjel csak azután, hogy te már lőttél (félóráig, 5 km-en belül). Az első lövése mindig mellé megy: „PARTI ÜTEG LŐ RÁNK! MERÜLJ, VAGY EL!”. Utána 8 másodpercenként jön egy lövés, nappal kb. minden tizedik, éjjel minden huszadik talál. Merülj le, vagy menj távolabb. Rajza és játékbeli képe a 14. fejezetben.</li>
 </ul>
 <figure class="half"><img src="img/v98_hu_bridge4.png"> <img src="img/v98_hu_depot4.png"><figcaption>33/n. ábra – Balra: a híd binokulárban, 2,2 km-ről. Jobbra: a lampedusai üzemanyagtároló három tartálya.</figcaption></figure>
 <figure class="half"><img src="img/v98_hu_trainmsg.png"> <img src="img/v98_hu_gun.png"><figcaption>33/o. ábra – Éjszaka. Balra: egy perc múlva vonat ér a hídra. Jobbra: a híd a löveg-irányzékban, 1500 m-ről.</figcaption></figure>
@@ -1106,6 +1119,8 @@ a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új j
 <tr><td><b>Romboló</b> (Soldati, Navigatori osztály)</td><td>1700–1900 t, 38 csomó feletti tervezett sebesség, 4–6 db 120 mm-es löveg, mélységi bombák.</td><td>Vadászatkor 32 csomó, 6-os mélységibomba-sorozat, szonár. Ágyúval 4,5–6 km-ről lő. Torpedóval 1, a fedélzeti ágyúval 5 találat.</td></tr>
 <tr><td><b>Torpedónaszád</b> (Spica osztály)</td><td>Kb. 700 t, 34 csomó, 3 db 100 mm-es löveg, 4 torpedócső, mélységi bombák. A konvojok legfőbb kísérői voltak.</td><td>Kisebb, fordulékonyabb a rombolónál, 30 csomó, 4-es bombasorozat. Az ágyúnak 3 találat elég. Nagyobb konvojokban a kísérők többsége ilyen.</td></tr>
 <tr><td><b>Tengeralattjáró</b> (pl. Tricheco, Millo, Saint-Bon)</td><td>600–1500 t-s óceánjáró és part menti tengeralattjárók, 533 mm-es torpedókkal. Máltát is figyelték, és a brit tengeralattjárókra is vadásztak.</td><td>Ránk vadászik és torpedót lő; víz alatt csak hallani. Lásd lent: „Olasz tengeralattjárók”.</td></tr>
+<tr><td><b>Vitorlás szkúner</b> (goletta)</td><td>100–300 BRT-s, kétárbocos fahajók. Olajat, lisztet, lőszert hordtak a part mentén, amikor a gőzösök már fogytak. Néhányat titokban felfegyvereztek.</td><td>Egyedül jár, 5 csomóval. A torpedó átmegy alatta, löveggel 3–4 találat. Lehet csapda! Lásd lent.</td></tr>
+<tr><td><b>Parti löveg</b></td><td>A partokat és a vasutat 76–152 mm-es ágyúk védték, sokszor régi hajólövegek betonállásban.</td><td>A négy parti célpont mellett áll egy-egy. Nem lehet elpusztítani, csak elkerülni. Lásd lent.</td></tr>
 <tr><td><b>Repülőgépek</b></td><td>Cant Z.506 hidroplánok, Ju 88 és más bombázók Szicíliából és Szardíniából.</td><td>Nappal járőröznek, a felszínen vagy sekélyen bombáznak.</td></tr>
 </table>
 <figure class="ship"><img src="img/ships/freighter.svg" style="width:80%">
@@ -1154,6 +1169,28 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <figcaption>52. ábra – <b>Ugyanez éjjel</b>: a kórházhajó teljes kivilágítással halad, míg a többi hajó elsötétít.</figcaption></figure>
 <figure><img src="img/v17_hu_hospmap.png" style="width:72%"><figcaption>53. ábra – A teljes térképen a fehér négyzet piros kereszttel a kórházhajó.</figcaption></figure>
 <figure><img src="img/v17_hu_court.png" style="width:60%"><figcaption>54. ábra – Hadbíróság: kórházhajót süllyesztettél el, az őrjáratot újra kell kezdeni.</figcaption></figure>
+<h3>Vitorlás szkúnerek: ártatlan vagy csapda?</h3>
+<p><b>A valóságban.</b> A tengelyhatalmak apró vitorlásokkal is szállítottak. Torpedót nem értek, ezért a brit tengeralattjárók a felszínre jöttek, és löveggel süllyesztették el őket, sokszor azután, hogy a legénység csónakba szállt. Ez volt a löveg leggyakoribb dolga. De nem volt veszélytelen: némelyik vitorlás ládák vagy ponyva alatt ágyút rejtett, és közelről tüzet nyitott.</p>
+<p><b>A játékban.</b> Minden küldetésen előfordulhat (kiképzésen nem): kb. 20 játékperc után, azután 40 percenként van rá esély, hogy a láthatáron túl feltűnik egy. Viharban nem jár. A két árbocáról és a világos vitorláiról messziről megismered, és az őr is szól: „VITORLÁS SZKÚNER, IRÁNY …”. Nincs csavarja, ezért a <b>hidrofon nem hallja</b>.</p>
+<ul>
+<li><b>Torpedó:</b> kár érte, átfut a lapos hajó alatt.</li>
+<li><b>Löveg</b> (<kbd>G</kbd>): 3 találat, felfegyverzettnél 4. Az első találat után az ártatlan szkúner megáll: „A SZKÚNER MEGÁLLT, CSÓNAKBA SZÁLLNAK.”</li>
+<li><b>Csapda:</b> könnyű fokozaton minden negyedik, normálon minden harmadik, nehézen minden második vitorlás visz ágyút. Ha a felszínen 1800 m-nél közelebb mész hozzá, vagy eltalálod, leveti az álcát: „CSAPDA! A SZKÚNER ÁGYÚVAL LŐ RÁNK!”. Kb. 10 másodperced van, utána 8 másodpercenként lő, 3 km-ig, kb. minden tizedik lövése talál.</li>
+<li><b>Tanács:</b> 2–3 km-ről lődd, onnan nem tudja kihasználni a meglepetést. Ha közelről derül ki, hogy csapda, merülj.</li>
+<li><b>Mit ér?</b> 100–300 BRT-t; beleszámít az elsüllyesztett hajókba és a tonnába.</li>
+</ul>
+<figure class="ship"><img src="img/ships/schooner.svg" style="width:62%">
+<figcaption>54/j. ábra – <b>Olasz szkúner (goletta)</b>, kb. 35 m, 200 BRT: két árboc nagyvitorlákkal, elöl orrvitorlák, hátul kis fedélzeti ház.</figcaption></figure>
+<figure class="ig"><img src="img/ingame/schooner.png">
+<figcaption>54/k. ábra – <b>Szkúner a játékban</b>, 700 m-ről, binokulárban (X4).</figcaption></figure>
+<figure class="half"><img src="img/v99_hu_trapmsg.png"> <img src="img/v99_hu_stop.png"><figcaption>54/l. ábra – Balra: a szkúner felfedi az ágyúját. Jobbra: egy fegyvertelen szkúner az első találat után; a legénység csónakba száll.</figcaption></figure>
+<h3>A parti löveg</h3>
+<p><b>A valóságban.</b> Szicília és Lampedusa partját ágyúállások sora védte: régi hajólövegek és 76–152 mm-es ágyúk betongödrökben, álcaháló alatt, mellettük lőszertár és megfigyelőállás. Egy tengeralattjárónak egyetlen lyuk is elég volt ahhoz, hogy ne tudjon többé lemerülni, ezért a parancsnokok néhány perc lövöldözés után inkább elmentek.</p>
+<p><b>A játékban</b> mind a négy parti célpont (11. fejezet) mellett áll egy: a hídtól vagy a tárolótól jobbra, alacsony, sötét állás a cső vonalával. Tűz közben a cső végén villanást látsz. Nappal 4 km-en belül magától lő, éjjel csak azután, hogy te lőttél. Elpusztítani nem lehet: végezd el gyorsan a dolgod, és merülj, vagy menj 4 km-en túlra.</p>
+<figure class="ship"><img src="img/ships/battery.svg" style="width:62%">
+<figcaption>54/m. ábra – <b>Olasz parti löveg</b> (102 mm-es, volt hajóágyú) betonállásban, álcaháló alatt; balra a lőszertár és a figyelőrés.</figcaption></figure>
+<figure class="ig"><img src="img/ingame/battery.png">
+<figcaption>54/n. ábra – <b>Parti löveg a játékban</b>, 1,3 km-ről, X4 nagyítással, a lövés pillanatában; balra a híd vége.</figcaption></figure>
 <h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
@@ -1164,17 +1201,19 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <p><b>Így ismerd fel, sorrendben:</b></p>
 <ol>
 <li><b>Fehér-e?</b> A fehér, piros keresztes hajó kórházhajó: hagyd békén.</li>
+<li><b>Vitorlája van?</b> Két árboc világos vitorlákkal: szkúner. Torpedót ne pazarolj rá, és vigyázz, csapda is lehet.</li>
 <li><b>Hol a kémény?</b> Hátul: teherhajó vagy tartályhajó. Középen: hadihajó.</li>
 <li><b>Mi van a fedélzeten?</b> Rakodódaruk: teherhajó. Hosszú, üres fedélzet: tartályhajó. Lövegek: hadihajó.</li>
 <li><b>Hány kémény?</b> Kettő: a Force K cirkálója, tehát barát. Egy: romboló vagy torpedónaszád.</li>
 <li><b>Mekkora?</b> A torpedónaszád ugyanakkora távolságból kétharmad akkora, mint a romboló.</li>
 </ol>
-<table class="recog"><tr><th style="width:27%">Körvonal</th><th style="width:31%">Erről ismered fel</th><th style="width:11%">Méret</th><th style="width:11%">Torpedó</th><th style="width:9%">Löveg-találat</th><th style="width:11%">Betölti a szálat</th></tr>
+<table class="recog" style="break-before:page"><tr><th style="width:27%">Körvonal</th><th style="width:31%">Erről ismered fel</th><th style="width:11%">Méret</th><th style="width:11%">Torpedó</th><th style="width:9%">Löveg-találat</th><th style="width:11%">Betölti a szálat</th></tr>
 <tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Teherhajó</b><br>alacsony kémény a híd tetején, <b>hátul</b>; előtte két árboc, mindkettőn <b>rakodódaruk</b>. Magas, zömök test.</td><td>4200–5700 BRT</td><td>1</td><td>8</td><td>2,5 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tartályhajó</b><br>a híd és a kémény egészen <b>hátul</b>; előtte hosszú, <b>üres fedélzet</b> alacsony búvónyílásokkal, elöl kis építmény egy árboccal. Rakodódaru nincs.</td><td>7800–9300 BRT</td><td>2 sekély vagy 1 mély</td><td>8</td><td>2,9 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Romboló</b><br><b>egy vastag, sötét kémény</b> középen, előtte magas híd kereszt alakú árboccal; elöl és hátul lövegek. Hosszú, alacsony test.</td><td>1700 t</td><td>1 (csak sekély)</td><td>5</td><td>2,1 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedónaszád</b><br>a romboló kicsinyített mása: ugyanolyan elrendezés, de <b>kétharmad akkora</b>, a kéménye vékonyabb, a teste egészen lapos.</td><td>700 t</td><td>1 (csak sekély)</td><td>3</td><td>1,4 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Olasz tengeralattjáró (felszínen)</b><br>csak egy vékony, sötét csík a vízen, középen a <b>torony</b> a periszkóppal, előtte a löveg.</td><td>900 t</td><td>1 (csak a felszínen)</td><td>3</td><td>1,1 km</td></tr>
+<tr><td><img class="rc" src="img/v99_id_schooner.png" style="width:100%"></td><td><b>Vitorlás szkúner</b><br><b>két árboc</b>, világos <b>vitorlák</b>, alacsony, rövid test. Kémény és füst nincs.</td><td>100–300 BRT</td><td>átfut alatta</td><td>3–4</td><td>0,7 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Kórházhajó – <b>TILOS!</b></b><br><b>fehér</b>, magas utasszállító, két piros kereszt az oldalán, egy a felépítményén. Éjjel ki van világítva.</td><td>–</td><td><b>ne lőj!</b></td><td>–</td><td>3,2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszéig)</b><br>nagy test, <b>két kémény</b> egymás mellett, előttük tömbszerű híd.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszétől)</b><br>két egyenes, magas kémény, elöl <b>lépcsőzetesen három lövegtorony</b>.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
@@ -1204,6 +1243,9 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <p><b>Rombolók</b>: gyorsak, és szonárral (ASDIC) keresnek. Ha felfedeznek („FELDERÍTETTEK! ROMBOLÓ TÁMAD!”), rád vadásznak,
 pingelnek, és mélységi bombákat dobnak. A bombák a beállított mélységben robbannak, és közelről súlyos sérülést okoznak.
 Bármely felszíni hajó, így a romboló és a torpedónaszád is nekünk ütközik, ha 45 m-en belül halad el, és <b>14 m-nél sekélyebben</b> vagy (felszínen, periszkópmélységben), akkor is, ha épp bombát dob („ÜTKÖZÉS!”). Az ütközés a tornyot éri: letörheti a periszkópot és kiütheti a rádiót, a többi a hajótestet rongálja. Ha a felszínen talál, 4,5 km-en belül <b>ágyúval</b> lő rád („ÁGYÚTŰZ – TALÁLAT ÉRT!”).</p>
+<p><b>Két kísérő együtt (csak NEHÉZ fokozaton).</b> A háború közepére a kísérők megtanultak párban vadászni, mert az egyedül támadó hajó a bombavetés előtt mindig elveszítette a kapcsolatot. Ha nehéz fokozaton legalább ketten vadásznak rád 3 km-en belül, összehangolják a támadást: „KETTEN VADÁSZNAK RÁNK, ÖSSZEHANGOLTAN!”. Az egyik lassan, 8 csomóval kering körülötted 250–750 m-re, és <b>hallgat</b>. A másik az ő irányítása szerint fut be: az utolsó háromnegyed kilométert 12 csomóval, <b>ping nélkül</b>, és a szokásosnál másfélszer több bombát dob. Aztán szerepet cserélnek. A pingből tehát nem tudod, mikor jön a támadó: a hidrofonon a közeledő, erősödő csíkot figyeld.</p>
+<p><b>Mit tehetsz?</b> A pár addig működik, amíg a hallgató hall téged. Lassíts, menj 80 m alá, dobj olajcselt (<kbd>5</kbd>), vagy feküdj a fenékre: ha a hallgató kb. fél percre elveszít, megint külön-külön keresnek.</p>
+<figure><img src="img/v99_hu_pair.png" style="width:60%"><figcaption>54/o. ábra – Két romboló vadászik a hajóra 45 m-en: a hidrofonon két fényes csík, a kis térképen két piros pont.</figcaption></figure>
 <div class="note"><b>Mi az ASDIC?</b> A hajók <b>aktív szonárjának</b> brit neve a második világháborúban, egyfajta víz alatti „hangradar” (az amerikai SONAR, „SOund Navigation And Ranging” név 1943 körül terjedt el). A rövidítést hagyományosan így oldják fel: <b>Allied Submarine Detection Investigation Committee</b>, azaz „Szövetséges tengeralattjáró-felderítési kutatóbizottság”. A történészek szerint ez a feloldás utólagos: a Royal Navy egyszerűen így hívta az eszközt, a feloldás csak a háború után terjedt el.
 <ul>
 <li><b>Működése:</b> a hajó fenekén egy forgatható adófej rövid, éles hangimpulzust küld a vízbe: ez a jellegzetes <b>„ping”</b>. Ha a hang tengeralattjáróba ütközik, visszaverődik. A visszhang idejéből jön a <b>távolság</b>, az adófej állásából az <b>irány</b>. A kezelő fülhallgatón hallgatta a pinget és a visszhangot, és ennek alapján vezette a rombolót a tengeralattjáró fölé a mélységi bombákhoz.</li>

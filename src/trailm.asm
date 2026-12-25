@@ -142,6 +142,8 @@ cd_wait:
 ; mission_end (code3): the debriefing page, then the replay
 me_ok:  xor a
         call end_page
+        call rep_page
+        jp news_page
 ; replay of the route (src/replay.asm)
 rep_page:
         push hl
@@ -151,6 +153,10 @@ rep_page:
         jp ov_go
 ; failed / lost pages: R shows the replay; Z = try again
 me_fail:
+        ld a,(mis_result)       ; the boat was lost: the paper first
+        cp 3
+        call z,news_page
+me_f2:
         ld hl,KX_R
         ld (scr_xk),hl
         ld a,(mis_result)
@@ -164,7 +170,17 @@ me_fail:
         ret
 .r:     pop af
         call rep_page
-        jr me_fail
+        jr me_f2
+; the newspaper and the supply balance (src/news.asm)
+news_page:
+        push hl
+        ld hl,nw_entry
+nw_ov:  push af
+        ld a,D_NWSC
+        jp ov_go
+nw_bal: push hl
+        ld hl,nw_balance
+        jr nw_ov
 ; PROGRESS: MY JOLLY ROGER (src/flag.asm)
 flag_view:
         push hl

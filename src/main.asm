@@ -615,6 +615,7 @@ wait_frame:
         INCLUDE "aim.asm"           ; page 0/1 since 2026-12-16 (code3 room)
         INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
         INCLUDE "fast.asm"          ; page 0/1, 2026-12-23
+        INCLUDE "egun.asm"
         INCLUDE "trail.asm"         ; page 0/1, 2026-12-25 (route, mission code)
 key_save:
         call key_prepare
@@ -664,8 +665,19 @@ code2_end:
 ; =====================================================================
         ORG 0x8000
 code3:
+; gm_area: one of three overlays: the menus (menc), the steps of a lesson
+; (tutc) or the additions of the other missions (gam_hu / gam_en); men_load
+; and gam_load in mission.asm
+GM_SZ   equ 1290
+gm_area:
         INCLUDE "menu.asm"
+        INCLUDE "mflow.asm"
+menc_end:
+        SAVEBIN "../build/dat/menc.bin",gm_area,menc_end-gm_area
+        ASSERT menc_end-gm_area <= GM_SZ
+        ds GM_SZ-(menc_end-gm_area)
         INCLUDE "mission.asm"
+        INCLUDE "conspawn.asm"
         INCLUDE "logst.asm"
         INCLUDE "keys.asm"
         INCLUDE "train.asm"
@@ -815,6 +827,14 @@ wxc_end:
         ASSERT wxc_end-wxc <= TX_LEN
 
         ORG tx_block
+nwsc:
+        INCLUDE "news.asm"
+        INCLUDE "gen/ovs_nws.inc"
+nwsc_end:
+        SAVEBIN "../build/dat/nwsc.bin",nwsc,nwsc_end-nwsc
+        ASSERT nwsc_end-nwsc <= TX_LEN
+
+        ORG tx_block
 endc:
         INCLUDE "endp.asm"
         INCLUDE "dmg.asm"
@@ -947,6 +967,22 @@ trm_end:
 TXM_BASE:                               ; texts follow (tools/mkdat.py joins txmt_hu/en)
         SAVEBIN "../build/dat/trm.bin",trm,trm_end-trm
         ASSERT trm_end-trm+TXM_LEN <= TX_LEN
+
+        ORG gm_area
+tutc:
+        INCLUDE "tut.asm"
+tutc_end:
+        SAVEBIN "../build/dat/tutc.bin",tutc,tutc_end-tutc
+        ASSERT tutc_end-tutc <= GM_SZ
+
+        ORG gm_area
+gamc:
+        INCLUDE "gamc.asm"
+gamc_end:
+GAM_BASE:                               ; texts follow (tools/mkdat.py: gamt_hu/en)
+        SAVEBIN "../build/dat/gamc.bin",gamc,gamc_end-gamc
+        ASSERT gamc_end-gamc+GAM_TLEN <= GM_SZ
+        ASSERT D_GAM_EN == D_GAM_HU+1
 
         ORG tx_block
 mex:

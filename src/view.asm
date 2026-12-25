@@ -717,7 +717,7 @@ render_ship:
         cp 24                   ; (mission 25 on)
         ld a,6
         jr c,.nd
-        ld a,10                 ; spr_table: types 1..9, then the Dido sprite
+        ld a,11                 ; spr_table: types 1..10, then the Dido sprite
 .nd:    dec a
         add a,a
         ld l,a

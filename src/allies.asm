@@ -126,8 +126,12 @@ es_sub: ld a,(ix+SH_TYPE)
 .no:    xor a
         ret
 ; NZ if a submerged enemy submarine nobody hears (hidden on charts / hydrophone)
-es_hid: call es_sub
+es_hid: ld a,(ix+SH_TYPE)       ; or a schooner (no screws) nobody sees
+        cp T_SCHOON
+        jr z,.s
+        call es_sub
         ret z
+.s:
         ld a,(ix+SH_SEEN)
         or a
         jr z,.h

@@ -15,6 +15,7 @@ K_0     equ 0x2C
 ; ---------------------------------------------------------------------
 ; once a game second (sim_tick)
 mx_tick:
+        call sc_sec             ; gamc.asm: the schooners
         ld hl,bt_tick           ; mtick.asm
         call xc_hl
         call c,post_msg
@@ -1149,7 +1150,7 @@ tg_draw:
         or a
         jr z,.ns
         dec (hl)
-        ld hl,256*46+41
+        ld hl,256*36+32          ; (at the end of her barrel)
         ld (tg_x0),hl
         ld a,5
         ld c,3
@@ -1265,7 +1266,7 @@ tg_sb:  db -34,-9,8,1,  9,34,8,1,  -9,9,0x88,1
         db -31,-29,7,7,  -21,-19,7,7,  -11,-9,7,7,  -1,1,0x87,7
         db 9,11,7,7,  19,21,7,7,  29,31,7,7
         db -28,-22,7,1,  -18,-12,7,1,  -8,8,0x87,1,  12,18,7,1,  22,28,7,1
-        db 40,45,3,3,  0x7F     ; the battery
+        db 38,49,2,2,  41,46,4,2,  36,41,4,1,  0x7F     ; the battery: pit, shield, barrel
 tg_ff:  db 6,9,7,10
 tg_u:   dw 0
 tg_x0:  db 0

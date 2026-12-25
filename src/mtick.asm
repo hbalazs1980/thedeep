@@ -159,7 +159,8 @@ title_screen:
         ld hl,32000
         ld (sub_x),hl
         ld (sub_y),hl
-        call convoy_spawn
+        ld hl,convoy_spawn
+        call yc_hl
         ; place demo ships around the sub at 2-6 km
         ld ix,ships
         ld iy,demo_pos

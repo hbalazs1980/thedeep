@@ -311,7 +311,7 @@ gm_run: xor a
         jr nz,.msg
         ld a,(dat_buf+clk_day-save_magic)
         inc a
-        jp nz,main_menu.ld2     ; saved in a mission: go on with it
+        jp nz,load_start     ; saved in a mission: go on with it
         ld hl,save_magic        ; saved in the menu: the career only
         ld de,save_name
         ld bc,CF_LEN

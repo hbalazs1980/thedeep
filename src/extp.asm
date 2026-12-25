@@ -262,8 +262,8 @@ prop_scan:
         jr z,.n
         cp T_ALLYSUB            ; submarines creep on their motors
         jr z,.n
-        cp T_ESUB
-        jr z,.n
+        cp T_ESUB               ; a schooner has no screws
+        jr nc,.n
         ld a,(ix+SH_STATE)
         cp ST_SINK
         jr z,.n

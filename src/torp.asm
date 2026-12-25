@@ -261,7 +261,9 @@ torp_hit:
         cp T_ALLYSUB
         jr c,.ct
         cp T_ESUB
-        ret nz
+        ret c
+        jr z,.ct
+        ld a,T_HOSP             ; schooners in the place of the hospital ships
 .ct:    ld e,a
         ld hl,kills
         add hl,de
@@ -460,8 +462,11 @@ ev_sunk:                        ; IY = ship: counted as ours
         ld d,(iy+4)
         ld e,(iy+7)
         ld a,(iy+SH_TYPE)
+        cp T_SCHOON
+        jr z,.m
         cp T_DESTROYER
-        ld a,TE_MER
+.m:     ld a,TE_MER
+        jp z,rt_add
         jp c,rt_add
         inc a
         jp rt_add
