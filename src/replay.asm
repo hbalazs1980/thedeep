@@ -6,7 +6,10 @@
 ;  SPACE: to the end, then on; R: again; ESC: leave.
 ; =====================================================================
 rp_entry:
-        ld a,(rt_n)             ; training, or not a minute at sea
+        ld a,(game_mode)
+        or a                    ; GM_TUT
+        ret z
+        ld a,(rt_n)             ; not a minute at sea
         cp 2
         ret c
 .again: call rp_page
@@ -17,12 +20,13 @@ rp_entry:
         KEYHIT K_R
         jr nz,.again
         KEYHIT K_ESC
-        ret nz
+        jr nz,tq_page
         KEYHIT K_SPACE
-        ret nz
+        jr nz,tq_page
         KEYHIT K_ENTER
         jr z,.key
-        ret
+        ; fall through: the torpedo analysis
+        INCLUDE "torpq.asm"
 
 ; ---- the page: land, frame, legend
 rp_page:

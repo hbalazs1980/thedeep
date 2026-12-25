@@ -8,89 +8,77 @@
 ;  features: torpedo salvo, oil decoy, repair at sea, Italian submarine.
 ; =====================================================================
 ; ---------------------------------------------------------------------
-; place the friendly units of the mission (ships already cleared)
-al_init3:
-        xor a
-        ld (fk_eng),a
-        ld (fk_out),a           ; career and free patrol set MR_FLAGS
-        ld ix,ships+ALLY_SLOT*SH_SIZE
-        ld a,(mis_rec+MR_FLAGS)
-        and MF_SUBS
-        rrca
-        jr z,.fk
-        ld b,a
-        ld c,0                  ; index on the patrol line
-.sl:    push bc
-        ld a,T_ALLYSUB
-        ld (ix+SH_TYPE),a
-        ld a,TY_HP
-        call ty_get
-        ld (ix+SH_HP),a
-        ld (ix+SH_STATE),AS_WAIT
-        ld (ix+SH_DROPS),8      ; torpedoes on board
-        ld a,c
-        ld (ix+SH_TONS),a       ; name index
-        ; patrol line across the convoy route, 10 km apart, centred on the map
-        ld a,c
+; Torpedo analysis (BUILD 297, Balázs 2026-12-25 "Mehet mind a 3"): what
+; became of our shots.  th_rec (vars.asm): the last TH_MAX of the mission,
+; the page is in src/torpq.asm.  IX = torpedo, its +1 = offset of its record.
+; torp.asm, DE = distance to ship IY (< 512 m): the nearest point so far
+th_near3:
+        ld a,(iy+SH_TYPE)
+        cp T_ALLYSUB
+        jr c,.ok
+        cp T_HOSP
+        jr z,.ok
+        cp T_ESUB
+        ret nz
+        ld a,(iy+SH_LOST)       ; submerged: it runs over her
+        or a
+        ret nz
+.ok:    srl d
+        rr e
+        call th_ptr
+        ld a,e
+        cp (hl)
+        ret nc
+        ld (hl),a               ; TH_PASS (2 m)
+        inc hl
+        ld a,(iy+SH_TYPE)
+        ld (hl),a               ; TH_TYPE
+        inc hl
+        push hl
+        ld e,(ix+9)
+        ld d,(ix+10)
+        ld hl,4570+10
+        or a
+        sbc hl,de
+        ld de,20
+        call div16
+        ld a,l
+        pop hl
+        ld (hl),a               ; TH_RUN (20 m)
+        inc hl
+        ld a,(ix+8)
+        sub (iy+SH_HEAD)
+        ld (hl),a               ; TH_ANG: its course against hers
+        inc hl
+        push hl
+        call hf_dlt
+        call atan2
+        ld a,h
+        pop hl
+        sub (iy+SH_HEAD)
+        ld (hl),a               ; TH_REL: where it is, from her bow
+        ret
+; it ran out or ashore (E = low m_tshore)
+th_end3:
+        ld c,TO_SHORE<<4
+        ld a,e
+        cp low m_tshore
+        jp z,th_set
+        ld c,TO_UNDER<<4
+        bit 4,(ix+11)
+        jp nz,th_set
+        ld c,TO_ERR<<4
+        bit 1,(ix+11)
+        jp nz,th_set
+        ld c,TO_MISS<<4
+        jp th_set
+; HL = the record of torpedo IX (A, F lost)
+th_ptr: ld a,(ix+1)
+        ld hl,th_rec
+        add a,l
         ld l,a
-        ld h,0
-        ld de,10000
-        call mul_hl_de
-        ld de,22000
-        add hl,de               ; across: 22000, 32000, 42000
-        ex de,hl
-        ld hl,32000             ; along: middle of the area
-        ld a,(mis_rec+MR_CDIR)
-        cp 2
-        jr c,.ew
-        ex de,hl                ; N-S route: line runs west-east
-.ew:    ld (ix+3),l
-        ld (ix+4),h
-        ld (ix+6),e
-        ld (ix+7),d
-        ld (ix+SH_OFFX),l
-        ld (ix+SH_OFFX+1),h
-        ld (ix+SH_OFFY),e
-        ld (ix+SH_OFFY+1),d
-        call rnd
-        ld (ix+SH_HEAD),a
-        ld (ix+SH_THEAD),a
-        ld (ix+SH_PING),a
-        ld de,SH_SIZE
-        add ix,de
-        pop bc
-        inc c
-        djnz .sl
-.fk:    ld a,(mis_rec+MR_FLAGS)
-        and MF_FORCEK
-        ret z
-        ; Force K: a light cruiser and a destroyer waiting in Grand Harbour
-        ld a,T_CRUISER
-        ld c,3
-        call .fku
-        ld a,T_ALLYDD
-        ld c,4
-.fku:   ld (ix+SH_TYPE),a
-        ld a,c
-        ld (ix+SH_TONS),a
-        ld a,TY_HP
-        call ty_get
-        ld (ix+SH_HP),a
-        ld (ix+SH_STATE),AS_WAIT
-        ld hl,PORT_X+1200
-        ld a,c
-        cp 4
-        jr nz,.fx
-        ld hl,PORT_X+2200
-.fx:    ld (ix+3),l
-        ld (ix+4),h
-        ld hl,PORT_Y-600
-        ld (ix+6),l
-        ld (ix+7),h
-        ld (ix+SH_HEAD),64
-        ld (ix+SH_THEAD),64
-        ld de,SH_SIZE
-        add ix,de
+        ret nc
+        inc h
         ret
 
 ; ---------------------------------------------------------------------

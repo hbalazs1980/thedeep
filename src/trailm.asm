@@ -10,6 +10,7 @@ rt_init:
 .z:     ld (hl),a
         inc hl
         djnz .z
+        ld (th_n),a
         inc a
         ld (hl),a               ; rt_iv = 1 minute
         inc hl

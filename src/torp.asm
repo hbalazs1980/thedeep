@@ -4,6 +4,27 @@
 ;  code2 mapped.
 ; =====================================================================
 ; ---------------------------------------------------------------------
+pm3:    ld a,3                  ; message DE in red
+        jp post_msg
+
+; torpedo IX runs on for a second -> NZ: on land
+tp_go:  ld hl,5933              ; Mk VIII: 45 kn
+        ld a,(ix+8)
+        call move_obj
+        call land_obj
+        or a
+        ret
+; its range -> carry: run out
+tp_run: ld l,(ix+9)
+        ld h,(ix+10)
+        ld de,23
+        or a
+        sbc hl,de
+        ret c
+        ld (ix+9),l
+        ld (ix+10),h
+        ret
+
 torps_tick:
         ld ix,torps
         ld b,MAX_TORP
@@ -35,32 +56,20 @@ torp_one:
         jr nc,.str              ; tell after about 250 m
         set 3,(ix+11)
         ld de,m_errat
-        ld a,3
-        call post_msg
-.str:   ld hl,5933              ; Mk VIII: 45 kn
-        ld a,(ix+8)
-        call move_obj
-        call land_obj
-        or a
+        call pm3
+.str:   call tp_go
         jr z,.sea
-        ld (ix+0),0             ; ran onto the shore
-        ld de,m_tshore
-        ld a,3
-        jp post_msg
+        ld de,m_tshore          ; ran onto the shore
+        jr .gone
 .sea:
-        ld l,(ix+9)
-        ld h,(ix+10)
-        ld de,23
-        or a
-        sbc hl,de
+        call tp_run
         jr nc,.rok
-        ld (ix+0),0
         ld de,m_miss
-        ld a,3
-        jp post_msg
-.rok:   ld (ix+9),l
-        ld (ix+10),h
-        ; hit test
+.gone:  ld (ix+0),0
+        ld hl,th_end3           ; for the analysis (subd.asm)
+        call zc_hl
+        jp pm3
+.rok:   ; hit test
         ld iy,ships
         ld b,MAX_SHIPS
 .sl:    push bc
@@ -83,7 +92,13 @@ torp_one:
         call dsub
         pop de
         call approx_dist
-        ld de,70
+        ld a,h                  ; its nearest point (subc.asm)
+        cp 2
+        push hl
+        ex de,hl
+        ld hl,th_near3
+        call c,zc_hl
+        pop hl
         ld a,(iy+SH_TYPE)
         cp T_HOSP               ; a protected ship: hit like a merchant
         jr z,.dp
@@ -110,8 +125,7 @@ torp_one:
         set 4,(ix+11)
         push bc
         ld de,m_under
-        ld a,3
-        call post_msg
+        call pm3
         pop bc
         jr .nx
 .dp:    ld de,70
@@ -130,7 +144,9 @@ torp_one:
         sbc hl,de
         jr nc,.nx
         pop bc
-        jp torp_hit
+        call torp_hit
+        ld hl,th_hit3
+        jp zc_hl
 .nx:    pop bc
         ld de,SH_SIZE
         add iy,de
@@ -141,20 +157,10 @@ torp_one:
 ; enemy torpedo (subd.asm es_fire): runs at 45 kn, hits us within 40 m
 ; if the keel is shallower than 15 m; the overlay tells what happened
 etorp_one:
-        ld hl,5933
-        ld a,(ix+8)
-        call move_obj
-        call land_obj
-        or a
+        call tp_go
         jr nz,.end
-        ld l,(ix+9)
-        ld h,(ix+10)
-        ld de,23
-        or a
-        sbc hl,de
+        call tp_run
         jr c,.end
-        ld (ix+9),l
-        ld (ix+10),h
         call obj_delta          ; DE = dx, HL = dy
         push de
         push hl
@@ -204,8 +210,7 @@ torp_hit:
         bit 0,(ix+11)
         jr z,.boom
         ld de,m_dud
-        ld a,3
-        jp post_msg
+        jp pm3
 .boom:  push ix
         push iy
         pop ix
@@ -272,6 +277,19 @@ torp_hit:
 ; a bearing from us, wrong as soon as the boat had moved since firing).
 ; P = ship -> torpedo, T = its course, H = the ship's: s = |P| sin(T-P) / sin(T-H)
 hit_frac:
+        call hf_dlt
+        push de
+        push hl
+        call approx_dist
+        ld a,l
+        pop hl
+        pop de
+        push af
+        call atan2
+        ld b,h                  ; B = bearing of P
+        jr hf_go
+; ship IY -> torpedo IX: DE = dx, HL = dy
+hf_dlt:
         ld l,(ix+3)
         ld h,(ix+4)
         ld e,(iy+3)
@@ -284,16 +302,8 @@ hit_frac:
         ld d,(iy+7)
         call dsub
         pop de
-        push de
-        push hl
-        call approx_dist
-        ld a,l
-        pop hl
-        pop de
-        push af
-        call atan2
-        ld b,h                  ; B = bearing of P
-        ld a,(ix+8)
+        ret
+hf_go:  ld a,(ix+8)
         sub (iy+SH_HEAD)
         call sin_a
         ld c,a                  ; C = sin(T-H)
@@ -362,8 +372,7 @@ fire_torpedo:
         cp 21
         jr c,.dok
         ld de,m_toodeep
-        ld a,3
-        jp post_msg
+        jr .pm3
 .dok:   ld hl,tubes
         ld b,4
 .t:     ld a,(hl)
@@ -372,8 +381,7 @@ fire_torpedo:
         inc hl
         djnz .t
         ld de,m_notube
-        ld a,3
-        jp post_msg
+.pm3:   jp pm3
 .got:   ld (tube_ptr),hl
         ld ix,torps
         ld b,MAX_TORP
@@ -429,6 +437,8 @@ fire_torpedo:
         ld hl,tp_flags          ; train.asm (code3): B, C -> C
         call yc_hl
         ld (ix+11),c
+        ld hl,th_fire3          ; subd.asm: for the analysis
+        call zc_hl
         call ev_fire            ; escorts alerted; the route's event (trail.asm)
         ld de,m_fire
         ld a,1

@@ -93,7 +93,10 @@ lo_mission:
         ld a,(score_t)
         ld (hl),a
         inc hl
-        ld (hl),b
+        ld a,(hl)               ; (bit 12: career torpedo totals, subd.asm)
+        and 0x10
+        or b
+        ld (hl),a
         inc hl
         ld a,(air_k)            ; planes shot down: bits 5-7 of the ships
         call .p7                ; byte (ships < 32 a patrol); old logs: 0
@@ -634,7 +637,7 @@ lg_row:
         ld e,(hl)
         inc hl
         ld a,(hl)
-        and 0x1F                ; (warships above)
+        and 0x0F                ; (warships, torpedo totals above)
         ld d,a
         inc hl
         ld a,(hl)

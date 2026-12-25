@@ -45,6 +45,11 @@ span.rk { background:#fbeec4; border:1px solid #c9a227; padding:0 4pt; }
 span.md { background:#dcebf7; border:1px solid #5b8bb5; padding:0 4pt; }
 td img.ins { height: 34pt; border: 1px solid #889; }
 td img.mk { width: 46pt; border: 1px solid #889; image-rendering: pixelated; }
+figure.quad img { width: 24%; }
+table.recog tr { page-break-inside: avoid; }
+td img.rc { width: 100%; image-rendering: pixelated; }
+h4 { margin: 9pt 0 3pt 0; color: #0d3b5e; }
+p.cap { font-size: 8.6pt; color: #556; }
 td img.mkw { width: 100%; border: 1px solid #889; image-rendering: pixelated; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
@@ -55,7 +60,7 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 <div class="toc">
 1. A játékról<br>2. Indítás és rendszerkövetelmény<br>3. Menük, nehézség, mentés<br>4. Játékmódok és karrier<br>
 5. A kabin: a játékképernyő<br>6. A hidrofon<br>7. Nézetek és a térkép<br>8. Térképjelölések<br>9. Irányítás: billentyűzet és joystick<br>
-10. A tengeralattjáró kezelése<br>11. Fegyverek<br>12. Saját hajónk: a HMS UNDERTOW<br>13. Brit egységek: a társaink<br>14. Az ellenség: olasz és német hajók<br>
+10. A tengeralattjáró kezelése<br>11. Fegyverek<br>12. Saját hajónk: a HMS UNDERTOW<br>13. Brit egységek: a társaink<br>14. Az ellenség: olasz és német hajók, <b>hajófelismerő könyv</b><br>
 15. Flottás küldetések és rádió<br>16. A hadjárat: a 35 küldetés története<br>17. Kikötő, utánpótlás<br>18. Napszakok, időjárás, időgyorsítás<br>19. Taktikai tanácsok<br>20. Technikai megjegyzések<br>21. Hangok<br>22. A technológia és a kihívások
 </div>
 
@@ -137,7 +142,8 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>Piros csík (HADIHAJÓ)</td><td>Egy elsüllyesztett romboló, torpedónaszád vagy tengeralattjáró.</td></tr>
 <tr><td>Repülőgép</td><td>Egy lelőtt repülőgép.</td></tr>
 <tr><td>Tőr (KÜLÖN AKCIÓ)</td><td>A két különleges küldetés: az Ember a vízben és a Husky.</td></tr>
-<tr><td>Csillag (BÓNUSZFELADAT)</td><td>Egy teljesített bónuszfeladat.</td></tr></table>
+<tr><td>Csillag (BÓNUSZFELADAT)</td><td>Egy teljesített bónuszfeladat.</td></tr>
+<tr><td>TALÁLAT %</td><td>A karrierben kilőtt torpedóid közül ennyi talált és robbant. A sikertelen próbálkozásaid is beleszámítanak. Régebbi karriernél a BUILD 297 előtti lövések hiányoznak belőle.</td></tr></table>
 <figure><img src="img/v95_hu_flag.png" style="width:60%"><figcaption>1/f. ábra – A KALÓZLOBOGÓM 18 küldetés után. Alul minden jel mellett a pontos darabszám áll.</figcaption></figure>
 <p>Ha egy jelből több van, mint amennyi a lobogóra ráfér, az alsó számok akkor is pontosak. A BUILD 295 előtt teljesített küldetések naplójában még nem volt külön szám a hadihajókról, ezért azok hajói mind fehér csíkot kapnak. Új karrier elején a lobogó üres.</p>
 <h3>Billentyűk átdefiniálása</h3>
@@ -415,10 +421,21 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <tr><td>REPÜLŐGÉP</td><td>Itt lőttél le egy gépet.</td></tr>
 <tr><td>SÉRÜLÉS</td><td>Itt sérült meg a hajód.</td></tr>
 <tr><td>FELADAT, BÓNUSZ</td><td>Itt teljesült a fő feladat, illetve a bónuszfeladat.</td></tr></table>
-<p>A <kbd>SPACE</kbd> a végére ugrik, még egyszer megnyomva továbblép, az <kbd>R</kbd> elölről kezdi, az <kbd>ESC</kbd> kilép. Ha a küldetés <b>nem sikerült</b>, a hajó képe alatt az <b>R: AZ ÚTVONAL VISSZAJÁTSZÁSA</b> sor hívja be ugyanezt, így megnézheted, hol fordult rosszra a dolog. Karrierben, véletlen küldetésben és szabad őrjáraton is működik, a kiképzésben nem.</p>
+<p>A <kbd>SPACE</kbd> a végére ugrik, még egyszer megnyomva továbblép, az <kbd>R</kbd> elölről kezdi, az <kbd>ESC</kbd> kilép. Ha a küldetés <b>nem sikerült</b>, a hajó képe alatt az <b>R: ÚTVONAL ÉS TORPEDÓK</b> sor hívja be ugyanezt, így megnézheted, hol fordult rosszra a dolog. Karrierben, véletlen küldetésben és szabad őrjáraton is működik, a kiképzésben nem.</p>
 <figure class="half"><img src="img/v95_hu_rep1.png"> <img src="img/v95_hu_rep2.png"><figcaption>12/c. ábra – Az útvonal visszajátszása az 5. küldetés után: balra félúton, jobbra a végén.</figcaption></figure>
-<figure><img src="img/v95_hu_fail.png" style="width:48%"><figcaption>12/d. ábra – Elveszett hajónál az R mutatja meg az útvonalat.</figcaption></figure>
 <p>A játék eleinte percenként jegyzi fel a helyedet. Hosszú küldetésben ritkábban (2, 4, 8 percenként), ezért ott az apró kanyarok kisimulnak. Legfeljebb 24 eseményt őriz meg. Az útvonal a játékállással együtt mentődik.</p>
+<h3>Torpedóelemzés</h3>
+<p>Ha lőttél torpedót, a visszajátszás után egy lap megmutatja, <b>mi lett az utolsó nyolc lövésedből</b>: melyik hajó közelébe ért a torpedó, mennyit futott odáig (FUTÁS), és milyen szögből érkezett (SZÖG: 90° a hajó oldala, 0° az orra vagy a tatja). Felül az őrjárat, karrierben alul az egész karrier találati aránya áll.</p>
+<figure class="half"><img src="img/v97_hu_tq.png"> <img src="img/v95_hu_fail.png"><figcaption>12/d. ábra – Balra: a torpedóelemzés öt lövés után. Jobbra: elveszett hajónál az R mutatja meg az útvonalat és a torpedókat.</figcaption></figure>
+<table><tr><th style="width:34%">Mit látsz</th><th>Mit tegyél legközelebb</th></tr>
+<tr><td>MELLÉ, az orra ELŐTT</td><td>Túl nagy volt az előretartás: a hajó lassabb volt, vagy közben lassított. Lőj közelebb az orrához.</td></tr>
+<tr><td>MELLÉ, a fara MÖGÖTT</td><td>Kicsi volt az előretartás: tarts jobban elé, vagy menj közelebb.</td></tr>
+<tr><td>MELLÉ, MELLETTE futott el</td><td>30°-nál laposabb szögből lőttél, a hajó keskeny cél volt. Kerülj az oldala elé.</td></tr>
+<tr><td>ÁTFUTOTT a hajó ALATT</td><td>Mélyre volt állítva a torpedó. Kísérőre sekélyt lőj (<kbd>F</kbd>).</td></tr>
+<tr><td>Eltalálta, de nem robbant</td><td>Jól céloztál, a torpedó volt hibás (kb. minden tizedik ilyen).</td></tr>
+<tr><td>Talált, a hajó úszva maradt</td><td>Tartályhajónak két sekély vagy egy mély találat kell.</td></tr>
+<tr><td>Rendellenes futás, partra futott, nem volt hajó a közelében</td><td>A torpedó elkóborolt, partnak futott, vagy 510 m-nél közelebb egy hajóhoz sem ért.</td></tr></table>
+<p>Kiképzésen nincs elemzés. A lövések adatai a játékállással együtt mentődnek.</p>
 
 <h3>A hadjárat vége</h3>
 <p>A 35. küldetés és a végső előléptetés után előbb a záró átvezető játszódik le (lásd fent), majd saját induló szól, és megjelenik a záróképünk: a HMS UNDERTOW este hazatér a máltai Grand Harbourba.
@@ -899,8 +916,8 @@ a légitámadások is folytak. Ha szorít az idő, dönthetsz úgy, hogy félig 
 
 <h2>11. Fegyverek</h2>
 <h3>Torpedók</h3>
-<p>A HMS UNDERTOW-nek 4 orrcsöve van, és összesen 8 <b>Mk VIII</b> torpedót visz (4 a csövekben, 4 tartalék). A torpedó (<kbd>SPACE</kbd> vagy tűzgomb) a felszínen és
-periszkópmélységben a <b>periszkóp irányába</b> indul, mélyebben a hajó orrirányába. 20 m-nél mélyebbről nem lehet torpedót indítani.</p>
+<p>A HMS UNDERTOW-nek 4 orrcsöve van, és összesen 8 <b>Mk VIII</b> torpedót visz (4 a csövekben, 4 tartalék). A torpedó (<kbd>SPACE</kbd> vagy tűzgomb) mindig
+a <b>hajó orrirányába</b> indul, bármerre nézel (lásd lent). 20 m-nél mélyebbről nem lehet torpedót indítani.</p>
 <ul>
 <li>A torpedó 45 csomóval fut, kb. 4,5 km-es hatótávval. A kabin kis térképén piros pontként, a teljes (<kbd>TAB</kbd>) térképen fehér teli körként követheted (ez utóbbi a TÉRKÉPJELÖLÉSEK-kel kapcsolható ki).</li>
 <li>Kb. 10%-uk nem robban („A TORPEDÓ NEM ROBBANT!”).</li>
@@ -1026,7 +1043,7 @@ ahogy a valóságban is jöttek-mentek a hajók.</p>
 <figcaption>41. ábra – <b>L-osztályú romboló (LIVELY) a játékban</b>, 2 km-ről, X4 nagyítással. 1943-tól ugyanígy látszik a JERVIS is.</figcaption></figure>
 <p>A társak nevei: 1940–41-ben UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942-ben UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44-ben UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
-<h2 class="brk">14. Az ellenség: olasz és német hajók</h2>
+<h2 class="brk">14. Az ellenség: olasz és német hajók, hajófelismerő könyv</h2>
 <p>1943 szeptemberéig a konvojokat főleg az <b>olasz</b> haditengerészet (Regia Marina) kísérte, német légi támogatással. Olaszország fegyverletétele után
 a <b>németek</b> átvették az olasz hajókat, és saját legénységgel, új jelzéssel (TA, KT) futtatták őket. A játékban a hajótípusok ugyanúgy néznek ki, a korszakot az eligazítás mondja meg.</p>
 <h3>Olasz hajók (1940 – 1943. szeptember)</h3>
@@ -1089,6 +1106,46 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
 <tr><td><b>KT hadiszállítók és teherhajók</b></td><td>Kriegstransporter: gyors, felfegyverzett kis szállítók, mellettük lefoglalt teherhajók.</td><td>Teherhajó.</td></tr>
 <tr><td><b>Luftwaffe</b></td><td>Ju 88, Ar 196 és más gépek.</td><td>Repülőgépek.</td></tr></table>
+<h3>Hajófelismerő könyv</h3>
+<p><b>A valóságban.</b> A brit tengeralattjárókon ott volt a hajófelismerő könyv: a parancsnok a periszkópban látott körvonalat ezzel azonosította, és innen vette a hajó árbocmagasságát is a távolság becsléséhez. Csak másodpercei voltak rá, mert a felemelt periszkópot észrevehették. Ebben a részben ugyanezt kapod a játék hajóihoz.</p>
+<p><b>Így ismerd fel, sorrendben:</b></p>
+<ol>
+<li><b>Fehér-e?</b> A fehér, piros keresztes hajó kórházhajó: hagyd békén.</li>
+<li><b>Hol a kémény?</b> Hátul: teherhajó vagy tartályhajó. Középen: hadihajó.</li>
+<li><b>Mi van a fedélzeten?</b> Rakodódaruk: teherhajó. Hosszú, üres fedélzet: tartályhajó. Lövegek: hadihajó.</li>
+<li><b>Hány kémény?</b> Kettő: a Force K cirkálója, tehát barát. Egy: romboló vagy torpedónaszád.</li>
+<li><b>Mekkora?</b> A torpedónaszád ugyanakkora távolságból kétharmad akkora, mint a romboló.</li>
+</ol>
+<table class="recog"><tr><th style="width:27%">Körvonal</th><th style="width:31%">Erről ismered fel</th><th style="width:11%">Méret</th><th style="width:11%">Torpedó</th><th style="width:9%">Löveg-találat</th><th style="width:11%">Betölti a szálat</th></tr>
+<tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Teherhajó</b><br>alacsony kémény a híd tetején, <b>hátul</b>; előtte két árboc, mindkettőn <b>rakodódaruk</b>. Magas, zömök test.</td><td>4200–5700 BRT</td><td>1</td><td>8</td><td>2,5 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tartályhajó</b><br>a híd és a kémény egészen <b>hátul</b>; előtte hosszú, <b>üres fedélzet</b> alacsony búvónyílásokkal, elöl kis építmény egy árboccal. Rakodódaru nincs.</td><td>7800–9300 BRT</td><td>2 sekély vagy 1 mély</td><td>8</td><td>2,9 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Romboló</b><br><b>egy vastag, sötét kémény</b> középen, előtte magas híd kereszt alakú árboccal; elöl és hátul lövegek. Hosszú, alacsony test.</td><td>1700 t</td><td>1 (csak sekély)</td><td>5</td><td>2,1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedónaszád</b><br>a romboló kicsinyített mása: ugyanolyan elrendezés, de <b>kétharmad akkora</b>, a kéménye vékonyabb, a teste egészen lapos.</td><td>700 t</td><td>1 (csak sekély)</td><td>3</td><td>1,4 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Olasz tengeralattjáró (felszínen)</b><br>csak egy vékony, sötét csík a vízen, középen a <b>torony</b> a periszkóppal, előtte a löveg.</td><td>900 t</td><td>1 (csak a felszínen)</td><td>3</td><td>1,1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Kórházhajó – <b>TILOS!</b></b><br><b>fehér</b>, magas utasszállító, két piros kereszt az oldalán, egy a felépítményén. Éjjel ki van világítva.</td><td>–</td><td><b>ne lőj!</b></td><td>–</td><td>3,2 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszéig)</b><br>nagy test, <b>két kémény</b> egymás mellett, előttük tömbszerű híd.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszétől)</b><br>két egyenes, magas kémény, elöl <b>lépcsőzetesen három lövegtorony</b>.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_allydd.png" style="width:100%"></td><td><b>Brit romboló</b><br><b>ferde</b> kémény (az olaszé egyenes), a híd előtt két lövegtorony lépcsőben.</td><td>–</td><td>saját</td><td>–</td><td>2,1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_allysub.png" style="width:100%"></td><td><b>Társ tengeralattjáró</b><br><b>ugyanolyan</b>, mint az olasz: a körvonaláról nem ismered fel. A teljes térképen homokszínű üres négyzet jelöli.</td><td>–</td><td>saját</td><td>–</td><td>1,1 km</td></tr>
+</table>
+<p class="cap">Minden kép 2,5 km-ről, X4 nagyítással, oldalról készült, ezért a méretek összevethetők. <b>Torpedó, löveg:</b> ennyi találat süllyeszti el. <b>Betölti a szálat:</b> oldalról nézve ilyen messziről ér a hajó a vízszintes célzóvonal egyik végétől a másikig (X4).</p>
+<p>A saját torpedóid a brit hajókat nem találják el, de kár értük: a barátokat a teljes térkép homokszínű négyzete is megmutatja (13. fejezet).</p>
+<h4>Milyen messze van?</h4>
+<p>A célzókereszt vízszintes vonala X4 nagyításban mérőléc. Ha a hajót oldalról látod, a táblázat utolsó oszlopa megmondja, mikor ér végig rajta. Innen egyszerű arány: ha csak a <b>felét</b> tölti ki, <b>kétszer</b> olyan messze van, ha a negyedét, négyszer. Egy teherhajó tehát 2,5 km-en végigér a szálon, 5 km-en a feléig. A torpedó 4,5 km-t fut, de 1–2 km-ről lőve sokkal biztosabb.</p>
+<figure class="quad"><img src="img/v97_dist_1.png"> <img src="img/v97_dist_2.png"> <img src="img/v97_dist_4.png"> <img src="img/v97_dist_6.png"><figcaption>54/a. ábra – Ugyanaz a teherhajó 1, 2, 4 és 6 km-ről, X4 nagyítással.</figcaption></figure>
+<h4>Merre megy?</h4>
+<p>Az számít, mekkora szögben látod a hajót. <b>Oldalról</b> a leghosszabb: ilyenkor a legkönnyebb eltalálni. Ha <b>feléd vagy tőled</b> megy, összenyomódik, és a torpedó könnyen elmegy mellette. A romboló és a torpedónaszád ilyenkor rád fordult: merülj. Hogy merre az orra, a kéményből látod: a teherhajó és a tartályhajó hídja mindig <b>hátul</b> van, a hadihajókon a híd a kémény <b>előtt</b>.</p>
+<figure class="quad"><img src="img/v97_ang_merchant_0.png"> <img src="img/v97_ang_merchant_30.png"> <img src="img/v97_ang_merchant_60.png"> <img src="img/v97_ang_merchant_90.png"><br><img src="img/v97_ang_destroyer_0.png"> <img src="img/v97_ang_destroyer_30.png"> <img src="img/v97_ang_destroyer_60.png"> <img src="img/v97_ang_destroyer_90.png"><figcaption>54/b. ábra – Teherhajó és romboló 2,5 km-ről. Balról jobbra: szemből (0°), 30°, 60° és oldalról (90°).</figcaption></figure>
+<p>A torpedóelemzés (4. fejezet) SZÖG oszlopa ugyanezt a szöget adja meg minden lövésedhez.</p>
+<h4>Éjjel</h4>
+<p>Éjjel csak a körvonal marad, fekete a sötétkék ég előtt, a hídon néhány sárga ablakkal. A kémény helye és a daruk ilyenkor is elárulják a típust. A kórházhajó sárgán világít.</p>
+<figure class="quad"><img src="img/v97_night_merchant.png"> <img src="img/v97_night_tanker.png"> <img src="img/v97_night_destroyer.png"> <img src="img/v97_night_hospital.png"><figcaption>54/c. ábra – Éjjel, 2,5 km-ről: teherhajó, tartályhajó, romboló és a kivilágított kórházhajó.</figcaption></figure>
+<h4>Könnyű összetéveszteni</h4>
+<table><tr><th style="width:34%">Pár</th><th>A különbség</th></tr>
+<tr><td>Teherhajó és tartályhajó</td><td>Daruk vannak rajta: teherhajó. Üres a fedélzet: tartályhajó, két sekély torpedó kell neki.</td></tr>
+<tr><td>Olasz és brit romboló</td><td>Az olasz kéménye egyenes, a brité ferde, és a híd előtt két lövege van. A brit a Force K cirkálójával együtt fut ki.</td></tr>
+<tr><td>Közeli torpedónaszád és távoli romboló</td><td>A naszád teste laposabb. Hasonlítsd a mellette haladó teherhajóhoz: a romboló kicsivel rövidebb nála, a naszád alig több a felénél.</td></tr>
+<tr><td>Olasz és társ tengeralattjáró</td><td>A körvonaluk egyforma. Nézd meg a teljes térképen (<kbd>TAB</kbd>), és figyeld a ▼ jelet: szövetségesre sosem áll rá.</td></tr></table>
 <h3>Hogyan harcol az ellenség</h3>
 <p><b>Teherhajók és tankerek</b>: lassúak. A legtöbb fegyvertelen, de néhány felfegyverzett teherhajó 2,5 km-en belül ágyúval visszalő, ha a felszínen vagy. Ha a konvojt támadás éri, a hajók szétszóródnak és gyorsítanak.</p>
 <p><b>Rombolók</b>: gyorsak, és szonárral (ASDIC) keresnek. Ha felfedeznek („FELDERÍTETTEK! ROMBOLÓ TÁMAD!”), rád vadásznak,
@@ -1307,8 +1364,8 @@ a felszínen csak háromnegyed sebességgel haladsz.</td></tr>
 <tr><td>Borús ég</td><td>kb. 16%</td><td>szürke, teljesen beborult ég, sok alacsony felhő; nem látszik se a nap, se a hold, se a csillagok. Más hatása nincs.</td></tr>
 <tr><td>Eső</td><td>kb. 20%</td><td>borult ég, és a hídon, a periszkópban és a binokulárban esőcseppek csíkoznak; a látótávolság háromnegyedére esik (a hajókat később veszed észre, de ők is téged). A külső nézetben és a hidrofonon nincs eső.</td></tr>
 <tr><td>Köd</td><td>kb. 5% (csak nyugodt időben)</td><td>a látótávolság legfeljebb 2,5 km, nappal is: a konvojt nehéz megtalálni (hallgass a hidrofonra!), de téged is nehezebb észrevenni, és repülők sincsenek.</td></tr></table>
-<figure class="half"><img src="img/v13_hu_fog.png"> <img src="img/v13_hu_gale.png">
-<figcaption>59. ábra – Köd nappal: szürkésfehér ég és tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámzás periszkópmélységben is dobálja a hajót, a periszkóp lencséjét eső veri.</figcaption></figure>
+<figure class="half"><img src="img/v97_hu_fog.png"> <img src="img/v13_hu_gale.png">
+<figcaption>59. ábra – Köd nappal: egyenletes szürke ég és kissé kékebb szürke tenger, a hajók csak közelről látszanak. Vihar: borult ég, sötét tenger; a hullámzás periszkópmélységben is dobálja a hajót, a periszkóp lencséjét eső veri.</figcaption></figure>
 <figure class="half"><img src="img/v24_hu_ovc.png"> <img src="img/v24_hu_rain.png">
 <figcaption>59/b. ábra – Borús ég a periszkópban: szürke, beborult ég, alacsony felhők, nap sehol. Eső a hídon: a fehér csíkok a lehulló esőcseppek.</figcaption></figure>
 <h3>Változó időjárás</h3>

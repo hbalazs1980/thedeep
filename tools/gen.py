@@ -743,7 +743,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('s_dtons', 'ÖSSZES BRT:', 'TONNAGE (GRT):'),
                ('s_dtime', 'IDŐ A TENGEREN (ÓRA):', 'TIME AT SEA (HOURS):'),
                ('s_retry', 'SPACE: ÚJRA   ESC: MENÜ', 'SPACE: RETRY   ESC: MENU'),
-               ('s_rrep', 'R: AZ ÚTVONAL VISSZAJÁTSZÁSA', 'R: REPLAY OF YOUR ROUTE'),
+               ('s_rrep', 'R: ÚTVONAL ÉS TORPEDÓK', 'R: ROUTE AND TORPEDOES'),
                ('s_hosp1', 'HADBÍRÓSÁG', 'COURT MARTIAL'),
                ('s_hosp2', 'KÓRHÁZHAJÓT SÜLLYESZTETTÉL EL.', 'YOU SANK A HOSPITAL SHIP.'),
                ('s_hosp3', 'AZ ŐRJÁRAT NEM SZÁMÍT: ÚJRA!', 'THE PATROL DOES NOT COUNT: AGAIN!'),
@@ -835,7 +835,27 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('rp_e0', 'TORPEDÓ', 'TORPEDO'), ('rp_e1', 'TEHERHAJÓ', 'MERCHANT'), ('rp_e2', 'HADIHAJÓ', 'WARSHIP'),
                ('rp_e3', 'REPÜLŐGÉP', 'AIRCRAFT'), ('rp_e4', 'SÉRÜLÉS', 'DAMAGE'), ('rp_e5', 'FELADAT', 'OBJECTIVE'),
                ('rp_e6', 'BÓNUSZ', 'BONUS'), ('rp_hb', 'KIKÖTŐ', 'HARBOUR'),
-               ('rp_k', 'SPACE: TOVÁBB   R: ÚJRA', 'SPACE: CONTINUE   R: AGAIN')],
+               ('rp_k', 'SPACE: TOVÁBB   R: ÚJRA', 'SPACE: CONTINUE   R: AGAIN'),
+               # the torpedo analysis (torpq.asm)
+               ('tq_t', 'TORPEDÓELEMZÉS', 'TORPEDO ANALYSIS'),
+               ('tq_f', 'TORPEDÓK: ', 'TORPEDOES: '), ('tq_h', '   TALÁLAT: ', '   HITS: '),
+               ('tq_c', '    CÉLPONT           FUTÁS   SZÖG', '    TARGET              RUN  ANGLE'),
+               ('tq_k', 'KARRIER: ', 'CAREER: '),
+               ('tq_n1', 'TEHERHAJÓ', 'MERCHANT'), ('tq_n2', 'TARTÁLYHAJÓ', 'TANKER'), ('tq_n3', 'ROMBOLÓ', 'DESTROYER'),
+               ('tq_n4', 'TORPEDÓNASZÁD', 'TORPEDO BOAT'), ('tq_n8', 'KÓRHÁZHAJÓ', 'HOSPITAL SHIP'),
+               ('tq_n9', 'TENGERALATTJÁRÓ', 'SUBMARINE'),
+               ('tq_o0', 'MÉG FUTOTT A VÉGÉN', 'STILL RUNNING AT THE END'),
+               ('tq_o1', 'TALÁLT, A HAJÓ ÚSZVA MARADT', 'HIT, SHE STAYED AFLOAT'),
+               ('tq_o2', 'ELTALÁLTA, DE NEM ROBBANT', 'STRUCK HER, DID NOT EXPLODE'),
+               ('tq_o3', 'MELLÉ: ', 'MISSED: '),
+               ('tq_o4', 'MELLÉ: NEM VOLT HAJÓ A KÖZELÉBEN', 'MISSED: NO SHIP WAS NEAR'),
+               ('tq_o5', 'PARTRA FUTOTT', 'RAN ASHORE'),
+               ('tq_o6', 'ÁTFUTOTT A HAJÓ ALATT', 'RAN UNDER THE SHIP'),
+               ('tq_o7', 'TALÁLT, A HAJÓ ELSÜLLYEDT', 'HIT AND SUNK'),
+               ('tq_o8', 'MELLÉ: RENDELLENESEN FUTOTT', 'MISSED: IT RAN WILD'),
+               ('tq_s0', ' M-REL AZ ORRA ELŐTT', ' M AHEAD OF HER BOW'),
+               ('tq_s1', ' M-REL A FARA MÖGÖTT', ' M ASTERN OF HER'),
+               ('tq_s2', ' M-RE MELLETTE', ' M ALONGSIDE')],
        'rnd': [('rn_t', 'KÜLDETÉSKÓD', 'MISSION CODE'),
                ('rn_1', 'EZZEL A KÓDDAL MINDENKI UGYANAZT', 'WITH THIS CODE EVERYBODY GETS'),
                ('rn_2', 'A KÜLDETÉST KAPJA.', 'THE SAME MISSION.'),
@@ -844,7 +864,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('rn_bad', 'NINCS ILYEN KÓD!', 'NO SUCH CODE!')],
        'flg': [('fg_e0', 'TEHERHAJÓ', 'MERCHANTS'), ('fg_e1', 'HADIHAJÓ', 'WARSHIPS'),
                ('fg_e2', 'REPÜLŐGÉP', 'AIRCRAFT'), ('fg_e3', 'KÜLÖN AKCIÓ', 'ACTIONS'),
-               ('fg_e4', 'BÓNUSZFELADAT', 'BONUS TASKS'),
+               ('fg_e4', 'BÓNUSZFELADAT', 'BONUS TASKS'), ('fg_e5', 'TALÁLAT %', 'HIT RATE %'),
                ('fg_no', 'A SIKERES KÜLDETÉSEK TÖLTIK MEG.', 'YOUR SUCCESSFUL MISSIONS FILL IT.')],
        'wxc': [# the weather changes (wxch.asm)
                ('wc_u1', 'ÉLÉNKÜL A SZÉL: ENYHE HULLÁMZÁS', 'THE WIND PICKS UP: SLIGHT SEA'),
@@ -1109,6 +1129,10 @@ for k in (((0.55, 0.57, 0.60), (0.80, 0.80, 0.80), (0.62, 0.64, 0.66), (0.20, 0.
           ((0.29, 0.29, 0.45), (0.58, 0.58, 0.80), (0.16, 0.20, 0.40), (0.02, 0.04, 0.14), (0.08, 0.08, 0.10), (0.43, 0.43, 0.67), (0.9, 0.9, 1.0))):   # Nick greys: avoid olive (R=G .43 with B .33)
     sky = [nickf(*lerp(k[0], k[1], (i / (NB_SKY - 1)) ** 1.6)) for i in range(NB_SKY)]
     sea = [nickf(*lerp(k[2], k[3], (i / (NB_SEA - 1)) ** 0.7)) for i in range(NB_SEA)]
+    if k[0][0] == 0.55:         # day fog (Balázs 2026-12-25): the fade gave olive and green stripes; Nick has
+        # only two even light greys: one for the sky, the slightly bluer one for the sea
+        sky, sea = [nick(5, 5, 2)] * NB_SKY, [nick(4, 4, 2)] * NB_SEA
+        k = k[:5] + ((3 / 7, 3 / 7, 2 / 3),) + k[6:]
     pal += sky + sea + [nickf(*k[4]), nickf(*k[5]), nickf(*k[6])]
 # hydrophone CRT: 16 depth levels x 32 bands, green phosphor glow (brighter in the middle)
 uw = []

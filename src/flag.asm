@@ -36,12 +36,20 @@ fl_entry:
 
 ; fl_n: merchants, warships, aircraft, special actions, bonus tasks
 fl_count:
+        call ts_get             ; hits of 100 torpedoes
+        ld hl,(ts_h)
+        ld de,(ts_f)
+        call ts_pc
+        ld a,l
+        push af
         ld hl,fl_n
         ld b,5
         xor a
 .z:     ld (hl),a
         inc hl
         djnz .z
+        pop af
+        ld (hl),a
         ld a,(mis_no)
         or a
         ret z
@@ -260,6 +268,7 @@ fl_leg: db 18,3 : dw fg_e0_hu
         db 20,3 : dw fg_e2_hu
         db 20,23 : dw fg_e3_hu
         db 22,3 : dw fg_e4_hu
+        db 22,23 : dw fg_e5_hu
         db 0xFF
 
 ; A pictures HL (16 x 12), at most C, five a row, from DE, B
@@ -384,5 +393,6 @@ fl_art: ld (.c+1),a
         jr nz,.r
         ret
 fl_y:   db 0
-fl_n:   ds 5
+fl_n:   ds 6
+        INCLUDE "thstat.asm"
         INCLUDE "gen/flag.inc"

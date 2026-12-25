@@ -143,6 +143,8 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Kiképzés:** tíz lecke, mindegyik a feladatot és a billentyűt is kiírja, a H lap a lépés feladatát és tippjét mutatja.
 * **Vészjelzés:** találatnál, közeli robbanásnál és veszélyes mélységben megszólal a vészcsengő, villog a piros keret és a RIADÓ lámpa.
 * **Az útvonalad visszajátszása:** az értékelés után a térkép visszajátssza az őrjáratot: a megtett út, a torpedóindítások, az elsüllyesztett hajók, a lelőtt gépek, a sérülések, a fő feladat és a bónusz teljesítése. SPACE: tovább, R: újra. Sikertelen küldetés után az R hívja be. A mentés az útvonalat is megőrzi.
+* **Torpedóelemzés:** a visszajátszás után egy lap mutatja az utolsó nyolc lövést: a célt, a futás hosszát, a becsapódás szögét, és ha mellément, hány méterrel, az orr előtt vagy a far mögött. Az őrjárat és a karrier találati aránya is látszik, a KALÓZLOBOGÓM is kiírja.
+* **Hajófelismerő könyv a kézikönyvben:** a 14. fejezetben minden hajótípus körvonala, ismertetőjegyei, adatai, távolságbecslés a célkereszttel, irányszög, éjszakai sziluettek.
 * **Rádió:** jelzi, ha a bónuszfeladat teljesült, és ha a jelentett konvoj elhagyta a körzetet.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).

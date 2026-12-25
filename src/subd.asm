@@ -220,59 +220,63 @@ oil_res:
 ;  closes in when it sees or hears us, and fires two torpedoes from
 ;  2.5 km if our keel is above 15 m.  It cannot see us deep.
 ; ---------------------------------------------------------------------
-es_init:
-        ld a,(mis_rec+MR_FLAGS) ; DMG: depth-charged before the start
-        rla
-        jr nc,.nd
-        ld hl,sec_cond+1
-        ld (hl),45              ; tower
-        inc hl
-        inc hl
-        ld (hl),38              ; engine room
-        inc hl
-        inc hl
-        ld (hl),52              ; hull
-        call dmg_recalc
-.nd:    ld a,(mis_rec+MR_FLAGS)
-        and F_ESUB|F_ESUB2
-        ret z
-        ld b,1
-        cp F_ESUB|F_ESUB2
-        jr nz,.one
-        inc b
-.one:   ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
-.l:     ld a,(ix+SH_TYPE)
+; torpedo analysis: IX = torpedo leaving the tube -> a new record
+th_fire3:
+        ld hl,th_n
+        ld a,(hl)
+        inc (hl)
         or a
         jr nz,.n
-        push bc
-        call es_place
-        pop bc
-        dec b
-        ret z
-.n:     ld de,-SH_SIZE
-        add ix,de
-        ld a,ixl
-        cp low (ships+(ALLY_SLOT-1)*SH_SIZE)
-        jr nz,.l
+        ld (th_h),a             ; the first of the mission
+.n:     and TH_MAX-1
+        ld e,a
+        add a,a
+        add a,a
+        add a,e                 ; * TH_SZ
+        ld (ix+1),a
+        call th_ptr
+        ld (hl),0xFF            ; TH_PASS: no ship near
+        ld b,TH_SZ-1
+.z:     inc hl
+        ld (hl),0
+        djnz .z
+        ld hl,car_log+1
+; career totals: 11-bit counters in bit 4 of the tons' high byte of the log
+; entries 0..10 (torpedoes) and 11..21 (hits); tons need 12 bits only
+th_car: ld a,(game_mode)
+        cp GM_CAREER
+        ret nz
+        ld de,4
+        ld b,11
+.l:     ld a,(hl)
+        xor 0x10
+        ld (hl),a
+        and 0x10
+        ret nz
+        add hl,de
+        djnz .l
         ret
-; IX = free slot: an Italian boat 10+ km from us, surfaced, heading for a waypoint
-es_place:
-        ld (ix+SH_TYPE),T_ESUB
-        ld (ix+SH_HP),1
-        ld (ix+SH_DROPS),4
-        ld (ix+SH_TONS),9       ; hundreds of tons (Adua class ~700 t surfaced)
-        ld (ix+SH_OFFY),40
-.try:   call es_rnd
-        ld (ix+3),e
-        ld (ix+4),d
-        call es_rnd
-        ld (ix+6),e
-        ld (ix+7),d
-        call obj_delta
-        call approx_dist
-        ld a,h
-        cp 10000/256
-        jr c,.try
+; it struck ship IY
+th_hit3:
+        ld c,TO_DUD<<4
+        bit 0,(ix+11)
+        jr nz,th_set
+        ld hl,th_h
+        inc (hl)
+        ld hl,car_log+1+11*4
+        call th_car
+        ld c,TO_HIT<<4
+        ld a,(iy+SH_STATE)
+        cp ST_SINK
+        jr nz,th_set
+        ld c,TO_SUNK<<4
+; C = what became of it
+th_set: call th_ptr
+        inc hl
+        ld a,(hl)
+        or c
+        ld (hl),a
+        ret
 es_way: call es_rnd
         ld (ix+SH_TX),e
         ld (ix+SH_TX+1),d

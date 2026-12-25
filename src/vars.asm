@@ -249,7 +249,20 @@ rl_n:       db 0                ; entries
 rl_buf:     ds RL_MAX*RL_SZ
 ; route and events of the patrol (trail.asm, replay.asm; BUILD 295) and the
 ; code of a random mission; also missing from older saves
-RT_MAX  equ 112                 ; points (even)
+RT_MAX  equ 92                  ; points (even; 112 until BUILD 296)
+; our last torpedoes (torpedo analysis: subc.asm th_near3, subd.asm th_fire3)
+TH_MAX  equ 8
+TH_SZ   equ 5                   ; TH_PASS nearest point (2 m, 0xFF: over 510 m),
+                                ; type | TO_* << 4, run (20 m), course against
+                                ; hers, bearing from her bow
+TO_RUN  equ 0                   ; still running
+TO_HIT  equ 1
+TO_DUD  equ 2
+TO_MISS equ 3
+TO_SHORE equ 5
+TO_UNDER equ 6                  ; set deep, under an escort
+TO_SUNK equ 7
+TO_ERR  equ 8                   ; erratic runner
 RT_EV   equ 24                  ; events
 rt_n:       db 0                ; points  (rt_n .. rt_b: zeroed by rt_init)
 rt_en:      db 0                ; events
@@ -263,6 +276,10 @@ rn_seed:    dw 0
 wx_t:       db 0                ; minutes to the next look at the weather (wxch.asm; 0 = 256)
 rt_ev:      ds 4*RT_EV          ; point index, TE_*, x, y (256 m)
 rt_p:       ds 2*RT_MAX         ; x, y (256 m)
+th_rec:     ds TH_MAX*TH_SZ     ; (in place of 20 points: the save's layout stays)
+th_h:       db 0                ; hits of the mission (0 at its first torpedo)
+th_n:       db 0                ; torpedoes fired; LAST in the save: older ones
+                                ; end before it (0 = none, rt_init)
 SAVE_END:
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state

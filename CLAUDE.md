@@ -779,3 +779,15 @@ Balázs asked for all four ("Mindet tedd bele") + 5 new career missions + lesson
     main.asm.  tesztrobot lg4.py dir pad n ram boots n times.
   - Room: prog_end 0x7FE7, before the tables ~3 B, brfc 2 B, code2 / code3 full.
   - Tests: wxz.py (Z80 core against the model), wxt.py ram lang view (every step in the game), wxc.py (same code, same weather); test/doc/gen96.py.
+- BUILD 297 (his "Mehet mind a 3"): torpedo analysis, even day fog, ship recognition section in the manual (ch. 14, not in the game).
+  - Page `torpq.asm` (in the repc overlay, after the replay; R on the fail pages; not in lessons, not without shots).  Recorder: subc.asm
+    th_near3 / th_end3 / th_ptr, subd.asm th_fire3 / th_car / th_hit3 / th_set (SEG_VB, because extp is gone while the TAB chart is open).
+    th_rec (8 x 5 bytes) sits in place of 20 route points: RT_MAX 112 -> 92; th_h and th_n are new at the end of the save (old saves: th_n = 0).
+    Data are taken at the nearest pass to a hittable ship (< 510 m).  Angle folded to 0..90, below 30 = alongside; miss = pass minus half length.
+  - Career totals (fired, hit): 11-bit counters in bit 12 of the tons words of car_log 0..10 and 11..21 (thstat.asm ts_get / ts_pc); log.asm
+    masks them.  No change of file format; an old career starts from 0.
+  - Mission-start code al_init3 + es_init moved to extp to make room.
+  - Day fog: sky nick(5,5,2), sea nick(4,4,2), superstructure (3,3,2), no zones.
+  - Room: code2 2 B, code3 full, prog_end 0x7FE9 of 0x7FEE, subc ~73 B, subd ~20 B, extp ~800 B, repc ~780 B, logc ~20 B, flgc ~2.4 KB, wxc ~3 KB.
+  - Tests (tesztrobot): tqa.py ram lang (every outcome, save / load, counters), tqb.py (fail page, log file), tqc.py (ashore, chart open, salvo,
+    hospital ship), al.py (friendly units at the start).  Pictures: test/doc/gen97.py (language-neutral), gen97t.py hu|en.

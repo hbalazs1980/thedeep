@@ -28,10 +28,9 @@ MF_FORCEK   equ 0x08
 ; the friendly units' logic lives in the subc overlay (src/subc.asm, page 3
 ; = SEG_VB 0x2800): these stubs run it through zc_hl
 allies_init:
-        ld hl,al_init3
-        call zc_hl
-        ld hl,es_init           ; and the Italian submarines (subd.asm)
-        jr zc_hl
+        ld hl,al_init3          ; and the Italian submarines (extp.asm)
+        ld a,SEG_PN
+        jr zc_go
 esub_tick:                      ; IX = Italian submarine (subd.asm)
         ld hl,es_tick3
         jr zc_hl

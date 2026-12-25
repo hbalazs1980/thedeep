@@ -45,6 +45,11 @@ span.rk { background:#fbeec4; border:1px solid #c9a227; padding:0 4pt; }
 span.md { background:#dcebf7; border:1px solid #5b8bb5; padding:0 4pt; }
 td img.ins { height: 34pt; border: 1px solid #889; }
 td img.mk { width: 46pt; border: 1px solid #889; image-rendering: pixelated; }
+figure.quad img { width: 24%; }
+table.recog tr { page-break-inside: avoid; }
+td img.rc { width: 100%; image-rendering: pixelated; }
+h4 { margin: 9pt 0 3pt 0; color: #0d3b5e; }
+p.cap { font-size: 8.6pt; color: #556; }
 td img.mkw { width: 100%; border: 1px solid #889; image-rendering: pixelated; }
 ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 </style></head><body>
@@ -54,7 +59,7 @@ ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
 <div class="toc">
 1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
 5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Chart marks<br>9. Controls: keyboard and joystick<br>
-10. Handling the submarine<br>11. Weapons<br>12. Our boat: HMS UNDERTOW<br>13. British units: our comrades<br>14. The enemy: Italian and German ships<br>
+10. Handling the submarine<br>11. Weapons<br>12. Our boat: HMS UNDERTOW<br>13. British units: our comrades<br>14. The enemy: Italian and German ships, <b>ship recognition book</b><br>
 15. Fleet missions and the radio<br>16. The campaign: the story of the 35 missions<br>17. Harbour and resupply<br>18. Time of day, weather, time acceleration<br>19. Tactical tips<br>20. Technical notes<br>21. Sounds<br>22. Technology and challenges
 </div>
 
@@ -134,7 +139,8 @@ In the menus <kbd>↑</kbd> <kbd>↓</kbd> (or the joystick) select, <kbd>SPACE<
 <tr><td>Red bar (WARSHIPS)</td><td>One destroyer, torpedo boat or submarine sunk.</td></tr>
 <tr><td>Aircraft</td><td>One aircraft shot down.</td></tr>
 <tr><td>Dagger (ACTIONS)</td><td>The two special missions: Man in the Water and Husky.</td></tr>
-<tr><td>Star (BONUS TASKS)</td><td>One bonus task done.</td></tr></table>
+<tr><td>Star (BONUS TASKS)</td><td>One bonus task done.</td></tr>
+<tr><td>HIT RATE %</td><td>The share of the torpedoes fired in the career that hit and exploded. Failed tries count too. In an older career the shots made before BUILD 297 are missing from it.</td></tr></table>
 <figure><img src="img/v95_en_flag.png" style="width:60%"><figcaption>Figure 1f – MY JOLLY ROGER after 18 missions. The exact number of each mark is given below the flag.</figcaption></figure>
 <p>If there are more marks than the flag can hold, the numbers below are still exact. Missions completed before BUILD 295 did not log warships separately, so all their ships get white bars. At the start of a new career the flag is empty.</p>
 <h3>Redefining the keys</h3>
@@ -412,10 +418,21 @@ These pictures show the jacket at every point of the campaign where something ch
 <tr><td>AIRCRAFT</td><td>You shot down an aircraft here.</td></tr>
 <tr><td>DAMAGE</td><td>Your boat was damaged here.</td></tr>
 <tr><td>OBJECTIVE, BONUS</td><td>The objective or the bonus task was completed here.</td></tr></table>
-<p><kbd>SPACE</kbd> jumps to the end, and pressed again goes on, <kbd>R</kbd> starts again, <kbd>ESC</kbd> leaves. If the mission <b>failed</b>, the line <b>R: REPLAY OF YOUR ROUTE</b> under the picture of the boat brings up the same page, so you can see where things went wrong. It works in the career, in random missions and on free patrol, but not in training.</p>
+<p><kbd>SPACE</kbd> jumps to the end, and pressed again goes on, <kbd>R</kbd> starts again, <kbd>ESC</kbd> leaves. If the mission <b>failed</b>, the line <b>R: ROUTE AND TORPEDOES</b> under the picture of the boat brings up the same page, so you can see where things went wrong. It works in the career, in random missions and on free patrol, but not in training.</p>
 <figure class="half"><img src="img/v95_en_rep1.png"> <img src="img/v95_en_rep2.png"><figcaption>Figure 12c – The replay after mission 5: left, halfway; right, at the end.</figcaption></figure>
-<figure><img src="img/v95_en_fail.png" style="width:48%"><figcaption>Figure 12d – When the boat is lost, R shows the route.</figcaption></figure>
 <p>At first the game notes your position every minute. On long missions it does so less often (every 2, 4 or 8 minutes), so small turns are smoothed out there. It keeps at most 24 events. The route is saved with the game.</p>
+<h3>Torpedo analysis</h3>
+<p>If you fired any torpedoes, a page after the replay shows <b>what became of your last eight shots</b>: which ship the torpedo came near, how far it ran to get there (RUN), and at what angle it arrived (ANGLE: 90° is the side of the ship, 0° her bow or stern). The hit rate of the patrol stands at the top, and in the career the rate of the whole career at the bottom.</p>
+<figure class="half"><img src="img/v97_en_tq.png"> <img src="img/v95_en_fail.png"><figcaption>Figure 12d – Left: the torpedo analysis after five shots. Right: when the boat is lost, R shows the route and the torpedoes.</figcaption></figure>
+<table><tr><th style="width:34%">What you see</th><th>What to do next time</th></tr>
+<tr><td>MISSED, AHEAD of her bow</td><td>You aimed too far ahead: the ship was slower, or slowed down. Aim closer to her bow.</td></tr>
+<tr><td>MISSED, ASTERN of her</td><td>You did not aim far enough ahead: lead her more, or get closer.</td></tr>
+<tr><td>MISSED, ALONGSIDE</td><td>You fired from less than 30°, so she was a narrow target. Get round to her side.</td></tr>
+<tr><td>Ran UNDER the ship</td><td>The torpedo was set deep. Use the shallow setting against escorts (<kbd>F</kbd>).</td></tr>
+<tr><td>Struck her, did not explode</td><td>You aimed well, the torpedo was a dud (about one in ten is).</td></tr>
+<tr><td>Hit, she stayed afloat</td><td>A tanker needs two shallow hits or one deep one.</td></tr>
+<tr><td>Erratic run, ashore, no ship near</td><td>The torpedo wandered off, ran aground, or came no closer than 510 m to any ship.</td></tr></table>
+<p>There is no analysis in training. The data of the shots is saved with the game.</p>
 
 <h3>The end of the campaign</h3>
 <p>After mission 35 and the final promotion the closing scene is played first (see above), then a march of its own plays and the finale appears: HMS UNDERTOW comes home to Malta's Grand Harbour in the evening.
@@ -895,8 +912,8 @@ If time is short you may decide to put to sea again with a half-repaired boat.</
 
 <h2>11. Weapons</h2>
 <h3>Torpedoes</h3>
-<p>HMS UNDERTOW has 4 bow tubes and carries 8 <b>Mk VIII</b> torpedoes in all (4 in the tubes, 4 reloads). On the surface and at periscope depth a torpedo (<kbd>SPACE</kbd> or fire)
-runs in the <b>periscope direction</b>; deeper, along the boat’s heading. Torpedoes cannot be fired from deeper than 20 m.</p>
+<p>HMS UNDERTOW has 4 bow tubes and carries 8 <b>Mk VIII</b> torpedoes in all (4 in the tubes, 4 reloads). A torpedo (<kbd>SPACE</kbd> or fire) always
+leaves <b>along the bow</b>, whichever way you look (see below). Torpedoes cannot be fired from deeper than 20 m.</p>
 <ul>
 <li>Torpedoes run at 45 knots with a range of about 4.5 km. You can follow them as red dots on the small chart in the cabin and as white discs on the full (<kbd>TAB</kbd>) chart (the latter goes off with CHART CONTACTS).</li>
 <li>About 10% are duds (“THE TORPEDO DID NOT EXPLODE!”).</li>
@@ -1021,7 +1038,7 @@ just as boats came and went in reality.</p>
 <figcaption>Figure 41 – <b>L-class destroyer (LIVELY) in the game</b>, from 2 km at X4 zoom. JERVIS looks the same from 1943.</figcaption></figure>
 <p>Names: 1940–41 UPHOLDER, URGE, UNBEATEN + AURORA, LIVELY; 1942 UNBROKEN, UNITED, UNRUFFLED + PENELOPE, LIVELY; 1943–44 UNRUFFLED, UNSEEN, ULTOR + CLEOPATRA, JERVIS.</p>
 
-<h2 class="brk">14. The enemy: Italian and German ships</h2>
+<h2 class="brk">14. The enemy: Italian and German ships, ship recognition book</h2>
 <p>Until September 1943 the convoys were escorted mainly by the <b>Italian</b> navy (Regia Marina), with German air support. After Italy's armistice the <b>Germans</b> seized
 the Italian ships and ran them with German crews under new designations (TA, KT). In the game the ship types look the same; the briefing tells you the period.</p>
 <h3>Italian ships (1940 – September 1943)</h3>
@@ -1083,6 +1100,46 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <tr><td><b>TA torpedo boats</b></td><td>Seized Italian torpedo boats and destroyers with German crews.</td><td>Torpedo boat / destroyer; German escorts are more skilled.</td></tr>
 <tr><td><b>KT war transports and freighters</b></td><td>Kriegstransporter: fast, armed small transports, plus seized merchant ships.</td><td>Freighter.</td></tr>
 <tr><td><b>Luftwaffe</b></td><td>Ju 88, Ar 196 and other aircraft.</td><td>Aircraft.</td></tr></table>
+<h3>Ship recognition book</h3>
+<p><b>In reality.</b> British submarines carried a ship recognition book: the captain matched the outline he saw in the periscope with it, and took the height of her masts from it to estimate the range. He had only seconds for this, because a raised periscope could be seen. This section gives you the same for the ships of the game.</p>
+<p><b>How to recognise a ship, step by step:</b></p>
+<ol>
+<li><b>Is she white?</b> A white ship with red crosses is a hospital ship: leave her alone.</li>
+<li><b>Where is the funnel?</b> Aft: a freighter or a tanker. Amidships: a warship.</li>
+<li><b>What is on the deck?</b> Derricks: a freighter. A long, empty deck: a tanker. Guns: a warship.</li>
+<li><b>How many funnels?</b> Two: the Force K cruiser, so a friend. One: a destroyer or a torpedo boat.</li>
+<li><b>How big is she?</b> At the same range a torpedo boat is two thirds of the size of a destroyer.</li>
+</ol>
+<table class="recog"><tr><th style="width:27%">Outline</th><th style="width:31%">How to recognise her</th><th style="width:11%">Size</th><th style="width:11%">Torpedoes</th><th style="width:9%">Gun hits</th><th style="width:11%">Fills the cross</th></tr>
+<tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Freighter</b><br>a low funnel on top of the bridge, <b>aft</b>; forward of it two masts, both with <b>derricks</b>. A high, stout hull.</td><td>4,200–5,700 GRT</td><td>1</td><td>8</td><td>2.5 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tanker</b><br>bridge and funnel right <b>aft</b>; forward of them a long, <b>empty deck</b> with low hatches, and a small house with one mast near the bow. No derricks.</td><td>7,800–9,300 GRT</td><td>2 shallow or 1 deep</td><td>8</td><td>2.9 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Destroyer</b><br><b>one thick, dark funnel</b> amidships, a tall bridge with a cross-shaped mast forward of it; guns fore and aft. A long, low hull.</td><td>1,700 t</td><td>1 (shallow only)</td><td>5</td><td>2.1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedo boat</b><br>a small copy of the destroyer: the same layout, but <b>two thirds of the size</b>, with a thinner funnel and a very low hull.</td><td>700 t</td><td>1 (shallow only)</td><td>3</td><td>1.4 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Italian submarine (surfaced)</b><br>only a thin, dark line on the water, with the <b>tower</b> and its periscope in the middle and the gun forward of it.</td><td>900 t</td><td>1 (on the surface only)</td><td>3</td><td>1.1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Hospital ship – <b>FORBIDDEN!</b></b><br>a <b>white</b>, tall liner with two red crosses on her side and one on her superstructure. Lit up at night.</td><td>–</td><td><b>hold fire!</b></td><td>–</td><td>3.2 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cruiser (until autumn 1942)</b><br>a big hull, <b>two funnels</b> side by side, a block-like bridge forward of them.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cruiser (from autumn 1942)</b><br>two straight, tall funnels, <b>three gun turrets in steps</b> forward.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_allydd.png" style="width:100%"></td><td><b>British destroyer</b><br>a <b>slanting</b> funnel (the Italian one is upright), two gun turrets in steps forward of the bridge.</td><td>–</td><td>friend</td><td>–</td><td>2.1 km</td></tr>
+<tr><td><img class="rc" src="img/v97_id_allysub.png" style="width:100%"></td><td><b>Friendly submarine</b><br><b>the same</b> as the Italian one: you cannot tell them apart by the outline. The full chart marks her with an empty sand-coloured square.</td><td>–</td><td>friend</td><td>–</td><td>1.1 km</td></tr>
+</table>
+<p class="cap">Every picture was taken from 2.5 km at X4, from the side, so the sizes can be compared. <b>Torpedoes, gun hits:</b> how many sink her. <b>Fills the cross:</b> seen from the side, this is the range at which she reaches from one end of the horizontal cross-hair to the other (X4).</p>
+<p>Your own torpedoes do not hit British ships, but they are wasted on them: the sand-coloured squares of the full chart show your friends too (chapter 13).</p>
+<h4>How far is she?</h4>
+<p>The horizontal line of the cross-hair is a ruler at X4. If you see the ship from the side, the last column of the table tells you when she fills it. The rest is simple proportion: if she fills only <b>half</b> of it, she is <b>twice</b> as far away, a quarter means four times. So a freighter fills the line at 2.5 km and half of it at 5 km. A torpedo runs 4.5 km, but a shot from 1–2 km is much surer.</p>
+<figure class="quad"><img src="img/v97_dist_1.png"> <img src="img/v97_dist_2.png"> <img src="img/v97_dist_4.png"> <img src="img/v97_dist_6.png"><figcaption>Figure 54/a – The same freighter at 1, 2, 4 and 6 km, at X4.</figcaption></figure>
+<h4>Which way is she going?</h4>
+<p>What counts is the angle at which you see her. <b>From the side</b> she is longest, and easiest to hit. When she comes <b>towards you or goes away</b>, she looks squeezed, and a torpedo easily runs past her. A destroyer or torpedo boat that looks like this has turned towards you: dive. The funnel tells you where her bow is: the bridge of a freighter or a tanker is always <b>aft</b>, on warships the bridge is <b>forward</b> of the funnel.</p>
+<figure class="quad"><img src="img/v97_ang_merchant_0.png"> <img src="img/v97_ang_merchant_30.png"> <img src="img/v97_ang_merchant_60.png"> <img src="img/v97_ang_merchant_90.png"><br><img src="img/v97_ang_destroyer_0.png"> <img src="img/v97_ang_destroyer_30.png"> <img src="img/v97_ang_destroyer_60.png"> <img src="img/v97_ang_destroyer_90.png"><figcaption>Figure 54/b – A freighter and a destroyer from 2.5 km. Left to right: head on (0°), 30°, 60° and from the side (90°).</figcaption></figure>
+<p>The ANGLE column of the torpedo analysis (chapter 4) gives the same angle for each of your shots.</p>
+<h4>At night</h4>
+<p>At night only the outline is left, black against the dark blue sky, with a few yellow windows on the bridge. The place of the funnel and the derricks still give the type away. The hospital ship is lit up in yellow.</p>
+<figure class="quad"><img src="img/v97_night_merchant.png"> <img src="img/v97_night_tanker.png"> <img src="img/v97_night_destroyer.png"> <img src="img/v97_night_hospital.png"><figcaption>Figure 54/c – At night, from 2.5 km: freighter, tanker, destroyer and the lit hospital ship.</figcaption></figure>
+<h4>Easily mistaken</h4>
+<table><tr><th style="width:34%">Pair</th><th>The difference</th></tr>
+<tr><td>Freighter and tanker</td><td>Derricks: a freighter. An empty deck: a tanker, which needs two shallow torpedoes.</td></tr>
+<tr><td>Italian and British destroyer</td><td>The Italian funnel is upright, the British one slants, and she has two guns forward of the bridge. She sails together with the Force K cruiser.</td></tr>
+<tr><td>Torpedo boat nearby and destroyer far away</td><td>The torpedo boat has a lower hull. Compare her with the freighter beside her: a destroyer is a little shorter, a torpedo boat is hardly more than half as long.</td></tr>
+<tr><td>Italian and friendly submarine</td><td>They have the same outline. Look at the full chart (<kbd>TAB</kbd>), and watch the ▼ mark: it never settles on a friend.</td></tr></table>
 <h3>How the enemy fights</h3>
 <p><b>Freighters and tankers</b>: slow. Most are unarmed, but some armed merchantmen fire back with a gun within 2.5 km if you are on the surface. When the convoy is attacked, the ships scatter and speed up.</p>
 <p><b>Destroyers</b>: fast, and they search with sonar (ASDIC). Once they detect you (“DETECTED! DESTROYER ATTACKING!”), they hunt you,
@@ -1300,8 +1357,8 @@ on the surface you make only three quarters speed.</td></tr>
 <tr><td>Overcast</td><td>about 16%</td><td>a grey, fully clouded sky with many low clouds; no sun, moon or stars. No other effect.</td></tr>
 <tr><td>Rain</td><td>about 20%</td><td>an overcast sky, and raindrops streak across the bridge, periscope and binocular views; visibility falls to three quarters (you spot ships later, but they spot you later too). There is no rain in the outside view or on the hydrophone.</td></tr>
 <tr><td>Fog</td><td>about 5% (only in quiet weather)</td><td>visibility at most 2.5 km even by day: the convoy is hard to find (listen to the hydrophone!), but you are harder to spot too, and no aircraft fly.</td></tr></table>
-<figure class="half"><img src="img/v13_en_fog.png"> <img src="img/v13_en_gale.png">
-<figcaption>Figure 59 – Fog by day: a grey-white sky and sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves toss the boat even at periscope depth, rain beats on the periscope lens.</figcaption></figure>
+<figure class="half"><img src="img/v97_en_fog.png"> <img src="img/v13_en_gale.png">
+<figcaption>Figure 59 – Fog by day: an even grey sky and a slightly bluer grey sea, ships are seen only close by. Gale: an overcast sky and a dark sea; the waves toss the boat even at periscope depth, rain beats on the periscope lens.</figcaption></figure>
 <figure class="half"><img src="img/v24_en_ovc.png"> <img src="img/v24_en_rain.png">
 <figcaption>Figure 59b – Overcast in the periscope: a grey, clouded sky, low clouds and no sun. Rain on the bridge: the white streaks are falling raindrops.</figcaption></figure>
 <h3>Changing weather</h3>

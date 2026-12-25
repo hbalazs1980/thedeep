@@ -12,6 +12,8 @@ if part == 'flag':                                       # PROGRESS menu, MY JOL
         if i >= 18: b += bytes(4); continue
         a, w, p = r.randint(0, 3), r.choice((0, 0, 1, 1, 2)), r.choice((0, 0, 0, 1)); t = a * 48 + w * 15; v = t | w << 13
         b += bytes([v & 255, v >> 8, (a + w) | p << 5, 1 | (128 if i in (4, 6, 11, 16) else 0)])
+    for o, v in ((0, 74), (11, 31)):                     # torpedoes, hits of the career (BUILD 297)
+        for i in range(11): b[12 + 4 * (o + i) + 1] |= (v >> i & 1) << 4
     open(e.d + '/thedeep.log', 'wb').write(b)
     e.goto(3); e.key('SPACE', 300); e.goto(2); save(e, 'prog'); e.key('SPACE', 1300); save(e, 'flag')
 elif part == 'rep':                                      # replay after a won mission, fail page
