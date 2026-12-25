@@ -48,10 +48,7 @@ map_tp:
         ld h,(ix+4)
         ld e,(ix+6)
         ld d,(ix+7)
-        ld a,(ix+11)            ; bit 7: an enemy torpedo -> red (3),
-        rlca                    ; ours white (2) (Balázs 2026-12-20)
-        ld a,2
-        adc a,0
+        call tp_col             ; torp.asm
         push ix
         call mt_hl
         pop ix

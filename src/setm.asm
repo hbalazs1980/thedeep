@@ -139,7 +139,7 @@ lsp:    call ov_lang
 ; ---- SETTINGS -------------------------------------------------------
 sm_run: xor a
 .p1:    push af
-        ld hl,st_p1+11
+        ld hl,st_p1+13
         ld de,o_next_hu
         call lsp
         ld hl,st_p1
@@ -147,10 +147,8 @@ sm_run: xor a
         ld de,y_mset
         call menu_run
         cp 7
-        jp nc,.back             ; ESC
+        jp nc,.back             ; BACK, ESC
         cp 6
-        jp z,.back              ; BACK
-        cp 5
         jr z,.p2a               ; NEXT PAGE
         ld hl,.p1               ; after the change: page 1, same line
         push hl
@@ -162,12 +160,21 @@ sm_run: xor a
         jr z,.ctrl
         dec a
         jr z,.keys
+        dec a
+        jr nz,.tf
         ld hl,music_on          ; ZENE: on/off, restart / stop the menu tune
         ld a,(hl)
         xor 1
         ld (hl),a
         call music_title
         ld a,4
+        ret
+.tf:    ld hl,tf_on             ; torpedo faults: 4 <-> 0, kept in THEDEEP.KEY
+        ld a,(hl)
+        xor 4
+        ld (hl),a
+        call key_save
+        ld a,5
         ret
 .diff:  ld hl,difficulty
         call .cyc
@@ -225,7 +232,7 @@ sm_run: xor a
 .back:  ld a,4                  ; main menu, on SETTINGS
         jp main_menu.again
 
-st_p1:      db 7 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, 0, s_mback
+st_p1:      db 8 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, MS_TF, 0, s_mback
 st_p2:      db 8 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, MS_CIN, 0, s_mback
 st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game, cin_on
 

@@ -339,35 +339,48 @@ ps_cp:  ld a,(de)
         inc hl
         inc de
         jr ps_cp
-; new torpedo's flags in C (torp.asm fire via yc_hl; code3 since BUILD 221, page 0/1 is full;
-; torp.asm rolls the dud bit first and passes B = 4 + 4 * difficulty:
-; easy ~1.6%, normal ~3%, hard ~4.7%, Balázs 2026-12-19)
-; bit0 dud (10%), bit1 erratic (B/256, + 3% per sea state if shallow,
-; + up to 10% with the torpedo room wrecked), bit2 deep
-tp_flags:                       ; C = bit0 (dud) on entry
-        ld a,(tdepth)           ; B = base chance (difficulty)
+; new torpedo's flags in C (torp.asm fire_torpedo via yc_hl): bit0 dud 5%, bit1
+; erratic: easy 0.8%, normal 1.6%, hard 2.3%, + 1.6% per sea state if set
+; shallow, + up to 5% with the torpedo room wrecked; bit2 set deep.  Half of
+; what it was before BUILD 304; SETTINGS: TORPEDÓHIBÁK (tf_on) switches both
+; faults off (Balázs 2026-12-25: three of eight went wrong)
+tp_flags:
+        ld c,0
+        ld a,(tdepth)
         or a
-        jr z,.sh
+        jr z,.s
         set 2,c
-        jr .er
-.sh:    ld a,(sea_state)
+.s:     ld a,(tf_on)
+        or a
+        ret z
+        call rnd
+        cp 13
+        jr nc,.nd
+        inc c                   ; bit 0
+.nd:    ld a,(difficulty)
         add a,a
+        add a,2
+        ld b,a
+        bit 2,c
+        jr nz,.er
+        ld a,(sea_state)
         add a,a
         add a,a
         add a,b
         ld b,a
-.er:    ld a,100                ; damaged torpedo room (bow section):
-        ld hl,sec_cond          ; + (100 - cond) / 4, up to ~10% more
-        sub (hl)                ; (Balázs, 2026-12-19)
+.er:    ld a,100                ; the bow section's damage / 8
+        ld hl,sec_cond
+        sub (hl)
         jr c,.e0
+        srl a
         srl a
         srl a
         add a,b
         ld b,a
 .e0:    call rnd
         cp b
-        jr nc,.ne
+        ret nc
         set 1,c
-.ne:    ret
+        ret
 
 ps_buf: ds 19

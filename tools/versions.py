@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('304', '2026. dec. 25.', '25 Dec 2026',
+  ['TORPEDÓHIBÁK: BE / KI kapcsoló a beállításokban, alapból BE (3, 11)', 'Feleannyi hibás torpedó: kb. 5% nem robban, normál nehézségen kb. 1,6% kóborol el (11)',
+   'Az elkóborolt torpedót csengő, üzenet és homokszínű jel mutatja a térképen, az idő X1-re áll (8, 11)'],
+  ['TORPEDO FAULTS: ON / OFF switch in the settings, ON by default (3, 11)', 'Half as many faulty torpedoes: about 5% duds, about 1.6% erratic on normal difficulty (11)',
+   'An erratic torpedo is shown by a bell, a message and a sand coloured mark on the chart, and time goes back to X1 (8, 11)']),
  ('303', '2026. dec. 25.', '25 Dec 2026',
   ['KÜLÖNLEGES BEVETÉSEK menüpont élő karrierrel: hat új bevetés (4)', 'Fényképezés a periszkópon át, aknarakás, emberi torpedók, kikötői rajtaütés; új billentyű: ENTER (4)',
    'Szicíliai kikötő horgonyzó hajókkal, hálóval és őrnaszádokkal (4)', 'Négy új kitüntetés a zubbonyon, tőrök a kalózlobogón, három új főcím a Máltai Hírlapban (3, 4)',

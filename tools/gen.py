@@ -211,7 +211,7 @@ STRINGS = [
  ('m_tds', 'TORPEDÓ MÉLYSÉG: SEKÉLY (2 M)', 'TORPEDO DEPTH: SHALLOW (2 M)'),
  ('m_tdd', 'TORPEDÓ MÉLYSÉG: MÉLY (5 M)', 'TORPEDO DEPTH: DEEP (5 M)'),
  ('m_under', 'A TORPEDÓ ÁTMENT A KÍSÉRŐ ALATT!', 'THE TORPEDO RAN UNDER THE ESCORT!'),
- ('m_errat', 'HIDROFON: RENDELLENES TORPEDÓFUTÁS!', 'HYDROPHONE: THE TORPEDO RUNS WILD!'),
+ ('m_errat', 'HIDROFON: ELKÓBOROLT A TORPEDÓ!', 'HYDROPHONE: TORPEDO RUNS WILD!'),
  ('s_tdep', 'SM', 'SD'),
  ('h_wx', 'IDŐJÁRÁS: ', 'WEATHER: '),
  ('w_0', 'SIMA TENGER', 'CALM SEA'),
@@ -570,6 +570,7 @@ STRINGS = [
  ('y_son', 'SZONÁRHANG: ', 'SONAR PING: '),
  ('y_gmus', 'JÁTÉKZENE: ', 'GAME MUSIC: '),
  ('y_cin', 'TÖRTÉNELEM: ', 'HISTORY: '),       # animated history scenes (cine.asm)
+ ('y_tf', 'TORPEDÓHIBÁK: ', 'TORPEDO FAULTS: '),
  ('y_off', 'KI', 'OFF'),
  ('y_on', 'BE', 'ON'),
  ('y_mset', 'BEÁLLÍTÁSOK', 'SETTINGS'),

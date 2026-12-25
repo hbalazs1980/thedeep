@@ -10,6 +10,7 @@ MS_MAP      equ 6
 MS_SON      equ 7
 MS_GMUS     equ 8               ; music during the mission (mus_game)
 MS_CIN      equ 9               ; history scenes (cin_on)
+MS_TF       equ 10              ; torpedo faults (tf_on)
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
 menu_run:
@@ -219,6 +220,7 @@ ms_tab:     dw sky_on, y_sky
             dw son_on, y_son
             dw mus_game, y_gmus
             dw cin_on, y_cin
+            dw tf_on, y_tf
 ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
 
 ; one frame of the title demo

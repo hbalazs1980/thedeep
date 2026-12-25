@@ -366,7 +366,8 @@ kadd2:  ld c,a
 
 ; key bindings: THEDEEP.KEY (magic "K4" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y; K3 = 32, before U and ;)
 ; The magic's digit also keeps the difficulty (Balázs 2026-12-22): '4' + (difficulty xor 1),
-; so "K4" = normal (files from before), "K5" easy, "K7" hard
+; so "K4" = normal (files from before), "K5" easy, "K7" hard; + 4 ("K8".."K;") = torpedo
+; faults switched off (BUILD 304)
 key_load:
         ld hl,key_magic
         ld de,key_fname
@@ -374,13 +375,14 @@ key_load:
         call file_read
         jr nz,key_reset
         ld hl,(key_magic)
-        ld de,'K'+'4'*256
-        or a
-        sbc hl,de
         ld a,l
-        or a
+        sub 'K'
         jr nz,key_reset
+        ld a,h                  ; '4'..'7' = 0x34..: bit 2 set, '8'..: clear
+        and 4
+        ld (tf_on),a
         ld a,h
+        and 3
         xor 1
         ld (difficulty),a
         jr key_prepare
@@ -621,7 +623,9 @@ key_save:
         call key_prepare
         ld a,(difficulty)
         xor 1
-        add a,'4'
+        ld hl,tf_on
+        sub (hl)
+        add a,'8'
         ld (key_magic+1),a
         ld hl,key_magic
         ld de,key_fname

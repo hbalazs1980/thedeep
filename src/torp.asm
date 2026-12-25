@@ -55,8 +55,18 @@ torp_one:
         cp 4570/256-1
         jr nc,.str              ; tell after about 250 m
         set 3,(ix+11)
+        xor a                   ; not to be missed (Balázs 2026-12-25): real
+        ld (time_scale),a       ; time, a bell, an entry in the log of the H
+        ld a,FX_BELL            ; page, and its own colour on the chart (tp_col)
+        ld b,PAN_C
+        call snd_play
         ld de,m_errat
+        ld hl,rl_frc
+        inc (hl)
+        push hl
         call pm3
+        pop hl
+        dec (hl)
 .str:   call tp_go
         jr z,.sea
         ld de,m_tshore          ; ran onto the shore
@@ -426,18 +436,7 @@ fire_torpedo:
         ld (ix+8),h             ; Balázs saw them go left, 2026-12-18)
         ld (ix+9),low 4570      ; 5000 yards
         ld (ix+10),high 4570
-        ; flags: bit0 dud (10%), bit1 erratic (1.6/3/4.7% by difficulty, + 3% per sea state if shallow, + up to 10% with the bow wrecked), bit2 deep
-        ld c,0
-        call rnd
-        cp 26
-        jr nc,.nd
-        set 0,c
-.nd:    ld a,(difficulty)       ; erratic base 4 + 4 * difficulty (/256)
-        add a,a
-        add a,a
-        add a,4
-        ld b,a
-        ld hl,tp_flags          ; train.asm (code3): B, C -> C
+        ld hl,tp_flags          ; train.asm (code3): dud, erratic, deep -> C
         call yc_hl
         ld (ix+11),c
         ld hl,th_fire3          ; subd.asm: for the analysis
@@ -451,6 +450,17 @@ fire_torpedo:
         jp snd_play
 
 ; events for the replay (trail.asm).  Keep IX, IY.
+; TAB chart: torpedo IX -> A = its colour (convrep.asm map_tp): an enemy's red,
+; ours white (Balázs 2026-12-20), an erratic one sand once we know about it
+tp_col: bit 7,(ix+11)
+        ld a,3
+        ret nz
+        bit 3,(ix+11)
+        ld a,1
+        ret nz
+        inc a
+        ret
+
 ev_fire:                        ; torp.asm: a torpedo left the tube
         ld a,60
         ld (fired_t),a

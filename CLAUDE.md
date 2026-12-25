@@ -867,3 +867,18 @@ Rules, numbers, all texts: melyseg/.wip/kulonleges_szabalyok.md.  Only with a li
 - Tests (tesztrobot): sp1.py op ram lang [sv] (whole operation, award, log, uniform), sp2.py ram lang (menus, refusals, failures, other career on the disk),
   spm.py seed (random keys), smt.py / smp.py (steps of ships / aircraft on the screen), osv.py (save of an older build), sp1pic.py op lang (pictures kept).
   flg.py counts the daggers.  Pictures: test/doc/gen103.py lang menu|net|full, crop103.py.
+
+## BUILD 304 (Balázs 2026-12-25 22:27..22:40): torpedo faults halved and switchable
+
+He saw a torpedo leave the bow line (an erratic runner) and two duds in a row: three of eight went wrong and nothing told him clearly.  His choice on
+the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
+- `tf_on` (vars.asm, 4 = on, 0 = off): SETTINGS page 1 item 5.  In THEDEEP.KEY's difficulty digit: '4'..'7' on, '8'..';' off (low bits = difficulty xor 1),
+  so old files read as on.
+- train.asm `tp_flags` (code3) now rolls every bit: dud 13/256; erratic (2 + 2 * difficulty)/256 + 4/256 per sea state if shallow + (100 - bow)/8/256.
+  The rates of the older entries above are out of date.
+- Erratic noticed after ~250 m: X1, FX_BELL, m_errat (also in the H page's log through rl_frc), sand mark on the TAB chart (`tp_col`).
+- There is no arming distance: the manual's "510 m" was wrong and is gone.
+- Room: page 0/1 13 B, code2 0, code3 5, subc 2, subd 18, mex 5.
+- Tests (tesztrobot): ttf.py ram lang (switch, file, rates, signs), tdr.py ram seed (course against the bow), ter.py seed ram sea taps (rates).
+  les2.py 9 hu can stick at step 53: the robot's aim misses the submarine at 2 km by 40..60 m (303 too), not a game bug.
+  Pictures: test/doc/gen104.py lang.
