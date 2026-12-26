@@ -987,6 +987,11 @@ extp_end:
         SAVEBIN "../build/dat/extp.bin",extp,extp_end-extp
         ASSERT extp_end <= ml_dirty+1
 
+        ORG mis_tab             ; read by brfl.asm al_go at the start of a mission
+        INCLUDE "alin.asm"
+alin_end:
+        SAVEBIN "../build/dat/alin.bin",alin,alin_end-alin
+
         ORG tx_block
 trm:
         INCLUDE "trainm.asm"

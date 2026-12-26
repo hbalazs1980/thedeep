@@ -36,7 +36,11 @@ sc_main:
         jr nz,.t2
         ld a,(ty_tab+(T_SCHOON-1)*8+TY_SIZE)
         add a,32
-.t2:    ld (sk_key),a
+.t2:    ld b,a                  ; dark against the land (land.asm rs_bg): another
+        ld a,(tbl_colpat+2)     ; picture, bit 7
+        and 0x80
+        or b
+        ld (sk_key),a
         ld a,(rs_off)
         ld (sk_key+3),a
         ld b,a

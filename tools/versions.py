@@ -13,6 +13,21 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('313', '2026. dec. 26.', '26 Dec 2026',
+  ['A mélységi bombák látszanak a külső nézetben: süllyednek, felrobbannak, buborékok szállnak fel utánuk (5)',
+   'A hajó ott sérül meg, ahol a bomba robban, és a sérülés képe is ott látszik; a közeli robbanás is számít (5, 10)',
+   'A löveg és a Lewis-géppuska világosszürke, nappal, este és éjjel is jól látszik (11)',
+   'A vasúti hidak két végén alagútszáj és enyhén lejtő domboldal: a vonat onnan jön, és oda tér vissza (11)',
+   'A lövedék robbanása tűzgolyó, nem négyszög (11)',
+   'A hajók a part előtt egységes sötét alakok: a kémény és a híd nem lebeg a levegőben (11)',
+   'Mélyebb, hosszabb lövegdörrenés, és nagyobb csobbanás, ha a lövedék vízbe csapódik (21)'],
+  ['Depth charges can be seen in the outside view: they sink, explode, and bubbles rise after them (5)',
+   'The boat is damaged where the charge explodes, and the damage shows there; near bursts count too (5, 10)',
+   'The deck gun and the Lewis gun are light grey: easy to see by day, at dusk and at night (11)',
+   'Tunnel mouths and gently sloping hillsides at both ends of the railway bridges: the train comes out of one and goes into the other (11)',
+   'A bursting shell is a ball of fire, not a rectangle (11)',
+   'Ships before the coast are one dark shape: funnel and bridge no longer hang in the air (11)',
+   'A deeper, longer bang of the deck gun, and a bigger splash when a shell falls into the sea (21)']),
  ('312', '2026. dec. 26.', '26 Dec 2026',
   ['Javítás: a löveg rövid és hosszú lövéseinél a LÖVEG: RÖVID! és LÖVEG: HOSSZÚ! üzenet jelenik meg az eddigi olvashatatlan jelek helyett (11)',
    'Javítás: a mélységmérő gyorsított időben is 8 másodpercenként ír a szalagra, eddig a minták nagy része kimaradt (10)'],

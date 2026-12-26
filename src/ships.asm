@@ -1071,6 +1071,7 @@ detect_range0:
 ECHO_HEAR equ 2500
 pan_of_ship:
         ld a,(ix+SH_BRG+1)
+pan_brg:                        ; A = bearing -> B, A = off our bow
         ld hl,sub_head+1
         sub (hl)
         ld b,PAN_C
@@ -1096,15 +1097,15 @@ drop_charge:
         djnz .f
         ret
 .got:   ld (iy+0),1
-        ld a,(ix+3)
-        ld (iy+1),a
-        ld a,(ix+4)
-        ld (iy+2),a
-        ld a,(ix+6)
+        ld a,(ix+3)             ; x, y where obj_delta looks for them
         ld (iy+3),a
-        ld a,(ix+7)
+        ld a,(ix+4)
         ld (iy+4),a
-        ld (iy+5),0             ; current depth
+        ld a,(ix+6)
+        ld (iy+6),a
+        ld a,(ix+7)
+        ld (iy+7),a
+        ld (iy+1),0             ; current depth
         ; set depth: actual sub depth +- error if contact fresh
         ld a,(ix+SH_LOST)
         cp 4
@@ -1125,7 +1126,7 @@ drop_charge:
 .ok:    cp 240
         jr c,.ok2
         ld a,240
-.ok2:   ld (iy+6),a
+.ok2:   ld (iy+2),a
         ld a,(dc_msg_t)
         or a
         ret nz
@@ -1145,36 +1146,38 @@ dcs_tick:
         jr z,.nm
         dec a
         ld (dc_msg_t),a
-.nm:    ld iy,dcs
+.nm:    ld ix,dcs
         ld b,MAX_DC
 .lp:    push bc
-        ld a,(iy+0)
+        ld a,(ix+0)
         or a
         call nz,dc_one
         pop bc
         ld de,DC_SIZE
-        add iy,de
+        add ix,de
         djnz .lp
         ret
 
-dc_one:
-        ld a,(iy+5)
+; a charge: +0 1 = sinking, 2 .. 6 = gone off, seconds (its bubbles, extp.asm),
+; +1 depth, +2 set depth, +3 x, +5 picture counter of the outside view / where
+; along our hull it went off, +6 y
+dc_old: add a,2
+        cp 7
+        jr c,.st
+        xor a
+.st:    ld (ix+0),a
+        ret
+dc_one: dec a
+        jr nz,dc_old
+        ld (ix+5),a
+        ld a,(ix+1)
         add a,5
-        ld (iy+5),a
-        cp (iy+6)
+        ld (ix+1),a
+        cp (ix+2)
         ret c
         ; explode
-        ld (iy+0),0
-        ld l,(iy+1)
-        ld h,(iy+2)
-        ld de,(sub_x)
-        call dsub
-        push hl
-        ld l,(iy+3)
-        ld h,(iy+4)
-        ld de,(sub_y)
-        call dsub
-        pop de
+        inc (ix+0)
+        call obj_delta
         push de
         push hl
         call approx_dist        ; horizontal
@@ -1183,21 +1186,16 @@ dc_one:
         pop de
         call atan2
         ld a,h
-        ld hl,sub_head+1
-        sub (hl)
-        ld b,PAN_C
-        cp 16
-        jr c,.pn
-        cp 240
-        jr nc,.pn
-        ld b,PAN_R
-        cp 128
-        jr c,.pn
-        ld b,PAN_L
-.pn:    push bc
+        call pan_brg
+        push bc
+        call cos_a
+        ld hl,(dc_hd)
+        call mulsin
+        ld a,l                  ; metres forward of amidships (used within 75 m)
+        ld (dc_al),a
         ; vertical distance
         ld a,(sub_depth+1)
-        sub (iy+6)
+        sub (ix+2)
         jr nc,.dz
         neg
 .dz:    ld l,a
@@ -1233,7 +1231,30 @@ dc_one:
         jr .dv
 .dd:    ld a,b
         add a,2
-        call add_damage
+        ld b,a
+        ; the section it went off at: the nearest one of the outside view (extp.asm
+        ; xd_tab); amidships the tower when it was above us, else the hull (Balázs)
+        ld a,(dc_al)
+        add a,128
+        ld c,4                  ; stern: more than 18 m aft
+        cp 128-18
+        jr c,.sc
+        dec c                   ; engine room: 18 .. 8 m aft
+        cp 128-8
+        jr c,.sc
+        ld c,0                  ; bow: 14 m forward and more
+        cp 128+14
+        jr nc,.sc
+        ld c,2                  ; battery room: 4 .. 14 m forward
+        cp 128+4
+        jr nc,.sc
+        dec c
+        ld a,(sub_depth+1)
+        cp (ix+2)
+        jr nc,.sc
+        ld c,5
+.sc:    ld a,b
+        call add_damage_z
         ld a,COL_RED
         ld (flash_col),a
         ld a,6

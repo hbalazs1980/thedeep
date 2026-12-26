@@ -192,7 +192,7 @@ li_entry:
         jr nz,.n7               ; Force K (MR_FLAGS SUBS(1) | FK | RET)
         ld a,11
         ld (mis_rec+MR_FLAGS),a
-        call xc_allies_init
+        call al_go
         ; close by, so they can join in (Balazs 2026-12-17: "mire ideérnek, én
         ; elsüllyesztem egyedül"): the U-class 1.8 km north-west on her station,
         ; Force K waiting at sea 3.2 km south-south-west instead of in harbour
@@ -235,7 +235,7 @@ li_entry:
         jr nz,.n8
         ld a,128
         ld (mis_rec+MR_FLAGS),a
-        jp xc_allies_init
+        jp al_go
 .n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
         jr nz,.n9               ; no torpedoes left, keeps up for a while
         ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
@@ -587,11 +587,17 @@ am_entry:
         ld hl,0xFFFF
         ld (fl_cell),hl         ; floor_d recomputed at once
         call xc_clock_tod
-        call xc_allies_init
+        call al_go
         ld a,(game_mode)
         cp GM_TUT
         ret nz
         jp li_entry
+
+; the friendly units and the Italian submarines (alin.asm)
+al_go:  ld a,D_ALIN
+        ld hl,mis_tab
+        call dat_p2
+        jp mis_tab
 
 ; (brfc overlay since 2026-12-16 22:30, run after wx_entry at new_game)
 ; new game: sometimes a hospital ship crosses the area

@@ -29,6 +29,6 @@ if part == 'uni':
     for o_, v in ((0, 210), (11, 88)):
         for i in range(11): b[12 + 4 * (o_ + i) + 1] |= (v >> i & 1) << 4
     open(e.d + '/thedeep.log', 'wb').write(b); e.goto(2); e.key('SPACE', 400); e.key('ESC', 400); e.goto(3); e.key('SPACE', 500); e.goto(1); e.key('SPACE', 900)
-    F.start('uni', 'A teljes karrier jutalma: előléptetések, valódi kitüntetések, különleges jelvények'); F.sec(7); F.end(); e.key('SPACE', 500); e.goto(3); e.key('SPACE', 500); e.goto(2); e.key('SPACE', 900)
+    F.start('uni', 'A teljes karrier jutalma: rendfokozat és kitüntetések'); F.sec(7); F.end(); e.key('SPACE', 500); e.goto(3); e.key('SPACE', 500); e.goto(2); e.key('SPACE', 900)
     F.start('flag', 'Saját Jolly Roger: minden győzelem egy új jel a lobogón'); F.sec(6); F.end()
 print('done', flush=True); e.p.kill()

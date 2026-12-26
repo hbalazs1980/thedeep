@@ -3,7 +3,7 @@ import sys; from film import *
 part = sys.argv[1]
 if part == 'wx':
     e = game(1024, 'hu', 4, 'vwx'); F = Film(e); noconv(e); clr(e); boat(e, 32000, 32000, 0xC0); hour(e, 14)
-    for nm, sea, fog, cap in (('wx_calm', 1, 0, 'Változó időjárás: élénk szél,'), ('wx_gale', 3, 3, 'vihar esővel,'), ('wx_fog', 0, 1, 'reggelre pedig köd')):
+    for nm, sea, fog, cap in (('wx_calm', 1, 0, 'Változó időjárás: derült idő,'), ('wx_gale', 3, 3, 'vihar esővel,'), ('wx_fog', 0, 1, 'reggelre pedig köd')):
         for _ in range(2): boat(e, 32000, 32000, 0xC0, 4, 5, 2); e.poke('sea_state', sea); e.poke('fog', fog); e.poke('wx_t', 240); hour(e, 14 if sea else 7)
         quiet(e); e.poke('force_full', 2); e.w(20); F.start(nm, cap); F.sec(5); F.end()
 if part == 'att':
@@ -35,7 +35,7 @@ if part == 'dir':                                            # torpedo director 
     def st(): boat(e, 32000, 32000, 0, 12); e.poke('peri_up', 1); ship(e, 0, 1, 32000, 30000, 85, 0)
     st(); e.w(60); e.key('N', 40); st(); quiet(e); print(e.b('td_f'))
     k2 = lambda i: st() if i % 25 == 0 else None
-    F.start('dir', 'Saját torpedóirányító: hajótípus, útszög, távolság, sebesség')
+    F.start('dir', '8, 9, 0: torpedóirányító, a cél adataiból előtartást számol')
     for j in range(5): F.key('28', 45); print('td_f', e.b('td_f'))
     F.sec(2); F.end()
 print('done', flush=True); e.p.kill()

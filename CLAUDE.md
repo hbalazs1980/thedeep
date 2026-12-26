@@ -936,6 +936,22 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 313 (Balázs 2026-12-26 22:31 - 23:09: depth charges seen, damage where they burst; gun visible by day; viaduct; ships before land; gun and splash sounds)
+- dcs record (ships.asm, 8 bytes): +0 state (1 sinking, 2..6 = seconds since it went off), +1 depth, +2 set depth, +3/+4 x, +5 picture counter, +6/+7 y.
+  dc_al = metres forward of amidships at the burst: < -18 stern, -18..-8 engine, -8..4 tower (set depth not deeper than us) or hull, 4..14 battery, >= 14 bow (add_damage_z).
+  Damage points as before: (75 - d) / 4 + 2 within 75 m.
+- extp.asm ex_build runs in phases (render_ext.ph): charges to port, the hull, charges to starboard; view2.asm .ag loops until .ph = 0.
+- alin.asm = DAT entry `alin` (friendly units, Italian boats at the start of a mission), read over mis_tab by brfl.asm al_go.  CODE3 IS MAPPED THERE: it may write only variables below 0x8000
+  (fk_eng, fk_out moved from code2 to vars.asm; before that they overwrote the "X" of port_lbl).
+- land.asm rs_bg (before every ship): hills (colour 2) behind the ship amidships, at the horizon or 10 rows higher -> tbl_colpat+2 = 0xF0, the ship's grey parts are drawn dark.  draw_plane
+  restores 0x0F.  sprc.asm: bit 7 of the key = dark picture.  10 rows higher because a dark shore may stand in front of the hills (enemy harbour).
+- mex.asm tg_li: 3-byte boxes (x0, x1, bit 7 falls / bits 4-6 height / bits 0-3 top); a box left of the middle (x1 < 0) is drawn mirrored too.  Viaduct: portals and gentle hillsides,
+  the battery on the right hill (its flash at 256*58+54, top 16).  tg_bs = the fireball.
+- sound.asm: FX_GUN also starts FX_THUMP on tone voice 1; sc_gun, sc_splash longer; sc_mg uses decay instead of silent steps (room).
+- sound.asm lies before the 256-byte aligned tables: when it grows past a page, page 0/1 jumps by 250 B.
+- Tests (tesztrobot): dcv.py (section by place), dcst.py (8 charges), gunv.py, brv.py, lnd.py (pictures), alt.py (units at the start), gsnd.py (loudness of gun and splash).  Pictures: test/doc/gen113.py.
+- Room: page 0/1 6 B, code2 3, code3 1, subc 6, subd 18, mex 7, gamc 9.
+
 ## BUILD 312 (Balázs 2026-12-26 21:48 "készíts egy aktuálisat" = a new demo video; two bugs found while filming)
 - shell.asm sh_land / subc.asm gs_miss: the texts y_gsho, y_gove are in code3 (tx_block), but post_msg ran with code2 in page 2: rubbish on the message line.  gs_miss now only
   returns DE, sh_land posts it with `yc_hl` (map_y keeps A).  RULE: y_* texts may be posted only with code3 mapped.

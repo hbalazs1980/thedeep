@@ -11,7 +11,234 @@
 ; ---- outside view: hull rows, damage, bubbles, Lewis gun -> list in dat_buf
 ; (dy, x0, x1, colour; 0x80 ends it).  The first byte is never 0xA5, so the
 ; coast cache kept there (coast.asm CD_REC) is seen as invalid.
+; ---- depth charges in the outside view (Balázs 2026-12-26: "A mélységi bombák
+; legyenek láthatóak oldalnézetben").  ex_build is run until ex_ph is 0 again: the
+; charges on our port side, our hull, those to starboard (we look from there), then
+; an empty list.  A charge gets a list and a centre column (ex_cx) of its own.
+ex_cx   equ render_ext.cx
+ex_ph   equ render_ext.ph
 ex_build:
+        ld hl,ex_ph             ; (view2.asm)
+        ld a,(hl)
+        inc (hl)
+        cp MAX_DC
+        jp z,ex_hull
+        push ix
+        ld de,dat_buf
+        ld (ex_row.wp+1),de
+        cp 2*MAX_DC+1
+        jr c,.c
+        ld (hl),0
+        jr .out
+.c:     ld c,0x80               ; port: bearing off the bow 128..255
+        cp MAX_DC
+        jr c,.p
+        sub MAX_DC+1
+        ld c,0
+.p:     add a,a
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        ld ix,dcs
+        add ix,de
+        ld a,(ix+0)
+        or a
+        call nz,ex_dc
+.out:   ld hl,(ex_row.wp+1)
+        ld (hl),0x80
+        pop ix
+        ret
+ex_dc:  push bc
+        call obj_delta
+        push de
+        push hl
+        call approx_dist
+        ld a,l
+        ld (.ds+4),a
+        ld a,h
+        or a
+        pop hl
+        pop de
+        jp nz,.x                ; 256 m and more
+        call atan2
+        pop bc
+        ld a,(sub_head+1)
+        ld b,a
+        ld a,h
+        sub b
+        ld b,a
+        xor c
+        rla
+        ret c                   ; the other side
+        push bc
+        ld a,b
+        call .ds                ; metres abeam
+        call abs_hl
+        pop bc
+        ld a,l
+        cp 75                   ; farther off it cannot hurt us
+        ret nc
+        ld a,b
+        add a,64
+        call .ds                ; metres along our hull, 3 px each
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de
+        ld de,160
+        add hl,de
+        ld (ex_cx+1),hl
+        ld a,(ix+1)             ; 3 rows per metre
+        ld hl,sub_depth+1
+        sub (hl)
+        ld l,a
+        sbc a,a
+        ld h,a
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de
+        ld a,(ext_by)
+        add a,20
+        ld e,a
+        ld d,0
+        add hl,de
+        ld a,h
+        or a
+        ret nz
+        ld a,l
+        cp 168
+        ret nc
+        sub 20                  ; near the picture (rows above it are 200..255)
+        ld b,a
+        ld a,(ix+5)             ; pictures since it went a step (15 rows) down
+        cp 14                   ; (ships.asm dc_one)
+        jr nc,.f
+        inc (ix+5)
+.f:     ld c,a
+        ld a,(ix+0)
+        dec a
+        jr nz,.b
+        ld a,b                  ; falling
+        add a,c
+        ld de,0xFD04            ; the drum: 6 x 4, lit from above
+        ld c,3
+        call ex_row
+        ld c,2
+        call ex_row
+        call ex_row
+        ld c,1
+        call ex_row
+        sub 8                   ; the bubble it leaves behind
+        ld c,3
+        ld de,0x0001
+        jr ex_row
+.x:     pop bc
+        ret
+.ds:    call sin_a
+        ld hl,0
+        jp mulsin
+; gone off: a white flash that grows, then its bubbles rise for some seconds
+.b:     ld e,a                  ; 1: the flash, 2.. : seconds after it
+        dec a
+        add a,a
+        add a,a                 ; they rise
+        neg
+        add a,b
+        ld l,a                  ; centre row
+        ld d,16
+        ld b,e
+        dec b
+        jr nz,.r1               ; the first second: radius 2 .. 16
+        inc c
+        inc c
+        ld d,c
+.r1:    ld a,d                  ; D radius, E = -r .. r, C row, B 0 = flash
+        neg
+        ld e,a
+        add a,l
+        ld c,a
+.rl:    push bc
+        push de
+        call rnd
+        ld l,a
+        ld a,b
+        or a
+        ld a,l
+        jr z,.fl
+        and 31                  ; bubbles: one short span at a random place
+        sub 16
+        ld d,a
+        ld a,l
+        rlca
+        rlca
+        rlca
+        and 7
+        cp b                    ; fewer and fewer
+        jr c,.sk
+        srl a
+        add a,d
+        jr .dr
+.fl:    and 1                   ; the flash: a ragged edge
+        ld l,a
+        ld a,e
+        or a
+        jp p,.q
+        neg
+.q:     ld h,a                  ; half width: 1.5 r - |row|, at most r
+        ld a,d
+        srl a
+        add a,d
+        sub h
+        cp d
+        jr c,.w
+        ld a,d
+.w:     add a,l
+        neg
+        ld d,a
+        neg
+.dr:    ld e,a
+        ld a,c
+        ld c,3
+        call ex_row
+.sk:    pop de
+        pop bc
+        inc c
+        ld a,e
+        inc e
+        cp d
+        jr nz,.rl
+        ret
+; row A of the picture, x D .. E from the centre, colour C -> the list; under the
+; water only.  A + 1 comes back
+ex_row: cp VIEW_H
+        jr nc,.n
+        ld hl,ext_ys            ; 0xFF: the surface is above the picture
+        ld l,(hl)
+        inc l
+        cp l
+        jr c,.n
+        ld hl,ext_by
+        push af
+        sub (hl)
+.wp:    ld hl,0
+        ld (hl),a
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),c
+        inc hl
+        ld (.wp+1),hl
+        pop af
+.n:     inc a
+        ret
+; the hull
+ex_hull:
+        ld hl,160
+        ld (ex_cx+1),hl
         push ix
         ld de,dat_buf
         ld hl,ext_hull
@@ -222,10 +449,11 @@ ext_palette:
         xor a
         jr .d0
 .dp:    sub (hl)
-.d0:    srl a
-        srl a
-        srl a
-        srl a                   ; level 0..15
+.d0:    rrca
+        rrca
+        rrca
+        rrca
+        and 15                  ; level 0..15
         ld l,a
         ld h,0
         ld de,ext_water
@@ -384,165 +612,6 @@ ext_hull:
         db 0x80
         INCLUDE "gen/extdmg.inc"
         ASSERT 4*(36+XD_MAX+5)+1 <= DAT_BUFSZ-32    ; the rest is for ex_rise, which stops when it is full
-
-; ---- mission start (allies_init; moved from subc / subd in BUILD 297: panel_init
-; has just loaded this overlay)
-; place the friendly units of the mission (ships already cleared)
-al_init3:
-        call al_ini
-        jp es_init
-al_ini:
-        xor a
-        ld (fk_eng),a
-        ld (fk_out),a           ; career and free patrol set MR_FLAGS
-        ld ix,ships+ALLY_SLOT*SH_SIZE
-        ld a,(mis_rec+MR_FLAGS)
-        and MF_SUBS
-        rrca
-        jr z,.fk
-        ld b,a
-        ld c,0                  ; index on the patrol line
-.sl:    push bc
-        ld a,T_ALLYSUB
-        ld (ix+SH_TYPE),a
-        ld a,TY_HP
-        call ty_get
-        ld (ix+SH_HP),a
-        ld (ix+SH_STATE),AS_WAIT
-        ld (ix+SH_DROPS),8      ; torpedoes on board
-        ld a,c
-        ld (ix+SH_TONS),a       ; name index
-        ; patrol line across the convoy route, 10 km apart, centred on the map
-        ld a,c
-        ld l,a
-        ld h,0
-        ld de,10000
-        call mul_hl_de
-        ld de,22000
-        add hl,de               ; across: 22000, 32000, 42000
-        ex de,hl
-        ld hl,32000             ; along: middle of the area
-        ld a,(mis_rec+MR_CDIR)
-        cp 2
-        jr c,.ew
-        ex de,hl                ; N-S route: line runs west-east
-.ew:    ld (ix+3),l
-        ld (ix+4),h
-        ld (ix+6),e
-        ld (ix+7),d
-        ld (ix+SH_OFFX),l
-        ld (ix+SH_OFFX+1),h
-        ld (ix+SH_OFFY),e
-        ld (ix+SH_OFFY+1),d
-        call rnd
-        ld (ix+SH_HEAD),a
-        ld (ix+SH_THEAD),a
-        ld (ix+SH_PING),a
-        ld de,SH_SIZE
-        add ix,de
-        pop bc
-        inc c
-        djnz .sl
-.fk:    ld a,(mis_rec+MR_FLAGS)
-        and MF_FORCEK
-        ret z
-        ; Force K: a light cruiser and a destroyer waiting in Grand Harbour
-        ld a,T_CRUISER
-        ld c,3
-        call .fku
-        ld a,T_ALLYDD
-        ld c,4
-.fku:   ld (ix+SH_TYPE),a
-        ld a,c
-        ld (ix+SH_TONS),a
-        ld a,TY_HP
-        call ty_get
-        ld (ix+SH_HP),a
-        ld (ix+SH_STATE),AS_WAIT
-        ld hl,PORT_X+1200
-        ld a,c
-        cp 4
-        jr nz,.fx
-        ld hl,PORT_X+2200
-.fx:    ld (ix+3),l
-        ld (ix+4),h
-        ld hl,PORT_Y-600
-        ld (ix+6),l
-        ld (ix+7),h
-        ld (ix+SH_HEAD),64
-        ld (ix+SH_THEAD),64
-        ld de,SH_SIZE
-        add ix,de
-        ret
-
-es_init:
-        ld a,(mis_rec+MR_FLAGS) ; DMG: depth-charged before the start
-        rla
-        jr nc,.nd
-        ld hl,sec_cond+1
-        ld (hl),45              ; tower
-        inc hl
-        inc hl
-        ld (hl),38              ; engine room
-        inc hl
-        inc hl
-        ld (hl),52              ; hull
-        call dmg_recalc
-.nd:    ld a,(mis_rec+MR_FLAGS)
-        and F_ESUB|F_ESUB2
-        ret z
-        ld b,1
-        cp F_ESUB|F_ESUB2
-        jr nz,.one
-        inc b
-.one:   ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
-.l:     ld a,(ix+SH_TYPE)
-        or a
-        jr nz,.n
-        push bc
-        call es_place
-        pop bc
-        dec b
-        ret z
-.n:     ld de,-SH_SIZE
-        add ix,de
-        ld a,ixl
-        cp low (ships+(ALLY_SLOT-1)*SH_SIZE)
-        jr nz,.l
-        ret
-; IX = free slot: an Italian boat 10+ km from us, surfaced, heading for a waypoint
-es_place:
-        ld (ix+SH_TYPE),T_ESUB
-        ld (ix+SH_HP),1
-        ld (ix+SH_DROPS),4
-        ld (ix+SH_TONS),9       ; hundreds of tons (Adua class ~700 t surfaced)
-        ld (ix+SH_OFFY),40
-.try:   call esi_rnd
-        ld (ix+3),e
-        ld (ix+4),d
-        call esi_rnd
-        ld (ix+6),e
-        ld (ix+7),d
-        call obj_delta
-        call approx_dist
-        ld a,h
-        cp 10000/256
-        jr c,.try
-        call esi_rnd            ; its first waypoint (subd.asm es_way, es_rnd:
-        ld (ix+SH_TX),e         ; another segment)
-        ld (ix+SH_TX+1),d
-        call esi_rnd
-        ld (ix+SH_TY),e
-        ld (ix+SH_TY+1),d
-        ret
-esi_rnd:
-        call rnd
-        ld e,a
-        call rnd
-        and 0xBF
-        add a,0x20
-        ld d,a
-        ret
 
 ; ---- a torpedo left while the director was set (mex.asm mx_draw; C = byte
 ; bearing of its gate): keep the estimate and the truth, i.e. the nearest

@@ -5,7 +5,7 @@ def put(e, fl, dx, dy, hd=64, sp=2, y0=28000):
     x, y = X + dx, y0 + dy; ship(e, 15, 0, x, y, hd, sp, o17=fl, o32=1, o30=2, o21=4, o27=0); e.poke('ships+%d' % SL, 10)
 if part == 'sch':                                            # schooner and deck gun
     e = game(1024, 'hu', 9, 'vsc'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 12); boat(e, X, 28000, 0, 4); put(e, 2, -70, -1250); quiet(e); e.w(30)
-    F.start('sch', 'Szkúnerek viszik az utánpótlást a part mentén. B: binokulár'); F.sec(2); F.key('B', 90); F.key('B', 15); F.cap('G: fedélzeti löveg. Z / X: irányzás, ↑ ↓: lőtáv, SPACE: tűz'); F.key('G', 40); F.hold('DOWN', 400, None) if 0 else e.c('down ' + K['DOWN']); F.until(lambda: e.w16('gs_rng') <= 1100, 400); e.c('up ' + K['DOWN']); F.r(5)
+    F.start('sch', 'Szkúner viszi az utánpótlást. B: binokulár'); F.sec(2); F.key('B', 90); F.key('B', 15); F.cap('G: löveg. Z / X: irányzás, ↑ ↓: lőtáv, SPACE: tűz'); F.key('G', 40); F.hold('DOWN', 400, None) if 0 else e.c('down ' + K['DOWN']); F.until(lambda: e.w16('gs_rng') <= 1100, 400); e.c('up ' + K['DOWN']); F.r(5)
     for n in range(9):
         d = e.w16('ships+%d' % (SL + 20)); b = deg(e.w16('ships+513') - X, e.w16('ships+516') - 28000); t = (b + .5) / 360 * 256
         r = e.w16('gs_rng'); w = d if n else e.w16('gs_rng')
@@ -36,12 +36,12 @@ if part == 'air':                                            # Lewis gun against
 if part == 'life':
     e = game(1024, 'hu', 9, 'vli'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 12); e.poke('conv_wait', 0, 0); e.w(700); noconv(e)
     f = lambda: (boat(e, X, 28000, 0, 4), put(e, 64, -12, -130, 64, 0), e.poke('ships+%d' % (SL + 28), 90))
-    f(); e.w(60); f(); quiet(e); F.start('life', 'Túlélők mentőcsónakban. Álljunk meg mellettük, és kikérdezzük őket'); F.sec(5); e.poke('ships+%d' % (SL + 18), 80)
+    f(); e.w(60); f(); quiet(e); F.start('life', 'Túlélők mentőcsónakban: megállunk, és kikérdezzük őket'); F.sec(5); e.poke('ships+%d' % (SL + 18), 80)
     print(F.until(lambda: g(e, 17) & 128, 500, lambda i: i % 20 == 0 and e.poke('sub_spd', 0, 0)), log(e)); F.cap('Megmondják, merre ment tovább a konvoj'); F.sec(5); F.key('TAB', 100); F.end()
 if part == 'radio':
     e = game(1024, 'hu', 9, 'vra'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 7); boat(e, X, 28000, 0, 4); put(e, 33, -40, -620, 64, 2); quiet(e)
-    F.start('radio', 'Halászbárkák: békésnek látszanak, de némelyiken rádió van'); F.sec(3); F.key('B', 75); print(g(e, 17), g(e, 18)); 
-    F.until(lambda: g(e, 17) & 8, 200); e.poke('ships+%d' % (SL + 18), 2); F.cap('Ez jelentett minket: hamarosan repülő vagy romboló jön'); F.until(lambda: g(e, 17) & 128, 300); print(log(e)); F.sec(5); F.end()
+    F.start('radio', 'Halászbárka: békésnek látszik, de rádió is lehet rajta'); F.sec(3); F.key('B', 75); print(g(e, 17), g(e, 18)); 
+    F.until(lambda: g(e, 17) & 8, 200); e.poke('ships+%d' % (SL + 18), 2); F.cap('Ez elárult minket: hamarosan jön a repülő és a romboló'); F.until(lambda: g(e, 17) & 128, 300); print(log(e)); F.sec(5); F.end()
 if part in ('moon', 'dark'):
     e = game(1024, 'hu', 31, 'v' + part); F = Film(e); noconv(e); clr(e); calm(e); e.poke('moon0', 16 if part == 'moon' else 1); boat(e, X, X, 0, 4); hour(e, 23, 31, 0); hd = 117; ux, uy = math.sin(math.radians(165)), -math.cos(math.radians(165))
     def f():
@@ -49,14 +49,14 @@ if part in ('moon', 'dark'):
         for k, (t, dx, dy) in enumerate(((1, -330, 3000), (2, 260, 3100), (1, -40, 2950), (3, 560, 3000))): ship(e, k, t, int(X + ux * dy - uy * dx), int(X + uy * dy + ux * dx), 53, 6); e.poke('ships+%d' % (34 * k + 28), 190)
     f(); e.w(100); f(); quiet(e)
     if part == 'moon':
-        F.start('moon', 'Éjszaka, telihold: a hold alatt 3 km-ről is látszik a konvoj'); F.sec(4); F.key('B', 100); F.key('B', 5); F.end()
+        F.start('moon', 'Telihold: a konvoj 3 km-ről is látszik a holdfényben'); F.sec(4); F.key('B', 100); F.key('B', 5); F.end()
     else:
         F.start('dark', 'Újhold: ugyanez a konvoj láthatatlan. Y: radar (1943-tól)'); F.sec(4); F.key('B', 60); F.key('B', 5); F.key('Y', 25); F.key('SPACE', 150); F.key('Y', 5); F.end()
 if part == 'train':
     e = game(1024, 'hu', 4, 'vtr'); F = Film(e); noconv(e); clr(e); hx, hy = 59 * 256, 13 * 256; e.poke('moon0', 13); e.poke('tg_ms', 1)
     f = lambda: (calm(e), boat(e, hx + 1500, hy, 192, 4)); f(); hour(e, 23, 0); e.poke('clk_min', 0); e.poke('tg_ms', 1); e.poke('tg_h', 4); f(); quiet(e)
-    F.start('train', 'Parti célpontok: lőszervonat a hídon, a parti út mentén'); kp = lambda i: i % 10 == 0 and (e.poke('clk_min', 0), e.poke('clk_sec', 30), e.poke('sea_state', 0))
-    F.sec(3, kp); F.key('B', 60); F.key('B', 10); F.key('G', 50); F.cap('A fedélzeti löveggel lőjük, amíg a parti üteg be nem lövi magát')
+    F.start('train', 'Parti célpont: lőszervonat a vasúti hídon'); kp = lambda i: i % 10 == 0 and (e.poke('clk_min', 0), e.poke('clk_sec', 30), e.poke('sea_state', 0))
+    F.sec(3, kp); F.key('B', 60); F.key('B', 10); F.key('G', 50); F.cap('A löveggel lőjük, közben a parti üteg ránk tüzel')
     e.c('down ' + K['DOWN']); F.until(lambda: e.w16('gs_rng') <= 1525, 300, kp); e.c('up ' + K['DOWN']); r = e.w16('gs_rng'); F.r(5)
     for n in range(12):
         e.poke('tg_h', max(e.b('tg_h'), 4) if not e.b('tg_h') & 128 else e.b('tg_h')); F.key('SPACE', 45); print(n, e.b('tg_h'), r, e.b('tg_ms'))
@@ -65,6 +65,6 @@ if part == 'train':
 if part == 'ultra':
     e = game(1024, 'hu', 9, 'vul'); F = Film(e); clr(e); calm(e); boat(e, 20000, 40000, 0, 4); hour(e, 12); e.poke('conv_wait', 0, 0); e.w(700); e.poke('moon0', 13)
     boat(e, 20000, 40000, 0, 4); P3(e, 'ul_c', e.b('conv_num')); P3(e, 'ul_w', 1); e.poke('clk_sec', 52); quiet(e)
-    F.start('ultra', 'Ultra-jelentés: a megfejtett rádióüzenetek szerint itt vonul át a konvoj'); print(F.until(lambda: e.b('ul_h'), 400), log(e)); F.sec(4); F.key('TAB', 125); F.key('TAB', 15)
+    F.start('ultra', 'Ultra-jelentés: megtudjuk, hol és mikor halad át a konvoj'); print(F.until(lambda: e.b('ul_h'), 400), log(e)); F.sec(4); F.key('TAB', 125); F.key('TAB', 15)
     F.cap('H: feladat, tippek, rádiónapló, holdfázis'); F.key('H', 150); F.end()
 print('done', flush=True); e.p.kill()

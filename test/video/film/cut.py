@@ -6,11 +6,11 @@ B = os.environ.get('BUILD', '312')
 K = lambda *t: ('card',) + t
 P = [K('THE DEEP', 'Tengeralattjáró-szimulátor Enterprise 128-ra', 'Málta, 1940–1944 · bemutató · BUILD ' + B),
  ('splash', 0, 125), ('menu', 0, 440), ('cine',), ('brief',),
- K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('echo',), ('bot',),
+ K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('echo',), ('bot', 170, None),
  K('Hírek a konvojról', 'titkosszolgálati jelentés érkezik'), ('ultra',),
  K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',),
  K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc',),
- K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air',), ('wx_calm',), ('wx_gale',), ('wx_fog',),
+ K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air', 0, 690), ('wx_calm',), ('wx_gale',), ('wx_fog',),
  K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('train',),
  K('Különleges bevetések', 'hat egyedi feladat külön kitüntetésekért'), ('list',), ('photo',), ('mines',), ('char',), ('char2', -390, None), ('raid', 130, None), ('raid2',),
  K('Hazatérés', 'értékelés, újság, kitüntetések'), ('deb',), ('route0',), ('route',), ('news',), ('uni',), ('flag',),
@@ -30,7 +30,7 @@ def piece(a):
     vf = ['trim=start_frame=%d:end_frame=%d' % (a, b), 'setpts=PTS-STARTPTS', 'scale=1536:1200:flags=neighbor', 'pad=1536:1300:0:0:black']
     for i, (x, t) in enumerate(J['caps']):
         e = J['caps'][i + 1][0] if i + 1 < len(J['caps']) else 10 ** 9; x, e = max(x, a), min(e, b)
-        if x < e and t: vf.append(text(n, i, t, min(40, int(1480 / (.6 * len(t)))), 'white', '1250-text_h/2', ":enable='between(n,%d,%d)'" % (x - a, e - a - 1)))
+        if x < e and t: vf.append(text(n, i, t, min(42, int(1480 / (.6 * len(t)))), 'white', '1250-text_h/2', ":enable='between(n,%d,%d)'" % (x - a, e - a - 1)))
     soft = lambda j: P[k][0] in SOFT and 0 <= j < len(P) and P[j][0] in SOFT
     if not soft(k - 1): vf.append('fade=t=in:st=0:d=0.25')
     if not soft(k + 1): vf.append('fade=t=out:st=%.2f:d=0.25' % (L / 25 - .25))

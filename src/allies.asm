@@ -27,10 +27,6 @@ MF_FORCEK   equ 0x08
 ; ---------------------------------------------------------------------
 ; the friendly units' logic lives in the subc overlay (src/subc.asm, page 3
 ; = SEG_VB 0x2800): these stubs run it through zc_hl
-allies_init:
-        ld hl,al_init3          ; and the Italian submarines (extp.asm)
-        ld a,SEG_PN
-        jr zc_go
 esub_tick:                      ; IX = Italian submarine (subd.asm)
         ld hl,es_tick3
         jr zc_hl
@@ -54,7 +50,7 @@ zc_go:  ld (.t+1),a
 ; the same with the subr overlay (page 3 = SEG_VA; ally_tick above falls
 ; into zc_hl, so this one stays after it)
 zq_hl:  ld a,SEG_VA
-        jp zc_go
+        jr zc_go
 ; panel.asm: restore a panel rect from the copy: B = y0, C = rows, E = byte x0,
 ; D = bytes (rows 48.. : chart bytes only)
 restore_rect:
@@ -115,7 +111,7 @@ prop_go:
         ret nz
         ld hl,prop_scan
         ld a,SEG_PN
-        jp zc_go
+        jr zc_go
 ; IX = ship: NZ if it is a submerged enemy submarine (A only)
 es_sub: ld a,(ix+SH_TYPE)
         cp T_ESUB
@@ -271,7 +267,5 @@ al_hits:    db 0
 al_f:       db 0
 al_d:       dw 0
 al_p:       dw 0
-fk_eng:     db 0
-fk_out:     db 0
 fk_x:       dw 0
 fk_y:       dw 0

@@ -182,7 +182,9 @@ fire_mg:
         jp yc_hl
 
 ; draw the plane in the periscope / bridge picture: air.asm dp3 (code3 overlay)
-draw_plane:
+draw_plane:                     ; (right after the ships)
+        ld a,0x0F               ; colour 2 as it was (rs_bg)
+        ld (tbl_colpat+2),a
         ld a,(title_mode)       ; the title picture has no plane (air.asm may
         or a                    ; not be loaded)
         ret nz

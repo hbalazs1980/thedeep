@@ -766,9 +766,6 @@ xc_load_game:   call map_x
 xc_clock_tod:   call map_x
                 call clock_tod
                 jp map_y
-xc_allies_init: call map_x
-                call allies_init
-                jp map_y
 xj_title_screen: call map_x
                 jp title_screen
 xc_rv_panel:    call map_x            ; mission_end: the panel's chart calls code2

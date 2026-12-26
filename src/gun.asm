@@ -262,16 +262,25 @@ gs_draw:
         rrca
         and 63
         add a,2
+        ld d,a
+        add a,160
+        ld l,a
+        ld a,160
+        sub d
         ld e,a
         ld d,0
-        ld hl,160
-        or a
-        sbc hl,de
+        ld h,d                  ; DE = 160 - w, HL = 160 + w
         push hl
-        ld hl,160
-        add hl,de
-        pop de                  ; DE = 160 - w, HL = 160 + w
+        push de
         ld a,1
+        call hline
+        pop de
+        pop hl
+        pop bc
+        push bc
+        dec hl                  ; grey, the right edge in the shade (Balázs
+        dec hl                  ; 2026-12-26: "nappal nagyon rosszul látszik")
+        ld a,2
         call hline
         pop bc
         inc b
@@ -372,9 +381,6 @@ gs_draw:
 .r24:   ld bc,24*256+4
         jp at_rowcol
 .sk:    ld ix,(gs_last)         ; no range: that ship is sinking (Balázs)
-        ld a,ixh
-        or ixl
-        ret z
         ld a,(ix+SH_TYPE)
         or a
         ret z
@@ -391,10 +397,7 @@ gs_draw:
 gs_bx:  ld a,(hl)
         or a
         ret z
-        push hl
-        ld hl,gs_rb
-        add a,(hl)
-        pop hl
+.rb:    add a,0
         ld b,a
         inc hl
         ld c,(hl)
@@ -416,7 +419,7 @@ gs_bx:  ld a,(hl)
 ; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
 ; (each table first marks the text rows 24..31 as drawn, colour 0 at the
 ; left edge, so the view clears an old "CÉL TÁVJA" line)
-gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1
+gs_gbx: db 24,8,0,2,0,  114,14,116,204,2,  100,28,140,180,1,  101,27,140,177,2
         ; telescope (Balázs 2026-12-21: more realistic than the grey bar):
         ; a tube along the barrel, narrowing towards the horizon, a light
         ; stripe on its top, the bracket on the breech and the
@@ -424,13 +427,13 @@ gs_gbx: db 24,8,0,2,0,  100,28,140,180,1,  114,14,116,204,1
         db 92,4,125,129,2,  96,5,123,131,2,  92,9,125,126,3
         db 103,3,131,141,1,  101,6,117,135,1,  103,2,123,129,2,  0
 ; the Lewis from behind: drum magazine, receiver, the two spade grips
-gs_lbx: db 24,8,0,2,0,  94,6,132,188,1,  100,12,150,170,1
-        db 110,8,140,146,1,  110,8,174,180,1,  0
+gs_lbx: db 24,8,0,2,0,  94,6,132,188,2,  100,12,150,170,2
+        db 110,8,140,146,2,  110,8,174,180,2,  0
 ; the ring sight, radius 11 round (160, gs_rb + 13), and its bead
 gs_ring: db 2,1,154,166,3,  24,1,154,166,3,  8,11,148,150,3,  8,11,170,172,3
         db 4,3,150,153,3,  4,3,167,170,3,  19,3,150,153,3,  19,3,167,170,3
         db 12,2,159,161,3,  0
-gs_rb:  db 0
-gs_last: dw 0                   ; the ship last ranged in the sight
+gs_rb   equ gs_bx.rb+1
+gs_last: dw ships                   ; the ship last ranged in the sight
 gs_mz:  db 0                    ; muzzle row of the big gun
 

@@ -812,6 +812,31 @@ nl_star:
         ret
 
 ; render_ship ends here: gun flash, fires, the shaded stern light
+; land behind the ship: her colour 2 becomes 1, she is one dark shape, else her
+; upperworks vanish in the hills of the same colour (Balázs 2026-12-26: "a hajó
+; egyes részei levegőben lebegni látszanak").  BC, HL = for sc_go
+rs_bg:  push hl
+        ld hl,(rs_xc)           ; the picture right above the horizon, amidships
+        srl h
+        rr l
+        srl h
+        rr l
+        ld de,WIN+(HORIZON-1)*ROWB
+        add hl,de
+        ld a,(hl)
+        cp 0x0F                 ; four pixels of colour 2: land
+        jr z,.l
+        ld de,-10*ROWB          ; a dark shore may stand before the hills:
+        add hl,de               ; look at the height of the funnel too
+        ld a,(hl)
+        cp 0x0F
+.l:     pop hl
+        ld a,0xF0
+        jr z,.d
+        cpl
+.d:     ld (tbl_colpat+2),a
+        jp sc_go
+
 ship_lights:
         ld ix,(rs_ship)
         ld a,(ix+SH_FLASH)
@@ -854,11 +879,8 @@ ship_lights:
         ld a,(ix+SH_TYPE)
         cp T_DESTROYER
         ret nc
-        ld l,(ix+SH_DIST)
-        ld h,(ix+SH_DIST+1)
-        ld de,3000
-        or a
-        sbc hl,de
+        ld a,(ix+SH_DIST+1)
+        cp 12                   ; 3072 m
         ret nc
         ld hl,(rs_left)
         ld a,(rs_mir)

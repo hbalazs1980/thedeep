@@ -26,7 +26,6 @@ gun_draw:
         or a
         jr z,.f1
         dec (hl)
-        set 1,c
 .f1:
         ld hl,(hl_ymin)
         push hl
@@ -69,25 +68,22 @@ gun_draw:
         push bc
         cp c
         jr nz,.er
-        push hl
         or a
         sbc hl,de
-        pop hl
+        add hl,de
         jr z,.ne
-.er:    ld de,-10               ; wipe the old box
+.er:    dec a                   ; the Lewis was not there: nothing to wipe
+        jr nz,.ne
+        ld de,-10               ; wipe the old box
         add hl,de
         ex de,hl
-        ld hl,20
-        or a
-        jr z,.e1
         ld hl,GN_LX+30
-.e1:    add hl,de
+        add hl,de
         ld bc,GN_Y*256+20
         xor a
         call fill_box
 .ne:    pop bc                  ; the 12-pdr is no longer drawn from the bridge
                                 ; (Balázs 2026-12-17: "vegyük le"; the sight still shows it)
-        res 1,c
         dec c
         jr nz,.out
         ld hl,(gd_gx)

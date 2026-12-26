@@ -1023,31 +1023,8 @@ tg_draw:
         ld hl,tg_sb
         jr c,.l
         ld hl,tg_sd
-.l:     ld a,(hl)               ; x0, x1, top (4 m units; bit 7: falls), height
-        cp 0x7F
-        jr z,.e
-        inc hl
-        ld (tg_x0),a
-        ld a,(hl)
-        inc hl
-        ld (tg_x1),a
-        ld a,(hl)
-        inc hl
-        ld c,(hl)
-        inc hl
-        or a
-        jp p,.k
-        and 0x7F
-        ld b,a
-        ld a,(tg_st)
-        rlca
-        jr c,.l
-        ld a,b
-.k:     push hl
-        ld e,1
-        call tg_box
-        pop hl
-        jr .l
+.l:     ld e,1
+        call tg_li
 .e:     call tg_trn             ; the train: engine and five wagons
         jr nc,.nt
         sub 32
@@ -1066,7 +1043,7 @@ tg_draw:
         sub 5
         ld (tg_x0),a
         add a,32                ; only what is on the viaduct
-        cp 60
+        cp 68                   ; (the hillsides hide the rest)
         jr nc,.t2
         ld a,c
         sub 8
@@ -1138,20 +1115,17 @@ tg_draw:
         or a
         jr z,.nb
         dec (hl)
-        ld hl,256*4-3
-        ld (tg_x0),hl
-        ld a,11
-        ld c,6
+        ld hl,tg_bs
         ld e,3
-        call tg_box
+        call tg_li
 .nb:    ld hl,tg_mf             ; the battery's muzzle flash
         ld a,(hl)
         or a
         jr z,.ns
         dec (hl)
-        ld hl,256*36+32          ; (at the end of her barrel)
+        ld hl,256*58+54          ; (at the end of her barrel)
         ld (tg_x0),hl
-        ld a,5
+        ld a,16
         ld c,3
         ld e,3
         call tg_box
@@ -1232,19 +1206,6 @@ tg_box: ld b,a
         jr nz,.w
         inc hl
 .w:     pop bc
-        bit 7,h                 ; right end off the left side
-        ret nz
-        bit 7,d
-        jr z,.l
-        ld de,0
-.l:     ld a,d                  ; left end off the right side (320)
-        cp 2
-        ret nc
-        dec a
-        jr nz,.c
-        ld a,e
-        cp 64
-        ret nc
 .c:     ld a,1
         jp fill_box
 ; A (signed, 4 m units) -> HL = pixels
@@ -1260,14 +1221,67 @@ tg_px:  or a
         rr l
         djnz .s
         ret
-; the viaduct: 240 m of arches 32 m high; the depot: three tanks
-tg_sb:  db -34,-9,8,1,  9,34,8,1,  -9,9,0x88,1
-        db -31,-29,7,7,  -21,-19,7,7,  -11,-9,7,7,  -1,1,0x87,7
-        db 9,11,7,7,  19,21,7,7,  29,31,7,7
-        db -28,-22,7,1,  -18,-12,7,1,  -8,8,0x87,1,  12,18,7,1,  22,28,7,1
-        db 38,49,2,2,  41,46,4,2,  36,41,4,1,  0x7F     ; the battery: pit, shield, barrel
-tg_ff:  db 6,9,7,10
-tg_u:   dw 0
-tg_x0:  db 0
-tg_x1:  db 0
-tg_st:  db 0
+; the boxes of a list (tg_sb), E = colour
+tg_li:  ld a,(hl)
+        cp 0x7F
+        ret z
+        inc hl
+        ld (tg_x0),a
+        ld a,(hl)
+        inc hl
+        ld (tg_x1),a
+        ld a,(hl)
+        inc hl
+        ld b,a
+        or a
+        jp p,.k
+        ld a,(tg_st)
+        rlca
+        jr c,tg_li
+.k:     push hl
+        push de
+        push bc
+        ld a,b
+        and 15
+        ld l,a
+        xor b
+        rrca
+        rrca
+        rrca
+        rrca
+        and 7
+        jr nz,.g
+        ld a,l
+.g:     ld c,a
+        ld a,l
+        call tg_box
+        pop bc
+        pop de
+        ld hl,(tg_x0)           ; a box left of the middle: its mirror image too
+        xor a
+        sub l
+        ld l,h
+        ld h,a                  ; H = -x0
+        xor a
+        sub l                   ; A = -x1
+        bit 7,l
+        ld l,a
+        ld (tg_x0),hl
+        pop hl
+        jr nz,.k
+        jr tg_li
+; the viaduct: 240 m of arches 32 m high.  At each end the line runs through a
+; portal straight into a hillside that slopes gently away (Balázs 2026-12-26:
+; "itt miért ér véget a híd?", "a domb túl meredek, hogy jön le ott a vonat?");
+; the battery stands on the right hill.  The depot (vars.asm): three tanks.
+; x0, x1, then bit 7: falls, bits 4-6: height (0: down to the water), bits 0-3:
+; top; a box left of the middle (x1 < 0) is drawn on the right too
+tg_bs:  db -5,-3,0x1C,  -1,2,0x7E,  -3,4,0x5C,  -6,7,0x28,  0x7F  ; the burst
+tg_sb:
+        db -34,-9,0x18,  -9,9,0x98,  -31,-29,0x07,  -21,-19,0x07
+        db -11,-9,0x07,  -1,1,0x87
+        db -33,-27,0x17,  -23,-17,0x17,  -13,-7,0x17,  -3,3,0x97
+        db -38,-34,0x0D,  -50,-38,0x0C,  -76,-50,0x0D,  -88,-76,0x0B
+        db -100,-88,0x08,  -112,-100,0x05,  -127,-112,0x02
+        db 60,71,0x1E,  63,68,0x2F,  58,63,0x1F
+        db 0x7F

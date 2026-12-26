@@ -561,7 +561,7 @@ render_ext:
         call hline
 .nw:    ld hl,ext_ships         ; train.asm (code3): ships at the surface,
         call yc_hl              ; behind our boat
-        ld hl,ex_build          ; hull + damage + Lewis gun -> a list in dat_buf
+.ag:    ld hl,ex_build          ; hull + damage + Lewis gun -> a list in dat_buf
         ld a,SEG_PN             ; (extp.asm)
         call zc_go
         ld hl,dat_buf
@@ -595,11 +595,15 @@ render_ext:
         sbc a,a
         ld h,a
         push bc
-        ld bc,160
+.cx:    ld bc,160               ; (a depth charge: its own centre)
         add hl,bc
         pop bc
         ret
-.hd:    ; periscope raised
+.ph:    db 0                    ; which list comes next (extp.asm)
+.hd:    ld a,(.ph)              ; charges on our port side, the hull, those to
+        or a                    ; starboard: 0 = that was the last list
+        jr nz,.ag
+        ; periscope raised
         ld a,(peri_up)
         or a
         jr z,.np2

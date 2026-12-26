@@ -673,7 +673,7 @@ render_ship:
         ld b,h
         ld c,l                  ; step
         call fast_chk           ; H = shift of the first entry (fast.asm)
-        call sc_go              ; a picture kept ready? (sprc.asm)
+        call rs_bg              ; a picture kept ready? (sc_go, sprc.asm)
         call nc,rs_draw
 .done:  call map_x              ; back to the in-game code
         jp ship_lights

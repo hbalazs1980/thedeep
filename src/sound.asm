@@ -21,6 +21,7 @@ FX_WIND     equ 15
 FX_RASP     equ 16
 FX_SQUEAL   equ 17
 FX_SONAR    equ 18
+FX_THUMP    equ 19              ; the body of the gun's bang (snd_play)
 
 PAN_C       equ 0
 PAN_L       equ 1
@@ -57,6 +58,13 @@ snd_init:
 
 ; A = effect, B = pan
 snd_play:
+        cp FX_GUN               ; the deck gun: a low thump under the roar
+        jr nz,.g                ; (Balázs 2026-12-26: "legyen komolyabb
+        push af                 ; dördülés")
+        ld a,FX_THUMP
+        call snd_play
+        pop af
+.g:
         push hl
         push de
         push ix
@@ -324,6 +332,7 @@ fx_table:
         db 2 : dw sc_rasp : db 0
         db 1 : dw sc_squeal : db 0
         db 0 : dw sc_sonar : db 0
+        db 1 : dw sc_thump : db 0
 
 ; step: frames, freq(2), vol, decay, slide
 ; distant sonar through the hull (SETTINGS: SONAR PING): the ping dies away
@@ -362,18 +371,22 @@ sc_dchg:    db 2 : dw 20 : db 40,0,0
             db 0
 ; alarm bell: fast alternating strikes
 sc_bell:
-        REPT 10
+        REPT 9
             db 2 : dw 40 : db 50,4,0
             db 2 : dw 43 : db 50,4,0
         ENDR
             db 0
-sc_gun:     db 2 : dw 100 : db 63,0,0
-            db 24 : dw 600 : db 55,2,15
+; the 12-pounder: a hard crack, the bang, then thunder rolling away
+sc_gun:     db 2 : dw 40 : db 63,0,0
+            db 4 : dw 420 : db 63,0,40
+            db 14 : dw 800 : db 63,1,30
+            db 45 : dw 1300 : db 48,1,10
+            db 0
+sc_thump:   db 13 : dw 900 : db 63,4,110
             db 0
 sc_mg:
         REPT 8
-            db 2 : dw 60 : db 45,0,0
-            db 2 : dw 60 : db 0,0,0
+            db 4 : dw 60 : db 45,15,0
         ENDR
             db 0
 sc_plane:   db 100 : dw 900 : db 46,0,0     ; aero engines: a low drone (~140 Hz) on a tone voice
@@ -381,7 +394,12 @@ sc_plane:   db 100 : dw 900 : db 46,0,0     ; aero engines: a low drone (~140 Hz
 sc_creak:   db 40 : dw 2500 : db 30,0,-20
             db 30 : dw 1800 : db 30,1,20
             db 0
-sc_splash:  db 25 : dw 20 : db 40,2,1
+; a shell falls into the sea: a dull plunge, the column shoots up, then it
+; comes down again as heavy rain (Balázs: "komolyabb csobbanás")
+sc_splash:  db 3 : dw 600 : db 50,0,60
+            db 8 : dw 90 : db 52,0,-8
+            db 22 : dw 26 : db 46,1,1
+            db 30 : dw 48 : db 29,1,1
             db 0
 sc_far:     db 4 : dw 400 : db 30,0,0
             db 60 : dw 700 : db 30,0,6

@@ -23,7 +23,7 @@ if part == 'brief':
     F.start('brief', 'Eligazítás a karrierküldetés előtt, saját zenével'); F.sec(6); F.key('SPACE', 40); F.cap('A parancs: feladat, időkeret, bónuszfeladat'); F.sec(4); F.end()
 if part == 'cine':
     s = open('/tmp/dt/cin.py').read(); a = s.index('fr=[]'); sys.argv = ['cin.py', '0', '1024', 'hu']; s = s[:a].replace("'C%d'%sc", "'V%d'%sc"); s = s.replace("e.key('SPACE',2)\n", "e.key('SPACE',300); e.c('clearaudio'); e.key('SPACE',2)\n", 1) if "e.key('SPACE',2)\n" in s else 1/0; exec(s); e.d = d; F = Film(e)
-    F.start('cine', 'Karrier 1940 és 1944 között: animált történelmi jelenetek a fordulópontokon')
+    F.start('cine', 'Karrier 1940-től 1944-ig: animált történelmi jelenetekkel')
     for i in range(480):
         F.r(1)
         if i > 100 and i % 10 == 0 and e.b('scr_n16') != 19: break
