@@ -24,7 +24,10 @@ if part == 'dc':
     hunt = True; F.start('dc', 'Halljuk a csavarzajt: egy romboló halad el felettünk'); L = []
     def tr():
         L.append((F.f, e.b('ships+1'), e.w16('ships+3') - X, e.w16('ships+6') - X, e.b('damage'), e.peek('sec_cond', 6))); return False
-    F.until(lambda: tr() or e.b('damage') > 8, 700, keep); F.cap('Mélységi bombák! A sérülés a hajótesten is látszik'); 
+    F.until(lambda: tr() or e.b('damage') > 8, 700, keep); F.cap('Mélységi bombák! Ahol robbannak, ott sérül meg a hajó'); 
+    def drop(k, al, ab, st): x, y = X + ab, X - al; e.poke('dcs+%d' % (8 * k), 1, 6, st, x & 255, x >> 8, 0, y & 255, y >> 8)
+    F.sec(1, keep)                                                # the rest of her pattern, as she runs along above us
+    for k, (al, ab, st) in enumerate(((4, 5, 28), (-10, -4, 37), (-22, 4, 32), (-34, -4, 40))): drop(4 + k, al, ab, st); F.r(22, keep)
     for q in range(4): F.sec(4, keep); tr()
     print(*L[::12], sep='\n'); print(L[-1])
     F.cap('5: olajat lökünk ki, hogy azt higgyék, elsüllyedtünk'); hunt = False; n = e.b('rl_n'); F.key('5' if 0 else 'K5', 20); F.sec(12, keep); tr(); print(L[-1]); F.cap('D: sérülésjelentés'); F.key('D', 125); F.end()

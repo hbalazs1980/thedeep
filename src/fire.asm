@@ -109,9 +109,6 @@ sf_one:
         ld b,5
 .tg:    push bc
         push hl
-        call rnd
-        and 3
-        ld c,a
         ld hl,sf_th
         ld e,b
         ld d,0
@@ -119,6 +116,9 @@ sf_one:
         ld d,(hl)
         ld a,(sf_fh)
         ld e,a
+        call rnd                ; ragged: the taller the more
+        and e
+        ld c,a
         xor a
 .mu:    add a,e
         dec d
@@ -152,11 +152,8 @@ sf_one:
         cp 17
         jr nc,.m1               ; below band 16: never coloured
         ld hl,sf_band
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
+        ld e,a                  ; (D = 0 from .mu)
+        add hl,de
         ld (hl),1
         ld a,2
         ld (sf_any),a
@@ -182,12 +179,14 @@ sf_one:
         pop bc
         djnz .tg
         ; smoke from the top of the flames
+        ld hl,sf_fh             ; (2 1/2 fh up: it must not cut them flat)
+        ld a,(hl)
+        srl a
+        add a,(hl)
+        add a,(hl)
+        ld c,a
         ld a,(sf_wl)
-        dec a
-        ld hl,sf_fh
-        sub (hl)
-        jp c,.nx
-        sub (hl)
+        sub c
         jp c,.nx
         ld c,a                  ; flames under water: smoke from the water
         ld a,(sf_wat)
@@ -212,7 +211,8 @@ sf_one:
         ld b,0                  ; r = 0 ..
 .sm:    ld a,(sf_y)
         sub b
-        jr c,.nx                ; above the top row
+        cp 20
+        jr c,.nx                ; the rows of the bearing stay readable
         push bc
         ld (sf_row),a
         ; top quarter: every other row only (the plume thins out)

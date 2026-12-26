@@ -168,7 +168,8 @@ menu_draw:
         inc c
         dec b
         jp nz,.it
-        ld de,s_mhint
+        ld de,s_mhint_hu
+        call ov_lang
         ld b,12
         ld a,2
         jp scr_ctext
@@ -351,7 +352,8 @@ career_menu:                    ; NEW GAME -> CAREER: always a new career
         ld hl,cf_def
         call lsel
         xor a
-        ld de,s_mcnew
+        ld de,s_mcnew_hu
+        call ov_lang
         call menu_run
         or a
         jr nz,.back             ; BACK / ESC

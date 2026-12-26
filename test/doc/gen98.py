@@ -53,9 +53,9 @@ else:                                                            # bottom, coast
     for k in range(60):
         f(); e.w(20)
         if e.b('tg_ms') & 128: break
-    e.w(20); save('battery')
+    e.w(20)                                                      # (the picture of the battery: gen99.py e)
     D = (229 * 256, 217 * 256); f = lambda: at(D[0], D[1] - 1800, 128)
-    dl(12, 3, f); B(); f(); e.poke('msg_timer', 1, 0); e.w(40); save('depot4'); B()
+    dl(12, 3, f); B(); f(); e.poke('msg_timer', 1, 0); e.w(40); save('depot4'); e.poke('tg_h+3', 0x84); f(); e.poke('msg_timer', 1, 0); e.w(60); save('depotfire'); e.poke('tg_h+3', 0); B()
     at(X + 4000, Y + 3000, 192); e.w(60); e.key('TAB', 300); e.key('N', 200); save('map'); e.key('TAB', 100)
     e.poke('tg_ms', 1); f = lambda: at(X + 2000, Y, 192); dl(23, 12, f); day(23, 14, 58); e.poke('msg_timer', 1, 0); e.w(110); save('trainmsg')
     f = lambda: at(X + 1500, Y, 192); B(); day(23, 0, 20); f(); e.poke('msg_timer', 1, 0); e.w(40); save('train4'); B()
@@ -68,5 +68,5 @@ else:                                                            # bottom, coast
             e.w(6)
             if e.b('tg_h') & 128: break
         if e.b('tg_h') & 128: break
-    e.w(15); save('boom'); e.key('G', 60); f(); B(); f(); e.poke('msg_timer', 1, 0); e.w(60); save('down4')
+    e.w(15); save('boom'); e.key('G', 60); f(); B(); f(); e.poke('msg_timer', 1, 0); e.poke('tg_fl', 0); e.w(60); save('down4')
 e.p.kill()

@@ -1070,63 +1070,55 @@ tg_draw:
         ld c,1
         ld e,3
         call tg_box
-.nt:    ; fire and smoke where it was destroyed
-        ld a,(tg_st)
+.nt:    ld a,(tg_st)
         rlca
         jr nc,.nf
-        ld a,(frame_cnt)
-        ld hl,tg_ff
-        srl a
-        srl a
-        and 3
-        ld e,a
-        ld d,0
-        add hl,de
-        ld a,(hl)
-        push af
-        ld hl,256*4-3           ; -3, 3
-        ld (tg_x0),hl
-        ld c,a
-        ld e,3
-        call tg_box
-        pop af
-        ld b,3                  ; smoke: three puffs, drifting to the right
-        ld c,6
-.sm:    push bc
-        ld a,c
-        ld hl,tg_x0
-        ld (hl),a
-        add a,8
-        inc hl
-        ld (hl),a
-        ld a,c
-        add a,a
-        add a,6
-        ld c,4
+        ; destroyed: broken ends hang into the gap, rubble below, and the
+        ; flames and smoke of a burning ship (fire.asm); higher while it
+        ; blows up (Balázs 2026-12-26: "ezt nem tudom értelmezni")
+        ld a,(tg_n)
+        cp 3
+        ld hl,tg_br
         ld e,1
-        call tg_box
-        pop bc
-        ld a,c
-        add a,5
-        ld c,a
-        djnz .sm
-.nf:    ld hl,tg_fl             ; a shell bursts
+        call c,tg_li
+.nf:    ld hl,tg_fl             ; a shell bursts, or it blows up
         ld a,(hl)
         or a
-        jr z,.nb
-        dec (hl)
-        ld hl,tg_bs
-        ld e,3
-        call tg_li
+        ld a,12
+        jr nz,.b
+        ld a,(tg_st)
+        rlca
+        jr nc,.nb
+        ld a,7
+        jr .h
+.b:     dec (hl)
+.h:     call tg_px
+        ld a,l
+        srl a
+        srl a
+        ld d,a                  ; rs_off: the flames rise from the ground
+        ld e,HORIZON+1
+        ld (rs_wl),de
+        ld (rs_h),hl            ; (a byte; rs_l follows)
+        ld a,46
+        call tg_px
+        ld (rs_l),hl
+        ld a,-20
+        call tg_pc
+        ld (rs_left),hl
+        push ix
+        ld ix,tg_sb+2           ; (bytes that read as a sinking warship)
+        call ship_fire
+        pop ix
 .nb:    ld hl,tg_mf             ; the battery's muzzle flash
         ld a,(hl)
         or a
         jr z,.ns
         dec (hl)
-        ld hl,256*58+54          ; (at the end of her barrel)
+        ld hl,256*80+74         ; a jet at the end of her barrel
         ld (tg_x0),hl
-        ld a,16
-        ld c,3
+        ld a,10
+        ld c,1
         ld e,3
         call tg_box
 .ns:    ; the gun sight: its range, as of a ship (AIMING AID)
@@ -1159,11 +1151,9 @@ tg_draw:
         jp gs_draw.pd
 
 ; box tg_x0 .. tg_x1, A = top above the water, C = height (4 m units), E = colour
-tg_box: ld b,a
-        ld a,e
-        ld (.c+1),a
+tg_box: ld hl,.c+1
+        ld (hl),e
         push bc
-        ld a,b
         call tg_px              ; top row
         ld a,l
         cp HORIZON-24           ; the text rows stay free
@@ -1179,8 +1169,7 @@ tg_box: ld b,a
         pop af
         ld b,a
         ld c,l
-        inc c
-        ld a,b                  ; not below the horizon
+        inc c                   ; not below the horizon
         add a,c
         cp HORIZON+2
         jr c,.h
@@ -1190,14 +1179,10 @@ tg_box: ld b,a
 .h:     pop hl
         push bc
         ld a,(tg_x1)
-        call tg_px
-        ld de,(cd_xc)
-        add hl,de
+        call tg_pc
         push hl
         ld a,(tg_x0)
-        call tg_px
-        ld de,(cd_xc)
-        add hl,de
+        call tg_pc
         ex de,hl
         pop hl
         or a
@@ -1208,6 +1193,11 @@ tg_box: ld b,a
 .w:     pop bc
 .c:     ld a,1
         jp fill_box
+; A (signed, 4 m units) -> HL = its column
+tg_pc:  call tg_px
+        ld de,(cd_xc)
+        add hl,de
+        ret
 ; A (signed, 4 m units) -> HL = pixels
 tg_px:  or a
         jp p,.p
@@ -1273,15 +1263,15 @@ tg_li:  ld a,(hl)
 ; the viaduct: 240 m of arches 32 m high.  At each end the line runs through a
 ; portal straight into a hillside that slopes gently away (Balázs 2026-12-26:
 ; "itt miért ér véget a híd?", "a domb túl meredek, hogy jön le ott a vonat?");
-; the battery stands on the right hill.  The depot (vars.asm): three tanks.
+; the two guns of the battery stand on the terrace of the right hill.  The depot (vars.asm): three tanks.
 ; x0, x1, then bit 7: falls, bits 4-6: height (0: down to the water), bits 0-3:
 ; top; a box left of the middle (x1 < 0) is drawn on the right too
-tg_bs:  db -5,-3,0x1C,  -1,2,0x7E,  -3,4,0x5C,  -6,7,0x28,  0x7F  ; the burst
 tg_sb:
         db -34,-9,0x18,  -9,9,0x98,  -31,-29,0x07,  -21,-19,0x07
         db -11,-9,0x07,  -1,1,0x87
         db -33,-27,0x17,  -23,-17,0x17,  -13,-7,0x17,  -3,3,0x97
-        db -38,-34,0x0D,  -50,-38,0x0C,  -76,-50,0x0D,  -88,-76,0x0B
-        db -100,-88,0x08,  -112,-100,0x05,  -127,-112,0x02
-        db 60,71,0x1E,  63,68,0x2F,  58,63,0x1F
+        db -38,-34,0x0C,  -50,-38,0x0B,  -76,-50,0x08,  -88,-76,0x07
+        db -100,-88,0x06,  -112,-100,0x04,  -127,-112,0x02
+        db 53,57,0x2A,  57,62,0x1A,  65,69,0x2A,  69,74,0x1A      ; two guns
         db 0x7F
+tg_br:  db -9,-7,0x17,  -7,-5,0x16,  -4,-1,0x02,  0x7F      ; the ruins

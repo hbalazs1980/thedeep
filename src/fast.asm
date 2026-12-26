@@ -555,6 +555,78 @@ en_near:
 .no:    xor a
         ret
 
+; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour
+; The clipping, the masks and the address are worked out once, by hline: its
+; .n is a RET meanwhile.  The rows below only repeat the span (BUILD 314).
+fill_box:
+        ld (fb_col),a
+        dec c                   ; one row
+        jp z,hline
+        inc c
+.lp:    push bc
+        push de
+        push hl
+        ld hl,0xFFC9            ; RET, and a mark: not drawn yet
+        ld (hline_nc.n),hl
+        pop hl
+        push hl
+        ld a,(fb_col)
+        call hline
+        ld a,0x3E               ; LD A,n
+        ld (hline_nc.n),a
+        ld a,(hline_nc.n+1)
+        inc a
+        jr nz,.on
+        pop hl                  ; clipped away: the next row
+        pop de
+        pop bc
+        inc b
+        dec c
+        jr nz,.lp
+        ret
+.on:    dec a
+        ld (.k+1),a
+        ld (fb_a),hl
+        pop hl
+        pop hl
+        pop hl                  ; H = y, L = height
+        dec l
+        ld a,(hline_lim+1)
+        dec a
+        sub h
+        cp l
+        jr nc,.f
+        ld l,a
+.f:     ld a,h
+        add a,l                 ; the last row
+        ld h,l
+        push hl
+        ld hl,hl_ymax
+        cp (hl)
+        jr c,.m
+        ld (hl),a
+.m:     pop af                  ; A = rows - 1
+        inc a
+        ld hl,(fb_a)
+.r:     push af
+        push hl
+        push de
+        push bc
+.k:     ld a,0
+        call hl_span
+        pop bc
+        pop de
+        pop hl
+        ld a,l
+        add a,ROWB
+        ld l,a
+        jr nc,.c
+        inc h
+.c:     pop af
+        dec a
+        jr nz,.r
+        ret
+
 ; hl_span (video.asm): D >= 32 middle bytes from HL, E = pattern, C = right mask.
 ; Pushed from the top down; an interrupt only writes its return address below
 ; SP, so the first two bytes are filled by hand at the end.

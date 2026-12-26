@@ -2,14 +2,14 @@
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 S = '/tmp/nv/seg/'; O = '/tmp/nv/cut/'; os.makedirs(O, exist_ok=True); FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-B = os.environ.get('BUILD', '312')
+B = os.environ.get('BUILD', '313')
 K = lambda *t: ('card',) + t
 P = [K('THE DEEP', 'Tengeralattjáró-szimulátor Enterprise 128-ra', 'Málta, 1940–1944 · bemutató · BUILD ' + B),
  ('splash', 0, 125), ('menu', 0, 440), ('cine',), ('brief',),
  K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('echo',), ('bot', 170, None),
  K('Hírek a konvojról', 'titkosszolgálati jelentés érkezik'), ('ultra',),
  K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',),
- K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc',),
+ K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc', 80, None),
  K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air', 0, 690), ('wx_calm',), ('wx_gale',), ('wx_fog',),
  K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('train',),
  K('Különleges bevetések', 'hat egyedi feladat külön kitüntetésekért'), ('list',), ('photo',), ('mines',), ('char',), ('char2', -390, None), ('raid', 130, None), ('raid2',),

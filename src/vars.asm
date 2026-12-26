@@ -33,6 +33,7 @@ hl_y:       db 0
 hl_ymin:    db 0
 hl_ymax:    db 0
 fb_col:     db 0
+fb_a:       dw 0
 
 txt_ptr:    dw 0
 txt_fg:     db 1
@@ -320,9 +321,8 @@ cg_tab:     db 59,13,0, 38,27,0, 18,35,0, 229,217,0 ; (0: view2.asm, no lighthou
 td_vt:  db 8,8,9,9,10           ; usual speeds
 td_sz:  db 16,18,13,9,7         ; TY_SIZE of the types
 tg_sd:
-        db -26,-11,0x86,  -7,8,0x88,  -26,-11,0x02,  -7,8,0x02,  17,19,0x49
-        db 60,71,0x0E,  63,68,0x2F,  58,63,0x1F,  0x7F
-tg_ff:  db 6,9,7,10             ; (mex.asm: the fire's height, what tg_box draws)
+        db -26,-11,0x86,  -7,8,0x88,  -26,-11,0x02,  -7,8,0x02,  17,19,0xC9
+        db 48,80,0x08,  53,57,0x2A,  57,62,0x1A,  65,69,0x2A,  69,74,0x1A,  0x7F  ; (its battery)
 tg_u:   dw 0
 tg_x0:  db 0
 tg_x1:  db 0

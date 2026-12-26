@@ -14,7 +14,8 @@ if part == 'sch':                                            # schooner and deck
             if abs(r - w) < 26: break
             F.key('UP' if r < w else 'DOWN', 1, 2)
         e.poke('peri_rel', int(t * 256) & 255, int(t) & 255); F.r(4); F.key('SPACE', 55); print(n, d, r, b, g(e, 31), g(e, 17), g(e, 1), g(e, 0))
-        if g(e, 1) == 2 or g(e, 0) == 0 or (g(e, 17) & 8 and n > 4): break
+        e.poke('ships+%d' % (SL + 32), 1)
+        if g(e, 1) == 2 or g(e, 0) == 0: break
     F.sec(9); F.end()
 if part == 'air':                                            # Lewis gun against a bomber
     e = game(1024, 'hu', 9, 'vai'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 12); boat(e, X, X, 0, 4); quiet(e)

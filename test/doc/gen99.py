@@ -57,13 +57,16 @@ elif part == 'b':                                                # escorts in pa
     for k in range(60): clean(e); e.poke('sub_depth', 0, 45); e.poke('sub_vz', 0, 0); e.w(12)
     e.key('TAB', 300); e.key('N', 100); e.key('N', 100); save('pairmap')
 elif part == 'e':                                                # the coast battery (beside the bridge at 59, 13), sprite pictures
-    X, Y = 59 * 256, 13 * 256; f = lambda h=192, d=1300: at(X + d, Y, h)
+    X, Y = 59 * 256, 13 * 256; f = lambda: at(X + 2300, Y - 256, 192)
     dl(12, 1, f); B()
     for k in range(200):
-        f(198); e.poke('ships+510', 0)
+        f(); e.poke('ships+510', 0)
         if e.b('tg_mf') and not e.b('flash_t'): break
         e.w(4)
-    f(198); e.w(30); e.poke('tg_mf', 40); e.w(6); save('batt4'); B()
+    f(); e.w(30); e.poke('tg_mf', 40); e.w(6); save('battery'); B()
+    from PIL import Image
+    D = '/tmp/sub/docs/img/'; shutil.move(D + 'v99_%s_battery.png' % lang, D + 'v98_%s_battery.png' % lang)
+    if lang == 'hu': Image.open(D + 'v98_hu_battery.png').crop((84, 50, 684, 200)).save(D + 'ingame/battery.png')
 else:                                                            # the newspaper: a smashed convoy, and a warship sunk with little tonnage
     M = {'c': (14, 1, 0, 0, 1), 'd': (212, 4, 3, 1, 0)}[part]
     if part == 'd': [e.poke('car_log+%d' % (4 * i), 160, 0, 3, 1) for i in range(9)]

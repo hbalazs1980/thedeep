@@ -341,9 +341,7 @@ STRINGS = [
  ('s_mrand', 'VÉLETLEN KÜLDETÉS', 'RANDOM MISSION'),
  ('s_mcar', 'KARRIER (35 KÜLDETÉS)', 'CAREER (35 MISSIONS)'),
  ('s_mback', 'VISSZA', 'BACK'),
- ('s_mcnew', 'MENTÉS NÉLKÜL A MOSTANI KARRIER ELVÉSZ!', 'THE CURRENT CAREER IS LOST IF NOT SAVED!'),   # Balázs 2026-12-21
  ('s_mccont', 'KARRIER FOLYTATÁSA', 'CONTINUE CAREER'),
- ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
  ('s_space', 'SPACE / TŰZ: TOVÁBB', 'SPACE / FIRE: CONTINUE'),
  # ---- briefing / debriefing
  ('s_dships', 'ELSÜLLYESZTVE:', 'SHIPS SUNK:'),
@@ -359,7 +357,6 @@ STRINGS = [
  ('p_hkey', 'H: FELADAT ÉS TIPP   K: BILLENTYŰK', 'H: TASK AND HINT   K: KEYS'),
  ('h_title', 'FELADAT ÉS TIPP', 'TASK AND HINT'),
  ('h_otut', 'KIKÉPZÉS, LECKE: 10', 'TRAINING LESSON: 10'),   # helpo.asm writes the number (Balázs)
- ('h_ret', 'UTÁNA TÉRJ VISSZA A KIKÖTŐBE.', 'THEN RETURN TO THE HARBOUR.'),
  ('h_prog', 'ÁLLÁS: ', 'PROGRESS: '),
  ('h_brt', ' BRT', ' GRT'),
  ('h_of', ' / ', ' / '),
@@ -786,6 +783,7 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('h_o6', 'TEDD PARTRA A FELDERÍTŐKET ÉJJEL!', 'LAND THE BEACH PARTY AT NIGHT!'),
                ('h_o7', 'MENTSD KI A GUMICSÓNAK PILÓTÁIT!', 'RESCUE THE AIRMEN IN THEIR DINGHY!'),
                ('h_o8', 'SÜLLYESSZ EL OLASZ TENGERALATTJÁRÓT:', 'SINK ITALIAN SUBMARINES:'),
+               ('h_ret', 'UTÁNA TÉRJ VISSZA A KIKÖTŐBE.', 'THEN RETURN TO THE HARBOUR.'),
                ('h_ofree', 'SZABAD ŐRJÁRAT: SÜLLYESSZ EL MINDENT!', 'FREE PATROL: SINK WHAT YOU CAN!'),
                # rt_chk, max. 33 characters after "RÁDIÓ: "
                ('x_bdone', 'RÁDIÓ: BÓNUSZFELADAT TELJESÍTVE!', 'RADIO: BONUS TASK DONE!'),
@@ -951,6 +949,10 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('wc_cl', 'KITISZTULT AZ ÉG', 'THE SKY HAS CLEARED'),
                ('wc_fg', 'KÖD SZÁLLT LE', 'FOG HAS COME DOWN'),
                ('wc_fl', 'FELSZÁLLT A KÖD', 'THE FOG HAS LIFTED')],
+       'men': [# menu.asm: moved out of page 0/1 for the faster fill_box (BUILD 314)
+ ('s_mcnew', 'MENTÉS NÉLKÜL A MOSTANI KARRIER ELVÉSZ!', 'THE CURRENT CAREER IS LOST IF NOT SAVED!'),   # Balázs 2026-12-21
+ ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
+               ],
        'fin': [
                ('s_fin1', 'GYŐZELEM! MEGNYERTÜK A HADJÁRATOT!', 'VICTORY! THE CAMPAIGN IS WON!'),
                ('s_fin2', 'A HMS UNDERTOW HAZATÉRT MÁLTÁRA', 'HMS UNDERTOW IS HOME IN MALTA'),

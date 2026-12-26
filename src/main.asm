@@ -676,6 +676,7 @@ GM_SZ   equ 1560
 gm_area:
         INCLUDE "menu.asm"
         INCLUDE "mflow.asm"
+        INCLUDE "gen/ovs_men.inc"
 menc_end:
         SAVEBIN "../build/dat/menc.bin",gm_area,menc_end-gm_area
         ASSERT menc_end-gm_area <= GM_SZ

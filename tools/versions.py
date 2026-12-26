@@ -13,6 +13,17 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('314', '2026. dec. 26.', '26 Dec 2026',
+  ['A leomló híd érthető képe: lobogó sárga-narancs lángok és füst, a pálya két letört vége és törmelék, a sárga négyszögek helyett (11)',
+   'A parti üteg két felismerhető löveg egy teraszon, a csövük végén torkolattűzzel (11, 14)',
+   'A felrobbant üzemanyagtároló is lobogva ég, és a kéménye is ledől (11)',
+   'A füst nem takarja el az irányt és a távolságot a kép tetején (11)',
+   'Gyorsabb rajzolás a löveg irányzékában és a partközeli hidaknál: 15–30%-kal több kép (20)'],
+  ['The falling bridge is easy to make out: flickering yellow and orange flames and smoke, the two broken ends of the line and rubble instead of yellow rectangles (11)',
+   'The shore battery is two recognisable guns on a terrace, with a flash at the muzzle (11, 14)',
+   'The fuel depot burns with flickering flames too after it blows up, and its chimney falls (11)',
+   'Smoke no longer covers the bearing and the range at the top of the picture (11)',
+   'Faster drawing in the gun sight and close to the bridges: 15–30% more pictures (20)']),
  ('313', '2026. dec. 26.', '26 Dec 2026',
   ['A mélységi bombák látszanak a külső nézetben: süllyednek, felrobbannak, buborékok szállnak fel utánuk (5)',
    'A hajó ott sérül meg, ahol a bomba robban, és a sérülés képe is ott látszik; a közeli robbanás is számít (5, 10)',

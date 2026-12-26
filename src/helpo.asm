@@ -67,7 +67,8 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
 .n1:    ld a,(mis_rec+MR_FLAGS)
         and 1
         jr z,.nr
-        ld de,h_ret
+        ld de,h_ret_hu
+        call ov_lang
         ld b,4
         ld c,1
         ld a,1

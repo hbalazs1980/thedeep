@@ -460,22 +460,6 @@ pset_lim: cp 200                 ; off the bitmap (also negative rows); TAB char
         ld (hl),a
         ret
 
-; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour
-fill_box:
-        ld (fb_col),a
-.lp:    push bc
-        push de
-        push hl
-        ld a,(fb_col)
-        call hline
-        pop hl
-        pop de
-        pop bc
-        inc b
-        dec c
-        jr nz,.lp
-        ret
-
 ; fast narrow box (hydrophone bars, ticks): DE = x0, L = width 1..4,
 ; B = y0, C = rows (>0), A = colour.  Same result as fill_box, row range tracked.
 vfill:
@@ -495,7 +479,7 @@ vfill:
         ld h,0
         add hl,de
         ld a,(vf_c)
-        jr fill_box
+        jp fill_box         ; (fast.asm)
 .xok:   ld a,b
         ld hl,hl_ymin
         cp (hl)

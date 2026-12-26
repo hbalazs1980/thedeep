@@ -936,6 +936,15 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 314 (Balázs 2026-12-26 23:31 "ezt továbbra sem tudom értelmezni": the burning bridge; Amiga picture 23:32: tunnel mouths, battery)
+- mex.asm tg_draw: fire and burst of a coast target = fire.asm ship_fire with the bridge's own rs_* values (height 7 units burning, 12 while tg_fl counts; rs_off = H/4 so that the flames
+  start at the ground).  IX = tg_sb+2: bytes that read as a sinking warship (SH_TYPE >= 3, SH_SINK 1..79): keep that when tg_sb changes.  tg_br = broken ends and rubble (viaducts only).
+- fire.asm: tongues vary by rnd & fh (were rnd & 3), smoke starts 2.5 fh up and stops below row 20 (bearing, range).  Applies to ships too.
+- Battery: two guns with barrels on the terrace of the right hill (top 8), flash 74..80 top 10; same place at the depot (tg_sd).  No tunnel box is drawn: the line runs into the hillside.
+- Tests (tesztrobot): brk.py (burst, fire), vbat.py (battery), vtun.py (whole viaduct), fbt.py (fill_box against a reference build, z80 module), brspd.py.  Room: page 0/1 10 B, code2 3, code3 2, mex 12, menc 193.
+- fill_box (now fast.asm, after the aligned tables): clips and works out masks once through hline, whose .n is patched to RET meanwhile; 37 % less time, same pixels.
+- s_mhint, s_mcnew moved to the menu overlay (gen.py OVS men), h_ret to dmgc: 112 B freed in page 0/1.
+
 ## BUILD 313 (Balázs 2026-12-26 22:31 - 23:09: depth charges seen, damage where they burst; gun visible by day; viaduct; ships before land; gun and splash sounds)
 - dcs record (ships.asm, 8 bytes): +0 state (1 sinking, 2..6 = seconds since it went off), +1 depth, +2 set depth, +3/+4 x, +5 picture counter, +6/+7 y.
   dc_al = metres forward of amidships at the burst: < -18 stern, -18..-8 engine, -8..4 tower (set depth not deeper than us) or hull, 4..14 battery, >= 14 bow (add_damage_z).
