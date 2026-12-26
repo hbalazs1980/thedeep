@@ -93,13 +93,11 @@ echo_tick:
         ld a,(echo_on)
         or a
         ret z
-        ld a,(clk_sec)
+        ld a,(clk_sec)          ; a new 8 seconds (the exact second is jumped
+        and 0xF8                ; over when time is accelerated)
         ld hl,echo_t
         cp (hl)
         ret z
-        and 7
-        ret nz
-        ld a,(clk_sec)
         ld (hl),a
         ; noisy trace: the stylus wanders a metre or two
         ld a,(frame_cnt)

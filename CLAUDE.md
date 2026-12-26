@@ -936,6 +936,12 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 312 (Balázs 2026-12-26 21:48 "készíts egy aktuálisat" = a new demo video; two bugs found while filming)
+- shell.asm sh_land / subc.asm gs_miss: the texts y_gsho, y_gove are in code3 (tx_block), but post_msg ran with code2 in page 2: rubbish on the message line.  gs_miss now only
+  returns DE, sh_land posts it with `yc_hl` (map_y keeps A).  RULE: y_* texts may be posted only with code3 mapped.
+- mtick.asm echo_tick: a sample at every new clk_sec & 0xF8 (it waited for clk_sec & 7 = 0, which accelerated time jumps over).
+- Demo video: test/video/film/ (film.py = recorder over tesztrobot nlib; s_*.py = scenes, each part an own emulator, run four at a time with par.sh; cut.py = captions, cards, cut).
+
 ## BUILD 311 (Balázs 2026-12-26 18:23 "1,2,3,4 utana melysegi teszt es kezikonyv upd screenshotokkal es readme upd.": moon, survivors, Ultra, fishing boats)
 - Rules, numbers, texts for all three versions: melyseg/.wip/hold_ultra_szabalyok.md.
 - moon.asm (code3): mo_tod once a game minute from clock_tod (range at night, place of the moon); moon0 = age + 1 (saved; 0 = take mo_ages, the real age of the mission's date).

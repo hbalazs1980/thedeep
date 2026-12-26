@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('312', '2026. dec. 26.', '26 Dec 2026',
+  ['Javítás: a löveg rövid és hosszú lövéseinél a LÖVEG: RÖVID! és LÖVEG: HOSSZÚ! üzenet jelenik meg az eddigi olvashatatlan jelek helyett (11)',
+   'Javítás: a mélységmérő gyorsított időben is 8 másodpercenként ír a szalagra, eddig a minták nagy része kimaradt (10)'],
+  ['Fix: short and long rounds of the deck gun show GUN: SHORT! and GUN: OVER! instead of unreadable characters (11)',
+   'Fix: the echo sounder writes its tape every 8 seconds in accelerated time too; most samples used to be left out (10)']),
  ('311', '2026. dec. 26.', '26 Dec 2026',
   ['Valódi hold: a küldetés napjának fázisa, kelése és nyugvása; holdfényben messzebbre látunk, és minket is messzebbről látnak (18)',
    'Halászbárkák a part előtt: némelyik rádión hívja a kísérőket és a bombázót (14)',

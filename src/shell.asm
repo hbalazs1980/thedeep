@@ -62,7 +62,10 @@ sh_land:
         ld a,40
         ld (sh_spl),a
         ld hl,gs_miss           ; subc.asm: message, splash foot
-        jp zc_hl
+        call zc_hl
+        ld a,3
+        ld hl,post_msg          ; with code3 mapped: SHORT / OVER are texts there
+        jp yc_hl
 
 ; from gun_draw (every bridge frame, before its own checks)
 sh_draw:

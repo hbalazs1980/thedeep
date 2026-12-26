@@ -457,9 +457,8 @@ gs_miss:
         jr z,.s
         ld b,HORIZON-10
 .s:     ld a,b
-        ld (gs_sb),a
-        ld a,3
-        jp zmsg                 ; post_msg, then SEG_VB back
+        ld (gs_sb),a            ; DE = message: shell.asm posts it, the y_ texts
+        ret                     ; are in code3 (rubbish on the line until BUILD 311)
 
 ; a plane spotted: alarm, normal time, its engines (from air.asm ar_rel via zc_hl)
 ar_spot:
