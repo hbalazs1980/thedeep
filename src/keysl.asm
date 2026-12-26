@@ -29,7 +29,7 @@ keys_list:
         ld b,a
         ld (km_col),bc          ; km_col, km_row
         ; clear the cell
-        ld de,km_blank+20
+        ld de,km_blank+19       ; 20 columns: the last letter of SPACE too
         ld a,1
         call scr_text
         pop hl

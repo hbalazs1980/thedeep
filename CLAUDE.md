@@ -925,3 +925,8 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - German ROM (Balázs 2026-12-26 "Nemet rommal megy a jatek?"): tesztrobot/ephb.cpp = headless emulator with brd.rom in segment 4 and basic21.rom in 5
   (EPH=ephb EP_EXOS=exos21.rom EP_NX=2 or exos24brd.rom EP_NX=4, EP_SK=1).  sp1.py 3 save, 5, ctm.py, save10.py pass on both; keys are read by place, so Y and Z
   are swapped.  EXOS 2.1 tests 1 MB of RAM for a minute: use EP_RAM=128 there.  les2.py is too fast for the menus at 128 KB (any ROM, any BUILD).
+
+## BUILD 308 (Balázs 2026-12-26 09:43 "A nemet rommal kapcsolatos tudnivalokat ird bele a kezikonyvbe egy kulon fejezetbe")
+- Manuals: chapter 24, German ROM and keyboard, stands after the <!--/versions--> mark (versions.py only writes chapter 23).  Of the game's keys Z / Y and
+  ; (labelled Ö) differ.  Pictures v108_*: made with ephb (see BUILD 307).
+- keysl.asm: a cell of the keys list is cleared on 20 columns (was 19: the E of SPACE stayed after a change).

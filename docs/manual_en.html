@@ -61,7 +61,7 @@ th kbd { color: #123; }
 1. About the game<br>2. Starting and requirements<br>3. Menus, difficulty, saving<br>4. Game modes and the career<br>
 5. The cabin: the game screen<br>6. The hydrophone<br>7. Views and the chart<br>8. Chart marks<br>9. Controls: keyboard and joystick<br>
 10. Handling the submarine<br>11. Weapons<br>12. Our boat: HMS UNDERTOW<br>13. British units: our comrades<br>14. The enemy: Italian and German ships, <b>ship recognition book</b><br>
-15. Fleet missions and the radio<br>16. The campaign: the story of the 35 missions<br>17. Harbour and resupply<br>18. Time of day, weather, time acceleration<br>19. Tactical tips<br>20. Technical notes<br>21. Sounds<br>22. Technology and challenges
+15. Fleet missions and the radio<br>16. The campaign: the story of the 35 missions<br>17. Harbour and resupply<br>18. Time of day, weather, time acceleration<br>19. Tactical tips<br>20. Technical notes<br>21. Sounds<br>22. Technology and challenges<br>23. What changed?<br>24. German ROM and German keyboard
 </div>
 
 <h2>1. About the game</h2>
@@ -75,7 +75,7 @@ dial gauges, glass-tube gauges, indicator lamps and a chart table. Weapons, spee
 <p class="note"><b>Quick start:</b> the one-page <b>"First patrol"</b> guide (THEDEEP_first_patrol.pdf) takes you through career mission 1 in seven steps, from leaving harbour to coming home. Every key on one page: the cheatsheet (THEDEEP_cheatsheet.pdf).</p>
 <h2>2. Starting and requirements</h2>
 <p><b>Requirement: an Enterprise 128 (128 KB RAM)</b>; no expansion is needed, but it also runs on expanded machines (e.g. 1 MB). EXOS 2.x and IS-BASIC are needed. At start the game checks that it gets the memory it needs: the three video segments and two free 16 KB segments for the two alternating parts of the program. If not, it says “128 KB FREE RAM NEEDED”.</p>
-<p><b>It also runs with the German (BRD) ROM</b> (tried in an emulator, EXOS 2.1 and 2.4). The game looks at the place of a key, not at its label: Y and Z are swapped on the German layout, so where this manual says <kbd>Z</kbd> press the key labelled Y, and the other way round (also when typing a name). SETTINGS / REDEFINE KEYS can change this (chapter 3).</p>
+<p><b>It also runs with the German (BRD) ROM</b>; chapter 24 tells about the swapped Y and Z keys.</p>
 <p><b>More memory: everything goes into RAM.</b> If the machine has more than 128 KB (an expanded machine, e.g. 512 KB or 1 MB), the game copies the THEDEEP.DAT file into free memory at start, while the opening screen is shown (except the history scenes, which are read when they start, about 1 second). After that it does not read the card or disk at all during a mission: pictures, texts, the language switch, the guided tours, the D and L pages and the mission screens come from memory, faster. This happens by itself; there is nothing to set. Start-up takes a little longer because of it. A full copy needs about 225 KB of free memory on top of the game's own parts (fourteen 16 KB segments: one for the copy routine, twelve for the file, and one the game leaves free for EXOS so that saving and the patrol log have room). If there is one more free segment, the game keeps the ship pictures it has already worked out there: near ships the picture is then drawn faster. With less free memory the start of the file goes into RAM and only the rest is read from disk. A 128 KB machine has no free segment, so there everything stays as before: the game reads the disk during play.</p>
 <p>The game consists of two files. Copy both into the same directory (SD card, disk):</p>
 <table><tr><th style="width:26%%">File</th><th>What it is</th></tr>
@@ -1721,7 +1721,8 @@ on the hydrophone only the changed part of the bars is redrawn, with a fast vert
 <h2 class="brk">23. What changed? Features by version</h2>
 <p>The newest version is on top. The number of your own version is in the top right corner of the opening screen (after “BUILD”). The number in brackets is the chapter of this manual that describes the feature. The list has the new things you can see in the game and the important fixes; the full list is in <code>changelog.txt</code> (in Hungarian) and in the git history. Versions before BUILD 195 did not show their number yet.</p>
 <table class="recog"><tr><th style="width:21%">Version</th><th>New features</th></tr>
-<tr><td><b>BUILD 307</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Faster hydrophone: about 16% more pictures while ships are heard, because only the changed parts of the bars are redrawn (20)</li><li>About 3% more pictures in harbour (20)</li><li>In the manual: German ROM and keyboard (2)</li></ul></td></tr>
+<tr><td><b>BUILD 308</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>New chapter in the manual: German ROM and German keyboard (24)</li><li>Fix: on the REDEFINE KEYS page the last letter of SPACE no longer stays behind after a change (3)</li></ul></td></tr>
+<tr><td><b>BUILD 307</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Faster hydrophone: about 16% more pictures while ships are heard, because only the changed parts of the bars are redrawn (20)</li><li>About 3% more pictures in harbour (20)</li></ul></td></tr>
 <tr><td><b>BUILD 306</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Faster game: about 50% more pictures at open sea, 30% near a convoy, at the coast and in the periscope, 20% in harbour, 12% on the hydrophone (20)</li><li>A ship passing over us shows in the outside view with its own drawing: freighter, destroyer, schooner, hospital ship, any type (7)</li><li>A completed special operation stays in the list in yellow but cannot be chosen; a failed one can be tried again (4)</li><li>Fix: the tops of the label letters no longer vanish beside a tall mast (7)</li></ul></td></tr>
 <tr><td><b>BUILD 305</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>CONTINUE CAREER opens a submenu: next career mission, special operations, back (3)</li><li>SPECIAL OPERATIONS moved here from the NEW GAME menu (4)</li></ul></td></tr>
 <tr><td><b>BUILD 304</b><br>25 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>TORPEDO FAULTS: ON / OFF switch in the settings, ON by default (3, 11)</li><li>Half as many faulty torpedoes: about 5% duds, about 1.6% erratic on normal difficulty (11)</li><li>An erratic torpedo is shown by a bell, a message and a sand coloured mark on the chart, and time goes back to X1 (8, 11)</li></ul></td></tr>
@@ -1751,4 +1752,25 @@ on the hydrophone only the changed part of the bars is redrawn, with a fast vert
 <tr><td><b>BUILD 1–15</b><br>14 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>The first version: cabin, periscope, hydrophone, torpedoes, gun, aircraft, career, briefing, music, saved games, Hungarian and English, joystick</li></ul></td></tr>
 </table>
 <!--/versions-->
+<h2 class="brk">24. German ROM and German keyboard</h2>
+<p><b>The game also runs with the German (BRD) ROM</b>; it needs no setting and no other file. We tried two set-ups in an emulator: EXOS 2.1 and the German ROM with 128 KB of memory, and the German EXOS 2.4 with 1 MB. Loading, playing, saving and loading a saved game worked on both. We have not tried a real German machine yet.</p>
+<h3>Loading</h3>
+<p>The same as elsewhere (chapter 2): <kbd>LOAD "THEDEEP.COM"</kbd>. The quotation mark is <kbd>SHIFT</kbd> + <kbd>2</kbd>; the colon (if you type the device name too) is <kbd>SHIFT</kbd> + <kbd>.</kbd> on the German layout. BASIC gives its messages in German, for example “nicht verstanden”. The game itself speaks English or Hungarian (SETTINGS / LANGUAGE); there is no German text.</p>
+<h3>Which key is where?</h3>
+<p>The game looks at the <b>place of a key</b>, not at its label. So you make the same movement as on an English machine, only the key has something else printed on it. Of the keys used in the game these three differ:</p>
+<table><tr><th style="width:24%">In this manual and in the game</th><th style="width:24%">Label on the German machine</th><th>What it does</th></tr>
+<tr><td><kbd>Z</kbd></td><td><kbd>Y</kbd></td><td>Turns the view, the deck gun, the machine gun and the radar aerial left (right is still <kbd>X</kbd>)</td></tr>
+<tr><td><kbd>Y</kbd></td><td><kbd>Z</kbd></td><td>Radar view on / off</td></tr>
+<tr><td><kbd>;</kbd></td><td><kbd>Ö</kbd></td><td>Echo sounder on / off from any view</td></tr></table>
+<p>Everything else is in the same place: the other letters, the digits, the arrows, <kbd>SPACE</kbd>, <kbd>ENTER</kbd>, <kbd>ESC</kbd> and the function keys. So nothing changes in the menus. The keys for turning left and right (labelled <kbd>Y</kbd> and <kbd>X</kbd> there) are still side by side.</p>
+<h3>If you would rather follow the labels</h3>
+<ol><li>Main menu: SETTINGS, then <b>REDEFINE KEYS</b>.</li>
+<li>Go to the line <b>VIEW LEFT</b> and press <kbd>ENTER</kbd>.</li>
+<li>Press the key <b>labelled <kbd>Z</kbd></b>. The RADAR line gets the other key by itself, so one step puts both in place.</li>
+<li><kbd>ESC</kbd> saves it in the file THEDEEP.KEY, and the game starts this way next time.</li></ol>
+<p>The list shows the labels of an English machine, so after the swap you see <kbd>Y</kbd> beside VIEW LEFT and <kbd>Z</kbd> beside RADAR. That is right: on the German machine these are the keys labelled <kbd>Z</kbd> and <kbd>Y</kbd>. <kbd>F1</kbd> on this page brings back the original keys.</p>
+<h3>Typing a name or a mission code</h3>
+<p>The place of the key also counts for the commander's name and for the code of a random mission (chapter 4), and redefining the keys does not change this: for the letter Z press the key labelled <kbd>Y</kbd>, for Y the one labelled <kbd>Z</kbd>. What you see on the screen is what counts. You can also choose the letters of the name with the arrows.</p>
+<figure class="half"><img src="img/v108_brd_basic.png"> <img src="img/v108_en_brd_keys.png"><figcaption>Figure 62 – Left: the German layout in IS-BASIC, each row typed without and with SHIFT. Right: the REDEFINE KEYS page after VIEW LEFT and RADAR have changed places.</figcaption></figure>
+
 </body></html>

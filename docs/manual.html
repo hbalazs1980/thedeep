@@ -62,7 +62,7 @@ th kbd { color: #123; }
 1. A játékról<br>2. Indítás és rendszerkövetelmény<br>3. Menük, nehézség, mentés<br>4. Játékmódok és karrier<br>
 5. A kabin: a játékképernyő<br>6. A hidrofon<br>7. Nézetek és a térkép<br>8. Térképjelölések<br>9. Irányítás: billentyűzet és joystick<br>
 10. A tengeralattjáró kezelése<br>11. Fegyverek<br>12. Saját hajónk: a HMS UNDERTOW<br>13. Brit egységek: a társaink<br>14. Az ellenség: olasz és német hajók, <b>hajófelismerő könyv</b><br>
-15. Flottás küldetések és rádió<br>16. A hadjárat: a 35 küldetés története<br>17. Kikötő, utánpótlás<br>18. Napszakok, időjárás, időgyorsítás<br>19. Taktikai tanácsok<br>20. Technikai megjegyzések<br>21. Hangok<br>22. A technológia és a kihívások
+15. Flottás küldetések és rádió<br>16. A hadjárat: a 35 küldetés története<br>17. Kikötő, utánpótlás<br>18. Napszakok, időjárás, időgyorsítás<br>19. Taktikai tanácsok<br>20. Technikai megjegyzések<br>21. Hangok<br>22. A technológia és a kihívások<br>23. Mi változott?<br>24. Német ROM és német billentyűzet
 </div>
 
 <h2>1. A játékról</h2>
@@ -78,7 +78,7 @@ A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli
 <p class="note"><b>Gyors kezdés:</b> az egylapos <b>„Első őrjárat”</b> útmutató (THEDEEP_elso_orjarat.pdf) hét lépésben végigvezet a karrier 1. küldetésén, a kikötőből indulástól a hazatérésig. Minden billentyű egy lapon: a puskalap (THEDEEP_puskalap.pdf).</p>
 <h2>2. Indítás és rendszerkövetelmény</h2>
 <p><b>Rendszerkövetelmény: Enterprise 128 (128 KB RAM)</b>, bővítés nem kell, de bővített gépen (pl. 1 MB) is fut. EXOS 2.x és IS-BASIC kell. A játék induláskor ellenőrzi, hogy megkapja-e a szükséges memóriát: a három videoszegmenst és két szabad 16 KB-os szegmenst a program két váltakozó részének. Ha nem, ezt írja ki: „128 KB SZABAD RAM KELL”.</p>
-<p><b>Német (BRD) ROM-mal is megy</b> (emulátorban próbálva, EXOS 2.1 és 2.4). A játék a billentyű helyét nézi, nem a feliratát: a német kiosztáson az Y és a Z fel van cserélve, ezért ahol a kézikönyv <kbd>Z</kbd>-t ír, ott az Y feliratú billentyű kell, és fordítva (névbeírásnál is). A BEÁLLÍTÁSOK / BILLENTYŰK oldalon átállítható (3. fejezet).</p>
+<p><b>Német (BRD) ROM-mal is megy</b>; a felcserélt Y és Z billentyűről a 24. fejezet ír.</p>
 <p><b>Több memória: minden a memóriába kerül.</b> Ha a gépben több memória van, mint 128 KB (bővített gép, pl. 512 KB vagy 1 MB), a játék induláskor, amíg a nyitókép látszik, a THEDEEP.DAT fájlt bemásolja a szabad memóriába (a történelmi átvezetőket kivéve, azokat az indulásukkor olvassa, kb. 1 másodperc). Ezután küldetés közben egyáltalán nem olvas a kártyáról vagy lemezről: a képek, a szövegek, a nyelvváltás, a bemutatók, a D és L lap és a küldetésképernyők a memóriából jönnek, gyorsabban. Ez magától történik, beállítani nem kell. Az indulás ezért kicsit tovább tart. A teljes másolathoz kb. 225 KB szabad memória kell a játék saját részein felül (14 darab 16 KB-os szegmens: egy a másoló rutinnak, tizenkettő a fájlnak, egyet pedig a játék szabadon hagy az EXOS-nak, hogy a mentéshez és a hadinaplóhoz legyen helye). Ha ezen felül is van még szabad szegmens, a játék oda teszi a már kiszámolt hajóképeket: ettől a hajók közelében gyorsabb a kép. Ha ennél kevesebb a szabad memória, a fájl eleje kerül a memóriába, és csak a többit olvassa a lemezről. 128 KB-os gépen nincs szabad szegmens, ott minden marad a régiben: a játék menet közben a lemezről olvas.</p>
 <p>A játék két fájlból áll. Mindkettőt ugyanabba a könyvtárba kell másolni (SD kártya, lemez):</p>
 <table><tr><th style="width:26%%">Fájl</th><th>Mi ez</th></tr>
@@ -1728,7 +1728,8 @@ a hidrofonon csak a csíkok megváltozott része rajzolódik újra, gyors függ�
 <h2 class="brk">23. Mi változott? Funkciók verziónként</h2>
 <p>A legújabb változat van felül. A saját változatod számát a nyitókép jobb felső sarkában látod („BUILD” után). A zárójeles szám a kézikönyvnek az a fejezete, ahol a funkció leírása van. A lista a játékban látható újdonságokat és a fontosabb javításokat tartalmazza; a teljes lista a <code>changelog.txt</code> fájlban és a git-előzményben van. A BUILD 195 előtti változatok még nem írták ki a számukat.</p>
 <table class="recog"><tr><th style="width:21%">Verzió</th><th>Új funkciók</th></tr>
-<tr><td><b>BUILD 307</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Gyorsabb hidrofon: kb. 16%-kal több kép, ha hajók hallatszanak, mert csak a megváltozott oszloprészek rajzolódnak újra (20)</li><li>A kikötőben kb. 3%-kal több kép (20)</li><li>A kézikönyvben: német ROM és billentyűkiosztás (2)</li></ul></td></tr>
+<tr><td><b>BUILD 308</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>A kézikönyvben új fejezet: német ROM és német billentyűzet (24)</li><li>Javítás: a BILLENTYŰK oldalon a SPACE átállítása után nem marad ott az utolsó betűje (3)</li></ul></td></tr>
+<tr><td><b>BUILD 307</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Gyorsabb hidrofon: kb. 16%-kal több kép, ha hajók hallatszanak, mert csak a megváltozott oszloprészek rajzolódnak újra (20)</li><li>A kikötőben kb. 3%-kal több kép (20)</li></ul></td></tr>
 <tr><td><b>BUILD 306</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Gyorsabb játék: nyílt tengeren kb. 50%-kal, konvoj mellett, a partnál és a periszkópban kb. 30%-kal, a kikötőben 20%-kal, a hidrofonon 12%-kal több kép (20)</li><li>A fölöttünk elmenő hajó a külső nézetben a saját rajzával látszik: teherhajó, romboló, szkúner, kórházhajó, bármi (7)</li><li>A teljesített különleges bevetés sárgán a listában marad, de nem választható; a sikertelen újra próbálható (4)</li><li>Javítás: magas árboc mellett a felirat betűinek teteje nem tűnik el (7)</li></ul></td></tr>
 <tr><td><b>BUILD 305</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>A KARRIER FOLYTATÁSA almenüt nyit: következő karrierküldetés, különleges bevetések, vissza (3)</li><li>A KÜLÖNLEGES BEVETÉSEK az ÚJ JÁTÉK menüből ide került át (4)</li></ul></td></tr>
 <tr><td><b>BUILD 304</b><br>2026. dec. 25.</td><td><ul style="margin:0;padding-left:12pt"><li>TORPEDÓHIBÁK: BE / KI kapcsoló a beállításokban, alapból BE (3, 11)</li><li>Feleannyi hibás torpedó: kb. 5% nem robban, normál nehézségen kb. 1,6% kóborol el (11)</li><li>Az elkóborolt torpedót csengő, üzenet és homokszínű jel mutatja a térképen, az idő X1-re áll (8, 11)</li></ul></td></tr>
@@ -1758,4 +1759,25 @@ a hidrofonon csak a csíkok megváltozott része rajzolódik újra, gyors függ�
 <tr><td><b>BUILD 1–15</b><br>2026. dec. 14.</td><td><ul style="margin:0;padding-left:12pt"><li>Az első változat: kabin, periszkóp, hidrofon, torpedó, löveg, repülők, karrier, eligazítás, zene, mentés, magyar és angol nyelv, joystick</li></ul></td></tr>
 </table>
 <!--/versions-->
+<h2 class="brk">24. Német ROM és német billentyűzet</h2>
+<p><b>A játék német (BRD) ROM-mal is megy</b>, külön beállítás vagy másik fájl nem kell hozzá. Emulátorban két összeállításban próbáltuk ki: EXOS 2.1 és német ROM 128 KB memóriával, valamint német EXOS 2.4 1 MB memóriával. A betöltés, a játék, a mentés és a visszatöltés mindkettőn működött. Valódi német gépen még nem próbáltuk.</p>
+<h3>Betöltés</h3>
+<p>Ugyanúgy, mint máshol (2. fejezet): <kbd>LOAD "THEDEEP.COM"</kbd>. Az idézőjel a <kbd>SHIFT</kbd> + <kbd>2</kbd>, a kettőspont (ha az eszköz nevét is kiírod) a német kiosztáson <kbd>SHIFT</kbd> + <kbd>.</kbd> A BASIC németül üzen, például „nicht verstanden”. A játék feliratai magyarul vagy angolul jelennek meg (BEÁLLÍTÁSOK / NYELV), német szöveg nincs.</p>
+<h3>Melyik billentyű hol van?</h3>
+<p>A játék a <b>billentyű helyét</b> nézi, nem a feliratát. Ezért ugyanaz a mozdulat kell, mint az angol gépen, csak a billentyűre mást nyomtattak. A játékban használt billentyűk közül ez a három tér el:</p>
+<table><tr><th style="width:24%">A kézikönyvben és a játékban</th><th style="width:24%">A német gépen ez a felirat</th><th>Mire való</th></tr>
+<tr><td><kbd>Z</kbd></td><td><kbd>Y</kbd></td><td>A nézet, a löveg, a géppuska és a radarantenna forgatása balra (jobbra továbbra is <kbd>X</kbd>)</td></tr>
+<tr><td><kbd>Y</kbd></td><td><kbd>Z</kbd></td><td>Radarnézet elő / vissza</td></tr>
+<tr><td><kbd>;</kbd></td><td><kbd>Ö</kbd></td><td>Mélységmérő be / ki bármelyik nézetből</td></tr></table>
+<p>Minden más ugyanott van: a többi betű, a számok, a nyilak, a <kbd>SPACE</kbd>, az <kbd>ENTER</kbd>, az <kbd>ESC</kbd> és a funkcióbillentyűk. A menükben ezért semmi sem változik. A balra és jobbra forgatás gombja (német felirattal <kbd>Y</kbd> és <kbd>X</kbd>) így is egymás mellett marad.</p>
+<h3>Ha inkább a feliratot követnéd</h3>
+<ol><li>Főmenü: BEÁLLÍTÁSOK, azon belül <b>BILLENTYŰK</b>.</li>
+<li>Állj a <b>NÉZET BALRA</b> sorra, és nyomj <kbd>ENTER</kbd>-t.</li>
+<li>Nyomd meg a <b><kbd>Z</kbd> feliratú</b> billentyűt. A RADAR sor magától megkapja a másikat, vagyis egy lépéssel mindkettő a helyére kerül.</li>
+<li>Az <kbd>ESC</kbd> elmenti a THEDEEP.KEY fájlba, legközelebb már így indul a játék.</li></ol>
+<p>A lista az angol gép feliratait mutatja, ezért a csere után a NÉZET BALRA mellett <kbd>Y</kbd>, a RADAR mellett <kbd>Z</kbd> látszik. Ez így helyes: a német gépen ezek a <kbd>Z</kbd>, illetve az <kbd>Y</kbd> feliratú billentyűk. Az <kbd>F1</kbd> ezen a lapon visszaállítja az eredetit.</p>
+<h3>Név és küldetéskód beírása</h3>
+<p>A parancsnok nevénél és a véletlen küldetés kódjánál (4. fejezet) is a billentyű helye számít, és ezen az átállítás sem változtat: ha Z betűt szeretnél, az <kbd>Y</kbd> feliratú billentyűt nyomd meg, ha Y-t, akkor a <kbd>Z</kbd> feliratút. Ami a képernyőn megjelenik, az számít. A név betűit a nyilakkal is kiválaszthatod.</p>
+<figure class="half"><img src="img/v108_brd_basic.png"> <img src="img/v108_hu_brd_keys.png"><figcaption>62. ábra – Balra: a német kiosztás IS-BASIC-ben, soronként SHIFT nélkül és SHIFT-tel begépelve. Jobbra: a BILLENTYŰK oldal, miután a NÉZET BALRA és a RADAR helyet cserélt.</figcaption></figure>
+
 </body></html>

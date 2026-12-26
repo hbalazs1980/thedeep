@@ -9,7 +9,7 @@ A karrier 1940 és 1944 között a Földközi-tengeren játszódik: a játékos 
 * **Enterprise 128 (128 KB RAM)**, bővítés nem kell (bővített gépen is fut). Induláskor a játék ellenőrzi, hogy megkapja-e a három videoszegmenst és két szabad szegmenst; ha nem, kiírja: „128 KB SZABAD RAM KELL”.
 * **Több memória:** 128 KB-nál nagyobb gépen a játék induláskor a THEDEEP.DAT-ot a memóriába másolja (kb. 225 KB szabad memória kell hozzá; kevesebbnél a fájl elejét; a történelmi átvezetőket az indulásukkor olvassa), és küldetés közben nem olvas a lemezről. 128 KB-on marad a lemezes betöltés.
 * EXOS 2.x, IS-BASIC, és egy háttértár, ahonnan a két fájl betölthető (SD kártya / SDEXT, lemez).
-* Német (BRD) ROM-mal is megy (emulátorban próbálva); ott az Y és a Z billentyű felcserélődik, a BILLENTYŰK oldalon átállítható.
+* Német (BRD) ROM-mal is megy (emulátorban próbálva); ott az Y és a Z billentyű felcserélődik, a BILLENTYŰK oldalon átállítható (kézikönyv, 24. fejezet).
 
 ## Mit kell kimásolni az SD kártyára
 
