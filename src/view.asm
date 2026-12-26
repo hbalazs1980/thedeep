@@ -143,7 +143,8 @@ render_view:
         xor a
         ld (band_lo),a
         jr .cl
-.hyc:   call hy_clear           ; hydrophone: only what was drawn
+.hyc:   inc a                   ; hydrophone: only what changes
+        ld (hy_ok),a
         jr .cl
 .part:  ld a,(loop_cnt)         ; (two loops in a row: both buffers; frame_cnt
         and 30                  ; could miss it for ever in a steady rhythm)
@@ -195,6 +196,8 @@ render_view:
         call rain_draw
         jr .ov
 .hy:    call draw_hydro
+        xor a
+        ld (hy_ok),a
 .ov:    ld a,(title_mode)
         or a
         call nz,draw_title_overlay

@@ -13,6 +13,13 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('307', '2026. dec. 26.', '26 Dec 2026',
+  ['Gyorsabb hidrofon: kb. 16%-kal több kép, ha hajók hallatszanak, mert csak a megváltozott oszloprészek rajzolódnak újra (20)',
+   'A kikötőben kb. 3%-kal több kép (20)',
+   'A kézikönyvben: német ROM és billentyűkiosztás (2)'],
+  ['Faster hydrophone: about 16% more pictures while ships are heard, because only the changed parts of the bars are redrawn (20)',
+   'About 3% more pictures in harbour (20)',
+   'In the manual: German ROM and keyboard (2)']),
  ('306', '2026. dec. 26.', '26 Dec 2026',
   ['Gyorsabb játék: nyílt tengeren kb. 50%-kal, konvoj mellett, a partnál és a periszkópban kb. 30%-kal, a kikötőben 20%-kal, a hidrofonon 12%-kal több kép (20)',
    'A fölöttünk elmenő hajó a külső nézetben a saját rajzával látszik: teherhajó, romboló, szkúner, kórházhajó, bármi (7)',

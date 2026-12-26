@@ -238,3 +238,35 @@ move_obj:
         adc a,(ix+7)
         ld (ix+7),a
         ret
+
+; hydrophone (view2.asm hy_upd): HL = list of bars: C = min(C, tops)
+hy_mi:  ld a,(hl)
+        ld b,a
+        or a
+        ret z
+.l:     inc hl
+        ld a,(hl)
+        cp c
+        jr nc,.n
+        ld c,a
+.n:     inc hl
+        inc hl
+        djnz .l
+        ret
+; IY = bar: DE = x = 159 + bearing * 5 / 4, L = 3 (width); BC kept
+hy_x:   ld a,(iy+1)
+        ld e,a
+        rla
+        sbc a,a
+        ld d,a
+        ld h,a
+        ld a,e
+        sra a
+        sra a
+        ld l,a
+        add hl,de
+        ld de,159
+        add hl,de
+        ex de,hl
+        ld l,3
+        ret

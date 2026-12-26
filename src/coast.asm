@@ -9,7 +9,7 @@ coast_draw:
         ld a,(sub_depth+1)
         cp 15
         ret nc
-        ; the cells' geometry (distance, bearing, size) only every 4th view,
+        ; the cells' geometry (distance, bearing, size) only every 8th view (4th until BUILD 306),
         ; after a zoom change, or when a DAT read went over the list: in
         ; between, the recorded mounds are drawn again, moved by the view's
         ; turn (the math was a sixth of a harbour frame, Balázs 2026-12-22
@@ -17,7 +17,7 @@ coast_draw:
         ld hl,cd_q
         dec (hl)
         ld a,(hl)
-        and 3
+        and 7
         jr z,.rec
         ld a,(zoom)
         ld hl,cd_zr

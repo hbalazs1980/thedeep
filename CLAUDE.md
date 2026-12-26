@@ -907,3 +907,21 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - Tests (tesztrobot): so.py ram lang, sch.py ram (all types over us), mth.py, ldr.py, scx.py (against BUILD 305), inv.py seed n (picture against a complete
   redraw), pc.py / pcx.py / ephlc (true inclusive profile), pf.py (speed).  A strip of garbage under the horizon in inv.py / gar2.py comes from the robot: it
   pokes a ship's type to 0 while she is being drawn (rs_type = 0).  helm.py is stale.  Pictures: test/doc/gen106.py lang.
+
+## BUILD 307 (Balázs 2026-12-26 09:20 "Tudunk meg valahol gyorsitani?"): hydrophone
+- Speed (loops in 500 frames, 306 -> 307, pf.py): hydrophone with ships 372 -> 431, empty 699 -> 749, harbour 410 -> 424; coast, convoy, periscope,
+  storm and sea unchanged (differences within the noise of about 5 %).
+- draw_hydro (view2.asm): `hy_list` (extp.asm, SEG_PN through zc_go) writes count + (top, bearing off the bow, colour) to dat_buf; `hy_upd` compares it with
+  what this picture buffer holds (scl_tab / scl_tab + 50) and draws only the difference: a bar with the same bearing and colour gets only the rows between
+  the old and the new top; a neighbour within 2 pixels shares pixels, then the rows are cleared and all bars there drawn again (`.rd`); any other change
+  redraws from the highest top.  The lowest rows (own noise) are always drawn.  `hy_ok` = 0: complete redraw (set by the view's full clear in view.asm).
+- vfill: byte masks of width 1..4 and x & 3 come from `vf_run` (inside one 256 byte page, ASSERT).  hy_mi, hy_x are in math.asm.  ex_wt moved to train.asm.
+- coast.asm: near coast geometry every 8th view (4th before).
+- Tried, no gain, not kept: storing a ship picture only at its 3rd..5th appearance (sprc.asm).  A convoy picture takes about 125 kT of work and waits for the
+  second frame: the next step would be one frame (80 kT).
+- Room: page 0/1 7 B, code2 21, code3 18, subc 2, subd 18, mex 5, extp about 9 B.  COM 32503 bytes.
+- Tests: hyd.py seed n (hydrophone against a complete redraw, random numbers held), vf.py (vfill against 306, every x and width), inv.py now clears the screen
+  after placing its ships and closes map / other views first, so nearly every scene counts (a ship one pixel on = the world was not quite at rest, also on 306).
+- German ROM (Balázs 2026-12-26 "Nemet rommal megy a jatek?"): tesztrobot/ephb.cpp = headless emulator with brd.rom in segment 4 and basic21.rom in 5
+  (EPH=ephb EP_EXOS=exos21.rom EP_NX=2 or exos24brd.rom EP_NX=4, EP_SK=1).  sp1.py 3 save, 5, ctm.py, save10.py pass on both; keys are read by place, so Y and Z
+  are swapped.  EXOS 2.1 tests 1 MB of RAM for a minute: use EP_RAM=128 there.  les2.py is too fast for the menus at 128 KB (any ROM, any BUILD).

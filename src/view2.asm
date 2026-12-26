@@ -198,11 +198,7 @@ draw_hydro:
 .hb0:   ld (lbl_ptr),hl
         ld a,1
         ld (lbl_on),a
-        call .lab
-        xor a
-        ld (lbl_on),a
-        jr .gfx
-.lab:   ld a,3
+        ld a,3
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
@@ -218,8 +214,10 @@ draw_hydro:
         call pstr
         call pr_dep
         ld de,s_m
-        jp pstr
-.gfx:   ; baseline + ticks: when the picture was cleared, else every 8th
+        call pstr
+        xor a
+        ld (lbl_on),a
+        ; baseline + ticks: when the picture was cleared, else every 8th
         ; loop (a bubble may have left a hole)
         ld a,(WIN+105*ROWB)
         or a
@@ -248,123 +246,17 @@ draw_hydro:
         or a
         sbc hl,de
         jr nz,.tk
-.nbt:   ld b,96
-        ld c,16
-        ld de,159
-        ld l,2
-        ld a,3
-        call vfill
-        ; contacts
-        ld a,104
-        ld (hy_new),a
-        ld ix,ships
-        ld b,MAX_SHIPS
-.cl:    push bc
-        ld a,(ix+SH_TYPE)
-        or a
-        jr z,.cn
-        call es_hid             ; a quiet submerged submarine
-        jr nz,.cn
-        ld l,(ix+SH_DIST)
-        ld h,(ix+SH_DIST+1)
-        ex de,hl
-        ld hl,9000
-        or a
-        sbc hl,de
-        jr c,.cn
-        ; height = (9000-d)/128
-        add hl,hl
-        ld a,h
-        srl a
-        cp 60
-        jr c,.hk
-        ld a,60
-.hk:    ld c,a
-        call rnd
-        and 3
-        add a,c
-        ld c,a
-        ld a,(ix+SH_STATE)
-        cp ST_HUNT
-        jr nz,.nh
-        ld a,c
-        add a,12
-        ld c,a
-.nh:    ld a,c
-        or a
-        jr z,.cn
-        ; x = 160 + rel + rel/4
-        ld a,(ix+SH_BRG+1)
-        ld hl,sub_head+1
-        sub (hl)
-        ld l,a
-        rla
-        sbc a,a
-        ld h,a
-        push hl
-        sra h
-        rr l
-        sra h
-        rr l
-        pop de
-        add hl,de
-        ld de,160
-        add hl,de
-        ex de,hl
-        dec de
-        ld a,103
-        sub c
-        ld b,a
-        ld a,TF_ESCORT
-        call ty_flag
-        ld a,3
-        jr nz,.cc
-        ld a,TF_ALLY
-        call ty_flag
-        ld a,2
-        jr nz,.cc
-        ld a,1
-.cc:    push af
-        ld a,(hy_new)           ; highest bar top this frame
-        cp b
-        jr c,.ct
-        ld a,b
-        ld (hy_new),a
-.ct:    pop af
-        ld l,3
-        call vfill
-.cn:    pop bc
-        ld de,SH_SIZE
-        add ix,de
-        dec b
-        jp nz,.cl
-        ; the bubble table still moves (the outside view shares it, and it
-        ; keeps rnd's sequence as before), but the hydrophone draws no bubbles
-        ld ix,bubbles
-        ld b,8
-.bl:    ld a,(ix+1)
-        sub 2
-        cp 22
-        jr c,.bnew
-        cp 121
-        jr c,.bok
-.bnew:  call rnd
-        ld (ix+0),a
-        ld a,120
-.bok:   ld (ix+1),a
-        inc ix
-        inc ix
-        djnz .bl
+.nbt:
+        ; contacts: this picture's list in dat_buf (coast.asm's cache there is
+        ; off now): count, then bar top, bearing off the bow, colour each
+        ld a,SEG_PN
+        ld hl,hy_list           ; (extp.asm)
+        call zc_go
+        call hy_upd
         ; own noise on the baseline (Balazs: no rising bubbles): 8 thin
         ; random spikes, 1..kn+3 rows; the faster we go, the taller the grass
         ; (own generator: the game's rnd sequence is not touched)
-        ld a,(sub_spd+1)
-        or a
-        jp p,.sp
-        neg
-.sp:    add a,3
-        ld (.kn+1),a
-        ld b,8
+        ld b,8                  ; (hy_upd has set .kn)
 .gl:    push bc
         call .grnd
         and 15
@@ -376,12 +268,7 @@ draw_hydro:
         ld a,104
         sub c
         ld b,a                  ; top row
-        ld a,(hy_new)
-        cp b
-        jr c,.bt
-        ld a,b
-        ld (hy_new),a
-.bt:    call .grnd
+        call .grnd
         ld e,a
         ld d,0
         ld hl,32
@@ -392,9 +279,9 @@ draw_hydro:
         call vfill
         pop bc
         djnz .gl
-        jr .gdone
+        ret
 .grnd:  push bc
-        ld a,(.gs+1)            ; x = (x*5+1) xor R
+        ld a,(.gs)              ; x = (x*5+1) xor R
         ld c,a
         add a,a
         add a,a
@@ -403,69 +290,198 @@ draw_hydro:
         ld c,a
         ld a,r
         xor c
-        ld (.gs+1),a
+        ld (.gs),a
         pop bc
-.gs:    ld a,0
         ret
-.gdone:
-        ; remember what this buffer holds: bar top, bubble positions
-        call hy_slot
-        ld a,(hy_new)
-        ld (hl),a
+.gs:    db 0
+
+; The bars of the hydrophone, only the rows that differ from what this buffer
+; holds (BUILD 307; all of them were cleared and drawn again until then): a bar
+; that only got longer or shorter changes the rows between its old and new top;
+; when one moved, came or went, all rows are done again.  The lowest rows, with
+; the spikes of our own noise and the centre mark, always.
+; Record per buffer: first of the lowest rows, count, bars (top, bearing, colour); in
+; the ships' scale table (not used here, made anew after .full in view.asm)
+hy_upd:
+        ld hl,scl_tab
+        ld a,(back_buf)
+        or a
+        jr z,.b0
+        ld l,low (scl_tab+50)
+.b0:    ld a,(hy_ok)            ; the last picture is still there?
+        or a
+        jr nz,.ok
+        ld (hl),104             ; (view.asm has cleared it, hl_ymin = 20 below)
         inc hl
-        ex de,hl
-        ld hl,bubbles
-        ld bc,16
-        ldir
-        ret
-
-
-; hydrophone clear: the bars' band and the bubbles drawn last time into this
-; buffer (the scale, baseline and centre mark are redrawn every frame)
-hy_clear:                       ; (nothing is drawn above the labels here)
-        call hy_slot
-        ld a,(hl)               ; top bar row last time
-        push hl
-        cp 104
-        jr nc,.nb
+        ld (hl),a
+        dec hl
+        ; the lowest rows: 8, or as high as the spikes can be
+.ok:    ld a,(sub_spd+1)
+        or a
+        jp p,.sp
+        neg
+.sp:    add a,3
+        ld (draw_hydro.kn+1),a
         ld b,a
         ld a,104
         sub b
-        ld c,a
-        call vclear_rows        ; rows top..103
-.nb:    pop hl
+        cp 96
+        jr c,.s1
+        ld a,96
+.s1:    ld b,(hl)
+        ld (hl),a
         inc hl
-        ld b,8
-.bl:    push bc
-        ld e,(hl)
-        inc hl
-        ld a,(hl)
-        inc hl
-        push hl
+        ld (.ob+1),hl
+        cp b
+        jr c,.s2
+        ld a,b
+.s2:    ld (.st+1),a
+        ; did any bar move, come or go?
+        ld de,dat_buf
+        ld a,(de)
+        cp (hl)
+        jr nz,.mov
+        or a
+        jp z,.low
         ld b,a
-        ld d,0
-        ld hl,32
-        add hl,de
-        ex de,hl
-        xor a
-        call pset
-        pop hl
+.p1:    inc hl
+        inc de
+        inc hl
+        inc de
+        ld a,(de)
+        cp (hl)
+        jr nz,.mov
+        inc hl
+        inc de
+        ld a,(de)
+        cp (hl)
+        jr nz,.mov
+        djnz .p1
+        ld iy,dat_buf+1         ; no: rows between old and new tops
+        ld hl,(.ob+1)
+        ld b,(hl)
+        inc hl
+.d1:    push bc
+        ld b,(iy+0)
+        ld c,(hl)
+        ld a,b
+        cp c
+        jr c,.d2
+        ld b,c
+        ld c,a
+.d2:    ld a,(.st+1)
+        cp c
+        jr nc,.d3
+        ld c,a
+.d3:    push hl
+        push iy
+        ; another bar within 2 pixels of it? (they share pixels then)
+        push bc
+        ld hl,dat_buf
+        ld b,(hl)
+        ld c,0
+.o1:    inc hl
+        inc hl
+        ld a,(iy+1)
+        sub (hl)
+        add a,2
+        cp 5
+        jr nc,.o2
+        inc c
+.o2:    inc hl
+        djnz .o1
+        dec c                   ; (itself)
         pop bc
-        djnz .bl
+        jr z,.own
+        call .rd
+        jr .d4
+.own:   ld a,c                  ; no: only its own pixels, on or off
+        sub b
+        jr c,.d4
+        jr z,.d4
+        ld c,a
+        call hy_x
+        ld a,(iy+0)
+        cp b
+        ld a,(iy+2)
+        jr z,.o3
+        xor a
+.o3:    call vfill
+.d4:
+        pop iy
+        pop hl
+        ld bc,3
+        add hl,bc
+        add iy,bc
+        pop bc
+        djnz .d1
+        jr .low
+.mov:   ld c,104                ; yes: from the highest top of both on
+        ld hl,dat_buf
+        call hy_mi
+        ld hl,(.ob+1)
+        call hy_mi
+        ld b,c
+        ld a,(.st+1)
+        ld c,a
+        call .rd
+.low:
+.st:    ld b,0
+        ld c,104
+        call .rd
+.ob:    ld de,0
+        ld hl,dat_buf
+        ld bc,49
+        ldir
+        ld a,20
+        ld (hl_ymin),a
         ret
-; HL = this buffer's record: top row, 8 x (x, y)
-hy_slot:
-        ld hl,hy_rec
-        ld a,(back_buf)
+; rows B..C-1 again
+.rd:    ld a,c
+        sub b
+        ret c
+        ret z
+        push bc
+        ld c,a
+        call vclear_rows
+        pop bc
+        ld a,c
+        cp 104
+        jr nz,.r0
+        push bc
+        ld bc,96*256+16         ; the centre mark, behind the bars
+        ld de,159
+        ld l,2
+        ld a,3
+        call vfill
+        pop bc
+.r0:    ld iy,dat_buf+1
+        ld a,(iy-1)
         or a
         ret z
-        ld hl,hy_rec+17
+        ld h,a
+.r1:    push hl
+        push bc
+        ld a,(iy+0)             ; from the lower of B and her top
+        cp b
+        jr c,.r2
+        ld b,a
+.r2:    ld a,c
+        sub b
+        jr c,.r3
+        jr z,.r3
+        ld c,a
+        call hy_x
+        ld a,(iy+2)
+        call vfill
+.r3:    pop bc
+        pop hl
+        ld de,3
+        add iy,de
+        dec h
+        jr nz,.r1
         ret
-hy_new:     db 104
-hy_rec:     db 20
-            ds 16,0
-            db 20
-            ds 16,0
+hy_ok:  db 0
 
 
 ; ---------------------------------------------------------------------

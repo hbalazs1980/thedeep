@@ -507,78 +507,61 @@ vfill:
         cp (hl)
         jr c,.t2
         ld (hl),a
-.t2:    ; pixel run (pixel k = bit 7-k), moved right by x0 & 3
-        ld a,(vf_w)
-        ld hl,vf_run-1
-        add a,l
+.t2:    ld a,(vf_w)             ; the masks of this width and x0 & 3
+        dec a
+        add a,a
+        add a,a
         ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld h,(hl)
         ld a,e
         and 3
-        jr z,.ns
-.sh:    srl h
-        dec a
-        jr nz,.sh
-.ns:    ld a,h
-        and 0xF0
-        ld l,a
-        ld a,h
-        rrca
-        rrca
-        rrca
-        rrca
-        and 0x0F
         or l
-        ld (vf_m1),a
-        ld a,h
-        and 0x0F
+        add a,a
+        add a,low vf_run
         ld l,a
-        rlca
-        rlca
-        rlca
-        rlca
-        or l
-        ld (vf_m2),a
-        ; address WIN + y0*80 + x0/4
-        push bc
+        ld h,high vf_run
+        ld a,(hl)
+        inc hl
+        ld l,(hl)
+        ld h,a
+        push hl                 ; H, L = masks
+        srl d                   ; address: the row's + x0 / 4
+        rr e
+        srl e
+        push de
         ld l,b
         ld h,0
         add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld b,h
-        ld c,l
-        add hl,hl
-        add hl,hl
-        add hl,bc
-        srl d
-        rr e
-        srl e
+        ld de,view_rowaddr
         add hl,de
-        ld de,WIN
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        pop de
         add hl,de
-        pop bc
         ld b,c
+        pop de
+        push de
         push hl
         push bc
-        ld a,(vf_m1)
+        ld a,d
         call vf_col
         pop bc
         pop hl
-        ld a,(vf_m2)
+        pop de
+        ld a,e
         or a
         ret z
         inc hl
         jp vf_col
-vf_run: db 0x80,0xC0,0xE0,0xF0
+vf_run:                         ; width 1..4, x0 & 3: masks of the two bytes
+        db 0x88,0x00,0x44,0x00,0x22,0x00,0x11,0x00
+        db 0xCC,0x00,0x66,0x00,0x33,0x00,0x11,0x88
+        db 0xEE,0x00,0x77,0x00,0x33,0x88,0x11,0xCC
+        db 0xFF,0x00,0x77,0x88,0x33,0xCC,0x11,0xEE
+        ASSERT high vf_run == high (vf_run+31)
 vf_c:   db 0
 vf_w:   db 0
-vf_m1:  db 0
-vf_m2:  db 0
 
 ; HL -> NB_VIEW colour-0 values, DE -> 3 shared colours (1..3); ISR copies
 set_view_palette:

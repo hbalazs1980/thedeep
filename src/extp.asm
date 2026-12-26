@@ -684,7 +684,7 @@ ex_shp: ld de,dat_buf
         add a,a
         ld c,a
         ld b,0
-        ld hl,ex_wt
+        ld hl,ex_wt             ; (train.asm)
         add hl,bc
         ld a,(hl)
         ld (.wb),a
@@ -856,10 +856,6 @@ ex_shp: ld de,dat_buf
         ld (de),a
         ret
 .wb:    db 0                    ; length in half pixels
-; length in half pixels, a little under our boat's scale, so that masts and funnel are
-; in the picture from 18-20 m on (height = length / 4); rows of one of the three steps
-; under the water
-ex_wt:  db 110,4, 118,5, 108,3, 84,2, 78,3, 124,4, 108,3, 124,4, 78,3, 0,0, 124,4
 ; the schooner, 35 m = 105 px (Balázs 2026-12-26: "azt oldalnézeti képen egy
 ; másmilyen rajzzal kellene mutatni"): two masts with gaff sails and a jib
 ; (rows + 64: colour 2; x, width: half pixels), a round hull of 3 m draught, no screw
@@ -887,3 +883,69 @@ ext_sch:
         db -22, 64+8, 10, 14
         db 0x80
 EXT_SHN equ $-ext_sch
+
+; ---- the bars of the hydrophone (view2.asm hy_upd): a count, then one entry per bar in dat_buf
+hy_list:
+        ld iy,dat_buf
+        ld (iy+0),0
+        ld ix,ships
+        ld b,MAX_SHIPS
+.cl:    push bc
+        ld a,(ix+SH_TYPE)
+        or a
+        jr z,.cn
+        call es_hid             ; a quiet submerged submarine
+        jr nz,.cn
+        ld e,(ix+SH_DIST)
+        ld d,(ix+SH_DIST+1)
+        ld hl,9000
+        or a
+        sbc hl,de
+        jr c,.cn
+        ; height = (9000-d)/128
+        add hl,hl
+        ld a,h
+        srl a
+        cp 60
+        jr c,.hk
+        ld a,60
+.hk:    ld c,a
+        call rnd
+        and 3
+        add a,c
+        ld c,a
+        ld a,(ix+SH_STATE)
+        cp ST_HUNT
+        ld a,c
+        jr nz,.nh
+        add a,12
+.nh:    or a
+        jr z,.cn
+        ld c,a
+        ld a,104
+        sub c
+        ld (iy+1),a
+        ld a,(ix+SH_BRG+1)
+        ld hl,sub_head+1
+        sub (hl)
+        ld (iy+2),a
+        ld a,TY_FLAGS
+        call ty_get
+        ASSERT TF_ESCORT == 1 && TF_ALLY == 2
+        ld c,3
+        rra
+        jr c,.cc
+        dec c
+        rra
+        jr c,.cc
+        dec c
+.cc:    ld (iy+3),c
+        ld de,3
+        add iy,de
+        ld hl,dat_buf
+        inc (hl)
+.cn:    pop bc
+        ld de,SH_SIZE
+        add ix,de
+        djnz .cl
+        ret
