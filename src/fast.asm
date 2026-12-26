@@ -555,6 +555,74 @@ en_near:
 .no:    xor a
         ret
 
+; a shell or a shot-down plane falls into the sea: sound, column (shell.asm)
+SPL_N   equ 64                  ; frames
+spl_pl: ld (sh_d),hl            ; HL = range of a plane
+spl_go: ld a,HORIZON+2          ; (even row: in front of the ships)
+        ld (gs_sb),a
+        ld a,SPL_N
+        ld (sh_spl),a
+        ld b,PAN_C
+        ld a,FX_SPLASH
+        jp snd_play
+
+; a column of water: HL = its middle, B = foot row, C = height (up to 37).  Fifteen
+; thin upright jets, white with some grey, the tallest in the middle; their tops
+; jump about in every picture
+spout:  ld a,c
+        cp 20
+        sbc a,a
+        add a,2                 ; a jet is 1 or 2 wide
+        ld (.w+1),a
+        add a,a
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        sbc hl,de               ; (no carry from the ADDs)
+        ex de,hl                ; DE = left edge
+        srl c
+        ld l,15
+.l:     push hl
+        push bc
+        ld h,b
+        ld a,l
+        cp 8
+        jr c,.k
+        ld a,16
+        sub l
+.k:     ld b,a                  ; 1 .. 8 .. 1
+        call rnd
+        and c
+.m:     add a,c
+        djnz .m
+        rrca
+        rrca
+        and 63
+        inc a
+        ld c,a
+        ld a,h
+        sub c
+        ld b,a                  ; top row
+        call is_night           ; (land.asm: code2 is mapped for both callers)
+        sbc a,a
+        ld h,a
+        ld a,l
+        and 3
+        cp 1
+        ld a,h
+        sbc a,-3                ; white, every fourth one grey; darker at night
+.w:     ld hl,0
+        add hl,de
+        push hl
+        call fill_box
+        pop de
+        pop bc
+        pop hl
+        dec l
+        jr nz,.l
+        ret
+
 ; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour
 ; The clipping, the masks and the address are worked out once, by hline: its
 ; .n is a RET meanwhile.  The rows below only repeat the span (BUILD 314).

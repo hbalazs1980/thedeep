@@ -69,13 +69,17 @@ ar_act:
         jr c,.sea
         ld (pa_alt),a
         ret
-.sea:   ld hl,pa_lt             ; then it sinks, burning (dp3): gone after
-        inc (hl)                ; 30 s
+.sea:   ld hl,pa_lt             ; then it sinks (dp3): gone after 12 s
+        inc (hl)
         ld a,(hl)
         dec a                   ; it hit the water: one more shot down (air_k:
         jr nz,.s2               ; debriefing, patrol log; Balazs 2026-12-17)
+        call pl_brg             ; a tall column where it went in (Balázs)
+        ld (sh_tb),hl
+        ld hl,(pa_dist)
+        call spl_pl
         jp ev_air               ; trail.asm
-.s2:    cp 29
+.s2:    cp 12
         ret c
         xor a
         ld (pa_st),a
@@ -411,14 +415,10 @@ mt_air: ld a,(aid_aim)
         ld a,(pa_seen)
         or a
         ret z
-        ld bc,24*256+4
-        call at_rowcol
-        ld de,y_gdist
-        call pstr
         ld hl,(pa_dist)
-        ld b,5
-        call pnum
-        ld de,y_gbrg            ; " M  IRÁNY"
+        call gs_draw.pd
+        call gs_draw.rl
+        ld de,y_gbrg            ; "IRÁNY"
         call pstr
         ld a,(pa_brg)
         call deg_from_byte
@@ -488,9 +488,9 @@ dp3:
         add a,b
         cp HORIZON-1
         jr c,.y2
-        ld a,(pa_lt)            ; in the sea: it sinks a row every 2 s
-        srl a
-        add a,HORIZON-1
+        ld a,(pa_lt)            ; in the sea: it goes down behind the column,
+        add a,a                 ; two rows a second (Balázs 2026-12-27: "ráül
+        add a,HORIZON-1         ; a vízre"; it was a row every 2 s)
 .y2:    ld (pl_y),a
         ld hl,(pa_dist)         ; DE = d/8 + 1
         ld b,3
@@ -628,8 +628,10 @@ dp3:
         ld a,(pl_y)
         add a,5-HORIZON         ; deck = pl_y + 1
         ld (rs_off),a
-        ld a,0xFF
-        ld (sf_on),a            ; (not a ship: flames until under water)
+        ld a,(pa_lt)            ; (not a ship: flames until it is in the sea)
+        sub 1
+        sbc a,a
+        ld (sf_on),a
         ld ix,ar_spds+1         ; "type" >= T_DESTROYER: fixed fire places
         ld b,2
         jp sf_one.go

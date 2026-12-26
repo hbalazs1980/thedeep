@@ -385,6 +385,7 @@ draw_periscope:
         ld (hp_new+2),hl
         call draw_sky
         call draw_land
+        call sh_over            ; shell.asm: a splash behind the ships
         call night_lights
         ; collect visible ships
         xor a

@@ -1405,7 +1405,8 @@ map_redraw:
         ld h,0
         ld b,2
         call pnum
-        ld de,s_kn
+        ld de,s_kn_hu
+        call ov_lang
         call pstr
         ld b,16
         ld c,27

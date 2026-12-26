@@ -13,6 +13,19 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('315', '2026. dec. 27.', '27 Dec 2026',
+  ['Az irányzékban a feliratok a löveg két oldalán, a horizont alatt állnak: semmi sem takarja a hajót (5, 11)',
+   'Szebb vízoszlop: felszökő, szétszóródó, visszahulló víz a kis fehér téglalap helyett, a hajó előtt vagy mögött, torpedótalálatnál is; éjjel sötét (11)',
+   'A csobbanás mély, tompa loccsanás és visszahulló víz, nem susogás (21)',
+   'A lövedék találata robban: a hangja kétszer olyan erős, mint eddig (11, 21)',
+   'A lelőtt repülőgép csobbanással, magas vízoszloppal csapódik a tengerbe, a lángja kialszik, és gyorsan elmerül (11)',
+   'A torkolattűz láng, nem fehér téglalap (11)'],
+  ['The labels of the gun sight stand on both sides of the gun, below the horizon: nothing covers the ship (5, 11)',
+   'A better water column: spray that shoots up, scatters and falls back instead of a small white rectangle, in front of or behind the ship, also at torpedo hits; dark at night (11)',
+   'The splash is a deep, dull plunge with water pouring back, not a hiss (21)',
+   'A shell that hits explodes: twice as loud as before (11, 21)',
+   'A plane shot down hits the sea with a splash and a tall column of water, its flames go out and it goes under quickly (11)',
+   'The muzzle flash is a flame, not a white rectangle (11)']),
  ('314', '2026. dec. 26.', '26 Dec 2026',
   ['A leomló híd érthető képe: lobogó sárga-narancs lángok és füst, a pálya két letört vége és törmelék, a sárga négyszögek helyett (11)',
    'A parti üteg két felismerhető löveg egy teraszon, a csövük végén torkolattűzzel (11, 14)',

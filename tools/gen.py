@@ -263,9 +263,6 @@ STRINGS = [
  ('s_mmain', 'FŐMENÜ', 'MAIN MENU'),
  ('s_mnew', 'ÚJ JÁTÉK', 'NEW GAME'),
  ('s_mload', 'BETÖLTÉS', 'LOAD SAVED GAME'),
- ('s_ctrl0', 'IRÁNYÍTÁS: BILLENTYŰZET', 'CONTROLS: KEYBOARD ONLY'),
- ('s_ctrl1', 'IRÁNYÍTÁS: BILL. + BELSŐ JOY', 'CONTROLS: KEYB. + INTERNAL JOY'),
- ('s_ctrl2', 'IRÁNYÍTÁS: BILL. + KÜLSŐ JOY', 'CONTROLS: KEYB. + EXTERNAL JOY'),
  ('s_mlang', 'NYELV: MAGYAR', 'LANGUAGE: ENGLISH'),
  ('s_mus1', 'ZENE: BE', 'MUSIC: ON'),
  ('s_diff0', 'NEHÉZSÉG: KÖNNYŰ', 'DIFFICULTY: EASY'),
@@ -617,7 +614,6 @@ STRINGS = [
  ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
  ('s_maph', 'TAB: VISSZA N: X1-X8 T: IDŐGYORSÍTÁS', 'TAB: BACK N: ZOOM X1-X8 T: TIME WARP'),
  ('s_port', 'KIKÖTŐ', 'HARBOUR'),
- ('s_kn', ' CSOMÓ', ' KNOTS'),
  ('s_mzoom', 'NAGYÍTÁS X', 'ZOOM X'),
  ('s_ml1', '▲▼◄► MOZGAT', '▲▼◄► SCROLL'),
  ('s_ml2', 'O SAJÁT HAJÓ', 'O OWN BOAT'),
@@ -629,8 +625,8 @@ STRINGS = [
  ('m_gmiss', 'LÖVEG: MELLÉ', 'GUN: MISSED'),
  ('y_gsight', 'IRÁNYZÉK', 'SIGHT   '),
  ('y_gdist', 'CÉL TÁVJA', 'TARGET AT'),
- ('y_gbrg', ' M  IRÁNY', ' M  BEARING'),   # Lewis sight: range + bearing (air.asm mt_air)
- ('y_gsink', 'CÉLPONT SÜLLYED', 'TARGET SINKING'),
+ ('y_gbrg', 'IRÁNY', 'BRG'),   # Lewis sight: range + bearing (air.asm mt_air)
+ ('y_gsink', 'CÉL SÜLLYED', 'SHIP SINKING'),
  ('y_gsho', 'LÖVEG: RÖVID!', 'GUN: SHORT!'),
  ('y_gove', 'LÖVEG: HOSSZÚ!', 'GUN: OVER!'),
  ('m_gsurf', 'A FEGYVEREK CSAK A FELSZÍNEN!', 'GUNS ONLY ON THE SURFACE!'),
@@ -705,7 +701,8 @@ for lab, hu, en in SLS:
 w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
   ['sl_txt:'] + dbrow(_sh) + ['sl_en:'] + dbrow(_se))
 # small texts inside a DAT overlay, both languages (label_hu / label_en; the code picks by lang)
-OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
+OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
+       'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('d_title', 'SÉRÜLÉSJELENTÉS', 'DAMAGE REPORT'),
                ('d_e0', 'FELE OLYAN GYORS ÚJRATÖLTÉS', 'TUBES RELOAD AT HALF SPEED'),
                ('d_e1', 'A RÁDIÓ KIESETT', 'THE RADIO IS OUT'),
@@ -950,6 +947,9 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('wc_fg', 'KÖD SZÁLLT LE', 'FOG HAS COME DOWN'),
                ('wc_fl', 'FELSZÁLLT A KÖD', 'THE FOG HAS LIFTED')],
        'men': [# menu.asm: moved out of page 0/1 for the faster fill_box (BUILD 314)
+ ('s_ctrl0', 'IRÁNYÍTÁS: BILLENTYŰZET', 'CONTROLS: KEYBOARD ONLY'),
+ ('s_ctrl1', 'IRÁNYÍTÁS: BILL. + BELSŐ JOY', 'CONTROLS: KEYB. + INTERNAL JOY'),
+ ('s_ctrl2', 'IRÁNYÍTÁS: BILL. + KÜLSŐ JOY', 'CONTROLS: KEYB. + EXTERNAL JOY'),
  ('s_mcnew', 'MENTÉS NÉLKÜL A MOSTANI KARRIER ELVÉSZ!', 'THE CURRENT CAREER IS LOST IF NOT SAVED!'),   # Balázs 2026-12-21
  ('s_mhint', 'FEL/LE VÁLASZT  SPACE/TŰZ OK  ESC VISSZA', 'UP/DOWN SELECT  SPACE/FIRE OK  ESC BACK'),
                ],

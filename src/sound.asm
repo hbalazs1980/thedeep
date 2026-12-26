@@ -21,7 +21,8 @@ FX_WIND     equ 15
 FX_RASP     equ 16
 FX_SQUEAL   equ 17
 FX_SONAR    equ 18
-FX_THUMP    equ 19              ; the body of the gun's bang (snd_play)
+FX_THUMP    equ 19              ; the body of a bang: with FX_GUN, FX_BOOM (fx_table)
+FX_PLUNGE   equ 20              ; the body of a splash
 
 PAN_C       equ 0
 PAN_L       equ 1
@@ -58,13 +59,6 @@ snd_init:
 
 ; A = effect, B = pan
 snd_play:
-        cp FX_GUN               ; the deck gun: a low thump under the roar
-        jr nz,.g                ; (Balázs 2026-12-26: "legyen komolyabb
-        push af                 ; dördülés")
-        ld a,FX_THUMP
-        call snd_play
-        pop af
-.g:
         push hl
         push de
         push ix
@@ -95,10 +89,13 @@ snd_play:
         ld (ix+V_PAN),b
         ld (ix+V_VOL),0
         ei
-        pop ix
+        inc hl
+        ld a,(hl)               ; its companion on a tone voice, if that is free:
+        pop ix                  ; a low body under the noise (Balázs 2026-12-26)
         pop de
         pop hl
-        ret
+        or a
+        ret z
 
 ; ambient sound: like snd_play, but only if the effect's voice is free
 snd_amb:
@@ -311,19 +308,18 @@ snd_voice:
 engine_pulse: db 0
 engine_ph:  db 0
 
-; effect table: voice, script, pad
 fx_table:
         db 0 : dw sc_ping : db 0
         db 2 : dw sc_torp : db 0
-        db 2 : dw sc_boom : db 0
+        db 2 : dw sc_boom : db FX_THUMP
         db 1 : dw sc_klaxon : db 0
         db 1 : dw sc_beep : db 0
         db 2 : dw sc_dchg : db 0
         db 1 : dw sc_creak : db 0
-        db 2 : dw sc_splash : db 0
+        db 2 : dw sc_splash : db FX_PLUNGE
         db 2 : dw sc_far : db 0
         db 1 : dw sc_bell : db 0
-        db 2 : dw sc_gun : db 0
+        db 2 : dw sc_gun : db FX_THUMP
         db 2 : dw sc_mg : db 0
         db 1 : dw sc_plane : db 0          ; a tone voice: not lost in the diesel noise
         db 2 : dw sc_boom : db 0
@@ -333,7 +329,9 @@ fx_table:
         db 1 : dw sc_squeal : db 0
         db 0 : dw sc_sonar : db 0
         db 1 : dw sc_thump : db 0
+        db 1 : dw sc_plunge : db 0
 
+; effect table: voice, script, companion (0: none)
 ; step: frames, freq(2), vol, decay, slide
 ; distant sonar through the hull (SETTINGS: SONAR PING): the ping dies away
 ; after 14 frames, then its faint echo
@@ -384,6 +382,8 @@ sc_gun:     db 2 : dw 40 : db 63,0,0
             db 0
 sc_thump:   db 13 : dw 900 : db 63,4,110
             db 0
+sc_plunge:  db 14 : dw 560 : db 60,4,75
+            db 0
 sc_mg:
         REPT 8
             db 4 : dw 60 : db 45,15,0
@@ -394,12 +394,13 @@ sc_plane:   db 100 : dw 900 : db 46,0,0     ; aero engines: a low drone (~140 Hz
 sc_creak:   db 40 : dw 2500 : db 30,0,-20
             db 30 : dw 1800 : db 30,1,20
             db 0
-; a shell falls into the sea: a dull plunge, the column shoots up, then it
-; comes down again as heavy rain (Balázs: "komolyabb csobbanás")
-sc_splash:  db 3 : dw 600 : db 50,0,60
-            db 8 : dw 90 : db 52,0,-8
-            db 22 : dw 26 : db 46,1,1
-            db 30 : dw 48 : db 29,1,1
+; a shell falls into the sea: a dull plunge (sc_plunge on a tone voice), the
+; water is torn open, slaps back and washes out.  No hiss: the noise clock stays
+; below 2.5 kHz (Balázs 2026-12-27: "hülye susogó hangja van")
+sc_splash:  db 4 : dw 260 : db 60,0,-30
+            db 12 : dw 60 : db 58,1,5
+            db 5 : dw 170 : db 56,2,-10
+            db 34 : dw 110 : db 42,1,5
             db 0
 sc_far:     db 4 : dw 400 : db 30,0,0
             db 60 : dw 700 : db 30,0,6

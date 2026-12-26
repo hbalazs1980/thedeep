@@ -656,6 +656,7 @@ code2:
         INCLUDE "lbl.asm"
         INCLUDE "gund.asm"
         INCLUDE "shell.asm"
+        INCLUDE "gen/ovs_vw2.inc"
         INCLUDE "gen/shapes.inc"
         INCLUDE "gen/pics.inc"
 code2_end:

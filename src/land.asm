@@ -846,9 +846,6 @@ ship_lights:
         ld (ix+SH_FLASH),a
         ld hl,imp_x             ; HL = x0 of the column (fire.asm)
         call yc_hl
-        ex de,hl
-        ld hl,5
-        add hl,de
         ; a column up from the waterline, as high as the frames left
         ; (gun flash 6, torpedo hit 30: the water column falls back),
         ; at most 4x the ship's height
@@ -862,10 +859,8 @@ ship_lights:
         jr nc,.cap
         ld c,a
 .cap:   ld a,(rs_wl)
-        sub c
         ld b,a
-        ld a,3
-        call fill_box
+        call spout
 .nf:    ld a,(rs_h)
         cp 3
         ret c                   ; too far for any detail

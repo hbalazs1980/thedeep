@@ -441,22 +441,16 @@ gs_chk: ld c,(iy+SH_DIST)
         ret
 
 ; a miss lands (shell.asm sh_land): message, and where the column stands
-gs_miss:
+gs_miss:                        ; (spl_go has set the foot in front of her)
         ld a,(gs_res)
-        ld b,HORIZON+2          ; in front of her (short, or no ship there)
         ld de,m_gmiss
         or a
-        jr z,.s
+        ret z
         ld de,y_gsho
         dec a
-        jr z,.s
-        ld b,HORIZON-3          ; over: it rises behind her (above her deck)
+        ret z
         ld de,y_gove
-        ld a,(zoom)
-        or a
-        jr z,.s
-        ld b,HORIZON-10
-.s:     ld a,b
+        ld a,HORIZON+1          ; over: it rises behind her (odd row: sh_over)
         ld (gs_sb),a            ; DE = message: shell.asm posts it, the y_ texts
         ret                     ; are in code3 (rubbish on the line until BUILD 311)
 

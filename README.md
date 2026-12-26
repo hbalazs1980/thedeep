@@ -124,6 +124,12 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
   |---|---|---|---|
   | ![Bombák](docs/img/v113_hu_dcfall.png) | ![Robbanás](docs/img/v113_hu_dcburst.png) | ![Löveg](docs/img/v41_hu_gsight.png) | ![Part](docs/img/v113_hu_coastday.png) |
 
+* **Becsapódások:** a mellément lövedék magas, szétszóródó vízoszlopot vág fel a hajó előtt (rövid) vagy mögött (hosszú), mély csobbanással; a találat robban, és a hajón tűz üt ki. A lelőtt repülőgép csobbanással, nagy vízoszloppal csapódik a tengerbe, a lángja kialszik, és elmerül. Az irányzék feliratai a löveg két oldalán, a horizont alatt állnak, így semmi sem takarja a hajót.
+
+  | Rövid lövés | Hosszú lövés | Lelőtt repülőgép | Torpedótalálat |
+  |---|---|---|---|
+  | ![Rövid](docs/img/v41_hu_gshort.png) | ![Hosszú](docs/img/v41_hu_gover.png) | ![Repülő](docs/img/v43_hu_msink.png) | ![Torpedó](docs/img/v28_hu_flash_torp.png) |
+
 * 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). A sérülés hat szakaszra oszlik (orr, torony, akkutér, géptér, tat, nyomásálló test). A **D** billentyű a sérülésjelentést mutatja: oldalnézet színezett szakaszokkal és szakaszonként az állapot (100% a hibátlan). 50% alatt minden szakasznak van hatása (pl. géptér: fél sebesség, test: szivárgás, torony: rádió, 25% alatt periszkóp). Az összesített sérülés 100%-ánál elsüllyedsz. Teljesen csak a dokkban lehet javítani, lassan: szakaszonként 4 percenként 1%. A tengeren a vészjavítás (6) 60%-ig hozza rendbe a szakaszokat.
 * Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik, a valódi U-osztály adatai szerint: teljes sebességgel 2,5 óra, lassú menetben kb. 60 óra alatt merül le, a dízel 4,5–9 óra alatt tölti fel. Víz alatt menj lassan, éjjel a felszínen tölts. Az üzemanyag heteken át kitart.
 * **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.

@@ -17,9 +17,9 @@ if part == 'a':                                                  # the 12-pounde
             if key(): break
         else: print('??', n)
     fire(2000, 'gflash', lambda: e.b('gd_fl'), 40, 1); save('v41_gflash', True); e.w(200)
-    said = lambda: e.w16('msg_timer') > 100
-    e.poke('msg_timer', 1, 0); e.w(20); fire(1400, 'gshort', said, 80); e.w(4); save('v41_gshort', True); e.w(200)
-    e.poke('msg_timer', 1, 0); e.w(20); fire(2900, 'gover', said, 80); e.w(16); save('v41_gover', True); e.w(200)
+    said = lambda: 0 < e.b('sh_spl') < 46                       # the column at its highest
+    e.poke('msg_timer', 1, 0); e.w(20); fire(1400, 'gshort', said, 300, 2); save('v41_gshort', True); e.w(200)
+    e.poke('msg_timer', 1, 0); e.w(20); fire(2300, 'gover', said, 300, 2); save('v41_gover', True); e.w(200)
     for k in range(8):                                           # until one hits
         aim(2000); e.poke('gs_rng', 2020 & 255, 2020 >> 8); e.key('SPACE', 170); print(k, list(e.peek('ships+16', 16)))
         if e.b('ships+31'): break

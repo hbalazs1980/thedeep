@@ -262,14 +262,7 @@ gs_draw:
         rrca
         and 63
         add a,2
-        ld d,a
-        add a,160
-        ld l,a
-        ld a,160
-        sub d
-        ld e,a
-        ld d,0
-        ld h,d                  ; DE = 160 - w, HL = 160 + w
+        call gs_w
         push hl
         push de
         ld a,1
@@ -309,13 +302,19 @@ gs_draw:
         jr z,.nf
         dec (hl)
         ld a,(gs_mz)
-        sub 6
         ld b,a
-        ld c,6
-        ld de,152
-        ld hl,168
+        ld c,9                  ; a ragged tongue of fire, wide at the muzzle
+.mf:    push bc                 ; (Balázs 2026-12-27; it was a white box)
+        call rnd
+        and 3
+        add a,c
+        call gs_w
         ld a,3
-        call fill_box
+        call hline
+        pop bc
+        dec b
+        dec c
+        jr nz,.mf
         ld a,(gs_on)            ; Lewis: tracers stream up through the ring
         dec a
         jr z,.nf
@@ -344,15 +343,16 @@ gs_draw:
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
-        ld bc,12*256+4
+        ; texts beside the breech, below the horizon: nothing stands in front of
+        ; the ship (Balázs 2026-12-27: "A szöveg kitakarja a vitorlát")
+        ld bc,100*256+2
         call at_rowcol
         ld de,y_gsight
         call pstr
         ld a,(gs_on)
         dec a
         jp nz,mt_air            ; Lewis sight: range + bearing (air.asm)
-        ld bc,12*256+24
-        call at_rowcol
+        call .rl
         ld hl,(gs_rng)
         ld b,4
         call pnum
@@ -371,14 +371,18 @@ gs_draw:
         call .r24
         ld de,y_gdist
         call pstr
+        ld bc,109*256+27
+        call at_rowcol
         pop hl
-        ld b,5
+.p5:    ld b,4
         call pnum
 .m:     ld a,' '
         call pchar
         ld a,'M'
         jp pchar
-.r24:   ld bc,24*256+4
+.r24:   ld bc,100*256+27
+        jp at_rowcol
+.rl:    ld bc,109*256+2
         jp at_rowcol
 .sk:    ld ix,(gs_last)         ; no range: that ship is sinking (Balázs)
         ld a,(ix+SH_TYPE)
@@ -393,6 +397,16 @@ gs_draw:
         call .r24
         ld de,y_gsink
         jp pstr
+; DE = 160 - A, HL = 160 + A
+gs_w:   ld d,a
+        add a,160
+        ld l,a
+        ld a,160
+        sub d
+        ld e,a
+        ld d,0
+        ld h,d
+        ret
 ; boxes from HL: row (+ gs_rb), height, x0, x1, colour; row 0 ends
 gs_bx:  ld a,(hl)
         or a
@@ -417,9 +431,7 @@ gs_bx:  ld a,(hl)
         inc hl
         jr gs_bx
 ; the 12-pdr: breech, cradle and pedestal, the layer's telescope sight
-; (each table first marks the text rows 24..31 as drawn, colour 0 at the
-; left edge, so the view clears an old "CÉL TÁVJA" line)
-gs_gbx: db 24,8,0,2,0,  114,14,116,204,2,  100,28,140,180,1,  101,27,140,177,2
+gs_gbx: db 114,14,116,204,2,  100,28,140,180,1,  101,27,140,177,2
         ; telescope (Balázs 2026-12-21: more realistic than the grey bar):
         ; a tube along the barrel, narrowing towards the horizon, a light
         ; stripe on its top, the bracket on the breech and the
@@ -427,7 +439,7 @@ gs_gbx: db 24,8,0,2,0,  114,14,116,204,2,  100,28,140,180,1,  101,27,140,177,2
         db 92,4,125,129,2,  96,5,123,131,2,  92,9,125,126,3
         db 103,3,131,141,1,  101,6,117,135,1,  103,2,123,129,2,  0
 ; the Lewis from behind: drum magazine, receiver, the two spade grips
-gs_lbx: db 24,8,0,2,0,  94,6,132,188,2,  100,12,150,170,2
+gs_lbx: db 94,6,132,188,2,  100,12,150,170,2
         db 110,8,140,146,2,  110,8,174,180,2,  0
 ; the ring sight, radius 11 round (160, gs_rb + 13), and its bead
 gs_ring: db 2,1,154,166,3,  24,1,154,166,3,  8,11,148,150,3,  8,11,170,172,3

@@ -47,7 +47,7 @@ sh_land:
         or a
         jr z,.ms
         ld b,0                  ; centre (sound.asm PAN_C)
-        ld a,FX_FAR             ; a hit: the shell bursts on her
+        ld a,FX_BOOM            ; a hit: the shell bursts on her
         call snd_play
         jp fire_gun.hit
 .ms:    ld l,(iy+SH_BRG)        ; a miss: the column at her (short: in front,
@@ -56,11 +56,7 @@ sh_land:
 .nm:    ld hl,mx_land           ; mex.asm: on a target of the coast
         call mx_go
         ret c
-        ld b,0
-        ld a,FX_SPLASH          ; the splash
-        call snd_play
-        ld a,40
-        ld (sh_spl),a
+        call spl_go             ; the splash (fast.asm)
         ld hl,gs_miss           ; subc.asm: message, splash foot
         call zc_hl
         ld a,3
@@ -73,46 +69,53 @@ sh_draw:
         call .go
         pop iy
         ret
-.go:    ld a,(title_mode)
-        or a
+.go:    call .ok
         ret nz
-        ld a,(cur_shape)
-        cp VS_RECT
-        ret nz
-        ld ix,sh_old            ; per view buffer: x, y, rows of the old box
-        ld a,(back_buf)
-        or a
-        jr z,.b
-        ld ix,sh_old+4
-.b:     ld a,(ix+3)
-        or a
-        jr z,.ne
-        ld c,a
-        ld b,(ix+2)
-        ld e,(ix+0)
-        ld d,(ix+1)
-        ld hl,3
-        add hl,de
-        xor a
-        ld (ix+3),a
-        call fill_box
-.ne:    ld a,(sh_t)
+        ld a,(sh_t)
         or a
         jr nz,.fl
-        ld a,(sh_spl)           ; splash: falls back as the frames run out
-        srl a
+        ld a,(gs_sb)            ; in front of the ships; behind them: sh_over
+        rra
+        ret c
+.sp:    ld a,(sh_spl)           ; the column shoots up (2 a frame), then falls
+        or a                    ; back (Balázs 2026-12-27: "elég béna")
         ret z
-        ld (sh_q),a
+        ld e,a
+        ld a,SPL_N
+        sub e
+        add a,a
+        srl e
+        cp e
+        jr c,.hh
+        ld a,e
+.hh:    ld e,a
+        add a,a
+        add a,a
+        add a,e
+        add a,a                 ; (25 * 10 at most)
+        ld h,a                  ; (L: less than one row)
+        ld de,(sh_d)            ; about 30 m high, seen from the set range
+        call div16
+        ld a,(zoom)
+        or a
+        jr nz,.z4
+        srl l
+        srl l
+.z4:    ld a,l
+        cp 36
+        jr c,.h36
+        ld a,36
+.h36:   inc a
+        push af
         ld hl,(sh_tb)
         call .rel
         call .clip
-        ret c
-        ld a,(sh_q)
-        ld c,a
-        ld a,(gs_sb)            ; foot of the column (gun.asm gs_miss)
-        sub c
+        ld hl,(sh_x)
+        ld a,(gs_sb)
+        pop bc
+        ld c,b
         ld b,a
-        jp .put
+        jp spout                ; (fast.asm)
 .fl:    ld b,a                  ; p = (n - t) * 256 / n
         ld a,(sh_n)
         ld e,a
@@ -183,11 +186,7 @@ sh_draw:
 .top:   ld a,2
 .y:     ld b,a
         ld c,2
-.put:   ld de,(sh_x)
-        ld (ix+0),e
-        ld (ix+1),d
-        ld (ix+2),b
-        ld (ix+3),c
+        ld de,(sh_x)
         ld hl,3
         add hl,de
         ld a,3
@@ -206,27 +205,37 @@ sh_draw:
         djnz .r
         ret
 ; HL = pixels from the centre -> sh_x = screen x; carry: off the picture
+.ok:    ld a,(title_mode)       ; Z: the plain picture of the bridge or a gun
+        or a
+        ret nz
+        ld a,(cur_shape)
+        cp VS_RECT
+        ret
 .clip:  ld de,160
         add hl,de
         ld (sh_x),hl
         bit 7,h
         scf
         ret nz
-        ld de,316
-        or a
+        ld de,315               ; (carry set: 316)
         sbc hl,de
         ccf
         ret
 
+; before the ships are drawn: a shell that fell behind them
+sh_over:
+        ld a,(gs_sb)
+        rra
+        ret nc
+        call sh_draw.ok
+        jp z,sh_draw.sp
+        ret
 sh_t:   db 0                    ; flight frames left (0: none)
 sh_n:   db 1                    ; flight frames in all
 sh_lf:  db 0
 sh_hit: db 0
-sh_spl: db 0                    ; splash frames left
 sh_p:   db 0
 sh_q:   db 0
 sh_tgt: dw 0
 ; sh_tb: vars.asm (page 0/1: view.asm flash_x reads it under code3)
-sh_d:   dw 0
 sh_x:   dw 0
-sh_old: ds 8

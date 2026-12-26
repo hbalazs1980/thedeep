@@ -83,13 +83,18 @@ menu_draw:
         jr nz,.nm
         ld a,(ctrl_mode)
         ld hl,ctrl_strs
-.tab:   add a,a
+        call .tf
+        call ov_lang
+        jr .str
+.tf:    add a,a
         ld e,a
         ld d,0
         add hl,de
         ld e,(hl)
         inc hl
         ld d,(hl)
+        ret
+.tab:   call .tf
         jr .str
 .nm:    cp MS_SKY
         jr nc,.tg
@@ -222,7 +227,7 @@ ms_tab:     dw sky_on, y_sky
             dw mus_game, y_gmus
             dw cin_on, y_cin
             dw tf_on, y_tf
-ctrl_strs:  dw s_ctrl0, s_ctrl1, s_ctrl2
+ctrl_strs:  dw s_ctrl0_hu, s_ctrl1_hu, s_ctrl2_hu
 
 ; one frame of the title demo
 title_frame:

@@ -775,7 +775,7 @@ mx_land:
         ret z
         ld a,8
         ld (tg_fl),a
-        ld a,FX_FAR
+        ld a,FX_BOOM
         ld b,PAN_C
         call snd_play
         call tg_trn
@@ -1156,9 +1156,9 @@ tg_box: ld hl,.c+1
         push bc
         call tg_px              ; top row
         ld a,l
-        cp HORIZON-24           ; the text rows stay free
+        cp HORIZON-20           ; the label row stays free
         jr c,.y
-        ld a,HORIZON-24
+        ld a,HORIZON-20
 .y:     ld b,a
         ld a,HORIZON
         sub b

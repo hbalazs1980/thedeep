@@ -347,6 +347,8 @@ rs_wl:      db 0
 rs_off:     db 0
 rs_mir:     db 0
 sh_tb:      dw 0            ; our shell: the target's bearing (shell.asm)
+sh_d:       dw 0            ; its range (m)
+sh_spl:     db 0            ; splash frames left
 rs_dy:      db 0
 rs_spr:     dw 0
 rs_type:    db 0

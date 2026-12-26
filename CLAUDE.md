@@ -936,6 +936,19 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 315 (Balázs 2026-12-27 00:32 - 00:35, seen in the demo video: labels over the sails, poor splash, hissing splash sound, silent hit, plane "sits on the water")
+- gun.asm gs_draw: labels beside the breech, rows 100 / 109: left (col 2) sight + set range or the Lewis bearing, right (col 27) range of the target or "SHIP SINKING".  Nothing above the horizon.
+  Muzzle flash = ragged tongue (.mf), not a box; gs_w = DE, HL = 160 -/+ A.
+- fast.asm `spout` (HL middle, B foot row, C height <= 36): 15 thin jets, white with grey streaks, one shade darker at night (is_night: BOTH callers must have code2 mapped).
+  Used by ship_lights (land.asm: torpedo hit, shell hit) and sh_draw (shell.asm: shell in the sea, plane in the sea).  sh_spl counts down from 64, sh_d = range, gs_sb = foot row:
+  odd = behind the ships (sh_over, called from view.asm after the land), even = in front (sh_draw).
+- White is pen 3; rows that burn (fire.asm sf_band) turn pen 3 into flame colours, so the foot of a column beside a burning ship glows, and so does a cloud in those rows.
+- air.asm: in the sea the plane's flames go out (sf_on), it sinks 2 rows a second, gone after 12 s; spl_pl = column + splash.
+- sound.asm: 4th byte of fx_table = companion effect on the tone voice (GUN, BOOM -> THUMP, SPLASH -> PLUNGE).  A hit plays FX_BOOM (FX_FAR was drowned by the gun).
+- gen.py OVS group vw2 = texts used by view2.asm only (code2).  Room: page 0/1 2 B, code2 9, code3 1.
+- Tests (tesztrobot): spout.py lang (in front / behind), plsp.py lang dist J|B hour (plane into the sea), thit.py hour 33 (torpedo hits), ghit.py / gsnd.py tag (loudness).
+  Pictures: gen113.py a, b; gen315.py (torpedo hit).
+
 ## BUILD 314 (Balázs 2026-12-26 23:31 "ezt továbbra sem tudom értelmezni": the burning bridge; Amiga picture 23:32: tunnel mouths, battery)
 - mex.asm tg_draw: fire and burst of a coast target = fire.asm ship_fire with the bridge's own rs_* values (height 7 units burning, 12 while tg_fl counts; rs_off = H/4 so that the flames
   start at the ground).  IX = tg_sb+2: bytes that read as a sinking warship (SH_TYPE >= 3, SH_SINK 1..79): keep that when tg_sb changes.  tg_br = broken ends and rubble (viaducts only).

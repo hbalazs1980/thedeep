@@ -62,7 +62,7 @@ if part == 'train':
     for n in range(12):
         e.poke('tg_h', max(e.b('tg_h'), 4) if not e.b('tg_h') & 128 else e.b('tg_h')); F.key('SPACE', 45); print(n, e.b('tg_h'), r, e.b('tg_ms'))
         if e.b('tg_h') & 128: break
-    F.cap('Telitalálat: a vonat felrobban, a híd leomlik'); F.sec(4); F.key('G', 60); F.end()
+    F.cap('Telitalálat: a vonat felrobban, a híd leomlik'); F.sec(5); F.key('G', 30); F.key('B', 40); F.cap('A híd két letört vége között tűz ég'); F.sec(3); F.end()
 if part == 'ultra':
     e = game(1024, 'hu', 9, 'vul'); F = Film(e); clr(e); calm(e); boat(e, 20000, 40000, 0, 4); hour(e, 12); e.poke('conv_wait', 0, 0); e.w(700); e.poke('moon0', 13)
     boat(e, 20000, 40000, 0, 4); P3(e, 'ul_c', e.b('conv_num')); P3(e, 'ul_w', 1); e.poke('clk_sec', 52); quiet(e)
