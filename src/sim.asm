@@ -527,10 +527,12 @@ clock_tod:      ; time-of-day dependent visibility
         ld h,0
         ld de,tbl_visrange
         add hl,de
-        ld a,(hl)
+        ld e,(hl)
         inc hl
-        ld h,(hl)
-        ld l,a
+        ld d,(hl)
+        ld hl,mo_tod            ; moonlight (moon.asm)
+        call yc_hl
+        ld (mo_f),de
         ld (cur_vis),hl
         call wx_vis
         jp fl_vis

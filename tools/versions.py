@@ -13,6 +13,19 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('311', '2026. dec. 26.', '26 Dec 2026',
+  ['Valódi hold: a küldetés napjának fázisa, kelése és nyugvása; holdfényben messzebbre látunk, és minket is messzebbről látnak (18)',
+   'Halászbárkák a part előtt: némelyik rádión hívja a kísérőket és a bombázót (14)',
+   'Túlélők a mentőcsónakban: kihallgatva elárulhatják a konvoj útját, vagy hazudnak (14)',
+   'Ultra-jelentések: titkos hír a konvoj jövőbeli helyéről, jel a teljes térképen (15)',
+   'A szkúner a valódi méretében látszik, kétszer akkora, mint eddig (14)',
+   'Javítás: könnyű és normál fokozaton a ránk vadászó kísérők a BUILD 299 óta megálltak, most újra támadnak (14)'],
+  ['A real moon: phase, moonrise and moonset of the day of the mission; by moonlight we see farther and are seen from farther (18)',
+   'Fishing boats off the coast: some of them call escorts and a bomber by radio (14)',
+   'Survivors in the lifeboat: questioned, they may give away the route of the convoy, or lie (14)',
+   'Ultra reports: secret intelligence of where a convoy will be, with a mark on the full chart (15)',
+   'The schooner is drawn at her true size, twice as large as before (14)',
+   'Fix: since BUILD 299 escorts hunting us on easy and normal stood still; now they attack again (14)']),
  ('310', '2026. dec. 26.', '26 Dec 2026',
   ['Valósághű szkúnerek: Szicília, Linosa és Lampedusa partja mentén hajóznak, a nyílt vízen ritkák (14)'],
   ['True-to-life schooners: they sail along the coasts of Sicily, Linosa and Lampedusa and are rare on the open sea (14)']),

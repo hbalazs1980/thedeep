@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
 SPK = ('mine', 'photo', 'char', 'raid', 'photh')    # special operations, by type - 9
-ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en', 'mex_hu', 'mex_en', 'tx_hu', 'tx_en', 'nwsc', 'menc', 'tutc', 'gam_hu', 'gam_en'] + ['sp%s_%s' % (k, l) for k in SPK for l in ('hu', 'en')] + ['sprc'] + ['tune%d' % i for i in range(6)]
+ENTRIES = ['panel', 'str_hu', 'str_en', 'code2', 'code3', 'tourc', 'logc', 'carc', 'dmgc', 'echoc', 'prow_hu', 'prow_en', 'dcc', 'fpm', 'keyc', 'boc', 'endc', 'rndc', 'repc', 'flgc', 'wxc', 'brfc', 'finc', 'cinc', 'slotc', 'airc', 'setc', 'subc', 'subd', 'subp', 'subq', 'subr', 'extp', 'ech_hu', 'ech_en', 'txm_hu', 'txm_en', 'mex_hu', 'mex_en', 'tx_hu', 'tx_en', 'nwsc', 'menc', 'tutc', 'gam_hu', 'gam_en'] + ['sp%s_%s' % (k, l) for k in SPK for l in ('hu', 'en')] + ['sprc', 'evtc', 'spcru', 'spdid'] + ['tune%d' % i for i in range(6)]
 # txm_hu / txm_en: the training-menu overlay code (trm) + that language's texts
 _PARTS = ('trm', 'txmt_hu', 'txmt_en', 'mex', 'mext_hu', 'mext_en', 'gamc', 'gamt_hu', 'gamt_en') + tuple('spc_' + k for k in SPK) + tuple(
     'spt_%s_%s' % (k, l) for k in SPK for l in ('hu', 'en'))
@@ -52,13 +52,21 @@ if '--inc' in sys.argv:
 datas = [open(os.path.join(BIN, e + '.bin'), 'rb').read() for e in ENTRIES]
 hdr = 5 + 5 * len(ENTRIES)
 out = bytearray(b'TDAT' + bytes([len(ENTRIES)]))
+# the cruisers' pictures lie before the additions of a mission: loaded one after the other
+# (mission.asm gam_load), 128 KB machines read them from the disk
+_ord = [i for i, e in enumerate(ENTRIES) if e not in ('spcru', 'spdid')]
+_g = _ord.index(ENTRIES.index('gam_hu'))
+_ord[_g:_g] = [ENTRIES.index('spcru'), ENTRIES.index('spdid')]
+_off = {}
 off = hdr
-for d in datas:
-    assert len(d) < 65536
-    out += bytes([off & 255, (off >> 8) & 255, off >> 16, len(d) & 255, len(d) >> 8])
-    off += len(d)
-for d in datas:
-    out += d
+for i in _ord:
+    assert len(datas[i]) < 65536
+    _off[i] = off
+    off += len(datas[i])
+for i, d in enumerate(datas):
+    out += bytes([_off[i] & 255, (_off[i] >> 8) & 255, _off[i] >> 16, len(d) & 255, len(d) >> 8])
+for i in _ord:
+    out += datas[i]
 open(os.path.join(ROOT, 'build', 'THEDEEP.DAT'), 'wb').write(out)
 assert len(ENTRIES) <= 255, 'DAT count is one byte'
 print('THEDEEP.DAT: %d entries, %d bytes' % (len(ENTRIES), len(out)))

@@ -1186,33 +1186,6 @@ wx_sound:
         jr c,.s
         jr .w
 
-; H page / minute 1: "WEATHER: ROUGH SEA, FOG"
-wx_msg:
-        ld de,h_wx
-        ld a,1
-        call post_msg
-wx_text:
-        ld a,(sea_state)
-        add a,a
-        ld l,a
-        ld h,0
-        ld de,wx_tab
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        call pstr
-        ld a,(fog)
-        add a,a
-        ret z
-        ld e,a
-        ld d,0
-        ld hl,wx_ftab-2
-        add hl,de
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        jp pstr
 
 ; rain (fog = 3): RAIN_N short streaks XORed into the view each frame. The old
 ; ones of this buffer are XORed away first (before anything is cleared), so
@@ -1384,7 +1357,7 @@ hosp_tick:
 ;    They drift 2 units a game second.
 ;  - the sun by day (not in a gale), from ESE at 06:00 through the south
 ;    to WSW at 19:00, highest at noon (height squeezed into the picture).
-;  - at night the moon (18:00-06:00, phase per mission) when cover < 12,
+;  - at night the moon when she is up (moon.asm: age by the date) and cover < 12,
 ;    stars (gen/clouds.inc STARS) when cover < 8.  No clouds at night.
 ;  - nothing in fog.  Everything stays in rows 20..HORIZON-1.
 ;  Speed: the sky is drawn only when it changed for that back buffer (key
@@ -1639,7 +1612,7 @@ sky_draw:
         cp 8
         call c,stars_draw
         ld a,(cld_n)
-        cp 12
+        cp 16
         ret nc
         jp moon_draw
 
@@ -1711,55 +1684,32 @@ sun_draw:
         ld b,112
         jr body_draw
 
-; moon: up 18:00 (1080) .. 06:00, phase from the mission
+; the moon: place and phase from moon.asm mo_tod, once a game minute
 moon_draw:
-        call sky_min
-        ld de,1080
-        or a
-        sbc hl,de
-        jr nc,.p
-        ld de,1440
-        add hl,de
-.p:     ld de,720
-        or a
-        sbc hl,de
-        ret nc
-        add hl,de
-        ex de,hl
-        ld a,91                 ; f = t * 256/720
-        call mul16x8
-        ld a,h
         ld bc,0x0303
         ld (cld_shade),bc
-        ld de,moon_shape
-        ld c,80
-        ld b,96
-        call body_draw
-        ; phase: dark part = the same disc in sky colour, shifted left
-        ld a,(mis_no)
-        ld b,a
-        ld a,(clk_day)
-        add a,b
-        and 3
+        ld a,(mo_f)
+        inc a
+        ret z                   ; not up, or new moon
+        call .b
+        ; phase: dark part = the same disc in sky colour, shifted
+        ld a,(mo_dx)
+        or a
         ret z                   ; full moon
-        ld e,a
-        ld d,0
-        ld hl,moon_cut-1
-        add hl,de
-        ld a,(hl)
         ld (sky_dx),a
         xor a
         ld (cld_shade),a
         ld (cld_body),a
-        ld a,(sky_f)
-        ld de,moon_shape
-        ld c,80
-        ld b,96
-        call body_draw
+        call .b
         xor a
         ld (sky_dx),a
         ret
-moon_cut:   db -3,-5,-7         ; crescent, half, gibbous
+.b:     ld a,(mo_f)
+        ld de,moon_shape
+        ld bc,96*256+80
+        jr body_draw
+mo_f:   db 0xFF
+mo_dx:  db 0
 
 ; A = f (0..255 across the sky), C = azimuth hi at f=0, B = azimuth span,
 ; DE = shape, (sky_dx) = x shift in pixels.  Height: sin(f/2), squeezed

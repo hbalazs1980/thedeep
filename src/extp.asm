@@ -656,6 +656,10 @@ ex_shp: ld de,dat_buf
         ld a,(ix+SH_TYPE)
         cp T_SCHOON
         jr nz,.n
+        ld a,(ty_tab+(T_SCHOON-1)*8+TY_SIZE)
+        cp SC_SIZE              ; fishing boat, lifeboat: as the others
+        ld a,T_SCHOON
+        jr nz,.s
         ld hl,ext_sch
         ld bc,EXT_SHN
         ldir
@@ -673,14 +677,7 @@ ex_shp: ld de,dat_buf
         ld (de),a
         ret nz
         ld a,T_ESUB
-.s:     cp T_CRUISER            ; Dido class from mission 25, as in view.asm
-        jr nz,.t
-        ld a,(mis_no)
-        cp 24
-        ld a,T_CRUISER
-        jr c,.t
-        ld a,11
-.t:     dec a
+.s:     dec a
         add a,a
         ld c,a
         ld b,0
@@ -766,7 +763,9 @@ ex_shp: ld de,dat_buf
         ld (.y0+1),hl
         neg
         add a,h
-        ld (.yn+1),a
+        jr nz,.y1               ; a small boat's rows are less than a line high
+        inc a
+.y1:    ld (.yn+1),a
         pop hl
         ld a,(hl)               ; spans
         inc hl

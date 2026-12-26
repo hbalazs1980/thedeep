@@ -672,7 +672,7 @@ code3:
 ; gm_area: one of three overlays: the menus (menc), the steps of a lesson
 ; (tutc) or the additions of the other missions (gam_hu / gam_en); men_load
 ; and gam_load in mission.asm
-GM_SZ   equ 1350
+GM_SZ   equ 1560
 gm_area:
         INCLUDE "menu.asm"
         INCLUDE "mflow.asm"
@@ -681,10 +681,10 @@ menc_end:
         ASSERT menc_end-gm_area <= GM_SZ
         ds GM_SZ-(menc_end-gm_area)
         INCLUDE "mission.asm"
-        INCLUDE "conspawn.asm"
         INCLUDE "logst.asm"
         INCLUDE "keys.asm"
         INCLUDE "train.asm"
+        INCLUDE "moon.asm"
         INCLUDE "radio.asm"
         INCLUDE "radar.asm"
         INCLUDE "fire.asm"
@@ -836,6 +836,22 @@ sprc:
 sprc_end:
         SAVEBIN "../build/dat/sprc.bin",sprc,sprc_end-sprc
         ASSERT SC_H+1 == 57 && 0xC000-sprc_end > 8000
+
+        ORG tx_block
+evtc:
+        INCLUDE "evt.asm"
+        INCLUDE "conspawn.asm"
+        INCLUDE "gen/evspr.inc"
+        INCLUDE "gen/ovs_evt.inc"
+evtc_end:
+        SAVEBIN "../build/dat/evtc.bin",evtc,evtc_end-evtc
+        ASSERT evtc_end-evtc <= TX_LEN
+
+        ORG tx_block            ; the two cruisers, read to spr_cruiser (cr_load)
+spdid:
+        INCLUDE "gen/dido.inc"
+        SAVEBIN "../build/dat/spdid.bin",spdid,CRU_N
+        SAVEBIN "../build/dat/spcru.bin",spr_cruiser,CRU_N
 
         ORG tx_block
 nwsc:

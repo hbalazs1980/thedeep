@@ -167,7 +167,7 @@ Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd
 <tr><td>Az ellenség ügyessége (rombolók észlelése, repülők gyakorisága)</td><td>a küldetésé −1</td><td>a küldetésé</td><td>a küldetésé +1</td></tr>
 <tr><td>A kapott sérülés</td><td>fele</td><td>normál</td><td>másfélszeres</td></tr>
 <tr><td>Két kísérő összehangoltan vadászik (14. fejezet)</td><td>nem</td><td>nem</td><td>igen</td></tr>
-<tr><td>Felfegyverzett szkúner (14. fejezet)</td><td>minden 4.</td><td>minden 3.</td><td>minden 2.</td></tr>
+<tr><td>Felfegyverzett szkúner, rádiós halászbárka (14. fejezet)</td><td>minden 4.</td><td>minden 3.</td><td>minden 2.</td></tr>
 <tr><td>Az olajfoltos csali sikere (rombolók bedőlnek)</td><td>75%</td><td>50%</td><td>33%</td></tr>
 <tr><td>A célzási segéd ▼ jelének tévedése</td><td>pontos</td><td>kb. ±1°</td><td>kb. ±2°</td></tr>
 <tr><td>Rendellenesen futó torpedó (11. fejezet)</td><td>kb. 0,8%</td><td>kb. 1,6%</td><td>kb. 2,3%</td></tr>
@@ -448,7 +448,7 @@ A képek a hadjárat minden olyan pontján mutatják a zubbonyt, ahol valami vá
 <h4>Emberi torpedók</h4>
 <p>A „chariot” kétszemélyes, lassú víz alatti jármű: két búvár lovagol rajta, az orrában robbanótöltettel. A bevetés menete:</p>
 <ol><li><b>Éjjel, a felszínen, álló hajóval</b>, a háló közepétől 1–4 km-re nyomj <kbd>ENTER</kbd>-t. A vízre tétel <b>5 perc</b>, addig maradj a felszínen, állva. Legbiztosabb kb. 3 km-ről, mert ott nem érnek rád az őrnaszádok.</li>
-<li>A búvárok <b>40 perc</b> alatt odaérnek, és két hajó alá töltetet tesznek. Ezalatt tűnj el a mélyben. Az indulás helyét a térkép fehér ponttal jelöli.</li>
+<li>A búvárok <b>40 perc</b> alatt odaérnek, és két hajó alá töltetet tesznek. Ezalatt tűnj el a mélyben. Az indulás helyét a térkép fehér ponttal jelöli. A robbanás után a kikötő kísérői keresni kezdenek, ezért jobb 3–4 km-re a kaputól indítani őket: ott nyugodtabban veheted fel a búvárokat.</li>
 <li>„ROBBANÁSOK A KIKÖTŐBEN!”: a két hajó elsüllyed, a feladat kész. A naszádok ettől riadót fújnak.</li>
 <li>Menj vissza az <b>indulás helyére</b> (500 m-en belül), és állj 3 percig a felszínen: „MIND A NÉGY BÚVÁR A FEDÉLZETEN!”. Ha 50 percig nem érsz oda, a búvárok fogságba esnek. A bevetés akkor is sikeres.</li></ol>
 <figure class="half"><img src="img/v103_hu_char.png"> <img src="img/v103_hu_boom.png"><figcaption>4/v. ábra – Balra: a felszínen, állva, a kikötő előtt; az üzenetsor megmondja, mire vár. Jobbra: a robbanások után világítógránátok égnek a kikötő felett.</figcaption></figure>
@@ -727,10 +727,11 @@ A <kbd>TAB</kbd> vagy az <kbd>ESC</kbd> visszavisz a kabinba. A kis térképaszt
 <tr><td><img class="mk" src="img/v59_hu_m_own.png"></td><td><b>Saját hajó.</b> Fehér folt, belőle pontozott vonal az orrirány felé. A fehér keret azt mutatja, hogy ki van választva (<kbd>O</kbd>); a térkép megnyitásakor mindig a saját hajó van kiválasztva.</td><td>Mindig.</td></tr>
 <tr><td><img class="mk" src="img/v81_m_t_view.png"></td><td><b>Merre nézel:</b> sűrű piros pontsor a saját hajótól abba az irányba, amerre a hídon, a periszkópban, a binokulárban vagy az irányzékokban nézel (itt balra), a fehér, ritka pontsor az orrirány. Ha előre nézel, a kettő egybeesik.</td><td>TJ.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_target.png"></td><td><b>A küldetés célpontja.</b> Piros jel fehér keretben: kereskedelmi hajónál kis piros négyzet, hadihajónál piros csík szélesebb keretben. Hogy mi a célpont, az a küldetéstől függ (lásd lent).</td><td>9 km-en belül. TJ nélkül csak akkor, ha éppen látod vagy hallod.</td></tr>
-<tr><td><img class="mk" src="img/v59_hu_m_enemy.png"></td><td><b>Ellenséges hajó, amely nem célpont:</b> kereskedelmi hajó (teherhajó, tanker) vagy a felszínen haladó olasz tengeralattjáró. Kis piros négyzet keret nélkül. A <b>szkúner</b> jele is ez, de csak azután, hogy egyszer megláttad. A <b>süllyedő</b> hajó is így látszik (a kerete eltűnik), amíg el nem merül.</td><td>Mint a célpontnál. Víz alatti olasz tengeralattjáró csak akkor, ha hallod.</td></tr>
+<tr><td><img class="mk" src="img/v59_hu_m_enemy.png"></td><td><b>Ellenséges hajó, amely nem célpont:</b> kereskedelmi hajó (teherhajó, tanker) vagy a felszínen haladó olasz tengeralattjáró. Kis piros négyzet keret nélkül. A <b>szkúner</b> és a <b>halászbárka</b> jele is ez, de csak azután, hogy egyszer megláttad. A <b>süllyedő</b> hajó is így látszik (a kerete eltűnik), amíg el nem merül.</td><td>Mint a célpontnál. Víz alatti olasz tengeralattjáró csak akkor, ha hallod.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_war.png"></td><td><b>Ellenséges hadihajó</b> (romboló, torpedónaszád): piros vízszintes csík.</td><td>Mint a célpontnál.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_hunt.png"></td><td><b>Ránk vadászó hajó:</b> piros gyűrű a jele körül. Ez a hajó szemmel, ASDIC-kal, a radarod sugárzásából vagy a mélységmérőd hangjából <b>bemért</b>, és most rád vadászik. Ha elveszti a nyomodat, a gyűrű eltűnik.</td><td>TJ.</td></tr>
-<tr><td><img class="mk" src="img/v59_hu_m_ally.png"></td><td><b>Szövetséges egység</b> (társ tengeralattjáró, a Force K cirkálói és rombolói): homokszínű üres négyzet (gyűrű).</td><td>Mindig, bármilyen messze van: a helyüket a rádió adja meg.</td></tr>
+<tr><td><img class="mk" src="img/v59_hu_m_ally.png"></td><td><b>Szövetséges egység</b> (társ tengeralattjáró, a Force K cirkálói és rombolói): homokszínű üres négyzet (gyűrű). A <b>mentőcsónak</b> jele is ilyen (14. fejezet).</td><td>Mindig, bármilyen messze van: a helyüket a rádió adja meg.</td></tr>
+<tr><td><b style="font-size:15pt">+</b> <b>01:20</b></td><td><b>Jelentett konvoj</b> (Ultra vagy túlélők): fehér kereszt, mellette az idő. Akkor és ott várható a konvoj (15. fejezet).</td><td>A hír vételétől a jelzett idő után 30–90 percig.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_hosp.png"></td><td><b>Kórházhajó:</b> fehér négyzet piros kereszttel. Védett hajó, nem szabad megtámadni (14. fejezet).</td><td>Mint a többi ellenséges hajónál.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_plane.png"></td><td><b>Felfedezett repülőgép:</b> kis piros kereszt a gép helyén.</td><td>TJ; 12 km-en belül, a riasztás után, amíg el nem repül.</td></tr>
 <tr><td><img class="mk" src="img/v59_hu_m_torp.png"></td><td><b>Saját torpedó:</b> kis fehér teli kör, amíg fut. Homokszínű, ha elkóborolt (11. fejezet).</td><td>TJ.</td></tr>
@@ -854,7 +855,7 @@ A <b>kiképzésben</b> a lap a mostani lépést mutatja: <b>FELADAT</b> (ugyanaz
 Ha minden rendben, a feladat következő lépéséhez ad tanácsot. A <kbd>K</kbd> a billentyűkiosztást mutatja; két legalsó sora a <kbd>4</kbd>/<kbd>5</kbd>/<kbd>6</kbd>/<kbd>7</kbd> gomb (sortűz, olajcsel, javítás, rádióválasz) és a <kbd>8</kbd>/<kbd>9</kbd>/<kbd>0</kbd> gomb (torpedóirányító).</p>
 <p><b>Ismételt konvojjelentés.</b> Az első jelentés után a rádió <b>30 játékpercenként új jelentést</b> ad a konvojról („KONVOJ A KÖRZETBEN, IRÁNY …”, a friss irányával), amíg meg nem találod: amíg egyik hajója sincs 9 km-en belül (ott már a térkép és a hidrofon is mutatja). Így ha elhaladtál mellette, a következő jelentésből látod, merre fordulj. A valóságban is így volt: a máltai felderítő repülők (Maryland, később Baltimore és Wellington) folyamatosan követték a konvojokat, és rádión jelentettek. Minden jelentés kikapcsolja az időgyorsítást. A kiképzésben nincs ismételt jelentés. Ha a jelentett konvoj utolsó teherhajója is kifutott a körzetből, a rádió ezt is jelzi: <b>„RÁDIÓ: A KONVOJ ELHAGYTA A KÖRZETET”</b>. Ilyenkor ne keresd tovább, várd a következő jelentést (28/b. ábra).
 <b>Tipp:</b> a konvojt nem üldözni kell, hanem elé állni. A jelentett irány a jelentés pillanatában érvényes, a konvoj azóta haladt. Menj a jelzett irányba, de kicsit a haladási iránya elé. Ha már 9 km-en belül van, merülj 15 m alá, és a hidrofonon keresd.</p>
-<p><b>Rádiónapló.</b> A rádióüzenetek csak rövid ideig látszanak az üzenetsoron. Hogy később is visszanézhesd őket, a <kbd>H</kbd> lap alján, a <b>RÁDIÓ:</b> fejléc alatt ott van <b>az összes rádióüzenet</b>, idővel együtt, <b>a legújabb legfelül</b>: „10:34 KONVOJ A KÖRZETBEN, IRÁNY 042°” (a „RÁDIÓ: ” előtag nélkül). Bekerül minden üzenet, amely „RÁDIÓ:”-val vagy „MÁLTA:”-val kezdődik: a konvojjelentések, a társhajók és a Force K üzenetei, a helyzetjelentések, a saját jelentésed és támadási jeled, a te válaszaid és Málta visszaigazolásai. Bekerülnek a <b>repülőgép-riasztások</b> is („SM.79 BOMBÁZÓ! MERÜLJ!”), és a légitámadás többi üzenete (bombák a kikötőre vagy egy társhajóra, a visszaforduló hidroplán, a lelőtt gép). A napló a kiképzés H lapján is látszik. Nem kerül be a helyi „RÁDIÓ: NINCS MIRE FELELNI”. Egy lapon 4 üzenet fér el (bónuszfeladatos küldetésben, ahol a bónusz sorai a 17–18. sorban vannak, 2). Ha több üzenet van, a fejléc jobb szélén a lap száma látszik („1/2 ▲▼”), és a <kbd>▲</kbd> <kbd>▼</kbd> nyíllal lapozhatsz. A napló legfeljebb <b>16 üzenetet</b> őriz meg (a régebbiek kiesnek), új küldetéskor kiürül. A <b>játékállás mentése</b> (<kbd>F1</kbd>) a naplót is elmenti, betöltéskor (<kbd>F2</kbd>) visszajön; a BUILD 274 előtti mentések betöltésekor a napló üres. Az irányokat a jelentés pillanatában mérték a hajódtól, és a konvoj azóta haladt; ha messzire mentél, igazítsd hozzá.</p>
+<p><b>Rádiónapló.</b> A rádióüzenetek csak rövid ideig látszanak az üzenetsoron. Hogy később is visszanézhesd őket, a <kbd>H</kbd> lap alján, a <b>RÁDIÓ:</b> fejléc alatt ott van <b>az összes rádióüzenet</b> (az Ultra-jelentések és a túlélők válaszai is), idővel együtt, <b>a legújabb legfelül</b>: „10:34 KONVOJ A KÖRZETBEN, IRÁNY 042°” (a „RÁDIÓ: ” előtag nélkül). Bekerül minden üzenet, amely „RÁDIÓ:”-val vagy „MÁLTA:”-val kezdődik: a konvojjelentések, a társhajók és a Force K üzenetei, a helyzetjelentések, a saját jelentésed és támadási jeled, a te válaszaid és Málta visszaigazolásai. Bekerülnek a <b>repülőgép-riasztások</b> is („SM.79 BOMBÁZÓ! MERÜLJ!”), és a légitámadás többi üzenete (bombák a kikötőre vagy egy társhajóra, a visszaforduló hidroplán, a lelőtt gép). A napló a kiképzés H lapján is látszik. Nem kerül be a helyi „RÁDIÓ: NINCS MIRE FELELNI”. Egy lapon 4 üzenet fér el (bónuszfeladatos küldetésben, ahol a bónusz sorai a 17–18. sorban vannak, 2). Ha több üzenet van, a fejléc jobb szélén a lap száma látszik („1/2 ▲▼”), és a <kbd>▲</kbd> <kbd>▼</kbd> nyíllal lapozhatsz. A napló legfeljebb <b>16 üzenetet</b> őriz meg (a régebbiek kiesnek), új küldetéskor kiürül. A <b>játékállás mentése</b> (<kbd>F1</kbd>) a naplót is elmenti, betöltéskor (<kbd>F2</kbd>) visszajön; a BUILD 274 előtti mentések betöltésekor a napló üres. Az irányokat a jelentés pillanatában mérték a hajódtól, és a konvoj azóta haladt; ha messzire mentél, igazítsd hozzá.</p>
 <figure><img src="img/v95_hu_cleft.png" style="width:60%"><figcaption>28/b. ábra – A konvoj elhagyta a körzetet.</figcaption></figure>
 <figure><img src="img/v98_hu_keys.png" style="width:60%"><figcaption>28/a. ábra – A <kbd>K</kbd> lap legalján a rögzített gombok két sora.</figcaption></figure>
 <figure><img src="img/v11_hu_task.png" style="width:72%"><figcaption>26. ábra – Az üzenetsor a következő feladattal.</figcaption></figure>
@@ -1243,7 +1244,7 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <h3>Vitorlás szkúnerek: ártatlan vagy csapda?</h3>
 <p><b>A valóságban.</b> A tengelyhatalmak apró vitorlásokkal is szállítottak. Torpedót nem értek, ezért a brit tengeralattjárók a felszínre jöttek, és löveggel süllyesztették el őket, sokszor azután, hogy a legénység csónakba szállt. Ez volt a löveg leggyakoribb dolga. De nem volt veszélytelen: némelyik vitorlás ládák vagy ponyva alatt ágyút rejtett, és közelről tüzet nyitott.</p>
 <p><b>Merre jártak?</b> Főleg a part mentén. A máltai tengeralattjárók naplóiban is így szerepelnek: a HMS Upholder 1941. március 21-én Szicília keleti partja mellett, közvetlenül a partnál látott három szkúnert, a HMS Urge 1941. augusztus 11-én a Capo dell’Armi előtt egyet. Lampedusa közelében is jártak (HMS Unique, 1941. június 19.). A nyílt tengeren ritkábbak voltak. (Forrás: a tengeralattjárók naplói az uboat.net oldalon.)</p>
-<p><b>A játékban.</b> Minden küldetésen előfordulhat (kiképzésen nem): kb. 20 játékperc után, azután 40 percenként van rá esély, hogy a láthatáron túl, tőled 8–16 km-re feltűnik egy. Viharban nem jár. <b>A part mentén keresd:</b> Szicília, Linosa és Lampedusa partja előtt hajózik, általában 10 km-en belül, és a parttal párhuzamosan halad. A nyílt vízen ritka vendég, ott a Szicília és Lampedusa közötti útvonalon fut. Málta partjainál nem jár. A két árbocáról és a világos vitorláiról messziről megismered, és az őr is szól: „VITORLÁS SZKÚNER, IRÁNY …”. Nincs csavarja, ezért a <b>hidrofon nem hallja</b>. Ha már megláttad, és lemerülsz, a jele 9 km-en belül mindkét térképen megmarad, amíg a TÉRKÉPJELÖLÉSEK be van kapcsolva. Kikapcsolva csak addig látszik, amíg a hídról vagy a periszkópból látod.</p>
+<p><b>A játékban.</b> Minden küldetésen előfordulhat (kiképzésen nem): 10 játékperc után, azután 20 percenként van rá esély, hogy a láthatáron túl, tőled 8–16 km-re feltűnik egy vitorlás: szkúner vagy halászbárka (lásd lent). Viharban nem jár. <b>A part mentén keresd:</b> Szicília, Linosa és Lampedusa partja előtt hajózik, általában 10 km-en belül, és a parttal párhuzamosan halad. A nyílt vízen ritka vendég, ott a Szicília és Lampedusa közötti útvonalon fut. Málta partjainál nem jár. A két árbocáról és a világos vitorláiról messziről megismered, és az őr is szól: „VITORLÁS SZKÚNER, IRÁNY …”. Nincs csavarja, ezért a <b>hidrofon nem hallja</b>. Ha már megláttad, és lemerülsz, a jele 9 km-en belül mindkét térképen megmarad, amíg a TÉRKÉPJELÖLÉSEK be van kapcsolva. Kikapcsolva csak addig látszik, amíg a hídról vagy a periszkópból látod.</p>
 <ul>
 <li><b>Torpedó:</b> kár érte, átfut a lapos hajó alatt.</li>
 <li><b>Löveg</b> (<kbd>G</kbd>): 3 találat, felfegyverzettnél 4. Az első találat után az ártatlan szkúner megáll: „A SZKÚNER MEGÁLLT, CSÓNAKBA SZÁLLNAK.”</li>
@@ -1254,10 +1255,30 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <figure class="ship"><img src="img/ships/schooner.svg" style="width:62%">
 <figcaption>54/j. ábra – <b>Olasz szkúner (goletta)</b>, kb. 35 m, 200 BRT: két árboc nagyvitorlákkal, elöl orrvitorlák, hátul kis fedélzeti ház.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/schooner.png">
-<figcaption>54/k. ábra – <b>Szkúner a játékban</b>, 700 m-ről, binokulárban (X4).</figcaption></figure>
-<figure class="half"><img src="img/v99_hu_trapmsg.png"> <img src="img/v99_hu_stop.png"><figcaption>54/l. ábra – Balra: a szkúner felfedi az ágyúját. Jobbra: egy fegyvertelen szkúner az első találat után; a legénység csónakba száll.</figcaption></figure>
+<figcaption>54/k. ábra – <b>Szkúner a játékban</b>, 1,1 km-ről, a periszkópban (X4).</figcaption></figure>
+<figure class="half"><img src="img/v111_hu_trapmsg.png"> <img src="img/v111_hu_stop.png"><figcaption>54/l. ábra – Balra: a szkúner felfedi az ágyúját. Jobbra: egy fegyvertelen szkúner az első találat után; a legénység csónakba száll.</figcaption></figure>
 <figure class="half"><img src="img/v109_chart_on.png" style="width:30%"> <img src="img/v109_chart_off.png" style="width:30%"><figcaption>54/l2. ábra – A 2,3 km-re meglátott szkúner a kabin térképasztalán, miután 16 m-re merültünk. Balra bekapcsolt TÉRKÉPJELÖLÉSEKKEL: a kis piros négyzet megmarad. Jobbra kikapcsolva: eltűnik.</figcaption></figure>
 <figure><img src="img/v110_hu_lanes.png" style="width:52%"><figcaption>54/l3. ábra – Itt járnak a szkúnerek (a teljes térképre rajzolt nyilak a játékban nem látszanak). <b>Sárga:</b> a part menti útvonalak. <b>Világoskék:</b> a ritkán használt nyílt tengeri út Szicília és Lampedusa között. Mindkét irányban hajóznak.</figcaption></figure>
+<h3>Halászbárkák: ártatlanok vagy szemek a tengeren?</h3>
+<p>A part menti vizeken a szkúnerek mellett <b>halászbárkák</b> is járnak: kb. 12 m-es, egyárbocos hajók egyetlen nagy, ferde latin vitorlával. Két csomóval vontatják a hálójukat. A legtöbbjük csak halászik. Néhányon viszont <b>rádió</b> van, és jelentik, amit látnak. Ránézésre nem tudod megkülönböztetni őket.</p>
+<figure class="ig"><img src="img/ingame/fishing.png"><figcaption>54/l4. ábra – <b>Halászbárka</b> 500 m-ről, a periszkópban (X4).</figcaption></figure>
+<ul>
+<li><b>Hol?</b> Ugyanott, ahol a szkúnerek: Szicília, Linosa és Lampedusa partja előtt. Az őr jelenti: „HALÁSZBÁRKA, IRÁNY …”. A hidrofon nem hallja.</li>
+<li><b>Rádió:</b> könnyű fokozaton minden negyedik, normálon minden harmadik, nehézen minden második bárkán van. Ha a felszínen meglát (nappal 3 km-ről, éjjel a látótávolság feléről), hívni kezdi a partot: <b>„A BÁRKA RÁDIÓN HÍVJA A PARTOT! 2 PERC!”</b>. Két játékperced van, hogy elhallgattasd. Ha ez nem sikerül: „ELÁRULTÁK A HELYÜNKET! JÖNNEK!”. A 16 km-en belüli legközelebbi kísérő azonnal feléd fordul, nappal pedig 5–8 perc múlva bombázó érkezik.</li>
+<li><b>Elsüllyeszteni</b> csak löveggel lehet: 3 találat, a rádiósnál 4. A torpedó átfut alatta.</li>
+<li><b>Mit ér?</b> Semmit: nem számít elsüllyesztett hajónak, és tonnát sem ad. Ha nem volt rajta rádió, a naplóba ennyi kerül: „ÁRTATLAN HALÁSZOK VOLTAK.”</li>
+<li><b>Tanács:</b> kerüld el messziről, vagy merülj periszkópmélységre, mielőtt meglátna. Ha a hívás elindult, dönts gyorsan: löveg, vagy el innen.</li>
+</ul>
+<figure class="half"><img src="img/v111_hu_fish.png"> <img src="img/v111_hu_radio.png"><figcaption>54/l5. ábra – Balra: halászbárka 260 m-re a hídról. Jobbra: ez a bárka rádiózik, a kép a binokulárban készült.</figcaption></figure>
+<h3>Túlélők a mentőcsónakban</h3>
+<p>Ha <b>te</b> süllyesztesz el egy szkúnert vagy halászbárkát, a helyén pár másodperc múlva <b>mentőcsónak</b> marad: „MENTŐCSÓNAK, IRÁNY …”. A teherhajók embereit a kísérők szedik fel, ott nincs csónak. Másfél játékóráig várhatsz vele.</p>
+<ul>
+<li><b>Kihallgatás:</b> menj <b>200 m-nél közelebb</b> a felszínen, és lassíts 2 csomó alá. Billentyű nem kell hozzá: „KIHALLGATJUK A CSÓNAK EMBEREIT.” Másfél játékpercig tart. Ha elsodródsz, megszakad, és ott folytatódik, ahol abbamaradt.</li>
+<li><b>Mit mondanak?</b> Négyből egyszer semmit: „A TÚLÉLŐK HALLGATNAK.” Máskor elárulják, mikor és hol jár majd a konvoj: „TÚLÉLŐK: KONVOJ 13:20 232° 09 KM”. A hely és az idő a <kbd>TAB</kbd> térképre is felkerül (15. fejezet, Ultra). De <b>minden harmadik beszédes ember hazudik</b>: akkor a jel akár 8 km-rel is rossz helyen van. Ha nincs konvoj a tengeren: „A TÚLÉLŐK NEM TUDNAK KONVOJRÓL.”</li>
+<li><b>Az ára:</b> közben mozdulatlanul állsz a felszínen. Nappal ez veszélyes, figyeld az eget.</li>
+</ul>
+<p>A csónakra nem lehet célozni, a torpedó átfut alatta. A térképen baráti gyűrű jelzi. A kihallgatásért nem jár pont, és az sem von le semmit, ha továbbmész.</p>
+<figure class="half"><img src="img/v111_hu_life.png"> <img src="img/v111_hu_life_ans.png"><figcaption>54/l6. ábra – Balra: a mentőcsónak 120 m-re, folyik a kihallgatás. Jobbra: a válasz: 13:20-kor a konvoj 232°-ra, 9 km-re lesz tőlünk.</figcaption></figure>
 <h3>A parti löveg</h3>
 <p><b>A valóságban.</b> Szicília és Lampedusa partját ágyúállások sora védte: régi hajólövegek és 76–152 mm-es ágyúk betongödrökben, álcaháló alatt, mellettük lőszertár és megfigyelőállás. Egy tengeralattjárónak egyetlen lyuk is elég volt ahhoz, hogy ne tudjon többé lemerülni, ezért a parancsnokok néhány perc lövöldözés után inkább elmentek.</p>
 <p><b>A játékban</b> mind a négy parti célpont (11. fejezet) mellett áll egy: a hídtól vagy a tárolótól jobbra, alacsony, sötét állás a cső vonalával. Tűz közben a cső végén villanást látsz. Nappal 4 km-en belül magától lő, éjjel csak azután, hogy te lőttél. Elpusztítani nem lehet: végezd el gyorsan a dolgod, és merülj, vagy menj 4 km-en túlra.</p>
@@ -1265,7 +1286,7 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <figcaption>54/m. ábra – <b>Olasz parti löveg</b> (102 mm-es, volt hajóágyú) betonállásban, álcaháló alatt; balra a lőszertár és a figyelőrés.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/battery.png">
 <figcaption>54/n. ábra – <b>Parti löveg a játékban</b>, 1,3 km-ről, X4 nagyítással, a lövés pillanatában; balra a híd vége.</figcaption></figure>
-<h3 style="break-before:page">Német hajók (1943. szeptember – 1944)</h3>
+<h3>Német hajók (1943. szeptember – 1944)</h3>
 <table><tr><th style="width:22%">Típus</th><th style="width:36%">Valóságban</th><th>A játékban</th></tr>
 <tr><td><b>TA torpedónaszádok</b></td><td>Lefoglalt olasz torpedónaszádok és rombolók német legénységgel.</td><td>Torpedónaszád / romboló, a német kísérők tapasztaltabbak (nagyobb ügyesség).</td></tr>
 <tr><td><b>KT hadiszállítók és teherhajók</b></td><td>Kriegstransporter: gyors, felfegyverzett kis szállítók, mellettük lefoglalt teherhajók.</td><td>Teherhajó.</td></tr>
@@ -1275,19 +1296,21 @@ Ha torpedó vagy lövedék eltalálja, a hajó elsüllyed, és <b>hadbíróság<
 <p><b>Így ismerd fel, sorrendben:</b></p>
 <ol>
 <li><b>Fehér-e?</b> A fehér, piros keresztes hajó kórházhajó: hagyd békén.</li>
-<li><b>Vitorlája van?</b> Két árboc világos vitorlákkal: szkúner. Torpedót ne pazarolj rá, és vigyázz, csapda is lehet.</li>
+<li><b>Vitorlája van?</b> Két árboc: szkúner, csapda is lehet. Egy árboc ferde vitorlával: halászbárka, lehet rádiója. Torpedót egyikre se pazarolj.</li>
 <li><b>Hol a kémény?</b> Hátul: teherhajó vagy tartályhajó. Középen: hadihajó.</li>
 <li><b>Mi van a fedélzeten?</b> Rakodódaruk: teherhajó. Hosszú, üres fedélzet: tartályhajó. Lövegek: hadihajó.</li>
 <li><b>Hány kémény?</b> Kettő: a Force K cirkálója, tehát barát. Egy: romboló vagy torpedónaszád.</li>
 <li><b>Mekkora?</b> A torpedónaszád ugyanakkora távolságból kétharmad akkora, mint a romboló.</li>
 </ol>
-<table class="recog" style="break-before:page"><tr><th style="width:27%">Körvonal</th><th style="width:31%">Erről ismered fel</th><th style="width:11%">Méret</th><th style="width:11%">Torpedó</th><th style="width:9%">Löveg-találat</th><th style="width:11%">Betölti a szálat</th></tr>
+<table class="recog"><tr><th style="width:27%">Körvonal</th><th style="width:31%">Erről ismered fel</th><th style="width:11%">Méret</th><th style="width:11%">Torpedó</th><th style="width:9%">Löveg-találat</th><th style="width:11%">Betölti a szálat</th></tr>
 <tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Teherhajó</b><br>alacsony kémény a híd tetején, <b>hátul</b>; előtte két árboc, mindkettőn <b>rakodódaruk</b>. Magas, zömök test.</td><td>4200–5700 BRT</td><td>1</td><td>8</td><td>2,5 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tartályhajó</b><br>a híd és a kémény egészen <b>hátul</b>; előtte hosszú, <b>üres fedélzet</b> alacsony búvónyílásokkal, elöl kis építmény egy árboccal. Rakodódaru nincs.</td><td>7800–9300 BRT</td><td>2 sekély vagy 1 mély</td><td>8</td><td>2,9 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Romboló</b><br><b>egy vastag, sötét kémény</b> középen, előtte magas híd kereszt alakú árboccal; elöl és hátul lövegek. Hosszú, alacsony test.</td><td>1700 t</td><td>1 (csak sekély)</td><td>5</td><td>2,1 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedónaszád</b><br>a romboló kicsinyített mása: ugyanolyan elrendezés, de <b>kétharmad akkora</b>, a kéménye vékonyabb, a teste egészen lapos.</td><td>700 t</td><td>1 (csak sekély)</td><td>3</td><td>1,4 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Olasz tengeralattjáró (felszínen)</b><br>csak egy vékony, sötét csík a vízen, középen a <b>torony</b> a periszkóppal, előtte a löveg.</td><td>900 t</td><td>1 (csak a felszínen)</td><td>3</td><td>1,1 km</td></tr>
-<tr><td><img class="rc" src="img/v99_id_schooner.png" style="width:100%"></td><td><b>Vitorlás szkúner</b><br><b>két árboc</b>, világos <b>vitorlák</b>, alacsony, rövid test. Kémény és füst nincs.</td><td>100–300 BRT</td><td>átfut alatta</td><td>3–4</td><td>0,7 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_schooner.png" style="width:100%"></td><td><b>Vitorlás szkúner</b><br><b>két árboc</b>, világos <b>vitorlák</b>, alacsony, rövid test. Kémény és füst nincs.</td><td>100–300 BRT</td><td>átfut alatta</td><td>3–4</td><td>1,3 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_fishing.png" style="width:100%"></td><td><b>Halászbárka</b><br><b>egy árboc</b>, egyetlen ferde <b>latin vitorla</b>, apró test. Lehet rádiója!</td><td>12 m</td><td>átfut alatta</td><td>3–4</td><td>0,4 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_lifeboat.png" style="width:100%"></td><td><b>Mentőcsónak</b><br>ilyen messziről csak egy <b>sötét vonás</b> a vízen; közelről fejek látszanak benne.</td><td>–</td><td>átfut alatta</td><td>nem célpont</td><td>0,2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Kórházhajó – <b>TILOS!</b></b><br><b>fehér</b>, magas utasszállító, két piros kereszt az oldalán, egy a felépítményén. Éjjel ki van világítva.</td><td>–</td><td><b>ne lőj!</b></td><td>–</td><td>3,2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszéig)</b><br>nagy test, <b>két kémény</b> egymás mellett, előttük tömbszerű híd.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cirkáló (1942 őszétől)</b><br>két egyenes, magas kémény, elöl <b>lépcsőzetesen három lövegtorony</b>.</td><td>–</td><td>saját</td><td>–</td><td>3,0 km</td></tr>
@@ -1405,9 +1428,21 @@ nem számítanak a saját elsüllyesztéseid közé, de a feladatot közelebb vi
 <li>„ULTOR: TÁMADUNK!”, majd „TALÁLAT A KONVOJBAN!” vagy „A SORTŰZ MELLÉMENT” – egy társ torpedót lőtt.</li>
 <li>„URGE NEM JELENTKEZIK...” – a társat elsüllyesztették a kísérők. „SZÖVETSÉGES HAJÓ ELSÜLLYEDT!” – elvesztettünk egy egységet.</li>
 <li>„SÉRÜLTEN HAZATÉRÜNK” – a cirkáló túl sok találatot kapott, kiválik a harcból.</li>
+<li>„ULTRA: KONVOJ 01:20 032° 09 KM” – titkos hír arról, hol lesz a konvoj a megadott időben (lent).</li>
 <li>„BOMBA ÉRTE A TÁRSHAJÓT!”, „TÁRSHAJÓ ELSÜLLYEDT!”, „A FORCE K LELŐTTE A GÉPET!” – nappal a repülők a társakat is bombázzák (14. fejezet, Repülőgépek).</li>
 </ul>
 <figure><img src="img/v6_hu_map.png"><figcaption>56. ábra – A teljes térképen a szövetséges egységek homokszínű gyűrűk (a társak az őrvonalon). A saját hajó fehér folt, irányvonallal.</figcaption></figure>
+<h3>Ultra-jelentések: hol lesz a konvoj?</h3>
+<p><b>A valóságban.</b> A britek a háború alatt megfejtették a tengelyhatalmak rejtjelezett rádióforgalmának egy részét. Az így szerzett hírek fedőneve <b>Ultra</b> volt. A forrást szigorúan titokban tartották: a máltai hajók parancsnokai csak annyit kaptak, hogy mikor és merre keressék a konvojt.</p>
+<p><b>A játékban.</b> A konvojok kb. felénél, 2–9 játékperccel azután, hogy a körzetbe értek, Málta továbbít egy ilyen hírt: <b>„ULTRA: KONVOJ 01:20 032° 09 KM”</b>. Vagyis 01:20-kor a konvoj a mostani helyünktől 32°-ra, 9 km-re lesz. Ugyanez a hely a teljes térképen (<kbd>TAB</kbd>) <b>fehér kereszt, mellette az idő</b>.</p>
+<ul>
+<li>Csak <b>periszkópmélységben vagy a felszínen</b> veheted, mert az antennának ki kell érnie a vízből. A mélyben megvár, amíg feljössz. Az üzenet a <kbd>H</kbd> lap rádiónaplójába is bekerül.</li>
+<li>A hír 20–120 perccel előre szól, tehát van időd odaérni és lesbe állni.</li>
+<li><b>Nem pontos:</b> a hely 2 km-t tévedhet. Minden ötödik jelentés elavult, az akár 8 km-t is. A konvoj ráadásul cikcakkban halad.</li>
+<li>Egyszerre egy jel van a térképen: az újabb hír (Ultra vagy túlélők) felváltja a régit. A jelzett idő után 30–90 perccel eltűnik.</li>
+<li>Kiképzésen és a különleges bevetéseken nincs Ultra.</li>
+</ul>
+<figure class="half"><img src="img/v111_hu_ultra_chart.png"> <img src="img/v111_hu_ultra_h.png"><figcaption>56/a. ábra – Balra: a jelentett hely és idő a teljes térképen. Jobbra: ugyanez az üzenet a <kbd>H</kbd> lap rádiónaplójában.</figcaption></figure>
 <h3>Együttműködés</h3>
 <ul>
 <li>A társak csak 8 km-ről látják a konvojt. Ha te találod meg előbb, jelentsd azonnal (<kbd>1</kbd>), különben a Force K a kikötőben marad.</li>
@@ -1476,13 +1511,13 @@ Amikor kész, az üzenetsor jelzi: „FELSZERELÉS KÉSZ. KIFUTHATUNK!” A karr
 <h2>18. Napszakok, időjárás, időgyorsítás</h2>
 <div class="note"><b>Az idő a játékban:</b> a játékbeli idő X1-en is a <b>valós idő kétszeresével</b> telik (egy játékbeli óra kb. fél valós óra). Ezt a <kbd>T</kbd> billentyűvel tovább <b>gyorsíthatod</b>: X4, X8, X16 és X32 (X32-n egy játékbeli óra kb. egy valós perc); X32 után a <kbd>T</kbd> újra X1-re vált. Az <kbd>ERASE</kbd> egy fokkal <b>lassít</b> (X32 → X16 → X8 → X4 → X1), X1-ről pedig egyből X32-re ugrik: így nem kell végigléptetni a <kbd>T</kbd>-vel. Az aktuális fokozat a műszerfal IDŐ mezőjében látszik.</div>
 <p>A játékbeli idő folyamatosan telik. Az indulás ideje a küldetéstől függ. Nappal kb. 11 km-re látsz,
-hajnalban és alkonyatkor kevésbé, éjszaka csak kb. 2,5 km-re. Nappal repülőgépek is járnak.</p>
+hajnalban és alkonyatkor kevésbé, éjszaka 2,5 km-re, holdfényben legfeljebb 6 km-re. Nappal repülőgépek is járnak.</p>
 <p>A játékbeli idő már X1-en is gyorsabban telik a valóságosnál: <b>egy játékbeli másodperc kb. 0,48 valós másodperc</b>, vagyis X1-en a játék kb. 2-szer gyorsabb a valós időnél (egy játékbeli óra kb. 29 perc). Így a támadás minden pillanata jól követhető. Az <b>időgyorsítás</b> (<kbd>T</kbd>) X1, X4, X8, X16 és X32 lehet, ezek az X1 többszörösei: X32-n egy játékbeli óra kb. egy perc. Nagy gyorsításnál a kép ritkábban frissül, hogy a gép a szimulációra koncentráljon. <b>A gép teljesítményének határa:</b> ha sok hajó van a körzetben (egy nagy konvoj kísérőkkel és társakkal), az Enterprise kb. 40-szeres valós sebességnél többet nem tud számolni, ilyenkor az X32 is csak ennyit ad. Üres tengeren, átkeléskor az X32 a teljes sebességet adja (kb. 67-szeres).
 Ha valami fontos történik (konvoj érkezik, felfedeznek, repülőgép közeledik, találat ér), a gyorsítás magától X1-re áll vissza.
 Egy küldetés játékbeli 15–30 óráját így időgyorsítással kb. 1–3 óra alatt lejátszhatod: a hosszú átkeléseket gyorsítsd fel, a támadást játszd X1-en.</p>
 
 <h3>Éjszaka: elsötétítés és fények</h3>
-<p>A háborúban a tengeren és Máltán is <b>elsötétítés</b> volt, és a játék is így mutatja az éjszakát. A hajók sötét sziluettek a valamivel világosabb ég előtt, a hídról és a periszkópból is csak kb. 2,5 km-ig látszanak.</p>
+<p>A háborúban a tengeren és Máltán is <b>elsötétítés</b> volt, és a játék is így mutatja az éjszakát. A hajók sötét sziluettek a valamivel világosabb ég előtt, a hídról és a periszkópból is csak kb. 2,5 km-ig látszanak, holdfényben messzebbről (lásd lent).</p>
 <ul>
 <li><b>Ernyőzött farlámpa:</b> a konvoj teherhajói és tankerei 3 km-en belül egy halvány lámpát mutatnak a tatjukon. Ezzel tartották egymás mögött a helyüket, és ez segít neked is megtalálni őket.</li>
 <li><b>Torkolattűz:</b> ha egy hadihajó lő (a romboló rád, a Force K a konvojra), villan a lövege. Ez nappal is látszik.</li>
@@ -1492,6 +1527,21 @@ Egy küldetés játékbeli 15–30 óráját így időgyorsítással kb. 1–3 �
 <li><b>A part éjjel:</b> tiszta időben a szárazföld sötét sziluettje 16 km-ig látszik, a városok elsötétítésen átszűrődő fényei mindig ezen a sziluetten vannak. Ködben csak a közelebbi part és annak fényei látszanak.</li>
 <li><b>Városfények:</b> a partokon néhány kiszűrődő, apró fény látszik; többnyire egyenletesen égnek, néha egy-egy pár pillanatra kialszik. Máltán légitámadások idején a légvédelmi tüzérség <b>robbanásai</b> látszanak a sziget fölött az égen: egy felvillanás, majd egy lassan kihunyó szikra ugyanott. Hajót vagy veszélyt nem jeleznek neked.</li>
 </ul>
+<h3>A hold: világos és sötét éjszakák</h3>
+<p>A hold úgy jár, mint a valóságban. <b>Naponta kb. 50 perccel később kel</b>, 12 órán át van fenn, és a fázisa éjszakáról éjszakára változik: a növő hold jobb oldala világít, a fogyóé a bal. A karrier küldetései valódi napokhoz tartoznak, ezért ott az akkori hold süt. Szabad őrjáraton és véletlen küldetésen véletlen, a kiképzésen nincs hold.</p>
+<figure class="quad"><img src="img/v111_moon_sickle.png"> <img src="img/v111_moon_quarter.png"> <img src="img/v111_moon_gibbous.png"> <img src="img/v111_moon_waning.png"><figcaption>57/h. ábra – A hold a játékban (nagyítva): növő sarló, első negyed, növő hold telihold előtt, fogyó félhold.</figcaption></figure>
+<p>Holdfényben <b>messzebbre látsz, de téged is messzebbről látnak</b>. A táblázat a derült éjszakára vonatkozik, amíg a hold fenn van:</p>
+<table><tr><th>Hold</th><th>Megvilágított rész</th><th>Látótávolság</th><th>Ilyen messziről vehetnek észre a felszínen</th></tr>
+<tr><td>telihold</td><td>100%</td><td>6,0 km</td><td>kb. 3,8 km</td></tr>
+<tr><td>telihold előtt vagy után 4 nappal</td><td>84%</td><td>4,6 km</td><td>kb. 3,1 km</td></tr>
+<tr><td>félhold</td><td>45–55%</td><td>3,3–3,6 km</td><td>kb. 2,5 km</td></tr>
+<tr><td>sarló</td><td>25% alatt</td><td>3 km alatt</td><td>kb. 2,2 km</td></tr>
+<tr><td>újhold, vagy a hold még nem kelt fel, már lenyugodott</td><td>0%</td><td>2,5 km</td><td>kb. 2,0 km</td></tr></table>
+<p>Borult égnél és esőben a holdfénynek csak a fele jut át. Ködben a hold nem segít, a látótávolság legfeljebb 2,5 km.</p>
+<figure class="half"><img src="img/v111_hu_moon4_full.png"> <img src="img/v111_hu_moon4_new.png"><figcaption>57/i. ábra – Ugyanaz a hajó 4,6 km-re, éjfél után, binokulárban. Balra telihold: a sötét test látszik a látóhatáron. Jobbra újhold: semmi.</figcaption></figure>
+<p>A <kbd>H</kbd> lapon, az időjárás alatt ott a hold sora: <b>„HOLD: 91%, 15:42-03:42”</b>. Az első szám a megvilágított rész, utána a kelés és a nyugvás ideje.</p>
+<figure><img src="img/v111_hu_hpage.png" style="width:52%"><figcaption>57/j. ábra – A <kbd>H</kbd> lap a hold sorával.</figcaption></figure>
+<p><b>Hogyan használd?</b> Holdfényben könnyebb megtalálni a konvojt, de támadni periszkópmélységből jobb. A felszíni éjszakai támadást és az akkutöltést hagyd holdnyugta utánra. <b>Világos éjszakád</b> lesz a karrierben a 2., 3., 6., 12., 14., 24., 26. küldetésen, <b>egészen sötét</b> a 4., 5., 16., 18., 21., 23., 27., 28., 30. küldetésen.</p>
 <h3>A játék világítótornyai</h3>
 <table><tr><th>Torony</th><th>Hely</th><th>Épült</th><th>Villogás</th><th>Kié</th></tr>
 <tr><td><b>Giordan</b></td><td>Gozo</td><td>1853</td><td>1 villanás / 8 mp</td><td>mi</td></tr>
@@ -1555,7 +1605,7 @@ A felszínen viharban a szél is süvít a torony korlátjain és a periszkópá
 <p>A periszkóp és a híd képén az égen <b>gomolyfelhők</b> úsznak: lassan sodródnak, és a periszkóp forgatásakor a helyükön maradnak, mint a valóságban.
 Hogy mennyi a felhő, az a küldetéstől és az időjárástól függ: sima tengeren néha teljesen tiszta az ég, erős hullámzásnál több a felhő, viharban, borús időben és esőben borult, szürke az ég, és nem látszik se nap, se hold, se csillag.
 Nappal a <b>nap</b> is látszik: reggel keletről kel, délben délen jár a legmagasabban, este nyugaton nyugszik (hajnalban és alkonyatkor aranyszínű, a felhők is).
-Éjszaka, felhőtlen égen a <b>hold</b> és a <b>csillagok</b> látszanak. A hold 18 órakor kel keleten és reggel 6-kor nyugszik nyugaton; a fázisa (sarló, fél, domború, telihold) küldetésenként változik. Éjszaka (kb. 21:30 és 4:30 között) az ég <b>sötétkék</b>, a tenger pedig <b>fekete</b>: ott a horizont, ahol a kettő találkozik. A hajók fekete árnyékként emelkednek ki az ég előtt.
+Éjszaka, felhőtlen égen a <b>hold</b> és a <b>csillagok</b> látszanak. A hold keleten kel, délen jár a legmagasabban és nyugaton nyugszik; a kelése és a fázisa napról napra változik (lásd fent: A hold). Éjszaka (kb. 21:30 és 4:30 között) az ég <b>sötétkék</b>, a tenger pedig <b>fekete</b>: ott a horizont, ahol a kettő találkozik. A hajók fekete árnyékként emelkednek ki az ég előtt.
 Ködben nincs se felhő, se égitest.
 A felhők a binokulárban és a periszkóp X4-es nagyításában is látszanak, négyszer akkorának.</p>
 <p>Az égbolt rajzolása egy kicsit lassítja a játékot (periszkópnál kb. 3%, a hídon kb. 7%), ezért a főmenü <b>ÉGBOLT RAJZA</b> pontjával kikapcsolható.</p>
@@ -1731,6 +1781,7 @@ a hidrofonon csak a csíkok megváltozott része rajzolódik újra, gyors függ�
 <h2 class="brk">23. Mi változott? Funkciók verziónként</h2>
 <p>A legújabb változat van felül. A saját változatod számát a nyitókép jobb felső sarkában látod („BUILD” után). A zárójeles szám a kézikönyvnek az a fejezete, ahol a funkció leírása van. A lista a játékban látható újdonságokat és a fontosabb javításokat tartalmazza; a teljes lista a <code>changelog.txt</code> fájlban és a git-előzményben van. A BUILD 195 előtti változatok még nem írták ki a számukat.</p>
 <table class="recog"><tr><th style="width:21%">Verzió</th><th>Új funkciók</th></tr>
+<tr><td><b>BUILD 311</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Valódi hold: a küldetés napjának fázisa, kelése és nyugvása; holdfényben messzebbre látunk, és minket is messzebbről látnak (18)</li><li>Halászbárkák a part előtt: némelyik rádión hívja a kísérőket és a bombázót (14)</li><li>Túlélők a mentőcsónakban: kihallgatva elárulhatják a konvoj útját, vagy hazudnak (14)</li><li>Ultra-jelentések: titkos hír a konvoj jövőbeli helyéről, jel a teljes térképen (15)</li><li>A szkúner a valódi méretében látszik, kétszer akkora, mint eddig (14)</li><li>Javítás: könnyű és normál fokozaton a ránk vadászó kísérők a BUILD 299 óta megálltak, most újra támadnak (14)</li></ul></td></tr>
 <tr><td><b>BUILD 310</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Valósághű szkúnerek: Szicília, Linosa és Lampedusa partja mentén hajóznak, a nyílt vízen ritkák (14)</li></ul></td></tr>
 <tr><td><b>BUILD 309</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>Javítás: a már meglátott szkúner jele merülés után is a térképen marad 9 km-en belül, ha a TÉRKÉPJELÖLÉSEK be van kapcsolva (8, 14)</li></ul></td></tr>
 <tr><td><b>BUILD 308</b><br>2026. dec. 26.</td><td><ul style="margin:0;padding-left:12pt"><li>A kézikönyvben új fejezet: német ROM és német billentyűzet (24)</li><li>Javítás: a BILLENTYŰK oldalon a SPACE átállítása után nem marad ott az utolsó betűje (3)</li></ul></td></tr>

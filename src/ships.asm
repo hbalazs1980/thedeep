@@ -33,6 +33,7 @@ T_CRUISER   equ 6       ; own: Force K light cruiser
 T_ALLYDD    equ 7       ; own: Force K destroyer
 T_HOSP      equ 8       ; Italian hospital ship: protected, lit, sails alone
 T_ESUB      equ 9       ; Italian submarine (subd.asm): SH_LOST = 1 submerged
+SC_SIZE     equ 14
 T_SCHOON    equ 10      ; Italian schooner (gamc.asm): gun targets, some armed
 NTYPES      equ 10
 
@@ -59,7 +60,7 @@ ty_tab:
         db 5,0x40,32,0, 60,13,2,TF_ALLY           ; L-class destroyer
         db 2,0x10, 0,0,  0,20,2,TF_HOSP           ; hospital ship (converted liner, ~12 kn)
         db 3,0x20, 0,0,  0, 7,1,0                 ; Italian submarine (Adua / Marcello class)
-        db 2,0x10, 0,0, 30, 7,1,0                 ; schooner, 35 m
+        db 2,0x10, 0,0, 30,SC_SIZE,1,0            ; schooner, 35 m (size, flags: evt.asm ev_kind)
 
 ; IY = ship -> A = shell hits (12-pounder equivalents) that sink it
 gun_limit:
@@ -511,6 +512,9 @@ ship_tick:
         cp T_ESUB
         jp z,esub_tick
         call ship_ram           ; every surface ship can hit our tower
+        ld a,(ix+SH_TYPE)       ; schooner, fishing boat, lifeboat (the last one
+        cp T_SCHOON             ; has TF_ALLY)
+        jr z,.scn
         ld a,TF_ALLY
         call ty_flag
         jp nz,ally_tick
@@ -523,10 +527,7 @@ ship_tick:
         ld a,(clk_sec)
         and 7
         call z,enemy_gun        ; egun.asm
-.ng:    ld a,(ix+SH_TYPE)
-        cp T_SCHOON
-        jr z,.scn
-        ld a,TF_ESCORT
+.ng:    ld a,TF_ESCORT
         call ty_flag
         jp nz,destroyer_tick
         jp merchant_tick
@@ -752,10 +753,10 @@ destroyer_tick:
         jp nz,.cruise
         ; ---- hunting ----
         ld a,(difficulty)       ; hard: two of them work together (gamc.asm)
-        cp 2
+        and 2                   ; (no carry: easy and normal go on below)
         ld hl,gm_pr
         ld a,0
-        call nc,mx_go
+        call nz,mx_go
         jp c,.lis
         ld (pr_v),a             ; the attacker's speed, 0 = as usual
         ; asdic ping

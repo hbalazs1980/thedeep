@@ -16,16 +16,39 @@ SCB_SEEN    equ 1               ; reported
 SCB_GUN     equ 2               ; the gun is shown
 SCB_STOP    equ 3               ; her crew left her
 SCB_FIRST   equ 4               ; the first turn of the gun is over (egun.asm)
-SC_FIRST    equ 20              ; minutes to the first look, then between them
-SC_NEXT     equ 40
+; BUILD 311: two more kinds in the same place (evt.asm ev_kind)
+SCB_FISH    equ 5               ; fishing boat; ARMED = has a radio, STOP = calls
+SCB_BOAT    equ 6               ; lifeboat of a sunk one
+SCB_DONE    equ 7               ; the call was sent / the men were asked
+SC_FIRST    equ 10              ; minutes to the first look, then between them
+SC_NEXT     equ 20
 SC_DIST     equ 10240
 
 ; mex.asm mx_tick, once a game second
-sc_sec: ld a,(clk_min)
+sc_sec: ld ix,ships+(MAX_SHIPS-1)*SH_SIZE
+        call sq_sunk
+        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+        call sq_sunk
+        ld a,(clk_min)
         ld hl,sc_lm
         cp (hl)
         ret z
         ld (hl),a
+        call ul_min
+        ld hl,sq_pl             ; a bomber on its way (a fishing boat called it)
+        ld a,(hl)
+        or a
+        jr z,.np
+        dec (hl)
+        call z,ev_plane
+.np:    ld hl,sq_em             ; the escort they have called does not give up on
+        ld a,(hl)               ; the way (ships.asm: after 200 s without contact)
+        or a
+        jr z,.ne
+        dec (hl)
+        ld hl,(sq_ep)
+        ld (hl),0
+.ne:
         ld hl,sc_cd
         dec (hl)
         ret nz
@@ -46,128 +69,111 @@ sc_sec: ld a,(clk_min)
 .s:     call rnd
         rrca
         ret c
-; Where (BUILD 310, Balázs 2026-12-26 "legyen teljesen valosaghu"): on the
-; coasters' lanes off Sicily, Linosa and Lampedusa, 8 to 16 km from us, along
-; the coast; one look in eight also takes the open sea, on the route from
-; Sicily to Lampedusa.  sc_ln: x, y (256 m, up to 15 more on both), course.
-SC_LN   equ 12                  ; coastal places, then 4 of the open sea
-sc_new: call rnd
-        and 0xE0
-        ld c,SC_LN
-        jr nz,.c
-        ld c,SC_LN+4
-.c:     ld b,24                 ; tries
-.t:     push bc
-        call .try
-        pop bc
-        ret z
-        djnz .t
-        ret
-.try:   call rnd
-        and 15
-        cp c
-        jp nc,.no
-        ld e,a
-        add a,a
-        add a,e
-        ld e,a
-        ld d,0
-        ld hl,sc_ln
-        add hl,de
-        call rnd
-        and 15
-        ld b,a
-        add a,(hl)
-        ld (ix+4),a
-        inc hl
-        ld a,b
-        add a,(hl)
-        ld (ix+7),a
-        inc hl
-        ld a,(hl)
-        ld (sc_a),a
-        call obj_delta
-        push de
-        push hl
-        call approx_dist
-        ld a,h
-        pop hl
-        pop de
-        sub 8192/256
-        cp 8192/256
-        jr nc,.no
-        call atan2              ; H = where she is from us
-        ld a,(sc_a)             ; the way that brings her nearer
-        ld l,a
-        sub h
-        add a,64
-        cpl
-        and 128
-        add a,l
-        ld (sc_a),a
-        ld hl,SH_SIZE-1         ; empty, but for the place
-        push ix
-        pop de
-        add hl,de
-        ld b,SH_SIZE-8
-.z:     ld (hl),0
-        dec hl
-        djnz .z
-        ld a,(sc_a)
-        ld (ix+SH_HEAD),a
-        ld (ix+SH_THEAD),a
-        call rnd
-        and 3
-        jr nz,.w
-        inc a                   ; 100 .. 300 GRT
-.w:     ld (ix+SH_TONS),a
-        ld a,1
-        ld (ix+SH_HP),a
-        ld (ix+SH_SPD+1),5
-        ld a,(difficulty)       ; armed: a quarter, a third, a half
-        ld e,a
-        ld d,0
-        ld hl,sc_arm
-        add hl,de
-        call rnd
-        cp (hl)
-        sbc a,a
-        and 1<<SCB_ARMED
-        ld (ix+SH_TIMER),a
-        ld (ix+SH_STATE),ST_CRUISE
-        ld (ix+SH_DIST+1),SC_DIST/256
-        ld (ix+SH_TYPE),T_SCHOON
-        xor a
-        ret
-.no:    or 1
-        ret
-; x, y in 256 m, course: Sicily, Lampedusa, Linosa; the open sea
-sc_ln:
-        db 76,12,169, 64,24,169
-        db 52,34,169, 40,40,176
-        db 28,46,176, 12,48,192
-        db 224,196,64, 220,188,64
-        db 176,208,0, 180,220,0
-        db 188,164,64, 224,168,64
-        db 96,52,104, 120,88,104
-        db 144,124,104, 168,160,104
-sc_arm: db 64,85,128
-sc_a:   db 0
+        jp ev_new
 sc_lm:  db 0xFF
 sc_cd:  db SC_FIRST
+sq_kd:  db 0xFF                 ; kind whose picture is in place (flags & 0x60)
+sq_pl:  db 0                    ; minutes until the bomber comes, 0 = none
+sq_em:  db 0                    ; minutes the called escort needs, its SH_LOST
+sq_ep:  dw 0
+sq_ix:  db 0                    ; slot of a sinking one (low byte), her flags,
+                                ; (sq_ix, sq_fl, sq_t stay together)
+sq_fl:  db 0
+sq_t:   db 0                    ; seconds until her boat is seen
+; IX = slot: a sunk one leaves a lifeboat
+sq_sunk:
+        ld a,(ix+SH_TYPE)
+        ld hl,sq_ix
+        cp T_SCHOON
+        jr nz,.g
+        ld a,(ix+SH_STATE)
+        cp ST_SINK
+        ret nz
+        ld a,ixl
+        ld (hl),a
+        inc hl
+        ld a,(ix+SH_TIMER)
+        ld (hl),a
+        inc hl
+        ld (hl),6
+        ret
+.g:     or a
+        ret nz
+        ld a,ixl
+        cp (hl)
+        ret nz
+        ld a,(sq_t)
+        dec a
+        ld (sq_t),a
+        ret nz
+        ld (hl),a
+        jp ev_boat
 
-; IX = schooner, every game second -> A = her speed (knots)
+; once a game minute: Ultra reports, one convoy in two
+ul_min: ld a,(ul_h)             ; an old mark: gone at half past the next hour
+        rla
+        jr nc,.n
+        srl a
+        inc a
+        cp 24
+        jr c,.h
+        xor a
+.h:     ld hl,(clk_min)         ; L = minute, H = hour
+        cp h
+        jr nz,.n
+        ld a,l
+        cp 30
+        jr c,.n
+        xor a
+        ld (ul_h),a
+.n:     ld a,(conv_num)
+        ld hl,ul_c
+        cp (hl)
+        ld (hl),a
+        inc hl
+        jr z,.w
+        call rnd
+        rrca
+        and 7
+        jr nc,.t
+        ld a,-2
+.t:     add a,2
+        ld (hl),a
+        ret
+.w:     ld a,(hl)
+        or a
+        ret z
+        dec (hl)
+        ret nz
+        inc (hl)                ; it waits for the aerial
+        ld a,(sub_depth+1)
+        cp 15
+        ret nc
+        dec (hl)
+        jp ev_ultra
+ul_c:   db 0                    ; convoy number seen, minutes to its report
+ul_w:   db 0
+
+; IX = schooner, fishing boat or lifeboat, every game second -> A = her speed
 sc_tick:
+        ld a,(ix+SH_TIMER)
+        and 0x60
+        ld hl,sq_kd
+        cp (hl)                 ; (a loaded game)
+        call nz,ev_kind
         ld a,(ix+SH_SEEN)
         cp 2                    ; no screws: not on the hydrophone
         jr nz,.h
         xor a
         ld (ix+SH_SEEN),a
-.h:     or a
+.h:     bit SCB_BOAT,(ix+SH_TIMER)
+        jp nz,sq_boat
+        or a
         jr nz,.s
         ld a,(ix+SH_DIST+1)     ; too far away: she is gone
         cp 20000/256
         jr c,.go
+.gone:
         ld (ix+SH_TYPE),0
         ret
 .s:     bit SCB_SEEN,(ix+SH_TIMER)
@@ -176,11 +182,16 @@ sc_tick:
         ld a,(ix+SH_BRG+1)
         call deg_from_byte
         ld de,gx_seen
-        call msg_brg
-.r:     bit SCB_ARMED,(ix+SH_TIMER)
+        bit SCB_FISH,(ix+SH_TIMER)
+        jr z,.sm
+        ld de,gx_fish
+.sm:    call msg_brg
+.r:     bit SCB_FISH,(ix+SH_TIMER)
+        jp nz,sq_fish
+        bit SCB_ARMED,(ix+SH_TIMER)
         jr z,.u
         bit SCB_GUN,(ix+SH_TIMER)
-        jr nz,.go
+        jr nz,.gun
         ld a,(ix+SH_GUN)        ; hit: no more hiding
         or a
         jr nz,.g
@@ -193,6 +204,13 @@ sc_tick:
 .g:     set SCB_GUN,(ix+SH_TIMER)
         ld de,gx_trap
         jr .msg
+.gun:   ld a,(sub_depth+1)      ; (ships.asm does it for the others)
+        cp 7
+        jr nc,.go
+        ld a,(clk_sec)
+        and 7
+        call z,enemy_gun
+        jr .go
 .u:     ld a,(ix+SH_GUN)
         or a
         jr z,.go
@@ -200,15 +218,93 @@ sc_tick:
         jr nz,.go
         set SCB_STOP,(ix+SH_TIMER)
         ld de,gx_stop
-.msg:   xor a
-        ld (time_scale),a
-        ld a,2
-        call post_msg
+.msg:   call sq_say
 .go:    ld a,5
-        bit SCB_STOP,(ix+SH_TIMER)
+        bit SCB_FISH,(ix+SH_TIMER)
+        jr z,.sp
+        ld a,2                  ; fishing, or hit: stopped
+.sp:    bit SCB_STOP,(ix+SH_TIMER)
         ret z
         xor a
         ret
+sq_say: xor a
+        ld (time_scale),a
+        ld a,2
+        jp post_msg
+
+; the lifeboat: closer than 200 m, surfaced and nearly stopped for 90 seconds
+; -> her people are asked, once
+sq_boat:
+        ld a,(clk_sec)
+        or a
+        jr nz,.l
+        dec (ix+SH_LOST)
+        jp z,sc_tick.gone
+.l:     ld hl,(sub_spd)         ; under 2 knots, ahead or astern
+        ld de,2*256
+        add hl,de
+        ld a,h
+        cp 4
+        jr nc,.x
+        ld a,(sub_depth+1)
+        cp 6
+        jr nc,.x
+        ld a,(ix+SH_DIST+1)
+        or a
+        jr nz,.x
+        ld a,(ix+SH_DIST)
+        cp 200
+        jr nc,.x
+        bit SCB_DONE,(ix+SH_TIMER)
+        jr nz,.x
+        inc (ix+SH_DROPS)
+        ld a,(ix+SH_DROPS)
+        dec a
+        jr z,.m
+        cp 90
+        jr c,.x
+        set SCB_DONE,(ix+SH_TIMER)
+        push ix
+        call ev_ask
+        pop ix
+.x:     xor a
+        ret
+.m:     push ix
+        call ev_hail
+        pop ix
+        jr .x
+
+; a fishing boat with a radio that sees us on the surface calls the coast:
+; two minutes to silence her
+sq_fish:
+        bit SCB_ARMED,(ix+SH_TIMER)
+        jp z,sc_tick.go
+        bit SCB_DONE,(ix+SH_TIMER)
+        jr nz,sc_tick.go
+        bit SCB_STOP,(ix+SH_TIMER)
+        jr nz,.c
+        ld a,(sub_depth+1)
+        cp 7
+        jp nc,sc_tick.go
+        ld a,(cur_vis+1)        ; half the visibility, at most 3 km
+        srl a
+        cp 12
+        jr c,.v
+        ld a,12
+.v:     cp (ix+SH_DIST+1)
+        jp c,sc_tick.go
+        set SCB_STOP,(ix+SH_TIMER)
+        ld (ix+SH_DROPS),120
+        ld de,gx_rad
+        jp sc_tick.msg
+.c:     dec (ix+SH_DROPS)
+        jp nz,sc_tick.go
+        set SCB_DONE,(ix+SH_TIMER)
+        res SCB_STOP,(ix+SH_TIMER)
+        push ix
+        call ev_call
+        pop ix
+        jp sc_tick.go
 
 ; ---------------------------------------------------------------------
 ;  Two escorts hunting together (hard): one lies back and listens, the

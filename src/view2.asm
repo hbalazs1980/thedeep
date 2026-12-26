@@ -1348,6 +1348,7 @@ map_redraw:
         call map_tp             ; convrep.asm: our torpedoes, then the plane (weapons.asm)
         call map_wp
         call map_spot
+        call ul_map
         call map_mines          ; slow (every dot): after the moving marks
         call map_ndl            ; compass needles: heading + view direction
         ; info: zoom, time, warp, speed, depth
@@ -2187,6 +2188,28 @@ map_spot:
         call mk_ring
         ld bc,0x0101
         ld a,2
+        jp mk_box
+
+; the place a convoy was reported for (evt.asm): a white cross
+ul_map: ld hl,(ul_h)            ; L = hour | 0x80, H = x
+        bit 7,l
+        ret z
+        ld a,(ul_y)
+        ld d,a
+        call mk_at              ; (the odd metres do not matter)
+        ret c
+        push bc
+        push de
+        ld c,8
+        call mk_rows
+        pop de
+        pop bc
+        ld hl,ul_lbl            ; the time beside it (moon.asm)
+        call yc_hl
+        ld bc,0x0400
+        call .b
+        ld bc,0x0004
+.b:     ld a,2
         jp mk_box
 
 map_mines:

@@ -12,7 +12,7 @@ cine:           push hl
         jr ca_go
 log_load:       push hl
                 ld hl,lo_load
-                jr lg_ov
+                jp lg_ov
 log_mission:    push hl
                 ld hl,lo_mission
                 jr lg_ov
@@ -50,19 +50,19 @@ help_ov:        push hl         ; H page body (helpo.asm, same overlay)
                 ld hl,hp_entry
 dm_go:  push af
         ld a,D_DMGC
-        jr ov_go
+        jp ov_go
 ; L echo sounder page (src/echo.asm, DAT echoc)
 echo_show:      push hl
                 ld hl,ec_show
         push af
         ld a,D_ECHOC
-        jr ov_go
+        jp ov_go
 ; free patrol setup menu (src/fpmenu.asm, DAT fpm)
 fp_menu:        push hl
                 ld hl,fp_entry
         push af
         ld a,D_FPM
-        jr ov_go
+        jp ov_go
 ; briefing orders lines (src/brfl.asm, DAT brfc)
 wx_init:        push hl         ; weather at new_game (brfl.asm)
                 ld hl,wx_entry
@@ -116,6 +116,35 @@ dc_init:        push hl
         jr ov_go
 dc_try:     db 0
 fp_cfg:     db 0,0,0,0,0,2,2,0  ; weather .. friends, scouts, bombers (index: 0,1,2,4,8 an hour), Italian subs
+; rare events of a patrol (src/evt.asm, DAT evtc, BUILD 311); A is passed on
+convoy_spawn:   push hl         ; a new convoy (conspawn.asm)
+                ld hl,ev_conv
+                jr ev_go
+ev_new:         push hl         ; IX = slot: a schooner or a fishing boat
+                ld hl,sc_new
+                jr ev_go
+ev_boat:        push hl         ; IX = slot: the lifeboat of a sunk one
+                ld hl,ev_bt
+                jr ev_go
+ev_ask:         push hl         ; its people are asked
+                ld hl,ev_as
+                jr ev_go
+ev_hail:        push hl         ; "questioning"
+                ld hl,ev_ha
+                jr ev_go
+ev_call:        push hl         ; a fishing boat has reported us
+                ld hl,ev_ca
+                jr ev_go
+ev_plane:       push hl
+                ld hl,ev_pl
+                jr ev_go
+ev_ultra:       push hl         ; a report from Malta
+                ld hl,ev_ul
+                jr ev_go
+ev_kind:        push hl         ; IX = ship: the picture of her kind (IX kept)
+                ld hl,ev_kd
+ev_go:  push af
+        ld a,D_EVTC
 ov_go:  ld (.d+1),a
         pop af
         ld (.j+1),hl

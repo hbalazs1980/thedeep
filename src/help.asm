@@ -14,7 +14,8 @@ phase_tick:
         jr nz,.go
         ld a,l
         cp 1
-        jp z,wx_msg
+        ld hl,wx_msg            ; moon.asm
+        jp z,yc_hl
         cp 6
         jr nz,.n6
         ld de,p_hkey            ; remind once where help is
@@ -218,7 +219,8 @@ help_task:                      ; body in the dmgc overlay (helpo.asm hp_entry)
         call scr_text
         ld a,1
         ld (txt_fg),a
-        call wx_text
+        ld hl,mo_row            ; the rest of the row, the moon under it (moon.asm)
+        call yc_hl
         ld de,h_more
         ld b,23
         ld a,1

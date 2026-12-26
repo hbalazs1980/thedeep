@@ -726,14 +726,7 @@ rs_draw:
 .same:
         ; sprite
         ld a,(rs_type)
-        cp 6                    ; cruiser: Dido class from 1943 (mission 20 on)
-        jr nz,.nd
-        ld a,(mis_no)
-        cp 24                   ; (mission 25 on)
-        ld a,6
-        jr c,.nd
-        ld a,11                 ; spr_table: types 1..10, then the Dido sprite
-.nd:    dec a
+        dec a                   ; (a cruiser: mission.asm cr_load has put the right one there)
         add a,a
         ld l,a
         ld h,0

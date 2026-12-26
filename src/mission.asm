@@ -118,7 +118,18 @@ men_load:
         ld b,0
         jr gm_go
 gam_load:
-        ld b,0
+        ld a,(mis_no)           ; the cruiser: Dido class from mission 25 on
+        cp 24
+        sbc a,a
+        inc a
+        ld hl,cr_k              ; the one that is there already: no disk (128 KB)
+        cp (hl)
+        jr z,.cr
+        ld (hl),a
+        add a,D_SPCRU
+        ld hl,spr_cruiser
+        call dat_p2
+.cr:    ld b,0
         ld a,(game_mode)
         or a
         ld a,D_TUTC
@@ -135,6 +146,7 @@ gm_go:  ld hl,sp_on
         ld (hl),b
         ld hl,gm_area
         jp dat_p2
+cr_k:   db 0                    ; cruiser's picture: 0 Leander (in code3's file), 1 Dido
 sp_on:  db 0                    ; kind of special operation, 0 = none
 gm_sec  equ gm_area
 gm_pr   equ gm_area+3

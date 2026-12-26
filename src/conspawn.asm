@@ -2,7 +2,7 @@
 ;  a new convoy: route, formation, ships (code3 since BUILD 299, was in
 ;  ships.asm; called through yc_hl)
 ; =====================================================================
-convoy_spawn:
+ev_conv:
         ld hl,conv_num
         inc (hl)
         ld a,(mis_rec+MR_CFG)   ; free patrol setup: fixed convoy size

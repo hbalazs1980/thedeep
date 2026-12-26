@@ -164,7 +164,7 @@ While paused, the small-chart key (originally <kbd>M</kbd>) takes you to the mai
 <tr><td>Enemy skill (destroyer detection, how often aircraft appear)</td><td>mission’s −1</td><td>mission’s</td><td>mission’s +1</td></tr>
 <tr><td>Damage taken</td><td>half</td><td>normal</td><td>one and a half</td></tr>
 <tr><td>Two escorts hunt together (chapter 14)</td><td>no</td><td>no</td><td>yes</td></tr>
-<tr><td>Armed schooner (chapter 14)</td><td>every 4th</td><td>every 3rd</td><td>every 2nd</td></tr>
+<tr><td>Armed schooner, fishing boat with a radio (chapter 14)</td><td>every 4th</td><td>every 3rd</td><td>every 2nd</td></tr>
 <tr><td>Oil decoy success (destroyers fooled)</td><td>75%</td><td>50%</td><td>33%</td></tr>
 <tr><td>Error of the aiming aid's ▼ mark</td><td>exact</td><td>about ±1°</td><td>about ±2°</td></tr>
 <tr><td>Erratic torpedoes (chapter 11)</td><td>about 0.8%</td><td>about 1.6%</td><td>about 2.3%</td></tr>
@@ -445,7 +445,7 @@ These pictures show the jacket at every point of the campaign where something ch
 <h4>Human torpedoes</h4>
 <p>A “chariot” is a slow underwater craft for two: the divers ride on it, with an explosive charge in the bow. How it goes:</p>
 <ol><li><b>At night, on the surface, stopped</b>, 1–4 km from the middle of the net, press <kbd>ENTER</kbd>. Launching takes <b>5 minutes</b>: stay on the surface and do not move. It is safest at about 3 km, out of the guards' reach.</li>
-<li>The divers need <b>40 minutes</b> to get in and put charges under two ships. Meanwhile disappear into the deep. A white dot on the chart marks where they left.</li>
+<li>The divers need <b>40 minutes</b> to get in and put charges under two ships. Meanwhile disappear into the deep. A white dot on the chart marks where they left. After the explosion the harbour escorts start to search, so it is better to launch 3–4 km from the gate, where you can pick the divers up in peace.</li>
 <li>“EXPLOSIONS IN THE HARBOUR!”: the two ships sink and the task is done. The guards are alarmed now.</li>
 <li>Go back to <b>where they left</b> (within 500 m) and lie stopped on the surface for 3 minutes: “ALL FOUR DIVERS ARE ON BOARD!”. If you do not get there in 50 minutes, the divers are taken prisoner. The operation still counts as a success.</li></ol>
 <figure class="half"><img src="img/v103_en_char.png"> <img src="img/v103_en_boom.png"><figcaption>Figure 4v – Left: on the surface, stopped, off the harbour; the message line says what it is waiting for. Right: after the explosions star shells burn over the harbour.</figcaption></figure>
@@ -724,10 +724,11 @@ The chart stops at the edge of the area, so a ship near the edge cannot be exact
 <tr><td><img class="mk" src="img/v59_en_m_own.png"></td><td><b>Your boat.</b> A white blob with a dotted line towards the heading. The white frame shows that it is selected (<kbd>O</kbd>); when you open the chart your boat is always selected.</td><td>Always.</td></tr>
 <tr><td><img class="mk" src="img/v81_m_t_view.png"></td><td><b>Where you are looking:</b> a dense row of red dots from your boat in the direction you look on the bridge, in the periscope, the binoculars or the sights (here: to port); the sparse white dots are the heading. Looking ahead, the two fall together.</td><td>CC.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_target.png"></td><td><b>Mission target.</b> A red mark in a white frame: a small red square for a merchant, a red bar in a wider frame for a warship. What counts as a target depends on the mission (see below).</td><td>Within 9 km. Without CC only while you see or hear it.</td></tr>
-<tr><td><img class="mk" src="img/v59_en_m_enemy.png"></td><td><b>Enemy ship that is not a target:</b> a merchant (freighter, tanker) or an Italian submarine on the surface. A small red square without a frame. A <b>schooner</b> has the same mark, but only once you have sighted her. A <b>sinking</b> ship looks the same (its frame goes) until it is gone.</td><td>As for targets. A submerged Italian submarine only while you hear it.</td></tr>
+<tr><td><img class="mk" src="img/v59_en_m_enemy.png"></td><td><b>Enemy ship that is not a target:</b> a merchant (freighter, tanker) or an Italian submarine on the surface. A small red square without a frame. A <b>schooner</b> and a <b>fishing boat</b> have the same mark, but only once you have sighted them. A <b>sinking</b> ship looks the same (its frame goes) until it is gone.</td><td>As for targets. A submerged Italian submarine only while you hear it.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_war.png"></td><td><b>Enemy warship</b> (destroyer, torpedo boat): a red horizontal bar.</td><td>As for targets.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_hunt.png"></td><td><b>Ship hunting you:</b> a red ring round its mark. It has <b>detected</b> you by eye, by ASDIC, from your radar transmissions or from your echo sounder, and is now hunting you. When it loses you, the ring goes.</td><td>CC.</td></tr>
-<tr><td><img class="mk" src="img/v59_en_m_ally.png"></td><td><b>Friendly unit</b> (fellow submarine, Force K's cruisers and destroyers): a hollow sand-coloured square (ring).</td><td>Always, however far: the radio gives their positions.</td></tr>
+<tr><td><img class="mk" src="img/v59_en_m_ally.png"></td><td><b>Friendly unit</b> (fellow submarine, Force K's cruisers and destroyers): a hollow sand-coloured square (ring). A <b>lifeboat</b> has the same mark (chapter 14).</td><td>Always, however far: the radio gives their positions.</td></tr>
+<tr><td><b style="font-size:15pt">+</b> <b>01:20</b></td><td><b>Reported convoy</b> (Ultra or survivors): a white cross with a time. The convoy is expected there and then (chapter 15).</td><td>From the report until 30–90 minutes after the time given.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_hosp.png"></td><td><b>Hospital ship:</b> a white square with a red cross. A protected ship, never attack it (chapter 14).</td><td>As for other enemy ships.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_plane.png"></td><td><b>Spotted aircraft:</b> a small red cross at the plane's position.</td><td>CC; within 12 km, after the alarm, until it has flown off.</td></tr>
 <tr><td><img class="mk" src="img/v59_en_m_torp.png"></td><td><b>Your torpedo:</b> a small white disc while it runs. Sand coloured once it runs wild (chapter 11).</td><td>CC.</td></tr>
@@ -1237,7 +1238,7 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <h3>Sailing schooners: harmless or a trap?</h3>
 <p><b>In reality.</b> The Axis also used small sailing ships to carry supplies. They were not worth a torpedo, so British submarines surfaced and sank them with the gun, often after the crew had taken to the boats. This was the gun's most common work. But it was not without danger: some of these ships hid a gun under crates or canvas and opened fire at close range.</p>
 <p><b>Where did they sail?</b> Mostly along the coast. The patrol reports of the Malta submarines show this too: on 21 March 1941 HMS Upholder saw three schooners close inshore off eastern Sicily, and on 11 August 1941 HMS Urge saw one off Capo dell’Armi. They were also met near Lampedusa (HMS Unique, 19 June 1941). On the open sea they were less common. (Source: the submarines’ patrol reports on uboat.net.)</p>
-<p><b>In the game.</b> You may meet one on any mission (not in training): after about 20 game minutes, then every 40 minutes, there is a chance that one appears beyond the horizon, 8–16 km from you. Not in a gale. <b>Look for her along the coast:</b> she sails off Sicily, Linosa and Lampedusa, usually within 10 km of the shore and parallel to it. On the open sea she is a rare guest and follows the route between Sicily and Lampedusa. She does not come near Malta. You know her from far away by her two masts and pale sails, and the lookout reports “SAILING SCHOONER, BEARING …”. She has no propeller, so the <b>hydrophone does not hear her</b>. If you have sighted her and then dive, her mark stays on both charts within 9 km while CHART CONTACTS is on. When it is off you see it only as long as you see her from the bridge or through the periscope.</p>
+<p><b>In the game.</b> You may meet one on any mission (not in training): after 10 game minutes, then every 20 minutes, there is a chance that a sailing vessel appears beyond the horizon, 8–16 km from you: a schooner or a fishing boat (see below). Not in a gale. <b>Look for her along the coast:</b> she sails off Sicily, Linosa and Lampedusa, usually within 10 km of the shore and parallel to it. On the open sea she is a rare guest and follows the route between Sicily and Lampedusa. She does not come near Malta. You know her from far away by her two masts and pale sails, and the lookout reports “SAILING SCHOONER, BEARING …”. She has no propeller, so the <b>hydrophone does not hear her</b>. If you have sighted her and then dive, her mark stays on both charts within 9 km while CHART CONTACTS is on. When it is off you see it only as long as you see her from the bridge or through the periscope.</p>
 <ul>
 <li><b>Torpedo:</b> a waste, it runs under the shallow ship.</li>
 <li><b>Gun</b> (<kbd>G</kbd>): 3 hits, 4 if she is armed. After the first hit a harmless schooner stops: “THE SCHOONER STOPS, CREW IN THE BOATS.”</li>
@@ -1248,10 +1249,30 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <figure class="ship"><img src="img/ships/schooner.svg" style="width:62%">
 <figcaption>Figure 54/j – <b>Italian schooner (goletta)</b>, about 35 m, 200 GRT: two masts with gaff sails, headsails forward, a small deckhouse aft.</figcaption></figure>
 <figure class="ig"><img src="img/ingame/schooner.png">
-<figcaption>Figure 54/k – <b>A schooner in the game</b>, from 700 m, in the binoculars (X4).</figcaption></figure>
-<figure class="half"><img src="img/v99_en_trapmsg.png"> <img src="img/v99_en_stop.png"><figcaption>Figure 54/l – Left: the schooner uncovers her gun. Right: an unarmed schooner after the first hit; her crew takes to the boats.</figcaption></figure>
+<figcaption>Figure 54/k – <b>A schooner in the game</b>, from 1.1 km, in the periscope (X4).</figcaption></figure>
+<figure class="half"><img src="img/v111_en_trapmsg.png"> <img src="img/v111_en_stop.png"><figcaption>Figure 54/l – Left: the schooner uncovers her gun. Right: an unarmed schooner after the first hit; her crew takes to the boats.</figcaption></figure>
 <figure class="half"><img src="img/v109_chart_on.png" style="width:30%"> <img src="img/v109_chart_off.png" style="width:30%"><figcaption>Figure 54/l2 – A schooner sighted 2.3 km away, on the cabin chart table after diving to 16 m. Left, with CHART CONTACTS on: the small red square stays. Right, switched off: it is gone.</figcaption></figure>
 <figure><img src="img/v110_en_lanes.png" style="width:52%"><figcaption>Figure 54/l3 – Where the schooners sail (the arrows drawn on the full chart are not shown in the game). <b>Yellow:</b> the coastal routes. <b>Light blue:</b> the rarely used open-sea route between Sicily and Lampedusa. They sail both ways.</figcaption></figure>
+<h3>Fishing boats: harmless, or eyes at sea?</h3>
+<p>Besides schooners, <b>fishing boats</b> work the coastal waters: about 12 m long, with one mast and a single large, slanting lateen sail. They tow their nets at two knots. Most of them only fish. A few, however, carry a <b>radio</b> and report what they see. You cannot tell them apart by looking.</p>
+<figure class="ig"><img src="img/ingame/fishing.png"><figcaption>Figure 54/l4 – <b>A fishing boat</b> from 500 m, in the periscope (X4).</figcaption></figure>
+<ul>
+<li><b>Where?</b> Where the schooners are: off Sicily, Linosa and Lampedusa. The lookout reports “FISHING BOAT, BEARING …”. The hydrophone does not hear her.</li>
+<li><b>Radio:</b> on easy every fourth, on normal every third, on hard every second boat has one. If she sees you on the surface (by day from 3 km, at night from half the visibility), she starts to call the coast: <b>“THE BOAT IS ON THE RADIO! 2 MINUTES!”</b>. You have two game minutes to silence her. If you fail: “THEY GAVE US AWAY! COMPANY IS COMING!”. The nearest escort within 16 km turns towards you at once, and by day a bomber arrives 5–8 minutes later.</li>
+<li><b>Sinking her</b> takes the gun: 3 hits, 4 if she has a radio. A torpedo runs under her.</li>
+<li><b>What is she worth?</b> Nothing: she does not count as a ship sunk and gives no tonnage. If she had no radio you only read: “THEY WERE INNOCENT FISHERMEN.”</li>
+<li><b>Advice:</b> keep well away, or go to periscope depth before she sees you. Once the call has started, decide quickly: the gun, or away from here.</li>
+</ul>
+<figure class="half"><img src="img/v111_en_fish.png"> <img src="img/v111_en_radio.png"><figcaption>Figure 54/l5 – Left: a fishing boat 260 m away, from the bridge. Right: this one is using her radio, seen in the binoculars.</figcaption></figure>
+<h3>Survivors in the lifeboat</h3>
+<p>When <b>you</b> sink a schooner or a fishing boat, a <b>lifeboat</b> is left in her place a few seconds later: “LIFEBOAT, BEARING …”. The crews of freighters are picked up by the escorts, so they leave no boat. She stays for an hour and a half of game time.</p>
+<ul>
+<li><b>Questioning:</b> come <b>closer than 200 m</b> on the surface and slow down below 2 knots. No key is needed: “QUESTIONING THE MEN IN THE BOAT.” It takes a minute and a half of game time. If you drift away it stops, and later goes on from there.</li>
+<li><b>What do they tell?</b> One time in four, nothing: “THE SURVIVORS SAY NOTHING.” Otherwise they tell when and where the convoy will be: “SAILORS: CONVOY 13:20 232° 09 KM”. Place and time also go on the <kbd>TAB</kbd> chart (chapter 15, Ultra). But <b>one in three of those who talk is lying</b>: then the mark can be up to 8 km off. With no convoy at sea: “THE SURVIVORS KNOW OF NO CONVOY.”</li>
+<li><b>The price:</b> meanwhile you lie still on the surface. By day that is dangerous, so watch the sky.</li>
+</ul>
+<p>You cannot aim at the lifeboat, and torpedoes run under her. On the chart she has the ring of a friendly unit. There are no points for questioning, and nothing is taken off if you sail on.</p>
+<figure class="half"><img src="img/v111_en_life.png"> <img src="img/v111_en_life_ans.png"><figcaption>Figure 54/l6 – Left: the lifeboat 120 m away, the questioning is under way. Right: the answer, with the time, bearing and distance of the place where the convoy will be.</figcaption></figure>
 <h3>The coast battery</h3>
 <p><b>In reality.</b> The shores of Sicily and Lampedusa were guarded by a line of gun positions: old naval guns and pieces of 76–152 mm in concrete pits under camouflage nets, with a magazine and an observation post beside them. A single hole was enough to keep a submarine from diving again, so captains preferred to leave after a few minutes of firing.</p>
 <p><b>In the game</b> one stands beside each of the four coast targets (chapter 11): to the right of the bridge or the depot, a low dark position with the line of its barrel. When it fires you see a flash at the muzzle. By day it opens fire by itself within 4 km, at night only after you have fired. It cannot be destroyed: do your work quickly, then dive or go beyond 4 km.</p>
@@ -1269,19 +1290,21 @@ If a torpedo or a shell hits it, the ship sinks and a <b>court martial</b> follo
 <p><b>How to recognise a ship, step by step:</b></p>
 <ol>
 <li><b>Is she white?</b> A white ship with red crosses is a hospital ship: leave her alone.</li>
-<li><b>Has she sails?</b> Two masts with pale sails: a schooner. Do not waste a torpedo on her, and beware, she may be a trap.</li>
+<li><b>Has she sails?</b> Two masts: a schooner, who may be a trap. One mast with a slanting sail: a fishing boat, who may have a radio. Do not waste a torpedo on either.</li>
 <li><b>Where is the funnel?</b> Aft: a freighter or a tanker. Amidships: a warship.</li>
 <li><b>What is on the deck?</b> Derricks: a freighter. A long, empty deck: a tanker. Guns: a warship.</li>
 <li><b>How many funnels?</b> Two: the Force K cruiser, so a friend. One: a destroyer or a torpedo boat.</li>
 <li><b>How big is she?</b> At the same range a torpedo boat is two thirds of the size of a destroyer.</li>
 </ol>
-<table class="recog" style="break-before:page"><tr><th style="width:27%">Outline</th><th style="width:31%">How to recognise her</th><th style="width:11%">Size</th><th style="width:11%">Torpedoes</th><th style="width:9%">Gun hits</th><th style="width:11%">Fills the cross</th></tr>
+<table class="recog"><tr><th style="width:27%">Outline</th><th style="width:31%">How to recognise her</th><th style="width:11%">Size</th><th style="width:11%">Torpedoes</th><th style="width:9%">Gun hits</th><th style="width:11%">Fills the cross</th></tr>
 <tr><td><img class="rc" src="img/v97_id_merchant.png" style="width:100%"></td><td><b>Freighter</b><br>a low funnel on top of the bridge, <b>aft</b>; forward of it two masts, both with <b>derricks</b>. A high, stout hull.</td><td>4,200–5,700 GRT</td><td>1</td><td>8</td><td>2.5 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_tanker.png" style="width:100%"></td><td><b>Tanker</b><br>bridge and funnel right <b>aft</b>; forward of them a long, <b>empty deck</b> with low hatches, and a small house with one mast near the bow. No derricks.</td><td>7,800–9,300 GRT</td><td>2 shallow or 1 deep</td><td>8</td><td>2.9 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_destroyer.png" style="width:100%"></td><td><b>Destroyer</b><br><b>one thick, dark funnel</b> amidships, a tall bridge with a cross-shaped mast forward of it; guns fore and aft. A long, low hull.</td><td>1,700 t</td><td>1 (shallow only)</td><td>5</td><td>2.1 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_torpboat.png" style="width:100%"></td><td><b>Torpedo boat</b><br>a small copy of the destroyer: the same layout, but <b>two thirds of the size</b>, with a thinner funnel and a very low hull.</td><td>700 t</td><td>1 (shallow only)</td><td>3</td><td>1.4 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_esub.png" style="width:100%"></td><td><b>Italian submarine (surfaced)</b><br>only a thin, dark line on the water, with the <b>tower</b> and its periscope in the middle and the gun forward of it.</td><td>900 t</td><td>1 (on the surface only)</td><td>3</td><td>1.1 km</td></tr>
-<tr><td><img class="rc" src="img/v99_id_schooner.png" style="width:100%"></td><td><b>Sailing schooner</b><br><b>two masts</b>, pale <b>sails</b>, a low, short hull. No funnel, no smoke.</td><td>100–300 GRT</td><td>passes under</td><td>3–4</td><td>0.7 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_schooner.png" style="width:100%"></td><td><b>Sailing schooner</b><br><b>two masts</b>, pale <b>sails</b>, a low, short hull. No funnel, no smoke.</td><td>100–300 GRT</td><td>passes under</td><td>3–4</td><td>1.3 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_fishing.png" style="width:100%"></td><td><b>Fishing boat</b><br><b>one mast</b>, a single slanting <b>lateen sail</b>, a tiny hull. She may have a radio!</td><td>12 m</td><td>passes under</td><td>3–4</td><td>0.4 km</td></tr>
+<tr><td><img class="rc" src="img/v111_id_lifeboat.png" style="width:100%"></td><td><b>Lifeboat</b><br>from this far only a <b>dark dash</b> on the water; close by you see heads in it.</td><td>–</td><td>passes under</td><td>not a target</td><td>0.2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_hospital.png" style="width:100%"></td><td><b>Hospital ship – <b>FORBIDDEN!</b></b><br>a <b>white</b>, tall liner with two red crosses on her side and one on her superstructure. Lit up at night.</td><td>–</td><td><b>hold fire!</b></td><td>–</td><td>3.2 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_arethusa.png" style="width:100%"></td><td><b>Force K cruiser (until autumn 1942)</b><br>a big hull, <b>two funnels</b> side by side, a block-like bridge forward of them.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
 <tr><td><img class="rc" src="img/v97_id_dido.png" style="width:100%"></td><td><b>Force K cruiser (from autumn 1942)</b><br>two straight, tall funnels, <b>three gun turrets in steps</b> forward.</td><td>–</td><td>friend</td><td>–</td><td>3.0 km</td></tr>
@@ -1398,9 +1421,21 @@ but they bring the objective closer.</p>
 <li>“ULTOR: ATTACKING!”, then “HITS ON THE CONVOY!” or “SALVO MISSED” – a comrade has fired torpedoes.</li>
 <li>“URGE DOES NOT ANSWER...” – the boat was sunk by the escorts. “A FRIENDLY SHIP WAS SUNK!” – we have lost a unit.</li>
 <li>“DAMAGED, RETURNING” – the cruiser has taken too many hits and breaks off.</li>
+<li>“ULTRA: CONVOY 01:20 032° 09 KM” – secret intelligence about where the convoy will be at the time given (below).</li>
 <li>“FRIENDLY SHIP BOMBED!”, “FRIENDLY SHIP SUNK!”, “FORCE K SHOT IT DOWN!” – by day aircraft bomb the friendly units too (chapter 14, Aircraft).</li>
 </ul>
 <figure><img src="img/v6_en_map.png"><figcaption>Figure 56 – On the full chart friendly units are sand-coloured rings (here the boats on their patrol line). Your own boat is a white blob with a heading line.</figcaption></figure>
+<h3>Ultra reports: where will the convoy be?</h3>
+<p><b>In reality.</b> During the war the British broke part of the Axis' encrypted radio traffic. Intelligence gained this way had the cover name <b>Ultra</b>. Its source was kept strictly secret: the captains at Malta were only told when and where to look for a convoy.</p>
+<p><b>In the game.</b> For about half of the convoys, 2–9 game minutes after they have entered the area, Malta passes on such a report: <b>“ULTRA: CONVOY 01:20 032° 09 KM”</b>. It means that at 01:20 the convoy will be at 32°, 9 km from where we are now. On the full chart (<kbd>TAB</kbd>) the same place is a <b>white cross with the time beside it</b>.</p>
+<ul>
+<li>You receive it only <b>at periscope depth or on the surface</b>, because the aerial must be above the water. While you are deep it waits until you come up. The message also goes into the radio log of the <kbd>H</kbd> page.</li>
+<li>It looks 20–120 minutes ahead, so you have time to get there and lie in wait.</li>
+<li><b>It is not exact:</b> the place can be 2 km off. One report in five is out of date and can be up to 8 km off. The convoy also zigzags.</li>
+<li>There is one mark on the chart at a time: newer information (Ultra or survivors) replaces the old. It goes 30–90 minutes after the time given.</li>
+<li>There is no Ultra in training or in the special operations.</li>
+</ul>
+<figure class="half"><img src="img/v111_en_ultra_chart.png"> <img src="img/v111_en_ultra_h.png"><figcaption>Figure 56/a – Left: the reported place and time on the full chart. Right: the same message in the radio log of the <kbd>H</kbd> page.</figcaption></figure>
 <h3>Working together</h3>
 <ul>
 <li>Your comrades only see the convoy from 8 km. If you find it first, report it at once (<kbd>1</kbd>), otherwise Force K stays in harbour.</li>
@@ -1469,13 +1504,13 @@ When it is done, the message line says “ALL DONE. READY TO PUT TO SEA!” Most
 <h2>18. Time of day, weather, time acceleration</h2>
 <div class="note"><b>Time in the game:</b> even at X1 game time runs at <b>twice real time</b> (one game hour takes about half a real hour). You can <b>speed it up</b> further with the <kbd>T</kbd> key: X4, X8, X16 and X32 (at X32 one game hour takes about one real minute); after X32, <kbd>T</kbd> goes back to X1. <kbd>ERASE</kbd> <b>slows it down</b> one step (X32 → X16 → X8 → X4 → X1), and from X1 it jumps straight to X32, so you need not step round with <kbd>T</kbd>. The current setting is shown in the TIME field of the panel.</div>
 <p>Game time passes continuously. The start time depends on the mission. In daylight you can see about 11 km,
-less at dawn and dusk, and only about 2.5 km at night. Aircraft fly by day.</p>
+less at dawn and dusk, 2.5 km at night, and up to 6 km by moonlight. Aircraft fly by day.</p>
 <p>Game time runs faster than real time even at X1: <b>one game second is about 0.48 real seconds</b>, so X1 is about 2 times real time (one game hour takes about 29 minutes). This way every moment of an attack is easy to follow. <b>Time acceleration</b> (<kbd>T</kbd>) can be X1, X4, X8, X16 and X32, multiples of X1: at X32 a game hour takes about a minute. At high acceleration the picture is updated less often so the machine can concentrate on the simulation. <b>The machine's limit:</b> with many ships in the area (a big convoy with escorts and friends) the Enterprise cannot compute more than about 40 times real time, so X32 then gives only that. On an empty sea, when crossing, X32 gives its full speed (about 67 times).
 When something important happens (a convoy arrives, you are detected, an aircraft approaches, you are hit), acceleration drops back to X1 by itself.
 This way, with time acceleration, 15–30 hours of game time can be played in about 1–3 hours: speed up the long passages, play the attack at X1.</p>
 
 <h3>Night: blackout and lights</h3>
-<p>In the war there was a <b>blackout</b> at sea and on Malta, and the game shows the night that way. Ships are dark silhouettes against a slightly lighter sky, visible from the bridge or periscope only to about 2.5 km.</p>
+<p>In the war there was a <b>blackout</b> at sea and on Malta, and the game shows the night that way. Ships are dark silhouettes against a slightly lighter sky, visible from the bridge or periscope only to about 2.5 km, farther by moonlight (see below).</p>
 <ul>
 <li><b>Shaded stern light:</b> within 3 km the convoy's freighters and tankers show a dim light on the stern. They used it to keep station on each other, and it helps you find them.</li>
 <li><b>Gun flashes:</b> when a warship fires (a destroyer at you, Force K at the convoy) its guns flash. This also shows by day.</li>
@@ -1485,6 +1520,21 @@ This way, with time acceleration, 15–30 hours of game time can be played in ab
 <li><b>The coast at night:</b> in clear weather the dark outline of the land is seen up to 16 km, and the town lights leaking through the blackout are always on that outline. In fog only the nearer coast and its lights are seen.</li>
 <li><b>Town lights:</b> a few small lights leak through the blackout on the coasts; they burn steadily, and now and then one goes out for a moment. During air raids on Malta you see the <b>bursts</b> of the anti-aircraft guns in the sky above the island: a flash, then a dying spark in the same place. They mark no ship and no danger to you.</li>
 </ul>
+<h3>The moon: bright and dark nights</h3>
+<p>The moon moves as it does in reality. It <b>rises about 50 minutes later every day</b>, stays up for 12 hours, and its phase changes from night to night: a waxing moon is lit on the right, a waning one on the left. The career missions belong to real dates, so they have the real moon of that day. In free patrol and random missions it is random; in training there is no moon.</p>
+<figure class="quad"><img src="img/v111_moon_sickle.png"> <img src="img/v111_moon_quarter.png"> <img src="img/v111_moon_gibbous.png"> <img src="img/v111_moon_waning.png"><figcaption>Figure 57/h – The moon in the game (enlarged): waxing crescent, first quarter, waxing moon before full, waning half moon.</figcaption></figure>
+<p>By moonlight <b>you see farther, but you are seen from farther too</b>. The table is for a clear night while the moon is up:</p>
+<table><tr><th>Moon</th><th>Lit part</th><th>Visibility</th><th>You may be spotted on the surface from</th></tr>
+<tr><td>full moon</td><td>100%</td><td>6.0 km</td><td>about 3.8 km</td></tr>
+<tr><td>4 days before or after full</td><td>84%</td><td>4.6 km</td><td>about 3.1 km</td></tr>
+<tr><td>half moon</td><td>45–55%</td><td>3.3–3.6 km</td><td>about 2.5 km</td></tr>
+<tr><td>crescent</td><td>under 25%</td><td>under 3 km</td><td>about 2.2 km</td></tr>
+<tr><td>new moon, or the moon is not up yet or has set</td><td>0%</td><td>2.5 km</td><td>about 2.0 km</td></tr></table>
+<p>Under an overcast sky and in rain only half of the moonlight gets through. In fog the moon does not help: visibility is 2.5 km at most.</p>
+<figure class="half"><img src="img/v111_en_moon4_full.png"> <img src="img/v111_en_moon4_new.png"><figcaption>Figure 57/i – The same ship 4.6 km away, after midnight, in the binoculars. Left, full moon: her dark hull shows on the horizon. Right, new moon: nothing.</figcaption></figure>
+<p>On the <kbd>H</kbd> page the moon has its own line under the weather: <b>“MOON: 91%, 15:42-03:42”</b>. The first number is the lit part, then come the times of moonrise and moonset.</p>
+<figure><img src="img/v111_en_hpage.png" style="width:52%"><figcaption>Figure 57/j – The <kbd>H</kbd> page with the moon line.</figcaption></figure>
+<p><b>How to use it.</b> By moonlight a convoy is easier to find, but attack from periscope depth. Leave surface attacks at night and battery charging until after moonset. In the career you have <b>bright nights</b> in missions 2, 3, 6, 12, 14, 24 and 26, and <b>very dark ones</b> in missions 4, 5, 16, 18, 21, 23, 27, 28 and 30.</p>
 <h3>The lighthouses of the game</h3>
 <table><tr><th>Lighthouse</th><th>Place</th><th>Built</th><th>Rhythm</th><th>Whose</th></tr>
 <tr><td><b>Giordan</b></td><td>Gozo</td><td>1853</td><td>1 flash / 8 s</td><td>ours</td></tr>
@@ -1548,7 +1598,7 @@ On the surface in a gale the wind also howls in the bridge rails and the perisco
 <p>In the periscope and bridge picture <b>cumulus clouds</b> float in the sky: they drift slowly and stay in place when you turn the periscope, as in reality.
 How much cloud there is depends on the mission and the weather: in a calm sea the sky is sometimes perfectly clear, in a rough sea there are more clouds, and in a gale, overcast or rain the sky is clouded over and grey, with no sun, moon or stars.
 By day you also see the <b>sun</b>: it rises in the east in the morning, stands highest in the south at noon and sets in the west in the evening (golden at dawn and dusk, and so are the clouds).
-At night, under a clear sky, you see the <b>moon</b> and the <b>stars</b>. The moon rises in the east at 18:00 and sets in the west at 06:00; its phase (crescent, half, gibbous, full) changes from mission to mission. At night (from about 21:30 to 4:30) the sky is <b>dark blue</b> and the sea is <b>black</b>: the horizon is where the two meet. Ships stand out against the sky as black shadows.
+At night, under a clear sky, you see the <b>moon</b> and the <b>stars</b>. The moon rises in the east, stands highest in the south and sets in the west; its rising time and phase change from day to day (see The moon above). At night (from about 21:30 to 4:30) the sky is <b>dark blue</b> and the sea is <b>black</b>: the horizon is where the two meet. Ships stand out against the sky as black shadows.
 In fog there are no clouds and no sun, moon or stars.
 The clouds also show in the binoculars and at the periscope's X4 zoom, four times larger.</p>
 <p>Drawing the sky slows the game down a little (about 3% at the periscope, about 7% on the bridge), so you can turn it off with the <b>SKY GRAPHICS</b> item of the main menu.</p>
@@ -1724,6 +1774,7 @@ on the hydrophone only the changed part of the bars is redrawn, with a fast vert
 <h2 class="brk">23. What changed? Features by version</h2>
 <p>The newest version is on top. The number of your own version is in the top right corner of the opening screen (after “BUILD”). The number in brackets is the chapter of this manual that describes the feature. The list has the new things you can see in the game and the important fixes; the full list is in <code>changelog.txt</code> (in Hungarian) and in the git history. Versions before BUILD 195 did not show their number yet.</p>
 <table class="recog"><tr><th style="width:21%">Version</th><th>New features</th></tr>
+<tr><td><b>BUILD 311</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>A real moon: phase, moonrise and moonset of the day of the mission; by moonlight we see farther and are seen from farther (18)</li><li>Fishing boats off the coast: some of them call escorts and a bomber by radio (14)</li><li>Survivors in the lifeboat: questioned, they may give away the route of the convoy, or lie (14)</li><li>Ultra reports: secret intelligence of where a convoy will be, with a mark on the full chart (15)</li><li>The schooner is drawn at her true size, twice as large as before (14)</li><li>Fix: since BUILD 299 escorts hunting us on easy and normal stood still; now they attack again (14)</li></ul></td></tr>
 <tr><td><b>BUILD 310</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>True-to-life schooners: they sail along the coasts of Sicily, Linosa and Lampedusa and are rare on the open sea (14)</li></ul></td></tr>
 <tr><td><b>BUILD 309</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>Fix: the mark of a schooner you have sighted stays on the charts within 9 km after you dive, while CHART CONTACTS is on (8, 14)</li></ul></td></tr>
 <tr><td><b>BUILD 308</b><br>26 Dec 2026</td><td><ul style="margin:0;padding-left:12pt"><li>New chapter in the manual: German ROM and German keyboard (24)</li><li>Fix: on the REDEFINE KEYS page the last letter of SPACE no longer stays behind after a change (3)</li></ul></td></tr>

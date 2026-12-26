@@ -936,6 +936,22 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 311 (Balázs 2026-12-26 18:23 "1,2,3,4 utana melysegi teszt es kezikonyv upd screenshotokkal es readme upd.": moon, survivors, Ultra, fishing boats)
+- Rules, numbers, texts for all three versions: melyseg/.wip/hold_ultra_szabalyok.md.
+- moon.asm (code3): mo_tod once a game minute from clock_tod (range at night, place of the moon); moon0 = age + 1 (saved; 0 = take mo_ages, the real age of the mission's date).
+  mo_row = line of the H page.  Moon is drawn whenever the sky is not overcast (cover < 16).
+- evt.asm = DAT overlay `evtc` at tx_block (stubs ev_* in logst.asm): convoy_spawn (conspawn.asm moved here), placing of schooners / fishing boats, lifeboat, answers, radio call,
+  Ultra.  On 128 KB every call reads the disk (1-2 s stop: new convoy, a new kind of small vessel, an answer); with more RAM nothing is felt.
+- One type T_SCHOON for schooner, fishing boat, lifeboat: SH_TIMER bits SCB_FISH, SCB_BOAT; ev_kind copies picture, size, flags, ex_wt of the kind (only one of them is at sea).
+- sq_ix, sq_fl, sq_t in gamc.asm must stay adjacent (sq_sunk walks them).
+- SC_SIZE 14 (was 7): the schooner's true scale.  extp.asm .y1: rows of small boats are at least one line (fill_box with 0 rows drew 256).
+- Two cruisers share spr_cruiser: Leander is in code3, Dido (mission 25 on) is loaded (mission.asm gam_load, cr_k); spcru / spdid lie next to gam_* in the DAT.
+- code3 5 B left, page 0/1 2 B.  CI_BASE in tools/cine.py = address of ci_data (assert tells).
+- FIXED: ships.asm destroyer_tick "hunting": on easy / normal `cp 2` left carry set, `jp c,.lis` made every hunter a listener with speed 0 (since BUILD 299).  Now `and 2` / `call nz`.
+  hun.py diff checks it.  The escort a fishing boat calls: sq_em / sq_ep clear its SH_LOST every minute until it can be here (esc.py).
+- Tests (tesztrobot): mo.py (mo_tod on a Z80 core), four.py ram lang m|u|f|l, cru.py, scl2.py, stall.py, w2.py / w3.py (start time and disk reads on 128 KB).
+  nlib.guard: on 128 KB page 1 is EXOS's while the disk is read; a robot that peeks then sees rubbish.
+
 ## BUILD 310 (Balázs 2026-12-26 11:34 "A szkuner egyebkent nem volt tul tavol a parttol?", 11:37 "Igen, legyen teljesen valosaghu")
 - gamc.asm sc_new: places from the table `sc_ln` (x, y in 256 m, course; one random 0..15 is added to both): 12 off Sicily, Linosa and Lampedusa, 4 on the open
   sea (Sicily - Lampedusa), these only in one look of eight.  8..16 km from us; along the lane, the way that is closer to our direction.  Before: 10 km away in

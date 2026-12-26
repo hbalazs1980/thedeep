@@ -73,7 +73,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 | Ellenség ügyessége (észlelés, repülők gyakorisága) | a küldetésé −1 | a küldetésé | a küldetésé +1 |
 | Kapott sérülés | fele | normál | másfélszeres |
 | Két kísérő összehangoltan vadászik | nem | nem | igen |
-| Felfegyverzett szkúner | minden 4. | minden 3. | minden 2. |
+| Felfegyverzett szkúner, rádiós halászbárka | minden 4. | minden 3. | minden 2. |
 
 ## A kabin (játékképernyő)
 
@@ -126,6 +126,15 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Fegyverzet:** 4 orrcső, összesen 8 Mk VIII torpedó (45 csomó, kb. 4,5 km hatótáv, kb. 5%-uk nem robban, néhány elkóborol, viharban többször; a BEÁLLÍTÁSOK → TORPEDÓHIBÁK ponttal kikapcsolható), újratöltés 3 perc játékidő. A torpedó mindig a hajó orra felé indul, mint a korabeli brit tengeralattjárókon: a hajóval kell célozni (periszkóp csak 14 m-nél sekélyebben). A löveg és a géppuska a nézettel fordul. Az **F** a futási mélységet váltja: sekély (3 m, minden hajót talál) vagy mély (5 m, átfut a rombolók és naszádok alatt, a teherhajókat középen töri ketté). A felszínen 12 fontos fedélzeti löveg (120 lövés; **G**: löveg-irányzék a löveg mögül nézve, fel/le a lőtáv, a lövedék íven repül, rövid/hosszú vízoszlop) és Lewis-géppuska a repülők ellen (**J**: gyűrűs irányzék, SPACE nyomva tartva lő; a lelőtt gép lángolva a tengerbe zuhan, a hadinapló számolja).
 * **Ellenség:** a rombolók mélységi bombát dobnak, és ha a felszínen vagy 4,5 km-en belül, ágyúval lőnek. Egyes felfegyverzett teherhajók is visszalőnek. Nappal repülőgépek járőröznek (olasz CANT Z.506B és SM.79, 1941-től német Ju 88 és Ju 87 Stuka, mindegyik saját sziluettel): a megfigyelők 12 km-ről jelzik őket, és 15 m-nél sekélyebben bombáznak minket, flottás küldetésben a társakat és a Force K-t is, Málta közelében pedig a kikötőt. A karrier küldetései a máltai kikötőből indulnak, az őrjárati pontot a térkép mutatja (kivéve az áttöréseket).
 * **Hajótípusok:** teherhajó (egy torpedó), tartályhajó (két torpedó), romboló (Soldati/Navigatori: 32 csomóval vadászik, 6-os bombasorozat), torpedónaszád (Spica: kisebb, fordulékonyabb, 4-es sorozat). Minden típus a saját fordulóképességével, gyorsulásával és fegyverzetével mozog.
+* **Szkúnerek és halászbárkák** Szicília, Linosa és Lampedusa partja előtt: csak löveggel süllyeszthetők el, a torpedó átfut alattuk. A szkúner lehet csapda (rejtett ágyú), a halászbárkán lehet rádió: ha a felszínen meglát, 2 perced van elhallgattatni, különben kísérőt és bombázót hív ránk. A bárka nem ad tonnát.
+* **Túlélők:** az általunk elsüllyesztett szkúner vagy bárka helyén mentőcsónak marad. 200 m-en belül, a felszínen, 2 csomó alatt kihallgatjuk az embereit: elárulhatják, mikor és hol jár majd a konvoj, de minden harmadik hazudik.
+* **Ultra-jelentések:** a konvojok kb. felénél Málta titkos hírt ad arról, mikor és hol lesz a konvoj („ULTRA: KONVOJ 01:20 032° 09 KM”). Csak periszkópmélységben vagy a felszínen vehető. A TAB térképen fehér kereszt jelzi, mellette az idő. Nem mindig pontos.
+* **A hold:** a küldetések valódi napjainak holdja süt, naponta kb. 50 perccel később kel. Teliholdnál 6 km-re látunk (holdtalan éjjel 2,5 km-re), de minket is messzebbről látnak. A <kbd>H</kbd> lapon: „HOLD: 91%, 15:42-03:42” (megvilágított rész, kelés, nyugvás).
+
+  | Telihold, 4,6 km | Újhold, 4,6 km | Halászbárka rádióval | Ultra-jel a térképen |
+  |---|---|---|---|
+  | ![Telihold](docs/img/v111_hu_moon4_full.png) | ![Újhold](docs/img/v111_hu_moon4_new.png) | ![Halászbárka](docs/img/v111_hu_radio.png) | ![Ultra](docs/img/v111_hu_ultra_chart.png) |
+
 * **Sortűz (4):** 1 → 2 → 3 → 4 torpedó, a SPACE ennyit indít 1,4°-os legyezőben (ahány cső töltve van).
 * **Olasz tengeralattjárók:** néhány küldetésben (és a 11., 14., 18. küldetés célpontjaként) olasz tengeralattjáró jár: ránk vadászik, két torpedót lő (15 m alá merülve fölöttünk húznak el, a külső nézetben látszanak is), víz alatt csak 2,5 km-en belül hallani, elsüllyeszteni csak a felszínen lehet.
 * **Olaj- és roncscsel (5):** 15 m alatt, őrjáratonként 2; a ránk vadászó kísérők nehézségtől függően 75/50/33% eséllyel bedőlnek, és elvonulnak.

@@ -166,7 +166,7 @@ ext_ships:
 ; length in half pixels, a little under our boat's scale, so that masts and funnel are
 ; in the picture from 18-20 m on (height = length / 4); rows of one of the three steps
 ; under the water
-ex_wt:  db 110,4, 118,5, 108,3, 84,2, 78,3, 124,4, 108,3, 124,4, 78,3, 0,0, 124,4
+ex_wt:  db 110,4, 118,5, 108,3, 84,2, 78,3, 124,4, 108,3, 124,4, 78,3, 0,0
 port_lbl:
         ld a,(sub_depth+1)
         cp 6

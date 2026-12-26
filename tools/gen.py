@@ -929,6 +929,15 @@ OVS = {'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('nw_e2', 'FOGY AZ OLAJUK: KÖNNYEBB ÚT JÖN', 'THEY LACK FUEL: AN EASIER TRIP AHEAD'),
                ('nw_f1', 'TAKARÉKOSKODJUNK A PETRÓLEUMMAL!', 'SAVE KEROSENE!'),
                ('nw_f2', 'LÉGIRIADÓ ESETÉN: ÓVÓHELYRE!', 'AIR RAID: GO TO THE SHELTER!')],
+       'evt': [# rare events (evt.asm, BUILD 311)
+               ('ex_boat', 'MENTŐCSÓNAK, IRÁNY', 'LIFEBOAT, BEARING'),
+               ('ex_inn', 'ÁRTATLAN HALÁSZOK VOLTAK.', 'THEY WERE INNOCENT FISHERMEN.'),
+               ('ex_rep', 'ELÁRULTÁK A HELYÜNKET! JÖNNEK!', 'THEY GAVE US AWAY! COMPANY IS COMING!'),
+               ('ex_ask', 'KIHALLGATJUK A CSÓNAK EMBEREIT.', 'QUESTIONING THE MEN IN THE BOAT.'),
+               ('ex_sil', 'A TÚLÉLŐK HALLGATNAK.', 'THE SURVIVORS SAY NOTHING.'),
+               ('ex_none', 'A TÚLÉLŐK NEM TUDNAK KONVOJRÓL.', 'THE SURVIVORS KNOW OF NO CONVOY.'),
+               ('ex_ul', 'ULTRA: KONVOJ ', 'ULTRA: CONVOY '),
+               ('ex_sv', 'TÚLÉLŐK: KONVOJ ', 'SAILORS: CONVOY ')],
        'wxc': [# the weather changes (wxch.asm)
                ('wc_u1', 'ÉLÉNKÜL A SZÉL: ENYHE HULLÁMZÁS', 'THE WIND PICKS UP: SLIGHT SEA'),
                ('wc_u2', 'ERŐSÖDIK A HULLÁMZÁS', 'THE SEA IS GETTING ROUGH'),
@@ -1075,6 +1084,8 @@ GAM = [
  ('gx_seen', 'VITORLÁS SZKÚNER, IRÁNY', 'SAILING SCHOONER, BEARING'),
  ('gx_stop', 'A SZKÚNER MEGÁLLT, CSÓNAKBA SZÁLLNAK.', 'THE SCHOONER STOPS, CREW IN THE BOATS.'),
  ('gx_trap', 'CSAPDA! A SZKÚNER ÁGYÚVAL LŐ RÁNK!', 'A TRAP! THE SCHOONER HAS A GUN!'),
+ ('gx_fish', 'HALÁSZBÁRKA, IRÁNY', 'FISHING BOAT, BEARING'),
+ ('gx_rad', 'A BÁRKA RÁDIÓN HÍVJA A PARTOT! 2 PERC!', 'THE BOAT IS ON THE RADIO! 2 MINUTES!'),
  ('gx_pair', 'KETTEN VADÁSZNAK RÁNK, ÖSSZEHANGOLTAN!', 'TWO ESCORTS HUNT US TOGETHER!'),
 ]
 _xh, _xe = [], []
@@ -1458,6 +1469,17 @@ def ship_img(kind):
         d.polygon([(50, 5), (50, 23), (40, 24)], fill=2)                 # jibs
         d.polygon([(43, 11), (39, 22), (27, 22)], fill=2)
         d.rectangle([82, 24, 88, 26], fill=1)                            # deckhouse
+    elif kind == 'fishing':    # Sicilian fishing boat, 12 m: hull 45 columns, one mast, lateen sail
+        d.polygon([(40, 25), (45, 31), (82, 31), (87, 27), (87, 26), (62, 28), (46, 27)], fill=1)
+        d.line([(63, 5), (61, 27)], fill=1)                              # mast, leaning forward
+        d.line([(44, 20), (88, 0)], fill=1)                              # the long yard
+        d.polygon([(46, 21), (86, 3), (82, 22), (66, 25)], fill=2)       # sail
+        d.rectangle([76, 23, 78, 27], fill=1)                            # the man at the tiller
+    elif kind == 'lifeboat':   # rowing boat, 7 m, with the men of a sunk vessel
+        d.polygon([(18, 23), (28, 31), (102, 31), (110, 23), (96, 26), (32, 26)], fill=1)
+        for x in (36, 50, 64, 78, 92):
+            d.rectangle([x, 19, x + 5, 26], fill=1)
+            d.rectangle([x + 1, 15, x + 4, 18], fill=2)
     else:  # Italian destroyer (Soldati class): one big funnel, twin turrets fore and aft
         d.polygon([(0, 19), (12, 31), (122, 31), (127, 24), (127, 21), (60, 22), (20, 21)], fill=1)
         d.rectangle([28, 9, 46, 21], fill=2)
@@ -1472,10 +1494,15 @@ def ship_img(kind):
         for x in range(30, 45, 4): d.point((x, 12), fill=3)
     return im
 
-ship_lines = []
-for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp', 'schooner'):
+ship_lines, _cru = [], {}
+for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp', 'schooner', 'fishing', 'lifeboat'):
     if kind == 'schooner':          # in the mission overlay (src/gamc.asm)
         _shl, ship_lines = ship_lines, []
+    if kind in ('cruiser', 'ldd', 'dido', 'hosp'):  # the two cruisers share one place
+        if kind in ('ldd', 'hosp'): _cru[_ck], ship_lines = ship_lines, _keep
+        if kind in ('cruiser', 'dido'): _ck, _keep, ship_lines = kind, ship_lines, []
+    if kind == 'fishing':
+        _sch, ship_lines = ship_lines, []
     im = ship_img(kind)
     px = im.load()
     rows = []
@@ -1502,9 +1529,21 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
         ship_lines += dbrow(b, 32)
     im.putpalette([200,220,255, 30,30,40, 120,120,130, 255,255,160]+[0]*756)
     im.convert('RGB').resize((512, 128), Image.NEAREST).save(os.path.join(OUT, kind + '.png'))
-w('schooner.inc', ship_lines)
+w('schooner.inc', _sch)
+# all three kinds once more in evt.asm's overlay, assembled for the schooner's place (ev_kd)
+_t = '\n'.join(ship_lines)
+_t1, _t2 = _t[:_t.index('spr_lifeboat:')], _t[_t.index('spr_lifeboat:'):]
+_ev = []
+for i, x in enumerate(('\n'.join(_sch).replace('spr_schooner', 'spv_schooner'), _t1, _t2)):
+    _ev += ['ev_spr%d:' % i, '    DISP spr_schooner'] + x.rstrip('\n').split('\n') + ['    ENT', 'EV_SPN%d equ $-ev_spr%d' % (i, i), '    ASSERT EV_SPN%d <= EV_SPN0' % i]
+w('evspr.inc', _ev)
 ship_lines = _shl
-ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_allysub, spr_schooner, spr_dido')
+def _nbytes(ls): return sum((2 if 'dw' in l.split() else 1) * len(l.split(None, 1)[1].split(',')) for l in ls if l.startswith('    d'))
+_n = max(_nbytes(_cru['cruiser']), _nbytes(_cru['dido']))
+ship_lines += ['CRU_N equ %d' % _n] + _cru['cruiser'] + ['    ds CRU_N-($-spr_cruiser)']
+# the Dido class for career missions from 25 on: DAT entry spdid (mission.asm cr_load)
+w('dido.inc', ['    DISP spr_cruiser'] + _cru['dido'] + ['    ds CRU_N-($-spr_dido)', '    ENT'])
+ship_lines.append('spr_table: dw spr_freighter, spr_tanker, spr_destroyer, spr_torpboat, spr_allysub, spr_cruiser, spr_ldd, spr_hosp, spr_allysub, spr_schooner')
 w('ships.inc', ship_lines)
 
 # ---------------------------------------------------------------- reciprocal table for apparent size: 1/x

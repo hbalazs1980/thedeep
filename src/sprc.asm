@@ -32,7 +32,11 @@ sc_main:
         ld a,c
         jr c,.ty
         add a,16
-.ty:    ld (sk_key),a
+.ty:    cp T_SCHOON             ; three kinds of picture (evt.asm)
+        jr nz,.t2
+        ld a,(ty_tab+(T_SCHOON-1)*8+TY_SIZE)
+        add a,32
+.t2:    ld (sk_key),a
         ld a,(rs_off)
         ld (sk_key+3),a
         ld b,a

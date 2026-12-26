@@ -288,6 +288,12 @@ tg_ms:      db 0                ; bits 0-3: target reported, 7: battery reported
 td_r:       ds 7                ; director at the last shot: 1, then angle, range,
                                 ; speed set, angle (byte), range, speed in truth
 tg_cnt:     db 0                ; coast targets destroyed (a train counts too)
+; BUILD 311: moon.asm, evt.asm
+moon0:      db 0                ; age of the moon at the start + 1, 0 = not known
+ul_m:       db 0                ; mark of a reported convoy: time (minute, hour | 0x80;
+ul_h:       db 0                ; 0 = no mark), place (256 m)
+ul_x:       db 0
+ul_y:       db 0
 SAVE_END:
 td_f:       db 0                ; director field: 0 off, 1 type .. 4 speed, 5 ready
 bt_on:      db 0                ; on the bottom: 1 silent, 2 noisy, stuck
