@@ -1258,23 +1258,16 @@ map_redraw:
         ld a,TF_ALLY
         call ty_flag            ; friendly units: positions known by radio
         jr nz,.sk
-        ld a,(aid_map)
-        or a
-        jr nz,.am
-        ld a,(ix+SH_SEEN)       ; realistic: only what is seen or heard now
-        or a
-        jp z,.sn
-.am:    call es_hid             ; a submerged submarine only when heard
-        jp nz,.sn
-        ld l,(ix+SH_DIST)
-        ld h,(ix+SH_DIST+1)
-        ld de,9000
-        or a
-        sbc hl,de
-        jr c,.sk
+        call map_see
+        jr nz,.sk
         ld a,(aid_map)          ; farther: a radar fix of the last 3 minutes
         or a
         jp z,.sn
+        call es_hid             ; a submerged submarine only when heard
+        jp nz,.sn
+        ld a,(ix+SH_DIST+1)
+        cp 9000/256
+        jr c,.sk
         pop bc
         push bc
         ld a,MAX_SHIPS

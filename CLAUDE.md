@@ -930,3 +930,8 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - Manuals: chapter 24, German ROM and keyboard, stands after the <!--/versions--> mark (versions.py only writes chapter 23).  Of the game's keys Z / Y and
   ; (labelled Ö) differ.  Pictures v108_*: made with ephb (see BUILD 307).
 - keysl.asm: a cell of the keys list is cleared on 20 columns (was 19: the E of SPACE stayed after a change).
+
+## BUILD 309 (Balázs 2026-12-26 11:25 "Az előbb még itt volt egy piros négyzet a térképen, most viszont eltűnt!!!", mission 7)
+- It was a schooner: below 14 m nobody sees her and she has no screws, so SH_SEEN became 0.  `map_see` (weapons.asm, both charts): seen or heard now, or, with
+  aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
+- Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.

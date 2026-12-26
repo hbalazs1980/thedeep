@@ -803,8 +803,7 @@ draw_map:
         ld a,(ix+SH_TYPE)
         or a
         jr z,.sn
-        ld a,(ix+SH_SEEN)
-        or a
+        call map_see            ; weapons.asm (code2)
         jr z,.sn
         ld l,(ix+3)
         ld h,(ix+4)

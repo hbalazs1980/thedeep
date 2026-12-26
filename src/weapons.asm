@@ -245,6 +245,27 @@ map_air:
         ld a,3                  ; showed as "- -" until 2026-12-20)
         jp mk_box
 
+; both charts, IX = ship: NZ = seen or heard now, or, with the chart marks
+; on, a schooner sighted before and still within 9 km (she has no screws to
+; hear: she went off the chart when the boat dived, Balázs 2026-12-26)
+map_see:
+        ld a,(ix+SH_SEEN)
+        or a
+        ret nz
+        ld a,(aid_map)
+        or a
+        ret z
+        ld a,(ix+SH_TYPE)
+        cp T_SCHOON
+        jr z,.s
+        xor a
+        ret
+.s:     bit SCB_SEEN,(ix+SH_TIMER)
+        ret z
+        ld a,(ix+SH_DIST+1)
+        cp 9000/256
+        sbc a,a
+        ret
 ; cabin chart table (panel.asm draw_map): torpedoes as red dots, then the
 ; plane as a red 3 x 1 bar
 map_torps:

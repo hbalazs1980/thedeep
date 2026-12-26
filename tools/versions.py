@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('309', '2026. dec. 26.', '26 Dec 2026',
+  ['Javítás: a már meglátott szkúner jele merülés után is a térképen marad 9 km-en belül, ha a TÉRKÉPJELÖLÉSEK be van kapcsolva (8, 14)'],
+  ['Fix: the mark of a schooner you have sighted stays on the charts within 9 km after you dive, while CHART CONTACTS is on (8, 14)']),
  ('308', '2026. dec. 26.', '26 Dec 2026',
   ['A kézikönyvben új fejezet: német ROM és német billentyűzet (24)',
    'Javítás: a BILLENTYŰK oldalon a SPACE átállítása után nem marad ott az utolsó betűje (3)'],
