@@ -935,3 +935,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - It was a schooner: below 14 m nobody sees her and she has no screws, so SH_SEEN became 0.  `map_see` (weapons.asm, both charts): seen or heard now, or, with
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
+
+## BUILD 310 (Balázs 2026-12-26 11:34 "A szkuner egyebkent nem volt tul tavol a parttol?", 11:37 "Igen, legyen teljesen valosaghu")
+- gamc.asm sc_new: places from the table `sc_ln` (x, y in 256 m, course; one random 0..15 is added to both): 12 off Sicily, Linosa and Lampedusa, 4 on the open
+  sea (Sicily - Lampedusa), these only in one look of eight.  8..16 km from us; along the lane, the way that is closer to our direction.  Before: 10 km away in
+  a random direction, course towards us.  Timer, gale, armed share unchanged.
+- Why a table: a search for the nearest coast needed 110 bytes more than gm_area has (gamc 1179 + texts 139 of 1350).
+- Tests: scl.py (sc_new on a Z80 core, 6000 boats; uses coast_sim.py), scp.py ram lang (real game, 25 minutes along the coast), sca.py now looks off Sicily.
+  ctm.py 128 hu "in the mission" can fail: the robot looks while the mission is still loading.  Picture v110_*_lanes: arrows drawn on scp.py's chart.

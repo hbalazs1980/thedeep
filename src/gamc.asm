@@ -18,7 +18,7 @@ SCB_STOP    equ 3               ; her crew left her
 SCB_FIRST   equ 4               ; the first turn of the gun is over (egun.asm)
 SC_FIRST    equ 20              ; minutes to the first look, then between them
 SC_NEXT     equ 40
-SC_DIST     equ 10000
+SC_DIST     equ 10240
 
 ; mex.asm mx_tick, once a game second
 sc_sec: ld a,(clk_min)
@@ -46,7 +46,17 @@ sc_sec: ld a,(clk_min)
 .s:     call rnd
         rrca
         ret c
-sc_new: ld b,8                  ; eight tries for a place on the water
+; Where (BUILD 310, Balázs 2026-12-26 "legyen teljesen valosaghu"): on the
+; coasters' lanes off Sicily, Linosa and Lampedusa, 8 to 16 km from us, along
+; the coast; one look in eight also takes the open sea, on the route from
+; Sicily to Lampedusa.  sc_ln: x, y (256 m, up to 15 more on both), course.
+SC_LN   equ 12                  ; coastal places, then 4 of the open sea
+sc_new: call rnd
+        and 0xE0
+        ld c,SC_LN
+        jr nz,.c
+        ld c,SC_LN+4
+.c:     ld b,24                 ; tries
 .t:     push bc
         call .try
         pop bc
@@ -54,32 +64,47 @@ sc_new: ld b,8                  ; eight tries for a place on the water
         djnz .t
         ret
 .try:   call rnd
+        and 15
+        cp c
+        jp nc,.no
+        ld e,a
+        add a,a
+        add a,e
+        ld e,a
+        ld d,0
+        ld hl,sc_ln
+        add hl,de
+        call rnd
+        and 15
+        ld b,a
+        add a,(hl)
+        ld (ix+4),a
+        inc hl
+        ld a,b
+        add a,(hl)
+        ld (ix+7),a
+        inc hl
+        ld a,(hl)
         ld (sc_a),a
-        call sin_a
-        ld hl,SC_DIST
-        call smul
-        ld de,(sub_x)
-        call .add
-        ret nz
-        ld (ix+3),l
-        ld (ix+4),h
-        ld a,(sc_a)
-        add a,128
-        call cos_a
-        ld hl,SC_DIST
-        call smul
-        ld de,(sub_y)
-        call .add
-        ret nz
-        ld a,h                  ; not off Malta
-        cp 45000/256
+        call obj_delta
+        push de
+        push hl
+        call approx_dist
+        ld a,h
+        pop hl
+        pop de
+        sub 8192/256
+        cp 8192/256
         jr nc,.no
-        ld (ix+6),l
-        ld (ix+7),h
-        ld hl,land_obj
-        call xc_hl
-        or a
-        ret nz
+        call atan2              ; H = where she is from us
+        ld a,(sc_a)             ; the way that brings her nearer
+        ld l,a
+        sub h
+        add a,64
+        cpl
+        and 128
+        add a,l
+        ld (sc_a),a
         ld hl,SH_SIZE-1         ; empty, but for the place
         push ix
         pop de
@@ -88,12 +113,7 @@ sc_new: ld b,8                  ; eight tries for a place on the water
 .z:     ld (hl),0
         dec hl
         djnz .z
-        call rnd
-        and 31
-        ld c,a
         ld a,(sc_a)
-        add a,128-16
-        add a,c
         ld (ix+SH_HEAD),a
         ld (ix+SH_THEAD),a
         call rnd
@@ -119,16 +139,18 @@ sc_new: ld b,8                  ; eight tries for a place on the water
         ld (ix+SH_TYPE),T_SCHOON
         xor a
         ret
-; HL (signed) + DE, Z: within the area
-.add:   add hl,de
-        ld a,h
-        sub 10                  ; 2.5 .. 61 km (a sum past either end lies
-        cp 230                  ; outside too, or 55 km away: sc_tick)
-        jr nc,.no
-        xor a
-        ret
 .no:    or 1
         ret
+; x, y in 256 m, course: Sicily, Lampedusa, Linosa; the open sea
+sc_ln:
+        db 76,12,169, 64,24,169
+        db 52,34,169, 40,40,176
+        db 28,46,176, 12,48,192
+        db 224,196,64, 220,188,64
+        db 176,208,0, 180,220,0
+        db 188,164,64, 224,168,64
+        db 96,52,104, 120,88,104
+        db 144,124,104, 168,160,104
 sc_arm: db 64,85,128
 sc_a:   db 0
 sc_lm:  db 0xFF
