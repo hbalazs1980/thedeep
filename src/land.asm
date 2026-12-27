@@ -1552,6 +1552,8 @@ sky_key:
         ld b,a
         ld a,(zoom)
         or b
+        ld hl,cld_bb            ; 3, in the flash of a torpedo hit 2: the clouds
+        xor (hl)                ; are drawn anew, grey (fire.asm)
         ld (sky_new+6),a
         ret
 

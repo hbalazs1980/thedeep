@@ -1546,6 +1546,34 @@ for i, x in enumerate(('\n'.join(_sch).replace('spr_schooner', 'spv_schooner'), 
     _ev += ['ev_spr%d:' % i, '    DISP spr_schooner'] + x.rstrip('\n').split('\n') + ['    ENT', 'EV_SPN%d equ $-ev_spr%d' % (i, i), '    ASSERT EV_SPN%d <= EV_SPN0' % i]
 w('evspr.inc', _ev)
 ship_lines = _shl
+# BUILD 317: the row lists of the pictures that stay in code3 are packed into one
+# block: a list that is part of another one is not stored, and lists that begin as
+# another one ends share those bytes (95 bytes)
+def _pack_rows(ls):
+    out, rows = [], {}
+    for l in ls:
+        m = _re.match(r'(spr_\w+_r\d+):$', l)
+        if m: name = m[1]; rows[name] = []
+        elif l.startswith('    db ') and rows: rows[name] += [int(v, 16) for v in l[7:].split(',')]
+        else: out.append(l)
+    rows = {n: bytes(v) for n, v in rows.items()}
+    parts = []
+    for r in sorted(set(rows.values()), key=lambda v: (-len(v), v)):
+        if not any(r in q for q in parts): parts.append(r)
+    while True:
+        best = (0, 0, 0)
+        for i, a in enumerate(parts):
+            for j, c in enumerate(parts):
+                if i != j:
+                    for n in range(min(len(a), len(c)) - 1, best[0], -1):
+                        if a.endswith(c[:n]): best = (n, i, j); break
+        n, i, j = best
+        if not n: break
+        parts = [q for k, q in enumerate(parts) if k not in (i, j)] + [parts[i] + parts[j][n:]]
+    blk = b''.join(parts)
+    out += ['%s equ spr_rows+%d' % (n, blk.index(r)) for n, r in rows.items()] + ['spr_rows:']
+    return out + dbrow(list(blk), 32)
+ship_lines = _pack_rows(ship_lines)
 def _nbytes(ls): return sum((2 if 'dw' in l.split() else 1) * len(l.split(None, 1)[1].split(',')) for l in ls if l.startswith('    d'))
 _n = max(_nbytes(_cru['cruiser']), _nbytes(_cru['dido']))
 ship_lines += ['CRU_N equ %d' % _n] + _cru['cruiser'] + ['    ds CRU_N-($-spr_cruiser)']

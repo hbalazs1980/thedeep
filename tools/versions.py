@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('317', '2026. dec. 27.', '27 Dec 2026',
+  ['A torpedótalálat első pillanatában narancssárga felvillanás látszik a hajótestnél, éjjel is; utána jön a vízoszlop, majd a tűz és a füst (5, 18)'],
+  ['In the first moment of a torpedo hit an orange flash shows at the hull, at night too; then comes the water column, then fire and smoke (5, 18)']),
  ('316', '2026. dec. 27.', '27 Dec 2026',
   ['A torpedót nem veszi észre azonnal minden kísérő: a kilövést csak a közeli, lassú hajó hallhatja, a buborékcsíkot közelről láthatják; találat után keresnek, de nem tudják, hol vagy; az esély a nehézségi szinttel nő (14)',
    'Szebb tűz: hegyes, lobogó lángnyelvek, vörös csúccsal, narancs és sárga aljjal, a színes tömb helyett; a vízoszlop és a felhő nem színeződik el (18)',

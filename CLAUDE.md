@@ -936,6 +936,14 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 317 (Balázs 2026-12-27 13:22: "A robbanásnak most nincs külön tűzvillanása ... - legyen.")
+- fire.asm `boom`: SH_FLASH 29 .. 26 (four pictures): the pointed tongues of a fire (sf_tong, now a subroutine) from the waterline at the impact, fh = H/2 (first picture H/4), at most 20, tw = fh/4 + 1, drawn after (in front of) the spout.
+  sf_mx (operand of .mx in fire_pal) = last colour step: 4, in a flash 3 (no pale yellow); its bit 0 = "flash": every cld_bb is 2 (column and clouds grey) and band 14 (horizon ticks, on the hull at X4) is coloured too.
+  The colour step alternates by frame_cnt for all bands together (was random per band: stripes).
+- torp_hit fills cld_bb with 2, so the first picture is right already; fire_pal resets it if nothing was drawn (ship too far).  sky_key xors cld_bb[0] into the key: the clouds are redrawn at the start and the end of the flash.
+- gen.py _pack_rows: the rows of the code3 ship pictures overlap in one block (spr_rows): 95 B.  Room: page 0/1 1 B, code2 5, code3 9, subc 19, subd 18, mex 14, menc 13.
+- Tests (tesztrobot): bm.py tag hour min zoom type dist (the first six pictures of a hit), bfar.py, rows.py (ship rows equal to another build).  Pictures: test/doc/gen317.py.  Video: hv.py + hvc.py (melyseg/.wip/film).
+
 ## BUILD 316 (Balázs 2026-12-27 12:28 - 12:40: "Ez a tűz nagyon béna", "az 1 fokos fordulás néha nagyon sok", "Miert van az hogy ha egy rombolora torpedot lovok, azonnal eszrevesz?", "A nehezsegi szint novelesevel nojjon a valoszinuseg")
 - fire.asm: each tongue = up to three boxes (sf_tw of them), each starting half way down the rest and wider (pointed); fire_pal: colours by band from the tips down (sf_col).  No flames on a ship while its torpedo column stands (SH_FLASH >= 7).
   cld_bb (vars) = pen of a white cloud body per band (2 = grey where the band burns), cld_bb+9 = pen of a water column (land.asm col_grey, used by spout): nothing but flames is flame-coloured now, except the reticle.  aim_pen (ships.asm, room before the aligned tables): the aim mark is dark there.
@@ -959,7 +967,7 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - sound.asm: 4th byte of fx_table = companion effect on the tone voice (GUN, BOOM -> THUMP, SPLASH -> PLUNGE).  A hit plays FX_BOOM (FX_FAR was drowned by the gun).
 - gen.py OVS group vw2 = texts used by view2.asm only (code2).  Room: page 0/1 2 B, code2 9, code3 1.
 - Tests (tesztrobot): spout.py lang (in front / behind), plsp.py lang dist J|B hour (plane into the sea), thit.py hour 33 (torpedo hits), ghit.py / gsnd.py tag (loudness).
-  Pictures: gen113.py a, b; gen315.py (torpedo hit).
+  Pictures: gen113.py a, b; gen317.py (torpedo hit).
 
 ## BUILD 314 (Balázs 2026-12-26 23:31 "ezt továbbra sem tudom értelmezni": the burning bridge; Amiga picture 23:32: tunnel mouths, battery)
 - mex.asm tg_draw: fire and burst of a coast target = fire.asm ship_fire with the bridge's own rs_* values (height 7 units burning, 12 while tg_fl counts; rs_off = H/4 so that the flames

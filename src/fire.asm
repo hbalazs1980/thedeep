@@ -13,6 +13,8 @@
 ; ---------------------------------------------------------------------
 ship_fire:
         ld a,(ix+SH_FLASH)      ; the torpedo's water column still stands: no
+        cp 26                   ; its first four pictures: the flash of the
+        jp nc,boom              ; explosion at the hull
         cp 7                    ; flames yet (they would colour it)
         ret nc
         ld a,(ix+SH_TYPE)       ; a merchant hit again: the older fire too
@@ -101,114 +103,7 @@ sf_one:
         ld de,(rs_left)
         add hl,de
         ld (sf_x),hl
-        ; five tongues, each tw = 1 + H/12 pixels wide (wider when zoomed),
-        ; from x - 2 tw; heights fh * (1,3,4,3,1) / 2 + flicker
-        ld a,(sf_tw)
-        add a,a
-        ld e,a
-        ld d,0
-        or a
-        sbc hl,de
-        ld b,5
-.tg:    push bc
-        push hl
-        ld hl,sf_th
-        ld e,b
-        ld d,0
-        add hl,de
-        ld d,(hl)
-        ld a,(sf_fh)
-        ld e,a
-        call rnd                ; ragged: the taller the more
-        and e
-        ld c,a
-        xor a
-.mu:    add a,e
-        dec d
-        jr nz,.mu
-        srl a
-        add a,c
-        ld c,a
-        ld a,(sf_wl)
-        sub c
-        jr nc,.y1
-        add a,c
-        ld c,a
-        xor a
-.y1:    ld b,a
-        ld a,(sf_cut)           ; cut the tongue at the water
-        sub b
-        jr c,.tn
-        cp c
-        jr nc,.y2
-        ld c,a
-.y2:    ld a,c
-        or a
-        jr z,.tn
-        ; bands of rows b .. b+c-1 burn
-        push bc
-.mk:    ld a,b
-        rrca
-        rrca
-        and 63
-        ld hl,sf_band           ; (the water cuts them above band 17)
-        ld e,a                  ; (D = 0 from .mu)
-        add hl,de
-        ld (hl),1
-        ld a,2
-        ld (sf_any),a
-        inc b
-        dec c
-        jr nz,.mk
-        pop bc
-        pop hl                  ; the tongue's middle
-        push hl
-        ld a,(sf_tw)            ; a pointed tongue: up to three boxes (one on a
-        cp 3                    ; far ship, two on a near one at X1, for speed),
-        jr c,.k
-        ld a,3
-.k:     ld d,a
-        ld e,0
-.lv:    push bc                 ; each wider and lower than the last (Balázs 2026-12-27: "Ez a
-        push de                 ; tűz nagyon béna": it was one box)
-        push hl
-        ld d,0
-        push hl
-        or a
-        sbc hl,de
-        ex (sp),hl
-        add hl,de
-        inc hl
-        pop de
-        ld a,3
-        call fill_box
-        pop hl
-        pop de
-        pop bc
-        ld a,c
-        srl a
-        push af
-        add a,b
-        ld b,a
-        pop af
-        sub c
-        neg
-        ld c,a
-        ld a,(sf_tw)
-        rrca
-        and 15
-        add a,e
-        ld e,a
-        dec d
-        jr nz,.lv
-.tn:    pop hl
-        ld a,(sf_tw)
-        ld e,a
-        ld d,0
-        add hl,de
-        pop bc
-        dec b
-        jp nz,.tg
+        call sf_tong
         ; smoke from the top of the flames
         ld hl,sf_fh             ; (2 1/2 fh up: it must not cut them flat)
         ld a,(hl)
@@ -331,38 +226,182 @@ sf_one:
         jp nz,.pt
         ret
 
+; The flash of a torpedo hit (Balázs 2026-12-27: "legyen"), in front of the
+; foot of the water column, A = SH_FLASH 29 .. 26: the same pointed tongues,
+; but from the waterline at the impact, as high as the ship (at most 60 rows);
+; the first picture half that size
+boom:   cp 29
+        ld a,(rs_h)
+        jr nz,.b
+        srl a
+.b:     srl a
+        inc a
+        cp 20                   ; (a near ship: not a wall of fire)
+        jr c,.c
+        ld a,20
+.c:     ld (sf_fh),a
+        srl a
+        srl a
+        inc a
+        ld (sf_tw),a
+        ld a,(rs_wl)
+        ld (sf_wl),a
+        ld (sf_cut),a
+        ld a,3
+        ld (sf_mx),a
+        call imp_x.fr
+; five tongues, each tw = 1 + H/12 pixels wide (wider when zoomed), from
+; HL - 2 tw; heights fh * (1,2,3,2,1) / 2 + flicker
+sf_tong:
+        ld a,(sf_tw)
+        add a,a
+        ld e,a
+        ld d,0
+        or a
+        sbc hl,de
+        ld b,5
+.tg:    push bc
+        push hl
+        ld hl,sf_th
+        ld e,b
+        ld d,0
+        add hl,de
+        ld d,(hl)
+        ld a,(sf_fh)
+        ld e,a
+        call rnd                ; ragged: the taller the more
+        and e
+        ld c,a
+        xor a
+.mu:    add a,e
+        dec d
+        jr nz,.mu
+        srl a
+        add a,c
+        ld c,a
+        ld a,(sf_wl)
+        sub c
+        jr nc,.y1
+        add a,c
+        ld c,a
+        xor a
+.y1:    ld b,a
+        ld a,(sf_cut)           ; cut the tongue at the water
+        sub b
+        jr c,.tn
+        cp c
+        jr nc,.y2
+        ld c,a
+.y2:    ld a,c
+        or a
+        jr z,.tn
+        ; bands of rows b .. b+c-1 burn
+        push bc
+.mk:    ld a,b
+        rrca
+        rrca
+        and 63
+        ld hl,sf_band           ; (the water cuts them above band 17)
+        ld e,a                  ; (D = 0 from .mu)
+        add hl,de
+        ld (hl),1
+        ld a,2
+        ld (sf_any),a
+        inc b
+        dec c
+        jr nz,.mk
+        pop bc
+        pop hl                  ; the tongue's middle
+        push hl
+        ld a,(sf_tw)            ; a pointed tongue: up to three boxes (one on a
+        cp 3                    ; far ship, two on a near one at X1, for speed),
+        jr c,.k
+        ld a,3
+.k:     ld d,a
+        ld e,0
+.lv:    push bc                 ; each wider and lower than the last (Balázs 2026-12-27: "Ez a
+        push de                 ; tűz nagyon béna": it was one box)
+        push hl
+        ld d,0
+        push hl
+        or a
+        sbc hl,de
+        ex (sp),hl
+        add hl,de
+        inc hl
+        pop de
+        ld a,3
+        call fill_box
+        pop hl
+        pop de
+        pop bc
+        ld a,c
+        srl a
+        push af
+        add a,b
+        ld b,a
+        pop af
+        sub c
+        neg
+        ld c,a
+        ld a,(sf_tw)
+        rrca
+        and 15
+        add a,e
+        ld e,a
+        dec d
+        jr nz,.lv
+.tn:    pop hl
+        ld a,(sf_tw)
+        ld e,a
+        ld d,0
+        add hl,de
+        pop bc
+        dec b
+        jp nz,.tg
+        ret
+
 ; once per frame (instead of hosp_pal): colour 3 flickers yellow/orange/red
 ; in the burning bands, back to normal where the fire has gone
 fire_pal:
         call hosp_pal           ; NZ: the flash owns the palette (Z otherwise)
         ret nz
-        ld hl,sf_any            ; nothing burns, nothing burnt last time
-        or (hl)
+        ld a,(cld_bb)           ; a torpedo struck (torp_hit) but nothing was drawn,
+        xor 3                   ; too far or out of sight: white clouds again
+        ld hl,sf_any
+        cp (hl)
+        jr c,.k
+        ld (hl),a
+.k:     ld a,(hl)               ; nothing burns, nothing burnt last time
+        or a
         ret z
         dec (hl)
-        ld a,3                  ; a water column: grey while something burns
-        sub (hl)
-        ld (cld_bb+9),a
         ld ix,sf_bt
         ld b,0
 .b:     ld e,(ix+0)
         ld a,e
         or a
-        ret z
+        jr z,.e
         ld d,0
         ld hl,sf_band
         add hl,de
         ld c,(hl)               ; burning this frame?
         ld (hl),0
-        ld hl,cld_bb-5          ; a cloud's body here: grey in a burning band
+        cp 14                   ; the band of the horizon ticks: only in a flash
+        ld a,(sf_mx)
+        jr nz,.o
+        and c
+        ld c,a
+.o:     ld hl,cld_bb-5          ; a cloud's body here: grey in a burning band
         add hl,de
-        ld a,3
-        sub c
+        or c                    ; (in a flash every band: it grows)
+        and 1
+        xor 3
         ld (hl),a
         ld a,c                  ; the flame wins over a cloud in its band
-        or (ix+12)              ; (Balazs 2026-12-17: "A láng győz")               ; sf_cur
+        or (ix+13)              ; (Balazs 2026-12-17: "A láng győz")               ; sf_cur
         jr z,.nx                ; not now, not before
-        ld (ix+12),c
+        ld (ix+13),c
         ex de,hl
         add hl,hl
         add hl,hl
@@ -372,10 +411,10 @@ fire_pal:
         dec c
         jr nz,.set              ; gone out: normal colour
         ld a,b                  ; from the tips down: red, orange, yellow,
-        cp 4                    ; pale; now and then the colour above
+.mx:    cp 4                    ; pale (not in a flash: 3); every other picture the colour above
         adc a,0
         ld b,a
-        call rnd
+        ld a,(frame_cnt)        ; (the same for every band: no stripes)
         or 0xFE                 ; -2, -1
         inc a
         add a,b
@@ -393,6 +432,14 @@ fire_pal:
         ld (pal_req),a
 .nx:    inc ix
         jr .b
+.e:     ld a,4
+        ld (sf_mx),a
+        dec a                   ; a water column: grey while something burns
+        ld hl,sf_any
+        sub (hl)
+        ld (cld_bb+9),a
+        ret
+sf_mx   equ fire_pal.mx+1       ; 4, in a flash 3
 
 ; (moved from view.asm: page 0/1 is full) after the ships: make pal_buf follow hp_new (only if it changed)
 hosp_pal:
@@ -439,8 +486,8 @@ hosp_pal:
 sf_k:       db 0,12,52,32
 sf_th:      db 0,1,2,3,2,1
 sf_bulge:   db 0,1,2,3,3,2,1,0
-sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
-sf_cur:     ds 11               ; = sf_bt+12: band now coloured
+sf_bt:      db 5,6,7,8,9,10,11,12,13,14,15,16,0
+sf_cur:     ds 12               ; = sf_bt+13: band now coloured
 sf_col:     db 0x59,0x4B,0x4B,0x7B,0xDF ; orange-red, orange (twice), yellow, pale yellow
 sf_seed:    db 0
 sf_fh:      db 0
