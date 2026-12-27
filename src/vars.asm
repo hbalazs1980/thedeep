@@ -356,6 +356,7 @@ rs_type:    db 0
 lbl_sh:     ds 80,0xFF
 cld_bb:     db 3            ; pen of a white cloud's body and of a water column: 2 (grey) while
                             ; something burns (fire.asm fire_pal)
+            ds 2            ; an interrupt while view.asm pushes scl_tab writes here
 scl_tab:    ds 130              ; must not cross a page boundary at +128 (fast.asm)
 scl_key:    dw 0xFFFF       ; what scl_tab holds: 2 * length, shift (view.asm)
 rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes

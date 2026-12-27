@@ -11,7 +11,9 @@ if part == 'att':
     X = 32000; e.poke('peri_up', 1); boat(e, X, X, 0, 12); D = 750
     def conv():
         ship(e, 0, 1, X - 290, X - D, 64, 8, o32=1); ship(e, 1, 2, X - 1100, X - 1300, 64, 8); ship(e, 2, 1, X - 1900, X - 1200, 64, 8); ship(e, 3, 3, X + 900, X - 2300, 64, 8)
+    CB={}
     def keep(i):
+        v=e.b('cld_bb'); CB[v]=CB.get(v,0)+1
         if i % 5: return
         e.poke('sub_depth', 0, 12); e.poke('sub_vz', 0, 0); e.poke('ballast', 128)
         for k in range(4):
@@ -28,7 +30,7 @@ if part == 'att':
         keep(i * 5); e.w(10)
         if e.b('ships+12') > int(os.environ.get('SK', '60')) or not e.b('ships'): break
     a = deg(sx(0), e.w16('ships+6') - X); e.poke('peri_rel', 0, int(a * 256 / 360) & 255); quiet(e); e.w(10); print('sink', e.b('ships+12'), a)
-    F.start('sink', 'Kicsivel később: a teherhajó a hullámok alá merül')
+    print('CB',CB); F.start('sink', 'Kicsivel később: a teherhajó a hullámok alá merül')
     F.until(lambda: not e.b('ships') or e.b('ships') == 0, 500, keep); F.sec(2, keep); print('end', e.b('ships+12'), F.f, e.w16('score_t')); F.end()
 if part == 'dir':                                            # torpedo director 8 9 0
     e = game(1024, 'hu', 12, 'vdi'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 11); e.poke('peri_up', 1)
