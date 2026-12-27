@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 328: a water column nobody watched is over (found while checking his PC note "a torpedóbecsapódás után nincs tűz")
+- SH_FLASH runs down only while the ship is drawn (land.asm ship_lights), so a hit with the periscope down or the chart open kept its column until the next look, minutes later.  fl_tick (ships.asm, before the aligned tables; every 16th turn of game_loop): a flash unchanged since the last time is cleared; a torpedo hit (30) then counts SH_GUN + 1 there, so she burns.  By turns of the loop, not game seconds: at X4 and more several ticks pass per picture.
+- fl_old is 2 bytes longer than MAX_SHIPS because of the ASSERT on the tunes (music.asm); 62 B are left in front of the tables.
+- Test: test/robot323/tkfire.py see / down / map / x4 (a tanker, one torpedo of two).
+
 ## BUILD 326 (325 = the same game, texts corrected; 323, 324 never announced: F2 kept the old error of the chart place; the patrol point moved with the boat): realism (his "A JATEK legyen annyira elethu ...", "5 es 6 legyen kikapcsolhato", "Az 1-3 valoszinusege is fuggjon a nehezsegi szinttol. A 4 is legyen kapcsolhato")
 - src/real.asm (page 0/1) holds all six rules: 1 dt_ear (escort deaf from 18 / 24 kn and dc_q s after its charges), hunt_kn (searchers: full, 15 kn within 2 km, 24 kn for the run), 2 periscope feather and 3 aspect in dt_base, 4 rl_fire / rl_vz, 5 oil_on / oil_look, 6 dr_min, dr_add, dr_sub, dr_org.  look: chance per look (4 s) by difficulty, table of three rows.
 - Switches bow_sw 32, oil_sw 8, dr_sw 16, tf_on 4; THEDEEP.KEY second byte = 0x40 + (difficulty xor 1) + them; older files ('0'..';') and a new disk get sw_def (4: normal and hard; 5, 6: hard).  Changing the difficulty calls sw_def.  SETTINGS has three pages (setm.asm); setc may now reach into pal16 (loaded with every picture).

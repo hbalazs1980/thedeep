@@ -142,6 +142,9 @@ game_loop:
         ld hl,(loop_cnt)
         inc hl
         ld (loop_cnt),hl
+        ld a,l
+        and 15
+        call z,fl_tick          ; ships.asm: flashes nobody sees
         call kbd_edges
         KEYHIT K_STOP
         jp nz,.pause

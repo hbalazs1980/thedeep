@@ -1290,3 +1290,29 @@ game_msg:
         jp post_msg
 .no:    pop af
         ret
+
+; every 16th turn of the game loop: a flash or water column that nobody has
+; looked at since the last time is over (it only runs down while the ship is
+; drawn, so it used to wait for us and rise minutes after the hit).  A torpedo
+; hit nobody saw sets her on fire here instead of in imp_x (fire.asm).
+fl_tick:
+        ld ix,ships
+        ld hl,fl_old
+        ld b,MAX_SHIPS
+.s:     ld a,(ix+SH_FLASH)
+        or a
+        jr z,.k
+        cp (hl)
+        jr nz,.k
+        ld (ix+SH_FLASH),0
+        cp 30
+        jr nz,.z
+        inc (ix+SH_GUN)
+.z:     xor a
+.k:     ld (hl),a
+        inc hl
+        ld de,SH_SIZE
+        add ix,de
+        djnz .s
+        ret
+fl_old: ds MAX_SHIPS+2           ; (+ 2: the ASSERT on the tunes in music.asm)
