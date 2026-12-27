@@ -375,7 +375,7 @@ is_night:
 col_grey:
         call is_night
         ret c
-        ld a,(cld_bb+9)
+        ld a,(cld_bb)
         cp 3
         ret
 
@@ -1843,7 +1843,9 @@ sky_obj:
         ld b,a
         ld a,(cld_c)
         cp 3
-        call z,cld_mk
+        jr nz,.pn
+        ld a,(cld_bb)           ; grey while something burns: white is a flame's then
+.pn:
         ld de,(cld_x0)
         ld hl,(cld_x1)
         call hline
@@ -1857,20 +1859,6 @@ sky_obj:
         pop hl
         jr .row
 .done:  pop hl
-        ret
-
-; B = row -> A = the pen of a cloud's white body: 3, or 2 (grey) in a band
-; whose colour 3 is a flame's (fire.asm fire_pal keeps cld_bb; BUILD 316: a
-; cloud beside a burning ship was orange).  Keeps B.
-cld_mk: ld a,b
-        rrca
-        rrca
-        and 63
-        ld e,a
-        ld d,0
-        ld hl,cld_bb-5
-        add hl,de
-        ld a,(hl)
         ret
 
 ; A = row: carry if it must not be drawn (outside 20..HORIZON-9 or outside

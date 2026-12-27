@@ -978,9 +978,14 @@ contact:
 ; pen of the aim mark (aim.asm; the room is here, before the aligned tables):
 ; white, dark when the rows it stands in burn (white is a flame there)
 aim_pen:
-        ld a,(cld_bb+6)
-        cp 3
-        sbc a,0
+        ld a,(pv_c3)            ; (band 11, the palette of the last picture)
+        push hl
+        ld hl,pal_buf+47
+        sub (hl)
+        pop hl
+        ld a,3
+        ret z
+        ld a,1
         ret
 
 ; HL = detection range (m) of the sub for the escort at IX

@@ -354,8 +354,8 @@ rs_spr:     dw 0
 rs_type:    db 0
             ds 2            ; an interrupt during the push loop writes here (view.asm)
 lbl_sh:     ds 80,0xFF
-cld_bb:     ds 12,3         ; bands 5..16: pen of a white cloud body (fire.asm fire_pal: 2 = grey, the
-                            ; band burns); +9 (band 14, no cloud) = pen of a water column
+cld_bb:     db 3            ; pen of a white cloud's body and of a water column: 2 (grey) while
+                            ; something burns (fire.asm fire_pal)
 scl_tab:    ds 130              ; must not cross a page boundary at +128 (fast.asm)
 scl_key:    dw 0xFFFF       ; what scl_tab holds: 2 * length, shift (view.asm)
 rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes

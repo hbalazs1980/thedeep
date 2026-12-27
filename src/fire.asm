@@ -15,8 +15,13 @@ ship_fire:
         ld a,(ix+SH_FLASH)      ; the torpedo's water column still stands: no
         cp 26                   ; its first four pictures: the flash of the
         jp nc,boom              ; explosion at the hull
-        cp 7                    ; flames yet (they would colour it)
-        ret nc
+        cp 7                    ; flames yet (they would colour it); in its
+        jr c,.a                 ; last picture the clouds already turn grey
+        ret nz
+        ld a,2
+        ld (sf_any),a
+        ret
+.a:
         ld a,(ix+SH_TYPE)       ; a merchant hit again: the older fire too
         cp T_DESTROYER          ; (SH_DROPS = the older impact, set_ping)
         jr nc,sf_one
@@ -390,13 +395,7 @@ fire_pal:
         jr nz,.o
         and c
         ld c,a
-.o:     ld hl,cld_bb-5          ; a cloud's body here: grey in a burning band
-        add hl,de
-        or c                    ; (in a flash every band: it grows)
-        and 1
-        xor 3
-        ld (hl),a
-        ld a,c                  ; the flame wins over a cloud in its band
+.o:     ld a,c                  ; the flame wins over a cloud in its band
         or (ix+13)              ; (Balazs 2026-12-17: "A láng győz")               ; sf_cur
         jr z,.nx                ; not now, not before
         ld (ix+13),c
@@ -432,10 +431,10 @@ fire_pal:
         jr .b
 .e:     ld a,4
         ld (sf_mx),a
-        dec a                   ; a water column: grey while something burns
+        dec a                   ; clouds and a water column: grey while something burns
         ld hl,sf_any
         sub (hl)
-        ld (cld_bb+9),a
+        ld (cld_bb),a
         ret
 sf_mx   equ fire_pal.mx+1       ; 4, in a flash 3
 

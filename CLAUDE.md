@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 321 (found in the pictures of the new demo film)
+- cld_bb is one byte now (was one a band): pen of ALL cloud bodies and of a water column, 2 (grey) from hit_alarm on and while anything burns (sf_any).  With one a band the pen lagged a picture behind when a flame grew into the next band: orange clouds.  In the last picture of the column (SH_FLASH = 7) ship_fire already sets sf_any = 2.
+- ships.asm aim_pen: dark when the palette of band 11 really is a flame's (pal_buf+47 <> pv_c3).  cld_mk is gone.  Room: page 0/1 11 B, code2 14, code3 7, subc 19, subd 18, mex 14, menc 13.
+- Demo film: test/video/film (new night hit `nhit`; in `dc` sec_cond is kept at 65 or more: damage is worked out from it, the boat sank in the film).
+
 ## BUILD 320 (found while filming the demo again)
 - extp.asm ext_shl read the rows of a ship picture one after the other behind the row table; since BUILD 316 (gen.py shares identical rows) they are not in order: garbage in dat_buf, the game froze in the outside view as soon as any ship but a schooner was above us.
   It follows the row table now.  RULE: rows of spr_* only through the table.  Regression test: ovr.py (every type, both ways round, against a build that works); run it after any change of the ship pictures, extp or train.asm.  extp about 5 B left.

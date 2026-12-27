@@ -11,7 +11,7 @@ P = [K('THE DEEP', 'Tengeralattjáró-szimulátor Enterprise 128-ra', 'Málta, 1
  K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',),
  K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc', 80, None),
  K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air', 0, 690), ('wx_calm',), ('wx_gale',), ('wx_fog',),
- K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('nhit',), ('train',),
+ K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('nhit', 0, 90), ('nhit', 440, None), ('train',),
  K('Különleges bevetések', 'hat egyedi feladat külön kitüntetésekért'), ('list',), ('photo',), ('mines',), ('char',), ('char2', -390, None), ('raid', 130, None), ('raid2',),
  K('Hazatérés', 'értékelés, újság, kitüntetések'), ('deb',), ('route0',), ('route',), ('news',), ('uni',), ('flag',),
  K('THE DEEP', 'Enterprise 128 · 128 KB RAM-tól · magyar és angol nyelven', '35 karrierküldetés · 6 különleges bevetés · 10 kiképzési lecke')]

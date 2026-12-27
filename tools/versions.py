@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('321', '2026. dec. 27.', '27 Dec 2026',
+  ['Javítva: az égő hajó melletti felhő néhány képkockára narancssárgára váltott; a tűz idejére most szürke marad (18)'],
+  ['Fixed: a cloud beside a burning ship turned orange for a few pictures; it now stays grey while the fire burns (18)']),
  ('320', '2026. dec. 27.', '27 Dec 2026',
   ['Javítva: a külső nézetben a játék megállt, ha egy hajó haladt el fölöttünk (a BUILD 316–319 hibája) (10)'],
   ['Fixed: in the outside view the game stopped when a ship passed above us (a fault of BUILD 316–319) (10)']),
