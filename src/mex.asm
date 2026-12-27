@@ -1108,7 +1108,7 @@ tg_draw:
         ld (rs_left),hl
         push ix
         ld ix,tg_sb+2           ; (bytes that read as a sinking warship)
-        call ship_fire
+        call sf_one 
         pop ix
 .nb:    ld hl,tg_mf             ; the battery's muzzle flash
         ld a,(hl)

@@ -936,6 +936,18 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 316 (Balázs 2026-12-27 12:28 - 12:40: "Ez a tűz nagyon béna", "az 1 fokos fordulás néha nagyon sok", "Miert van az hogy ha egy rombolora torpedot lovok, azonnal eszrevesz?", "A nehezsegi szint novelesevel nojjon a valoszinuseg")
+- fire.asm: each tongue = up to three boxes (sf_tw of them), each starting half way down the rest and wider (pointed); fire_pal: colours by band from the tips down (sf_col).  No flames on a ship while its torpedo column stands (SH_FLASH >= 7).
+  cld_bb (vars) = pen of a white cloud body per band (2 = grey where the band burns), cld_bb+9 = pen of a water column (land.asm col_grey, used by spout): nothing but flames is flame-coloured now, except the reticle.  aim_pen (ships.asm, room before the aligned tables): the aim mark is dark there.
+  Coast targets call sf_one, not ship_fire (their IX has no SH_FLASH).
+- Steering: tap = 91 units (0.5 degree), X4 46 (sim.asm); RUD_HOLD counts frames (rud_df), not loops: with fast pictures a tap was taken for a hold.  turn.asm view_turn (code3): first press one pixel, after VT_WAIT 9 frames speed 12 + h
+  units a frame (h <= 55), X4 half, Lewis 64 at once, radar aerial as before.  KEYDN macro (main.asm) = held or tapped between two loops.
+- Torpedo course exact: +8 = high byte, +0 = low byte | 1 (never 0 = active); tp_go carries it with the range as phase.  Salvo spread still +-1 in +8.
+- Noticing our torpedo: tpear.asm (code3; the rules are in its header; PC and Amiga have the same).  fired_t is now gunfire only (5 km, 40 s); tp_fired = lesson 4.
+- mo_tod (moon.asm) also applies the weather to cur_vis (was wx_vis in land.asm).
+- gen.py: identical rows of the ship pictures in code3 are stored once (own / _rows; not the cruisers and the small craft, copied as blocks): ~470 B.  Room: page 0/1 1 B, code2 19, code3 2.
+- Tests (tesztrobot): fir.py hour [min] (burning ships: damaged, just hit, sinking), see.py level hour [hit] (who notices), turn.py, t4.py (taps, holds), tcrs.py (course), brk.py, plsp.py.
+
 ## BUILD 315 (Balázs 2026-12-27 00:32 - 00:35, seen in the demo video: labels over the sails, poor splash, hissing splash sound, silent hit, plane "sits on the water")
 - gun.asm gs_draw: labels beside the breech, rows 100 / 109: left (col 2) sight + set range or the Lewis bearing, right (col 27) range of the target or "SHIP SINKING".  Nothing above the horizon.
   Muzzle flash = ragged tongue (.mf), not a box; gs_w = DE, HL = 160 -/+ A.

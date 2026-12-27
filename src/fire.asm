@@ -12,6 +12,9 @@
 ; IX = ship; rs_left, rs_l, rs_h, rs_wl describe the drawn sprite.
 ; ---------------------------------------------------------------------
 ship_fire:
+        ld a,(ix+SH_FLASH)      ; the torpedo's water column still stands: no
+        cp 7                    ; flames yet (they would colour it)
+        ret nc
         ld a,(ix+SH_TYPE)       ; a merchant hit again: the older fire too
         cp T_DESTROYER          ; (SH_DROPS = the older impact, set_ping)
         jr nc,sf_one
@@ -136,7 +139,6 @@ sf_one:
         ld a,(sf_cut)           ; cut the tongue at the water
         sub b
         jr c,.tn
-        jr z,.tn
         cp c
         jr nc,.y2
         ld c,a
@@ -149,35 +151,64 @@ sf_one:
         rrca
         rrca
         and 63
-        cp 17
-        jr nc,.m1               ; below band 16: never coloured
-        ld hl,sf_band
+        ld hl,sf_band           ; (the water cuts them above band 17)
         ld e,a                  ; (D = 0 from .mu)
         add hl,de
         ld (hl),1
         ld a,2
         ld (sf_any),a
-.m1:    inc b
+        inc b
         dec c
         jr nz,.mk
         pop bc
+        pop hl                  ; the tongue's middle
+        push hl
+        ld a,(sf_tw)            ; a pointed tongue: up to three boxes (one on a
+        cp 3                    ; far ship, two on a near one at X1, for speed),
+        jr c,.k
+        ld a,3
+.k:     ld d,a
+        ld e,0
+.lv:    push bc                 ; each wider and lower than the last (Balázs 2026-12-27: "Ez a
+        push de                 ; tűz nagyon béna": it was one box)
+        push hl
+        ld d,0
+        push hl
+        or a
+        sbc hl,de
+        ex (sp),hl
+        add hl,de
+        inc hl
         pop de
-        push de
-        ld a,(sf_tw)
-        add a,e
-        ld l,a
-        adc a,d
-        sub l
-        ld h,a
         ld a,3
         call fill_box
+        pop hl
+        pop de
+        pop bc
+        ld a,c
+        srl a
+        push af
+        add a,b
+        ld b,a
+        pop af
+        sub c
+        neg
+        ld c,a
+        ld a,(sf_tw)
+        rrca
+        and 15
+        add a,e
+        ld e,a
+        dec d
+        jr nz,.lv
 .tn:    pop hl
         ld a,(sf_tw)
         ld e,a
         ld d,0
         add hl,de
         pop bc
-        djnz .tg
+        dec b
+        jp nz,.tg
         ; smoke from the top of the flames
         ld hl,sf_fh             ; (2 1/2 fh up: it must not cut them flat)
         ld a,(hl)
@@ -309,7 +340,11 @@ fire_pal:
         or (hl)
         ret z
         dec (hl)
+        ld a,3                  ; a water column: grey while something burns
+        sub (hl)
+        ld (cld_bb+9),a
         ld ix,sf_bt
+        ld b,0
 .b:     ld e,(ix+0)
         ld a,e
         or a
@@ -319,6 +354,11 @@ fire_pal:
         add hl,de
         ld c,(hl)               ; burning this frame?
         ld (hl),0
+        ld hl,cld_bb-5          ; a cloud's body here: grey in a burning band
+        add hl,de
+        ld a,3
+        sub c
+        ld (hl),a
         ld a,c                  ; the flame wins over a cloud in its band
         or (ix+12)              ; (Balazs 2026-12-17: "A láng győz")               ; sf_cur
         jr z,.nx                ; not now, not before
@@ -331,21 +371,23 @@ fire_pal:
         ld a,(pv_c3)
         dec c
         jr nz,.set              ; gone out: normal colour
+        ld a,b                  ; from the tips down: red, orange, yellow,
+        cp 4                    ; pale; now and then the colour above
+        adc a,0
+        ld b,a
         call rnd
-        and 3
-        ld c,a
-        ld de,sf_col
-        ld a,(ix+0)
-        cp 12                   ; bands 5..11 (reticle rows): pale yellow,
-        jr nc,.c1               ; so the reticle line hardly changes
-        ld de,sf_pale
-.c1:    ld a,c
-        add a,e
-        ld e,a
-        adc a,d
-        sub e
-        ld d,a
-        ld a,(de)
+        or 0xFE                 ; -2, -1
+        inc a
+        add a,b
+        ex de,hl
+        ld hl,sf_col
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        ex de,hl
 .set:   ld (hl),a
         ld a,1
         ld (pal_req),a
@@ -395,12 +437,11 @@ hosp_pal:
 
 
 sf_k:       db 0,12,52,32
-sf_th:      db 0,1,3,4,3,1
+sf_th:      db 0,1,2,3,2,1
 sf_bulge:   db 0,1,2,3,3,2,1,0
 sf_bt:      db 5,6,7,8,9,10,11,12,13,15,16,0
 sf_cur:     ds 11               ; = sf_bt+12: band now coloured
-sf_col:     db 0x7B,0x4B,0x59,0x4B     ; yellow, orange, orange-red
-sf_pale:    db 0x7B,0x7B,0x4B,0x7B     ; yellow / orange there too (the reticle line in a burning band takes the tint)
+sf_col:     db 0x59,0x4B,0x4B,0x7B,0xDF ; orange-red, orange (twice), yellow, pale yellow
 sf_seed:    db 0
 sf_fh:      db 0
 sf_tw:      db 0

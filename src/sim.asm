@@ -117,55 +117,68 @@ rud_df  equ $-1
 handle_input:
         call sh_tick            ; shell.asm
         ; --- held keys ---
-        ; rudder
-        ; fine helm (Balázs 2026-12-16): a tap = 1 degree course change,
-        ; held for RUD_HOLD frames = hard rudder (turn rate by speed)
+        ; rudder: a tap = half a degree (X4: a quarter), held for RUD_HOLD
+        ; frames = hard rudder (turn rate by speed)
         xor a
         ld (rudder),a
-        ld (planes),a
-        ld (bl_flood),a
-        ld (bl_blow),a
-        ld a,(map_on)           ; full chart: arrows scroll the chart
+        ld a,(map_on)                   ; full chart: arrows scroll the chart
         or a
-        jr nz,.nr
+        jr nz,.vt
         ld hl,rud_hold
         ld c,-1
-        KEYTEST K_LEFT
+        KEYDN K_LEFT
         jr nz,.rk
         ld c,1
-        KEYTEST K_RIGHT
+        KEYDN K_RIGHT
         jr nz,.rk
-        ld a,(hl)               ; no arrow: next press is a new tap
+        ld a,(hl)                       ; no arrow: next press is a new tap
         ld (hl),-1
         cp RUD_HOLD
-        jr nz,.nr
-        ld hl,0                 ; let go after a hold: rudder amidships
+        jr nz,.vt
+        ld hl,0                         ; let go after a hold: rudder amidships
         ld (rud_want),hl
-        jr .nr
-.rk:    inc (hl)
-        jr z,.st                ; -1 -> 0: first frame of a press
-        ld a,(hl)
+        jr .vt
+.rk:    ld a,(hl)
+        inc a
+        jr z,.st                        ; first loop of a press
+        ld a,(rud_df)
+        add a,(hl)
+        ld (hl),a
         cp RUD_HOLD
-        jr c,.nr
-        ld (hl),RUD_HOLD        ; stay at the limit
+        jr c,.vt
+        ld (hl),RUD_HOLD                ; stay at the limit
         ld a,c
         add a,a
         ld (rudder),a
         add a,a
         add a,a
-        ld h,a                  ; always more than a second's turn to go
+        ld h,a                          ; always more than a second's turn to go
         ld l,0
         ld (rud_want),hl
-        jr .nr
-.st:    ld hl,(rud_want)        ; tap: 1 degree (182 units), at once if the boat
-        ld de,182               ; can turn that much, else in the next seconds
+        jr .vt
+.st:    ld (hl),a                       ; 0; the tap
+        ld a,(zoom)
+        or a
+        ld de,91
+        jr z,.z1
+        ld de,46
+.z1:    ld hl,(rud_want)
         dec c
         jr z,.rs
-        ld de,-182
+        or a
+        sbc hl,de
+        jr .rw
 .rs:    add hl,de
-        ld (rud_want),hl
-        call helm
-.nr:    ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
+.rw:    ld (rud_want),hl
+        call helm               ; at once, if the boat can turn that much
+.vt:    ld a,(rud_df)           ; Z / X (turn.asm, code3)
+        ld hl,view_turn
+        call yc_hl
+        xor a
+        ld (planes),a
+        ld (bl_flood),a
+        ld (bl_blow),a
+        ; planes, or (SPACE / fire held) + up/down = ballast blow/flood
         ld a,(map_on)
         ld hl,gs_on             ; gun sight: up/down set the range (gun.asm)
         or (hl)
@@ -238,28 +251,7 @@ handle_input:
         jr nz,.ns
         ld hl,air
         dec (hl)
-.ns:    ; periscope rotation
-        ld a,(zoom)
-        or a
-        ld de,160
-        jr z,.zr
-        ld de,40
-.zr:    ld a,(ext_view)
-        and 2
-        jr z,.zr2
-        ld de,768               ; radar: the aerial is trained faster (~4 deg)
-.zr2:   KEYTEST K_Z
-        jr z,.nzk
-        ld hl,(peri_rel)
-        or a
-        sbc hl,de
-        ld (peri_rel),hl
-.nzk:   KEYTEST K_X
-        jr z,.nxk
-        ld hl,(peri_rel)
-        add hl,de
-        ld (peri_rel),hl
-.nxk:
+.ns:
         ; --- edges ---
         KEYHIT K_Q
         jr z,.nq
@@ -533,8 +525,6 @@ clock_tod:      ; time-of-day dependent visibility
         ld hl,mo_tod            ; moonlight (moon.asm)
         call yc_hl
         ld (mo_f),de
-        ld (cur_vis),hl
-        call wx_vis
         jp fl_vis
 
 ; ---------------------------------------------------------------------

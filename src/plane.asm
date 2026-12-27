@@ -50,7 +50,7 @@ pl_bar: ld hl,(pl_x)
         call pl_add
         inc hl
         ld a,(pl_col)
-        jp pl_hl                ; K rows high (air.asm dp3)
+        jr pl_hl                ; K rows high (air.asm dp3)
 
 ; a dark plume on the horizon: HL = x centre, C = height; narrow at the
 ; ground, widening upwards (half width a quarter of the height left),

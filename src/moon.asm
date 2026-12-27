@@ -8,7 +8,33 @@
 ; clock_tod, once a game minute: DE = range by the clock -> HL = range,
 ; E = her place in the sky (0..254, 0xFF: not to be seen), D = shift of the
 ; dark disc (land.asm moon_draw)
-mo_tod: push de
+mo_tod: call mo_rng
+; fog cuts visibility to 2.5 km, a gale or rain to three quarters
+        push de
+        ld a,(fog)
+        cp 3
+        jr z,.q
+        dec a
+        jr nz,.g
+        ld a,h
+        cp 10
+        jr c,.x
+        ld hl,2500
+        jr .x
+.g:     ld a,(sea_state)
+        cp 3
+        jr nz,.x
+.q:     ld d,h
+        ld e,l
+        srl d
+        rr e
+        srl d
+        rr e
+        sbc hl,de
+.x:     ld (cur_vis),hl
+        pop de
+        ret
+mo_rng: push de
         call mo_age
         call mo_time            ; HL = minutes since she rose
         pop de

@@ -400,7 +400,7 @@ STRINGS = [
  ('r_5', 'SORHAJÓKAPITÁNY', 'CAPTAIN'),
  # ---- tutorial
  ('t_0', '@C @D: KORMÁNY. FORDULJ EL!', '@C @D: RUDDER. TURN THE BOAT!'),
- ('u_0', 'KOPP: 1 FOK, TARTVA: TELJES', 'TAP: 1 DEGREE, HOLD: FULL'),
+ ('u_0', 'KOPP: FÉL FOK, TARTVA: TELJES', 'TAP: HALF DEGREE, HOLD: FULL'),
  ('t_1', '@A: GÉPTÁVÍRÓ ELŐRE: LASSÚ!', '@A: TELEGRAPH AHEAD: SLOW!'),
  ('u_1', 'EGY NYOMÁS EGY FOKOZAT', 'EACH PRESS IS ONE STEP'),
  ('t_2', '@A @A: FÉL, AZTÁN TELJES GŐZ!', '@A @A: HALF, THEN FULL SPEED!'),
@@ -1497,6 +1497,7 @@ def ship_img(kind):
     return im
 
 ship_lines, _cru = [], {}
+_rows = {}
 for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser', 'ldd', 'dido', 'hosp', 'schooner', 'fishing', 'lifeboat'):
     if kind == 'schooner':          # in the mission overlay (src/gamc.asm)
         _shl, ship_lines = ship_lines, []
@@ -1522,8 +1523,13 @@ for kind in ('freighter', 'tanker', 'destroyer', 'torpboat', 'allysub', 'cruiser
                 x += 1
         rows.append(spans)
     ship_lines.append('spr_%s:' % kind)
-    ship_lines.append('    dw ' + ','.join('spr_%s_r%d' % (kind, y) for y in range(32)))
-    for y, spans in enumerate(rows):
+    # the same row again is stored once (BUILD 316), also between the pictures that
+    # stay in code3 (the cruisers and the small craft are copied as blocks)
+    own = {} if kind in ('cruiser', 'dido', 'schooner', 'fishing', 'lifeboat') else _rows
+    new = [y for y in range(32) if own.setdefault(repr(rows[y]), 'spr_%s_r%d' % (kind, y)) == 'spr_%s_r%d' % (kind, y)]
+    ship_lines.append('    dw ' + ','.join(own[repr(r)] for r in rows))
+    for y in new:
+        spans = rows[y]
         b = [len(spans)]
         for x0, x1, c in spans:
             b += [x0, x1, c]

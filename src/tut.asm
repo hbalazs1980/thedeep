@@ -306,7 +306,7 @@ tc_periu:   ld a,(peri_up)
 tc_zoom:    ld a,(zoom)
             or a
             ret
-tc_fire:    ld a,(fired_t)      ; a torpedo was fired
+tc_fire:    ld a,(tp_fired)     ; a torpedo was fired
             or a
             ret
 tc_kill:    ld a,(score_n)      ; any ship sunk by us (the target is not always a freighter)

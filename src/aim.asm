@@ -174,7 +174,7 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ld l,c
         ld h,0
         add hl,de
-        ld a,3
+        call aim_pen
         call hline
         ld hl,(aim_x)
         inc hl

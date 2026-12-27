@@ -8,8 +8,13 @@ pm3:    ld a,3                  ; message DE in red
         jp post_msg
 
 ; torpedo IX runs on for a second -> NZ: on land
+; its exact course is +8 and a fraction in +0 (never 0): with the range left
+; as a phase, the right share of its seconds is run one step of 1.4 degrees on
 tp_go:  ld hl,5933              ; Mk VIII: 45 kn
+        ld a,(ix+9)
+        add a,(ix+0)
         ld a,(ix+8)
+        adc a,0
         call move_obj
         call land_obj
         or a
@@ -26,6 +31,12 @@ tp_run: ld l,(ix+9)
         ret
 
 torps_tick:
+        ld hl,tp_fired
+        ld a,(hl)
+        or a
+        jr z,.nf
+        dec (hl)
+.nf:
         ld ix,torps
         ld b,MAX_TORP
 .lp:    push bc
@@ -38,7 +49,7 @@ torps_tick:
         djnz .lp
         ret
 
-; torpedo: +0 active, +2..+7 pos, +8 heading, +9,10 range, +11 dud
+; torpedo: +0 active (ours: the fraction of its course), +2..+7 pos, +8 heading, +9,10 range, +11 dud
 torp_one:
         bit 7,(ix+11)           ; an enemy submarine's torpedo
         jp nz,etorp_one
@@ -109,6 +120,16 @@ torp_one:
         ld hl,th_near3
         call c,zc_hl
         pop hl
+        ld a,h
+        cp 2
+        jr nc,.nw
+        push hl
+        ex de,hl
+        ld hl,wake_see          ; does she see its track? (tpear.asm)
+        call yc_hl
+        call c,wk_seen
+        pop hl
+.nw:
         ld a,(iy+SH_TYPE)
         cp T_HOSP               ; a protected ship: hit like a merchant
         jr z,.dp
@@ -156,12 +177,22 @@ torp_one:
         pop bc
         call torp_hit
         ld hl,th_hit3
-        jp zc_hl
+        call zc_hl
+        ld hl,hit_alarm         ; the escorts search (tpear.asm)
+        jp yc_hl
 .nx:    pop bc
         ld de,SH_SIZE
         add iy,de
         dec b
         jp nz,.sl
+        ret
+
+wk_seen:                        ; IY = the escort that saw it
+        push ix
+        push iy
+        pop ix
+        call contact
+        pop ix
         ret
 
 ; enemy torpedo (subd.asm es_fire): runs at 45 kn, hits us within 40 m
@@ -239,8 +270,6 @@ torp_hit:
         ; convoy scatters, escorts hunt
         ld a,1
         ld (conv_alert),a
-        ld a,30
-        ld (fired_t),a
         ld a,(iy+SH_TYPE)
         cp T_HOSP               ; a hospital ship: any hit is the end of the patrol
         jr z,.sunk
@@ -418,8 +447,7 @@ fire_torpedo:
         ld a,b
         dec a
         ld (reserve),a
-.nores: ld (ix+0),1
-        ld hl,sub_obj+2
+.nores: ld hl,sub_obj+2
         push ix
         pop de
         inc de
@@ -431,9 +459,10 @@ fire_torpedo:
         ld hl,0                 ; the view swings to the bow, so you see
         ld (peri_rel),hl        ; where it runs
         ld hl,(sub_head)
-        ld de,128               ; rounded to the byte (the high byte alone
-        add hl,de               ; ran up to 1.4 degrees left of the aim:
-        ld (ix+8),h             ; Balázs saw them go left, 2026-12-18)
+        ld (ix+8),h             ; exactly (tp_go; rounded to 1.4 degrees
+        ld a,l                  ; until BUILD 315)
+        or 1
+        ld (ix+0),a
         ld (ix+9),low 4570      ; 5000 yards
         ld (ix+10),high 4570
         ld hl,tp_flags          ; train.asm (code3): dud, erratic, deep -> C
@@ -441,10 +470,10 @@ fire_torpedo:
         ld (ix+11),c
         ld hl,th_fire3          ; subd.asm: for the analysis
         call zc_hl
-        call ev_fire            ; escorts alerted; the route's event (trail.asm)
         ld de,m_fire
         ld a,1
         call game_msg
+        call ev_fire            ; who heard it; the route's event (trail.asm)
         ld a,FX_TORP
         ld b,PAN_C
         jp snd_play
@@ -463,9 +492,18 @@ tp_col: bit 7,(ix+11)
 
 ev_fire:                        ; torp.asm: a torpedo left the tube
         ld a,60
-        ld (fired_t),a
+        ld (tp_fired),a         ; lesson 4 (tut.asm)
+        ld hl,1200              ; the escort that heard the tube (tpear.asm)
+        call wx_sonar
+        ex de,hl
+        ld hl,ear_tube
+        push ix
+        call yc_hl
+        call c,contact
+        pop ix
         xor a
         jp rt_own
+
 ev_sunk:                        ; IY = ship: counted as ours
         ld hl,score_n
         inc (hl)

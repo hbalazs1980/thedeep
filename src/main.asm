@@ -453,7 +453,7 @@ K_DOWN  equ 0x39
 K_RIGHT equ 0x3A
 K_UP    equ 0x3B
 K_LEFT  equ 0x3D
-RUD_HOLD equ 6                  ; frames: tap = 1 degree, longer = hard rudder
+RUD_HOLD equ 10                 ; frames: tap = half a degree, longer = hard rudder (turn.asm)
 K_ENTER equ 0x3E
 K_M     equ 0x40
 K_L     equ 0x34
@@ -561,6 +561,13 @@ kbd_busy:   db 1
         MACRO KEYHIT code       ; NZ if newly pressed this frame
             ld a,(kpress+(code>>3))
             and 1<<(code&7)
+        ENDM
+
+        MACRO KEYDN code                ; NZ: held, or tapped between two loops
+            KEYHIT code
+            jr nz,.kd
+            KEYTEST code
+.kd:
         ENDM
 
 any_key:        ; NZ if any key down
@@ -690,6 +697,8 @@ menc_end:
         INCLUDE "radio.asm"
         INCLUDE "radar.asm"
         INCLUDE "fire.asm"
+        INCLUDE "turn.asm"
+        INCLUDE "tpear.asm"
         INCLUDE "coast.asm"
         INCLUDE "gun.asm"
         INCLUDE "plane.asm"

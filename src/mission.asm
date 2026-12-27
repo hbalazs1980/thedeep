@@ -76,7 +76,7 @@ mis_go:
 air_load:
         ld a,D_AIRC
         ld hl,mis_tab
-        jp dat_p2
+        jr dat_p2
 ; the subc overlay into SEG_VB 0x2800 (video_init keeps it; mission start
 ; and game load, before allies_init)
 subc_load:

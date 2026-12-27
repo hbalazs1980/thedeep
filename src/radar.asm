@@ -35,7 +35,7 @@ rad_keys:                       ; A = map_on
         or a
         jp nz,rad_txt
         call rad_fitted
-        jp z,rad_txt
+        jr z,rad_txt
         ld de,y_rno
         ld a,2
         jp rad_msg

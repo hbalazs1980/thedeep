@@ -129,7 +129,7 @@ score_n:    db 0
 air_k:      db 0            ; planes shot down this patrol (air.asm, endp/log)
 creak_t:    db 0
 leak_t:     db 0
-fired_t:    db 0            ; >0 after a torpedo launch: escorts alerted
+fired_t:    db 0            ; >0 after gunfire: the escorts within 5 km know our place
 
 ; convoy
 conv_head:  db 0
@@ -354,7 +354,8 @@ rs_spr:     dw 0
 rs_type:    db 0
             ds 2            ; an interrupt during the push loop writes here (view.asm)
 lbl_sh:     ds 80,0xFF
-cld_bb:     ds 12,0xFF      ; bands 5..16: 0 = a white cloud body there (land.asm cld_mk, fire.asm fire_pal)
+cld_bb:     ds 12,3         ; bands 5..16: pen of a white cloud body (fire.asm fire_pal: 2 = grey, the
+                            ; band burns); +9 (band 14, no cloud) = pen of a water column
 scl_tab:    ds 130              ; must not cross a page boundary at +128 (fast.asm)
 scl_key:    dw 0xFFFF       ; what scl_tab holds: 2 * length, shift (view.asm)
 rad_pf      equ scl_tab     ; radar land profile (view2 rad_prof), RAD_NP bytes
@@ -420,4 +421,5 @@ gs_res:     db 0            ; last round: 0 range right, 1 short, 2 over
 gs_sb:      db HORIZON+2    ; foot row of the splash column (shell.asm)
 gs_rng:     dw 2000         ; range set on the gun sight (m)
 gd_fl:      db 0            ; muzzle flash frames left (gund.asm, gun.asm gs_draw)
+tp_fired:   db 0            ; s since a torpedo left the tube, 60 .. 0 (lesson 4)
 gs_lk:      db 0            ; after leaving the sight: SPACE fires no torpedo

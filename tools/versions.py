@@ -13,6 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('316', '2026. dec. 27.', '27 Dec 2026',
+  ['A torpedót nem veszi észre azonnal minden kísérő: a kilövést csak a közeli, lassú hajó hallhatja, a buborékcsíkot közelről láthatják; találat után keresnek, de nem tudják, hol vagy; az esély a nehézségi szinttel nő (14)',
+   'Szebb tűz: hegyes, lobogó lángnyelvek, vörös csúccsal, narancs és sárga aljjal, a színes tömb helyett; a vízoszlop és a felhő nem színeződik el (18)',
+   'Finomabb célzás: a kormány koppintásra fél fokot, X4-en negyed fokot fordít, a periszkóp és az irányzék egyetlen képpontot lép (10)',
+   'A torpedó pontosan az orr irányába fut, nem 1,4 fokos lépésekre kerekítve (10, 11)'],
+  ['Not every escort notices a torpedo at once: only a slow ship close by can hear the launch, the track of bubbles can be seen from near; after a hit they search but do not know where you are; the chances grow with the difficulty (14)',
+   'A better fire: pointed, flickering tongues, red at the tip, orange and yellow below, instead of a coloured block; the water column and the clouds keep their colour (18)',
+   'Finer aiming: a tap of the rudder turns half a degree, at X4 a quarter, the periscope and the sights move by a single pixel (10)',
+   'The torpedo runs exactly where the bow points, no longer rounded to steps of 1.4 degrees (10, 11)']),
  ('315', '2026. dec. 27.', '27 Dec 2026',
   ['Az irányzékban a feliratok a löveg két oldalán, a horizont alatt állnak: semmi sem takarja a hajót (5, 11)',
    'Szebb vízoszlop: felszökő, szétszóródó, visszahulló víz a kis fehér téglalap helyett, a hajó előtt vagy mögött, torpedótalálatnál is; éjjel sötét (11)',

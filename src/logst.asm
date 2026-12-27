@@ -12,7 +12,7 @@ cine:           push hl
         jr ca_go
 log_load:       push hl
                 ld hl,lo_load
-                jp lg_ov
+                jr lg_ov
 log_mission:    push hl
                 ld hl,lo_mission
                 jr lg_ov
@@ -38,7 +38,7 @@ ca_ent: push af
 ca_go:  jp ov_go
 sp_award:       push hl         ; a special operation was won
                 ld hl,ca_spec
-                jp ca_ent
+                jr ca_ent
 uni_view:       push hl         ; main menu MY UNIFORM (Balázs 2026-12-19)
                 ld hl,ca_view
                 jr ca_ent

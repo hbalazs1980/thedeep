@@ -140,7 +140,7 @@ fast_row:
         call hl_span            ; video.asm
         pop hl
         dec ixl
-        jp nz,.sp
+        jr nz,.sp
         pop ix
         ret
         ASSERT high scl_tab == high (scl_tab+128)
@@ -604,7 +604,7 @@ spout:  ld a,c
         ld a,h
         sub c
         ld b,a                  ; top row
-        call is_night           ; (land.asm: code2 is mapped for both callers)
+        call col_grey           ; (land.asm: code2 is mapped for both callers)
         sbc a,a
         ld h,a
         ld a,l

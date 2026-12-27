@@ -1290,10 +1290,10 @@ map_redraw:
         jr nc,.rp
         add a,60
 .rp:    cp 3
-        jp nc,.sn
+        jr nc,.sn
 .sk:    call obj_xy
         call mk_at
-        jp c,.sn
+        jr c,.sn
         ld c,3
         call mk_rows
         ld a,TF_ALLY

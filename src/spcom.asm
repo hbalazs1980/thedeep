@@ -109,8 +109,6 @@ blow:   push ix
         push iy
         call xc_hl
         pop ix
-        xor a                   ; no torpedo gives us away
-        ld (fired_t),a
         ld a,(ix+SH_STATE)
         cp ST_SINK
         ret nz

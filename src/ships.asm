@@ -944,20 +944,20 @@ contact:
         ld (ix+SH_TIMER),0
         ld a,(conv_alert)
         or a
-        jr nz,.nomsg
+        ret nz
         ld de,m_detected
         ld a,2
         call game_msg
         xor a
         ld (time_scale),a
-.nomsg: ret
+        ret
 ; HL = magnitude, B = signed small factor -> HL = HL*B/4 (signed)
-.err:   ld a,b
-        or a
-        jr z,.zero
-        ld d,h
+.err:   ld d,h
         ld e,l
         ld hl,0
+        ld a,b
+        or a
+        ret z
         bit 7,b
         jr nz,.neg
 .pl:    add hl,de
@@ -974,7 +974,13 @@ contact:
         sra h
         rr l
         ret
-.zero:  ld hl,0
+
+; pen of the aim mark (aim.asm; the room is here, before the aligned tables):
+; white, dark when the rows it stands in burn (white is a flame there)
+aim_pen:
+        ld a,(cld_bb+6)
+        cp 3
+        sbc a,0
         ret
 
 ; HL = detection range (m) of the sub for the escort at IX

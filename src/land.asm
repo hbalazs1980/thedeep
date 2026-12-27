@@ -370,6 +370,15 @@ is_night:
         ccf
         ret
 
+; carry: a water column is grey, not white: at night, or while something burns
+; (colour 3 of the burning bands is a flame's)
+col_grey:
+        call is_night
+        ret c
+        ld a,(cld_bb+9)
+        cp 3
+        ret
+
 ; palette index for the view: a burning star shell lights up the night
 view_tod:
         ld a,(fl_t)
@@ -1056,35 +1065,6 @@ mine_in:    db 0
 ; weather: sea_state 0 calm .. 3 gale, fog.  Drawn at mission start.
 ; wx_init: brfc overlay (brfl.asm wx_entry), stub in logst.asm (code2 room 2026-12-16)
 
-; clock_tod: fog cuts visibility to 2.5 km, a gale to three quarters
-wx_vis:
-        ld a,(fog)
-        cp 3
-        jr z,.q                 ; rain: three quarters
-        dec a
-        jr nz,.g
-        ld hl,(cur_vis)
-        ld de,2500
-        or a
-        sbc hl,de
-        ret c
-        ld (cur_vis),de
-        ret
-.g:     ld a,(sea_state)
-        cp 3
-        ret nz
-.q:     ld hl,(cur_vis)
-        ld d,h
-        ld e,l
-        srl d
-        rr e
-        srl d
-        rr e
-        or a
-        sbc hl,de
-        ld (cur_vis),hl
-        ret
-
 ; HL = asdic range -> rough sea: x3/4, gale: x1/2
 wx_sonar:
         ld a,(bt_on)            ; silent on the bottom (mex.asm): a quarter
@@ -1444,11 +1424,6 @@ draw_sky:
         ld c,a
         call vclear_rows
 .nw:    call lbl_inval          ; (clouds go through the label row)
-        ld hl,cld_bb            ; new sky: forget the cloud bands
-        ld b,12
-.z:     ld (hl),0xFF
-        inc hl
-        djnz .z
         ld hl,sky_new
         ld de,(sky_ptr)
         ld bc,SKY_KEY
@@ -1873,10 +1848,9 @@ sky_obj:
 .done:  pop hl
         ret
 
-; A = 3, B = row: a cloud's white body.  Note its 4-row band in cld_bb, so
-; fire.asm fire_pal leaves colour 3 of that band alone (the flames there
-; stay white-hot instead of turning the cloud orange; Balazs 2026-12-17).
-; Keeps B, returns A = 3.
+; B = row -> A = the pen of a cloud's white body: 3, or 2 (grey) in a band
+; whose colour 3 is a flame's (fire.asm fire_pal keeps cld_bb; BUILD 316: a
+; cloud beside a burning ship was orange).  Keeps B.
 cld_mk: ld a,b
         rrca
         rrca
@@ -1885,8 +1859,7 @@ cld_mk: ld a,b
         ld d,0
         ld hl,cld_bb-5
         add hl,de
-        ld (hl),d               ; 0 = cloud (0xFF = none)
-        ld a,3
+        ld a,(hl)
         ret
 
 ; A = row: carry if it must not be drawn (outside 20..HORIZON-9 or outside
