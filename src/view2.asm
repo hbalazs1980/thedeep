@@ -1353,8 +1353,8 @@ map_redraw:
         dec b
         jp nz,.sl
         call map_tp             ; convrep.asm: our torpedoes, then the plane (weapons.asm)
+        call dr_orgx            ; the patrol point is a place of the chart
         call map_wp
-        call dr_orgx
         call map_spot
         call ul_map
         call map_mines          ; slow (every dot): after the moving marks

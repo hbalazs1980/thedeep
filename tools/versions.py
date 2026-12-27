@@ -13,7 +13,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
- ('324', '2026. dec. 27.', '27 Dec 2026',
+ ('325', '2026. dec. 27.', '27 Dec 2026',
   ['A gyorsan haladó vagy éppen bombázó kísérő rosszul hall: a keresők lelassítanak, és csendes menettel meg lehet szökni (14)',
    'A periszkóp habcsíkja: minél gyorsabban megyünk, annál messzebbről látszik, a hullámzás elrejti; a felszínen oldalról messzebbről látnak, mint szemből (14)',
    'Torpedólövés után könnyű az orr, a hajó emelkedik (kapcsolható; könnyűn alapból KI) (10)',
