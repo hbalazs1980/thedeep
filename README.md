@@ -61,7 +61,7 @@ xset r off; ep128 ~/ep128emu/games/thedeep; xset r on
 * **Kalózlobogóm** (főmenü → előrehaladás): a sikeres karrierküldetések eredményei egy kalózlobogón, ahogy a brit tengeralattjárók tényleg hazatértek: fehér csík = teherhajó, piros csík = hadihajó, repülőgép = lelőtt gép, tőr = különleges küldetés, csillag = bónuszfeladat. Alul a pontos darabszámok.
 * **Küldetéskód:** a véletlen küldetés négy karakteres kódot kap. Aki ugyanazt a kódot írja be, ugyanazt a feladatot, időjárást és konvojt kapja, így össze lehet mérni, ki teljesíti jobban. A kód és a nehézség az eligazításon és az értékelésen is látszik. (A PC-s és az Amiga-változat ugyanabból a kódból más küldetést készít.)
 * **Hadinapló és dicsőséglista** (főmenü → előrehaladás): a karrier minden küldetése időponttal, tonnával, hajószámmal és a próbálkozások számával, utána az öt legjobb karrier (név, rang, tonna, küldetések).
-* Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret.
+* Minden küldetés előtt eligazítás: a flottilla tisztje felolvassa a parancsot, közben induló szól. Utána jön a feladat, az időkeret és a kíséret. Az időkeret a feladatra vonatkozik: ha az kész, a hazaútnak nincs határideje.
 * Játék közben **ESC / STOP** = szünet; szünetben **M** = vissza a főmenübe, bármely más billentyű = folytatás.
 
 ## Nehézség
@@ -133,7 +133,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
   |---|---|---|---|
   | ![Bombák](docs/img/v113_hu_dcfall.png) | ![Robbanás](docs/img/v113_hu_dcburst.png) | ![Löveg](docs/img/v41_hu_gsight.png) | ![Part](docs/img/v113_hu_coastday.png) |
 
-* **Becsapódások:** a mellément lövedék magas, szétszóródó vízoszlopot vág fel a hajó előtt (rövid) vagy mögött (hosszú), mély csobbanással; a találat robban, és a hajón tűz üt ki. A torpedótalálat narancssárga felvillanással kezdődik a hajótestnél, aztán jön a vízoszlop, végül a tűz és a füst. A lelőtt repülőgép csobbanással, nagy vízoszloppal csapódik a tengerbe, a lángja kialszik, és elmerül. Az irányzék feliratai a löveg két oldalán, a horizont alatt állnak, így semmi sem takarja a hajót.
+* **Becsapódások:** a mellément lövedék magas, szétszóródó vízoszlopot vág fel a hajó előtt (rövid) vagy mögött (hosszú), mély csobbanással; a találat robban, és a hajón tűz üt ki. A torpedótalálat narancssárga felvillanással kezdődik a hajótestnél, aztán jön a hajóhoz arányos vízoszlop, végül a tűz és a füst; ez 4–5 km-ről is látszik. A lelőtt repülőgép csobbanással, nagy vízoszloppal csapódik a tengerbe, a lángja kialszik, és elmerül. Az irányzék feliratai a löveg két oldalán, a horizont alatt állnak, így semmi sem takarja a hajót.
 
   | Rövid lövés | Hosszú lövés | Lelőtt repülőgép | Torpedótalálat: felvillanás | Torpedótalálat: vízoszlop |
   |---|---|---|---|---|
@@ -149,7 +149,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Hajótípusok:** teherhajó (egy torpedó), tartályhajó (két torpedó), romboló (Soldati/Navigatori: 32 csomóval vadászik, 6-os bombasorozat), torpedónaszád (Spica: kisebb, fordulékonyabb, 4-es sorozat). Minden típus a saját fordulóképességével, gyorsulásával és fegyverzetével mozog.
 * **Szkúnerek és halászbárkák** Szicília, Linosa és Lampedusa partja előtt: csak löveggel süllyeszthetők el, a torpedó átfut alattuk. A szkúner lehet csapda (rejtett ágyú), a halászbárkán lehet rádió: ha a felszínen meglát, 2 perced van elhallgattatni, különben kísérőt és bombázót hív ránk. A bárka nem ad tonnát.
 * **Túlélők:** az általunk elsüllyesztett szkúner vagy bárka helyén mentőcsónak marad. 200 m-en belül, a felszínen, 2 csomó alatt kihallgatjuk az embereit: elárulhatják, mikor és hol jár majd a konvoj, de minden harmadik hazudik.
-* **Ultra-jelentések:** a konvojok kb. felénél Málta titkos hírt ad arról, mikor és hol lesz a konvoj („ULTRA: KONVOJ 01:20 032° 09 KM”). Csak periszkópmélységben vagy a felszínen vehető. A TAB térképen fehér kereszt jelzi, mellette az idő. Nem mindig pontos.
+* **Ultra-jelentések:** a konvojok kb. felénél Málta titkos hírt ad arról, mikor és hol lesz a konvoj („ULTRA: KONVOJ 01:20 032,3° 09 KM”). Csak periszkópmélységben vagy a felszínen vehető. A TAB térképen fehér kereszt jelzi, mellette az idő. Nem mindig pontos.
 * **A hold:** a küldetések valódi napjainak holdja süt, naponta kb. 50 perccel később kel. Teliholdnál 6 km-re látunk (holdtalan éjjel 2,5 km-re), de minket is messzebbről látnak. A <kbd>H</kbd> lapon: „HOLD: 91%, 15:42-03:42” (megvilágított rész, kelés, nyugvás).
 
   | Telihold, 4,6 km | Újhold, 4,6 km | Halászbárka rádióval | Ultra-jel a térképen |
@@ -202,7 +202,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Rádió:** jelzi, ha a bónuszfeladat teljesült, és ha a jelentett konvoj elhagyta a körzetet.
 * **Elveszett küldetés:** ha elsüllyesztenek, temetési zene és az elsüllyedt hajó képe jön, és a küldetés újrakezdhető. A játéknak ettől nincs vége.
 * **Sikeres küldetés:** diadalzene, értékelés, majd a zubbony az új rangjelzéssel és kitüntetésekkel (tengerészkadéttól sorhajókapitányig, 1939–45 Csillagtól a Viktória-keresztig).
-* **Bónuszfeladatok és különleges kitüntetések:** 10 karrierküldetésben (5., 7., 9., 12., 17., 20., 23., 27., 30., 33.) a fő feladat után a rádió nem kötelező bónuszfeladatot ad (pl. „BÓNUSZ: SÜLLYESZD EL A KÍSÉRŐT IS!”), a máltai kikötésig teljesíthető; a H lap alja és az értékelés mutatja. Hat kitüntetés csak érte jár (Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt pálmával, Érdemlégió, OBE, DSO harmadszor), szalagjuk és érmük a zubbonyon a rendes szalagok és érmek alatt egy újabb szalag- és éremsorba kerül; a hadinaplóban B jelzi.
+* **Bónuszfeladatok és különleges kitüntetések:** 10 karrierküldetésben (5., 7., 9., 12., 17., 20., 23., 27., 30., 33.) a fő feladat után a rádió nem kötelező bónuszfeladatot ad (pl. „BÓNUSZ: SÜLLYESZD EL A KÍSÉRŐT IS!”), a máltai kikötésig, a küldetés időkeretén belül teljesíthető (ha lejár az idő, a bónusz sikertelen, de a már teljesített küldetés sikeres marad); a H lap alja és az értékelés mutatja. Hat kitüntetés csak érte jár (Görög Háborús Kereszt, Lengyel Vitézségi Kereszt, Francia hadikereszt pálmával, Érdemlégió, OBE, DSO harmadszor), szalagjuk és érmük a zubbonyon a rendes szalagok és érmek alatt egy újabb szalag- és éremsorba kerül; a hadinaplóban B jelzi.
 
 ## Amiben az Enterprise-t használja ki
 
