@@ -566,20 +566,27 @@ spl_go: ld a,HORIZON+2          ; (even row: in front of the ships)
         ld a,FX_SPLASH
         jp snd_play
 
-; a column of water: HL = its middle, B = foot row, C = height (up to 37).  Row by
-; row: billows that roll up both edges out of step, wider at the foot, round at
-; the top; white with a grey shade on the right, at night all grey (BUILD 317:
-; it was fifteen upright bars, by night a fence)
-spout:  dec b
+; a column of water: HL = its middle, B = foot row, C = height (up to 44).  Row by
+; row from the foot; each edge wanders by a pixel a row, drawn towards 9 pixels
+; from the middle, so it is torn and boils in every picture (BUILD 319; regular
+; billows looked like a fir tree); round top; white with a grey shade on the
+; right, at night all grey
+spout:  ld de,0x0808            ; half widths: D left, E right
+.l:     dec b
         push bc
         push hl
-        ld e,3
-        call .hw                ; the right half
+        ld a,e
+        call .st
+        ld e,a
+        ld a,d
+        call .st
+        ld d,a
+        push de
+        ld d,0
         push hl
         add hl,de
         ex (sp),hl
-        ld e,d                  ; 0
-        call .hw                ; the left half
+        ld e,a
         or a
         sbc hl,de
         ex de,hl                ; DE = left edge
@@ -598,32 +605,30 @@ spout:  dec b
         dec hl
         ld a,3
         call nc,hline
+        pop de
         pop hl
         pop bc
         dec c
-        jr nz,spout
+        jr nz,.l
         ret
-; E = phase, C = rows left above -> DE = half width of this row
-.hw:    ld a,(loop_cnt)
-        add a,e
-        add a,c
-        and 7
-        cp 4
-        jr c,.u
-        xor 7
-.u:     ld e,a                  ; 0 1 2 3 3 2 1 0
+; A = half width, C = rows left -> A = that of the next row, at most 2 C
+.st:    push bc
+        ld b,a
+        call rnd
+        and 15
+        inc a
+        cp b
+        sbc a,a
+        add a,a
+        add a,b
+        inc a                   ; one less or one more
+        ld b,a
         ld a,c
-        rrca
-        rrca
-        rrca
-        and 7
-        add a,e
-        add a,4
-        cp c
-        jr c,.v
-        ld a,c                  ; the top is round
-.v:     ld e,a
-        ld d,0
+        add a,a
+        cp b
+        jr c,.t
+        ld a,b
+.t:     pop bc
         ret
 
 ; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour

@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('319', '2026. dec. 27.', '27 Dec 2026',
+  ['Nagyobb vízoszlop a torpedótalálatnál: majdnem kétszer olyan magas, tépett, gomolygó szélű (5)'],
+  ['A bigger water column at a torpedo hit: almost twice as high, with torn, billowing edges (5)']),
  ('318', '2026. dec. 27.', '27 Dec 2026',
   ['Szebb vízoszlop: gomolygó, felfelé hömpölygő víz a függőleges csíkok helyett, éjjel is; torpedótalálatnál, lövedéknél és lezuhanó repülőnél (5, 11)'],
   ['A better water column: billowing water that rolls upwards instead of upright stripes, at night too; for torpedo hits, shells and a crashing plane (5, 11)']),

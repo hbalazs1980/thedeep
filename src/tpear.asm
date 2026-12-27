@@ -109,6 +109,11 @@ wk_tab: db 1,3,4                ; night: easy, normal, hard (of 256, a second)
 ; IX = our torpedo, just gone up: back along its track by 4 .. 19 x 127 m,
 ; there the escorts search
 hit_alarm:
+        ld hl,cld_bb            ; clouds and the column are grey beside the flash
+        ld b,12                 ; from its first picture on (fire.asm fire_pal)
+.g:     ld (hl),2
+        inc hl
+        djnz .g
         ld a,(ix+8)
         add a,128
         ld (ix+8),a

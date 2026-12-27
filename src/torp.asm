@@ -260,11 +260,6 @@ torp_hit:
         call snd_play
         pop ix
         ld (iy+SH_FLASH),30     ; flash + water column at the ship (land.asm ship_lights)
-        ld hl,cld_bb            ; clouds and the column are grey beside the flash
-        ld b,12                 ; from its first picture on (fire.asm fire_pal)
-.g:     ld (hl),2
-        inc hl
-        djnz .g
         call hit_frac           ; where her hull and the track cross (below)
         call set_ping
         xor a

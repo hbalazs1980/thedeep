@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 319 (Balázs 2026-12-27 13:46 "a torpedobecsapodsnal a villanas utani vizoszlop legyen nagyobb")
+- land.asm ship_lights: height f = SH_FLASH + 1, over 8 two rows a picture (up to 44 rows, before 26); at most 4 H, H cut at 11 (4 H overflowed a byte on a near ship at X4).  Gun flashes (6) and shell hits (8) as before.
+- fast.asm `spout`: each edge is a random walk drawn towards 9 pixels (.st), at most 2 C (round top); the regular billows of 318 looked like a fir tree.  Tests: nt.py (six hits in time).
+- The cld_bb fill of torp_hit is in hit_alarm (code3).  Room: page 0/1 0 B, code2 2, code3 0.
+
 ## BUILD 318 (Balázs 2026-12-27 13:36 on the Amiga picture: "Az ejszakai vizoszlop nagyon csunya")
 - fast.asm `spout` drawn row by row: two edges with billows out of step (.hw: 0 1 2 3 3 2 1 0 over the rows, moving up a row a picture by loop_cnt), round top, all grey (pen 2), then the lit part (pen 3) but for the last 3 pixels; at night only the grey.
   Was fifteen upright bars: at night grey and black like a fence.  Tests: ns.py (four hits, flash and column).  Room: page 0/1 0 B.

@@ -855,15 +855,24 @@ ship_lights:
         ld (ix+SH_FLASH),a
         ld hl,imp_x             ; HL = x0 of the column (fire.asm)
         call yc_hl
-        ; a column up from the waterline, as high as the frames left
-        ; (gun flash 6, torpedo hit 30: the water column falls back),
-        ; at most 4x the ship's height
+        ; a column up from the waterline: f = frames left (gun flash 6, torpedo
+        ; hit 30), f rows high, over 8 two rows a frame: 44 .. 0, so it stands
+        ; and then falls back (Balázs 2026-12-27: "legyen nagyobb"); at most 4x
+        ; the ship's height
         ld a,(rs_h)
-        add a,a
+        cp 11
+        jr c,.h
+        ld a,11
+.h:     add a,a
         add a,a
         ld c,a
         ld a,(ix+SH_FLASH)
         inc a
+        ld e,a
+        sub 8
+        jr nc,.tw
+        xor a
+.tw:    add a,e
         cp c
         jr nc,.cap
         ld c,a

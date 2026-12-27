@@ -155,11 +155,9 @@ sf_one:
         sub e
         and 7
         ld hl,sf_bulge
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
+        ld e,a
+        ld d,0
+        add hl,de
         ; half width = (1 + bulge) * tw + r/4, at most 20 (wider when zoomed)
         ld a,(hl)
         inc a
