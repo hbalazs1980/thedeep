@@ -161,7 +161,7 @@ for c0, c1 in ((0, 6), (7, 13), (14, 20), (21, 27)):     # label plates on text 
 # ---- tube gauges (rows 8..10)
 TUBE_IN_W = 40          # 40 since 2026-12-19: room for the BALLASZT label
 TUBES = [(8, 0, 'AKKU'), (9, 0, 'LEVEGŐ'), (10, 0, 'OXIGÉN'),
-         (8, 1, 'OLAJ'), (9, 1, 'BALLASZT'), (10, 1, 'SÉRÜL.')]
+         (8, 1, 'OLAJ'), (9, 1, 'BALLASZT'), (10, 1, 'ÁLLAPOT')]
 TUBE_X = [52, 172]   # labels: cols 0..5 / 13..20 (printed by the game)
 for row, colm, lab in TUBES:
     y = row * 8

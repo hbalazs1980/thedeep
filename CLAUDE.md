@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 331: ÁLLAPOT / STATE instead of SÉRÜL. / DAMAGE (his "nem a serules a 25% pl, hanem az allapot")
+- panel.asm ps_dmg: the tube shows 255 - 2.5 * damage (full = intact, empty = sunk), red from damage 40 on as before.  D page title A HAJÓ ÁLLAPOTA / CONDITION REPORT, key lists, lessons 7 and 9, the tour and the hint likewise.  Messages of an event stay (SÉRÜLÉS! VÍZBETÖRÉS!).  The variable is still `damage`.
+- test/doc/patchcond.py redraws label, tube and titles in the older manual pictures; test: test/robot323/st.py.
+
 ## BUILD 330 (the pictures of docs/ are in the same commit): bearings with one decimal, far hits, time limit, bonus tasks (his ten messages of 2026-12-27, 22:45-23:10)
 - "1 tizedes pontossággal írja a fokokat. Mindenhol": deg_str (ships.asm): HL = angle in 1/65536 turns -> DE = num_buf+1 = "050,3°" (HU comma, EN point; IX lost); pdeg prints it; msg_brg takes the angle in HL; deg_from_byte is gone.  Label row: bearing at columns 17-22, with chart contacts on the harbour stands at the left of the bridge instead of the name.  Found on the way: the answer of an ally was always ON STATION (radio.asm lost IX).
 - Far hits ("ilyen távolról nem láttam villanást"): a ship under 3 pixels was a dash and never reached ship_lights (view.asm .done).  Column height: at most twice the ship's (land.asm; it was four times: "irreálisan magas").

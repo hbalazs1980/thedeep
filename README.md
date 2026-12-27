@@ -97,7 +97,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Üvegcsöves szintjelzők:**
   * AKKU, LEVEGŐ (sűrített levegő), OXIGÉN és OLAJ (üzemanyag): pirosra váltanak, ha kevés van belőlük.
   * TANK: a ballaszttartályok töltöttsége.
-  * SÉRÜL.: a sérülés mértéke, sok sérülésnél piros.
+  * ÁLLAPOT: tele csík = ép hajó, súlyos sérülésnél piros, ha kiürül, elsüllyedünk.
 * **Jelzőlámpák:**
   * TORP: a 4 torpedócső. Sárga: töltve, piros: töltés alatt, sötét: üres. Mellette a tartaléktorpedók száma.
   * DÍZEL / VILL: melyik motor megy.
@@ -123,7 +123,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 
 ## Játékmenet
 
-* **Feladat és súgó:** az üzenetsor mindig kiírja a következő feladatot (keresd meg a konvojt, süllyeszd el a célpontokat, térj vissza a kikötőbe). Játék közben a <kbd>H</kbd> megmutatja a feladatot, az állást, a hátralévő időt és egy helyzethez illő tippet, a <kbd>K</kbd> a billentyűkiosztást, a <kbd>D</kbd> a sérülésjelentést.
+* **Feladat és súgó:** az üzenetsor mindig kiírja a következő feladatot (keresd meg a konvojt, süllyeszd el a célpontokat, térj vissza a kikötőbe). Játék közben a <kbd>H</kbd> megmutatja a feladatot, az állást, a hátralévő időt és egy helyzethez illő tippet, a <kbd>K</kbd> a billentyűkiosztást, a <kbd>D</kbd> a hajó állapotát.
 * A körzet 64×64 km. Időnként rádióüzenet jelez egy konvojt, irányszöggel; amíg meg nem találod (9 km-en belülre nem érsz), a rádió 30 játékpercenként friss jelentést ad. A konvojt teherhajók és tankerek alkotják, rombolók kísérik. A konvojok cikcakkban haladnak, és később egyre nagyobbak.
 * A felszínen gyors vagy (dízel), de messziről látnak. Periszkópmélységben felemelt periszkóppal közelebbről vesznek észre. Mélyen csak a hidrofonon hallasz. 80 m alatt (termoklin) fele akkora távolságról fognak be a rombolók szonárjai. A gyors haladás zajos.
 * Ha a romboló felfedez, ASDIC-pingeléssel (sztereóban, a romboló irányából hallod) rád vadászik, és mélységi bombákat dob. Ezek a beállított mélységben robbannak. Kitérés: irányváltás, mélységváltás, termoklin alá bukás.
@@ -139,7 +139,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
   |---|---|---|---|---|
   | ![Rövid](docs/img/v41_hu_gshort.png) | ![Hosszú](docs/img/v41_hu_gover.png) | ![Repülő](docs/img/v43_hu_msink.png) | ![Felvillanás](docs/img/v31_hu_flash.png) | ![Torpedó](docs/img/v28_hu_flash_torp.png) |
 
-* 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). A sérülés hat szakaszra oszlik (orr, torony, akkutér, géptér, tat, nyomásálló test). A **D** billentyű a sérülésjelentést mutatja: oldalnézet színezett szakaszokkal és szakaszonként az állapot (100% a hibátlan). 50% alatt minden szakasznak van hatása (pl. géptér: fél sebesség, test: szivárgás, torony: rádió, 25% alatt periszkóp). Az összesített sérülés 100%-ánál elsüllyedsz. Teljesen csak a dokkban lehet javítani, lassan: szakaszonként 4 percenként 1%. A tengeren a vészjavítás (6) 60%-ig hozza rendbe a szakaszokat.
+* 100 m alatt recseg a hajótest és sérül (az U-osztály tesztmélysége kb. 60 m volt, a 100 m már a végső határ). A sérülés hat szakaszra oszlik (orr, torony, akkutér, géptér, tat, nyomásálló test). A **D** billentyű a hajó állapotát mutatja: oldalnézet színezett szakaszokkal és szakaszonként az állapot (100% a hibátlan). 50% alatt minden szakasznak van hatása (pl. géptér: fél sebesség, test: szivárgás, torony: rádió, 25% alatt periszkóp). Az összesített sérülés 100%-ánál elsüllyedsz. Teljesen csak a dokkban lehet javítani, lassan: szakaszonként 4 percenként 1%. A tengeren a vészjavítás (6) 60%-ig hozza rendbe a szakaszokat.
 * Az oxigén csak víz alatt fogy, a felszínen pótlódik. Az akku villanymotorral fogy, dízellel töltődik, a valódi U-osztály adatai szerint: teljes sebességgel 2,5 óra, lassú menetben kb. 60 óra alatt merül le, a dízel 4,5–9 óra alatt tölti fel. Víz alatt menj lassan, éjjel a felszínen tölts. Az üzemanyag heteken át kitart.
 * **Szárazföld:** Málta (Gozo, Comino), Szicília partja és hegyei, Lampedusa, Linosa, Lampione. A hídról és a periszkópból sziluettként látszik. Ha partnak futsz, megállsz, 3 csomó felett sérülsz. A partnak futó torpedó elvész, a hajók kikerülik a szárazföldet. A periszkópnézet felső sora a mélységet is mutatja.
 * Utánpótlás: a délnyugati sarokban lévő kikötőben (a térképen kis négyzet). Állj meg a felszínen 900 m-en belül: torpedó, üzemanyag, akku, levegő, javítás.

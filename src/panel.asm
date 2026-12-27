@@ -487,12 +487,13 @@ ps_dmg:     ld a,(damage)
             add a,c                 ; ~ *2.5
             jr nc,.k
             ld a,255
-.k:         ld b,10
-            ld hl,172
-            ld c,C_RED
-            cp 100
-            jr nc,draw_tube
+.k:         cpl                     ; ÁLLAPOT / STATE: full = intact (Balázs
+            ld b,10                 ; 2026-12-27: the 100 % of the D page is the
+            ld hl,172               ; condition, not the damage)
             ld c,C_CREAM
+            cp 156
+            jr nc,draw_tube
+            ld c,C_RED
             jr draw_tube
 tube_low:   ld c,C_CREAM
             cp 40
