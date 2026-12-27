@@ -87,7 +87,7 @@ A hajó és az ellenség fegyverzete, sebessége és mélységhatára a korabeli
 <tr><td>THEDEEP.SAV</td><td>A mentett játékállás. Az első mentéskor jön létre.</td></tr>
 <tr><td>THEDEEP.CAR</td><td>A karrier állása (rang, kitüntetések, következő küldetés). Magától mentődik: új karrier indításakor (a név megadása után), minden sikeres küldetés után, és karrier közben minden <kbd>F1</kbd> mentéskor.</td></tr>
 <tr><td>THEDEEP.LOG, THEDEEP.HOF</td><td>A karrier hadinaplója és a dicsőséglista (öt legjobb karrier). Maguktól mentődnek.</td></tr>
-<tr><td>THEDEEP.KEY</td><td>Az átdefiniált billentyűk, a nehézségi szint és a TORPEDÓHIBÁK kapcsoló állása (3. fejezet). Akkor jön létre, amikor kilépsz a billentyűk oldaláról, vagy átállítod a nehézséget, illetve a kapcsolót.</td></tr>
+<tr><td>THEDEEP.KEY</td><td>Az átdefiniált billentyűk, a nehézségi szint és a BEÁLLÍTÁSOK 3. oldalának négy kapcsolója (3. fejezet). Akkor jön létre, amikor kilépsz a billentyűk oldaláról, vagy átállítod a nehézséget, illetve valamelyik kapcsolót. Régebbi változat fájljánál az új kapcsolók a nehézség szerinti alapértéket kapják.</td></tr>
 </table>
 <p>Betöltés IS-BASIC-ből, abban a könyvtárban állva, ahol a fájlok vannak:</p>
 <p style="margin-left:16pt"><kbd>LOAD "THEDEEP.COM"</kbd></p>
@@ -112,29 +112,34 @@ A menüben a <kbd>↑</kbd> <kbd>↓</kbd> (vagy a joystick) választ, a <kbd>SP
 <tr><td>ÚJ JÁTÉK</td><td>A játékmód választása (4. fejezet). Itt a KARRIER (35 KÜLDETÉS) mindig új karriert kezd.</td></tr>
 <tr><td>JÁTÉKÁLLÁS</td><td>Almenü: BETÖLTÉS és MENTÉS az öt mentési hely valamelyikére; a menüből mentett állás a karriert menti (lásd lent).</td></tr>
 <tr><td>ELŐREHALADÁS</td><td>Csak akkor van ott, ha van mentett karrier. Almenü: <b>NAPLÓ ÉS DICSŐSÉGLISTA</b> (a karrier hadinaplója és az öt legjobb karrier, 4. fejezet), <b>ZUBBONYOM</b> (a karrier szolgálati lapja: a zubbony a rendfokozattal és a kitüntetésekkel, ünnepi zenével, lásd lent), <b>KALÓZLOBOGÓM</b> (a karrier eredményei egy kalózlobogón, lásd lent), <b>TÖRTÉNELEM</b> (a már látott történelmi átvezetők újranézése, 4. fejezet) és VISSZA (1/e. ábra).</td></tr>
-<tr><td>BEÁLLÍTÁSOK</td><td>Almenü két oldalon: nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, illetve a célzási segéd, a térképjelölések, az égbolt rajza, a szonárhang, a játékzene és a történelmi átvezetők (lásd lent).</td></tr>
+<tr><td>BEÁLLÍTÁSOK</td><td>Almenü három oldalon: nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, játékzene; célzási segéd, térképjelölések, az égbolt rajza, szonárhang, történelmi átvezetők; torpedóhibák, emelkedés lövéskor, olajnyom, becsült helyzet (lásd lent).</td></tr>
 <tr><td>KILÉPÉS</td><td>Vissza az IS-BASIC-be.</td></tr>
 </table>
 <figure class="half"><img src="img/v95_hu_prog.png"> <img src="img/v68_hu_hist.png"><figcaption>1/e. ábra – Balra az ELŐREHALADÁS almenü: NAPLÓ ÉS DICSŐSÉGLISTA, ZUBBONYOM, KALÓZLOBOGÓM, TÖRTÉNELEM, VISSZA. Jobbra a TÖRTÉNELEM lista a 16. küldetésnél: négy átvezető nézhető újra. Az ESC és a VISSZA a főmenübe visz, az ELŐREHALADÁS ponton.</figcaption></figure>
-<h3>Beállítások: két oldal</h3>
-<p>A főmenü <b>BEÁLLÍTÁSOK</b> pontja egy kétoldalas almenüt nyit (a pontok már nem fértek el egy oldalon). A <kbd>↑</kbd> <kbd>↓</kbd> választ, a <kbd>SPACE</kbd>/<kbd>ENTER</kbd> átkapcsolja a kijelölt pontot (például BE ↔ KI, vagy KÖNNYŰ → NORMÁL → NEHÉZ), a <b>KÖVETKEZŐ OLDAL</b> a második, az <b>ELŐZŐ OLDAL</b> az első oldalra lapoz, a <b>VISSZA</b> vagy az <kbd>ESC</kbd> visszavisz a főmenübe. A beállítás azonnal érvényes, egy elkezdett küldetésre is. Az első négy pont korábban a főmenüben volt.</p>
+<h3>Beállítások: három oldal</h3>
+<p>A főmenü <b>BEÁLLÍTÁSOK</b> pontja egy háromoldalas almenüt nyit. A <kbd>↑</kbd> <kbd>↓</kbd> választ, a <kbd>SPACE</kbd>/<kbd>ENTER</kbd> átkapcsolja a kijelölt pontot (például BE ↔ KI, vagy KÖNNYŰ → NORMÁL → NEHÉZ), a <b>KÖVETKEZŐ OLDAL</b> és az <b>ELŐZŐ OLDAL</b> lapoz, a <b>VISSZA</b> vagy az <kbd>ESC</kbd> visszavisz a főmenübe. A beállítás azonnal érvényes, egy elkezdett küldetésre is. <b>Ha a NEHÉZSÉGET átállítod, a 3. oldal utolsó három pontja az új fokozat alapértékére vált</b>; utána bármelyiket külön is átkapcsolhatod.</p>
 <table><tr><th style="width:32%%">1. oldal</th><th>Mit állít</th></tr>
 <tr><td>NEHÉZSÉG</td><td>Könnyű / normál / nehéz (lásd lent).</td></tr>
 <tr><td>NYELV</td><td>Magyar / angol. Minden szöveg, a küldetések és az eligazítások is átváltanak.</td></tr>
 <tr><td>IRÁNYÍTÁS</td><td>Csak billentyűzet / billentyűzet + belső joystick / billentyűzet + külső joystick.</td></tr>
 <tr><td>BILLENTYŰK</td><td>Bármelyik játékbeli funkció tetszőleges billentyűre tehető (lásd lent). Az oldal bezárása után a főmenü jön.</td></tr>
 <tr><td>ZENE: BE / KI</td><td>Minden zene be- és kikapcsolása: címkép, menük, eligazítás, küldetés vége és küldetés közben is. (Korábban a főmenüben volt.) Csak a küldetés közbeni zenét a lenti JÁTÉKZENE pont vagy játék közben az <kbd>F3</kbd> kapcsolja. A menükben és az eligazításon az <kbd>F3</kbd> ezt a ZENE pontot kapcsolja. A hanghatások mindig szólnak.</td></tr>
-<tr><td>TORPEDÓHIBÁK: BE / KI</td><td>Lehetnek-e a saját torpedóid hibásak: fel nem robbanó vagy elkóborló torpedó (11. fejezet). Alapból BE, mert a háborúban is előfordult. KI állásban minden torpedód egyenesen fut, és találatkor robban. A beállítás megmarad a következő indításkor is.</td></tr>
+<tr><td>JÁTÉKZENE: BE / KI</td><td>A küldetés közbeni halk háttérdallamok (hat váltakozó dallam, lásd a 21. fejezetet). Kikapcsolva küldetés közben csak a hajó, a tenger és a fegyverek hangja szól; a címkép, a menük, az eligazítás és a küldetés végének zenéje megmarad. Játék közben az <kbd>F3</kbd> ugyanezt kapcsolja.</td></tr>
 <tr><th>2. oldal</th><th>Mit kapcsol</th></tr>
 <tr><td>CÉLZÁSI SEGÉD: BE / KI</td><td>A periszkópban és a hídon egy kis sárga ▼ jel mutatja, hová kell célozni, hogy a torpedó eltalálja a hajót (11. fejezet). A löveg- és a géppuska-irányzékban nincs ▼, mert onnan nem lehet torpedót lőni. A löveg-irányzékban a szálon lévő hajó távolságát is kiírja („CÉL TÁVJA”, 19. fejezet, Fedélzeti löveg); ha az a hajó már süllyed, helyette „CÉL SÜLLYED”. A géppuska-irányzékban a repülőgép távolságát és irányát mutatja.</td></tr>
 <tr><td>TÉRKÉPJELÖLÉSEK: BE / KI</td><td>A teljes térképen (<kbd>TAB</kbd>) a radar friss kontaktjai 9 km-en túl is, a 9 km-en belüli hajók akkor is, ha éppen nem látod és nem hallod őket, és a <b>piros gyűrű</b> azokon a hajókon, amelyek bemértek és vadásznak rád (7. fejezet), valamint a kikötő távolsága és iránya a kikötő jele mellett, és a felfedezett repülőgép (ez a kabin kis térképasztalán is), mindkét térképen a nézési irány piros pontjai a saját hajónál, valamint a saját torpedóid fehér, a ránk lőtt ellenséges torpedók piros teli körként, amíg futnak. A hídon és a binokulárban a felső felirat jobb oldalán a kikötő (dokk) távolsága és iránya („D:12,4 KM 225°”; az X1 / X4 ilyenkor a sor végére kerül). Minden jel képpel: 8. fejezet.</td></tr>
 <tr><td>ÉGBOLT RAJZA: BE / KI</td><td>A felhők, a nap, a hold és a csillagok (kikapcsolva kicsit gyorsabb a játék, lásd a 18. fejezetet).</td></tr>
 <tr><td>SZONÁRHANG: BE / KI</td><td>Víz alatt (14 m gerincmélység alatt) időnként halk, sejtelmes szonárcsippanás szól, hol balról, hol jobbról: csak hangulat, nem jelez hajót. A vadászó rombolók ASDIC-pingje ettől függetlenül mindig szól (21. fejezet).</td></tr>
-<tr><td>JÁTÉKZENE: BE / KI</td><td>A küldetés közbeni halk háttérdallamok (hat váltakozó dallam, lásd a 21. fejezetet). Kikapcsolva küldetés közben csak a hajó, a tenger és a fegyverek hangja szól; a címkép, a menük, az eligazítás és a küldetés végének zenéje megmarad. Játék közben az <kbd>F3</kbd> ugyanezt kapcsolja.</td></tr>
 <tr><td>TÖRTÉNELEM: BE / KI</td><td>A karrier animációs átvezetői (4. fejezet). Kikapcsolva a küldetések rögtön az eligazítással indulnak, és a hadjárat végén a zárókép jön. Az ELŐREHALADÁS → TÖRTÉNELEM menüből ilyenkor is megnézhetők.</td></tr>
+<tr><th>3. oldal</th><th>Mi legyen olyan nehéz, mint a valóságban</th></tr>
+<tr><td>TORPEDÓHIBÁK: BE / KI</td><td>Lehetnek-e a saját torpedóid hibásak: fel nem robbanó vagy elkóborló torpedó (11. fejezet). Alapból BE, mert a háborúban is előfordult. KI állásban minden torpedód egyenesen fut, és találatkor robban. A beállítás megmarad a következő indításkor is.</td></tr>
+<tr><td>EMELKEDÉS LÖVÉSKOR: BE / KI</td><td>Torpedólövés után könnyebb lesz a hajó orra, és a hajó emelkedni kezd (10. fejezet). Alapból könnyű fokozaton KI, normálon és nehézen BE.</td></tr>
+<tr><td>OLAJNYOM: BE / KI</td><td>A megsérült hajóból olaj szivárog, és elárulja, hol vagy (14. fejezet). Alapból csak nehéz fokozaton BE.</td></tr>
+<tr><td>BECSÜLT HELYZET: BE / KI</td><td>A térkép nem a pontos, hanem a számított helyedet mutatja, és ezt időnként pontosítani kell (7. fejezet). Alapból csak nehéz fokozaton BE.</td></tr>
 </table>
-<div class="note"><b>Valósághű játék:</b> a célzási segéd és a térképjelölések <b>kényelmi segítségek</b>, a valóságban nem léteztek: a parancsnok fejben, a periszkópon át becsülte meg a cél sebességét és irányát, és senki nem mondta meg neki, melyik romboló mérte be. Ha valósághűen akarsz játszani, kapcsold ki mindkettőt: a célzáshoz akkor magadnak kell megbecsülnöd az előretartást, a térképen pedig csak azok a hajók látszanak, amelyeket éppen látsz vagy hallasz. Alapállapotban mindkettő be van kapcsolva. Az égbolt rajza és a szonárcsippanás nem segítség, csak látvány és hangulat.</div>
-<figure class="half"><img src="img/v104_hu_set1.png"> <img src="img/v68_hu_set2.png"><figcaption>1/b. ábra – A BEÁLLÍTÁSOK két oldala. Balra az 1. oldal: nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, torpedóhibák, KÖVETKEZŐ OLDAL, VISSZA. Jobbra a 2. oldal: célzási segéd, térképjelölések, égbolt rajza, szonárhang, játékzene, történelem, ELŐZŐ OLDAL, VISSZA.</figcaption></figure>
+<div class="note"><b>Valósághű játék:</b> a célzási segéd és a térképjelölések <b>kényelmi segítségek</b>, a valóságban nem léteztek: a parancsnok fejben, a periszkópon át becsülte meg a cél sebességét és irányát, és senki nem mondta meg neki, melyik romboló mérte be. Ha valósághűen akarsz játszani, kapcsold ki mindkettőt: a célzáshoz akkor magadnak kell megbecsülnöd az előretartást, a térképen pedig csak azok a hajók látszanak, amelyeket éppen látsz vagy hallasz. Alapállapotban mindkettő be van kapcsolva. A 3. oldal pontjai ennek a fordítottjai: ezek a valóság nehézségeit adják hozzá, és könnyebb játékhoz kikapcsolhatók. Az égbolt rajza és a szonárcsippanás nem segítség, csak látvány és hangulat.</div>
+<figure class="half"><img src="img/v323_hu_set1.png"> <img src="img/v323_hu_set2.png"><figcaption>1/b. ábra – A BEÁLLÍTÁSOK első két oldala. Balra az 1. oldal: nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, játékzene. Jobbra a 2. oldal: célzási segéd, térképjelölések, égbolt rajza, szonárhang, történelem.</figcaption></figure>
+<figure><img src="img/v323_hu_set3.png" style="width:52%"><figcaption>1/h. ábra – A 3. oldal nehéz fokozaton: torpedóhibák, emelkedés lövéskor, olajnyom, becsült helyzet; mind BE.</figcaption></figure>
 <h3>Zubbonyom</h3>
 <p>A főmenü <b>ELŐREHALADÁS → ZUBBONYOM</b> pontja bármikor megmutatja a mentett karrier (THEDEEP.CAR) szolgálati lapját: a zubbonyt a rendfokozat csíkjaival és a kitüntetések szalagjaival, alatta a rendfokozat nevét, a <b>legénység</b> tapasztalatát (4. fejezet), a teljesített küldetések számát és az elsüllyesztett összes BRT-t. Közben az ünnepi zárózene szól. A <kbd>SPACE</kbd> visszavisz a főmenübe. Ha két kapitányod van, azé a zubbony látszik, akinek a karrierjét legutóbb betöltötted vagy játszottad. Amíg nincs karrier, az ELŐREHALADÁS pont nem is látszik a főmenüben. Karriert a JÁTÉKMÓD menü KARRIER pontjában kezdhetsz.</p>
 <figure><img src="img/v53_hu_uniform.png" style="width:60%">
@@ -161,16 +166,29 @@ Ha átdefiniáltál billentyűket, a játék közbeni <kbd>K</kbd> oldal a sajá
 Szünetben a főmenübe a kis térkép billentyűje visz vissza (eredetileg <kbd>M</kbd>).</p>
 <figure class="half"><img src="img/v17_hu_keys.png"> <img src="img/v17_hu_keyask.png">
 <figcaption>2. ábra – Balra: a billentyűk oldala, kiválasztva a GYORSABB. Jobbra: a TORPEDÓ új billentyűjét kéri a játék.</figcaption></figure>
-<h3>Nehézség</h3>
-<p>A beállított szintet a játék megjegyzi (a THEDEEP.KEY fájlban), így a következő indításkor is az marad. Egy közös szint van: ezzel megy az új játék, a folytatott karrier és a betöltött játékállás is.</p>
-<table><tr><th style="width:32%%"></th><th>Könnyű</th><th>Normál</th><th>Nehéz</th></tr>
-<tr><td>Az ellenség ügyessége (rombolók észlelése, repülők gyakorisága)</td><td>a küldetésé −1</td><td>a küldetésé</td><td>a küldetésé +1</td></tr>
-<tr><td>A kapott sérülés</td><td>fele</td><td>normál</td><td>másfélszeres</td></tr>
+<h3 id="nehezseg">Nehézség: mi a különbség a fokozatok között?</h3>
+<p>A beállított szintet a játék megjegyzi (a THEDEEP.KEY fájlban), így a következő indításkor is az marad. Egy közös szint van: ezzel megy az új játék, a folytatott karrier és a betöltött játékállás is. A táblázat minden különbséget felsorol; ami nincs benne (a hajók, a fegyverek, az időkeretek, a pontozás), az mindhárom fokozaton ugyanaz.</p>
+<table><tr><th style="width:43%%">Mi változik?</th><th>KÖNNYŰ</th><th>NORMÁL</th><th>NEHÉZ</th></tr>
+<tr><th colspan="4">Mennyire figyel az ellenség?</th></tr>
+<tr><td>Az ellenség ügyessége a küldetéséhez képest: szintenként 25%-kal messzebbről hallanak és látnak a kísérők, és gyakrabban jön repülőgép</td><td>1 szinttel kisebb</td><td>a küldetésé</td><td>1 szinttel nagyobb</td></tr>
+<tr><td>Meglátják-e a felemelt periszkópot, ha elég közel vannak (4 másodpercenként; 14. fejezet)</td><td>6%</td><td>12%</td><td>25%</td></tr>
+<tr><td>Meglátják-e a felszínen lévő hajót, ha elég közel vannak (4 másodpercenként)</td><td>25%</td><td>50%</td><td>100%</td></tr>
+<tr><td>Meghall-e a gyorsan haladó vagy éppen bombázó kísérő (4 másodpercenként)</td><td>25%</td><td>50%</td><td>75%</td></tr>
+<tr><td>Meddig zavaros a víz egy mélységi bomba után</td><td>120 másodperc</td><td>90 másodperc</td><td>60 másodperc</td></tr>
+<tr><td>Meghallják-e a torpedó kilövését (1200 m-en belül)</td><td>25%</td><td>50%</td><td>75%</td></tr>
+<tr><td>Meglátják-e a torpedó buborékcsíkját nappal (másodpercenként)</td><td>3%</td><td>6%</td><td>9%</td></tr>
 <tr><td>Két kísérő összehangoltan vadászik (14. fejezet)</td><td>nem</td><td>nem</td><td>igen</td></tr>
+<tr><td>Bedőlnek-e az olaj- és roncscselnek</td><td>75%</td><td>50%</td><td>33%</td></tr>
 <tr><td>Felfegyverzett szkúner, rádiós halászbárka (14. fejezet)</td><td>minden 4.</td><td>minden 3.</td><td>minden 2.</td></tr>
-<tr><td>Az olajfoltos csali sikere (rombolók bedőlnek)</td><td>75%</td><td>50%</td><td>33%</td></tr>
+<tr><th colspan="4">A saját hajónk</th></tr>
+<tr><td>A kapott sérülés</td><td>a fele</td><td>teljes</td><td>másfélszeres</td></tr>
 <tr><td>A célzási segéd ▼ jelének tévedése</td><td>pontos</td><td>kb. ±1°</td><td>kb. ±2°</td></tr>
-<tr><td>Rendellenesen futó torpedó (11. fejezet)</td><td>kb. 0,8%</td><td>kb. 1,6%</td><td>kb. 2,3%</td></tr>
+<tr><td>Elkóborló torpedó (11. fejezet)</td><td>kb. 0,8%</td><td>kb. 1,6%</td><td>kb. 2,3%</td></tr>
+<tr><th colspan="4">A BEÁLLÍTÁSOK 3. oldalának alapértékei (bármelyik átkapcsolható)</th></tr>
+<tr><td>EMELKEDÉS LÖVÉSKOR (10. fejezet)</td><td>KI</td><td>BE</td><td>BE</td></tr>
+<tr><td>OLAJNYOM (14. fejezet)</td><td>KI</td><td>KI</td><td>BE</td></tr>
+<tr><td>BECSÜLT HELYZET (7. fejezet)</td><td>KI</td><td>KI</td><td>BE</td></tr>
+<tr><td>TORPEDÓHIBÁK (11. fejezet; a nehézségtől független)</td><td>BE</td><td>BE</td><td>BE</td></tr>
 </table>
 <h3>Szünet, kilépés a menübe és a játékból</h3>
 <div class="note warn"><b>Kilépés:</b> játék közben <kbd>ESC</kbd> vagy <kbd>STOP</kbd> = szünet → szünetben <kbd>M</kbd> = főmenü → <b>KILÉPÉS</b> = vissza az IS-BASIC-be.
@@ -196,7 +214,7 @@ A küldetések száma 35-re nőtt, és a sorrendjük megváltozott, ezért egy r
 <figure><img src="img/v51_hu_slots.png" style="width:60%"><figcaption>3. ábra – A mentési helyek betöltéskor: két kapitány karrierje, BALAZS az 1. helyen, SXA a 2. helyen; a többi hely üres.</figcaption></figure>
 <h3>Játékállás / karrier menü: mentés a főmenüből</h3>
 <p>A főmenü <b>JÁTÉKÁLLÁS</b> pontja egy almenüt nyit: <b>BETÖLTÉS</b>, <b>MENTÉS</b>, <b>VISSZA</b>. Mindkettő ugyanazt az öt mentési helyet használja, mint az <kbd>F1</kbd>/<kbd>F2</kbd>.</p>
-<p><b>Mentés a menüből = a karrier mentése.</b> A menüben nincs futó küldetés, ezért a MENTÉS az aktuális karriert menti a választott helyre: a kapitány nevét, a karrier állását (a következő küldetés, rang, kitüntetések, összes BRT és hajó) és a hadinaplót. A mentési oldalon az ilyen hely így látszik: „KARRIER: BALAZS”, alatta „KÜLDETÉS: 17   A FŐMENÜBEN” (a következő küldetés sorszáma). Ha nincs karrier (még nem kezdtél vagy nem töltöttél be egyet, vagyis nincs THEDEEP.CAR), a játék nem ment, hanem ezt írja ki: <b>CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.</b></p>
+<p><b>Mentés a menüből = a karrier mentése.</b> A menüben nincs futó küldetés, ezért a MENTÉS az aktuális karriert menti a választott helyre: a kapitány nevét, a karrier állását (a következő küldetés, rang, kitüntetések, összes BRT és hajó) és a hadinaplót. A mentési oldalon az ilyen hely így látszik: „KARRIER: BALAZS”, alatta „KÜLDETÉS: 17   A FŐMENÜBEN” (a következő küldetés sorszáma). Ha nincs karrier (még nem kezdtél vagy nem töltöttél be egyet, vagyis nincs THEDEEP.CAR), a játék nem ment, hanem ezt írja ki: <b>CSAK AKTÍV KARRIERREL LEHETSÉGES.</b></p>
 <p><b>Betöltés.</b> A BETÖLTÉS attól függően folytat, hol mentetted az állást. A küldetés közben (<kbd>F1</kbd>) mentett állás a küldetést folytatja onnan, ahol abbahagytad. A menüből mentett karrier betöltése után <b>a főmenüben maradsz</b>: a játék ezt a karriert teszi az aktuálissá (felülírja vele a THEDEEP.CAR és a THEDEEP.LOG fájlt), az üzenetsoron megjelenik: „JÁTÉKÁLLÁS BETÖLTVE.”, és a főmenü KARRIER FOLYTATÁSA pontja ennek a kapitánynak a karrierjét folytatja; az ELŐREHALADÁS pont ZUBBONYOM és NAPLÓ lapja is őt mutatja. Játék közben az <kbd>F2</kbd> nem tölthet be menüből mentett karriert (abban nincs küldetés, amit folytatni lehetne): az ilyen helyen az <kbd>ENTER</kbd> nem csinál semmit.</p>
 <figure class="half"><img src="img/v54_hu_cnone.png"> <img src="img/v54_hu_slots.png"><figcaption>3/a. ábra – Balra a JÁTÉKÁLLÁS menü: a MENTÉS pontot karrier nélkül választottuk, lent a figyelmeztetés. Jobbra a betöltési oldal: az 1. helyen BALAZS karrierje, a főmenüből mentve (17. küldetés következik), a 2. helyen egy küldetés közben mentett szabad őrjárat.</figcaption></figure>
 
@@ -676,6 +694,19 @@ A 291W nem a filmekből ismert, magától körbeforgó, kör alakú képernyős 
 Az aktuális nagyítás az iránytű alatt olvasható (<b>NAGYÍTÁS X1 / X2 / X4 / X8</b>).</p>
 <figure><img src="img/v38_hu_mapx8.png" style="width:60%"><figcaption>24/a. ábra – X8 nagyítás (8 km, a léptékvonal 1 km): a hajó egy máltai öbölben, a part közvetlenül mellette; a fehér keretes négyzet a kikötő jele a távolsággal és iránnyal.</figcaption></figure>
 <figure><img src="img/v57_hu_dock.png" style="width:60%"><figcaption>24/b. ábra – A hídon (bekapcsolt TÉRKÉPJELÖLÉSEK-nél) a kép tetején, a fokszám mellett a kikötő (dokk) távolsága és iránya: „D:196 M 227°” (1 km alatt méterben), a sor végén az X1. Kikötni 0,9 km-en belül, megállva lehet.</figcaption></figure>
+<h3>Becsült helyzet: hol vagyunk valójában?</h3>
+<p><b>A valóságban.</b> Műholdas helymeghatározás nem volt. A navigátor az irányból, a sebességből és az eltelt időből <b>számolta ki</b>, hol lehet a hajó, és ezt rajzolta a térképre. Az áramlatot és az apró kormányhibákat nem ismerte, ezért a számított hely óráról órára távolodott a valóditól. Pontosítani a felszínen lehetett, szextánssal a csillagokhoz vagy a naphoz mérve, illetve a part ismert pontjaihoz: hegycsúcshoz, világítótoronyhoz.</p>
+<p><b>A játékban</b> a BEÁLLÍTÁSOK 3. oldalán a <b>BECSÜLT HELYZET</b> pont kapcsolja (alapból csak nehéz fokozaton BE). Ha be van kapcsolva:</p>
+<ul>
+<li>A teljes térkép a <b>számított</b> helyedre rajzolja a hajódat, és amíg ez nem pontos, az iránytű alatt ez áll: <b>BECSÜLT</b> (24/c. ábra). Hozzád képest helyesen látszanak a hajók is, tehát velük együtt tolódik el minden, amit a hajóról mértél be. A part, a kikötő, az aknamezők és a küldetés pontjai a térkép részei, ezek a helyükön vannak.</li>
+<li>A kabin kis térképén a kikötő jele, a hídon és a térképen pedig a <b>kikötő távolsága és iránya</b> is a számított helyből adódik.</li>
+<li><b>A tévedés percenként nő</b>: állva kb. 16 méterrel, és minden csomó sebesség után még 2 méterrel, lassan forduló irányba. 6 óra 4 csomós haladás után ez jellemzően 2–4 km; a legnagyobb tévedés tengelyenként 8 km.</li>
+<li><b>Helyzetpont:</b> 3 percnyi megfigyelés kell hozzá. Vagy légy a <b>felszínen</b> tiszta időben (köd, borult ég, eső és vihar nélkül), ilyenkor nappal a nap, éjjel a csillagok segítenek; vagy légy kb. <b>4 km-en belül a parthoz</b> a felszínen vagy felemelt periszkóppal (köd nélkül). A part helyett egy ismert, sekély pad mélysége is megteszi. A térképen eltűnik a BECSÜLT felirat, és ha a tévedés fél kilométernél nagyobb volt, az üzenetsor meg is mondja: „HELYZETPONT. TÉVEDÉS: 5480 M”.</li>
+<li>Betöltött játékállásnál a hely pontos. A kiképzésben nincs becsült helyzet.</li>
+</ul>
+<div class="note"><b>Tanács:</b> éjjel, amikor úgyis a felszínen töltöd az akkut, a helyzetpont magától megvan. Víz alatti, hosszú menet után ne a térképre bízd az aknamező szélét: hagyj legalább 3–4 km-t, vagy előbb bújj fel egy mérésre.</div>
+<figure class="half"><img src="img/v323_hu_dr1.png"> <img src="img/v323_hu_dr2.png"><figcaption>24/c. ábra – Balra a térkép 30 m mélyen, becsült hellyel (BECSÜLT felirat az iránytű alatt). Jobbra ugyanott a helyzetpont után: a hajó 5,5 km-rel nyugatabbra és északabbra van, mint hittük.</figcaption></figure>
+<figure><img src="img/v323_hu_fix.png" style="width:60%"><figcaption>24/d. ábra – Három perc a hídon tiszta éjszakai ég alatt: „HELYZETPONT. TÉVEDÉS: 5480 M”.</figcaption></figure>
 <h3>Kontaktok és a minket bemérő hajók a térképen</h3>
 <p>Ha a főmenü BEÁLLÍTÁSOK almenüjében a <b>TÉRKÉPJELÖLÉSEK</b> be vannak kapcsolva (alapállapot), a teljes térkép a következőket is mutatja:</p>
 <ul>
@@ -906,6 +937,10 @@ Ha az akku lemerül, víz alatt nem tudsz haladni.</p>
 <figure class="half"><img src="img/x_p1.png"> <img src="img/v23_hu_tank.png">
 <figcaption>29. ábra – Balra: periszkópmélységben, 12 m-en, felemelt periszkóppal; a periszkópban a máltai part. Jobbra: a műszerfal a merülés leckében; a BALLASZT cső piros jele a semleges állás, a csík most túl van rajta (túl sok a víz, a hajó süllyed). A KORM doboz közepén a ▼ mutatja, hogy a mélységi kormányt éppen lefelé tartjuk.</figcaption></figure>
 <figure><img src="img/v45_hu_pdeep.png" style="width:60%"><figcaption>29/a. ábra – 30 m-en a <kbd>P</kbd>: a periszkóp lent marad, az üzenetsorban „TÚL MÉLYEN A PERISZKÓPHOZ!”, a kémlelőnyílásban a hidrofon.</figcaption></figure>
+<h3>Torpedólövés után: könnyű az orr</h3>
+<p><b>A valóságban.</b> Egy Mk VIII-as torpedó több mint másfél tonna. Amikor kiment a csőből, az orr hirtelen könnyebb lett, és a helyére beömlő vizet a legénységnek ki kellett egyensúlyoznia. Egy teljes sortűz után az U-osztályú hajók könnyen a felszín közelébe emelkedtek, és a tornyuk is kibukkanhatott, éppen a célpont kísérői előtt.</p>
+<p><b>A játékban</b> minden víz alatt kilőtt torpedó után a hajó 8 másodpercig emelkedik, összesen kb. <b>1 métert</b>; négy torpedó után tehát kb. 4 métert. Két vagy több lövésnél az üzenetsor is szól: „KÖNNYŰ AZ ORR, EMELKEDÜNK! W: MERÜLJ!”. Ha 11 m-ről lősz sortüzet, és nem teszel semmit, 8 m fölé érsz, és kibukkan a torony: onnantól úgy látnak, mint egy felszíni hajót. Lőj 12–13 m-ről, vagy a lövés után rögtön merülj a <kbd>W</kbd>-vel. A felszínen, a fenéken ülve és a kiképzésben nincs hatása. Kapcsolója: BEÁLLÍTÁSOK, 3. oldal, <b>EMELKEDÉS LÖVÉSKOR</b> (alapból könnyű fokozaton KI, normálon és nehézen BE).</p>
+<figure><img src="img/v323_hu_bow.png" style="width:60%"><figcaption>31/n. ábra – Négyes sortűz 12 m-ről: a hajó emelkedni kezd, az üzenetsor figyelmeztet.</figcaption></figure>
 <h3>Erőforrások</h3>
 <ul>
 <li><b>Oxigén</b>: csak víz alatt fogy, a felszínen pótlódik. Ha fogy, emelkedj fel.</li>
@@ -1367,13 +1402,33 @@ Bármely felszíni hajó, így a romboló és a torpedónaszád is nekünk ütk�
 
 <p>Az ellenség ügyessége küldetésről küldetésre nő, és a menüben választott nehézség is módosítja.</p>
 <ul>
-<li>A felszínen messziről észrevesznek. Periszkópmélységben, felemelt periszkóppal közelebbről.</li>
+<li>A felszínen messziről észrevesznek, periszkópmélységben, felemelt periszkóppal közelebbről. Hogy pontosan mitől függ, azt lent, a „Mikor vesznek észre?” rész mutatja.</li>
 <li>80 m alatt (termoklin) a rombolók szonárja csak fele akkora távolságról fog be. A <b>termoklin</b> (ugrásréteg) az a vízréteg, ahol a meleg felszíni víz néhány méteren belül hideg mélyvízbe vált. A hirtelen hőmérséklet-változás megtöri és visszaveri a hanghullámokat, ezért az alatta lévő tengeralattjárót az aszdik (szonár) sokkal nehezebben találja meg. A játékban 80 m-en van; alatta a bekapcsolt mélységmérő plusz hallótávja is feleződik. 100 m alá viszont ne menj, mert ott már sérül a hajótest.</li>
 <li>A gyors haladás zajos: lassan haladva nehezebb meghallani. Víz alatt (15 m alatt, vagy behúzott periszkóppal) a kísérők hidrofonja kb. <b>350 m + 160 m minden csomód után</b> hall meg; ha már vadászik rád (aktív ASDIC), +700 m. Bekapcsolt mélységmérővel +2,5 km, viharban kevesebb, 80 m alatt a fele. Hogy a torpedódat ki veszi észre, azt a lenti táblázat mutatja. A tapasztaltabb ellenség (a küldetés és a nehézség szerint) szintenként kb. 25%-kal messzebbről hall.</li>
-<li>Kitérés: irányváltás, mélységváltás, merülés a termoklin alá. Ha a romboló elveszíti a kapcsolatot, az üzenetsor jelzi.</li>
+<li>Kitérés: irányváltás, mélységváltás, merülés a termoklin alá, és <b>lassú, csendes menet</b> (1–2 csomó). Ha a romboló elveszíti a kapcsolatot, az üzenetsor jelzi.</li>
 </ul>
 
 
+<h3>Mikor vesznek észre?</h3>
+<p>Minden kísérő 4 másodpercenként „körülnéz és belehallgat a vízbe”. Előbb az dönt, hogy elég közel van-e; ha igen, akkor a <b>nehézségi szinttől függő esély</b> dönti el, hogy tényleg észrevesz-e (a számok a 3. fejezet nehézségi táblázatában). A lenti távolságok tiszta időre, 12 km-es látótávolságra szólnak; az ellenség ügyessége szintenként 25%-kal növeli őket.</p>
+<p><b>1. A periszkóp habcsíkja.</b> A felemelt periszkóp mozgás közben fehér habcsíkot húz. Minél gyorsabban mész, annál messzebbről látszik, a hullámok viszont elrejtik. Ezért becserkészéskor lassíts 2 csomóra, és csak rövid időre emeld fel a periszkópot.</p>
+<table><tr><th>Meddig látszik a periszkóp?</th><th>sima tenger</th><th>enyhe hullámzás</th><th>erős hullámzás</th><th>vihar</th></tr>
+<tr><td>0–2 csomó</td><td>1350 m</td><td>900 m</td><td>450 m</td><td>450 m</td></tr>
+<tr><td>3–5 csomó</td><td>2250 m</td><td>1800 m</td><td>1350 m</td><td>900 m</td></tr>
+<tr><td>6 csomótól</td><td>3150 m</td><td>2700 m</td><td>2250 m</td><td>1800 m</td></tr></table>
+<p><b>2. A felszínen számít, merre fordulsz.</b> Az oldalad sokkal nagyobb folt, mint az orrod. Ha egy kísérő közeledik, fordulj felé vagy pont tőle el.</p>
+<table><tr><th>Honnan néz ránk?</th><th>Meddig lát?</th></tr>
+<tr><td>szemből vagy hátulról (22°-on belül)</td><td>3400 m</td></tr>
+<tr><td>ferdén (22–45°)</td><td>5100 m</td></tr>
+<tr><td>inkább oldalról (45–67°)</td><td>6800 m</td></tr>
+<tr><td>oldalról (67–90°)</td><td>8500 m</td></tr></table>
+<p>6–8 m mélyen csak a torony áll ki: a távolságok fele érvényes. Éjjel és rossz látásnál minden érték kisebb.</p>
+<p><b>3. A romboló is megsüketül.</b> A saját csavarja és a hajótest mellett rohanó víz elnyomja a hidrofonját: <b>18 csomótól a hallótávolsága a fele, 24 csomótól a negyede</b>. A mélységi bombái is felkavarják a vizet: robbanás után 60–120 másodpercig (a fokozat szerint) a hallótávolság még egyszer feleződik. Mindkét esetben csak a nehézség szerinti eséllyel (25 / 50 / 75%) hall meg, ha a csökkent távolságon belül vagy. Ezért a kísérők a valósághoz hasonlóan vadásznak: 2 km-ig teljes gőzzel jönnek, onnan 15 csomóra lassítanak, hogy halljanak, a támadáshoz pedig 24 csomóra gyorsítanak.</p>
+<div class="note"><b>Tanács:</b> a bombák robbanása a legjobb pillanat a menekülésre. Amíg dörög a víz, fordulj el, mehetsz gyorsabban is; amikor elcsendesedik, lassíts 1–2 csomóra. Ha 200 másodpercig nem hallanak, a kísérő visszatér a konvojhoz.</div>
+<h3>Olajnyom a sérült hajó után</h3>
+<p><b>A valóságban.</b> Sok tengeralattjárót az veszejtett el, hogy a megrepedt üzemanyagtartályból szivárgó olaj szivárványos csíkot húzott mögötte, és a kísérőknek csak követniük kellett.</p>
+<p><b>A játékban</b> (BEÁLLÍTÁSOK, 3. oldal, <b>OLAJNYOM</b>; alapból csak nehéz fokozaton BE) akkor szivárog olaj, ha a <b>gépház vagy a nyomástartó test állapota 50% alá</b> esik: „OLAJ SZIVÁROG: NYOMOT HAGYUNK!”. Nappal, legfeljebb enyhén hullámzó tengeren a már rád vadászó kísérők 3 km-ről is megtalálhatják a foltot, bármilyen csendben és mélyen vagy (átlagosan kb. 4 percenként egyszer). Éjjel, erős hullámzásban és viharban nem látják. A vészjavítás (<kbd>6</kbd>, 10. fejezet) 60%-ig javít, és ezzel a szivárgást is elállítja: „AZ OLAJSZIVÁRGÁS ELÁLLT.”. A külső nézetben (<kbd>V</kbd>) látod is a felszálló olajcseppeket.</p>
+<figure><img src="img/v323_hu_oil.png" style="width:60%"><figcaption>50/d. ábra – Szivárgó olaj a külső nézetben: a sötét cseppek a felszín felé szállnak. Balra fent egy közeledő romboló.</figcaption></figure>
 <h3>Ki veszi észre a torpedódat?</h3>
 <p><b>A valóságban.</b> A torpedót sűrített levegő lökte ki a csőből, és a csavarja is zajt csapott: egy közeli, lassan haladó hajó hidrofonosa meghallhatta. A Mk VIII-as torpedó kipufogógáza buborékcsíkot húzott a vízen; nappal, sima tengeren a figyelők megláthatták. Aki észrevette, a csík irányába fordult: így a legkisebb célt mutatta, és egyúttal oda tartott, ahonnan a torpedó jött.</p>
 <p><b>A játékban.</b> A kísérők (rombolók, torpedónaszádok) nem tudnak automatikusan a lövésről: mindegyiknél a véletlen dönt, és <b>minél nehezebb fokozaton játszol, annál nagyobb az esélyük</b>.</p>
@@ -1647,9 +1702,11 @@ A felhők a binokulárban és a periszkóp X4-es nagyításában is látszanak, 
 <li>A konvojt a rádióüzenet irányszöge alapján keresd. Időgyorsítással (<kbd>T</kbd>) gyorsan odaérsz.</li>
 <li>Közeledj a felszínen dízellel, de mielőtt a rombolók látótávolságába érsz, merülj periszkópmélységre és válts villanymotorra.</li>
 <li>Támadás előtt állj a konvoj útvonala elé, és várd meg lassan haladva. Oldalról a legnagyobb a célfelület.</li>
+<li>Felemelt periszkóppal ne menj 2 csomónál gyorsabban, mert a habcsík elárul; a felszínen a kísérőnek az orrodat vagy a farodat mutasd, ne az oldaladat (14. fejezet).</li>
+<li>Sortüzet 12–13 m-ről lőj, vagy utána rögtön merülj: a könnyű orr felemeli a hajót (10. fejezet).</li>
 <li>4-szeres nagyítással pontosabban célozhatsz. Nagyobb vagy gyors célra lőj sortüzet (<kbd>4</kbd>): 2–4 torpedó legyezőben, egy kis becslési hiba mellett is jut találat.</li>
 <li>Indítás után merülj mélyre és fordulj el, mert a találat után a rombolók keresni kezdenek.</li>
-<li>Mélységi bombázáskor a hidrofonon kövesd a romboló csíkját, és a termoklin alá (80 m alá) merülj. Ha nem tágít, próbáld az olajcselt (<kbd>5</kbd>), utána fordulj el és menj lassan.</li>
+<li>Mélységi bombázáskor a hidrofonon kövesd a romboló csíkját, és a termoklin alá (80 m alá) merülj. A bombák robbanása közben fordulj el, utána lassíts 1–2 csomóra: a felkavart vízben és gyorsan haladva a romboló alig hall. Ha nem tágít, próbáld az olajcselt (<kbd>5</kbd>), utána fordulj el és menj lassan.</li>
 <li>Sérülés után, ha nincs kísérő a közelben, küldd munkába a javítócsapatot (<kbd>6</kbd>): 60%-ig a tengeren is rendbe hozza a szakaszokat.</li>
 <li>Ha olasz tengeralattjáró jár a körzetben, nappal ne járj a felszínen és ne menj 6 csomónál gyorsabban. Ha a hidrofonos torpedózajt jelent, azonnal merülj 15 m alá.</li>
 <li>Figyeld az oxigént és az akkut. Víz alatt menj lassan, és éjjel a felszínen, dízellel tölts (lásd a 10. fejezetet). Hosszú víz alatti menet után ne a rombolók közelében emelkedj fel.</li>
@@ -1809,6 +1866,7 @@ A nagy téglalapok (domboldal, híd, lángok) szélét csak egyszer számolja ki
 <h2 class="brk">23. Mi változott? Funkciók verziónként</h2>
 <p>A legújabb változat van felül. A saját változatod számát a nyitókép jobb felső sarkában látod („BUILD” után). A zárójeles szám a kézikönyvnek az a fejezete, ahol a funkció leírása van. A lista a játékban látható újdonságokat és a fontosabb javításokat tartalmazza; a teljes lista a <code>changelog.txt</code> fájlban és a git-előzményben van. A BUILD 195 előtti változatok még nem írták ki a számukat.</p>
 <table class="recog"><tr><th style="width:21%">Verzió</th><th>Új funkciók</th></tr>
+<tr><td><b>BUILD 323</b><br>2026. dec. 27.</td><td><ul style="margin:0;padding-left:12pt"><li>A gyorsan haladó vagy éppen bombázó kísérő rosszul hall: a keresők lelassítanak, és csendes menettel meg lehet szökni (14)</li><li>A periszkóp habcsíkja: minél gyorsabban megyünk, annál messzebbről látszik, a hullámzás elrejti; a felszínen oldalról messzebbről látnak, mint szemből (14)</li><li>Torpedólövés után könnyű az orr, a hajó emelkedik (kapcsolható; könnyűn alapból KI) (10)</li><li>A sérült hajóból olaj szivárog, és elárul (kapcsolható; alapból csak nehezen BE) (14)</li><li>Becsült helyzet a térképen, helyzetpont a felszínen vagy a partnál (kapcsolható; alapból csak nehezen BE) (7)</li><li>A BEÁLLÍTÁSOK három oldalas; a kézikönyvben táblázat mutatja, miben különböznek a nehézségi szintek (3)</li></ul></td></tr>
 <tr><td><b>BUILD 322</b><br>2026. dec. 27.</td><td><ul style="margin:0;padding-left:12pt"><li>Javítva: az égő hajó melletti felhő néhány képkockára narancssárgára váltott; a tűz idejére most szürke marad (18)</li></ul></td></tr>
 <tr><td><b>BUILD 320</b><br>2026. dec. 27.</td><td><ul style="margin:0;padding-left:12pt"><li>Javítva: a külső nézetben a játék megállt, ha egy hajó haladt el fölöttünk (a BUILD 316–319 hibája) (10)</li></ul></td></tr>
 <tr><td><b>BUILD 319</b><br>2026. dec. 27.</td><td><ul style="margin:0;padding-left:12pt"><li>Nagyobb vízoszlop a torpedótalálatnál: majdnem kétszer olyan magas, tépett, gomolygó szélű (5)</li></ul></td></tr>

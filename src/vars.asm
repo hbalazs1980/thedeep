@@ -296,6 +296,17 @@ ul_h:       db 0                ; 0 = no mark), place (256 m)
 ul_x:       db 0
 ul_y:       db 0
 SAVE_END:
+; real.asm (BUILD 323), zeroed by new_game_state, not saved
+rl_v:
+trim_t:     db 0                ; seconds the bow is light after a shot
+trim_m:     db 0                ; said so
+oil_on:     db 0                ; the boat leaks oil
+dc_q:       db 0                ; seconds the water is still in turmoil after a charge
+dr_n:       db 0                ; minutes of good sights, 3 = the position is known
+dr_c:       db 0                ; where the current sets, byte angle
+dr_x:       dw 0                ; reckoned minus true position (m)
+dr_y:       dw 0
+RL_V        equ $-rl_v
 td_f:       db 0                ; director field: 0 off, 1 type .. 4 speed, 5 ready
 bt_on:      db 0                ; on the bottom: 1 silent, 2 noisy, stuck
 tg_sh:      db 0                ; our shell at a coast target: 1 miss, 2 hit
@@ -376,6 +387,9 @@ sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
 aid_aim:    db 1            ; SETTINGS: aiming aid (aim.asm) - not in reality
 aid_map:    db 1            ; SETTINGS: chart contacts + who detected us
 cin_on:     db 1            ; SETTINGS: animated history scenes (cine.asm)
+oil_sw:     db 0            ; SETTINGS: oil trail of a damaged boat, 0 / 8 (BUILD 323: off, on
+dr_sw:      db 0            ; on the hard level), dead reckoning, 0 / 16
+bow_sw:     db 0            ; the bow rises after a shot, 0 / 32 (off on the easy level only)
 tf_on:      db 4            ; SETTINGS: torpedo faults, 4 = on, 0 = off (in THEDEEP.KEY too)
 cin_last:   db 0xFF         ; mis_no whose scene was shown last (0xFF = none, new career)
 rad_plot:   ds MAX_SHIPS    ; radar fix per ship slot: game minute + 1 (0 = none)

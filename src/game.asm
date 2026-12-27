@@ -59,6 +59,7 @@ new_game_state:
         ld a,b
         or c
         jr nz,.z
+        call rl_new             ; real.asm
         ld a,0xFF
         ld (pal_idx),a
         ld (view_mode),a

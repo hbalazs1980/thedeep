@@ -672,7 +672,7 @@ render_ext:
         call pset
 .wn:    pop bc
         djnz .bl
-.nb:    ld a,(oil_t)            ; oil + debris rising (key 5, subd.asm):
+.nb:    call oil_look           ; oil + debris rising (key 5, subd.asm; real.asm):
         or a                    ; a dark cloud from the hull to the
         jr z,.nb1               ; surface in 10 game seconds
         neg
@@ -1120,6 +1120,7 @@ map_redraw:
         ld hl,(map_oy)
         ld (ml_loy),hl
         call map_land
+        call dr_org             ; what moves is drawn round our reckoned place
         ; own boat and the selection frame first: they blink least
         ; own boat: yellow with a heading line
         ld hl,(sub_x)
@@ -1163,6 +1164,7 @@ map_redraw:
         call map_ndl.ndb
         call rp_home
 .hdx:   call sel_frame
+        call dr_orgx
         ; frame
         ld b,0
         call map_fl
@@ -1253,6 +1255,7 @@ map_redraw:
 .nh:
         ; ships: enemy red (warships a bar), mission targets framed in white,
         ; friendly units a sand-coloured ring (only enemies within 9 km)
+        call dr_org
         ld ix,ships
         ld b,MAX_SHIPS
 .sl:    push bc
@@ -1351,10 +1354,12 @@ map_redraw:
         jp nz,.sl
         call map_tp             ; convrep.asm: our torpedoes, then the plane (weapons.asm)
         call map_wp
+        call dr_orgx
         call map_spot
         call ul_map
         call map_mines          ; slow (every dot): after the moving marks
         call map_ndl            ; compass needles: heading + view direction
+        call dr_lbl             ; real.asm: ESTIMATED
         ; info: zoom, time, warp, speed, depth
         ld b,13
         ld c,27
@@ -1536,6 +1541,7 @@ map_origin:
         or a
         jr z,.nf
         call sel_pos            ; following: centre on the selected ship
+        call dr_add
         call half_hd
         ld (map_cx),hl
         ld (map_cy),de
@@ -2121,6 +2127,7 @@ map_keys:
         pop af
 .pick:  ld (map_sel),a
         call sel_pos            ; off the chart: centre on it, else stay put
+        call dr_add
         call map_xy
         sbc a,a
         and 1

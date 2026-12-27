@@ -822,11 +822,7 @@ destroyer_tick:
         jr nz,.fast
         dec (ix+SH_DROPS)
         call drop_charge
-.fast:  ld a,(pr_v)
-        or a
-        jr nz,.v
-        ld a,TY_HUNT
-        call ty_get
+.fast:  call hunt_kn            ; real.asm
 .v:     ld h,a
         ld l,0
         call speed_toward
@@ -988,23 +984,6 @@ aim_pen:
         ld a,1
         ret
 
-; HL = detection range (m) of the sub for the escort at IX
-detect_range:
-        call detect_range0
-        call eff_skill
-        or a
-        ret z
-        ld b,a
-        push hl
-        srl h
-        rr l
-        srl h
-        rr l                    ; range/4
-        ex de,hl
-        pop hl
-.sk:    add hl,de
-        djnz .sk
-        ret
 ; enemy skill of the mission, shifted by the difficulty (-1 / 0 / +1), 0..5
 eff_skill:
         ld a,(difficulty)
@@ -1018,68 +997,7 @@ eff_skill:
         ret c
         ld a,5
         ret
-detect_range0:
-        ld a,(fired_t)
-        or a
-        jr z,.nf
-        ld hl,5000
-        ret
-.nf:    ld a,(sub_depth+1)
-        cp 6
-        jr nc,.sub
-        ; surfaced
-        ld hl,(cur_vis)
-        srl h
-        rr l
-        ld de,800
-        add hl,de
-        ret
-.sub:   cp 15
-        jr nc,.deep
-        ld a,(peri_up)
-        or a
-        jr z,.deep
-        ld hl,(cur_vis)
-        srl h
-        rr l
-        srl h
-        rr l
-        srl h
-        rr l                    ; vis/8
-        ld de,300
-        add hl,de
-        ret
-.deep:  ; sonar: 350 + 160*speed_kn (+700 when hunting: active asdic)
-        ld a,(sub_spd+1)
-        bit 7,a
-        jr z,.ps
-        neg
-.ps:    ld e,a
-        ld d,0
-        ld a,160
-        call mul16x8
-        ld de,350
-        add hl,de
-        ld a,(ix+SH_STATE)
-        cp ST_HUNT
-        jr nz,.nh
-        ld de,700
-        add hl,de
-.nh:    ld a,(echo_on)
-        or a
-        jr z,.ne
-        ld de,ECHO_HEAR         ; the sounder's pings carry far
-        add hl,de
-.ne:    call wx_sonar
-        ld a,(sub_depth+1)
-        cp 80
-        ret c
-        srl h                   ; below the thermocline: half
-        rr l
-        ret
-
 ; B = pan for ship IX relative to the sub heading
-ECHO_HEAR equ 2500
 pan_of_ship:
         ld a,(ix+SH_BRG+1)
 pan_brg:                        ; A = bearing -> B, A = off our bow
@@ -1188,6 +1106,7 @@ dc_one: dec a
         ret c
         ; explode
         inc (ix+0)
+        call dc_stir            ; the water is in turmoil: nobody hears us well
         call obj_delta
         push de
         push hl

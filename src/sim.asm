@@ -473,6 +473,7 @@ sim_tick:
         call mine_tick
         call wx_heave
         call son_tick
+        call rl_tick            ; real.asm
         ld hl,cr_set            ; subc.asm: the crew
         call zc_hl
         ld hl,mx_tick           ; mex.asm: bottom, crew, coast targets
@@ -746,6 +747,7 @@ sub_tick:
         call nz,neg_hl
         pop de
         add hl,de               ; target vz
+        call rl_vz              ; the bow is light after a shot (real.asm)
         ; at the surface the sub cannot rise
         ; vz += (target - vz)/8
         ld de,(sub_vz)

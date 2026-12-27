@@ -69,12 +69,8 @@ render_view:
         ld (uw_level),a
         dec a
         ld (uw_level),a
-        ld l,b
-        ld h,0
-        ld de,PAL_STRIDE
-        call mul_hl_de
-        ld de,pal_tod
-        add hl,de
+        ld a,b
+        call pal_row            ; real.asm
         push hl
         ld de,NB_VIEW
         add hl,de
@@ -100,12 +96,8 @@ render_view:
         ld (need_pal),a
         dec a
         ld (pal_idx),a
-        ld l,b
-        ld h,0
-        ld de,NB_VIEW
-        call mul_hl_de
-        ld de,pal_uw
-        add hl,de
+        ld a,b
+        call pal_urow
         ld de,uw_shared
         call set_view_palette
 .palok:

@@ -27,7 +27,7 @@ A játék ide írja a mentéseit is (az első mentéskor jönnek létre):
 | `THEDEEP1.SAV` … `THEDEEP5.SAV` | játékállások, öt mentési hely (F1 ment, F2 tölt; a játék hozza létre) |
 | `THEDEEP.CAR` | a karrier állása (rang, kitüntetések, következő küldetés); minden sikeres küldetés után automatikusan mentődik |
 | `THEDEEP.LOG`, `THEDEEP.HOF` | a karrier hadinaplója (benne a teljesített bónuszfeladatok) és a dicsőséglista (öt legjobb karrier); automatikusan mentődnek |
-| `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK) és a nehézségi szint |
+| `THEDEEP.KEY` | az átdefiniált billentyűk (BEÁLLÍTÁSOK: BILLENTYŰK) és a nehézségi szint, a BEÁLLÍTÁSOK 3. oldalának kapcsolói |
 
 Indítás IS-BASIC-ből, ha a kártyán abban a könyvtárban állsz:
 
@@ -56,7 +56,7 @@ xset r off; ep128 ~/ep128emu/games/thedeep; xset r on
 * **Karrier:** új karrier vagy a mentett folytatása. Új karriernél megadod a parancsnok nevét (begépelve, vagy fel/le léptetve, joystickkal is). A 35. küldetés után győzelmi zárókép és induló jön (hazatérés a Grand Harbourba), majd a dicsőséglista és vissza a főmenübe.
 * **Történelmi átvezetők:** nyolc, kb. 15 másodperces animációs jelenet zenével és hangokkal: az 1., 6., 11., 16., 21., 26. és 31. karrierküldetés előtt (Taranto, Kerkennah, Force K, Málta ostroma, a júniusi konvojok, El Alamein, Tunisz) és a 35. után (hazatérés). SPACE átugorja, ismételt küldetésnél nem jön újra, a BEÁLLÍTÁSOK-ban kikapcsolható, az ELŐREHALADÁS → TÖRTÉNELEM menüben újranézhető.
 * **Műszerfal:** a ballaszttartályok csöve felirata BALLASZT (korábban TANK).
-* **Beállítások** (főmenü, két oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, torpedóhibák (BE/KI); célzási segéd, térképjelölések (a térképen a futó torpedóid is), égbolt rajza, szonárhang, játékzene, történelem.
+* **Beállítások** (főmenü, három oldal, KÖVETKEZŐ / ELŐZŐ OLDAL): nehézség, nyelv, irányítás, billentyűk átdefiniálása, zene, játékzene; célzási segéd, térképjelölések (a térképen a futó torpedóid is), égbolt rajza, szonárhang, történelem; torpedóhibák, emelkedés lövéskor, olajnyom, becsült helyzet.
 * **Zubbonyom** (főmenü): a mentett karrier szolgálati lapja bármikor, a rendfokozattal és a kitüntetésekkel, ünnepi zenével; karrier nélkül: „CSAK KARRIER ESETÉN ÉRHETŐ EL.”
 * **Kalózlobogóm** (főmenü → előrehaladás): a sikeres karrierküldetések eredményei egy kalózlobogón, ahogy a brit tengeralattjárók tényleg hazatértek: fehér csík = teherhajó, piros csík = hadihajó, repülőgép = lelőtt gép, tőr = különleges küldetés, csillag = bónuszfeladat. Alul a pontos darabszámok.
 * **Küldetéskód:** a véletlen küldetés négy karakteres kódot kap. Aki ugyanazt a kódot írja be, ugyanazt a feladatot, időjárást és konvojt kapja, így össze lehet mérni, ki teljesíti jobban. A kód és a nehézség az eligazításon és az értékelésen is látszik. (A PC-s és az Amiga-változat ugyanabból a kódból más küldetést készít.)
@@ -74,6 +74,15 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 | Kapott sérülés | fele | normál | másfélszeres |
 | Két kísérő összehangoltan vadászik | nem | nem | igen |
 | Felfegyverzett szkúner, rádiós halászbárka | minden 4. | minden 3. | minden 2. |
+| Meglátják a periszkópot / a felszíni hajót (4 mp-enként, ha elég közel vannak) | 6% / 25% | 12% / 50% | 25% / 100% |
+| Meghall a gyors vagy bombázó kísérő | 25% | 50% | 75% |
+| Zavaros víz egy mélységi bomba után | 120 mp | 90 mp | 60 mp |
+| Torpedó kilövését meghallják / csíkját meglátják | 25% / 3% | 50% / 6% | 75% / 9% |
+| Bedőlnek az olajcselnek | 75% | 50% | 33% |
+| A célzási segéd tévedése | pontos | kb. ±1° | kb. ±2° |
+| Elkóborló torpedó | 0,8% | 1,6% | 2,3% |
+| Emelkedés lövéskor (alapból) | KI | BE | BE |
+| Olajnyom, becsült helyzet (alapból) | KI | KI | BE |
 
 ## A kabin (játékképernyő)
 
@@ -160,6 +169,10 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Kórházhajó:** néha egy kivilágított olasz kórházhajó halad át a körzeten (fehér test, piros keresztek; a térképen piros kereszt). Ha eltalálod, hadbíróság: az őrjárat nem számít, újra kell kezdeni.
 * **Időgyorsítás (T):** X1 (a valós idő kétszerese), X4, X8, X16, X32; fontos eseménynél magától visszaáll X1-re.
 * **Tűz és füst:** az eltalált hajón hegyes, lobogó lángnyelvek (vörös csúcs, narancs és sárga alj) és sodródó füst, süllyedéskor a víz eloltja a lángokat.
+* **Mikor vesznek észre?** A periszkóp habcsíkja a sebességgel nő, a hullámzás elrejti; a felszínen oldalról messzebbről látszunk, mint szemből; a 18 csomónál gyorsabb vagy éppen bombázó romboló rosszul hall. Az esélyek a nehézségi szinttől függnek.
+* **Torpedólövés után** könnyű az orr: a hajó lövésenként kb. 1 métert emelkedik (kapcsolható; alapból könnyűn KI).
+* **Olajnyom:** az 50% alá sérült gépház vagy nyomástartó test olajat szivárogtat, amelyet nappal a kísérők követhetnek (kapcsolható; alapból csak nehezen BE).
+* **Becsült helyzet:** a térkép a számított helyet mutatja, a tévedés percenként nő; helyzetpont a felszínen 3 perc alatt vagy a part közelében (kapcsolható; alapból csak nehezen BE).
 * **Ki veszi észre a torpedódat?** A kilövést csak az 1200 m-en belüli, lassú kísérő hallhatja meg, a buborékcsíkot nappal 400 m-ről, éjjel 200 m-ről láthatják; az esély a nehézségi szinttel nő. Találat után az 5 km-en belüli kísérők keresnek, de nem tudják, hol vagy.
 * **Finom célzás:** a kormány koppintásra fél fokot (X4-en negyed fokot), a periszkóp és az irányzék egyetlen képpontot lép; a torpedó pontosan az orr irányába fut.
 * **Hangok:** viharban és erős hullámzásban 20 m felett hallod a hajón átcsapó hullámokat, viharban a felszínen a szél süvítését is; az aknakábel csikorogva súrolja a hajótestet. Az összes zene és hangeffekt MP3-ban is meghallgatható (`hangok.zip`, `tools/jukebox.py` készíti az emulátorból).

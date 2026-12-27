@@ -1,5 +1,5 @@
 ; =====================================================================
-;  SETTINGS (two pages) and SAVED GAMES / CAREER menus: DAT overlay setc
+;  SETTINGS (three pages) and SAVED GAMES / CAREER menus: DAT overlay setc
 ;  over mis_tab, from the set_menu / game_menu stubs in menu.asm.
 ;  2026-12-19 (Balázs): difficulty, language, controls and key
 ;  redefinition moved here from the main menu; the settings split over
@@ -111,6 +111,7 @@ lsp:    call ov_lang
         ret
 
 ; ---- SETTINGS -------------------------------------------------------
+; three pages since BUILD 323: page 3 = what makes it harder, as in reality
 sm_run: xor a
 .p1:    push af
         ld hl,st_p1+13
@@ -135,7 +136,7 @@ sm_run: xor a
         dec a
         jr z,.keys
         dec a
-        jr nz,.tf
+        jr nz,.gm
         ld hl,music_on          ; ZENE: on/off, restart / stop the menu tune
         ld a,(hl)
         xor 1
@@ -143,15 +144,15 @@ sm_run: xor a
         call music_title
         ld a,4
         ret
-.tf:    ld hl,tf_on             ; torpedo faults: 4 <-> 0, kept in THEDEEP.KEY
+.gm:    ld hl,mus_game
         ld a,(hl)
-        xor 4
+        xor 1
         ld (hl),a
-        call key_save
         ld a,5
         ret
 .diff:  ld hl,difficulty
         call .cyc
+        call sw_def             ; what the difficulty switches on (real.asm)
         call key_save           ; kept in THEDEEP.KEY (Balázs 2026-12-22)
         xor a
         ret
@@ -176,8 +177,11 @@ sm_run: xor a
         ret
 .p2a:   xor a
 .p2:    push af
-        ld hl,st_p2+13
+        ld hl,st_p2+11
         ld de,o_prev_hu
+        call lsp
+        inc hl
+        ld de,o_next_hu
         call lsp
         ld hl,st_p2
         pop af
@@ -186,29 +190,76 @@ sm_run: xor a
         cp 7
         jr nc,.back
         cp 6
+        jr z,.p3a
+        cp 5
         jr nz,.tg
         xor a                   ; PREVIOUS PAGE
         jp .p1
 .tg:    push af                 ; on/off settings of page 2
-        add a,a
+        ld hl,st_vars
+        call .var
+        xor 1
+        ld (de),a
+        pop af
+        jr .p2
+.var:   add a,a                 ; A = line, HL = table -> DE = variable, A = value
         ld e,a
         ld d,0
-        ld hl,st_vars
         add hl,de
         ld e,(hl)
         inc hl
         ld d,(hl)
         ld a,(de)
-        xor 1
-        ld (de),a
+        ret
+.p3a:   xor a
+.p3:    push af
+        ld hl,ms_bow+2
+        ld de,o_bow_hu
+        call lsp
+        ld hl,ms_oil+2
+        ld de,o_oil_hu
+        call lsp
+        ld hl,ms_dr+2
+        ld de,o_dr_hu
+        call lsp
+        ld hl,st_p3+9
+        ld de,o_prev_hu
+        call lsp
+        ld hl,st_p3
         pop af
-        jr .p2
+        ld de,y_mset
+        call menu_run
+        cp 5
+        jr nc,.back
+        cp 4
+        jp z,.p2a
+        push af                 ; torpedo faults 4 / 0, bow 32 / 0, oil trail 8 / 0, dead
+        ld hl,st_v3             ; reckoning 16 / 0: all in THEDEEP.KEY
+        call .var
+        ld b,a
+        pop af
+        push af
+        ld hl,.bit
+        add a,l
+        ld l,a
+        jr nc,.nc
+        inc h
+.nc:
+        ld a,b
+        xor (hl)
+        ld (de),a
+        call key_save
+        pop af
+        jr .p3
+.bit:   db 4, 32, 8, 16
 .back:  ld a,4                  ; main menu, on SETTINGS
         jp main_menu.again
 
-st_p1:      db 8 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, MS_TF, 0, s_mback
-st_p2:      db 8 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_GMUS, MS_CIN, 0, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on, son_on, mus_game, cin_on
+st_p1:      db 8 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, MS_GMUS, 0, s_mback
+st_p2:      db 8 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_CIN, 0, 0, s_mback
+st_vars:    dw aid_aim, aid_map, sky_on, son_on, cin_on
+st_p3:      db 6 : dw MS_TF, MS_BOW, MS_OIL, MS_DR, 0, s_mback
+st_v3:      dw tf_on, bow_sw, oil_sw, dr_sw
 
 ; ---- SAVED GAMES / CAREER --------------------------------------------
 ; LOAD GAME / SAVE GAME (Balázs 2026-12-19): the 5 slots of F1/F2.  Saved
@@ -235,11 +286,8 @@ gm_run: xor a
         call file_read
         jr z,.s1
         ld de,o_cnone_hu        ; no career started or loaded
-        ld a,(lang)
-        or a
-        jr z,.s0
-        ld de,o_cnone_en
-.s0:    ld a,2
+        call ov_lang
+        ld a,2
         call post_msg
         ld a,1
         jr .again

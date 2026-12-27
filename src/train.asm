@@ -234,15 +234,16 @@ ps_deg: dw 0
 ; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
 port_str:
         push hl
-        ld hl,(sub_y)           ; in 2 m units: 64 km fits in 16 bits
-        srl h
-        rr l
-        ex de,hl
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        call dr_add             ; our reckoned place (real.asm)
+        push hl
+        srl d                   ; in 2 m units: 64 km fits in 16 bits
+        rr e
         ld hl,PORT_Y/2
         or a
         sbc hl,de               ; dy, south +
-        push hl
-        ld hl,(sub_x)
+        ex (sp),hl
         srl h
         rr l
         ex de,hl

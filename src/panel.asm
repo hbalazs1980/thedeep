@@ -777,8 +777,10 @@ draw_map:
         ld (mp_oy),hl
         jr .org
 .whole: ld hl,32000
+        ld de,32000
+        call dr_sub
         ld (mp_ox),hl
-        ld (mp_oy),hl
+        ld (mp_oy),de
         ; area border (64 km = 64 px)
         ld b,16
         ld de,MAP_CX-32
@@ -793,6 +795,7 @@ draw_map:
 .org:   ; port
         ld hl,PORT_X
         ld de,PORT_Y
+        call dr_sub
         ld a,C_BLACK
         ld c,2
         call map_plot

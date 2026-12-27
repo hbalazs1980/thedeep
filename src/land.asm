@@ -1074,32 +1074,6 @@ mine_in:    db 0
 ; weather: sea_state 0 calm .. 3 gale, fog.  Drawn at mission start.
 ; wx_init: brfc overlay (brfl.asm wx_entry), stub in logst.asm (code2 room 2026-12-16)
 
-; HL = asdic range -> rough sea: x3/4, gale: x1/2
-wx_sonar:
-        ld a,(bt_on)            ; silent on the bottom (mex.asm): a quarter
-        dec a
-        jr nz,.w
-        srl h
-        rr l
-        srl h
-        rr l
-.w:     ld a,(sea_state)
-        cp 2
-        ret c
-        ld d,h
-        ld e,l
-        srl d
-        rr e
-        cp 3
-        jr z,.half
-        srl d
-        rr e
-        or a
-        sbc hl,de
-        ret
-.half:  ex de,hl
-        ret
-
 ; once a game second near the surface: the sea heaves the boat about
 wx_heave:
         ld a,(sea_state)

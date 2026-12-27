@@ -367,17 +367,19 @@ kadd2:  ld c,a
 ; key bindings: THEDEEP.KEY (magic "K4" + N_ACT codes; K1 = 30 keys, before L; K2 = 31, before Y; K3 = 32, before U and ;)
 ; The magic's digit also keeps the difficulty (Balázs 2026-12-22): '4' + (difficulty xor 1),
 ; so "K4" = normal (files from before), "K5" easy, "K7" hard; + 4 ("K8".."K;") = torpedo
-; faults switched off (BUILD 304)
+; faults switched off (BUILD 304).  Since BUILD 323: 0x40 + (difficulty xor 1)
+; + 4 torpedo faults + 8 oil trail + 16 dead reckoning
 key_load:
+        call sw_def
         ld hl,key_magic
         ld de,key_fname
         ld bc,N_ACT+2
         call file_read
-        jr nz,key_reset
+        jp nz,key_reset
         ld hl,(key_magic)
         ld a,l
         sub 'K'
-        jr nz,key_reset
+        jp nz,key_reset
         ld a,h                  ; '4'..'7' = 0x34..: bit 2 set, '8'..: clear
         and 4
         ld (tf_on),a
@@ -385,7 +387,20 @@ key_load:
         and 3
         xor 1
         ld (difficulty),a
-        jr key_prepare
+        bit 6,h                 ; '@'..: since BUILD 323 the three switches too
+        jr z,.old
+        ld a,h
+        and 8
+        ld (oil_sw),a
+        ld a,h
+        and 16
+        ld (dr_sw),a
+        ld a,h
+        and 32
+        ld (bow_sw),a
+        jp key_prepare
+.old:   call sw_def
+        jp key_prepare
 key_reset:
         ld hl,key_def
         ld de,key_bind
@@ -393,7 +408,7 @@ key_reset:
         ldir
         ld hl,'K'+'4'*256
         ld (key_magic),hl
-        jr key_prepare
+        jp key_prepare
 ; NZ if any key is redefined
 key_custom:
         ld hl,key_def
@@ -625,21 +640,25 @@ wait_frame:
         INCLUDE "convrep.asm"       ; page 0/1, 2026-12-19
         INCLUDE "fast.asm"          ; page 0/1, 2026-12-23
         INCLUDE "egun.asm"
+        INCLUDE "real.asm"          ; page 0/1, 2026-12-27 (realism)
         INCLUDE "trail.asm"         ; page 0/1, 2026-12-25 (route, mission code)
 key_save:
         call key_prepare
         ld a,(difficulty)
-        xor 1
-        ld hl,tf_on
-        sub (hl)
-        add a,'8'
+        xor 0x41
+        ld hl,(oil_sw)          ; L, H = dr_sw
+        or l
+        or h
+        ld hl,(bow_sw)          ; L, H = tf_on
+        or l
+        or h
         ld (key_magic+1),a
         ld hl,key_magic
         ld de,key_fname
         ld bc,N_ACT+2
         jp file_write
 
-        db 0                    ; see the ASSERT below
+        ds 2                    ; see the ASSERT below
 prog_end:
         ASSERT prog_end <= 0x8000
         ; a file of exactly 32502 bytes fails to LOAD about every other time on a
@@ -915,7 +934,7 @@ setc:
         INCLUDE "setm.asm"
 setc_end:
         SAVEBIN "../build/dat/setc.bin",setc,setc_end-setc
-        ASSERT setc_end <= pal16     ; txt_buf is only used by the briefing
+        ASSERT setc_end <= pal16+PIC_BANDS*8 ; (pal16: loaded with every picture) txt_buf is only used by the briefing
 
 ; ---------------------------------------------------------------------
 ;  enemy aircraft: in-game overlay over mis_tab .. spr_buf (only used

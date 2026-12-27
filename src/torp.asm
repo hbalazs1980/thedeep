@@ -493,6 +493,7 @@ tp_col: bit 7,(ix+11)
 ev_fire:                        ; torp.asm: a torpedo left the tube
         ld a,60
         ld (tp_fired),a         ; lesson 4 (tut.asm)
+        call rl_fire            ; real.asm
         ld hl,1200              ; the escort that heard the tube (tpear.asm)
         call wx_sonar
         ex de,hl

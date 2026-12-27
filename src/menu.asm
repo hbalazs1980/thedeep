@@ -10,6 +10,9 @@ MS_MAP      equ 6
 MS_SON      equ 7
 MS_GMUS     equ 8               ; music during the mission (mus_game)
 MS_CIN      equ 9               ; history scenes (cin_on)
+MS_OIL      equ 11              ; oil trail, dead reckoning (setm.asm page 3)
+MS_DR       equ 12
+MS_BOW      equ 13
 MS_TF       equ 10              ; torpedo faults (tf_on)
 
 ; HL = menu (db n : dw items), DE = title, A = selected -> A = choice / 0xFF (ESC)
@@ -227,6 +230,9 @@ ms_tab:     dw sky_on, y_sky
             dw mus_game, y_gmus
             dw cin_on, y_cin
             dw tf_on, y_tf
+ms_oil:     dw oil_sw, 0            ; (setm.asm puts the texts)
+ms_dr:      dw dr_sw, 0
+ms_bow:     dw bow_sw, 0
 ctrl_strs:  dw s_ctrl0_hu, s_ctrl1_hu, s_ctrl2_hu
 
 ; one frame of the title demo

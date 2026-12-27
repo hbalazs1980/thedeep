@@ -702,6 +702,11 @@ w('slotstr.inc', ['SL_TLEN equ %d' % len(_sh)] + _sl +
   ['sl_txt:'] + dbrow(_sh) + ['sl_en:'] + dbrow(_se))
 # small texts inside a DAT overlay, both languages (label_hu / label_en; the code picks by lang)
 OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
+       'real': [('rl_oil', 'OLAJ SZIVÁROG: NYOMOT HAGYUNK!', 'LEAKING OIL: WE LEAVE A TRAIL!'),     # page 0/1, real.asm
+                ('rl_oilx', 'AZ OLAJSZIVÁRGÁS ELÁLLT.', 'THE OIL LEAK HAS STOPPED.'),
+                ('rl_bow', 'KÖNNYŰ AZ ORR, EMELKEDÜNK! W: MERÜLJ!', 'THE BOW IS LIGHT, WE RISE! W: DIVE!'),
+                ('rl_fix', 'HELYZETPONT. TÉVEDÉS:', 'POSITION FIXED. ERROR:'),
+                ('rl_est', 'BECSÜLT', 'ESTIMATED')],
        'end': [# D page (dmg.asm, in endc since 2026-12-23)
                ('d_title', 'SÉRÜLÉSJELENTÉS', 'DAMAGE REPORT'),
                ('d_e0', 'FELE OLYAN GYORS ÚJRATÖLTÉS', 'TUBES RELOAD AT HALF SPEED'),
@@ -817,9 +822,10 @@ OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
                ('o_s3', 'ARANY TENGERALATTJÁRÓ', 'GOLD SUBMARINE BADGE'),
                ('o_sbar', ' + PÁNT', ' + BAR'),
                ('o_sops', 'KÜLÖNLEGES BEVETÉS: ', 'SPECIAL OPERATIONS: ')],
-       'set': [('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
+       'set': [('o_bow', 'EMELKEDÉS LÖVÉSKOR: ', 'RISE AFTER FIRING: '), ('o_oil', 'OLAJNYOM: ', 'OIL TRAIL: '), ('o_dr', 'BECSÜLT HELYZET: ', 'DEAD RECKONING: '),
+               ('o_next', 'KÖVETKEZŐ OLDAL', 'NEXT PAGE'), ('o_prev', 'ELŐZŐ OLDAL', 'PREVIOUS PAGE'),
                ('o_gsave', 'MENTÉS', 'SAVE GAME'),
-               ('o_cnone', 'CSAK AKTÍV KARRIER ESETÉN LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
+               ('o_cnone', 'CSAK AKTÍV KARRIERREL LEHETSÉGES.', 'ONLY POSSIBLE WITH AN ACTIVE CAREER.'),
                ('o_cnext', 'KÖVETKEZŐ KARRIERKÜLDETÉS', 'NEXT CAREER MISSION'),
                ('o_crepl', 'ÚJ KARRIER INDÍTÁSA', 'START A NEW CAREER'),
                ('o_cin', 'TÖRTÉNELEM', 'HISTORY')],
@@ -1355,10 +1361,30 @@ for lev in range(16):
         t = abs(i - (NB_SKY + NB_SEA - 1) / 2.0) / ((NB_SKY + NB_SEA - 1) / 2.0)
         g = (0.30 - 0.22 * t * t) * f
         uw.append(nickf(0.0, g, 0.08 * f * (1 - t)))
+# equal rows are stored once (BUILD 323): <name>_ix = number of the row in <name> (real.asm pal_row)
+def palix(name, vals, per):
+    rows, ix = [], []
+    for i in range(0, len(vals), per):
+        r = vals[i:i + per]
+        if r not in rows:
+            rows.append(r)
+        ix.append(rows.index(r))
+    return [name + '_ix:'] + dbrow(ix) + [name + ':'] + dbrow(sum(rows, []), per)
+# under water: symmetrical rows of (black, blue-green, green): two numbers a level (real.asm pal_urow)
+def uwrows(vals, per):
+    out = []
+    for i in range(0, len(vals), per):
+        r = vals[i:i + per]
+        h = r[:per // 2]
+        a, b = h.count(0), h.count(0x80)
+        assert r == h + h[::-1] and h == [0] * a + [0x80] * b + [0x10] * (per // 2 - a - b)
+        assert b < 16
+        out.append(a * 16 + b)
+    return ['PAL_UWE equ 0x80', 'PAL_UWC equ 0x10', 'pal_uw:'] + dbrow(out)
 w('palettes.inc', ['HYD_C1 equ 0x%02X' % nick(1, 6, 0), 'HYD_C2 equ 0x%02X' % nick(0, 4, 1), 'HYD_C3 equ 0x%02X' % nick(6, 7, 2),
                    'NB_SKY equ %d' % NB_SKY, 'NB_SEA equ %d' % NB_SEA, 'NB_VIEW equ %d' % (NB_SKY + NB_SEA),
-                   'PAL_STRIDE equ %d' % (NB_SKY + NB_SEA + 3), 'pal_tod:'] + dbrow(pal, NB_SKY + NB_SEA + 3) +
-  ['pal_uw:'] + dbrow(uw, NB_SKY + NB_SEA) +
+                   'PAL_STRIDE equ %d' % (NB_SKY + NB_SEA + 3)] + palix('pal_tod', pal, NB_SKY + NB_SEA + 3) +
+  uwrows(uw, NB_SKY + NB_SEA) +
   ['COL_BLACK equ 0x%02X' % nick(0, 0, 0), 'COL_WHITE equ 0x%02X' % nick(7, 7, 3),
    'COL_RED equ 0x%02X' % nick(7, 0, 0), 'COL_YELLOW equ 0x%02X' % nick(7, 7, 0),
    'COL_GREEN equ 0x%02X' % nick(1, 6, 0), 'COL_DKGREEN equ 0x%02X' % nick(0, 2, 0),

@@ -13,6 +13,19 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('323', '2026. dec. 27.', '27 Dec 2026',
+  ['A gyorsan haladó vagy éppen bombázó kísérő rosszul hall: a keresők lelassítanak, és csendes menettel meg lehet szökni (14)',
+   'A periszkóp habcsíkja: minél gyorsabban megyünk, annál messzebbről látszik, a hullámzás elrejti; a felszínen oldalról messzebbről látnak, mint szemből (14)',
+   'Torpedólövés után könnyű az orr, a hajó emelkedik (kapcsolható; könnyűn alapból KI) (10)',
+   'A sérült hajóból olaj szivárog, és elárul (kapcsolható; alapból csak nehezen BE) (14)',
+   'Becsült helyzet a térképen, helyzetpont a felszínen vagy a partnál (kapcsolható; alapból csak nehezen BE) (7)',
+   'A BEÁLLÍTÁSOK három oldalas; a kézikönyvben táblázat mutatja, miben különböznek a nehézségi szintek (3)'],
+  ['An escort that runs fast or drops charges hears badly: searchers slow down, and running silent lets you escape (14)',
+   'The feather of the periscope: the faster we go the farther it shows, waves hide it; on the surface our side is seen farther than our bow (14)',
+   'After a torpedo shot the bow is light and the boat rises (a switch; OFF by default at the easy level) (10)',
+   'A damaged boat leaks oil that gives it away (a switch; ON by default at the hard level only) (14)',
+   'Dead reckoning on the chart, a position fix on the surface or near the coast (a switch; ON by default at the hard level only) (7)',
+   'SETTINGS has three pages; a table in the manual shows how the difficulty levels differ (3)']),
  ('322', '2026. dec. 27.', '27 Dec 2026',
   ['Javítva: az égő hajó melletti felhő néhány képkockára narancssárgára váltott; a tűz idejére most szürke marad (18)'],
   ['Fixed: a cloud beside a burning ship turned orange for a few pictures; it now stays grey while the fire burns (18)']),

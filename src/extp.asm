@@ -429,11 +429,8 @@ ext_palette:
         ; sky: colour of the top band of the time-of-day palette
         push bc
         ld a,(tod_idx)
-        ld l,a
-        ld h,0
-        ld de,PAL_STRIDE
-        call mul_hl_de
-        ld de,pal_tod+4
+        call pal_row
+        ld de,4
         add hl,de
         ld a,(hl)
         pop bc
