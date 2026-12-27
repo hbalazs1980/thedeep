@@ -477,9 +477,7 @@ load_game:
         cp 0xE4                 ; .EOF: an older, shorter save (no radio log,
         jr nz,.err              ; no route: emptied above)
 .rd:
-        ld a,CHAN
-        EXOS 3
-        call exos_leave
+        call .cl
         ; refresh everything
         ld a,0xFF
         ld (pal_idx),a
@@ -501,13 +499,15 @@ load_game:
         call car_files
         ld de,m_loaded
         ld a,3
-        jp post_msg
-.err:   ld a,CHAN
-        EXOS 3
-        call exos_leave
+.msg:   jp post_msg
+.err:   call .cl
         ld de,m_loaderr
         ld a,2
-        jp post_msg
+        jr .msg
+.cl:    ld a,CHAN
+        EXOS 3
+        call exos_leave
+        jp rl_new               ; our place on the chart is exact again (real.asm)
 
 save_name:  db SVN_LEN
             db SAVE_NAME
