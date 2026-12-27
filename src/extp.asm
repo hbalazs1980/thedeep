@@ -763,9 +763,8 @@ ex_shp: ld de,dat_buf
         inc hl
         ld h,(hl)
         ld l,a
-        ld bc,64                ; behind the row table: the rows in order
-        add hl,bc
-        push hl
+        push hl                 ; the row table: rows are shared (gen.py _pack_rows), so
+                                ; they must not be read one after the other (BUILD 320)
         ld a,(.wb)
         ld l,a
         ld h,b
@@ -836,6 +835,13 @@ ex_shp: ld de,dat_buf
         inc a
 .y1:    ld (.yn+1),a
         pop hl
+        ld c,(hl)
+        inc hl
+        ld b,(hl)
+        inc hl
+        push hl
+        ld h,b
+        ld l,c
         ld a,(hl)               ; spans
         inc hl
         or a
@@ -887,7 +893,8 @@ ex_shp: ld de,dat_buf
         pop af
         dec a
         jr nz,.sp
-.nr:    pop bc
+.nr:    pop hl
+        pop bc
         djnz .r
         dec de                  ; the hull under the water: as long as the last row
         ld a,(de)

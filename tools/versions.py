@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('320', '2026. dec. 27.', '27 Dec 2026',
+  ['Javítva: a külső nézetben a játék megállt, ha egy hajó haladt el fölöttünk (a BUILD 316–319 hibája) (10)'],
+  ['Fixed: in the outside view the game stopped when a ship passed above us (a fault of BUILD 316–319) (10)']),
  ('319', '2026. dec. 27.', '27 Dec 2026',
   ['Nagyobb vízoszlop a torpedótalálatnál: majdnem kétszer olyan magas, tépett, gomolygó szélű (5)'],
   ['A bigger water column at a torpedo hit: almost twice as high, with torn, billowing edges (5)']),

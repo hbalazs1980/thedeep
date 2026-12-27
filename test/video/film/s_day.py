@@ -38,4 +38,10 @@ if part == 'dir':                                            # torpedo director 
     F.start('dir', '8, 9, 0: torpedóirányító, a cél adataiból előtartást számol')
     for j in range(5): F.key('28', 45); print('td_f', e.b('td_f'))
     F.sec(2); F.end()
+if part == 'nhit':                                           # torpedo hit by night: flash, water column, fire (BUILD 317-319)
+    e = game(1024, 'hu', 9, 'vnh'); F = Film(e); noconv(e); clr(e); calm(e); e.poke('tf_on', 0); e.poke('moon0', 16); hour(e, 23)
+    X = 32000; st = lambda: (boat(e, X, X, 0, 11), e.poke('peri_up', 1), ship(e, 0, 1, X + 10, X - 1000, 64))
+    st(); e.w(60); e.key('N', 40); st(); quiet(e); e.poke('tubes', 255, 255, 255, 255)
+    F.start('nhit', 'Éjszakai támadás felszín alól: torpedó indul'); F.sec(1.5); F.key('SPACE', 5); hit = lambda: e.b('ships+33') > 0
+    print('hit', F.until(hit, 1500), F.f); F.cap('Találat: a robbanás felvillan, aztán felcsap a vízoszlop'); F.sec(4); F.cap('A hajó kigyullad'); F.sec(6); F.end()
 print('done', flush=True); e.p.kill()

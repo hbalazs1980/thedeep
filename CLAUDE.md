@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 320 (found while filming the demo again)
+- extp.asm ext_shl read the rows of a ship picture one after the other behind the row table; since BUILD 316 (gen.py shares identical rows) they are not in order: garbage in dat_buf, the game froze in the outside view as soon as any ship but a schooner was above us.
+  It follows the row table now.  RULE: rows of spr_* only through the table.  Regression test: ovr.py (every type, both ways round, against a build that works); run it after any change of the ship pictures, extp or train.asm.  extp about 5 B left.
+
 ## BUILD 319 (Balázs 2026-12-27 13:46 "a torpedobecsapodsnal a villanas utani vizoszlop legyen nagyobb")
 - land.asm ship_lights: height f = SH_FLASH + 1, over 8 two rows a picture (up to 44 rows, before 26); at most 4 H, H cut at 11 (4 H overflowed a byte on a near ship at X4).  Gun flashes (6) and shell hits (8) as before.
 - fast.asm `spout`: each edge is a random walk drawn towards 9 pixels (.st), at most 2 C (round top); the regular billows of 318 looked like a fir tree.  Tests: nt.py (six hits in time).
