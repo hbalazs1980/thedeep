@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 318 (Balázs 2026-12-27 13:36 on the Amiga picture: "Az ejszakai vizoszlop nagyon csunya")
+- fast.asm `spout` drawn row by row: two edges with billows out of step (.hw: 0 1 2 3 3 2 1 0 over the rows, moving up a row a picture by loop_cnt), round top, all grey (pen 2), then the lit part (pen 3) but for the last 3 pixels; at night only the grey.
+  Was fifteen upright bars: at night grey and black like a fence.  Tests: ns.py (four hits, flash and column).  Room: page 0/1 0 B.
+
 ## BUILD 317 (Balázs 2026-12-27 13:22: "A robbanásnak most nincs külön tűzvillanása ... - legyen.")
 - fire.asm `boom`: SH_FLASH 29 .. 26 (four pictures): the pointed tongues of a fire (sf_tong, now a subroutine) from the waterline at the impact, fh = H/2 (first picture H/4), at most 20, tw = fh/4 + 1, drawn after (in front of) the spout.
   sf_mx (operand of .mx in fire_pal) = last colour step: 4, in a flash 3 (no pale yellow); its bit 0 = "flash": every cld_bb is 2 (column and clouds grey) and band 14 (horizon ticks, on the hull at X4) is coloured too.

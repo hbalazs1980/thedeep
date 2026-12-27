@@ -566,61 +566,64 @@ spl_go: ld a,HORIZON+2          ; (even row: in front of the ships)
         ld a,FX_SPLASH
         jp snd_play
 
-; a column of water: HL = its middle, B = foot row, C = height (up to 37).  Fifteen
-; thin upright jets, white with some grey, the tallest in the middle; their tops
-; jump about in every picture
-spout:  ld a,c
-        cp 20
-        sbc a,a
-        add a,2                 ; a jet is 1 or 2 wide
-        ld (.w+1),a
-        add a,a
-        add a,a
-        add a,a
-        ld e,a
-        ld d,0
-        sbc hl,de               ; (no carry from the ADDs)
-        ex de,hl                ; DE = left edge
-        srl c
-        ld l,15
-.l:     push hl
+; a column of water: HL = its middle, B = foot row, C = height (up to 37).  Row by
+; row: billows that roll up both edges out of step, wider at the foot, round at
+; the top; white with a grey shade on the right, at night all grey (BUILD 317:
+; it was fifteen upright bars, by night a fence)
+spout:  dec b
         push bc
-        ld h,b
-        ld a,l
-        cp 8
-        jr c,.k
-        ld a,16
-        sub l
-.k:     ld b,a                  ; 1 .. 8 .. 1
-        call rnd
-        and c
-.m:     add a,c
-        djnz .m
-        rrca
-        rrca
-        and 63
-        inc a
-        ld c,a
-        ld a,h
-        sub c
-        ld b,a                  ; top row
-        call col_grey           ; (land.asm: code2 is mapped for both callers)
-        sbc a,a
-        ld h,a
-        ld a,l
-        and 3
-        cp 1
-        ld a,h
-        sbc a,-3                ; white, every fourth one grey; darker at night
-.w:     ld hl,0
-        add hl,de
         push hl
-        call fill_box
-        pop de
-        pop bc
+        ld e,3
+        call .hw                ; the right half
+        push hl
+        add hl,de
+        ex (sp),hl
+        ld e,d                  ; 0
+        call .hw                ; the left half
+        or a
+        sbc hl,de
+        ex de,hl                ; DE = left edge
         pop hl
-        dec l
-        jr nz,.l
+        push hl
+        push de
+        push bc
+        ld a,2
+        call hline              ; all of it grey, then the lit part
+        pop bc
+        pop de
+        call col_grey           ; (land.asm: code2 is mapped for both callers)
+        pop hl
+        dec hl
+        dec hl
+        dec hl
+        ld a,3
+        call nc,hline
+        pop hl
+        pop bc
+        dec c
+        jr nz,spout
+        ret
+; E = phase, C = rows left above -> DE = half width of this row
+.hw:    ld a,(loop_cnt)
+        add a,e
+        add a,c
+        and 7
+        cp 4
+        jr c,.u
+        xor 7
+.u:     ld e,a                  ; 0 1 2 3 3 2 1 0
+        ld a,c
+        rrca
+        rrca
+        rrca
+        and 7
+        add a,e
+        add a,4
+        cp c
+        jr c,.v
+        ld a,c                  ; the top is round
+.v:     ld e,a
+        ld d,0
         ret
 
 ; fill box: B = y, C = height, DE = x0, HL = x1(excl), A = colour
