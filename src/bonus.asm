@@ -3,7 +3,8 @@
 ;  10 career missions, bonus-only medals (career.asm).  Included as a
 ;  MODULE in several tx_block overlays (dmgc: announce + H page, logc:
 ;  final check, endc: debriefing line); texts gen/bonus.inc (gen.py BONUS).
-;  bn_st (vars.asm): 0 none, bits 0-3 task 1..10, bit 6 announced, bit 7 done.
+;  bn_st (vars.asm): 0 none, bits 0-3 task 1..10, bit 4 time up,
+;  bit 5 reported done, bit 6 announced, bit 7 done.
 ; =====================================================================
 ; task kinds (high nibble of ktab) and how many (low nibble)
 K_ESC   equ 0           ; escorts sunk in the whole mission (since 2026-12-23)
@@ -11,7 +12,8 @@ K_AIR   equ 1           ; aircraft shot down since then
 K_SHIP  equ 2           ; ships sunk since then
 K_MERCH equ 3           ; every merchant of the mission sunk (whole mission)
 K_ESUB  equ 4           ; Italian submarines sunk (whole mission)
-K_HULL  equ 5           ; docked with at most 25 % damage
+K_HULL  equ 5           ; docked with every section at HULL_MIN % or more
+HULL_MIN equ 50
 K_TIME  equ 6           ; docked within 6 game hours of the announcement
 ktab:   db K_ESC<<4|1, K_MERCH<<4, K_ESUB<<4|1, K_ESC<<4|1, K_AIR<<4|1
         db K_SHIP<<4|2, K_HULL<<4, K_ESC<<4|2, K_TIME<<4, K_ESC<<4|1
@@ -72,9 +74,10 @@ cnt:    ld a,b
 
 ; NZ = the task is fulfilled now (only after the announcement)
 test:   ld a,(bn_st)
-        and 0x4F
-        cp 0x41
-        jr c,.no                ; not announced (or no task)
+        and 0x5F
+        sub 0x41
+        cp 10
+        jr nc,.no               ; not announced (or no task), or the time is up
         call kn
         ld a,b
         cp K_MERCH
@@ -105,10 +108,15 @@ test:   ld a,(bn_st)
         ld a,b
         cp K_HULL
         jr nz,time
-        ld a,(damage)
-        ld c,a
-        ld a,25
-        jr .ge
+        ld hl,sec_cond          ; every section at least HULL_MIN % (D page)
+        ld b,6                  ; (Balázs 2026-12-27: "25% damage" was not clear)
+.hl:    ld a,(hl)
+        cp HULL_MIN
+        jr c,.no
+        inc hl
+        djnz .hl
+        inc b
+        ret
 ; K_TIME: NC = still within 6 game hours of the announcement
 time:   ld hl,(mis_elapsed)
         ld de,(bn_t0)
@@ -121,7 +129,11 @@ time:   ld hl,(mis_elapsed)
         jr test.ge2             ; C over the time: Z, else NZ
 
 ; Z if the task can no longer be done (K_TIME over the time)
-lost:   call kn
+lost:   ld a,(bn_st)
+        cpl
+        and 16                  ; the time limit of the mission ran out (evt.asm ev_lt)
+        ret z
+        call kn
         ld a,b
         cp K_TIME
         jr z,time
@@ -188,8 +200,7 @@ hrow:   ld a,(bn_st)
         ret z
         ld de,b_lbl_hu
         call lg
-        ld b,17
-        ld c,1
+        ld bc,17*256+1
         ld a,2
         call scr_text
         ld a,(bn_st)
@@ -211,8 +222,7 @@ hrow:   ld a,(bn_st)
         bit 6,a
         ret z
         call task
-        ld b,18
-        ld c,1
+        ld bc,18*256+1
         ld a,1
         jp scr_text
 
@@ -222,8 +232,7 @@ drow:   ld a,(bn_st)
         ret z
         ld de,b_lbl_hu
         call lg
-        ld b,14
-        ld c,4
+        ld bc,14*256+4
         ld a,1
         call scr_text
         ld a,3
@@ -236,16 +245,14 @@ drow:   ld a,(bn_st)
 .d:     call lg
         call pstr
         call task
-        ld b,15
-        ld c,4
+        ld bc,15*256+4
         ld a,1
         jp scr_text
 
 ; briefing row 15 (brfl.asm), for a mission that has a task
 brow:   ld de,b_brf_hu
         call lg
-        ld b,15
-        ld c,2
+        ld bc,15*256+2
         ld a,2
         jp scr_text
         INCLUDE "gen/bonus.inc"

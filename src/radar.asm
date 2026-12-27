@@ -149,14 +149,10 @@ rad_render:
         call at_rowcol
         ld de,y_radar
         call pstr
-        ld bc,4*256+18
+        ld bc,4*256+17
         call at_rowcol
-        ld a,(view_brg+1)
-        call deg_from_byte
-        ld b,3
-        call pnum0
-        ld a,CH_DEG
-        call pchar
+        ld hl,(view_brg)
+        call pdeg
         ; range scale
         ld bc,(RAD_Y+8)*256+4
         call at_rowcol

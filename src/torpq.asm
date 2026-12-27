@@ -90,9 +90,11 @@ tq_dir: ld a,(td_r)
         inc c
 .r:     ld l,a
         ld h,0
-        ld de,10
+        ld de,1820              ; 10 degrees; + 9: not 29,9
         push bc
         call mul_hl_de
+        ld bc,9
+        add hl,bc
         pop bc
         ld ix,td_r+2
         call .row
@@ -106,23 +108,14 @@ tq_dir: ld a,(td_r)
         jp p,.p
         neg
         inc c
-.p:     ld l,a
-        ld h,0
-        ld de,45
-        push bc
-        call mul_hl_de
-        ld de,16
-        add hl,de
-        ld de,32
-        call div16
-        pop bc
+.p:     ld h,a
+        ld l,0
         ld ix,td_r+5
-.row:   push ix                 ; HL = degrees, C = 1: left; IX: range, speed
+.row:   push ix                 ; HL = angle, C = 1: left; IX: range, speed
         push bc
         ld a,2
         ld (txt_fg),a
-        ld b,3
-        call pnum
+        call pdeg
         pop bc
         ld de,tq_dr_hu
         dec c
@@ -266,16 +259,15 @@ tq_shot:
         pop ix
         push ix
         call tq_ang
-        ld l,a                  ; degrees = byte angle * 45 / 32
-        ld h,0
-        ld de,45
-        call mul_hl_de
-        ld de,32
-        call div16
-        ld b,5
-        call pnum
-        ld a,CH_DEG
+        ld h,a
+        ld l,0
+        push hl
+        ld a,' '
         call pchar
+        pop hl
+        call deg_str
+        inc de                  ; at most 90,0
+        call pstr
         pop ix
 .nt:    ld a,(tq_y)
         inc a

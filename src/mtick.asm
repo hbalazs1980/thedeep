@@ -50,7 +50,10 @@ mission_tick:
 .ret:   ld a,(docked)
         or a
         jr nz,.win
-        ; time limit
+        ld a,(bn_st)            ; on the way home: the time limit was for the
+        sub 0x41                ; objective (Balázs 2026-12-27: out of time after a
+        cp 10                   ; success was "KÜLDETÉS SIKERTELEN"); now only a
+        ret nc                  ; bonus task still open can be lost by it
 .tl:    ld a,(game_mode)
         cp GM_TUT
         ret z
@@ -63,6 +66,10 @@ mission_tick:
         or a
         sbc hl,de
         ret nc
+        ld a,(mis_state)
+        or a
+        ld hl,ev_late           ; logst.asm: "the bonus is off"
+        jp nz,yc_hl
         ld a,2
         ld (mis_result),a
         ld de,m_timeup

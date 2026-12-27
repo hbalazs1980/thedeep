@@ -39,7 +39,7 @@ txt_ptr:    dw 0
 txt_fg:     db 1
 txt_bg:     db 0
 txt_bgp:    db 0
-num_buf:    ds 6
+num_buf:    ds 8           ; (deg_str: 7 characters and the 0)
 big_x:      db 0
 big_y:      db 0
 big_bits:   db 0

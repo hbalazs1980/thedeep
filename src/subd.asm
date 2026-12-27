@@ -315,8 +315,8 @@ es_tick3:
         or a
         jr nz,.rp
         inc (ix+SH_PING)
-        ld a,(ix+SH_BRG+1)
-        call deg_from_byte
+        ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
         ld de,x_eshear
         ld a,(ix+SH_SEEN)
         dec a
@@ -545,8 +545,8 @@ es_fire:
         ld a,FX_BEEP
         ld b,PAN_C
         call snd_play
-        ld a,(ix+SH_BRG+1)
-        call deg_from_byte
+        ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
         ld de,x_etorp
         ld a,2
         jp xmsg

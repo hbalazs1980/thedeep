@@ -365,9 +365,9 @@ mx_dr:
         call pstr
         call td_lead
         call abs_hl
-        call td_deg
-        ld b,2
-        call pnum
+        call deg_str
+        inc de                  ; two digits before the point
+        call pstr
         ld de,mx_trun
         call pstr
         ld a,(td_rg)            ; 100 m = 4.32 s at 45 knots
@@ -432,8 +432,8 @@ mx_dr:
         jr z,.dg
         cp 18
         jr nz,.side
-.dg:    ld a,CH_DEG
-        jp pchar
+.dg:    ld de,mx_d0             ; ",0°": it goes by whole tens
+        jp pstr
 .side:  push hl                 ; degrees, then right / left by the sign of H
         call .dg
         pop hl
@@ -442,11 +442,6 @@ mx_dr:
         jp z,pstr
         ld de,mx_tl
         jp pstr
-; HL (1/65536 turns) -> degrees, rounded
-td_deg: ld de,91
-        add hl,de
-        ld de,182
-        jp div16
 td_tn:  dw mx_n0, mx_n1, mx_n2, mx_n3, mx_n4
 
 ; ---------------------------------------------------------------------
@@ -576,8 +571,6 @@ tg_tick:
         ld a,(tg_n)
         call tg_rel
         call atan2
-        ld a,h
-        call deg_from_byte
         pop de
         jp msg_brg              ; ships.asm: normal time, a beep
 .bat:   ; the coast battery: every 8 seconds, at a surfaced boat

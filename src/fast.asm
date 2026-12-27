@@ -437,7 +437,9 @@ lbl_q:  ld hl,lb_sg
 .d:     jp lbl_draw
 lb_n:   db 2
         db 0                    ; (the COM must not be 32502 bytes long)
-lb_sg:  db 5
+lb_sg:  db 6
+        dw view_brg
+        db 0
         dw view_brg+1
         db 0
         dw sub_depth+1
@@ -502,7 +504,8 @@ ps_sig: dw .de,.sp,.co,.te,.ba,.ai,.ox,.fu,.bl,.dm,.to,.la
 .sp:    db 2
         PSV sub_spd
         PSV sub_spd+1
-.co:    db 1
+.co:    db 2
+        PSV sub_head
         PSV sub_head+1
 .te:    db 1
         PSV telegraph

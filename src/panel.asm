@@ -205,19 +205,14 @@ ps_compass:
         ld a,(sub_head+1)
         ld ix,dials+2*DL_SIZE
         call dial_needle
-        ld a,(sub_head+1)
-        call deg_from_byte
-        ld b,3
-        ld a,(ix+3)
-        ld c,a
-        push hl
-        push bc
-        ld b,5
+        ld bc,5*256+15          ; row 5, a window of five characters: "050,3"
         call at_panel
-        pop bc
-        pop hl
         push ix
-        call pnum0
+        ld hl,(sub_head)
+        call deg_str
+        xor a                   ; no degree sign here
+        ld (num_buf+6),a
+        call pstr
         pop ix
         jr dial_hub
 

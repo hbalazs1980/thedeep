@@ -179,7 +179,7 @@ ar_mv:  call ar_spd             ; one game second along pa_hd
         or a
         sbc hl,de
         ld (pa_y),hl
-; distance and bearing from us (pa_dist, pa_brg); the lookouts' alarm
+; distance and bearing from us (pa_dist, pl_b16); the lookouts' alarm
 ar_rel:
         ld hl,(pa_x)
         ld de,(sub_x)
@@ -198,7 +198,7 @@ ar_rel:
         pop hl
         pop de
         call atan2
-        call pl_set             ; pa_brg (convrep.asm)
+        call pl_set             ; pl_b16 (convrep.asm)
         ld a,(pa_seen)
         or a
         ret nz
@@ -420,12 +420,10 @@ mt_air: ld a,(aid_aim)
         call gs_draw.rl
         ld de,y_gbrg            ; "IRÁNY"
         call pstr
-        ld a,(pa_brg)
-        call deg_from_byte
-        ld b,4
-        call pnum
-        ld a,CH_DEG
-        jp pchar
+        ld a,' '
+        call pchar
+        ld hl,(pl_b16)
+        jp pdeg
 
 ; the plane in the picture (from plane.asm, 2026-12-17)
 dp3:
@@ -764,7 +762,6 @@ ar_d:   dw 0
 ; the plane: pa_st .. pa_dist are copied to code2 (gun_tick)
 pa_st:  db 0                    ; 0 none, 1 approaching, 3 leaving, 4 falling
 pa_seen: db 0
-pa_brg: db 0                    ; bearing from us
 pa_alt: db 0
 pa_dist: dw 0                   ; distance from us (m)
 pa_typ: db 0

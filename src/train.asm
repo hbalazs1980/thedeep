@@ -25,14 +25,14 @@ port_map:
         and 31
         ld b,a
         ld a,e
-        add a,6
+        add a,10                ; clear of the harbour mark
         rrca
         rrca
         rrca
         and 31
-        cp 15                   ; 12 characters: keep it on the chart
+        cp 13                   ; 14 characters: keep it on the chart
         jr c,.c
-        ld a,14
+        ld a,12
 .c:     ld c,a
         push ix
         call at_panel
@@ -43,9 +43,9 @@ port_map:
         pop ix
         ret
 ; bridge / binoculars label row (lbl.asm, not in the title demo), CHART
-; CONTACTS on: columns 23..39 = "D:12,4 KM 225° X1" (Balázs 2026-12-20:
-; "D: ..." short, so X1 / X4 stays, moved to columns 38..39)
-; -> NZ: done; Z: lbl.asm draws X1 / X4 at column 33
+; CONTACTS on: columns 0..16 = "D:12,4 KM 225,3° " in the place of the name
+; (it stood on the right until the bearings got their tenths)
+; -> NZ: done; Z: lbl.asm draws the name
 ; T: time warp one step up (X32 -> X1 again), ERASE: one step down
 ; (Balázs 2026-12-19); from X1 it goes round to X32 (2026-12-22) -> C: changed (sim.asm shows it on the panel); code3 (sim.asm calls it with yc_hl, flags kept)
 ts_keys:
@@ -203,24 +203,19 @@ port_lbl:
         push ix
         call port_str           ; HL ends on its 0
         pop ix
-.pd:    ld a,l                  ; spaces up to 15 characters
-        cp low (ps_buf+15)
+.pd:    ld a,l                  ; spaces up to 17 characters
+        cp low (ps_buf+17)
         jr z,.pe
         ld (hl),' '
         inc hl
         jr .pd
-.pe:    ld (hl),'X'
-        inc hl
-        ld a,(zoom)
-        or a
-        ld a,'1'
-        jr z,.z
-        ld a,'4'
-.z:     ld (hl),a
-        inc hl
-        ld (hl),0
-.dr:    ld b,12
+.pe:    ld (hl),0
+.dr:    ld a,(bino)             ; binoculars: their round picture leaves room
+        or a                    ; for the distance only, right of the bearing
+        ld bc,12*256+0
+        jr z,.at
         ld c,23
+.at:
         call at_rowcol
         ld de,ps_buf
         call pstr
@@ -231,7 +226,8 @@ port_lbl:
         inc a
         ret
 ps_deg: dw 0
-; HL = buffer -> "12,4 KM 225°",0: the harbour's distance and bearing
+ps_m:   db " M",0
+; HL = buffer -> "12,4 KM 225,3°",0: the harbour's distance and bearing
 port_str:
         push hl
         ld hl,(sub_x)
@@ -255,8 +251,6 @@ port_str:
         push de
         push hl
         call atan2
-        ld a,h
-        call deg_from_byte
         ld (ps_deg),hl
         pop hl
         pop de
@@ -317,24 +311,9 @@ port_str:
         inc hl
         push hl
         ld hl,(ps_deg)
-        call utoa
-        pop hl
-        ld de,num_buf+2
-        ld b,3
-.d:     ld a,(de)
-        inc de
-        cp ' '
-        jr nz,.d1
-        ld a,'0'
-.d1:    ld (hl),a
-        inc hl
-        djnz .d
-        ld (hl),FONT_DEG
-        inc hl
-        ld (hl),0
-        ret
+        call deg_str
+        pop hl                  ; and on into ps_cp
 ; copy the string DE to HL, HL ends on its 0
-ps_m:   db " M",0
 ps_cp:  ld a,(de)
         ld (hl),a
         or a

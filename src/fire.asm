@@ -239,7 +239,10 @@ boom:   cp 29
         srl a
 .b:     srl a
         inc a
-        cp 20                   ; (a near ship: not a wall of fire)
+        cp 3                    ; far away still a spark
+        jr nc,.f
+        ld a,3
+.f:     cp 20                   ; (a near ship: not a wall of fire)
         jr c,.c
         ld a,20
 .c:     ld (sf_fh),a

@@ -102,18 +102,6 @@ look:   push hl
 .t:     db 64,128,192           ; a deafened hydrophone: 25 / 50 / 75 %
         db 16,32,64             ; the periscope: 6 / 12 / 25 %
         db 64,128,255           ; a boat on the surface: 25 / 50 / 100 %
-dc_quiet:   db 120,90,60        ; s after a charge: the water is in turmoil
-dc_stir:                        ; (BC, DE, IX kept)
-        ld a,(difficulty)
-        ld hl,dc_quiet
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld a,(hl)
-        ld (dc_q),a
-        ret
 
 rl_new: ld hl,rl_v
         ld b,RL_V

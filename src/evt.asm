@@ -207,12 +207,15 @@ ev_bt:
         ld de,ex_inn_hu
         rra                     ; bit SCB_ARMED
         jr nc,ev_say
-.m:     ld a,(ix+SH_BRG+1)
-        call deg_from_byte
+.m:     ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
         ld de,ex_boat_hu
         call ov_lang            ; keeps HL
         jp msg_brg
 ; DE = text pair: normal time, on the message line
+ev_lt:  ld hl,bn_st             ; mtick.asm: bonus task open at the time limit
+        set 4,(hl)
+        ld de,ex_late_hu
 ev_say: call ov_lang
         xor a
         ld (time_scale),a
@@ -446,8 +449,6 @@ ev_info:
         pop hl
         pop de
         call atan2
-        ld a,h
-        call deg_from_byte
         ld (.br+1),hl
         ; the time, in steps of 5 minutes
         ld a,(clk_hour)
@@ -492,25 +493,14 @@ ev_info:
         call .p2
         ld (hl),' '
         inc hl
-.br:    ld de,0
-        ld a,'0'-1              ; hundreds
-.hu:    inc a
+        push hl
+.br:    ld hl,0
+        call deg_str
+        pop hl
+        ld bc,6                 ; "050,3°"
         ex de,hl
-        ld bc,100
-        or a
-        sbc hl,bc
-        jr nc,.hx
-        add hl,bc
+        ldir
         ex de,hl
-        jr .hd
-.hx:    ex de,hl
-        jr .hu
-.hd:    ld (hl),a
-        inc hl
-        ld a,e
-        call .p2
-        ld (hl),CH_DEG
-        inc hl
         ld (hl),' '
         inc hl
 .km:    ld a,0

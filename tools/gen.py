@@ -179,7 +179,7 @@ STRINGS = [
  ('s_km', ' KM', ' KM'),
  ('s_pause', 'SZÜNET - SPACE: TOVÁBB  M: FŐMENÜ', 'PAUSED - SPACE: RESUME  M: MAIN MENU'),
  ('m_start', 'ŐRJÁRAT INDUL. SOK SZERENCSÉT!', 'PATROL STARTS. GOOD LUCK!'),
- ('m_convoy', 'RÁDIÓ: KONVOJ A KÖRZETBEN, IRÁNY', 'RADIO: CONVOY IN THE AREA, BEARING'),
+ ('m_convoy', 'RÁDIÓ: KONVOJ A KÖRZETBEN, IRÁNY', 'RADIO: CONVOY NEAR US, BEARING'),
  ('m_hit', 'TALÁLAT!', 'HIT!'),
  ('m_dud', 'A TORPEDÓ NEM ROBBANT!', 'THE TORPEDO DID NOT EXPLODE!'),
  ('m_miss', 'A TORPEDÓ CÉLT TÉVESZTETT.', 'THE TORPEDO MISSED.'),
@@ -759,6 +759,7 @@ OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
                ('o_bsp', 'SPACE: INDULÁS     ESC: FŐMENÜ', 'SPACE: START     ESC: MAIN MENU'),
                ('o_rcnb', 'A JELENTÉSIG TILOS TÁMADNI!', 'NO ATTACK BEFORE THE REPORT!')],
        'dmg': [
+               ('h_nolim', 'NINCS HATÁRIDŐ', 'NO LIMIT'),   # H page, objective done
                # H page hints (page 0/1 room for fast.asm 2026-12-23)
                ('t_gr1', 'ZÁTONY: TOLASS HÁTRA (A)', 'AGROUND: GO ASTERN (A)'),
                ('t_gr2', 'MAJD FORDULJ EL A PARTTÓL!', 'AND STEER OFF THE SHOAL!'),
@@ -856,7 +857,7 @@ OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
                ('tq_s2', ' M-RE MELLETTE', ' M ALONGSIDE'),
                # the last shot with our own director
                ('tq_e', 'BECSLÉS: ', 'ESTIMATE:'), ('tq_v', 'VALÓS:   ', 'ACTUAL:  '),
-               ('tq_dr', '° JOBBRA', '° RIGHT '), ('tq_dl', '° BALRA ', '° LEFT  '), ('tq_kn', ' CS', ' KN')],
+               ('tq_dr', ' JOBBRA', ' RIGHT '), ('tq_dl', ' BALRA ', ' LEFT  '), ('tq_kn', ' CS', ' KN')],
        'rnd': [('rn_t', 'KÜLDETÉSKÓD', 'MISSION CODE'),
                ('rn_1', 'EZZEL A KÓDDAL MINDENKI UGYANAZT', 'WITH THIS CODE EVERYBODY GETS'),
                ('rn_2', 'A KÜLDETÉST KAPJA.', 'THE SAME MISSION.'),
@@ -937,6 +938,7 @@ OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
                ('ex_ask', 'KIHALLGATJUK A CSÓNAK EMBEREIT.', 'QUESTIONING THE MEN IN THE BOAT.'),
                ('ex_sil', 'A TÚLÉLŐK HALLGATNAK.', 'THE SURVIVORS SAY NOTHING.'),
                ('ex_none', 'A TÚLÉLŐK NEM TUDNAK KONVOJRÓL.', 'THE SURVIVORS KNOW OF NO CONVOY.'),
+               ('ex_late', 'BÓNUSZFELADAT SIKERTELEN: LEJÁRT AZ IDŐ', 'BONUS TASK FAILED: TIME IS UP'),
                ('ex_ul', 'ULTRA: KONVOJ ', 'ULTRA: CONVOY '),
                ('ex_sv', 'TÚLÉLŐK: KONVOJ ', 'SAILORS: CONVOY ')],
        'wxc': [# the weather changes (wxch.asm)
@@ -998,7 +1000,7 @@ BONUS_T = [
  ('SÜLLYESSZ EL EGY KÍSÉRŐT!', 'SINK AN ESCORT!'),
  ('LŐJ LE EGY REPÜLŐGÉPET!', 'SHOOT DOWN AN AIRCRAFT!'),
  ('SÜLLYESSZ EL MÉG KÉT HAJÓT!', 'SINK TWO MORE SHIPS!'),
- ('ÉRJ HAZA LEGFELJEBB 25 % KÁRRAL!', 'HOME WITH AT MOST 25 % DAMAGE!'),
+ ('ÉRJ HAZA: MINDEN RÉSZ MIN. 50%!', 'HOME, ALL SECTIONS 50% OR MORE!'),
  ('SÜLLYESSZ EL KÉT KÍSÉRŐT!', 'SINK TWO ESCORTS!'),
  ('ÉRJ HAZA 6 ÓRÁN BELÜL!', 'BE HOME WITHIN 6 HOURS!'),
  ('SÜLLYESSZ EL EGY KÍSÉRŐT!', 'SINK AN ESCORT!'),
@@ -1009,7 +1011,7 @@ BONUS_L = [
  ('b_wait', 'A FŐ FELADAT UTÁN', 'AFTER THE OBJECTIVE'),
  ('b_run', 'FOLYAMATBAN', 'IN PROGRESS'),
  ('b_done', 'TELJESÍTVE', 'DONE'),
- ('b_fail', 'MEGHIÚSULT', 'FAILED'),
+ ('b_fail', 'SIKERTELEN', 'FAILED'),
  ('b_notd', 'NEM TELJESÜLT', 'NOT DONE'),
  ('b_brf', '+ NEM KÖTELEZŐ BÓNUSZFELADAT VÁRHATÓ', '+ AN OPTIONAL BONUS TASK WILL FOLLOW'),
 ]
@@ -1055,7 +1057,8 @@ MEX = [
  ('mx_tsp', '9/0 SEBESSÉG: ', '9/0 SPEED: '),
  ('mx_trdy', 'ELŐTARTÁS ', 'LEAD '),
  ('mx_tfar', 'TÚL MESSZE: 4,5 KM-T FUT', 'TOO FAR: IT RUNS 4.5 KM'),
- ('mx_trun', '°  FUTÁS ', '°  RUN '),
+ ('mx_trun', '  FUTÁS ', '  RUN '),
+ ('mx_d0', ',0°', '.0°'),
  ('mx_ts', ' S', ' S'),
  ('mx_tm', ' M', ' M'),
  ('mx_tkn', ' CS', ' KN'),
@@ -1202,9 +1205,9 @@ SUBD_TXT = [
  ('x_repp', 'JAVÍTÁS SZÜNETEL: ELLENSÉG KÖZEL', 'REPAIRS PAUSED: ENEMY CLOSE'),
  ('x_repdone', 'VÉSZJAVÍTÁS KÉSZ (60%)', 'EMERGENCY REPAIRS DONE (60%)'),
  ('x_repdock', 'A DOKKBAN MAGÁTÓL MEGY A JAVÍTÁS', 'IN DOCK REPAIRS GO ON BY THEMSELVES'),
- ('x_eshear', 'HIDROFON: TENGERALATTJÁRÓ $°', 'HYDROPHONE: SUBMARINE $°'),
- ('x_essee', 'TENGERALATTJÁRÓ A FELSZÍNEN $°!', 'SUBMARINE ON THE SURFACE $°!'),
- ('x_etorp', 'TORPEDÓZAJ $°! MERÜLJ VAGY FORDULJ!', 'TORPEDO $°! DIVE OR TURN AWAY!'),
+ ('x_eshear', 'HIDROFON: TENGERALATTJÁRÓ $', 'HYDROPHONE: SUBMARINE $'),
+ ('x_essee', 'TENGERALATTJÁRÓ A FELSZÍNEN $!', 'SUBMARINE ON THE SURFACE $!'),
+ ('x_etorp', 'TORPEDÓZAJ $! MERÜLJ VAGY FORDULJ!', 'TORPEDO $! DIVE OR TURN AWAY!'),
  ('x_ehit', 'TORPEDÓTALÁLAT ÉRT MINKET!', 'WE ARE HIT BY A TORPEDO!'),
  ('x_epass', 'AZ ELLENSÉGES TORPEDÓ ELHALADT', 'THE ENEMY TORPEDO MISSED'),
 ]

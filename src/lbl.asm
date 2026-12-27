@@ -26,7 +26,13 @@ lbl_draw:
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
-        ld b,12
+        ld a,(title_mode)       ; bridge, chart aids on: the dock's distance
+        or a                    ; and bearing instead of the name (train.asm
+        jr nz,.nd0              ; port_lbl; loaded only in a game)
+        ld hl,port_lbl
+        call yc_hl
+        jr nz,.lbx
+.nd0:   ld b,12
         ld c,4
         call at_rowcol
         ld a,(sub_depth+1)
@@ -42,14 +48,10 @@ lbl_draw:
 .lb:    call pstr
 .lbx:
         ld b,12
-        ld c,18
+        ld c,17                 ; "050,3°", its middle on the hairline
         call at_rowcol
-        ld a,(view_brg+1)
-        call deg_from_byte
-        ld b,3
-        call pnum0
-        ld a,CH_DEG
-        call pchar
+        ld hl,(view_brg)
+        call pdeg
         ; depth in the periscope view
         ld a,(sub_depth+1)
         cp 6
@@ -66,13 +68,7 @@ lbl_draw:
         call pchar
         ld a,'M'
         call pchar
-.nd:    ld a,(title_mode)       ; bridge, chart aids on: the dock's distance
-        or a                    ; and bearing instead of X1 (air.asm port_lbl;
-        jr nz,.nd0              ; airc is loaded only in a game)
-        ld hl,port_lbl
-        call yc_hl
-        ret nz
-.nd0:   ld b,12
+.nd:    ld b,12
         ld c,33
         call at_rowcol
         ld a,'X'

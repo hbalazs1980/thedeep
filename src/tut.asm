@@ -399,11 +399,8 @@ tc_mv:      ld a,(tut_moved)
             call game_msg
             ld a,' '
             call pchar
-            ld hl,18            ; atan(707 / 2121)
-            ld b,3
-            call pnum0
-            ld a,CH_DEG
-            jp pchar
+            ld hl,3356          ; atan(707 / 2121) = 18,4 degrees
+            jp pdeg
 
 ; target ship for the tutorial: a slow lone freighter crossing ahead
 tut_ship:

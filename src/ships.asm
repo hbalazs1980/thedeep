@@ -420,14 +420,13 @@ msg_convoy:
         ld ix,conv_obj
         call obj_delta
         call atan2
-        ld a,h
-        ld (rc_b),a             ; kept for the H page (helpo.asm hp_rad)
+        push hl
         ld hl,(clk_min)         ; L = minute, H = hour
         set 7,h                 ; bit 7: a report exists
         ld (rc_t),hl
-        call deg_from_byte      ; HL = degrees
+        pop hl
         ld de,m_convoy
-; DE = message, HL = degrees to print after it; normal time, a beep
+; DE = message, HL = bearing to print after it; normal time, a beep
 msg_brg:
         push hl
         ld a,1
@@ -435,28 +434,52 @@ msg_brg:
         ld a,' '
         call pchar
         pop hl
-        ld b,3
-        call pnum0
-        ld a,CH_DEG
-        call pchar
+        call pdeg
         xor a
         ld (time_scale),a
         ld a,FX_BEEP
         ld b,PAN_C
         jp snd_play
 
-; A = byte angle -> HL = degrees 0..359  (A*360/256)
-deg_from_byte:
-        ld e,a
-        ld d,0
-        ld a,180
+; HL = angle (1/65536 turns) -> DE = num_buf+1 = "050,3°",0: degrees and tenths,
+; in every place (Balázs 2026-12-27: "1 tizedes pontossággal ... mindenhol").
+; IX is lost (utoa).  HL * 3600 / 65536 = HL * 225 / 4096
+deg_str:
+        ex de,hl
+        ld a,225
         call mul16x8
-        add hl,hl
         ld l,h
-        ld h,0
-        ret nc
-        inc h
+        ld h,c
+        ld b,4
+.s:     srl h
+        rr l
+        djnz .s
+        call utoa               ; " 0503"
+        ld hl,num_buf+1
+        ld b,3
+.z:     ld a,(hl)
+        cp ' '
+        jr nz,.n
+        ld (hl),'0'
+.n:     inc hl
+        djnz .z
+        ld b,(hl)
+        ld a,(lang)
+        or a
+        ld a,','
+        jr z,.c
+        ld a,'.'
+.c:     ld (hl),a
+        inc hl
+        ld (hl),b
+        inc hl
+        ld (hl),CH_DEG
+        inc hl
+        ld (hl),0
+        ld de,num_buf+1
         ret
+pdeg:   call deg_str
+        jp pstr
 
 ; ---------------------------------------------------------------------
 ; IX = ship
@@ -1255,7 +1278,7 @@ add_damage_z:
         ld (peri_up),a
         ret
 
-; damage = min(100, sum of (100 - section condition) / 3)
+; damage = min(100, sum of (100 - section condition) / 2)
 dmg_recalc:
         ld hl,sec_cond
         ld b,6
@@ -1316,3 +1339,17 @@ fl_tick:
         djnz .s
         ret
 fl_old: ds MAX_SHIPS+2           ; (+ 2: the ASSERT on the tunes in music.asm)
+
+; (real.asm; here for the room before the aligned tables)
+dc_quiet:   db 120,90,60        ; s after a charge: the water is in turmoil
+dc_stir:                        ; (BC, DE, IX kept)
+        ld a,(difficulty)
+        ld hl,dc_quiet
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        ld (dc_q),a
+        ret

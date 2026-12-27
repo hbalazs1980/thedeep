@@ -631,9 +631,7 @@ sb_brg: ld l,(ix+SH_BRG)
         ld hl,sb_get3           ; extp.asm
         jp zc_go
 ; HL = the new bearing of the plane (air.asm, once a game second)
-pl_set: ld a,h
-        ld (pa_brg),a
-        ld de,(pl_b16)
+pl_set: ld de,(pl_b16)
         ld (pl_b16),hl
         call sb_dif
         ld (pl_db),hl

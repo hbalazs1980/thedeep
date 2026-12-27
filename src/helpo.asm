@@ -69,8 +69,7 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         jr z,.nr
         ld de,h_ret_hu
         call ov_lang
-        ld b,4
-        ld c,1
+        ld bc,4*256+1
         ld a,1
         call scr_text
         ld a,(mis_rec+MR_TYPE)  ; reconnaissance: no attack before the report
@@ -86,20 +85,17 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
 .rn:    push af
         call ov_lang
         pop af
-        ld b,5
-        ld c,1
+        ld bc,5*256+1
         call scr_text
 .nr:    ld de,h_prog
-        ld b,6
-        ld c,1
+        ld bc,6*256+1
         ld a,1
         call scr_text
         ld a,3
         ld (txt_fg),a
         call help_prog
         ld de,h_left
-        ld b,7
-        ld c,1
+        ld bc,7*256+1
         ld a,1
         call scr_text
         ld a,3
@@ -107,8 +103,7 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         call help_time
         call bh.hrow            ; bonus task rows 19-20 (2026-12-21)
 .np:    ld de,h_now
-        ld b,9
-        ld c,1
+        ld bc,9*256+1
         ld a,2
         call scr_text
         ld a,1
@@ -117,23 +112,20 @@ hp_entry:               ; H page body (help.asm help_task does the rest)
         call hp_phs
         call pstr
 .tip:   ld de,h_tip
-        ld b,11
-        ld c,1
+        ld bc,11*256+1
         ld a,2
         call scr_text
         call help_hint
         push hl
         bit 7,d                 ; an overlay text pair, else a page-0/1 text
         call nz,ov_lang
-        ld b,12
-        ld c,1
+        ld bc,12*256+1
         ld a,1
         call scr_text
         pop de
         bit 7,d
         call nz,ov_lang
-        ld b,13
-        ld c,1
+        ld bc,13*256+1
         ld a,1
         call scr_text
 .wx:    ld hl,rl_key            ; radio log (convrep.asm), newest first;
@@ -176,8 +168,7 @@ help_prog:
 .t1:    call ptons_a
         ld de,h_of
         call pstr
-        ld a,(mis_rec+MR_GOAL)
-        ld l,a
+        ld hl,(mis_rec+MR_GOAL)
         ld h,0
         ld de,10
         call mul_hl_de
@@ -196,11 +187,7 @@ help_prog:
 .sub:   ld a,(kills+T_ESUB)
 .c1:    ld bc,(mis_rec+MR_GOAL)
 .c2:    push bc
-        ld l,a
-        ld h,0
-        call dpnum
-        ld de,h_of
-        call pstr
+        call num_of
         pop hl
         ld h,0
         jp dpnum
@@ -209,21 +196,31 @@ help_prog:
 .rcn:   ld a,15
 .rc1:   push af
         ld a,(mis_rcn)
-        ld l,a
-        ld h,0
-        call dpnum
-        ld de,h_of
-        call pstr
+        call num_of
         pop af
         ld l,a
         ld h,0
-        call dpnum
+.min:   call dpnum
         ld de,h_min
+        jp pstr
+num_of: ld l,a                  ; "n / "
+        ld h,0
+        call dpnum
+        ld de,h_of
         jp pstr
 
 help_time:
-        ld a,(mis_rec+MR_LIMIT)
-        ld l,a
+        ld a,(mis_state)        ; the objective is done: no limit for the way home
+        or a                    ; (while the bonus task is open its time runs on)
+        jr z,.lim
+        ld a,(bn_st)
+        sub 0x41
+        cp 10
+        jr c,.lim
+        ld de,h_nolim_hu
+        call ov_lang
+        jp pstr
+.lim:   ld hl,(mis_rec+MR_LIMIT)
         ld h,0
         ld de,60
         call mul_hl_de
@@ -246,58 +243,49 @@ help_time:
         pop hl
         or a
         sbc hl,de
-        call dpnum
-        ld de,h_min
-        jp pstr
+        jr help_prog.min
 
 ; -> DE = first line, HL = second line of the most useful hint now
-help_hint:
+help_hint:                      ; the second line of a pair follows the first in ovs_dmg.inc
         ld a,(gr_hint)          ; ran aground lately (land.asm)
         or a
-        jr z,.h0
         ld de,t_gr1_hu
-        ld hl,t_gr2_hu
-        ret
-.h0:    ld a,(damage)
+        jr nz,.two
+        ld a,(damage)
         cp 60
-        jr c,.h1
         ld de,t_dmg1_hu
-        ld hl,t_dmg2_hu
-        ret
-.h1:     ld a,(sub_depth+1)
+        jr nc,.two
+        ld a,(sub_depth+1)
         cp 95
-        jr c,.h2
         ld de,t_deep1_hu
-        ld hl,t_deep2_hu
-        ret
-.h2:     ld a,(hp_hu)
+        jr nc,.two
+        ld a,(hp_hu)
         or a
-        jr z,.h3
         ld de,t_hunt1_hu
-        ld hl,t_hunt2_hu
-        ret
-.h3:     ld a,(battery+1)
+        jr nz,.two
+        ld a,(battery+1)
         cp 0x30
-        jr nc,.h4
         ld de,t_bat1_hu
-        ld hl,t_bat2_hu
-        ret
-.h4:     ld a,(air)
+        jr c,.two
+        ld a,(air)
         cp 40
-        jr nc,.h5
         ld de,t_air1_hu
-        ld hl,t_air2_hu
-        ret
-.h5:     ld a,(reserve)
+        jr c,.two
+        ld a,(reserve)
         ld hl,tubes
         ld b,4
 .tb:    or (hl)
         inc hl
         djnz .tb
-        or a
-        jr nz,.h6
         ld de,t_torp1_hu
-        ld hl,t_torp2_hu
+        jr nz,.h6
+.two:   ld h,d                  ; HL = the text after (HU, EN) of DE
+        ld l,e
+        call .sk
+.sk:    ld a,(hl)
+        inc hl
+        or a
+        jr nz,.sk
         ret
 .h6:     ld a,(hp_ph)
         ld de,t_src1
@@ -332,9 +320,8 @@ ptons_a:
         ld a,h
         or l
         ret z
-        ld a,'0'
-        call pchar
-        ld a,'0'
+        call .z
+.z:     ld a,'0'
         jp pchar
 
 hp_phs: cp 8                    ; special operation

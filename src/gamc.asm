@@ -179,8 +179,8 @@ sc_tick:
 .s:     bit SCB_SEEN,(ix+SH_TIMER)
         jr nz,.r
         set SCB_SEEN,(ix+SH_TIMER)
-        ld a,(ix+SH_BRG+1)
-        call deg_from_byte
+        ld l,(ix+SH_BRG)
+        ld h,(ix+SH_BRG+1)
         ld de,gx_seen
         bit SCB_FISH,(ix+SH_TIMER)
         jr z,.sm

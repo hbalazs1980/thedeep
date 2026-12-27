@@ -857,13 +857,14 @@ ship_lights:
         call yc_hl
         ; a column up from the waterline: f = frames left (gun flash 6, torpedo
         ; hit 30), f rows high, over 8 two rows a frame: 44 .. 0, so it stands
-        ; and then falls back (Balázs 2026-12-27: "legyen nagyobb"); at most 4x
-        ; the ship's height
+        ; and then falls back (Balázs 2026-12-27: "legyen nagyobb"); at most
+        ; twice the ship's height + 2, 60 m or so, at every distance ("Ilyen
+        ; távolságból irreálisan magas volt": it was 4x)
         ld a,(rs_h)
-        cp 11
+        cp 21
         jr c,.h
-        ld a,11
-.h:     add a,a
+        ld a,21
+.h:     inc a
         add a,a
         ld c,a
         ld a,(ix+SH_FLASH)
@@ -876,12 +877,19 @@ ship_lights:
         cp c
         jr nc,.cap
         ld c,a
-.cap:   ld a,(rs_wl)
+.cap:   ld a,(rs_h)             ; half as wide as she is high, + 2, at most 8
+        srl a
+        inc a
+        inc a
+        cp 8
+        jr c,.w
+        ld a,8
+.w:     ld d,a
+        ld e,a
+        ld a,(rs_wl)
         ld b,a
-        call spout
-.nf:    ld a,(rs_h)
-        cp 3
-        ret c                   ; too far for any detail
+        call spout.l
+.nf:
         ; fire and smoke on a damaged or sinking ship (code3 fire.asm)
         ld hl,ship_fire
         call yc_hl

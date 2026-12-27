@@ -13,6 +13,21 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('330', '2026. dec. 27.', '27 Dec 2026',
+  ['Minden irány egy tizedes pontossággal: „225,3°” (7, 8)',
+   'A messzi torpedótalálat is látszik: felvillanás, vízoszlop, tűz és füst; a vízoszlop a hajóhoz arányos (5)',
+   'Ha a feladat kész, a lejáró idő már nem teszi sikertelenné a küldetést; a még nyitott bónuszfeladat viszont sikertelen lesz (4)',
+   'A 23. küldetés bónusza: a hajó minden része legalább 50%-os legyen kikötéskor (4)',
+   'Kikötés után néhány másodperc múlva jön az értékelés (eddig a kikötő látványánál akár fél percig tartott)',
+   'Javítva: a szövetséges tengeralattjáró a helyzetjelentésben mindig azt írta, hogy ŐRHELYEN (15)',
+   'A kézikönyv elmagyarázza a lövés utáni lassú emelkedést (10)'],
+  ['Every bearing to one decimal: "225.3°" (7, 8)',
+   'A distant torpedo hit shows too: flash, column of water, fire and smoke; the column is in proportion to the ship (5)',
+   'Once the task is done, running out of time no longer fails the mission; a bonus task still open fails, though (4)',
+   'The bonus of mission 23: every section of the boat at 50% or more when you dock (4)',
+   'After docking the debriefing comes within a few seconds (it could take half a minute with the harbour in view)',
+   'Fixed: the status report of an allied submarine always said ON STATION (15)',
+   'The manual explains the slow rise after a torpedo shot (10)']),
  ('328', '2026. dec. 27.', '27 Dec 2026',
   ['Javítva: ha a torpedótalálatkor nem a hajót nézted, a vízoszlop csak később, az első odanézéskor csapott fel; most nélküled is leomlik, és utána a tűz látszik (5)'],
   ['Fixed: when you were not watching the ship as the torpedo struck, the water column rose only later, at your first look; it now falls without you, and then you see the fire (5)']),

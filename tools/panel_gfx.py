@@ -151,7 +151,8 @@ dial(DIAL_X[3], {'ticks': tel_ticks,
 # counter windows (black, digits printed by the game: text row 5, 3 chars)
 for i in range(3):
     cx = DIAL_X[i]
-    prect(cx - 13, 40, cx + 12, 47, P_BLACK)
+    hw = 21 if i == 2 else 13       # the compass shows tenths: 5 characters
+    prect(cx - hw, 40, cx + hw - 1, 47, P_BLACK)
 # telegraph: red half-disc for astern zone already via tick; hub
 # label plates on text row 7 (y 56..63): black plates, cream text
 for c0, c1 in ((0, 6), (7, 13), (14, 20), (21, 27)):     # label plates on text row 7 (telegraph plate from col 21: no gap)

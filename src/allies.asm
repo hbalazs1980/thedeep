@@ -197,30 +197,21 @@ xmsg:   push af
         pop af
         ld de,tut_buf
         jr zmsg
-.n3:    push de
+.n3:    push de                 ; "$": the angle xm_n as "050,3°"
         push bc
-        ex de,hl
+        push ix
+        push hl
         ld hl,(xm_n)
-        ld bc,-100
-        call .dg
-        ld bc,-10
-        call .dg
-        ld a,l
-        add a,'0'
-        ld (de),a
-        inc de
+        call deg_str
+        pop hl
+        pop ix
+        ld bc,6
+        ex de,hl
+        ldir
         ex de,hl
         pop bc
         pop de
         jr .l
-.dg:    ld a,'0'-1
-.d1:    inc a
-        add hl,bc
-        jr c,.d1
-        sbc hl,bc
-        ld (de),a
-        inc de
-        ret
 xm_n:   dw 0
 
 ; post_msg from the overlay: it maps the message line (SEG_VA) into page 3,

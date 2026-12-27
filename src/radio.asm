@@ -89,12 +89,8 @@ radio_show:
         pop hl
         pop de
         call atan2
-        ld a,h
-        call deg_from_byte
-        ld b,3
-        call pnum0
-        ld a,CH_DEG
-        call pchar
+        push ix                 ; (the number printers use IX: the state was
+        call pdeg               ; always "ON STATION" until BUILD 330)
         ld a,' '
         call pchar
         ld hl,(rs_d)
@@ -102,6 +98,7 @@ radio_show:
         call div16
         ld b,2
         call pnum
+        pop ix
         ld de,s_km
         jp pstr
 

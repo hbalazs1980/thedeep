@@ -190,12 +190,16 @@ mission_end:
         call scr_close          ; the lesson / mission may end with the TAB chart open
                                 ; (its page LPT: render_view below hung Nick)
         ; a moment to see the result in the cabin
-        ld b,100
+        ld a,(frame_cnt)        ; 2,4 seconds (until BUILD 328 100 pictures: half
+        add a,120               ; a minute with the harbour in view)
+        ld b,a
 .w:     push bc
         call wait_frame
         call xc_rv_panel
         pop bc
-        djnz .w
+        ld a,(frame_cnt)
+        sub b
+        jp m,.w
         call men_load
         jp mis_end2             ; mflow.asm
 

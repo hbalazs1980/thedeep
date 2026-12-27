@@ -647,7 +647,8 @@ render_ship:
         ld hl,(rs_l)
         add hl,de
         ld a,1
-        jp hline
+        call hline              ; far away: a dash, but a hit shows (ship_lights)
+        jr .done
 .big:   ; row step = 8192 / H (table)
         ld a,(rs_h)
         ld l,a

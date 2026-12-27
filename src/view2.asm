@@ -1424,12 +1424,8 @@ map_redraw:
         ld b,17
         ld c,27
         call at_panel
-        ld a,(sub_head+1)
-        call deg_from_byte
-        ld b,3
-        call pnum0
-        ld a,FONT_DEG
-        call pchar
+        ld hl,(sub_head)
+        call pdeg
         ; scale bar (row 18): 24 px = one 8 km grid square at X1, 4 km at X2,
         ; 2 km at X4 (Balazs asked for a distance mark)
         ld b,148

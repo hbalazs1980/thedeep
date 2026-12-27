@@ -71,7 +71,7 @@ les_init:       push hl         ; training lesson start (brfl.asm)
                 ld hl,li_entry
 bf_ov:  push af
         ld a,D_BRFC
-        jr ov_go
+        jp ov_go
 ; save slot chooser (src/slots.asm, DAT slotc): A = 0 save / 1 load
 slot_pick:      push hl
                 ld hl,sl_entry
@@ -140,6 +140,9 @@ ev_plane:       push hl
                 jr ev_go
 ev_ultra:       push hl         ; a report from Malta
                 ld hl,ev_ul
+                jr ev_go
+ev_late:        push hl         ; the time for the bonus task is up
+                ld hl,ev_lt
                 jr ev_go
 ev_kind:        push hl         ; IX = ship: the picture of her kind (IX kept)
                 ld hl,ev_kd
