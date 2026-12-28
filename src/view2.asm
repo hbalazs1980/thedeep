@@ -495,6 +495,154 @@ hy_ok:  db 0
 
 
 ; ---------------------------------------------------------------------
+; the bubble wake of torpedo IX (Balázs 2026-12-29); subt.asm finds where it lies
+; on the water, here ragged pieces of foam are drawn along it
+tw_wake:
+        xor a
+        ld (tw_n),a
+        ld hl,tw_geo
+        call zq_hl
+        ld a,(tw_n)
+        or a
+        ret z
+        ld b,a
+.y:     ld d,0
+        ld e,0
+.x:     ld hl,0                 ; x (13.3)
+.st:    push bc
+        push de
+        push hl
+.r:     ld a,0                  ; C = chance
+        ld c,a
+        rlca
+        rlca
+        add a,c
+        inc a
+        ld (.r+1),a
+        ld c,a
+.a:     ld hl,0                 ; its age by its share of the wake ..
+        push de
+.ai:    ld de,0
+        ld a,h
+        add hl,de
+        ld (.a+1),hl
+        pop de
+        ld h,a
+        bit 0,b                 ; (age and width for every other piece)
+        jr nz,.old
+        push bc
+        ld a,d                  ; .. or by its distance from the torpedo, whichever
+        call tw_dist            ; is more: 0..108 = TW_LEN
+        pop bc
+.dh:    sub 0
+        jr nc,.ab
+        neg
+.ab:    add a,a
+        add a,a
+.z4:    nop
+        nop
+        cp h
+        jr nc,.am
+        ld a,h
+.am:    ld (.g+1),a
+        push bc
+        push de
+        add a,16                ; half its width: it spreads with its age ("egyre
+        ld e,a                  ; jobban szelesedjenek (valosaghuen) majd szepen
+        ld a,d                  ; tunjenek el")
+        ld d,0
+        sub HORIZON+1
+        call mul16x8
+        ld a,h
+        inc a                   ; (still to be seen far away)
+        ld (.w+1),a
+        pop de
+        pop bc
+.old:
+.g:     ld h,0
+        ld a,c                  ; whole for 180 m, then fewer and fewer pieces
+        xor d
+        and 63
+        add a,45
+        cp h
+        jr c,.nx
+        ld a,c
+        rlca
+        jr nc,.w
+        inc d
+.w:     ld l,0
+        ld a,l                  ; ragged by up to half the width
+        srl a
+        ld b,a
+        srl a
+        or b
+        ld b,a
+        ld a,c
+        rlca
+        rlca
+        and b
+        neg
+        add a,l
+        ld h,a                  ; to the left
+        ld a,c
+        rra
+        rra
+        rra
+        and b
+        neg
+        add a,l
+        ld c,a                  ; to the right
+        ld b,h
+        ld a,(.g+1)
+        cp 50                   ; the white middle is the first to go
+        pop hl
+        push hl
+        push af
+        DUP 3                   ; -> pixels
+        sra h
+        rr l
+        EDUP
+        push bc
+        ld a,2
+        call tw_ln
+        pop bc
+        pop af
+        jr nc,.nx
+        srl b
+        srl c
+.core:  ld a,3
+        call tw_ln
+.nx:    pop hl
+.xi:    ld de,0
+        add hl,de
+        pop de
+        ex de,hl
+.yi:    ld bc,0
+        add hl,bc
+        ex de,hl
+        pop bc
+        dec b
+        jp nz,.st
+        ret
+; row A of the water -> A = its distance in 16 m (X4: 64 m)
+tw_dist:
+        sub HORIZON+1
+        ld c,a
+        ld l,150
+        xor a
+        ld b,8
+.l:     sla l
+        rla
+        cp c
+        jr c,.n
+        sub c
+        inc l
+.n:     djnz .l
+        ld a,l
+        ret
+tw_n:   db 0
+
+; ---------------------------------------------------------------------
 ; outside view: the boat from the side, surface line by depth
 render_ext:
         call sky_inval_all

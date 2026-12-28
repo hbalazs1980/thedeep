@@ -173,6 +173,12 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 * **Torpedólövés után** könnyű az orr: a hajó lövésenként kb. 1 métert emelkedik (kapcsolható; alapból könnyűn KI).
 * **Olajnyom:** az 50% alá sérült gépház vagy nyomástartó test olajat szivárogtat, amelyet nappal a kísérők követhetnek (kapcsolható; alapból csak nehezen BE).
 * **Becsült helyzet:** a térkép a számított helyet mutatja, a tévedés percenként nő; helyzetpont a felszínen 3 perc alatt vagy a part közelében (kapcsolható; alapból csak nehezen BE).
+* **A torpedó nyoma a vízen:** a torpedó valósághű buboréknyomot húz: a hegye fehér és keskeny, hátrafelé szélesedik, szürkül, foltokra szakad és eltűnik; éjszaka kékesen dereng. Az ellenséges torpedóé ugyanilyen.
+
+  | Röviddel a lövés után | Később | Éjszaka | Keresztben futó torpedó |
+  |---|---|---|---|
+  | ![Lövés után](docs/img/v335_hu_wake1.png) | ![Később](docs/img/v335_hu_wake2.png) | ![Éjszaka](docs/img/v335_hu_wake3.png) | ![Keresztben](docs/img/v335_hu_wake4.png) |
+
 * **Ki veszi észre a torpedódat?** A kilövést csak az 1200 m-en belüli, lassú kísérő hallhatja meg, a buborékcsíkot nappal 400 m-ről, éjjel 200 m-ről láthatják; az esély a nehézségi szinttel nő. Találat után az 5 km-en belüli kísérők keresnek, de nem tudják, hol vagy.
 * **Finom célzás:** a kormány koppintásra 0,1 fokot, a periszkóp és az irányzék egyetlen képpontot lép; a torpedó pontosan az orr irányába fut.
 * **Hangok:** viharban és erős hullámzásban 20 m felett hallod a hajón átcsapó hullámokat, viharban a felszínen a szél süvítését is; az aknakábel csikorogva súrolja a hajótestet. Az összes zene és hangeffekt MP3-ban is meghallgatható (`hangok.zip`, `tools/jukebox.py` készíti az emulátorból).

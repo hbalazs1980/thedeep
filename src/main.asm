@@ -106,7 +106,15 @@ start:
 .datok: call key_load
         call map_y              ; the opening screen is a DAT overlay in code3's segment
         call dc_init            ; (it also seeds rnd_state)
-        jp xj_title_screen
+        ld hl,xj_title_screen
+        push hl
+        ld b,0                  ; twf.asm over the start code, which is done with
+        ld a,D_TWB
+        ld hl,twb
+        call dat_load
+        ld a,D_TWA
+        ld hl,twa
+        jp dat_load
 
 ; =====================================================================
 ;  interrupt: once per frame (VINT in LPT)
@@ -369,46 +377,6 @@ kadd2:  ld c,a
 ; so "K4" = normal (files from before), "K5" easy, "K7" hard; + 4 ("K8".."K;") = torpedo
 ; faults switched off (BUILD 304).  Since BUILD 323: 0x40 + (difficulty xor 1)
 ; + 4 torpedo faults + 8 oil trail + 16 dead reckoning
-key_load:
-        call sw_def
-        ld hl,key_magic
-        ld de,key_fname
-        ld bc,N_ACT+2
-        call file_read
-        jp nz,key_reset
-        ld hl,(key_magic)
-        ld a,l
-        sub 'K'
-        jp nz,key_reset
-        ld a,h                  ; '4'..'7' = 0x34..: bit 2 set, '8'..: clear
-        and 4
-        ld (tf_on),a
-        ld a,h
-        and 3
-        xor 1
-        ld (difficulty),a
-        bit 6,h                 ; '@'..: since BUILD 323 the three switches too
-        jr z,.old
-        ld a,h
-        and 8
-        ld (oil_sw),a
-        ld a,h
-        and 16
-        ld (dr_sw),a
-        ld a,h
-        and 32
-        ld (bow_sw),a
-        jp key_prepare
-.old:   call sw_def
-        jp key_prepare
-key_reset:
-        ld hl,key_def
-        ld de,key_bind
-        ld bc,N_ACT
-        ldir
-        ld hl,'K'+'4'*256
-        ld (key_magic),hl
-        jp key_prepare
 ; NZ if any key is redefined
 key_custom:
         ld hl,key_def
@@ -1006,6 +974,45 @@ subr_end:
         SAVEBIN "../build/dat/subr.bin",subr,subr_end-subr
         ASSERT subr_end <= WIN+(NICK_LPT&0x3FFF)
         ASSERT WIN+(NICK_MSG&0x3FFF)+10*ROWB <= subr
+
+; ---------------------------------------------------------------------
+;  subt: patrol-view overlay in SEG_VA where the pages have their LPT (0x3A00-
+;  0x3BFF), loaded by panel_init: the wakes of the torpedoes
+; ---------------------------------------------------------------------
+        ORG WIN+(NICK_PLPT&0x3FFF)
+subt:
+        INCLUDE "subt.asm"
+subt_end:
+        SAVEBIN "../build/dat/subt.bin",subt,subt_end-subt
+        DISPLAY "subt left ",/D,WIN+(NICK_PROW&0x3FFF)-subt_end
+        ASSERT subt_end <= WIN+(NICK_PROW&0x3FFF)
+; ---------------------------------------------------------------------
+;  twa, twb: fast page 0/1 code: twa from the free part of page zero up over
+;  the start code, twb over key_load and
+;  alloc_segments (both done with when they are loaded)
+; ---------------------------------------------------------------------
+        ORG 0x005C                      ; (EXOS keeps 0x30-0x5B of page 0)
+twa:
+        INCLUDE "twfa.asm"
+twa_end:
+        SAVEBIN "../build/dat/twa.bin",twa,twa_end-twa
+        DISPLAY "twa left ",/D,isr-twa_end
+        ASSERT twa_end <= isr
+        ORG key_load
+twb:
+        INCLUDE "twfb.asm"
+twb_end:
+        SAVEBIN "../build/dat/twb.bin",twb,twb_end-twb
+        DISPLAY "twb left ",/D,seg_x-twb_end
+        ASSERT twb_end <= seg_x
+        ORG WIN+0x2B20                  ; its other half, after the status line
+subu:
+        INCLUDE "subu.asm"
+subu_end:
+        SAVEBIN "../build/dat/subu.bin",subu,subu_end-subu
+        DISPLAY "subu left ",/D,WIN+(NICK_MSG&0x3FFF)-subu_end
+        ASSERT subu_end <= WIN+(NICK_MSG&0x3FFF)
+        ASSERT WIN+(NICK_STAT&0x3FFF)+10*ROWB <= subu
 
 ; ---------------------------------------------------------------------
 ;  extp: patrol-view overlay in SEG_PN behind the panel bitmap, loaded by

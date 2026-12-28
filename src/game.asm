@@ -521,6 +521,86 @@ slot_mode:  db 0            ; 0 save, 1 load (F1 / F2)
 
 ; ask EXOS for the video segments we draw into (so EXOS never puts
 ; channel buffers there); give back everything else
+key_reset:
+        ld hl,key_def
+        ld de,key_bind
+        ld bc,N_ACT
+        ldir
+        ld hl,'K'+'4'*256
+        ld (key_magic),hl
+        jp key_prepare
+
+; the wakes of the torpedoes (twfa.asm): the other buffer's wakes into this one, over the old ones too
+tw_cpy: ld hl,(tw_bo)
+        ld de,(tw_bp)
+        push hl
+        push de
+        call tw_un
+        call tw_nx
+        jr c,.n
+        ld (.w+1),a
+        neg                     ; into 8 LDIs at the right one
+        and 7
+        add a,a
+        ld (.j+1),a
+        ld a,(cur_p3)
+        xor SEG_VA^SEG_VB
+        call sc_p2
+        ld a,c
+.r:     push de
+        ld h,d
+        ld l,e
+        res 6,h
+.w:     ld bc,0
+.j:     jr .l
+.l:     DUP 8
+        ldi
+        EDUP
+        jp pe,.l
+        pop hl
+        ld c,ROWB
+        add hl,bc
+        ex de,hl
+        dec a
+        jr nz,.r
+        call map_x
+.n:     pop de
+        pop hl
+        ld bc,4
+        ldir
+        ret
+key_load:
+        call sw_def
+        ld hl,key_magic
+        ld de,key_fname
+        ld bc,N_ACT+2
+        call file_read
+        jp nz,key_reset
+        ld hl,(key_magic)
+        ld a,l
+        sub 'K'
+        jp nz,key_reset
+        ld a,h                  ; '4'..'7' = 0x34..: bit 2 set, '8'..: clear
+        and 4
+        ld (tf_on),a
+        ld a,h
+        and 3
+        xor 1
+        ld (difficulty),a
+        bit 6,h                 ; '@'..: since BUILD 323 the three switches too
+        jr z,.old
+        ld a,h
+        and 8
+        ld (oil_sw),a
+        ld a,h
+        and 16
+        ld (dr_sw),a
+        ld a,h
+        and 32
+        ld (bow_sw),a
+        jp key_prepare
+.old:   call sw_def
+        jp key_prepare
 alloc_segments:
         ld hl,seg_free
         ld (seg_fp),hl

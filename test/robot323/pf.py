@@ -20,7 +20,7 @@ if pr:
         m=re.match(r'\s*\d+\+*\s+([0-9A-F]{4})\s(?:[0-9A-F ]{0,24})?\s*([A-Za-z_][\w]*):',l)
         if m:
             n=m[2]
-            if n in('code2','code3','airc','subc','subd','subp','subq','subr','tourc','logc','carc','dmgc'): cur=n
+            if n in('code2','code3','airc','subc','subd','subp','subq','subr','subt','subu','tourc','logc','carc','dmgc'): cur=n
             L.append((cur,int(m[1],16),n))
 T={}
 for s,a,n in L: T.setdefault(s,[]).append((a,n))
@@ -68,10 +68,17 @@ SC=dict(sea=dict(),bcoast=dict(p=(8473,57630,299)),bcoastn=dict(p=(8473,57630,29
  conv=dict(ships=CV),convn=dict(ships=CV,hr=2),storm=dict(ships=CV,sea=3),rain=dict(ships=CV,sea=2,fog=3),
  peri=dict(dep=11,ships=CV),peri4=dict(dep=12,ships=CV,zoom=1),peris=dict(dep=12,ships=CV,sea=3),hydro=dict(dep=40,ships=CV),hydro0=dict(dep=40),
  warp8=dict(ships=CV,dep=40,ts=3),tab=dict(ships=CV,key='TAB'),tabc=dict(p=(8473,57630,299),key='TAB'),ext=dict(dep=40,ev=1),extb=dict(dep=40,ev=1,fl=40),extc=dict(dep=4,ev=1,fl=10))
+def TW(tw):              # four torpedoes running away from us, set back every 100 frames
+    for q in range(5):
+        for i in range(tw):
+            x=32000+15*i; y=31850-10*i; R=4570-160; e.poke('torps+%d'%(12*i+2),0,x&255,x>>8,0,y&255,y>>8,i,R&255,R>>8,0); e.poke('torps+%d'%(12*i),1)
+        e.w(100)
+SC.update({'t4_'+n:dict(SC[n],tw=4) for n in ('sea','conv','peri4','storm')})
+SC.update({'tw_'+n:dict(SC[n],tw=1) for n in ('sea','conv','peri4','storm')})
 for n in sc or SC:
-    k=dict(SC[n]); p=k.pop('p',(32000,32000,0)); key=k.pop('key',None); ev=k.pop('ev',0); fl=k.pop('fl',0); P(*p,**k); e.poke('ext_view',ev); e.poke('need_pal',1); e.poke('ext_ys_old',0xFE); fl and e.poke('floor_d',fl)
+    k=dict(SC[n]); tw=k.pop('tw',0); p=k.pop('p',(32000,32000,0)); key=k.pop('key',None); ev=k.pop('ev',0); fl=k.pop('fl',0); P(*p,**k); e.poke('ext_view',ev); e.poke('need_pal',1); e.poke('ext_ys_old',0xFE); fl and e.poke('floor_d',fl)
     if key: e.key(key,150)
-    a=e.w16('loop_cnt'); e.w(500); b=e.w16('loop_cnt'); print(n,(b-a)&65535,'depth',e.b('sub_depth+1'),flush=True)
+    a=e.w16('loop_cnt'); TW(tw); b=e.w16('loop_cnt'); print(n,(b-a)&65535,'depth',e.b('sub_depth+1'),flush=True)
     if pr:
         e.shot('s'); shutil.copy(d+'/s.png','/tmp/dt/pf_%s.png'%n)
         r=e.c('profs 100 pf.txt'); f=d+'/pf.txt'

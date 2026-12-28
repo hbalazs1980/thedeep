@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('335', '2026. dec. 29.', '29 Dec 2026',
+  ['A torpedó buboréknyomot húz a vízen: hátrafelé szélesedik, szürkül, foltokra szakad és eltűnik; éjszaka kékesen dereng (11)',
+   'Gyorsabb rajzolás: egy futó torpedóval nyílt tengeren simább a kép, mint eddig (11)'],
+  ['Torpedoes draw a wake of bubbles: it widens towards its end, turns grey, breaks up and is gone; at night it shimmers pale blue (11)',
+   'Faster drawing: with one torpedo running on the open sea the picture moves more smoothly than before (11)']),
  ('334', '2026. dec. 28.', '28 Dec 2026',
   ['A hidrofonon is látszik a kikötő (dokk) távolsága és iránya; a TÉRKÉPJELÖLÉSEK kapcsolja (6)',
    'A külső nézetben látszik a tengerfenék, ha közel van, vagy ha leértünk (7)',

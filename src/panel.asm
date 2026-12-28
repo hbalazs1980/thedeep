@@ -31,11 +31,16 @@ panel_init:
         ld b,SEG_PN
         ld hl,extp
         call dat_load
+        ld a,D_SUBT             ; the torpedoes' wakes (subt.asm)
+        ld hl,subt
+        call .va
+        ld a,D_SUBU
+        ld hl,subu
+        call .va
         ld a,(lang)             ; row 13 (RADAR / ECHO lamps) and the row gaps
         add a,D_PROW_HU
-        ld b,SEG_VA
         ld hl,WIN+(NICK_PROW&0x3FFF)
-        call dat_load
+        call .va
         ld a,SEG_PN
         ld (cur_p3),a
         out (0xB3),a
@@ -89,6 +94,8 @@ panel_init:
         ld a,16                 ; draw every gauge once
         ld (ps_force),a
         ret
+.va:    ld b,SEG_VA
+        jp dat_load
 
 ; row, col, fg, bg, string
 panel_labels:

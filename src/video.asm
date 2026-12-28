@@ -285,6 +285,7 @@ hline_lim: cp 200               ; 192 while the TAB chart is drawn (map_redraw)
         jr c,.t2
         ld (hl),a
 .t2:    pop hl
+hline_cl:                       ; hl_col and hl_y are set, the row is good (twfa.asm)
         bit 7,d
         jr z,.x0ok
         ld de,0

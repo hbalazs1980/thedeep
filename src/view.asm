@@ -183,6 +183,7 @@ render_view:
         ld a,(view_mode)
         or a
         jr nz,.hy
+        call tw_upd             ; twf.asm: are the wakes drawn anew this time?
         call draw_periscope
         call view_overlay
         call rain_draw
@@ -473,7 +474,8 @@ draw_periscope:
         or a
         jr z,.draw
         djnz .pass
-.draw:  ld a,(vis_n)
+.draw:  call draw_torp_wakes    ; first, so that the hulls hide what is behind them
+        ld a,(vis_n)
         or a
         jr z,.ret
         ld b,a
@@ -489,8 +491,7 @@ draw_periscope:
         pop bc
         inc hl
         djnz .dl
-.ret:   call draw_torp_wakes
-        call draw_plane
+.ret:   call draw_plane
         ld a,(title_mode)
         or a
         ret nz
@@ -940,71 +941,6 @@ scl_get:
         ld a,(hl)
         ret
 
-; torpedo wakes: short white streaks below the horizon
-draw_torp_wakes:
-        ld ix,torps
-        ld b,MAX_TORP
-.lp:    push bc
-        ld a,(ix+0)
-        or a
-        jr z,.nx
-        call obj_delta
-        push de
-        push hl
-        call approx_dist
-        ld (tw_d),hl
-        pop hl
-        pop de
-        call atan2
-        ld de,(view_brg)
-        or a
-        sbc hl,de
-        push hl
-        call abs_hl
-        ld de,0x1400
-        or a
-        sbc hl,de
-        pop hl
-        jr nc,.nx
-        ld b,5
-        ld a,(zoom)
-        or a
-        jr z,.s
-        ld b,3
-.s:     sra h
-        rr l
-        djnz .s
-        ld de,160
-        add hl,de
-        push hl
-        ; y = horizon + 600/dist
-        ld hl,(tw_d)
-        ld de,40
-        or a
-        sbc hl,de
-        add hl,de
-        jr nc,.dk
-        ld hl,40
-.dk:    ex de,hl
-        ld hl,2400
-        call div16
-        ld a,l
-        add a,HORIZON+1
-        cp VIEW_H-1
-        jr c,.yk
-        ld a,VIEW_H-1
-.yk:    ld b,a
-        pop de
-        ld hl,6
-        add hl,de
-        ld a,3
-        call hline
-.nx:    pop bc
-        ld de,TP_SIZE
-        add ix,de
-        djnz .lp
-        ret
-
 ; ---------------------------------------------------------------------
 draw_reticle:
         ; the reticle is redrawn in place every frame: keep it out of the
@@ -1179,7 +1115,6 @@ vbar:   ld de,ROWB-1
         ret
 
 rt_step:    dw 0
-tw_d:       dw 0
 rs_y:       db 0
 rs_x0:      db 0
 rs_x1:      db 0
