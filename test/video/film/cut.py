@@ -5,13 +5,13 @@ S = '/tmp/nv/seg/'; O = '/tmp/nv/cut/'; os.makedirs(O, exist_ok=True); FONT = '/
 B = os.environ.get('BUILD', '313')
 K = lambda *t: ('card',) + t
 P = [K('THE DEEP', 'Tengeralattjáró-szimulátor Enterprise 128-ra', 'Málta, 1940–1944 · bemutató · BUILD ' + B),
- ('splash', 0, 125), ('menu', 0, 440), ('cine',), ('brief',),
+ ('splash', 0, 125), ('menu',), ('cine',), ('brief',),
  K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('echo',), ('bot', 170, None),
  K('Hírek a konvojról', 'titkosszolgálati jelentés érkezik'), ('ultra',),
- K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',),
- K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc', 80, None),
+ K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',), ('far',),
+ K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc', 80, None), ('oil',),
  K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air', 0, 690), ('wx_calm',), ('wx_gale',), ('wx_fog',),
- K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('nhit', 0, 90), ('nhit', 440, None), ('train',),
+ K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('dr1',), ('dr2', 110, None), ('nhit', 0, 90), ('nhit', 440, None), ('train',),
  K('Különleges bevetések', 'hat egyedi feladat külön kitüntetésekért'), ('list',), ('photo',), ('mines',), ('char',), ('char2', -390, None), ('raid', 130, None), ('raid2',),
  K('Hazatérés', 'értékelés, újság, kitüntetések'), ('deb',), ('route0',), ('route',), ('news',), ('uni',), ('flag',),
  K('THE DEEP', 'Enterprise 128 · 128 KB RAM-tól · magyar és angol nyelven', '35 karrierküldetés · 6 különleges bevetés · 10 kiképzési lecke')]
@@ -19,7 +19,7 @@ SOFT = {'splash', 'menu', 'deb', 'route0', 'route'}          # no cut mark betwe
 V = ['-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '25', '-video_track_timescale', '12800', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2']
 run = lambda a: subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y'] + a, check=True)
 def text(n, i, t, size, col, y, en=''):
-    f = O + '%s_%d.txt' % (n, i); open(f, 'w').write(t); return "drawtext=fontfile=%s:textfile=%s:fontsize=%d:fontcolor=%s:x=(w-text_w)/2:y=%s%s" % (FONT, f, size, col, y, en)
+    f = O + '%s_%d.txt' % (n, i); open(f, 'w').write(t); return "drawtext=expansion=none:fontfile=%s:textfile=%s:fontsize=%d:fontcolor=%s:x=(w-text_w)/2:y=%s%s" % (FONT, f, size, col, y, en)
 def piece(a):
     k, p = a; n = 'p%02d' % k; f = O + n + '.mp4'
     if p[0] == 'card':

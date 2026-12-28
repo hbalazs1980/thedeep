@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 332: soft sunbeams in the picture of the lost boat (his wish of 2026-12-28 on the PC outside view, "a ep128 szálon is, ha ott van olyan")
+- The outside view of the EP has no light rays; the only ones were the three broken lines of sunk.bin: tools/pics.py `_beams` (solid middle, checkered edge, one shade lighter than the water).  pics.py is exec'd by gen.py: its loops share gen.py's names (a loop variable `w` broke the build), so keep new code in functions.
+- test/doc/gen332.py lang [ram file] shoots the picture.  test/video/film: scenes of the film of BUILD 331 (s_real.py: far hit, oil, dead reckoning); the plane's bearing is pl_b16 (pa_brg is gone).
+
 ## BUILD 331: ÁLLAPOT / STATE instead of SÉRÜL. / DAMAGE (his "nem a serules a 25% pl, hanem az allapot")
 - panel.asm ps_dmg: the tube shows 255 - 2.5 * damage (full = intact, empty = sunk), red from damage 40 on as before.  D page title A HAJÓ ÁLLAPOTA / CONDITION REPORT, key lists, lessons 7 and 9, the tour and the hint likewise.  Messages of an event stay (SÉRÜLÉS! VÍZBETÖRÉS!).  The variable is still `damage`.
 - test/doc/patchcond.py redraws label, tube and titles in the older manual pictures; test: test/robot323/st.py.

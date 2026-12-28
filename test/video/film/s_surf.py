@@ -19,8 +19,8 @@ if part == 'sch':                                            # schooner and deck
     F.sec(9); F.end()
 if part == 'air':                                            # Lewis gun against a bomber
     e = game(1024, 'hu', 9, 'vai'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 12); boat(e, X, X, 0, 4); quiet(e)
-    A = lambda: e.pk3('pa_st', 17)
-    x, y = X + 500, X - 4200; P3(e, 'pa_st', 1, 0, 0, 60, 0, 16, int(os.environ.get('TY', '1')), 0, 128, 0, 0, x & 255, x >> 8, y & 255, y >> 8)
+    A = lambda: (lambda q: q[:2] + [e.b('pl_b16+1')] + q[2:])(list(e.pk3('pa_st', 16)))
+    x, y = X + 500, X - 4200; P3(e, 'pa_st', 1, 0, 60, 0, 16, int(os.environ.get('TY', '1')), 0, 128, 0, 0, x & 255, x >> 8, y & 255, y >> 8)
     F.start('air', 'Riadó, bombázó! J: Lewis-géppuska'); F.until(lambda: A()[1] and (A()[4] | A()[5] << 8) < 3300, 600); print(F.f, A()); e.poke('peri_rel', 0, A()[2]); F.key('J', 20); F.cap('Z / X és ↑ ↓: célzás, SPACE nyomva tartva: tűz'); fire = 0; s0 = e.b('air_k')
     for i in range(900):
         a = A(); d = a[4] | a[5] << 8

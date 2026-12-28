@@ -20,7 +20,7 @@ if part == 'dc':
         if i % 5 == 0:
             e.poke('sub_depth', 0, 34); e.poke('sub_vz', 0, 0); e.poke('ballast', 128); e.poke('oxygen', 0xFF, 0xFF)
             if hunt and e.b('ships+1') == 1: e.poke('ships+28', 0); e.poke('ships+13', X & 255, X >> 8, X & 255, X >> 8)
-        c = e.peek('sec_cond', 6)                                 # damage = sum(100-c)/3: she must not sink in the film
+        c = e.peek('sec_cond', 6)                                 # damage = sum(100-c)/2: she must not sink in the film
         if min(c) < 65: e.poke('sec_cond', *[max(v, 65) for v in c])
     hunt = True; F.start('dc', 'Halljuk a csavarzajt: egy romboló halad el felettünk'); L = []
     def tr():
@@ -31,5 +31,5 @@ if part == 'dc':
     for k, (al, ab, st) in enumerate(((4, 5, 28), (-10, -4, 37), (-22, 4, 32), (-34, -4, 40))): drop(4 + k, al, ab, st); F.r(22, keep)
     for q in range(4): F.sec(4, keep); tr()
     print(*L[::12], sep='\n'); print(L[-1])
-    F.cap('5: olajat lökünk ki, hogy azt higgyék, elsüllyedtünk'); hunt = False; n = e.b('rl_n'); F.key('5' if 0 else 'K5', 20); F.sec(12, keep); tr(); print(L[-1]); F.cap('D: sérülésjelentés'); F.key('D', 125); F.end()
+    F.cap('5: olajat lökünk ki, hogy azt higgyék, elsüllyedtünk'); hunt = False; n = e.b('rl_n'); F.key('5' if 0 else 'K5', 20); F.sec(12, keep); tr(); print(L[-1]); F.cap('D: a hajó állapota részenként, 100% az ép'); F.key('D', 125); F.end()
 print('done', flush=True); e.p.kill()

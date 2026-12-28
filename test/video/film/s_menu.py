@@ -16,8 +16,11 @@ if part == 'menu':                                           # opening screen, m
         if e.sel() == 4: break
         F.key('DOWN', 9)
     F.cap('Beállítások: minden segítség külön kapcsolható'); F.key('SPACE', 30)
-    for _ in range(6): F.key('DOWN', 14)
-    F.sec(1); F.end(); e.key('ESC', 200); print(e.sel())
+    for _ in range(2):
+        go(6); F.r(8); F.key('SPACE', 30)
+    F.cap('3. oldal: a valósághű nehézségek is ki-be kapcsolhatók')
+    for _ in range(3): F.key('DOWN', 22)
+    F.sec(2); F.end(); e.key('ESC', 200); print(e.sel())
 if part == 'brief':
     e = game(1024, 'hu', 4, 'vbr', stop='menu'); F = Film(e); e.goto(0); e.key('SPACE', 300); e.key('SPACE', 1500)
     F.start('brief', 'Eligazítás a karrierküldetés előtt, saját zenével'); F.sec(6); F.key('SPACE', 40); F.cap('A parancs: feladat, időkeret, bónuszfeladat'); F.sec(4); F.end()

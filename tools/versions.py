@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('332', '2026. dec. 28.', '28 Dec 2026',
+  ['Az elsüllyedt hajó képén a vízbe hatoló napfény lágy szélű, a mélységgel elhalványuló sugár a kemény, szaggatott vonalak helyett (4)'],
+  ['In the picture of the lost boat the sunlight falls in soft-edged beams that fade with the depth, instead of hard broken lines (4)']),
  ('331', '2026. dec. 27.', '27 Dec 2026',
   ['A műszerfalon és a D lapon SÉRÜLÉS helyett ÁLLAPOT: 100% az ép hajó, és a műszerfal csíkja is ennek megfelelően fordult meg (tele = ép) (5, 10)'],
   ['STATE instead of DAMAGE on the panel, CONDITION REPORT on the D page: 100% is an undamaged boat, and the bar of the panel is turned round to match (full = undamaged) (5, 10)']),

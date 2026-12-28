@@ -28,7 +28,7 @@ if part == 'att':
     F.sec(6, keep); print('sink', e.b('ships+12'), e.b('ships')); F.end()
     for i in range(400):
         keep(i * 5); e.w(10)
-        if e.b('ships+12') > int(os.environ.get('SK', '60')) or not e.b('ships'): break
+        if e.b('ships+12') > int(os.environ.get('SK', '125')) or not e.b('ships'): break
     a = deg(sx(0), e.w16('ships+6') - X); e.poke('peri_rel', 0, int(a * 256 / 360) & 255); quiet(e); e.w(10); print('sink', e.b('ships+12'), a)
     print('CB',CB); F.start('sink', 'Kicsivel később: a teherhajó a hullámok alá merül')
     F.until(lambda: not e.b('ships') or e.b('ships') == 0, 500, keep); F.sec(2, keep); print('end', e.b('ships+12'), F.f, e.w16('score_t')); F.end()

@@ -193,12 +193,18 @@ for y in range(PH):
     wc = WAT[min(3, y * 4 // 110)]
     for x in range(PW):
         s[y][x] = wc
-# light rays
-for y in range(0, 90):
-    for k in (30, 75, 120):
-        x = k + y // 3
-        if 0 <= x < PW and (y // 2) % 3 != 0:
-            s[y][x] = WAT[max(0, min(3, y * 4 // 110) - 1)]
+# sunlight through the waves: soft-edged beams, dithered, wider and fainter with the depth
+# (Balázs 2026-12-28 on hard stripes: "ezek a ferde sávok mik?")
+COL['wl'] = nick(0, 3, 2)
+def _beams():
+    for y in range(0, 96):
+        for x in range(PW):
+            for x0, lean, wd in ((16, .34, 7), (68, .40, 9), (118, .46, 6)):
+                e = abs(x - x0 - y * lean) / (wd * (1 - y / 190.0))        # 0 = middle, 1 = edge; narrower below
+                if e < (.62 if y < 70 else .3) or e < 1 and (x + y) & 1:
+                    k = min(3, y * 4 // 110)
+                    if y < 84 or (x + y) & 1: s[y][x] = WAT[k - 1] if k else 'wl'
+_beams()
 # seabed
 for x in range(PW):
     h = 120 + int(6 * math.sin(x / 13.0) + 3 * math.sin(x / 5.0))
