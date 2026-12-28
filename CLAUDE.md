@@ -936,6 +936,12 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 333 (Balázs 2026-12-28 21:51-21:53: "a rádióüzeneteket a TAB térképnézetben látjuk?", "de miért nem itt alatta jelenjen meg?", "A 0.5 fokonkénti fordulás még mindig túl nagy lépték")
+- Message row below the chart: `map_mrow` (logst.asm, code3; map_open calls it through yc_hl right after scr_lpt, SEG_VA mapped) moves the lower empty lines and the sync tail of the page LPT up by one entry and puts the game's own LPT entry of the message row (LPT_E_MSG) before them; post_msg needs nothing.  map_step calls msg_tick 3 times a second (about 6 s).
+  The page LPT of the chart now ends 32 bytes into NICK_PROW (tourc.asm clears from there on).
+- Rudder tap = 18 units (0.1 degree) at X1 and X4 (sim.asm).  code3 is 25 B longer: CI_BASE in tools/cine.py must equal ci_data.
+- Tests: test/robot323/mapm.py ram lang, maptour.py lang ram, tap.py ram.  Picture: test/doc/gen333.py.  Room: code2 24, code3 5.
+
 ## BUILD 332: soft sunbeams in the picture of the lost boat (his wish of 2026-12-28 on the PC outside view, "a ep128 szálon is, ha ott van olyan")
 - The outside view of the EP has no light rays; the only ones were the three broken lines of sunk.bin: tools/pics.py `_beams` (solid middle, checkered edge, one shade lighter than the water).  pics.py is exec'd by gen.py: its loops share gen.py's names (a loop variable `w` broke the build), so keep new code in functions.
 - test/doc/gen332.py lang [ram file] shoots the picture.  test/video/film: scenes of the film of BUILD 331 (s_real.py: far hit, oil, dead reckoning); the plane's bearing is pl_b16 (pa_brg is gone).

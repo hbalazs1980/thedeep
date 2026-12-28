@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('333', '2026. dec. 28.', '28 Dec 2026',
+  ['Üzenetsor a teljes térkép (TAB) alatt: a rádióüzenetek és a legénység jelentései nyitott térképnél is látszanak (7)',
+   'Finomabb kormányzás: egy koppintás 0,1 fok minden nagyításnál (eddig fél, X4-en negyed fok) (10)'],
+  ['A message row below the full chart (TAB): radio messages and reports of the crew can be read with the chart open (7)',
+   'Finer steering: a tap turns 0.1 degree at every magnification (before, half a degree, a quarter at X4) (10)']),
  ('332', '2026. dec. 28.', '28 Dec 2026',
   ['Az elsüllyedt hajó képén a vízbe hatoló napfény lágy szélű, a mélységgel elhalványuló sugár a kemény, szaggatott vonalak helyett (4)'],
   ['In the picture of the lost boat the sunlight falls in soft-edged beams that fade with the depth, instead of hard broken lines (4)']),

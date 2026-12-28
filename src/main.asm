@@ -468,7 +468,7 @@ K_DOWN  equ 0x39
 K_RIGHT equ 0x3A
 K_UP    equ 0x3B
 K_LEFT  equ 0x3D
-RUD_HOLD equ 10                 ; frames: tap = half a degree, longer = hard rudder (turn.asm)
+RUD_HOLD equ 10                 ; frames: tap = 0.1 degree, longer = hard rudder (turn.asm)
 K_ENTER equ 0x3E
 K_M     equ 0x40
 K_L     equ 0x34

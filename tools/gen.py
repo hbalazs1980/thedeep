@@ -400,7 +400,7 @@ STRINGS = [
  ('r_5', 'SORHAJÓKAPITÁNY', 'CAPTAIN'),
  # ---- tutorial
  ('t_0', '@C @D: KORMÁNY. FORDULJ EL!', '@C @D: RUDDER. TURN THE BOAT!'),
- ('u_0', 'KOPP: FÉL FOK, TARTVA: TELJES', 'TAP: HALF DEGREE, HOLD: FULL'),
+ ('u_0', 'KOPP: 0,1 FOK, TARTVA: TELJES', 'TAP: 0.1 DEGREE, HOLD: FULL'),
  ('t_1', '@A: GÉPTÁVÍRÓ ELŐRE: LASSÚ!', '@A: TELEGRAPH AHEAD: SLOW!'),
  ('u_1', 'EGY NYOMÁS EGY FOKOZAT', 'EACH PRESS IS ONE STEP'),
  ('t_2', '@A @A: FÉL, AZTÁN TELJES GŐZ!', '@A @A: HALF, THEN FULL SPEED!'),

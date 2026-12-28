@@ -850,6 +850,8 @@ map_open:
         inc hl
         djnz .p
         call scr_lpt
+        ld hl,map_mrow          ; the message row below the key row (logst.asm)
+        call yc_hl
         MAPSEG SEG_PN
         ; compass rose
         xor a
@@ -1083,6 +1085,9 @@ map_step:
         sub b
         cp 50
         ret c
+        call msg_tick           ; a message stays for about 6 s
+        call msg_tick
+        call msg_tick
         xor a                   ; only the rows our markers touched
         jr map_redraw
 map_draw:

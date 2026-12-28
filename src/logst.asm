@@ -186,3 +186,21 @@ ov_go:  ld (.d+1),a
         pop bc
         pop af
         ret
+
+; the full chart (TAB): the message row of the bridge below the key row (Balázs
+; 2026-12-28 "de miért nem itt alatta jelenjen meg?"): the game's own line for it
+; goes into the page LPT before the lower empty lines (26 -> 16)
+MR_AT   equ WIN+(NICK_PLPT&0x3FFF)+16+16*SCR_BANDS
+MR_LEN  equ 16+LPT_REST_LEN-16*LPT_NREST        ; empty lines + sync tail
+map_mrow:                       ; (right after scr_lpt: SEG_VA is mapped)
+        ld hl,MR_AT+MR_LEN-1
+        ld de,MR_AT+MR_LEN+15
+        ld bc,MR_LEN
+        lddr
+        ld hl,WIN+(LPT_E_MSG&0x3FFF)
+        ld de,MR_AT
+        ld c,16                 ; (B = 0)
+        ldir
+        ld a,256-16
+        ld (de),a
+        ret

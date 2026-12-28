@@ -104,7 +104,7 @@ rud_df  equ $-1
         or a
         sbc hl,de
         ld (rud_pool),hl
-        ld hl,(rud_bud)         ; kept from before: one tap (1 degree)
+        ld hl,(rud_bud)         ; kept from before: one tap
         ld bc,182
         sbc hl,bc
         jr c,.s
@@ -117,7 +117,7 @@ rud_df  equ $-1
 handle_input:
         call sh_tick            ; shell.asm
         ; --- held keys ---
-        ; rudder: a tap = half a degree (X4: a quarter), held for RUD_HOLD
+        ; rudder: a tap = 0.1 degree, held for RUD_HOLD
         ; frames = hard rudder (turn rate by speed)
         xor a
         ld (rudder),a
@@ -157,12 +157,8 @@ handle_input:
         ld (rud_want),hl
         jr .vt
 .st:    ld (hl),a                       ; 0; the tap
-        ld a,(zoom)
-        or a
-        ld de,91
-        jr z,.z1
-        ld de,46
-.z1:    ld hl,(rud_want)
+        ld de,18                ; 0.1 degree, the last figure shown (Balázs
+        ld hl,(rud_want)        ; 2026-12-28; before: 0.5, X4 0.25)
         dec c
         jr z,.rs
         or a
