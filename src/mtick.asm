@@ -96,6 +96,7 @@ tut_go: ld a,(tut_step)
 ; ---------------------------------------------------------------------
 ; echo sounder (Type 758N): while on, one sample every 8 game seconds into
 ; echo_buf (seabed, own depth) and every 4th sample the water under the keel.
+        ASSERT high echo_dm == high (echo_dm+15) && ECHO_N == 128
 echo_tick:
         ld a,(echo_on)
         or a
@@ -122,7 +123,29 @@ echo_tick:
         inc hl
         ld a,(sub_depth+1)
         ld (hl),a
+        ld hl,(sub_spd)         ; the way run, for the L page's axis (echo.asm)
+        bit 7,h
+        call nz,neg_hl
+        ld a,33
+        call mulfrac            ; knots x 8 s in 1/8 m
+        ld de,(echo_od)
+        add hl,de
+        ld (echo_od),hl
         ld a,(echo_pos)
+        rrca
+        rrca
+        rrca
+        rrca
+        cp ECHO_N/16
+        jr nc,.nb
+        add a,a                 ; before every 16th sample
+        ld hl,echo_dm
+        add a,l
+        ld l,a
+        ld (hl),e
+        inc hl
+        ld (hl),d
+.nb:    ld a,(echo_pos)
         inc a
         and ECHO_N-1
         ld (echo_pos),a

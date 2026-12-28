@@ -217,6 +217,16 @@ draw_hydro:
         call pstr
         xor a
         ld (lbl_on),a
+        ; the dock's distance and bearing as on the bridge (Balázs 2026-12-28 "A
+        ; hidrofon nézetben is lássuk"): two loops of 32, once in each buffer
+        ld a,(loop_cnt)
+        and 30
+        jr nz,.ndk
+        ld a,(aid_map)
+        or a
+        ld hl,port_lbl.mk
+        call nz,yc_hl
+.ndk:
         ; baseline + ticks: when the picture was cleared, else every 8th
         ; loop (a bubble may have left a hole)
         ld a,(WIN+105*ROWB)
@@ -499,52 +509,10 @@ render_ext:
         ld hl,rad_render
         jp yc_hl
 .nrad:
-        ; true scale: the sprite is ~2.8 px per metre, so the boat sinks
-        ; 3 rows per metre (offset 3*depth-8, 0 near the surface: the keel
-        ; row is then about at the real keel depth, the tower top at d-7.4 m);
-        ; after EXT_SINK rows the camera follows it down
-        ld a,(sub_depth+1)
-        ld c,a
-        ld l,a
-        ld h,0
-        ld e,l
-        ld d,h
-        add hl,hl
-        add hl,de               ; 3 * depth
-        ld de,-8
-        add hl,de
-        jr c,.p
-        ld hl,0
-.p:     ld a,h
-        or a
-        jr nz,.big
-        ld a,l
-        cp EXT_SINK
-        jr c,.sk
-.big:   ld a,EXT_SINK
-.sk:    add a,EXT_Y0
-        ld (ext_by),a           ; boat centre row
-        ex de,hl                ; DE = offset
-        ld l,a
-        ld h,0
-        or a
-        sbc hl,de               ; surface row = boat row - offset
-        ld a,l
-        jr nc,.ys
-        ld a,0xFF               ; surface above the picture
-.ys:    ld (ext_ys),a
-        ld hl,ext_ys_old
-        ld a,c
-        cp (hl)
-        jr nz,.np
-        ld a,(need_pal)
-        or a
-        jr z,.pok
-.np:    ld (hl),c
-        ld hl,ext_palette       ; (extp.asm)
-        ld a,SEG_PN
+        ld hl,ext_geo           ; where the boat, the surface and the bottom are,
+        ld a,SEG_PN             ; and the palette (extp.asm)
         call zc_go
-.pok:   ld a,VIEW_H
+        ld a,VIEW_H
         call vclear
         ld a,255
         ld (hl_ymin),a
@@ -812,12 +780,12 @@ render_ext:
 
 
 ; Lewis gun on the bridge, only while it is shipped for action: code3
-; gun_tick writes 0x80 here (stowed: the table ends) or -20 (first row)
-ext_lew: db 0x80, 7, 12, 1          ; pan magazine
-        db -19, 5, 16, 1            ; gun, muzzle forward
-        db -18, 10, 12, 1           ; pillar
-        db -17, 10, 12, 1
-        db 0x80
+; gun_tick writes 0x20 here (row -20, colour 1) or 0xFF (stowed: the table ends)
+ext_lew: db 0xFF, 7, 12             ; pan magazine
+        db 0x21, 5, 16              ; gun, muzzle forward  (packed rows: extp.asm HROW)
+        db 0x22, 10, 12             ; pillar
+        db 0x23, 10, 12
+        db 0xFF
 
 EXT_Y0      equ 52              ; boat row when surfaced (= surface row)
 EXT_SINK    equ 60              ; rows the boat sinks in the picture (~22 m)
@@ -828,6 +796,7 @@ wash_ym:    db 0
 ext_by:     db EXT_Y0
 ext_shared: db EXT_C1, EXT_C2, EXT_C3
 ext_ys_old: db 0xFE
+ext_odo:    dw 0                ; pixels run ahead, 8.8 (sim.asm): the bottom goes by
 ext_pal:    ds NB_VIEW
 
 ; ---------------------------------------------------------------------

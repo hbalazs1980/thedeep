@@ -642,6 +642,15 @@ sub_tick:
         call helm
 .rd:
         ; --- move ---
+        ld hl,(sub_spd)         ; (0.5 m a tick and knot, 3 pixels a metre: x 1.5)
+        ld d,h
+        ld e,l
+        sra d
+        rr e
+        add hl,de
+        ld de,(ext_odo)
+        add hl,de
+        ld (ext_odo),hl
         ld hl,(sub_spd)
         ld a,(sub_head+1)
         bit 7,h

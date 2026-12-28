@@ -161,7 +161,9 @@ dcs:        ds MAX_DC*DC_SIZE
 ; render lists
 vis_n:      db 0
 vis_list:   ds MAX_SHIPS
-bubbles:    ds 16
+echo_dm:    ds 16           ; the way run (1/8 m) before every 16th sample of echo_buf
+                            ; (mtick.asm, echo.asm; an unused 16 bytes until BUILD 333: the
+                            ; save keeps its size)
 conv_obj:   ds 8
 tod_idx:    db 12
 cs_dir:     db 0
@@ -192,7 +194,7 @@ rep_y:      dw 0
 atk_sig:    db 0            ; attack signal given
 radio_q:    db 0            ; queued radio message (received at periscope depth)
 radio_ix:   dw ships
-radio_arg:  dw 0
+echo_od:    dw 0            ; the way run while the echo sounder records (1/8 m); in place of an unused word
 stat_i:     db 0
 cs_ft:      db 0            ; forced tankers left while spawning
 tut_step:   db 0
@@ -343,6 +345,9 @@ fk_eng: db 0                    ; (here and not in code2: alin.asm clears them, 
 fk_out: db 0                    ; mapped then)
 hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ; not saved, kept by new_game_state
+ech_z:      db 0            ; zoom step of the L page (echo.asm)
+mm_pr:      db 0            ; PROGRESS menu: 1 + the line whose page is open (setm.asm; code3 is
+                            ; loaded anew after a page)
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
 tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu

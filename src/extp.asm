@@ -21,11 +21,16 @@ ex_build:
         ld hl,ex_ph             ; (view2.asm)
         ld a,(hl)
         inc (hl)
-        cp MAX_DC
+        cp MAX_DC+2
         jp z,ex_hull
         push ix
         ld de,dat_buf
         ld (ex_row.wp+1),de
+        sub 2
+        jr nc,.nf
+        call ex_floor           ; first the bottom, left and right half
+        jr .out
+.nf:
         cp 2*MAX_DC+1
         jr c,.c
         ld (hl),0
@@ -48,6 +53,102 @@ ex_build:
 .out:   ld hl,(ex_row.wp+1)
         ld (hl),0x80
         pop ix
+        ret
+; ---- the bottom (Balázs 2026-12-28: "oldalnézetben (v) látszódjon a tengerfenék, ha
+; közel van, vagy ha leértünk").  Its body is the palette's (ext_palette: the bands
+; below row ext_fr); here a dark edge down to the next band, low mounds on it and
+; ripples below, wider towards us.  They have places on a ring of 256 pixels that goes
+; by as we run.  A = 0xFE, 0xFF: the left, the right half
+ex_floor:
+        ld hl,80
+        rra
+        jr nc,.l
+        ld l,240
+.l:     ld (ex_cx+1),hl
+        ld a,(ext_odo+1)
+        add a,l
+        ld (.sc+1),a
+        ld a,(ext_fr)
+        cp VIEW_H+4
+        ret nc
+        ld de,0xB050            ; -80 .. 80
+        ld c,1
+.rm:    call ex_row
+        ld b,a
+        and 3
+        ld a,b
+        jr nz,.rm
+        ld ixl,37
+        ld b,5
+.h:     call .nx
+        jr nc,.hn
+        and 15
+        add a,8
+        call .wd
+        push bc
+        ld b,3
+        ld a,(ext_fr)
+.h1:    dec a
+        call ex_row
+        dec a
+        inc d
+        inc d
+        inc d
+        dec e
+        dec e
+        dec e
+        djnz .h1
+        pop bc
+.hn:    djnz .h
+        ld a,(ext_fr)
+        add a,5
+.r:     ld ixh,a
+        call .nx
+        jr nc,.rn
+        ld a,(ext_fr)
+        ld e,a
+        ld a,ixh
+        sub e
+        rrca
+        rrca
+        rrca
+        and 7
+        add a,2
+        call .wd
+        ld a,ixh
+        call ex_row
+.rn:    ld a,ixh
+        add a,3
+        cp VIEW_H
+        jr c,.r
+        ret
+; the next place: D = x from the centre, A = a number, C: near this half
+.nx:    ld a,ixl
+        ld e,a
+        add a,a
+        add a,a
+        add a,e
+        add a,71
+        ld ixl,a
+.sc:    sub 0
+        add a,100
+        cp 200
+        ret nc
+        sub 100
+        ld d,a
+        ld a,ixl
+        rrca
+        rrca
+        rrca
+        scf
+        ret
+; D .. E = D -+ A
+.wd:    ld l,a
+        add a,d
+        ld e,a
+        ld a,d
+        sub l
+        ld d,a
         ret
 ex_dc:  push bc
         call obj_delta
@@ -276,22 +377,57 @@ ex_hull:
         pop hl
         pop bc
         djnz .s
-        ld hl,ext_lew           ; stowed: its first byte is 0x80
+        ld hl,ext_lew           ; stowed: its first byte is 0xFF
         call ex_cp
         ld a,0x80
         ld (de),a
         pop ix
         ret
-ex_cp:  ld a,(hl)
-        cp 0x80
+ex_cp:  ld a,(hl)               ; packed rows (HROW) -> dy, x0, x1, colour
+        inc hl
+        cp 0xFF
         ret z
+        push af
+        and 31
+        sub 20
+        ld (de),a
+        inc de
         ldi
         ldi
-        ldi
-        ldi
+        pop af
+        rlca
+        rlca
+        rlca
+        and 7
+        cp 5
+        jr nz,.n5
+        push hl                 ; a row of a hole: its torn rim first
+        ld h,d
+        ld l,e
+        dec hl
+        ld b,(hl)
+        inc (hl)
+        inc (hl)
+        dec hl
+        ld c,(hl)
+        dec (hl)
+        dec (hl)
         dec hl
         ld a,(hl)
+        ex de,hl
+        ld (hl),2
         inc hl
+        ld (hl),a
+        inc hl
+        ld (hl),c
+        inc hl
+        ld (hl),b
+        inc hl
+        ex de,hl
+        pop hl
+        xor a
+.n5:    ld (de),a
+        inc de
         cp 4                    ; a plate gone from the outline: the water line
         jr nz,ex_cp             ; shows there in its row
         push hl
@@ -408,10 +544,106 @@ rad_prof:
         djnz .l
         ld hl,air_st            ; the patrol plane (code2 vars) for code3
         ld de,rad_air
-        ld bc,6
+        ldi
+        ldi
+        ld a,(air_brg)
+        ld (de),a
+        inc de
+        ld bc,3
         ldir
         ret
 
+; ---- outside view: true scale, the sprite is ~2.8 px per metre, so the boat sinks
+; 3 rows per metre (offset 3*depth-8, 0 near the surface: the keel row is then
+; about at the real keel depth, the tower top at d-7.4 m); after EXT_SINK rows the
+; camera follows it down.  From 25 m above the bottom she is held higher in the
+; picture, so that the bottom comes into it at about 15 m
+ext_geo:
+        ld hl,ext_fd            ; the bottom changes by cells of the map: 1 m a picture
+        ld a,(ext_ys_old)       ; (0xFE: the view has just been opened)
+        cp 0xFE
+        ld a,(floor_d)
+        jr z,.sn
+        cp (hl)
+        jr z,.sn
+        ld a,(hl)
+        inc a
+        jr nc,.sn
+        sub 2
+.sn:    ld (hl),a
+        ld hl,sub_depth+1
+        ld c,(hl)
+        sub c
+        jr nc,.c
+        xor a
+.c:     ld b,a                  ; metres under the keel
+        cp 25
+        jr c,.k
+        ld a,25
+.k:     add a,a
+        add a,a
+        add a,EXT_Y0+EXT_SINK-100
+        cp 62
+        jr nc,.cp
+        ld a,62
+.cp:    ld (.cap+1),a
+        ld l,c
+        ld h,0
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de               ; 3 * depth
+        ld de,-8
+        add hl,de
+        jr c,.p
+        ld hl,0
+.p:     ld a,h
+        or a
+        jr nz,.big
+        ld a,l
+        cp EXT_SINK
+        jr c,.sk
+.big:   ld a,EXT_SINK
+.sk:    add a,EXT_Y0
+.cap:   cp 0
+        jr c,.by
+        ld a,(.cap+1)
+.by:    ld (ext_by),a           ; boat centre row
+        ex de,hl                ; DE = offset
+        ld l,a
+        ld h,0
+        or a
+        sbc hl,de               ; surface row = boat row - offset
+        ld a,l
+        jr nc,.ys
+        ld a,0xFF               ; surface above the picture
+.ys:    ld (ext_ys),a
+        ld a,b                  ; the bottom's row
+        cp 40
+        ld a,0xFF
+        jr nc,.fr
+        ld a,(ext_by)
+        add a,4
+        add a,b
+        add a,b
+        add a,b
+.fr:    ld hl,ext_fr
+        ld b,(hl)
+        ld (hl),a
+        cp b
+        ld hl,ext_ys_old
+        ld b,(hl)
+        ld (hl),c
+        jr nz,ext_palette
+        ld a,c
+        cp b
+        jr nz,ext_palette
+        ld a,(need_pal)
+        or a
+        ret z
+        jr ext_palette
+ext_fd: db 0                    ; the bottom as shown (m)
+ext_fr: db 0xFF                 ; its row
 ; band palette: sky above the surface row, water below, darker with depth
 ext_palette:
         ld ix,ext_pal
@@ -420,7 +652,22 @@ ext_palette:
         add a,a
         add a,a                 ; y
         ld c,a
-        ld a,(ext_ys)
+        ld a,(ext_fr)           ; below its edge: the bottom, darker with depth
+        cp c
+        jr nc,.nf
+        ld a,(ext_fd)
+        rlca
+        rlca
+        rlca
+        and 7
+        ld hl,ext_sand
+        add a,l
+        ld l,a
+        jr nc,$+3
+        inc h
+        ld a,(hl)
+        jr .set
+.nf:    ld a,(ext_ys)
         cp 0xFF
         jr z,.water
         cp c
@@ -568,9 +815,10 @@ prop_scan:
 PROP_FM     equ 300             ; noise clock: deep
 PROP_FE     equ 110
 
-; hull profile: dy, x0, x1 (signed bytes, centre 160), colour
+; hull profile: dy, x0, x1 (signed bytes, centre 160), colour; dy + 20 and the colour
+; share a byte, 0xFF ends a table
         MACRO HROW dy, x0, x1, c
-            db dy, x0, x1, c
+            db (c)*32+(dy)+20, x0, x1
         ENDM
 ext_hull:
         HROW -16, -10, 12, 1        ; bridge / conning tower
@@ -606,7 +854,7 @@ ext_hull:
         HROW 1, -82, -78, 1
         HROW 2, -82, -78, 1
         HROW -3, 70, 78, 2          ; bow planes
-        db 0x80
+        db 0xFF
         INCLUDE "gen/extdmg.inc"
         ASSERT 4*(36+XD_MAX+5)+1 <= DAT_BUFSZ-32    ; the rest is for ex_rise, which stops when it is full
 

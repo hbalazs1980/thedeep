@@ -935,6 +935,7 @@ setc:
 setc_end:
         SAVEBIN "../build/dat/setc.bin",setc,setc_end-setc
         ASSERT setc_end <= pal16+PIC_BANDS*8 ; (pal16: loaded with every picture) txt_buf is only used by the briefing
+        DISPLAY "setc left ",/D,pal16+PIC_BANDS*8-setc_end
 
 ; ---------------------------------------------------------------------
 ;  enemy aircraft: in-game overlay over mis_tab .. spr_buf (only used
@@ -1015,7 +1016,8 @@ extp:
         INCLUDE "extp.asm"
 extp_end:
         SAVEBIN "../build/dat/extp.bin",extp,extp_end-extp
-        ASSERT extp_end <= ml_dirty+1
+        ASSERT extp_end <= subp         ; (over ml_dirty: the chart is closed whenever this is loaded)
+        DISPLAY "extp left ",/D,subp-extp_end
 
         ORG mis_tab             ; read by brfl.asm al_go at the start of a mission
         INCLUDE "alin.asm"
@@ -1098,7 +1100,7 @@ echoc:
 echoc_end:
 ECH_TXT:                                ; e_N texts (DAT ech_hu / ech_en) loaded here
         SAVEBIN "../build/dat/echoc.bin",echoc,echoc_end-echoc
-        ASSERT echoc_end-echoc+ECH_LEN <= TX_LEN
+        ASSERT echoc_end-echoc+ECH_LEN+2*ECHO_N <= TX_LEN ; (echo.asm ECT behind the texts)
         ASSERT D_ECH_EN == D_ECH_HU+1
 
 ; ---------------------------------------------------------------------

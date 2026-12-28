@@ -13,6 +13,17 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('334', '2026. dec. 28.', '28 Dec 2026',
+  ['A hidrofonon is látszik a kikötő (dokk) távolsága és iránya; a TÉRKÉPJELÖLÉSEK kapcsolja (6)',
+   'A külső nézetben látszik a tengerfenék, ha közel van, vagy ha leértünk (7)',
+   'A mélységmérő lapja nagyítható és kicsinyíthető, négy lépésben (T, ERASE), és alul a megtett út méterben (10)',
+   'Az ELŐREHALADÁS lapjairól az ELŐREHALADÁS menübe lépsz vissza (3)',
+   'Javítva: a repülőgép jele a térképeken és a radaron a gép valódi irányában áll, nem mellettünk (8)'],
+  ['The hydrophone shows the distance and bearing of the harbour (dock) too; CHART CONTACTS switches it (6)',
+   'The outside view shows the seabed when it is near or when we lie on it (7)',
+   'The echo sounder page zooms in and out in four steps (T, ERASE) and has the distance run in metres at the foot (10)',
+   'The pages of PROGRESS take you back to the PROGRESS menu (3)',
+   'Fixed: the aircraft mark on the charts and the radar stands on the true bearing of the plane, not beside us (8)']),
  ('333', '2026. dec. 28.', '28 Dec 2026',
   ['Üzenetsor a teljes térkép (TAB) alatt: a rádióüzenetek és a legénység jelentései nyitott térképnél is látszanak (7)',
    'Finomabb kormányzás: egy koppintás 0,1 fok minden nagyításnál (eddig fél, X4-en negyed fok) (10)'],

@@ -24,6 +24,9 @@ mm_run: call career_load        ; Z: there is one
         ld hl,mm_d6
         ld de,mm_m6
 .n:     ld (mm_mp),de
+        ld a,(mm_pr)             ; back from a page of PROGRESS: that menu again, on
+        sub 1                   ; its line (Balázs 2026-12-28; it was the main menu)
+        jr nc,.prl
         push hl
         ld a,(mm_l)             ; the line, set by menu.asm mm_pick, in the
         or a                    ; 6-item numbering; 0 stays line 0 (with a
@@ -53,27 +56,30 @@ mm_run: call career_load        ; Z: there is one
         ret nz
         jp cont_menu            ; CONTINUE CAREER (menu.asm)
 .pr:                            ; PROGRESS: LOG AND HALL OF FAME, MY UNIFORM
+        xor a
+.prl:   push af
         ld hl,pr_def+7
         ld de,o_cin_hu
         call lsp
         ld hl,pr_def
         ld de,y_mprog
-        xor a
+        pop af
         call menu_run
-        cp 2
-        jr z,.pf
-        cp 3
-        jr z,.pc
+        ld hl,mm_pr
+        ld (hl),0
+        cp 4
         jr nc,.pb               ; BACK / ESC: the main menu, on PROGRESS
+        ld (hl),a
+        inc (hl)
+        cp 2
+        jr nc,.pt
         add a,2
         ret
-.pc:    ld hl,xj_title_screen   ; HISTORY SCENES (cine.asm loads over this overlay)
+.pt:    ld hl,xj_title_screen
         push hl
-        ld a,0xFE
+        jp z,flag_view          ; MY JOLLY ROGER
+        ld a,0xFE               ; HISTORY SCENES (cine.asm loads over this overlay)
         jp cine
-.pf:    ld hl,xj_title_screen   ; MY JOLLY ROGER
-        push hl
-        jp flag_view
 .pb:    ld a,MM_PROG
         ld (mm_l),a
         jp mm_run
@@ -165,8 +171,7 @@ sm_run: xor a
         ret
 .keys:  pop hl
         call keys_menu
-        call scr_close
-        jp xj_title_screen
+        jp main_menu.lg2        ; scr_close, the title
 ; (HL) = 0 -> 1 -> 2 -> 0
 .cyc:   ld a,(hl)
         inc a
@@ -307,10 +312,7 @@ gm_run: xor a
 .load:  ld a,3                  ; load, slots saved in the menu too
         call gm_slot
         jr z,.out
-        ld hl,dat_buf
-        ld de,save_name
-        ld bc,SLOT_HDR
-        call file_read
+        call gm_hd
         ld de,m_loaderr
         jr nz,.msg
         ld a,(dat_buf+clk_day-save_magic)
@@ -361,10 +363,7 @@ as_run: call car_files          ; mis_no.., car_cap.. from memory
 .l:     ld a,c
         ld (SAVE_SLOT),a
         push bc
-        ld hl,dat_buf
-        ld de,save_name
-        ld bc,SLOT_HDR
-        call file_read
+        call gm_hd
         pop bc
         jr z,.used
         ld b,c                  ; free (going 5 .. 1: the first one stays)
@@ -417,6 +416,12 @@ gm_slot:
         ret z
         ld (SAVE_SLOT),a
         ret
+
+; the head of slot SAVE_SLOT -> dat_buf
+gm_hd:  ld hl,dat_buf
+        ld de,save_name
+        ld bc,SLOT_HDR
+        jp file_read
 
 ; no patrol log file: an empty log (log.asm log_clear is in the logc overlay)
 log_clear0:

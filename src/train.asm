@@ -36,9 +36,9 @@ port_map:
 .c:     ld c,a
         push ix
         call at_panel
-        ld hl,ps_buf
+        ld hl,ps_buf+2
         call port_str
-        ld de,ps_buf
+        ld de,ps_buf+2
         call pstr
         pop ix
         ret
@@ -195,11 +195,7 @@ port_lbl:
         jr .dr
 .mk:    ld a,1
         ld (pl_n),a
-        ld hl,ps_buf
-        ld (hl),'D'
-        inc hl
-        ld (hl),':'
-        inc hl
+        ld hl,ps_buf+2          ; (after "D:")
         push ix
         call port_str           ; HL ends on its 0
         pop ix
@@ -210,7 +206,11 @@ port_lbl:
         inc hl
         jr .pd
 .pe:    ld (hl),0
-.dr:    ld a,(bino)             ; binoculars: their round picture leaves room
+.dr:    ld a,(lbl_on)           ; 0: the hydrophone (draw_hydro calls .mk), below
+        or a                    ; its base line
+        ld bc,115*256+11
+        jr z,.at
+        ld a,(bino)             ; binoculars: their round picture leaves room
         or a                    ; for the distance only, right of the bearing
         ld bc,12*256+0
         jr z,.at
@@ -365,4 +365,5 @@ tp_flags:
         set 1,c
         ret
 
-ps_buf: ds 19
+ps_buf: db "D:"               ; (stays: the texts begin at +2)
+        ds 17

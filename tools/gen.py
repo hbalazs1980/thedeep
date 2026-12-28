@@ -593,6 +593,7 @@ STRINGS = [
  ('e_8', 'SPACE: BE/KI        @_ / ESC: VISSZA', 'SPACE: ON/OFF        @_ / ESC: BACK'),
  ('e_9', '◄ KORÁBBAN   (8 MP/MINTA)        MOST ►', '◄ EARLIER    (8 S/SAMPLE)         NOW ►'),
  ('e_10', 'MÉG NINCS FELVÉTEL.', 'NO TRACE RECORDED YET.'),
+ ('e_11', 'T: NAGYÍTÁS   ERASE: KICSINYÍTÉS', 'T: ZOOM IN    ERASE: ZOOM OUT'),
  # ---- save slots page (code3, slots.asm)
  ('y_tsave', 'MENTÉS: VÁLASSZ HELYET!', 'SAVE: CHOOSE A SLOT'),
  ('y_tauto', 'AUTOMENTÉS: VÁLASSZ HELYET!', 'AUTO SAVE: CHOOSE A SLOT'),

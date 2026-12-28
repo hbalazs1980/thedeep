@@ -291,11 +291,11 @@ map_torps:
         jp map_plot
 
 ; (enemy_gun: src/egun.asm)
-air_st:     db 0
-air_seen:   db 0
-air_brg:    db 0
-air_alt:    db 0
-air_dist:   dw 0
+air_st:     db 0                ; gun_tick's copy (gun.asm) of air.asm pa_st, pa_seen, pa_alt,
+air_seen:   db 0                ; pa_dist: the same order.  The bearing is not among them
+air_alt:    db 0                ; since BUILD 329 (pl_b16, convrep.asm); until BUILD 333 the
+air_dist:   dw 0                ; charts and the radar took the height for it (Balázs's picture
+air_brg     equ pl_b16+1        ; of 2026-12-28: a red dash beside us, the plane at 7 km)
 
 ; IY = ship hit, A = new impact (SH_PING): a ship already hit keeps the
 ; old impact in SH_DROPS (unused on merchants), so both fires burn

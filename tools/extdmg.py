@@ -11,8 +11,7 @@ def _hole(cy, rows, rim=2, top=3):
     """rows: (x0, x1) of the opening from row cy down; a torn rim round it"""
     o = [(cy - 1, rows[0][0], rows[0][1] - 1, top)]
     for i, (a, b) in enumerate(rows):
-        o.append((cy + i, a - 2, b + (1 if i & 1 else 2), rim))
-        o.append((cy + i, a, b, 0))
+        o.append((cy + i, a, b, 5))          # a - 2 .. b + 2 in colour 2, then a .. b in colour 0 (extp.asm ex_cp)
     o.append((cy + len(rows), rows[-1][0] + 1, rows[-1][1] + 1, rim))
     return o
 
@@ -61,9 +60,11 @@ def _xd_inc():
             b += 'xd%d_%d:\n' % (i, j)
             for r in rows:
                 assert r[1] < r[2], r
-                b += '        db %d,%d,%d,%d\n' % r
-            b += '        db 0x80\n'
-    n = sum(max(len(r) for r in st) for st in XDMG)
+                b += '        HROW %d,%d,%d,%d\n' % r
+            b += '        db 0xFF\n'
+    n = sum(max(sum(1 + (q[3] == 5) for q in r) for r in st) for st in XDMG)
+    sand = [(5,4,1),(4,3,1),(3,3,1),(3,2,1),(2,2,1),(2,1,0),(2,1,0),(1,1,0)]         # the bottom, by its depth / 32 m
+    s += 'ext_sand: db %s\n' % ','.join('0x%02X' % nick(*c) for c in sand)
     return s + b + 'XD_MAX equ %d\n' % n
 
 

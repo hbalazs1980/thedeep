@@ -50,9 +50,9 @@ gun_tick:
 .tt:     ld (gd_mt),hl
         ld a,h
         or l
-        ld a,0x80
+        ld a,0xFF
         jr z,.w
-        ld a,-20
+        ld a,0x20               ; (row -20, colour 1: extp.asm HROW)
 .w:     ld b,a
         di
         ld a,(seg_x)
@@ -61,7 +61,7 @@ gun_tick:
         ld (ext_lew+0x4000),a
         ld hl,pa_st             ; the plane (air.asm) for code2's charts
         ld de,air_st+0x4000     ; and radar
-        ld bc,6
+        ld bc,5
         ldir
         ld a,(cur_p3)
         out (0xB3),a

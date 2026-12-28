@@ -936,6 +936,16 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 334 (Balázs 2026-12-28 22:02-22:17: dock on the hydrophone, seabed in the outside view, zoom and metre axis on the echo sounder page, back to PROGRESS)
+- Hydrophone: draw_hydro calls port_lbl.mk every 32 loops with aid_map on; port_lbl.dr with lbl_on 0 draws at row 115.
+- Outside view: `ext_geo` (extp.asm) gives boat row, surface row, bottom and palette; true scale 3 rows/m.  From 25 m of water under the keel the camera holds the boat higher; the bottom shows from about 15 m.  ex_floor draws the bottom in the first two phases of ex_build and scrolls with ext_odo (sim.asm).  ext_sand = 8 shades by depth (tools/extdmg.py).  HROW rows are packed to 3 bytes; colour 5 = a hole row with a torn rim.
+  Speed in loops per 500 frames: open water 167 (unchanged), with the bottom 115.
+- Echo sounder page: ech_z 0..3 = 250/125/50/25 m (T / ERASE); window round the boat; own wait loop, because the page's code lies in the code3 overlay and scr_hook maps code2 back.  ec_axis: the paper is even in time, the ticks stand at round metres run (echo_od, echo_dm, 1/8 m units, in the save: they took the place of the unused bubbles and radio_arg).
+- mm_pr (1 + line of the PROGRESS menu to reopen) and ech_z stand in vars.asm after "not saved, kept by new_game_state": variables in code3 are loaded anew after full pages and do not survive.
+- Bug since BUILD 329: rad_prof took the bearing of the aircraft from its height, so its mark on the small chart, the TAB chart and the radar stood beside us.  Now air_brg (= pl_b16+1).
+- extp may cover ml_dirty up to subp.  Save area unchanged (SAVE_END 5784).
+- Tests: test/robot323/hydk.py, floor.py, echz.py, echx.py, plch.py, prgm.py (1024 hu / 128 en); mold.py runs a robot on another build.  Pictures: test/doc/gen334.py.  Room: page 0/1 15, code2 16, code3 2, subc 25, subd 18, mex 28, menc 1, extp 22, setc 2.
+
 ## BUILD 333 (Balázs 2026-12-28 21:51-21:53: "a rádióüzeneteket a TAB térképnézetben látjuk?", "de miért nem itt alatta jelenjen meg?", "A 0.5 fokonkénti fordulás még mindig túl nagy lépték")
 - Message row below the chart: `map_mrow` (logst.asm, code3; map_open calls it through yc_hl right after scr_lpt, SEG_VA mapped) moves the lower empty lines and the sync tail of the page LPT up by one entry and puts the game's own LPT entry of the message row (LPT_E_MSG) before them; post_msg needs nothing.  map_step calls msg_tick 3 times a second (about 6 s).
   The page LPT of the chart now ends 32 bytes into NICK_PROW (tourc.asm clears from there on).
