@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 344 (Balázs 2026-12-29 20:51 "a felső világosabb részen nem kellene jobban látni a hajó tornyát a több fény miatt?")
+- The light comes from above and behind: the tower (prism kind 3 in boat3d) stays dark, only its upper edges shine; far away the boat is a dark shape that thickens (cov in draw3d: ordered dither).
+- The boat stays at periscope depth (decision: firing from deep, by sound alone, was the exception).
+
 ## BUILD 343 (Balázs 2026-12-29 20:39 "a video végén befeketedik a hajó környéke", "ez az alsó sáv is lehet kék", 20:40 "A fékezés is egy folyamat, legyen folytonos ... Miután megállt, lő.")
 - EXOS writes FIXBIAS (port 80h) from its variable 28 in every frame while it reads a file: a picture with scr_bias <> 0 on the screen loses its fixed colours.  ci_cx sets the variable (bias * 8) for the reading of code2 and 0 after it.  It sits
   at the end of ztune3 (tools/cine.py CXS), so in tune_buf: EXOS takes page 2.

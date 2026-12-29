@@ -722,14 +722,15 @@ def boat3d():
         for k in range(len(a) - 1): F.append(([a[k], a[k + 1], b[k + 1], b[k]], 0))
         F.append(([a[-1], a[0], b[0], b[-1]], 1))             # the deck
     F.append((R[0], 0))
-    def prism(pts, y0, y1, s=1.0):                             # upright box with any outline
+    def prism(pts, y0, y1, s=1.0, kind=3):                             # upright box with any outline
         cx = sum(p[0] for p in pts) / len(pts); top = [(cx + (x - cx) * s, y1, z * s) for x, z in pts]; low = [(x, y0, z) for x, z in pts]
-        for k in range(len(pts)): m = (k + 1) % len(pts); F.append(([low[k], low[m], top[m], top[k]], 0))
+        for k in range(len(pts)): m = (k + 1) % len(pts); F.append(([low[k], low[m], top[m], top[k]], kind))
         F.append((top, 1))
     prism([(21.5, 0), (21.9, .7), (22.8, 1.15), (24.2, 1.35), (28, 1.3), (30.4, .8), (31.5, 0), (30.4, -.8), (28, -1.3), (24.2, -1.35), (22.8, -1.15), (21.9, -.7)], 3, 6.9, .9)
     prism([(25.5, .45), (28.5, .45), (28.5, -.45), (25.5, -.45)], 6.9, 8.4, .9)
+    L.append(((22.3, 7.0, .8), (30, 7.0, 1.0), .16, 4)); L.append(((25.7, 8.5, .4), (28.3, 8.5, .4), .16, 4))      # the light on the upper edges
     for x, h in ((26, 11.2), (27.6, 9.9)): L.append(((x, 8.6, 0), (x, h, 0), .28, 2))
-    prism([(16.3, .5), (17.7, .5), (17.7, -.5), (16.3, -.5)], 3.1, 4.1, .8); L.append(((17, 4.2, 0), (13, 4.6, 0), .24, 0))      # the gun
+    prism([(16.3, .5), (17.7, .5), (17.7, -.5), (16.3, -.5)], 3.1, 4.1, .8, 0); L.append(((17, 4.2, 0), (13, 4.6, 0), .24, 0))      # the gun
     for y in (.95, .1): F.append(([(4.6 + .3 * _m.cos(k), y + .3 * _m.sin(k), 1.52) for k in (0, .8, 1.6, 2.4, 3.1, 3.9, 4.7, 5.5)], 2))              # two of the bow tubes
     for sd in (1, -1):
         F.append(([(6.2, 1.5, sd * 1.7), (8.4, 1.5, sd * 1.8), (8.2, 1.6, sd * 4.0), (6.6, 1.6, sd * 4.0)], 1))                    # bow planes
@@ -758,16 +759,22 @@ def draw3d(q, F, L, clear, S=1):
         m = [sum(p[k] for p in pts) / len(pts) for k in range(3)]; out = n[1] * (m[1] - .2) + n[2] * m[2]
         if out < 0: n = [-k for k in n]
         z = sum(p[2] for p in P) / len(P)
-        v = 4.9 if kind == 1 else 2.15 + 2.5 * n[1] - .9 * n[0] + .45 * n[2]                    # lit from above, a little from the front
+        # the light comes from above and behind: the side of the tower we see is in the shade, a dark shape before the bright water (20:51)
+        v = 4.9 if kind == 1 else 1.95 - .55 * n[0] if kind == 3 else 2.15 + 2.5 * n[1] - .9 * n[0] + .45 * n[2]                    # lit from above, a little from the front
         T.append((z - 2 * (kind == 2), 0, [p[:2] for p in P], (0, 0, 0) if kind == 2 and clear > .5 else shade(v, z)))
     if S:
         for sd in (1, -1): L = L + [((5, 1.6, sd * 1.3), (14, 1.0, sd * 2.2), .12, 1), ((14, 1.0, sd * 2.2), (40, .9, sd * 2.3), .12, 1)]      # where the casing meets the hull
     for a, b, w_, kind in L:
-        A, B = q(a), q(b); z = (A[2] + B[2]) / 2; T.append((z - 1, max(1, int(round(w_ * 680 / z))), [A[:2], B[:2]], shade((3.2, 1, 1.9, 0)[kind], z)))
+        A, B = q(a), q(b); z = (A[2] + B[2]) / 2; T.append((z - 1, max(1, int(round(w_ * 680 / z))), [A[:2], B[:2]], shade((3.2, 1, 1.9, 0, 4)[kind], z)))
     for z, w_, P, c in sorted(T, key=lambda t: -t[0]):
         if w_: im.l(P, c, w_)
         else: im.p(P, c)
-    px = im.im.load()                                        # shades by whole lines (equal bytes pack well)
+    px = im.im.load(); cov = clear / .22                     # far away the haze still covers it: a dark shape that thickens
+    if cov < 1:
+        for y in range(304):
+            for x in range(640):
+                if BAY[y // 2 & 3][x // 4 & 3] / 16 >= cov: px[x, y] = KEY
+    # shades by whole lines (equal bytes pack well)
     for y in range(304):
         k = 9 if y >> 1 & 1 else -9
         for x in range(640):
@@ -781,7 +788,7 @@ def crop3d(im):
     q = Pic(x1 - x0, y1 - y0, KEY); q.im.paste(im.im.crop((x0, y0, x1, y1)), (0, 0)); q.d = _Dr.Draw(q.im); return q, x0 // 4, y0 // 2
 def scene_intro():
     s = Scene(20, [(0, 0, 0), (36, 73, 170), (73, 146, 170)], 3); p = Pic(); rr = _r.Random(77)
-    p.grad(0, 112, (50, 150, 245), (6, 100, 225), (0, 66, 170), (0, 36, 95)); p.grad(112, 304, (0, 36, 95), (0, 34, 90), (0, 22, 85), (0, 8, 85), (0, 0, 85), (0, 0, 85))
+    p.grad(0, 132, (50, 150, 245), (6, 100, 225), (0, 70, 180), (0, 58, 150), (0, 36, 95)); p.grad(132, 304, (0, 36, 95), (0, 34, 90), (0, 22, 85), (0, 8, 85), (0, 0, 85), (0, 0, 85))
     # the light: a fan of soft rays from the sun above the surface, they spread and die away with the depth (no edges, no ends)
     px = p.im.load(); SX, SY = 430, -170
     for y in range(0, 230, 2):
@@ -802,7 +809,7 @@ def scene_intro():
         u = min(1, max(0, (t - TB) / (T1 - TB))); return (min(t, TB) - T0 + (T1 - TB) * (u / 2 + _m.sin(_m.pi * u) / 2 / _m.pi)) / (TB - T0 + (T1 - TB) / 2)
     pos = lambda z: 9 + (z - Z1) * .16; DT = .16; N = round((T1 - T0) / DT); fr = []
     for i in range(N + 1):
-        g_ = gone(T0 + DT * i) if i < N else 1; z = Z0 + (Z1 - Z0) * g_; fr.append(crop3d(draw3d(view3d(pos(z), z), F, L, min(1, 1.5 * g_ - .02))))
+        g_ = gone(T0 + DT * i) if i < N else 1; z = Z0 + (Z1 - Z0) * g_; fr.append(crop3d(draw3d(view3d(pos(z), z), F, L, min(1, 1.45 * g_ + .02))))
     for i in range(0, N + 1, 4):                              # four pictures in one actor, all with the same corner
         G4 = fr[i:i + 4]; x = min(o[1] for o in G4); y = min(o[2] for o in G4); w_ = max(o[1] * 4 + o[0].w for o in G4) - x * 4; h = max(o[2] * 2 + o[0].h for o in G4) - y * 2; L4 = []
         for im, x1, y1 in G4: o = spic(w_, h); o.im.paste(im.im, ((x1 - x) * 4, (y1 - y) * 2)); L4.append(o)

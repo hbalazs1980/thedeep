@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('344', '2026. dec. 29.', '29 Dec 2026',
+  ['Intró: a tengeralattjáró sötét sziluettként tűnik fel a világosabb víz előtt, a tornya árnyékban marad (3)'],
+  ['Intro: the submarine appears as a dark outline against the lighter water, its conning tower stays in the shade (3)']),
  ('343', '2026. dec. 29.', '29 Dec 2026',
   ['Intró: a tengeralattjáró fokozatosan fékez, a motorhang közben elhalkul, és csak megállás után lő; a tenger a képernyő aljáig kék; javítva: a jelenet végén nem feketedik be a víz (3)'],
   ['Intro: the submarine slows down little by little, its motors fall silent, and it fires only after it has stopped; the sea is blue down to the bottom of the screen; fixed: the water no longer turns black at the end (3)']),
