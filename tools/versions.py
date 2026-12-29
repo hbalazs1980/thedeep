@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('337', '2026. dec. 29.', '29 Dec 2026',
+  ['A fedélzeti löveg és a géppuska irányzéka gyorsabban fordul: a löveg másodpercenként 24 fokig (eddig 9), a géppuska 35 fokig (eddig 18) gyorsul; a koppintás továbbra is egy képpont (10)'],
+  ['The sights of the deck gun and of the machine gun turn faster: the deck gun up to 24 degrees a second (before, 9), the machine gun up to 35 (before, 18); a tap is still one pixel (10)']),
  ('336', '2026. dec. 29.', '29 Dec 2026',
   ['Nyolc új lecke (11–18.): menekülés a kísérők elől, torpedóirányító, felderítés és becsült helyzet, parti célpont éjszaka, térképjelölések nélkül, emelkedés lövéskor, olajnyom, torpedóhibák (4)',
    'A lecke a saját idejére állítja a nehézségek kapcsolóit, a te beállításaid nem változnak (4)',

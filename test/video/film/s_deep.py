@@ -21,7 +21,7 @@ if part == 'dc':
             e.poke('sub_depth', 0, 34); e.poke('sub_vz', 0, 0); e.poke('ballast', 128); e.poke('oxygen', 0xFF, 0xFF)
             if hunt and e.b('ships+1') == 1: e.poke('ships+28', 0); e.poke('ships+13', X & 255, X >> 8, X & 255, X >> 8)
         c = e.peek('sec_cond', 6)                                 # damage = sum(100-c)/2: she must not sink in the film
-        if min(c) < 65: e.poke('sec_cond', *[max(v, 65) for v in c])
+        if min(c) < 78: e.poke('sec_cond', *[max(v, 78) for v in c])
     hunt = True; F.start('dc', 'Halljuk a csavarzajt: egy romboló halad el felettünk'); L = []
     def tr():
         L.append((F.f, e.b('ships+1'), e.w16('ships+3') - X, e.w16('ships+6') - X, e.b('damage'), e.peek('sec_cond', 6))); return False

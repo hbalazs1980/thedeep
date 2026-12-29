@@ -253,7 +253,7 @@ cd_play:
         pop hl
         pop bc
         djnz .l
-        jp cd_harb
+        jr cd_harb
 cd_zm:  ld a,(zoom)
         or a
         ret z

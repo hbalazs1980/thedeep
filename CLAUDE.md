@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 337 (Balázs 2026-12-29 07:41: "A loveg es a geppuska forgatasi sebessege legyen gyorsabb")
+- turn.asm view_turn: deck gun 34 .. 88 units a frame (9 .. 24 degrees/s, after VT_WAIT), Lewis 65 .. 127 (18 .. 35, at once), both rising with the frames held (vt_hold, at most 63).  Tap, periscope,
+  binoculars and radar aerial unchanged.  The same numbers went to the PC and Amiga threads.  Test: test/robot323/gturn.py lang ram (degrees after n frames).
+- Demo film scenes of BUILD 333-336: test/video/film/s_new.py (new.lst), then cut.py.  Room unchanged (code3 0).
+
 ## BUILD 336 (Balázs 2026-12-29 00:45-00:51: "Igen, mehet utana mindegyik uj lecke ... a tobbi kikapcsolhato nehezites megtanitasahoz is kellenenek leckek", "Mindegyikrol kellene lecke")
 - Lessons 11-18: esc, dir, rec, cst, map, bow, oil, tft.  Texts, goals, orders HU + EN in tools/lessons.py (gen.py writes gen/tl_<mod>.inc, missions.py takes the orders); code in src/tl_<mod>.asm, each with lescom.asm (header, linit, tick, mv, conditions), three with lestgt.asm (the freighter 2.2 km off).  One DAT overlay each at gm_area (D_TUTC + tut_ov); step texts lie in the overlay, `tut_tx` points to them.
 - `tut_ov equ mis_rcn` (saved: 0 = lessons 1-10, 1..8 = 11..18), `tut_tx equ rn_seed`.  Gone: the tests of game_mode in rl_fire / rl_tick; `mx_on` (tx_load) says whether the mission extension is in tx_block, lessons 11-18 have it.

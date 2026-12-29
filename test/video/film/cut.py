@@ -6,15 +6,16 @@ B = os.environ.get('BUILD', '313')
 K = lambda *t: ('card',) + t
 P = [K('THE DEEP', 'Tengeralattjáró-szimulátor Enterprise 128-ra', 'Málta, 1940–1944 · bemutató · BUILD ' + B),
  ('splash', 0, 125), ('menu',), ('cine',), ('brief',),
- K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('echo',), ('bot', 170, None),
- K('Hírek a konvojról', 'titkosszolgálati jelentés érkezik'), ('ultra',),
- K('Támadás', 'periszkópmélységen a konvoj útjában'), ('att',), ('sink',), ('dir',), ('far',),
+ K('Az őrjárat indul', 'Málta, Grand Harbour'), ('port',), ('harb',), ('dive',), ('tap',), ('hydock',), ('echz',), ('floor', 60, None), ('bot', 170, None),
+ K('Hírek a konvojról', 'titkosszolgálati jelentés érkezik'), ('ultra',), ('chmsg', 60, 226),
+ K('Támadás', 'periszkópmélységen a konvoj útjában'), ('wake',), ('fan', 40, None), ('att',), ('sink',), ('dir',), ('far',),
  K('A vadászból üldözött lesz', '34 m mélyen, a kísérők fölöttünk'), ('dc', 80, None), ('oil',),
  K('A part mentén', 'szkúnerek, halászbárkák, repülők'), ('sch',), ('life',), ('radio',), ('air', 0, 690), ('wx_calm',), ('wx_gale',), ('wx_fog',),
- K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('dr1',), ('dr2', 110, None), ('nhit', 0, 90), ('nhit', 440, None), ('train',),
+ K('Éjszaka', 'hold, radar, világítótornyok, parti célpontok'), ('light',), ('moon',), ('dark',), ('dr1',), ('dr2', 110, None), ('nhit', 0, 90), ('nhit', 440, None), ('waken',), ('train',),
+ K('Kiképzés', 'tizennyolc lecke, lépésről lépésre'), ('lmenu',), ('le12',), ('le11',), ('le17',), ('le15',), ('le15b',),
  K('Különleges bevetések', 'hat egyedi feladat külön kitüntetésekért'), ('list',), ('photo',), ('mines',), ('char',), ('char2', -390, None), ('raid', 130, None), ('raid2',),
  K('Hazatérés', 'értékelés, újság, kitüntetések'), ('deb',), ('route0',), ('route',), ('news',), ('uni',), ('flag',),
- K('THE DEEP', 'Enterprise 128 · 128 KB RAM-tól · magyar és angol nyelven', '35 karrierküldetés · 6 különleges bevetés · 10 kiképzési lecke')]
+ K('THE DEEP', 'Enterprise 128 · 128 KB RAM-tól · magyar és angol nyelven', '35 karrierküldetés · 6 különleges bevetés · 18 kiképzési lecke')]
 SOFT = {'splash', 'menu', 'deb', 'route0', 'route'}          # no cut mark between these
 V = ['-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '25', '-video_track_timescale', '12800', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2']
 run = lambda a: subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y'] + a, check=True)

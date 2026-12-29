@@ -28,10 +28,13 @@ if part == 'att':
     F.sec(6, keep); print('sink', e.b('ships+12'), e.b('ships')); F.end()
     for i in range(400):
         keep(i * 5); e.w(10)
-        if e.b('ships+12') > int(os.environ.get('SK', '125')) or not e.b('ships'): break
-    a = deg(sx(0), e.w16('ships+6') - X); e.poke('peri_rel', 0, int(a * 256 / 360) & 255); quiet(e); e.w(10); print('sink', e.b('ships+12'), a)
+        if e.b('ships+12') > int(os.environ.get('SK', '70')) or not e.b('ships'): break
+    a = deg(sx(0), e.w16('ships+6') - X); e.poke('peri_rel', 0, int(a * 256 / 360) & 255); e.poke('zoom', 1); quiet(e); e.w(10); print('sink', e.b('ships+12'), a)
     print('CB',CB); F.start('sink', 'Kicsivel később: a teherhajó a hullámok alá merül')
-    F.until(lambda: not e.b('ships') or e.b('ships') == 0, 500, keep); F.sec(2, keep); print('end', e.b('ships+12'), F.f, e.w16('score_t')); F.end()
+    def trk(i):
+        keep(i)
+        if i % 5 == 0: e.poke('peri_rel', 0, round(deg(sx(0), e.w16('ships+6') - X) * 256 / 360) & 255)
+    F.until(lambda: not e.b('ships') or e.b('ships') == 0, 500, trk); F.sec(2, keep); print('end', e.b('ships+12'), F.f, e.w16('score_t')); F.end()
 if part == 'dir':                                            # torpedo director 8 9 0
     e = game(1024, 'hu', 12, 'vdi'); F = Film(e); noconv(e); clr(e); calm(e); hour(e, 11); e.poke('peri_up', 1)
     def st(): boat(e, 32000, 32000, 0, 12); e.poke('peri_up', 1); ship(e, 0, 1, 32000, 30000, 85, 0)
