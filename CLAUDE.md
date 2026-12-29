@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 345 (Balázs 2026-12-29 21:02: git pull refused, "Your local changes ... docs/manual.html"; the game is unchanged)
+- docs.sh writes the table of versions into docs/manual.html and manual_en.html (tools/versions.py).  341-344 were committed without that, so docs.sh made them "locally changed" in his folder.  After a new row in ROWS run
+  `python3 tools/versions.py` BEFORE the commit; rel.sh now stops if docs.sh changes a tracked file.
+
 ## BUILD 344 (Balázs 2026-12-29 20:51 "a felső világosabb részen nem kellene jobban látni a hajó tornyát a több fény miatt?")
 - The light comes from above and behind: the tower (prism kind 3 in boat3d) stays dark, only its upper edges shine; far away the boat is a dark shape that thickens (cov in draw3d: ordered dither).
 - The boat stays at periscope depth (decision: firing from deep, by sound alone, was the exception).
