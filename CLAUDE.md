@@ -936,12 +936,15 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 340 (Balázs 2026-12-29 13:53 "A tortenelem ki ne kapcsolja ki. Mert ez nem atvezeto video hanem intro.")
+- ci_first plays the intro always; cin_on is only for the career scenes.
+
 ## BUILD 339 (Balázs 2026-12-29 12:27 "Kellene egy olyan intro video is ami hangulatba hozza a jatekost ...", 12:29 "Legyen kb. 10 mp hosszu, es lehessen space-el atugrani", 12:30 intro, opening picture, main menu)
 - Intro = scenes 8 and 9 of the history scene engine (tools/cinescn.py scene_intro1 / scene_intro2, ZTUNES 3 and 4).  The stub dc_init (logst.asm) loads the cinc overlay with hl = ci_first:
-  cin_on -> ci_intro (8, then 9; ci_end = 0 after a key: 9 is not played), then dcc over it (dk_init, opening screen).  HISTORY page: first line INTRO (index 0), the scenes from 1 on.
+  ci_intro (8, then 9; ci_end = 0 after a key: 9 is not played), then dcc over it (dk_init, opening screen).  HISTORY page: first line INTRO (index 0), the scenes from 1 on.
 - THEDEEP.DAT was full (255 entries): br_NN.bin now holds both languages, HU padded to BR_SZ (304, mission.asm) + EN; brfl.asm and news.asm copy the English text down.  202 entries.
 - Order in the DAT (mkdat.py): cinc, dcc, splashpic first, scenes last: only about 0.5 s of black between the intro and the opening screen.
-- CI_BASE / CI_TMAX in tools/cine.py must follow ci_data (0x9700, 2076).
+- CI_BASE / CI_TMAX in tools/cine.py must follow ci_data (0x96FC, 2080 since BUILD 340).
 - Robots: the prompt PRESS SPACE comes at ~1165 frames after the load line; an earlier SPACE only skips the intro.  test/robot323: intro.py (sheet of the start), introt.py / iskip.py (skip, HISTORY off), brf.py (briefings),
   hist.py (HISTORY page), idoc.py (manual pictures).  twi.py seed 68 at 128 KB shows a 2-line wake difference in 338 too: not from here.
 

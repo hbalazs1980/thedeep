@@ -40,10 +40,8 @@ T_TUNE  equ ci_data+9           ; 0xFF: the finale march
 ; the intro (Balázs 2026-12-29: "egy olyan intro video is ami hangulatba hozza a
 ; jatekost", first of all, then the opening screen): scenes 8 and 9, about 10 s;
 ; the stub dc_init starts it, PROGRESS / HISTORY plays it again
-ci_first:
-        ld a,(cin_on)
-        or a
-        call nz,ci_intro
+ci_first:                       ; always: HISTORY: OFF is for the career scenes only
+        call ci_intro
         push hl                 ; the opening screen over this overlay (like the
         ld hl,dk_init           ; stubs in logst.asm)
         push af
