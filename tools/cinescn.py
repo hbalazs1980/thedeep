@@ -852,7 +852,10 @@ def scene_intro():
     # the shot: a deep thump (the water ram), and the compressed air: a quick burst that rushes out, sinks and dies away
     # with the torpedo.  No tone in it (20:30: "valami hulye modulalt szinusz")
     for v, d in ((1, [12, 12, 3, 62, 4, 120, 4, 200, 0]),
-                 (2, [1, 50, 0, 30, 0, 0, 2, 40, 0, 56, 0, 0, 10, 42, 0, 60, 2, 1, 18, 54, 0, 40, 1, 1, 14, 72, 0, 24, 0, 0, 14, 78, 0, 20, 0, 0, 14, 84, 0, 15, 0, 0, 14, 90, 0, 10, 0, 0, 12, 96, 0, 5, 0, 0, 0])): s.at(FIRE, 9, v, 0, len(d), *d)
+                 (2, [1, 50, 0, 30, 0, 0, 2, 40, 0, 56, 0, 0, 10, 42, 0, 60, 2, 1, 18, 54, 0, 40, 1, 1, 16, 72, 0, 26, 0, 0, 18, 76, 0, 23, 0, 0, 18, 80, 0, 20, 0, 0, 17, 84, 0, 17, 0, 0, 0])): s.at(FIRE, 9, v, 0, len(d), *d)
+    d = []                                                    # the picture stands for 2.5 s more, the torpedo goes on into the distance (21:32)
+    for n, k, v in ((18, 88, 15), (18, 91, 13), (18, 94, 11), (18, 97, 9), (18, 100, 7), (18, 103, 5), (16, 106, 4), (14, 108, 3), (14, 110, 2), (14, 110, 1)): d += [n, k, 0, v, 0, 0]
+    s.at(FIRE + 2.0, 9, 2, 0, 61, *d, 0)
     dist = lambda t: 2.0 * t + 9.0 * t * t                    # metres after t seconds
     ts = [.12, .32, .52, .72, .92, 1.12, 1.32, 1.52, 1.72, 1.92, 2.12]
     for i, t in enumerate(ts):
@@ -864,6 +867,6 @@ def scene_intro():
     s.act(FIRE, 5, 'bur', round(tx - 6), round(ty - 5), -3, -3, 5, 1)
     for i, t in enumerate((.72, .92, 1.12, 1.32)):
         P = q((min(3.4, 3.8 - dist(t) + 8.5), .9, 1.7)); s.act(FIRE + t, 6 + i, 'trl', round(P[0] / 4 - 4), round(P[1] / 2 - 3), -2, -5, 7); s.kill(FIRE + t + .9, 6 + i)
-    s.end(max(FIRE + 2.1, tend + .1)); return s
+    s.end(tend + 2.6); return s
 
 SCENES = [scene_taranto(), scene_tarigo(), scene_forcek(), scene_siege(), scene_convoys(), scene_alamein(), scene_tunis(), scene_home(), scene_intro()]

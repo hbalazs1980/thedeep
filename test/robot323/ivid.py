@@ -7,7 +7,7 @@ for i in range(1500):
     if e.b('scr_n16')==19: break
 e.c('clearaudio'); out='/tmp/dt/intro_%s.mp4'%lang
 p=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','768x600','-r','25','-i','/dev/fd/0','-c:v','libx264rgb','-qp','0','-preset','ultrafast','/tmp/dt/iv.mkv'],stdin=subprocess.PIPE)
-N=25*18
+N=25*20
 for i in range(N):
     e.w(2); e.c('shot s.ppm') ; b=open(d+'/s.ppm','rb').read(); p.stdin.write(b[-768*600*3:])
 p.stdin.close(); p.wait(); e.c('wav /tmp/dt/iv.wav'); e.peek(0x100,1); e.p.kill()
