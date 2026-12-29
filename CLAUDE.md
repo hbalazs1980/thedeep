@@ -936,13 +936,19 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 342 (Balázs 2026-12-29 20:30 about the intro: "A beszurodo fenycsikok eleg benak. A hang recseg. A tengeralattjaro legyen kicsit messzebb amikor kilovi a torpedot. A torpedo loves hangja most eleg bena, van benne valami hulye modulalt szinusz.")
+- Crackling = the noise generator clocked below ~1 kHz (it was 119 Hz) and a hard throb.  Motors now: noise clock 74 (1.7 kHz) in a soft swell of 0.5 s + a steady low tone on voice 1.  Keep noise clocks above 1.5 kHz.
+- The shot: deep thump sliding down + noise burst that sinks and dies away.  NO sliding or beating tones; the ping has one voice (no 6 Hz beat) and is over before the shot.
+- Light: a fan of soft rays (sum of sines over the angle, dies away with the depth), no hard-edged parallel strips.  The boat stops at 76 m (52).
+- CI_BASE / CI_TMAX: 0x9777, 1957.
+
 ## BUILD 341 (Balázs 2026-12-29 20:10 new script of the intro; 20:19 "Az szonarcsipogas legyen sejtelmes", "egyre hangosabb motorzugasa. A torpedokilovesnek is legyen jo kis hangja")
 - The intro is ONE scene now (8, cinescn.py scene_intro; script for all versions: melyseg/atvezetok/intro.md): no words, no music.  The boat is a 3D model (boat3d, view3d, draw3d; painter's algorithm in
   PIL, metres), drawn at 36 distances; the colour mixes with the water by distance.  Scene 9 and the ztunes 3 / 4 of 339 are gone (ztune3 = silence).
 - Sprite format: new code C0 + n (n = 1..63): the same byte n times (k_fast, k_slow); C0 alone is still the masked byte.  All scenes are packed with it.
 - zc8x.bin: 16 KB of sprites (bit 14 of the frame pointer) in the segment of code2 (seg_x).  code2 is loaded AFTER the intro (ci_c2, also after a replay from the HISTORY page), no longer in the start code (main.asm);
   it lies second in the DAT.  Nothing in code2 has to survive a visit to the menu (c2chk.py lists what changes, ireplay.py plays a mission before and after a replay).
-- Events 9 (effect voice, pan, length, script: copied to CI_VOX in dat_buf) and 10 (engine volume, clock, throb, hum_vol = the noise clock's own tone, sound.asm).
+- Event 9: effect voice, pan, length, script (64 bytes at most, copied to CI_VOX in dat_buf).  Event 10 and hum_vol of 341 are gone again.
 - No explosion at the shot: compressed air.  Tools: test/robot323/pv.py (the scene without a build), ivid.py (film with sound), snd.py (loudness and spectrum).
 - CI_BASE / CI_TMAX: 0x9795, 1927.  THEDEEP.DAT 199 entries.
 

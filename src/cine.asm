@@ -231,8 +231,6 @@ ci_loop:
         jr z,ci_loop
 ci_out: call music_stop
         call snd_init
-        ld (hum_vol),a          ; A = 0
-        ld (engine_pulse),a
         ld a,(ci_id)
         cp D_ZC8B
         call z,ci_c2
@@ -305,8 +303,6 @@ ci_tick:
         ret z                   ; 8: only a wait
         dec a
         jp z,ce_vox
-        dec a
-        jp z,ce_eng
         ld a,1                  ; 0: the end
         ld (ci_end),a
         pop de
@@ -460,19 +456,8 @@ ce_vox: ld a,(hl)               ; effect voice 0..2, pan, length, its script: in
         ldir
         ei
         ret
-ce_eng: ld de,engine_vol        ; the motors: noise volume, clock, throb, hum
-        ldi
-        ldi
-        ldi
-        ld a,(hl)
-        inc hl
-        ld (engine_pulse),a
-        ld a,(hl)
-        inc hl
-        ld (hum_vol),a
-        ret
 CI_VOX      equ dat_buf+DAT_BUFSZ-192
-        ASSERT ck_end <= CI_VOX && engine_frq == engine_vol+1
+        ASSERT ck_end <= CI_VOX
 ce_kill:
         ld a,(hl)
         inc hl

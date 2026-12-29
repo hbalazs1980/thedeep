@@ -31,9 +31,10 @@ ZTUNES = [
 # the intro has no tune (ztune3 = silence); its sonar is made of two effect voices (Balázs 2026-12-29 20:19: "legyen sejtelmes"):
 # a soft low ping with a long tail, and the same a little later, detuned by one clock step (6 Hz): the two beat against
 # each other.  Steps as in sound.asm: frames, clock, volume, decay, slide
-def ping(v, second):
-    o = [5, 140, 0, 0, 0, 0] if second else []
-    for n, a in ((2, .5), (5, 1), (6, .74), (7, .54), (8, .38), (10, .26), (13, .17), (16, .1)): o += [n, 140 if second else 139, 0, max(1, round(v * a * (.75 if second else 1))), 0, 0]
+def ping(v, last=False):
+    """one sonar ping on one voice: struck softly, dying away, then its faint echo from the deep (the last one gives way to the shot)"""
+    o = []
+    for n, a in ((1, .5), (5, 1), (6, .72), (7, .5), (8, .32), (9, .18)) + (() if last else ((3, .27), (7, .18), (8, .1), (9, .05))): o += [n, 139, 0, max(1, round(v * a)), 0, 0]
     return o + [0]
 FXN = dict(PING=0, TORP=1, BOOM=2, KLAXON=3, BEEP=4, DCHG=5, CREAK=6, SPLASH=7, FAR=8, BELL=9, GUN=10, MG=11, PLANE=12, BOMB=13)
 # ---- small drawings used by several scenes -------------------------------------------------
@@ -780,14 +781,21 @@ def crop3d(im):
     q = Pic(x1 - x0, y1 - y0, KEY); q.im.paste(im.im.crop((x0, y0, x1, y1)), (0, 0)); q.d = _Dr.Draw(q.im); return q, x0 // 4, y0 // 2
 def scene_intro():
     s = Scene(20, [(0, 0, 0), (36, 73, 170), (73, 146, 170)], 3); p = Pic(); rr = _r.Random(77)
-    p.grad(0, 130, (73, 182, 255), (30, 140, 255), (0, 100, 230), (0, 60, 170), (0, 36, 110), (0, 36, 85)); p.grad(130, 304, (0, 36, 85), (0, 30, 85), (0, 10, 85), (0, 0, 70), (0, 0, 20))
-    for x, w_ in ((60, 24), (130, 12), (225, 36), (330, 14), (420, 32), (505, 12), (600, 38), (690, 16), (760, 26)):       # shafts of light, all slanting the same way
-        for d in (175, 140, 105, 70): f = d / 175; blend(p, [(x, -10), (x + w_, -10), (x + w_ * (1 + .5 * f) - 140 * f, d), (x - w_ * .5 * f - 140 * f, d)], (110, 210, 255), .10, 2)
+    p.grad(0, 112, (50, 150, 245), (6, 100, 225), (0, 66, 170), (0, 36, 95)); p.grad(112, 304, (0, 36, 95), (0, 34, 90), (0, 22, 85), (0, 8, 75), (0, 0, 60), (0, 0, 16))
+    # the light: a fan of soft rays from the sun above the surface, they spread and die away with the depth (no edges, no ends)
+    px = p.im.load(); SX, SY = 430, -170
+    for y in range(0, 230, 2):
+        for x in range(0, 640, 4):
+            an = _m.atan2(x + 2 - SX, y - SY)
+            v = .5 + .30 * _m.sin(an * 17 + 1.1) + .24 * _m.sin(an * 29 + 4.0) + .16 * _m.sin(an * 47 + .6)
+            k = max(0, min(1, v)) ** 2.2 * _m.exp(-(y / 105) ** 1.6) * _m.exp(-(an / .95) ** 2) * 1.15 + .35 * _m.exp(-(y / 26) ** 2 - ((x - SX) / 170) ** 2)
+            c = px[x, y]; c = tuple(int(c[j] + ((84, 182, 255)[j] - c[j]) * min(.95, k * .8)) for j in range(3))
+            for i in range(4): px[x + i, y] = px[x + i, y + 1] = c
     for y in range(0, 20, 2):                                                                              # the surface from below
         for j in range(12 - y // 2): x = rr.randrange(640) // 4 * 4; p.r(x, y, x + 16 + rr.randrange(10) * 4, y + 2, GA if (j + y // 2) & 1 else GB)
     s.background(p, 9, (219, 255, 255), (73, 182, 255))
     s.text(0, ('', ''), [], [])                               # no words
-    F, L = boat3d(); T0, T1, Z0, Z1 = 2.6, 8.3, 240.0, 52.0
+    F, L = boat3d(); T0, T1, Z0, Z1 = 2.6, 8.5, 260.0, 76.0
     zt = lambda t: Z1 + (Z0 - Z1) * (1 - (t - T0) / (T1 - T0)) ** 1.5
     pos = lambda z: 9 + (z - Z1) * .16
     zs = [Z0 * .93]
@@ -817,19 +825,27 @@ def scene_intro():
         for j in range(n):
             a, b = r2.gauss(.5, .2), r2.gauss(.5, .2); x, y = int(max(0, min(.92, a)) * w_) // 4 * 4, int(max(0, min(.9, b)) * h) // 2 * 2; z = r2.choice(sz); o.r(x, y, x + max(4, z), y + max(2, z // 2), (WHT, (73, 146, 170), WHT)[j % 3])
         return o
-    FIRE = 8.7; tx, ty = q((3.8, .9, 1.7))[:2]; tx, ty = tx / 4, ty / 2
+    FIRE = 8.9; HUM = 1500; tx, ty = q((3.8, .9, 1.7))[:2]; tx, ty = tx / 4, ty / 2
     s.sprite('bur', [bubbles(1, 24, 20, 12, (4, 8)), bubbles(2, 40, 32, 24, (4, 8)), bubbles(3, 56, 44, 24, (4, 8)), bubbles(4, 64, 52, 14, (4, 4))], False)
     s.sprite('trl', [bubbles(6 + k, 56, 12, 16, (4, 4, 8)) for k in (0, 1)], False)
-    for i, v in enumerate((5, 10, 17, 26, 38)):              # louder and louder, but it never shouts
-        for k in (0, 1): d = ping(v, k); s.at(1.5 + 1.6 * i, 9, k, (0, 1 + (i & 1))[k], len(d), *d)
-    # the motors: a hum on the noise clock's own channel, noise that throbs with the screws; louder as the boat comes nearer (20:19)
-    for i in range(14): f_ = (i + 1) / 14; s.at(2.8 + .4 * i, 10, round(.7 + 25 * f_ * f_), 1050 & 255, 1050 >> 8, 9, round(18 * f_ * f_))
-    # the shot: a deep thump, the burst of compressed air, then the whirr of the torpedo that passes on the left
-    s.at(FIRE, 10, 26, 1050 & 255, 1050 >> 8, 9, 0)
-    for v, pan, d in ((1, 0, [9, 88, 2, 63, 4, 90, 6, 164, 1, 0, 0, 0, 34, 164, 1, 34, 0, 254, 40, 96, 1, 32, 1, 5, 0]),
-                      (2, 0, [3, 120, 0, 63, 0, 60, 10, 44, 1, 63, 1, 24, 16, 40, 0, 52, 1, 1, 34, 56, 0, 36, 1, 2, 0])): s.at(FIRE, 9, v, pan, len(d), *d)
-    dist = lambda t: 2.0 * t + 6.5 * t * t                    # metres after t seconds
-    ts = [.12, .32, .52, .72, .92, 1.12, 1.32, 1.52]
+    for i, v in enumerate((6, 12, 20, 30, 42)): d = ping(v, i == 4); s.at(1.3 + 1.6 * i, 9, 0, 0, len(d), *d)    # louder and louder, but it never shouts
+    # the motors, louder as the boat comes nearer (20:19): the water swishing round the screws (noise clock above 1.5 kHz: slower
+    # noise crackles, 20:30) in a soft swell of 0.5 s, and a low steady hum on tone voice 1
+    f_ = lambda t: max(0, min(1, (t - 2.9) / 6)) ** 1.7
+    for i in range(12):
+        t = 2.9 + .5 * i; v = 1 + 21 * f_(t + .25); d = []
+        for n, a, e in ((5, .45, 0), (4, .72, 0), (6, 1, 0), (5, .8, 0), (5, .6, 0)): d += [n, 74, 0, max(1, round(v * a)), e, 0]
+        s.at(t, 9, 2, 0, len(d) + 1, *d, 0)
+    for i in range(2):
+        d = []
+        for u in range(10): d += [15, HUM & 255, HUM >> 8, round(1 + 17 * f_(3.05 + 3 * i + .3 * u)), 0, 0]
+        s.at(2.9 + 3 * i, 9, 1, 0, 61, *d, 0)
+    # the shot: a deep thump (the water ram), and the compressed air: a quick burst that rushes out, sinks and dies away
+    # with the torpedo.  No tone in it (20:30: "valami hulye modulalt szinusz")
+    for v, d in ((1, [12, 12, 3, 62, 4, 120, 4, 200, 8, 14, 3, 0, 60, HUM & 255, HUM >> 8, 12, 0, 0, 30, HUM & 255, HUM >> 8, 6, 0, 0, 0]),
+                 (2, [1, 50, 0, 30, 0, 0, 2, 40, 0, 56, 0, 0, 10, 42, 0, 60, 2, 1, 18, 54, 0, 40, 1, 1, 14, 72, 0, 24, 0, 0, 14, 78, 0, 20, 0, 0, 14, 84, 0, 15, 0, 0, 14, 90, 0, 10, 0, 0, 12, 96, 0, 5, 0, 0, 0])): s.at(FIRE, 9, v, 0, len(d), *d)
+    dist = lambda t: 2.0 * t + 9.0 * t * t                    # metres after t seconds
+    ts = [.12, .32, .52, .72, .92, 1.12, 1.32, 1.52, 1.72, 1.92, 2.12]
     for i, t in enumerate(ts):
         im, x, y = torp(dist(t))
         if x * 4 + im.w <= 8 or x < -110: break
@@ -839,6 +855,6 @@ def scene_intro():
     s.act(FIRE, 5, 'bur', round(tx - 6), round(ty - 5), -3, -3, 5, 1)
     for i, t in enumerate((.72, .92, 1.12, 1.32)):
         P = q((min(3.4, 3.8 - dist(t) + 8.5), .9, 1.7)); s.act(FIRE + t, 6 + i, 'trl', round(P[0] / 4 - 4), round(P[1] / 2 - 3), -2, -5, 7); s.kill(FIRE + t + .9, 6 + i)
-    s.end(FIRE + 2.0); return s
+    s.end(max(FIRE + 2.1, tend + .1)); return s
 
 SCENES = [scene_taranto(), scene_tarigo(), scene_forcek(), scene_siege(), scene_convoys(), scene_alamein(), scene_tunis(), scene_home(), scene_intro()]

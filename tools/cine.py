@@ -9,7 +9,7 @@ import math as _m, random as _r
 
 CI_TPS = 25                             # steps a second (ci_loop)
 CI_SPA, CI_SPB = 0x4000 - 12160, 0x3A00 - 12160 - 152   # sprite room in SEG_VB / SEG_VA
-CI_BASE, CI_TMAX = 0x9795, 1927         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
+CI_BASE, CI_TMAX = 0x9777, 1957         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
 KEY = (255, 0, 254)                     # transparent in sprites
 GA, GB = (1, 255, 2), (2, 255, 1)       # glints on the water: slots 3 / 4 of the band, exchanged by swap()
 
@@ -138,7 +138,7 @@ class Scene:
             flush(); b += row + [0]
         return w // 2, h, b
     # ---- events; times in seconds, positions in picture pixels (160 x 152), speeds in pixels a second
-    def at(s, t, *b): s.ev.append((round(t * CI_TPS), len(s.ev), list(b)))
+    def at(s, t, *b): assert b[0] != 9 or len(b) == b[3] + 4 <= 68; s.ev.append((round(t * CI_TPS), len(s.ev), list(b)))
     def act(s, t, slot, name, x, y, vx=0, vy=0, fps=0, mode=0, start=0):
         base, n, odd, w, h = s.spr[name]
         n = n - start if fps else 1           # start > 0: that part of the frames only (sinking, once)
