@@ -936,6 +936,10 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 338 (Balázs 2026-12-29 09:23: mkdat.py "bytes must be in range(0, 256)" after git pull)
+- mkdat.py packs every *.bin of build/dat it does not know; parts that an older version left there made more than 255 entries.  build.sh now empties build/dat first.
+  Test an update as he does it: put a stray .bin into build/dat, then ./build.sh.
+
 ## BUILD 337 (Balázs 2026-12-29 07:41: "A loveg es a geppuska forgatasi sebessege legyen gyorsabb")
 - turn.asm view_turn: deck gun 34 .. 88 units a frame (9 .. 24 degrees/s, after VT_WAIT), Lewis 65 .. 127 (18 .. 35, at once), both rising with the frames held (vt_hold, at most 63).  Tap, periscope,
   binoculars and radar aerial unchanged.  The same numbers went to the PC and Amiga threads.  Test: test/robot323/gturn.py lang ram (degrees after n frames).

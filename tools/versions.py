@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('338', '2026. dec. 29.', '29 Dec 2026',
+  ['Fordítás forrásból: a build.sh törli az előző verzióból maradt darabokat, ezért frissítés után is hiba nélkül lefut; a játék nem változott'],
+  ['Building from source: build.sh deletes the parts left over from an older version, so it runs without an error after an update too; the game has not changed']),
  ('337', '2026. dec. 29.', '29 Dec 2026',
   ['A fedélzeti löveg és a géppuska irányzéka gyorsabban fordul: a löveg másodpercenként 24 fokig (eddig 9), a géppuska 35 fokig (eddig 18) gyorsul; a koppintás továbbra is egy képpont (10)'],
   ['The sights of the deck gun and of the machine gun turn faster: the deck gun up to 24 degrees a second (before, 9), the machine gun up to 35 (before, 18); a tap is still one pixel (10)']),
