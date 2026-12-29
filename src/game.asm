@@ -25,10 +25,9 @@ sp_tab: db 58,22,0x80|10,50     ; 0: beach on the Sicilian coast (COPP party, Hu
 ; the overlay at tx_block of the current language: code3 texts and, before
 ; them, the training texts (GM_TUT) or the mission extension (src/mex.asm)
 tx_load:
+        call tx_sw              ; NZ: with the mission extension
         ld a,(seg_y)
         ld b,a
-        ld a,(game_mode)
-        or a
         ld a,(lang)
         jr nz,.m
         add a,D_TX_HU-D_MEX_HU
@@ -39,7 +38,7 @@ lang:   db 0
 
 ; HL = a routine of the mission extension, called from code2; training and
 ; the title picture: nothing, A = 0, Z, NC, HL = the range of the gun sight
-mx_go:  ld a,(game_mode)
+mx_go:  ld a,(mx_on)
         or a
         jr z,.no
         ld a,(title_mode)
@@ -582,7 +581,7 @@ key_load:
         jp nz,key_reset
         ld a,h                  ; '4'..'7' = 0x34..: bit 2 set, '8'..: clear
         and 4
-        ld (tf_on),a
+        ld (sw_tf),a
         ld a,h
         and 3
         xor 1
@@ -591,13 +590,13 @@ key_load:
         jr z,.old
         ld a,h
         and 8
-        ld (oil_sw),a
+        ld (sw_oil),a
         ld a,h
         and 16
-        ld (dr_sw),a
+        ld (sw_dr),a
         ld a,h
         and 32
-        ld (bow_sw),a
+        ld (sw_bow),a
         jp key_prepare
 .old:   call sw_def
         jp key_prepare

@@ -132,8 +132,11 @@ gam_load:
 .cr:    ld b,0
         ld a,(game_mode)
         or a
-        ld a,D_TUTC
-        jr z,gm_go
+        jr nz,.m
+        ld a,(tut_ov)           ; lessons 11..18: their own (lescom.asm)
+        add a,D_TUTC
+        jr gm_go
+.m:
         ld a,(mis_rec+MR_TYPE)
         sub 8
         jr c,.n

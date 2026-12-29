@@ -4,7 +4,13 @@
 ;  main.asm); in every other mission src/gamc.asm does.  gam_load picks.
 ; =====================================================================
 ; from mission_tick (code2 tut_go) through yc_tut_tick, while tut_step < tut_end
-tut_tick:
+        ds 9                    ; (gm_sec, gm_pr, gm_sc: never called in lessons 1..10)
+        jp tt_init
+        jp tt_tick
+tut_tick    equ gm_area+12
+tt_tick:
+        ld hl,tx_block
+        ld (tut_tx),hl
         call tut_cond
         jr z,.notyet
         ld hl,tut_step
@@ -427,4 +433,142 @@ tut_pl: ld (tut_air),a
 les_seen:   db 0xFC, 0xC3, 0x7F, 0xBF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
 les_tab:    db 0,9, 9,19, 19,28, 28,33, 33,34, 34,37, 37,44, 44,49, 49,52, 52,56
             ASSERT ($-les_tab) == 2*10
+
+; lesson start (brfl.asm li_entry)
+tt_init:
+        xor a
+        ld (oil_sw),a           ; (the realism switches: from lesson 11 on)
+        ld (dr_sw),a
+        ld (bow_sw),a
+        ld a,(tut_les)
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,les_tab
+        add hl,de
+        ld a,(hl)
+        ld (tut_step),a
+        inc hl
+        ld a,(hl)
+        ld (tut_end),a
+        ld a,(tut_les)          ; each lesson shows only its own new tours
+        ld e,a
+        ld d,0
+        ld hl,les_seen
+        add hl,de
+        ld a,(hl)
+        ld (tr_seen),a
+        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps)
+        or a
+        jr nz,.n0
+        inc a
+        ld (telegraph),a
+        ld hl,0
+        ld (sub_spd),hl
+.n0:
+        ld a,8                  ; first prompt ~2 s after the start message
+        ld (tut_t),a
+        ld a,1
+        ld (peri_up),a          ; periscope up: lesson 2 asks to lower it
+        ld hl,0xFFFF
+        ld (conv_wait),hl       ; the target ship only when asked for
+        ld a,(tut_les)
+        cp 5                    ; weapons lesson: the gun target comes at
+        jp z,tut_ship           ; once (torpedo depth moved to lesson 4)
+        cp 6                    ; hiding from aircraft: on the electric
+        jr nz,.n6               ; motor, slow ahead, the plane is coming
+        xor a
+        ld (engine),a
+        ld a,2
+        ld (telegraph),a
+        jp tut_plane
+.n6:    cp 7                    ; fleet lesson: a friendly U-class boat and
+        jr nz,.n7               ; Force K (MR_FLAGS SUBS(1) | FK | RET)
+        ld a,11
+        ld (mis_rec+MR_FLAGS),a
+        call al_go
+        ; close by, so they can join in (Balazs 2026-12-17: "mire ideérnek, én
+        ; elsüllyesztem egyedül"): the U-class 1.8 km north-west on her station,
+        ; Force K waiting at sea 3.2 km south-south-west instead of in harbour
+        ld ix,ships+ALLY_SLOT*SH_SIZE
+        ld bc,-1500
+        ld de,-1000
+        call .lp
+        ld (ix+SH_OFFX),l
+        ld (ix+SH_OFFX+1),h
+        ld (ix+SH_OFFY),e
+        ld (ix+SH_OFFY+1),d
+        ld ix,ships+(ALLY_SLOT+1)*SH_SIZE
+        ld bc,-2000
+        ld de,2500
+        call .lp
+        ld ix,ships+(ALLY_SLOT+2)*SH_SIZE
+        ld bc,-1000
+        ld de,2700
+        call .lp
+        ld a,0xFF
+        ld (stat_i),a
+        ld a,1                  ; stopped: the target crosses ahead of us
+        ld (telegraph),a
+        ld hl,0
+        ld (sub_spd),hl
+        ret
+; IX = unit, BC / DE = metres from us: put it there (HL / DE = x / y)
+.lp:    ld hl,(sub_y)
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        push hl
+        ld hl,(sub_x)
+        add hl,bc
+        ld (ix+3),l
+        ld (ix+4),h
+        pop de
+        ret
+.n7:    cp 8                    ; repair lesson: depth-charged (subd.asm DMG)
+        jr nz,.n8
+        ld a,128
+        ld (mis_rec+MR_FLAGS),a
+        jp al_go
+.n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
+        jr nz,.n9               ; no torpedoes left, keeps up for a while
+        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+        ld (ix+SH_TYPE),T_ESUB
+        ld (ix+SH_HP),1
+        ld (ix+SH_TONS),9
+        ld (ix+SH_OFFX),255
+        ld (ix+SH_OFFY),255
+        ld hl,(sub_x)
+        ld de,1200
+        add hl,de
+        ld (ix+3),l
+        ld (ix+4),h
+        ld (ix+SH_TX),l
+        ld (ix+SH_TX+1),h
+        ld hl,(sub_y)
+        ld de,-2200
+        add hl,de
+        ld (ix+6),l
+        ld (ix+7),h
+        ld de,-8000
+        add hl,de
+        ld (ix+SH_TY),l
+        ld (ix+SH_TY+1),h
+        ret
+.n9:    cp 3
+        ret nz
+        ; attack: at 10 m on the electric motor, slow ahead, periscope down
+        xor a
+        ld (peri_up),a
+        ld (engine),a
+        ld (sub_vz),a
+        ld (sub_vz+1),a
+        ld a,2
+        ld (telegraph),a
+        ld a,10
+        ld (sub_depth+1),a
+        ld a,128
+        ld (ballast),a
+        ret
+
 

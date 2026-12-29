@@ -262,9 +262,9 @@ sm_run: xor a
 
 st_p1:      db 8 : dw MS_DIFF, s_mlang, MS_CTRL, s_mkeys, MS_MUS, MS_GMUS, 0, s_mback
 st_p2:      db 8 : dw MS_AIM, MS_MAP, MS_SKY, MS_SON, MS_CIN, 0, 0, s_mback
-st_vars:    dw aid_aim, aid_map, sky_on, son_on, cin_on
+st_vars:    dw sw_aim, sw_map, sky_on, son_on, cin_on
 st_p3:      db 6 : dw MS_TF, MS_BOW, MS_OIL, MS_DR, 0, s_mback
-st_v3:      dw tf_on, bow_sw, oil_sw, dr_sw
+st_v3:      dw sw_tf, sw_bow, sw_oil, sw_dr
 
 ; ---- SAVED GAMES / CAREER --------------------------------------------
 ; LOAD GAME / SAVE GAME (Balázs 2026-12-19): the 5 slots of F1/F2.  Saved

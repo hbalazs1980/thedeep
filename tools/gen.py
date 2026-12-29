@@ -642,6 +642,10 @@ STRINGS = [
 # (like str_block): DAT entries tx_hu / tx_en, loaded by game.asm tx_load.  tut_tab
 # indexes t_0, u_0, t_1, ... then e_0, e_1, ... (keys.asm tut_fmt expands '@' keys).
 import re as _re
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lessons.py'), encoding='utf-8').read())
+for _i, _x in enumerate(LESSONS):
+    assert all(len(t) <= 38 for t in _x[1] + _x[2]), _x[1]
+    STRINGS += [('y_les%d' % (10 + _i),) + _x[1], ('y_lg%d' % (10 + _i),) + _x[2]]
 _C3 = r'([tue]_\d+|y_\w+)$'
 TUT = [x for x in STRINGS if _re.match(r'[tu]_\d+$', x[0])]
 ECH = [x for x in STRINGS if _re.match(r'e_\d+$', x[0])]
@@ -652,7 +656,7 @@ YS = [x for x in YS if x[0] not in _SLY]
 # training menu / lesson goal / lesson end texts: own DAT entries txm_hu / txm_en,
 # loaded over tx_block only while those pages show (train.asm txm_load; 2026-12-17:
 # frees code3 for the two-way radio)
-_TMY = _re.compile(r'y_(les\d|lg\d|mnext|mprev|tdone|tback)$')
+_TMY = _re.compile(r'y_(les\d+|lg\d+|mnext|mprev|tdone|tback)$')
 TMS = [x for x in YS if _TMY.match(x[0])]
 YS = [x for x in YS if not _TMY.match(x[0])]
 STRINGS = [x for x in STRINGS if not _re.match(_C3, x[0])]
@@ -1168,6 +1172,18 @@ for _k, _l in SPT.items():
     wbin('spt_%s_hu.bin' % _k, _xh)
     wbin('spt_%s_en.bin' % _k, _xe)
 w('tut.inc', _tl)
+# lessons 11..18 (tools/lessons.py): the texts of the steps, both languages, in the code
+# overlay of the lesson (src/tl_*.asm); one zero-terminated text after the other
+for _k in LES_MODS:
+    _xh, _xe = [], []
+    for _x in LESSONS:
+        if _x[0] == _k:
+            for _s in _x[4]:
+                for hu, en in _s:
+                    assert len(hu) <= 40 and len(en) <= 40, (hu, len(hu), en, len(en))
+                    _xh += _keyfix(enc(hu)) + [0]
+                    _xe += _keyfix(enc(en)) + [0]
+    w('tl_%s.inc' % _k, ['tx_hu:'] + dbrow(_xh) + ['tx_en:'] + dbrow(_xe))
 wbin('ech_en.bin', _ee)
 wbin('tx_hu.bin', _tx_hu)
 wbin('tx_en.bin', _tx_en)

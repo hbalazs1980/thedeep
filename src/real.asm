@@ -65,20 +65,36 @@ pal_urow:
         pop hl
         ret
 
+; tx_load: the switches of the SETTINGS to where the game looks at them.  NZ: every
+; mission but the lessons 1..10 (11..18 have their texts elsewhere, lescom.asm)
+tx_sw:  ld hl,sw_aim
+        ld de,aid_aim
+        ld bc,SW_N
+        ldir
+        ld a,(tut_ov)
+        ld hl,game_mode
+        or (hl)
+        ld (de),a               ; mx_on
+        ret
+        ASSERT mx_on == aid_aim+SW_N
+
 ; the switches as the difficulty wants them: 5, 6 on at the hard level only, 4 at
 ; the normal one too (Balázs 2026-12-27)
 sw_def: ld a,(difficulty)
         and 2
         add a,a
         add a,a
-        ld (oil_sw),a           ; 8
+        ld hl,sw_oil
+        ld (hl),a               ; 8
+        inc hl
         add a,a
-        ld (dr_sw),a            ; 16
+        ld (hl),a               ; sw_dr: 16
+        inc hl
         ld a,(difficulty)
         neg
         sbc a,a
         and 32
-        ld (bow_sw),a           ; 32
+        ld (hl),a               ; sw_bow: 32
         ret
 
 ; "Az 1-3 valoszinusege is fuggjon a nehezsegi szinttol": A = row -> carry: this
@@ -366,9 +382,6 @@ wx_sonar:
 ; a torpedo left the tube: every one lightens the bow for 8 s; the boat
 ; rises about 1 m each time unless it is flooded or dived against
 rl_fire:
-        ld a,(game_mode)        ; (not in the training)
-        or a
-        ret z
         ld a,(bow_sw)
         or a
         ret z
@@ -393,9 +406,6 @@ rl_vz:  ld a,(trim_t)
 
 ; once a game second (sim_tick)
 rl_tick:
-        ld a,(game_mode)
-        or a
-        ret z
         ld hl,dc_q
         ld a,(hl)
         or a

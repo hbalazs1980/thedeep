@@ -226,7 +226,6 @@ port_lbl:
         inc a
         ret
 ps_deg: dw 0
-ps_m:   db " M",0
 ; HL = buffer -> "12,4 KM 225,3°",0: the harbour's distance and bearing
 port_str:
         push hl
@@ -273,7 +272,7 @@ port_str:
         ld (hl),a
         inc hl
 .ms:    djnz .mi
-        ld de,ps_m
+        ld de,rl_m
         jr .un
 .km:    ld de,50
         call div16              ; tenths of a km

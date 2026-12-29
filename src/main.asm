@@ -614,10 +614,10 @@ key_save:
         call key_prepare
         ld a,(difficulty)
         xor 0x41
-        ld hl,(oil_sw)          ; L, H = dr_sw
+        ld hl,(sw_oil)          ; L, H = sw_dr
         or l
         or h
-        ld hl,(bow_sw)          ; L, H = tf_on
+        ld hl,(sw_bow)          ; L, H = sw_tf
         or l
         or h
         ld (key_magic+1),a
@@ -626,7 +626,6 @@ key_save:
         ld bc,N_ACT+2
         jp file_write
 
-        ds 2                    ; see the ASSERT below
 prog_end:
         ASSERT prog_end <= 0x8000
         ; a file of exactly 32502 bytes fails to LOAD about every other time on a
@@ -871,11 +870,6 @@ endc_end:
         SAVEBIN "../build/dat/endc.bin",endc,endc_end-endc
         ASSERT endc_end-endc <= TX_LEN
 
-        ORG tx_block
-boc:    db 0                    ; brief.asm is now in brfc (entry kept for the DAT order)
-boc_end:
-        SAVEBIN "../build/dat/boc.bin",boc,boc_end-boc
-        ASSERT boc_end-boc <= TX_LEN
 
         ORG tx_block
 keyc:
@@ -1045,6 +1039,72 @@ tutc:
 tutc_end:
         SAVEBIN "../build/dat/tutc.bin",tutc,tutc_end-tutc
         ASSERT tutc_end-tutc <= GM_SZ
+
+; lessons 11..18 in the same place (lescom.asm): each a module, code + its texts
+        ORG gm_area
+        MODULE tl_esc
+code:   INCLUDE "tl_esc.asm"
+code_end:
+        SAVEBIN "../build/dat/tlesc.bin",code,code_end-code
+        DISPLAY "tl_esc left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLESC == D_TUTC+1
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_dir
+code:   INCLUDE "tl_dir.asm"
+code_end:
+        SAVEBIN "../build/dat/tldir.bin",code,code_end-code
+        DISPLAY "tl_dir left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLDIR == D_TUTC+2
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_rec
+code:   INCLUDE "tl_rec.asm"
+code_end:
+        SAVEBIN "../build/dat/tlrec.bin",code,code_end-code
+        DISPLAY "tl_rec left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLREC == D_TUTC+3
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_cst
+code:   INCLUDE "tl_cst.asm"
+code_end:
+        SAVEBIN "../build/dat/tlcst.bin",code,code_end-code
+        DISPLAY "tl_cst left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLCST == D_TUTC+4
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_map
+code:   INCLUDE "tl_map.asm"
+code_end:
+        SAVEBIN "../build/dat/tlmap.bin",code,code_end-code
+        DISPLAY "tl_map left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLMAP == D_TUTC+5
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_bow
+code:   INCLUDE "tl_bow.asm"
+code_end:
+        SAVEBIN "../build/dat/tlbow.bin",code,code_end-code
+        DISPLAY "tl_bow left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLBOW == D_TUTC+6
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_oil
+code:   INCLUDE "tl_oil.asm"
+code_end:
+        SAVEBIN "../build/dat/tloil.bin",code,code_end-code
+        DISPLAY "tl_oil left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLOIL == D_TUTC+7
+        ENDMODULE
+        ORG gm_area
+        MODULE tl_tft
+code:   INCLUDE "tl_tft.asm"
+code_end:
+        SAVEBIN "../build/dat/tltft.bin",code,code_end-code
+        DISPLAY "tl_tft left ",/D,GM_SZ-(code_end-code)
+        ASSERT code_end-code <= GM_SZ && D_TLTFT == D_TUTC+8
+        ENDMODULE
 
         ORG gm_area
 gamc:

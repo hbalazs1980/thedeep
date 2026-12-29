@@ -668,8 +668,8 @@ tg_trn: ld a,(tg_n)             ; (3, 0xFF: no bridge)
         and 15
         cp 2
         jr c,.on
-        cp 15                   ; (NC)
-        ret
+        xor 15                  ; NC (cp 15 set the carry until BUILD 335: a train
+        ret                     ; stood on every bridge all night)
 .on:    or a
         ld a,(clk_sec)
         jr z,.f

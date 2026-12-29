@@ -224,15 +224,15 @@ menu_draw:
         ld a,c
         ret
 ms_tab:     dw sky_on, y_sky
-            dw aid_aim, y_aim
-            dw aid_map, y_map
+            dw sw_aim, y_aim
+            dw sw_map, y_map
             dw son_on, y_son
             dw mus_game, y_gmus
             dw cin_on, y_cin
-            dw tf_on, y_tf
-ms_oil:     dw oil_sw, 0            ; (setm.asm puts the texts)
-ms_dr:      dw dr_sw, 0
-ms_bow:     dw bow_sw, 0
+            dw sw_tf, y_tf
+ms_oil:     dw sw_oil, 0            ; (setm.asm puts the texts)
+ms_dr:      dw sw_dr, 0
+ms_bow:     dw sw_bow, 0
 ctrl_strs:  dw s_ctrl0_hu, s_ctrl1_hu, s_ctrl2_hu
 
 ; one frame of the title demo

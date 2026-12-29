@@ -209,6 +209,9 @@ tut_buf:    ds 48
 bn_st       equ tut_val
 bn_t0       equ tut_step        ; word: tut_step, tut_t
 bn_k        equ tut_end
+; lessons 11..18 (lescom.asm): saved bytes that a lesson does not use otherwise
+tut_ov      equ mis_rcn         ; 0, or the DAT entry of the lesson - D_TUTC
+tut_tx      equ rn_seed         ; where its texts are
 gd_mt:      dw 0            ; Lewis gun on the bridge: frames left (gun.asm / gund.asm)
 ; seabed and echo sounder (land.asm floor_tick, mtick.asm echo_tick, keys.asm echo_show)
 floor_d:    db 250          ; seabed under the boat (m)
@@ -389,13 +392,24 @@ ctrl_mode:  db 1
 music_on:   db 1
 mus_game:   db 1            ; SETTINGS: music during the mission (F3 toggles it)
 sky_on:     db 1            ; menu SKY GRAPHICS: clouds, sun, moon, stars
-aid_aim:    db 1            ; SETTINGS: aiming aid (aim.asm) - not in reality
-aid_map:    db 1            ; SETTINGS: chart contacts + who detected us
 cin_on:     db 1            ; SETTINGS: animated history scenes (cine.asm)
-oil_sw:     db 0            ; SETTINGS: oil trail of a damaged boat, 0 / 8 (BUILD 323: off, on
-dr_sw:      db 0            ; on the hard level), dead reckoning, 0 / 16
-bow_sw:     db 0            ; the bow rises after a shot, 0 / 32 (off on the easy level only)
-tf_on:      db 4            ; SETTINGS: torpedo faults, 4 = on, 0 = off (in THEDEEP.KEY too)
+; what makes it harder: sw_* = the player's SETTINGS; tx_load copies them to the
+; ones the game looks at, and a lesson of 11..18 puts its own there (lescom.asm)
+sw_aim:     db 1            ; aiming aid (aim.asm) - not in reality
+sw_map:     db 1            ; chart contacts + who detected us
+sw_oil:     db 0            ; oil trail of a damaged boat, 0 / 8 (BUILD 323: off, on
+sw_dr:      db 0            ; on the hard level), dead reckoning, 0 / 16
+sw_bow:     db 0            ; the bow rises after a shot, 0 / 32 (off on the easy level only)
+sw_tf:      db 4            ; torpedo faults, 4 = on, 0 = off (in THEDEEP.KEY too)
+SW_N        equ $-sw_aim
+aid_aim:    db 1
+aid_map:    db 1
+oil_sw:     db 0
+dr_sw:      db 0
+bow_sw:     db 0
+tf_on:      db 4
+mx_on:      db 0            ; the mission extension is in tx_block (tx_load), not the texts
+                            ; of the lessons 1..10
 cin_last:   db 0xFF         ; mis_no whose scene was shown last (0xFF = none, new career)
 rad_plot:   ds MAX_SHIPS    ; radar fix per ship slot: game minute + 1 (0 = none)
 difficulty: db 1                ; 0 easy, 1 normal, 2 hard

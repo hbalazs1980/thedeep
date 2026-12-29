@@ -13,6 +13,13 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('336', '2026. dec. 29.', '29 Dec 2026',
+  ['Nyolc új lecke (11–18.): menekülés a kísérők elől, torpedóirányító, felderítés és becsült helyzet, parti célpont éjszaka, térképjelölések nélkül, emelkedés lövéskor, olajnyom, torpedóhibák (4)',
+   'A lecke a saját idejére állítja a nehézségek kapcsolóit, a te beállításaid nem változnak (4)',
+   'Javítva: a lőszervonat csak akkor van a hídon, amikor átmegy rajta, eddig egész éjjel ott állt (11)'],
+  ['Eight new lessons (11–18): escaping from the escorts, torpedo director, reconnaissance and dead reckoning, coast target by night, without the chart contacts, rising after firing, oil trail, torpedo faults (4)',
+   'A lesson sets the switches of the difficulties only while it runs, your own settings do not change (4)',
+   'Fixed: the ammunition train is on the bridge only while it crosses; before, it stood there all night (11)']),
  ('335', '2026. dec. 29.', '29 Dec 2026',
   ['A torpedó buboréknyomot húz a vízen: hátrafelé szélesedik, szürkül, foltokra szakad és eltűnik; éjszaka kékesen dereng (11)',
    'Gyorsabb rajzolás: egy futó torpedóval nyílt tengeren simább a kép, mint eddig (11)'],

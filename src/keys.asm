@@ -23,7 +23,7 @@ key_name:
 tut_fmt:
         ld b,a                  ; text A: the texts follow one another in
         inc b                   ; tx_block, each ends with a 0
-        ld hl,tx_block
+        ld hl,(tut_tx)          ; tx_block; lessons 11..18: lescom.asm
         jr .n
 .s:     ld a,(hl)
         inc hl

@@ -193,7 +193,7 @@ train_menu:
         push af
         call tx_load            ; the game texts back
         pop af
-        cp 10
+        cp 18                   ; (trainm.asm TL_N)
         jp nc,main_menu
         ld (tut_les),a
         xor a                   ; GM_TUT

@@ -571,7 +571,7 @@ spec((MT_RAID, 5, RET, 4, 2, 3, 1, 14, 41, 92, 0, 1, 0, 1, 8),
   'ALIVE. THE NET STOPS TORPEDOES TOO!'],
  'SÜLLYESSZ EL 2 HAJÓT A KIKÖTŐBEN', 'SINK 2 SHIPS IN THE HARBOUR')
 
-# after the career missions: free patrol, random mission, then the KIKÉPZÉS lessons 1..10
+# after the career missions: free patrol, random mission, then the KIKÉPZÉS lessons 1..18
 TUT_REC = (MT_TONS, 4, RET, 1, 0, 0, 9, 24, 40, 200, 32, 0, 0, 6, 8)   # 64 km map: Malta coast 5-7 km SW
 EXTRA_TXT = [
  (['SZABAD ŐRJÁRAT', 'FÖLDKÖZI-TENGER',
@@ -710,6 +710,8 @@ EXTRA_TXT = [
    'THEN PRACTISE THE OIL AND DEBRIS',
    'DECOY (5).']),
 ]
+
+EXTRA_TXT += [_x[3] for _x in LESSONS]             # lessons 11..18 (lessons.py)
 
 recs = []
 for i, (rec, hu, en) in enumerate(M):
