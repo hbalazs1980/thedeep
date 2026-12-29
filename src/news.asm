@@ -28,14 +28,18 @@ nw_entry:
         ld a,(mis_rec+MR_GOAL)
         add a,BR_SPEC
 .i:     ld c,a
-.d:     ld a,(lang)
-        or a
-        ld a,D_BR_HU_00
-        jr z,.l
-        ld a,D_BR_EN_00
-.l:     add a,c
+.d:     ld a,D_BR_00            ; both languages, the English text at BR_SZ
+        add a,c                 ; (tools/missions.py _br; over txt_buf and pal16)
         ld hl,txt_buf
         call dat_p2
+        ld a,(lang)
+        or a
+        jr z,.l
+        ld hl,txt_buf+BR_SZ
+        ld de,txt_buf
+        ld bc,BR_SZ
+        ldir
+.l:
         ld a,D_MISSIONS         ; for the balance
         ld hl,mis_tab
         call dat_p2

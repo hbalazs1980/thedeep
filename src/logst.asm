@@ -110,9 +110,9 @@ keys_menu:      push hl
         jr ov_go                ; weather, time, convoy, hospital, friends
 ; preload THEDEEP.DAT into RAM if there is memory (src/dcinit.asm, DAT dcc)
 dc_init:        push hl
-                ld hl,dk_init
+                ld hl,ci_first  ; the intro, then dk_init (cine.asm)
         push af
-        ld a,D_DCC
+        ld a,D_CINC
         jr ov_go
 dc_try:     db 0
 fp_cfg:     db 0,0,0,0,0,2,2,0  ; weather .. friends, scouts, bombers (index: 0,1,2,4,8 an hour), Italian subs

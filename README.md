@@ -47,7 +47,8 @@ xset r off; ep128 ~/ep128emu/games/thedeep; xset r on
 
 ## Menük
 
-* **Nyitókép:** tengeri csata képe, „NYOMD MEG A SPACE-T!”, közben már szól a címzene.
+* **Intró:** induláskor kb. 10 másodperces animáció zenével: konvoj hajnalban, felbukkanó periszkóp, majd a víz alatt a tengeralattjáró torpedót lő ki. SPACE átugorja, a BEÁLLÍTÁSOK → TÖRTÉNELEM: KI kikapcsolja, az ELŐREHALADÁS → TÖRTÉNELEM menüben újranézhető.
+* **Nyitókép:** az intró után tengeri csata képe, „NYOMD MEG A SPACE-T!”, közben már szól a címzene.
 * **Főmenü:** karrier folytatása (ha van karrier; almenü: következő karrierküldetés, különleges bevetések), új játék, játékállás (betöltés, mentés), előrehaladás (csak aktív karrierrel: napló és dicsőséglista, zubbonyom, kalózlobogóm, történelem), beállítások (nehézség, nyelv, irányítás, billentyűk, zene, segédek), kilépés. Minden almenü legalsó pontja a VISSZA.
 * **Beállítások:** zene, célzási segéd (sárga ▼, a cél sebességét törtcsomóra számolja, ezért nem ugrál; az O a következő hajóra váltja és ott tartja), térképjelölések, égbolt rajza, szonárhang, játékzene (küldetés közben hat váltakozó dallam), történelem (átvezetők). A kényelmi segédek kikapcsolhatók, ha valósághűbben játszanál. Az F3 bárhol ki-be kapcsolja a zenét.
 * **Billentyűk átdefiniálása:** a játék 34 funkciója (kormány, ballaszt, torpedó, periszkóp, térkép, rádió stb.) bármelyik billentyűre tehető. Ha a választott billentyű egy másik funkcióé volt, a kettő helyet cserél. F1: eredeti kiosztás, ESC: mentés a THEDEEP.KEY fájlba. A menük, a joystick és a rögzített 4/5/6/7 és 8/9/0 gomb (torpedóirányító, illetve sortűz, olajcsel, vészjavítás, rádióválasz) nem változnak; a játék közbeni K oldal a saját kiosztást mutatja.

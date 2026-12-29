@@ -761,12 +761,13 @@ def textblock(lines):
         out += enc(l) + [0]
     return out + [0xFF]
 allt = [(hu, en) for _, hu, en in M] + EXTRA_TXT
+def _br(i, hu, en):                              # one entry: Hungarian, at BR_SZ English (brfl.asm br_get; room in the one-byte ids)
+    assert len(hu) <= 304 and len(en) <= 304, (i, len(hu), len(en))
+    wbin('br_%02d.bin' % i, hu + [0] * (304 - len(hu)) + en)
 for i, (_, hu, en, gh, ge) in enumerate(S):      # the objective follows the 0xFF (brfl.asm)
-    wbin('br_hu_%02d.bin' % (len(allt) + i), textblock(hu) + enc(gh) + [0])
-    wbin('br_en_%02d.bin' % (len(allt) + i), textblock(en) + enc(ge) + [0])
+    _br(len(allt) + i, textblock(hu) + enc(gh) + [0], textblock(en) + enc(ge) + [0])
 for i, (hu, en) in enumerate(allt):
-    wbin('br_hu_%02d.bin' % i, textblock(hu))
-    wbin('br_en_%02d.bin' % i, textblock(en))
+    _br(i, textblock(hu), textblock(en))
 
 # dates for the patrol log (src/gen/mdates.inc, code3)
 def _mdates():

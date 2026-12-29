@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('339', '2026. dec. 29.', '29 Dec 2026',
+  ['Animált intró a játék elején, kb. 10 másodperc zenével és hangokkal: konvoj hajnalban, felbukkanó periszkóp, majd a víz alatt a tengeralattjáró kilő egy torpedót. A SPACE átugorja; utána a nyitókép és a főmenü jön (3)',
+   'Az intró az ELŐREHALADÁS → TÖRTÉNELEM listából újranézhető, a TÖRTÉNELEM: KI kikapcsolja (3, 4)'],
+  ['Animated intro at the start of the game, about 10 seconds with music and sound: a convoy at dawn, a periscope rising, then under water the submarine fires a torpedo. SPACE skips it; the opening screen and the main menu follow (3)',
+   'The intro can be watched again from PROGRESS → HISTORY, and HISTORY: OFF switches it off (3, 4)']),
  ('338', '2026. dec. 29.', '29 Dec 2026',
   ['Fordítás forrásból: a build.sh törli az előző verzióból maradt darabokat, ezért frissítés után is hiba nélkül lefut; a játék nem változott'],
   ['Building from source: build.sh deletes the parts left over from an older version, so it runs without an error after an update too; the game has not changed']),

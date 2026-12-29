@@ -37,6 +37,27 @@ T_TXT   equ ci_data+4           ; text tables HU, EN
 T_BIAS  equ ci_data+8
 T_TUNE  equ ci_data+9           ; 0xFF: the finale march
 
+; the intro (Balázs 2026-12-29: "egy olyan intro video is ami hangulatba hozza a
+; jatekost", first of all, then the opening screen): scenes 8 and 9, about 10 s;
+; the stub dc_init starts it, PROGRESS / HISTORY plays it again
+ci_first:
+        ld a,(cin_on)
+        or a
+        call nz,ci_intro
+        push hl                 ; the opening screen over this overlay (like the
+        ld hl,dk_init           ; stubs in logst.asm)
+        push af
+        ld a,D_DCC
+        jp ov_go
+ci_intro:
+        ld a,8
+        call ci_play
+        ld a,(ci_end)           ; 0: a key, or it could not be loaded
+        or a
+        ret z
+        ld a,9
+        jp ci_play
+
 ci_entry:
         cp 0xFE
         jp z,ci_menu
@@ -68,6 +89,7 @@ ci_play:
         ld (ci_id),a
         call music_stop
         xor a
+        ld (ci_end),a
         call scr_open
         ld hl,scr_pal           ; black page, the picture part all black
         ld b,CI_BANDS*4
@@ -807,7 +829,8 @@ ci_menu:
         cp 5
         jr c,.b
         ld b,8
-.b:     ld hl,ci_def            ; items: B scenes + BACK
+.b:     ld hl,ci_def            ; items: the intro, B scenes, BACK
+        inc b
         ld a,b
         ld (ci_ns),a
         inc a
@@ -850,7 +873,11 @@ ci_menu:
         ld hl,ci_ns
         cp (hl)
         ret nc                  ; BACK, ESC
-        call ci_play
+        dec a
+        push af
+        call m,ci_intro
+        pop af
+        call p,ci_play
         xor a                   ; not scr_close: it would show the game's panel
         ld (pic_on),a           ; for seconds before the menu (see dcinit.asm)
         call video_init
@@ -859,12 +886,12 @@ ci_menu:
         xor a
         ld (map_frame),a
         ret
-ci_names:   dw z_n0_hu, z_n1_hu, z_n2_hu, z_n3_hu, z_n4_hu, z_n5_hu, z_n6_hu, z_n7_hu
+ci_names:   dw z_n8_hu, z_n0_hu, z_n1_hu, z_n2_hu, z_n3_hu, z_n4_hu, z_n5_hu, z_n6_hu, z_n7_hu
         INCLUDE "gen/cinetxt.inc"
 
 ;  variables: over mis_tab (free here: the missions are loaded after the scene)
 ci_def      equ mis_tab
-ci_ns       equ ci_def+1+9*2
+ci_ns       equ ci_def+1+10*2
 ci_id       equ ci_ns+1
 ci_src      equ ci_id+1
 ci_dst      equ ci_src+2

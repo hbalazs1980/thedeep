@@ -241,14 +241,18 @@ br_entry:
         jr .b
 .car:   ld a,(mis_no)
 .b:     ld b,a
-.id:    ld a,(lang)
-        or a
-        ld a,D_BR_HU_00
-        jr z,.l
-        ld a,D_BR_EN_00
-.l:     add a,b
+.id:    ld a,D_BR_00            ; both languages, the English text at BR_SZ
+        add a,b                 ; (tools/missions.py _br; over txt_buf and pal16)
         ld hl,txt_buf
         call dat_p2
+        ld a,(lang)
+        or a
+        jr z,.l
+        ld hl,txt_buf+BR_SZ
+        ld de,txt_buf
+        ld bc,BR_SZ
+        ldir
+.l:
         call bo_entry
         ld a,(game_mode)
         cp GM_FREE

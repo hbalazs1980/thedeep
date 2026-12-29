@@ -208,7 +208,8 @@ mission_end:
 
 diff_strs:  dw s_diff0, s_diff1, s_diff2
 mis_tab:    ds (NMIS+1)*16
-txt_buf:    ds 512
+txt_buf:    ds 512              ; (briefing texts are loaded over pal16 too: brfl.asm)
+BR_SZ       equ 304             ; tools/missions.py _br
 pal16:      ds PIC_BANDS*8
 spr_buf:    ds 4*70
 

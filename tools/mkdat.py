@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds build/THEDEEP.DAT from build/dat/*.bin and writes src/gen/dat.inc (entry ids).
 Format: 'TDAT', count, count x (offset 24 bit LE, length 16 bit LE), data."""
-import os
+import os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BIN = os.path.join(ROOT, 'build', 'dat')
 import sys
@@ -37,7 +37,7 @@ if os.path.exists(os.path.join(BIN, 'mex.bin')) and '--inc' not in sys.argv:
         open(os.path.join(BIN, 'mex_%s.bin' % _l), 'wb').write(
             _d + bytes(_room - len(_d)) + open(os.path.join(BIN, 'tx_%s.bin' % _l), 'rb').read()[_room:])
 # ztuneN come from the assembler (SAVEBIN), so on a fresh clone they do not exist yet in the --inc pass
-_ASM = {'ztune%d' % i for i in range(3)}
+_ASM = {'ztune%d' % i for i in range(5)}
 extra = sorted(_ASM | {f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS})
 ENTRIES += extra
 def write_inc():
@@ -57,6 +57,12 @@ out = bytearray(b'TDAT' + bytes([len(ENTRIES)]))
 _ord = [i for i, e in enumerate(ENTRIES) if e not in ('spcru', 'spdid')]
 _g = _ord.index(ENTRIES.index('gam_hu'))
 _ord[_g:_g] = [ENTRIES.index('spcru'), ENTRIES.index('spdid')]
+# what the start of the program reads (before the RAM copy: from the disk) lies in front, two big
+# pictures that are seldom seen behind the rest (the RAM copy, dcinit.asm, ends at 192 KB)
+_first = [ENTRIES.index(e) for e in ('cinc', 'dcc', 'splashpic')]
+_late = [ENTRIES.index(e) for e in ('finale', 'sunk')]
+_scn = [i for i in _ord if re.match('zc\\d|ztune', ENTRIES[i])]
+_ord = _first + [i for i in _ord if i not in _first + _late + _scn] + _late + _scn
 _off = {}
 off = hdr
 for i in _ord:
