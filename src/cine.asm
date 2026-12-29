@@ -31,14 +31,14 @@ A_CNT   equ 15
 A_OLD   equ 16                  ; 2 x (offset, width, height): what is drawn
 A_SIZE  equ 24
 ; header of zcNt
-T_FRM   equ ci_data             ; frame table: dw data (bit 15: SEG_VA), db w, h
+T_FRM   equ ci_data             ; frame table: dw data (bit 15: SEG_VA, bit 14: seg_x), db w, h
 T_EV    equ ci_data+2           ; events
 T_TXT   equ ci_data+4           ; text tables HU, EN
 T_BIAS  equ ci_data+8
 T_TUNE  equ ci_data+9           ; 0xFF: the finale march
 
 ; the intro (Balázs 2026-12-29: "egy olyan intro video is ami hangulatba hozza a
-; jatekost", first of all, then the opening screen): scenes 8 and 9, about 10 s;
+; jatekost", first of all, then the opening screen): scene 8, about 11 s;
 ; the stub dc_init starts it, PROGRESS / HISTORY plays it again
 ci_first:                       ; always: HISTORY: OFF is for the career scenes only
         call ci_intro
@@ -49,12 +49,16 @@ ci_first:                       ; always: HISTORY: OFF is for the career scenes 
         jp ov_go
 ci_intro:
         ld a,8
-        call ci_play
-        ld a,(ci_end)           ; 0: a key, or it could not be loaded
-        or a
-        ret z
-        ld a,9
-        jp ci_play
+        jr ci_play
+; the intro's many pictures of the boat fill the segment of code2, which is loaded
+; after it (at the start: for the first time), while its last picture still stands
+ci_c2:  ld a,(seg_x)
+        ld b,a
+        ld a,D_CODE2
+        ld hl,WIN
+        call dat_load
+        jr nz,ci_c2
+        ret
 
 ci_entry:
         cp 0xFE
@@ -141,7 +145,16 @@ ci_play:
         ld hl,WIN
         call dat_load
         ret nz
-        ld a,(T_TUNE)
+        ld a,(ci_id)
+        cp D_ZC8B
+        jr nz,.nx
+        ld a,(seg_x)
+        ld b,a
+        ld a,D_ZC8X
+        ld hl,WIN
+        call dat_load
+        ret nz
+.nx:    ld a,(T_TUNE)
         cp 0xFF
         ret z
         add a,D_ZTUNE0
@@ -218,6 +231,11 @@ ci_loop:
         jr z,ci_loop
 ci_out: call music_stop
         call snd_init
+        ld (hum_vol),a          ; A = 0
+        ld (engine_pulse),a
+        ld a,(ci_id)
+        cp D_ZC8B
+        call z,ci_c2
         xor a                   ; the picture black before the fixed colours go back
         ld (scr_n16),a
         call scr_lpt
@@ -285,6 +303,10 @@ ci_tick:
         jp z,ce_swp
         dec a
         ret z                   ; 8: only a wait
+        dec a
+        jp z,ce_vox
+        dec a
+        jp z,ce_eng
         ld a,1                  ; 0: the end
         ld (ci_end),a
         pop de
@@ -412,6 +434,45 @@ ce_act: ld a,(hl)               ; slot, flags, base, frames, dur, mode, x, y, dx
         inc de
         ld (de),a
         ret
+ce_vox: ld a,(hl)               ; effect voice 0..2, pan, length, its script: into dat_buf behind
+        inc hl                  ; the kernel (page 0/1: the interrupt plays it)
+        push hl
+        ld b,a
+        inc b
+        ld ix,voices-V_SIZE
+        ld hl,CI_VOX-64
+.v:     ld de,V_SIZE
+        add ix,de
+        ld e,64
+        add hl,de
+        djnz .v
+        ex de,hl
+        pop hl
+        di
+        ld (ix+V_PTR),e
+        ld (ix+V_PTR+1),d
+        ld (ix+V_LEFT),0
+        ld a,(hl)
+        inc hl
+        ld (ix+V_PAN),a
+        ld c,(hl)
+        inc hl
+        ldir
+        ei
+        ret
+ce_eng: ld de,engine_vol        ; the motors: noise volume, clock, throb, hum
+        ldi
+        ldi
+        ldi
+        ld a,(hl)
+        inc hl
+        ld (engine_pulse),a
+        ld a,(hl)
+        inc hl
+        ld (hum_vol),a
+        ret
+CI_VOX      equ dat_buf+DAT_BUFSZ-192
+        ASSERT ck_end <= CI_VOX && engine_frq == engine_vol+1
 ce_kill:
         ld a,(hl)
         inc hl
@@ -698,8 +759,12 @@ k_map:  ld a,(k_seg)
         ld d,a
         ld a,SEG_VB
         bit 7,h
-        jr z,.m
+        jr z,.o
         ld a,SEG_VA
+.o:     bit 6,h                 ; the intro: in the segment of code2
+        jr z,.m
+        ld a,(seg_x)
+        res 6,h
 .m:     out (0xB2),a
         set 7,h
         ret
@@ -724,7 +789,16 @@ k_fast: push ix
         ld c,a
         ldir
         jr .t
-.m:     ld a,(de)               ; C0: one byte, mask and picture
+.m:     and 0x3F
+        jr z,.k
+        ld b,a                  ; C0 + n: the same byte n times
+        ld a,(hl)
+        inc hl
+.f:     ld (de),a
+        inc de
+        djnz .f
+        jr .t
+.k:     ld a,(de)               ; C0: one byte, mask and picture
         and (hl)
         inc hl
         or (hl)
@@ -776,7 +850,20 @@ k_slow: push ix
         inc c
         djnz .ol
         jr .t
-.m:     ld a,c
+.m:     and 0x3F
+        jr z,.k
+        ld b,a
+.fl:    ld a,c
+        cp ROWB
+        jr nc,.fs
+        ld a,(hl)
+        ld (de),a
+.fs:    inc de
+        inc c
+        djnz .fl
+        inc hl
+        jr .t
+.k:     ld a,c
         cp ROWB
         jr nc,.ms
         ld a,(de)

@@ -9,7 +9,7 @@ import math as _m, random as _r
 
 CI_TPS = 25                             # steps a second (ci_loop)
 CI_SPA, CI_SPB = 0x4000 - 12160, 0x3A00 - 12160 - 152   # sprite room in SEG_VB / SEG_VA
-CI_BASE, CI_TMAX = 0x96FC, 2080         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
+CI_BASE, CI_TMAX = 0x9795, 1927         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
 KEY = (255, 0, 254)                     # transparent in sprites
 GA, GB = (1, 255, 2), (2, 255, 1)       # glints on the water: slots 3 / 4 of the band, exchanged by swap()
 
@@ -119,8 +119,13 @@ class Scene:
             skip, run, row = 0, [], []
             def flush():
                 nonlocal run
-                while run:
-                    row.append(0x80 + min(63, len(run))); row.extend(run[:63]); run = run[63:]
+                while run:                       # equal bytes in a row (3 or more): C0 + n, the byte
+                    n = 1
+                    while n < min(63, len(run)) and run[n] == run[0]: n += 1
+                    if n >= 3: row.extend((0xC0 + n, run[0])); run = run[n:]; continue
+                    n = 1
+                    while n < min(63, len(run)) and len(set(run[n:n + 3])) + (n + 3 > len(run)) > 1: n += 1
+                    row.append(0x80 + n); row.extend(run[:n]); run = run[n:]
             for x in range(0, w, 2):
                 a, c = g[y][x], g[y][x + 1]
                 if a < 0 and c < 0:
@@ -157,12 +162,12 @@ class Scene:
     def end(s, t): s.at(t, 0)
     # ---- output
     def write(s, n):
-        a, b, tab = [], [], []
+        a, b, c, tab = [], [], [], []             # c: the intro only, in the segment of code2 (bit 14)
         for w_, h, d in s.frames:
             if len(a) + len(d) <= CI_SPA: p = 12160 + len(a); a += d
-            else: p = 0x8000 + 12160 + 152 + len(b); b += d
+            elif len(b) + len(d) <= CI_SPB: p = 0x8000 + 12160 + 152 + len(b); b += d
+            else: p = 0x4000 + len(c); c += d
             tab += [p & 255, p >> 8, w_, h]
-        assert len(b) <= CI_SPB, ('sprites', n, len(a), len(b))
         ev, last = [], 0
         for t, _, d in sorted(s.ev, key=lambda e: e[:2]):
             while t - last > 255: ev += [255, 8]; last += 255
@@ -175,20 +180,22 @@ class Scene:
             ptr = []
             for title, hu, en in s.txt:
                 ptr.append(base + o + 0)
-                q = [2] + enc(title[lang]) + [0]
+                q = [2] + enc(title[lang]) + [0] if title[lang] else []
                 for ln in (hu, en)[lang]:
                     assert len(ln) <= 40, (n, len(ln), ln)
                     q += [1] + enc(ln) + [0]
                 q += [255]; blob += q; o += len(q)
             tt.append(base + o)
             for p in ptr: blob += [p & 255, p >> 8]; o += 2
+        assert len(c) <= 0x4000 and (n == 8 or not c), ('sprites', n, len(c))
+        if c: wbin('zc%dx.bin' % n, c)
         out = []
         for v in (p_tab, p_ev, tt[0], tt[1]): out += [v & 255, v >> 8]
         out += [s.bias, s.tune] + blob
         assert len(out) <= CI_TMAX, ('table', n, len(out))
         wbin('zc%dt.bin' % n, out); wbin('zc%ds.bin' % n, a or [0]); wbin('zc%db.bin' % n, s.bg + s.pals + b)
         s.view.resize((640, 304), _Im.NEAREST).save(os.path.join(OUT, 'cine%d_preview.png' % n))
-        print('scene %d: sprites %d + %d, table %d bytes' % (n, len(a), len(b), len(out)))
+        print('scene %d: sprites %d + %d + %d, table %d bytes' % (n, len(a), len(b), len(c), len(out)))
 
 def spic(w, h): return Pic(w, h, KEY)
 SCENES = []
@@ -207,4 +214,6 @@ for i, (unit, v1, v2, m, b) in enumerate(ZTUNES):
           ['.b:'] + dbrow(sb + [0xFF], 16) + ['zt%d_end:' % i,
           '        SAVEBIN "../build/dat/ztune%d.bin",zt%d,zt%d_end-zt%d' % (i, i, i, i),
           '        ASSERT zt%d_end-zt%d <= TUNE_SZ' % (i, i)]
+zl += ['        ORG tune_buf', 'zt%d:' % len(ZTUNES), '    db 0,0', '    dw .m, .m', '.m: db 0xFE'] + ['zt%d_end:' % len(ZTUNES),
+       '        SAVEBIN "../build/dat/ztune%d.bin",zt%d,zt%d_end-zt%d' % ((len(ZTUNES),) * 4), '        ASSERT zt%d_end-zt%d <= TUNE_SZ' % ((len(ZTUNES),) * 2)]
 w('ztunes.inc', zl)

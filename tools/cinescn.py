@@ -26,13 +26,15 @@ ZTUNES = [
              'C5/q. BB4/e AB4/q G4/q F4/q AB4/q G4/h EB4/q D4/q G4/q B3/q C4/w',
              'C2/q C3/q C2/q C3/q F2/q C3/q F2/q C3/q D2/q D3/q D2/q D3/q G2/q D3/q G2/q D3/q '
              'AB2/q EB3/q AB2/q EB3/q F2/q C3/q C2/q C3/q G2/q D3/q G2/q D3/q C2/w'),
- # 3 the intro: the convoy (rising by half tones over a drumming bass)
- (5, 38, 34, 'D3/h F3/h G#3/h A3/h BB3/h C#4/h D4/w',
-             'D2/e D2/e D2/q D2/e D2/e D2/q D2/e D2/e D2/q D2/e D2/e D2/q BB2/e BB2/e BB2/q A2/e A2/e A2/q D2/e D2/e D2/q D2/h'),
- # 4 the intro, under water: a slow heartbeat
- (5, 24, 34, 'r/w r/w', 'D2/e r/e D2/e r/e r/h D2/e r/e D2/e r/e r/h'),
 ]
 
+# the intro has no tune (ztune3 = silence); its sonar is made of two effect voices (Balázs 2026-12-29 20:19: "legyen sejtelmes"):
+# a soft low ping with a long tail, and the same a little later, detuned by one clock step (6 Hz): the two beat against
+# each other.  Steps as in sound.asm: frames, clock, volume, decay, slide
+def ping(v, second):
+    o = [5, 140, 0, 0, 0, 0] if second else []
+    for n, a in ((2, .5), (5, 1), (6, .74), (7, .54), (8, .38), (10, .26), (13, .17), (16, .1)): o += [n, 140 if second else 139, 0, max(1, round(v * a * (.75 if second else 1))), 0, 0]
+    return o + [0]
 FXN = dict(PING=0, TORP=1, BOOM=2, KLAXON=3, BEEP=4, DCHG=5, CREAK=6, SPLASH=7, FAR=8, BELL=9, GUN=10, MG=11, PLANE=12, BOMB=13)
 # ---- small drawings used by several scenes -------------------------------------------------
 def moon(p, x, y, r, c=(255, 250, 215)):
@@ -702,107 +704,141 @@ def blend(p, pts, c, a, blur=0):
     m = _Im.new('L', p.im.size, 0); _Dr.Draw(m).polygon(pts, fill=int(255 * a))
     if blur: m = m.filter(_If.GaussianBlur(blur))
     p.im.paste(_Im.new('RGB', p.im.size, c), (0, 0), m); p.d = _Dr.Draw(p.im)
-def scene_intro1():
-    s = Scene(9, [(0, 0, 0), (73, 36, 42), WHT], 3); p = Pic(); rr = _r.Random(41); HY = 150
-    p.grad(0, HY, (24, 20, 60), (70, 40, 90), (170, 70, 80), (250, 130, 50), (255, 210, 100))
-    p.e(410, HY - 34, 490, HY + 34, (255, 250, 200)); 
-    for x, y, w_ in ((20, 40, 220), (300, 26, 260), (150, 78, 170), (500, 70, 150), (330, 100, 120)):      # long flat clouds, lit from below
-        for j in range(int(w_ / 7)): a = rr.random(); r = 3 + 5 * rr.random(); X = x + a * w_; p.e(X - r * 4, y - r * .7, X + r * 4, y + r * .5, (60, 36, 70)); p.r(X - r * 3, y + r * .4, X + r * 3, y + r * .4 + 2, (240, 120, 70))
-    p.grad(HY, 304, (200, 100, 70), (90, 50, 80), (30, 26, 60), (10, 10, 30))
-    for y in range(HY + 2, 304, 4):
-        f = (y - HY) / (304 - HY)
-        for j in range(9): x = rr.randrange(640) // 4 * 4; p.r(x, y, x + 12 + int(40 * f * rr.random()) // 4 * 4, y + 2, ((60, 36, 60), (16, 16, 40), (150, 80, 80))[j % 3])
-        for j in range(5): w_ = 30 + 70 * f; x = int(450 + rr.uniform(-w_, w_)) // 4 * 4; p.r(x, y, x + 8 + int(20 * f) // 4 * 4, y + 2, GA if (j + y // 4) & 1 else GB)
-    s.background(p, 10, (255, 220, 120), (150, 70, 70))
-    K = (0, 0, 0); H = (73, 36, 42)
-    s.sprite('tan', [ship_spr('tan', 104, K, H, K, 1, None)]); s.sprite('mer', [ship_spr('mer', 92, K, H, K, 1, None)]); s.sprite('des', [ship_spr('dd', 148, K, H, None, 1, WHT, 70)])
-    sm = smoke_frames(56, 48, (73, 36, 42), None, 3)
-    for q in sm: q.im = q.im.transpose(_Im.FLIP_LEFT_RIGHT); q.d = _Dr.Draw(q.im)      # it trails behind the ships
-    s.sprite('smo', sm, False)
-    def peri(h, k):                                    # h = how much of it is out of the water
-        q = spic(80, 136); b = 128; X = 40; z = Pic(80, 136, KEY); t = 6
-        z.r(X - 10, t + 52, X + 10, 136, K); z.r(X - 6, t + 52, X - 2, 136, H); z.p([(X - 10, t + 52), (X - 5, t + 42), (X + 5, t + 42), (X + 10, t + 52)], K)       # tube, neck, head
-        z.r(X - 5, t + 20, X + 5, t + 44, K); z.r(X - 2, t + 24, X, t + 44, H)
-        z.p([(X - 9, t + 24), (X - 9, t + 6), (X - 4, t), (X + 8, t), (X + 14, t + 4), (X + 14, t + 20), (X + 6, t + 24)], K); z.r(X + 4, t + 4, X + 14, t + 18, STL); z.r(X + 8, t + 6, X + 14, t + 12, WHT); z.r(X - 8, t + 2, X - 4, t + 18, H)
-        q.im.paste(z.im.crop((0, t, 80, t + h)), (0, b - h)); q.d = _Dr.Draw(q.im)
-        for x, y, w_ in ((8, 126, 60), (0 + 8 * k, 130, 32), (48 - 8 * k, 130, 24), (20 - 4 * k, 122, 12), (52 + 4 * k, 122, 8), (24, 134, 36)): q.r(x, y, x + w_, y + 2, WHT)
-        if h < 80: q.r(X - 18, 114, X - 14, 118, WHT); q.r(X + 14, 110, X + 18, 114, WHT); q.r(X + 22, 118, X + 26, 120, WHT)
-        return q
-    s.sprite('rise', [peri(h, i & 1) for i, h in enumerate((14, 36, 58, 80, 98, 112))], False); s.sprite('per', [peri(114, k) for k in (0, 1)], False)
-    f = spic(16, 4); f.r(0, 0, 8, 2, WHT); f.r(4, 2, 16, 4, STL); s.sprite('wk', [f], True)
-    T = ('FÖLDKÖZI-TENGER, 1941', 'MEDITERRANEAN SEA, 1941')
-    s.text(0, T, ['KONVOJ TART TRIPOLI FELÉ.', 'A HULLÁMOK KÖZÖTT PERISZKÓP FIGYEL.'], ['A CONVOY IS BOUND FOR TRIPOLI.', 'AMONG THE WAVES A PERISCOPE WATCHES.'])
-    s.swap(0, 7, 9, 10, 3)
-    s.act(0, 0, 'smo', 61, 39, 3, 0, 5); s.act(0, 1, 'smo', 84, 41, 3, 0, 5); s.act(0, 7, 'smo', 125, 39, 3, 0, 4); s.act(0, 2, 'mer', 122, 59, 3); s.act(0, 3, 'tan', 88, 59, 3); s.act(0, 4, 'mer', 58, 59, 3); s.act(0, 5, 'smo', 12, 49, 6, 0, 6); s.act(0, 6, 'des', 2, 57, 6)
-    s.act(1.2, 8, 'rise', 32, 80, 0, 0, 9, 2); s.snd(1.2, FXN['SPLASH']); s.act(1.95, 8, 'per', 32, 80, 0, 0, 5)
-    for i in range(3): s.act(2.0 + i * .45, 9 + i, 'wk', 30, 143 + 2 * (i & 1), -9)
-    s.snd(3.0, FXN['PING']); s.end(4.3); return s
-
-def big_boat(p, x0, y0):
-    """the submarine from the side, bow to the right, about 430 units long; y0 = the axis of the hull.  -> x, y of the torpedo tube"""
-    K, D, M, L, HL = (0, 0, 0), (0, 18, 42), (36, 55, 85), (73, 109, 170), (182, 219, 255)
-    X = lambda x: x0 + x; Y = lambda y: y0 + y
-    half = lambda x: 27 * (min(1, max(0, x / 190)) ** .62) * (1 if x < 350 else max(0, 1 - ((x - 350) / 84) ** 2.4) ** .5)      # hull form: long run aft, round bow
-    for x in range(0, 434, 2):
-        r = half(x)
-        for y in range(-28, 30, 2):
-            if abs(y) <= r: u = (y + r) / (2 * r + .1); p.r(X(x), Y(y), X(x) + 2, Y(y) + 2, HL if u < .06 else L if u < .2 else M if u < .45 else D if u < .75 else K)
-    p.p([(X(52), Y(-19)), (X(120), Y(-31)), (X(396), Y(-33)), (X(424), Y(-24)), (X(428), Y(-12)), (X(400), Y(-20)), (X(120), Y(-22))], M)      # casing
-    p.l([(X(52), Y(-19)), (X(120), Y(-31)), (X(396), Y(-33)), (X(424), Y(-24))], HL, 3)
-    for x in range(130, 392, 14): p.r(X(x), Y(-26), X(x) + 8, Y(-23), K)                                    # limber holes
-    p.p([(X(196), Y(-31)), (X(202), Y(-62)), (X(214), Y(-68)), (X(262), Y(-68)), (X(274), Y(-60)), (X(280), Y(-31))], M); p.p([(X(252), Y(-68)), (X(262), Y(-68)), (X(274), Y(-60)), (X(280), Y(-31)), (X(262), Y(-31))], D)      # tower
-    p.l([(X(202), Y(-62)), (X(214), Y(-69)), (X(262), Y(-69)), (X(274), Y(-61))], HL, 3); p.r(X(206), Y(-46), X(270), Y(-44), K); p.r(X(224), Y(-60), X(230), Y(-54), K); p.r(X(240), Y(-60), X(246), Y(-54), K)
-    p.r(X(230), Y(-100), X(234), Y(-68), K); p.r(X(230), Y(-104), X(238), Y(-98), K); p.r(X(244), Y(-88), X(248), Y(-68), K); p.r(X(212), Y(-80), X(214), Y(-68), D)          # periscopes, aerial
-    p.p([(X(296), Y(-33)), (X(300), Y(-42)), (X(316), Y(-42)), (X(320), Y(-33))], D); p.r(X(312), Y(-42), X(352), Y(-38), M); p.r(X(312), Y(-42), X(352), Y(-41), HL)        # the gun
-    p.l([(X(214), Y(-68)), (X(110), Y(-31))], D, 2); p.l([(X(262), Y(-68)), (X(404), Y(-32))], D, 2)          # wires
-    p.p([(X(8), Y(-4)), (X(-6), Y(-30)), (X(14), Y(-30)), (X(40), Y(-10))], D); p.p([(X(8), Y(6)), (X(-6), Y(28)), (X(14), Y(28)), (X(40), Y(12))], K); p.l([(X(-6), Y(-30)), (X(14), Y(-30))], HL, 2)      # rudder
-    p.p([(X(20), Y(0)), (X(4), Y(-2)), (X(4), Y(4)), (X(56), Y(6)), (X(60), Y(0))], L); p.p([(X(372), Y(-10)), (X(368), Y(-4)), (X(404), Y(-3)), (X(404), Y(-9))], L); p.r(X(372), Y(-10), X(404), Y(-9), HL)      # planes
-    for x in (150, 290, 340): p.l([(X(x), Y(-20)), (X(x), Y(22))], K, 1)
-    p.r(X(402), Y(2), X(430), Y(8), K); p.r(X(402), Y(0), X(428), Y(2), L)                                       # tubes
-    p.r(X(402), Y(12), X(420), Y(17), K); p.r(X(402), Y(10), X(420), Y(12), L)
-    return X(430), Y(5)
-def scene_intro2():
-    s = Scene(9, [(0, 0, 0), (110, 146, 150), WHT], 4); p = Pic(); rr = _r.Random(77)
-    p.grad(0, 304, (73, 182, 255), (30, 140, 255), (0, 100, 240), (0, 73, 190), (0, 45, 170), (0, 25, 150), (0, 8, 110), (0, 0, 80), (0, 0, 50))
-    for x, w_ in ((90, 26), (150, 12), (250, 34), (350, 14), (440, 30), (520, 12), (620, 36), (700, 16)):       # shafts of light, all slanting the same way
-        for d in (250, 205, 160, 110): f = d / 250; blend(p, [(x, -10), (x + w_, -10), (x + w_ * (1 + .5 * f) - 150 * f, d), (x - w_ * .5 * f - 150 * f, d)], (110, 210, 255), .11, 2)
-    p.grad(304 - 12, 304, (0, 0, 40), (0, 0, 10))
+# ---- the intro (Balázs 2026-12-29 20:10: under water, only the sea and the light from above; silence; a sonar, louder and
+# louder; the submarine comes out of the dark at 45 degrees and fires a torpedo).  The boat is a small 3D model (metres;
+# x from the bow, y up, z to port), drawn in true perspective at every distance; the water between hides it.
+def boat3d():
+    """-> faces [(points, colour kind)] and lines [(a, b, width, kind)]"""
+    F, L = [], []; N = 58.0
+    def f(x): return (max(.004, min(1, x / 19)) ** .5) * (max(0, min(1, (N - x) / 24)) ** .75)
+    def ring(x):                                             # the round pressure hull with the flat casing on it
+        r = 2.5 * f(x); o = []; up = 1.7 * max(0, 1 - x / 15) ** 1.4; d = 2.9 + .5 * max(0, 1 - x / 16) - .5 * max(0, 1 - x / 2) if x < 48 else 3.1 - (x - 48) * .17; w_ = 1.25 * min(1, .06 + x / 13) * (1 if x < 40 else max(.15, (N - x) / 18))
+        for a in range(-200, 21, 20): o.append((_m.cos(_m.radians(a)) * r, _m.sin(_m.radians(a)) * r + up))      # port side up, round below, starboard side up
+        return [(x + .42 * max(0, 2.6 - y) ** 1.25 * max(0, 1 - x / 11), y, z) for z, y in [(-w_, d)] + o + [(w_, d)]]      # the stem runs back below
+    xs = [.0, .5, 1.2, 2.2, 3.5, 5, 7, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 56, 57.5]
+    R = [ring(x) for x in xs]
+    for a, b in zip(R, R[1:]):
+        for k in range(len(a) - 1): F.append(([a[k], a[k + 1], b[k + 1], b[k]], 0))
+        F.append(([a[-1], a[0], b[0], b[-1]], 1))             # the deck
+    F.append((R[0], 0))
+    def prism(pts, y0, y1, s=1.0):                             # upright box with any outline
+        cx = sum(p[0] for p in pts) / len(pts); top = [(cx + (x - cx) * s, y1, z * s) for x, z in pts]; low = [(x, y0, z) for x, z in pts]
+        for k in range(len(pts)): m = (k + 1) % len(pts); F.append(([low[k], low[m], top[m], top[k]], 0))
+        F.append((top, 1))
+    prism([(21.5, 0), (21.9, .7), (22.8, 1.15), (24.2, 1.35), (28, 1.3), (30.4, .8), (31.5, 0), (30.4, -.8), (28, -1.3), (24.2, -1.35), (22.8, -1.15), (21.9, -.7)], 3, 6.9, .9)
+    prism([(25.5, .45), (28.5, .45), (28.5, -.45), (25.5, -.45)], 6.9, 8.4, .9)
+    for x, h in ((26, 11.2), (27.6, 9.9)): L.append(((x, 8.6, 0), (x, h, 0), .28, 2))
+    prism([(16.3, .5), (17.7, .5), (17.7, -.5), (16.3, -.5)], 3.1, 4.1, .8); L.append(((17, 4.2, 0), (13, 4.6, 0), .24, 0))      # the gun
+    for y in (.95, .1): F.append(([(4.6 + .3 * _m.cos(k), y + .3 * _m.sin(k), 1.52) for k in (0, .8, 1.6, 2.4, 3.1, 3.9, 4.7, 5.5)], 2))              # two of the bow tubes
+    for sd in (1, -1):
+        F.append(([(6.2, 1.5, sd * 1.7), (8.4, 1.5, sd * 1.8), (8.2, 1.6, sd * 4.0), (6.6, 1.6, sd * 4.0)], 1))                    # bow planes
+        F.append(([(51, 0, sd * .8), (54, 0, sd * .5), (54, 0, sd * 2.8), (52, 0, sd * 2.8)], 1))
+    return F, L
+def view3d(px, pz, cy=6.5, f=680, ang=33):
+    """model -> screen (640 x 304) for a boat whose middle is at px, pz metres; it stands right of the middle, so 33 degrees to the
+    picture's axis is 45 degrees to the line of sight"""
+    c, s_ = _m.cos(_m.radians(ang)), _m.sin(_m.radians(ang))
+    def q(p):                                                # its bow points to us and to the left
+        u, y, v = p[0] - 29, p[1], p[2]; X = px + u * s_ + v * c; Z = pz + u * c - v * s_
+        return 320 + f * X / Z, 96 - f * (y - cy) / Z, Z
+    return q
+def draw3d(q, F, L, clear, S=1):
+    """the boat as (picture 640 x 304, KEY where nothing or lost in the dark)"""
+    RAMP = [(0, 0, 0), (0, 0, 0), (0, 36, 85), (36, 73, 170), (73, 146, 170), (146, 182, 255), (146, 182, 255)]; W = (0, 36, 85)
+    def shade(v, z):
+        v = max(0, min(5.99, v)); i = int(v); t = v - i; c = [RAMP[i][k] + (RAMP[i + 1][k] - RAMP[i][k]) * t for k in range(3)]; g = max(0, min(1, clear))
+        return tuple(int(W[k] + (c[k] - W[k]) * g) for k in range(3))
+    im = Pic(640, 304, KEY); T = []
+    for pts, kind in F:
+        a, b, c = pts[0], pts[1], pts[2]; P = [q(p) for p in pts]
+        n = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])]
+        l = _m.sqrt(sum(k * k for k in n)) or 1; n = [k / l for k in n]
+        area = sum(P[k][0] * P[(k + 1) % len(P)][1] - P[(k + 1) % len(P)][0] * P[k][1] for k in range(len(P)))
+        m = [sum(p[k] for p in pts) / len(pts) for k in range(3)]; out = n[1] * (m[1] - .2) + n[2] * m[2]
+        if out < 0: n = [-k for k in n]
+        z = sum(p[2] for p in P) / len(P)
+        v = 4.9 if kind == 1 else 2.15 + 2.5 * n[1] - .9 * n[0] + .45 * n[2]                    # lit from above, a little from the front
+        T.append((z - 2 * (kind == 2), 0, [p[:2] for p in P], (0, 0, 0) if kind == 2 and clear > .5 else shade(v, z)))
+    if S:
+        for sd in (1, -1): L = L + [((5, 1.6, sd * 1.3), (14, 1.0, sd * 2.2), .12, 1), ((14, 1.0, sd * 2.2), (40, .9, sd * 2.3), .12, 1)]      # where the casing meets the hull
+    for a, b, w_, kind in L:
+        A, B = q(a), q(b); z = (A[2] + B[2]) / 2; T.append((z - 1, max(1, int(round(w_ * 680 / z))), [A[:2], B[:2]], shade((3.2, 1, 1.9, 0)[kind], z)))
+    for z, w_, P, c in sorted(T, key=lambda t: -t[0]):
+        if w_: im.l(P, c, w_)
+        else: im.p(P, c)
+    px = im.im.load()                                        # shades by whole lines (equal bytes pack well)
+    for y in range(304):
+        k = 9 if y >> 1 & 1 else -9
+        for x in range(640):
+            c = px[x, y]
+            if c != KEY: px[x, y] = tuple(max(0, min(255, v + k)) for v in c)
+    return im
+def crop3d(im):
+    """-> sprite on whole bytes and its place in the picture (pixels)"""
+    px = im.im.load(); xs = [x for x in range(0, im.w, 2) for y in range(0, im.h, 2) if px[x, y] != KEY]; ys = [y for y in range(0, im.h, 2) for x in range(0, im.w, 4) if px[x, y] != KEY]
+    x0, x1 = min(xs) // 8 * 8, max(xs) // 8 * 8 + 8; y0, y1 = min(ys) // 2 * 2, max(ys) // 2 * 2 + 2
+    q = Pic(x1 - x0, y1 - y0, KEY); q.im.paste(im.im.crop((x0, y0, x1, y1)), (0, 0)); q.d = _Dr.Draw(q.im); return q, x0 // 4, y0 // 2
+def scene_intro():
+    s = Scene(20, [(0, 0, 0), (36, 73, 170), (73, 146, 170)], 3); p = Pic(); rr = _r.Random(77)
+    p.grad(0, 130, (73, 182, 255), (30, 140, 255), (0, 100, 230), (0, 60, 170), (0, 36, 110), (0, 36, 85)); p.grad(130, 304, (0, 36, 85), (0, 30, 85), (0, 10, 85), (0, 0, 70), (0, 0, 20))
+    for x, w_ in ((60, 24), (130, 12), (225, 36), (330, 14), (420, 32), (505, 12), (600, 38), (690, 16), (760, 26)):       # shafts of light, all slanting the same way
+        for d in (175, 140, 105, 70): f = d / 175; blend(p, [(x, -10), (x + w_, -10), (x + w_ * (1 + .5 * f) - 140 * f, d), (x - w_ * .5 * f - 140 * f, d)], (110, 210, 255), .10, 2)
     for y in range(0, 20, 2):                                                                              # the surface from below
         for j in range(12 - y // 2): x = rr.randrange(640) // 4 * 4; p.r(x, y, x + 16 + rr.randrange(10) * 4, y + 2, GA if (j + y // 2) & 1 else GB)
-    tx, ty = big_boat(p, 34, 176)
     s.background(p, 9, (219, 255, 255), (73, 182, 255))
-    G, K = (110, 146, 150), (0, 0, 0)
-    def prop(k):
-        q = spic(24, 56); h = (26, 16, 5)[k]; q.e(8, 28 - h, 14, 28, G if k != 1 else STL); q.e(8, 28, 14, 28 + h, STL if k != 1 else G); q.e(5, 23, 19, 33, K); return q
-    s.sprite('prop', [prop(k) for k in (0, 1, 2, 1)], False)
-    def torp(k):
-        q = spic(88, 14); q.p([(8, 3), (72, 2), (82, 4), (86, 7), (82, 10), (72, 12), (8, 11), (0, 8), (0, 6)], G); q.r(10, 2, 76, 4, WHT); q.r(8, 9, 76, 12, K)
-        q.p([(0, 0), (10, 0), (14, 4), (4, 5)], K); q.p([(0, 14), (10, 14), (14, 10), (4, 9)], K); q.r(64, 2, 66, 12, K); q.r(0, 5 - 2 * k, 2, 9 + 2 * k, WHT); return q
-    def part(n):                                        # its first n units, out of the tube
-        q = spic(88, 14); q.im.paste(torp(0).im.crop((88 - n, 0, 88, 14)), (0, 0)); q.d = _Dr.Draw(q.im); return q
-    s.sprite('out', [part(n) for n in (16, 32, 48, 64, 80)], False); s.sprite('torp', [torp(0), torp(1)])
-    def cloud_(seed, w_, h, n, sz):
-        q = spic(w_, h); r2 = _r.Random(seed)
+    s.text(0, ('', ''), [], [])                               # no words
+    F, L = boat3d(); T0, T1, Z0, Z1 = 2.6, 8.3, 240.0, 52.0
+    zt = lambda t: Z1 + (Z0 - Z1) * (1 - (t - T0) / (T1 - T0)) ** 1.5
+    pos = lambda z: 9 + (z - Z1) * .16
+    zs = [Z0 * .93]
+    while zs[-1] > Z1 * 1.04: zs.append(zs[-1] / 1.042)
+    zs[-1] = Z1
+    for i, z in enumerate(zs):
+        t = T0 + (T1 - T0) * (1 - ((z - Z1) / (Z0 - Z1)) ** (1 / 1.5)) if z > Z1 else T1
+        im, x, y = crop3d(draw3d(view3d(pos(z), z), F, L, min(1, 1.5 * (1 - (z - Z1) / (Z0 - Z1)) - .06)))
+        s.sprite('b%d' % i, [im], False); s.act(t - .1, 0, 'b%d' % i, x, y)
+        s.last = (im, x, y)
+    o = spic(4, 2); o.r(0, 0, 4, 2, (73, 146, 170)); s.sprite('mote', [o])
+    for i, (x, y, v) in enumerate(((150, 52, -3), (40, 70, -4), (96, 104, -3), (20, 118, -5))): s.act(0, 12 + i, 'mote', x, y, v, .8)
+    # the shot: out of the tube towards us and to the left, faster and faster
+    q = view3d(pos(Z1), Z1); G, K = (146, 182, 85), (0, 0, 0)
+    def torp(d, y=.9, v=1.7):                              # its nose d metres before the tube (6 m behind the stem)
+        im = Pic(1120, 304, KEY)                                  # (480 more on the left)
+        def seg(a, b, r0, r1, c, dy=0):
+            A, B = q((a, y + dy, v)), q((b, y + dy, v)); ra, rb = r0 * 680 / A[2], r1 * 680 / B[2]; im.p([(A[0] + 480, A[1] - ra), (B[0] + 480, B[1] - rb), (B[0] + 480, B[1] + rb), (A[0] + 480, A[1] + ra)], c)
+        a = 3.6 - d; e = min(a + 7, 3.8)
+        if e > a:
+            seg(a, min(e, a + .5), .16, .4, WHT)
+            if e > a + .5: seg(a + .5, e, .4, .4 if e < a + 6 else .22, G); seg(a + .5, e, .16, .16, WHT, .24); seg(a + .5, e, .14, .12, (0, 36, 85), -.28)
+            if e > a + 6.6: seg(a + 6.5, a + 7, .6, .6, (0, 36, 85))
+        o, x, y = crop3d(im); return o, x - 120, y
+    def bubbles(seed, w_, h, n, sz):
+        o = spic(w_, h); r2 = _r.Random(seed)
         for j in range(n):
-            a, b = r2.gauss(.5, .2), r2.gauss(.5, .2); x, y = int(max(0, min(.92, a)) * w_) // 4 * 4, int(max(0, min(.9, b)) * h) // 2 * 2; z = r2.choice(sz); q.r(x, y, x + max(4, z), y + max(2, z // 2), (WHT, STL, G)[j % 3])
-        return q
-    s.sprite('bur', [cloud_(1, 24, 24, 16, (4, 8)), cloud_(2, 48, 40, 34, (4, 8, 8)), cloud_(3, 64, 52, 40, (4, 8)), cloud_(4, 72, 60, 30, (4, 4, 8)), cloud_(5, 80, 60, 16, (4, 4))], False)
-    s.sprite('trl', [cloud_(6 + k, 64, 14, 22, (4, 4, 8)) for k in (0, 1)], False); s.sprite('bub', [cloud_(9, 32, 26, 11, (4, 4, 8)), cloud_(10, 40, 30, 9, (4, 4)), cloud_(11, 44, 34, 6, (4,))], False)
-    q = spic(4, 2); q.r(0, 0, 4, 2, STL); s.sprite('mote', [q])
-    s.text(0, ('EGYES CSŐ: TŰZ!', 'NUMBER ONE TUBE: FIRE!'), [], [])
-    s.swap(0, 5, 0, 3, 3)
-    s.act(0, 0, 'prop', 34 // 4 - 5, (176 - 26) // 2, 0, 0, 10)
-    for i, (x, y, v) in enumerate(((150, 40, -9), (110, 128, -13), (60, 30, -8), (158, 118, -12), (30, 136, -14))): s.act(0, 11 + i, 'mote', x, y, v)
-    bx, by = tx // 4, ty // 2
-    s.act(1.15, 5, 'bur', bx - 5, by - 11, 0, 0, 7, 1); s.snd(1.15, FXN['TORP'])
-    s.act(1.2, 1, 'out', bx, by - 3, 0, 0, 10, 2)
-    s.act(1.7, 1, 'torp', bx - 2, by - 3, 7, 0, 12); s.act(2.9, 2, 'trl', bx - 6, by - 3, 17, -1.2, 12)
-    s.move(2.2, 1, 11, -.4); s.move(2.9, 1, 17, -1.2); s.move(3.6, 1, 24, -2); s.move(3.6, 2, 24, -2)
-    for i, (t, x) in enumerate(((1.9, -2), (2.4, 2), (3.0, 8), (3.6, 18), (4.1, 28))): s.act(t, (6, 7, 8, 9, 10)[i], 'bub', bx + x, by - 6, -2, -11, 2.2, 1)
-    s.kill(4.6, 1); s.kill(5.0, 2)
-    s.text(3.5, ('THE DEEP', 'THE DEEP'), ['TENGERALATTJÁRÓ-SZIMULÁTOR'], ['SUBMARINE SIMULATOR'])
-    s.snd(5.0, FXN['FAR'])
-    for t in (5.0, 5.25): s.flash(t, 1, 3, 0, (146, 219, 255), .12)
-    s.end(6.2); return s
+            a, b = r2.gauss(.5, .2), r2.gauss(.5, .2); x, y = int(max(0, min(.92, a)) * w_) // 4 * 4, int(max(0, min(.9, b)) * h) // 2 * 2; z = r2.choice(sz); o.r(x, y, x + max(4, z), y + max(2, z // 2), (WHT, (73, 146, 170), WHT)[j % 3])
+        return o
+    FIRE = 8.7; tx, ty = q((3.8, .9, 1.7))[:2]; tx, ty = tx / 4, ty / 2
+    s.sprite('bur', [bubbles(1, 24, 20, 12, (4, 8)), bubbles(2, 40, 32, 24, (4, 8)), bubbles(3, 56, 44, 24, (4, 8)), bubbles(4, 64, 52, 14, (4, 4))], False)
+    s.sprite('trl', [bubbles(6 + k, 56, 12, 16, (4, 4, 8)) for k in (0, 1)], False)
+    for i, v in enumerate((5, 10, 17, 26, 38)):              # louder and louder, but it never shouts
+        for k in (0, 1): d = ping(v, k); s.at(1.5 + 1.6 * i, 9, k, (0, 1 + (i & 1))[k], len(d), *d)
+    # the motors: a hum on the noise clock's own channel, noise that throbs with the screws; louder as the boat comes nearer (20:19)
+    for i in range(14): f_ = (i + 1) / 14; s.at(2.8 + .4 * i, 10, round(.7 + 25 * f_ * f_), 1050 & 255, 1050 >> 8, 9, round(18 * f_ * f_))
+    # the shot: a deep thump, the burst of compressed air, then the whirr of the torpedo that passes on the left
+    s.at(FIRE, 10, 26, 1050 & 255, 1050 >> 8, 9, 0)
+    for v, pan, d in ((1, 0, [9, 88, 2, 63, 4, 90, 6, 164, 1, 0, 0, 0, 34, 164, 1, 34, 0, 254, 40, 96, 1, 32, 1, 5, 0]),
+                      (2, 0, [3, 120, 0, 63, 0, 60, 10, 44, 1, 63, 1, 24, 16, 40, 0, 52, 1, 1, 34, 56, 0, 36, 1, 2, 0])): s.at(FIRE, 9, v, pan, len(d), *d)
+    dist = lambda t: 2.0 * t + 6.5 * t * t                    # metres after t seconds
+    ts = [.12, .32, .52, .72, .92, 1.12, 1.32, 1.52]
+    for i, t in enumerate(ts):
+        im, x, y = torp(dist(t))
+        if x * 4 + im.w <= 8 or x < -110: break
+        s.sprite('t%d' % i, [im], i < 3); _, x1, y1 = torp(dist(t + .2)); dt = .2
+        s.act(FIRE + t, 2, 't%d' % i, x, y, (x1 - x) / dt, min(y1 - y, 152 - y - im.h // 2) / dt); tend = FIRE + t + dt
+    s.kill(tend, 2)
+    s.act(FIRE, 5, 'bur', round(tx - 6), round(ty - 5), -3, -3, 5, 1)
+    for i, t in enumerate((.72, .92, 1.12, 1.32)):
+        P = q((min(3.4, 3.8 - dist(t) + 8.5), .9, 1.7)); s.act(FIRE + t, 6 + i, 'trl', round(P[0] / 4 - 4), round(P[1] / 2 - 3), -2, -5, 7); s.kill(FIRE + t + .9, 6 + i)
+    s.end(FIRE + 2.0); return s
 
-SCENES = [scene_taranto(), scene_tarigo(), scene_forcek(), scene_siege(), scene_convoys(), scene_alamein(), scene_tunis(), scene_home(), scene_intro1(), scene_intro2()]
+SCENES = [scene_taranto(), scene_tarigo(), scene_forcek(), scene_siege(), scene_convoys(), scene_alamein(), scene_tunis(), scene_home(), scene_intro()]

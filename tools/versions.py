@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('341', '2026. dec. 29.', '29 Dec 2026',
+  ['Új intró: a víz alatt csend, egyre hangosabb szonárcsipogás és motorzúgás, a sötétből ferdén felénk közeledő tengeralattjáró, amely kilő egy torpedót (3)'],
+  ['New intro: silence under water, sonar pings and motors that grow louder, and the submarine that comes towards us out of the dark and fires a torpedo (3)']),
  ('340', '2026. dec. 29.', '29 Dec 2026',
   ['Az intró minden indításkor lejátszódik; a TÖRTÉNELEM: KI csak a karrier átvezetőit kapcsolja ki (3, 4)'],
   ['The intro plays at every start; HISTORY: OFF switches off only the scenes of the career (3, 4)']),

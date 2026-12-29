@@ -63,13 +63,7 @@ start:
         ld hl,str_block
         call dat_load
         jr nz,.daterr
-        ld a,(seg_x)
-        ld b,a
-        ld a,D_CODE2
-        ld hl,WIN
-        call dat_load
-        jr nz,.daterr
-        ld a,(seg_y)
+        ld a,(seg_y)            ; (code2: after the intro, cine.asm ci_intro)
         ld b,a
         ld a,D_CODE3
         ld hl,WIN
@@ -115,6 +109,7 @@ start:
         ld a,D_TWA
         ld hl,twa
         jp dat_load
+        ds 7                    ; (room for twa)
 
 ; =====================================================================
 ;  interrupt: once per frame (VINT in LPT)

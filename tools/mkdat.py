@@ -37,7 +37,7 @@ if os.path.exists(os.path.join(BIN, 'mex.bin')) and '--inc' not in sys.argv:
         open(os.path.join(BIN, 'mex_%s.bin' % _l), 'wb').write(
             _d + bytes(_room - len(_d)) + open(os.path.join(BIN, 'tx_%s.bin' % _l), 'rb').read()[_room:])
 # ztuneN come from the assembler (SAVEBIN), so on a fresh clone they do not exist yet in the --inc pass
-_ASM = {'ztune%d' % i for i in range(5)}
+_ASM = {'ztune%d' % i for i in range(4)}
 extra = sorted(_ASM | {f[:-4] for f in os.listdir(BIN) if f.endswith('.bin') and f[:-4] not in ENTRIES and f[:-4] not in _PARTS})
 ENTRIES += extra
 def write_inc():
@@ -59,7 +59,7 @@ _g = _ord.index(ENTRIES.index('gam_hu'))
 _ord[_g:_g] = [ENTRIES.index('spcru'), ENTRIES.index('spdid')]
 # what the start of the program reads (before the RAM copy: from the disk) lies in front, two big
 # pictures that are seldom seen behind the rest (the RAM copy, dcinit.asm, ends at 192 KB)
-_first = [ENTRIES.index(e) for e in ('cinc', 'dcc', 'splashpic')]
+_first = [ENTRIES.index(e) for e in ('cinc', 'code2', 'dcc', 'splashpic')]
 _late = [ENTRIES.index(e) for e in ('finale', 'sunk')]
 _scn = [i for i in _ord if re.match('zc\\d|ztune', ENTRIES[i])]
 _ord = _first + [i for i in _ord if i not in _first + _late + _scn] + _late + _scn

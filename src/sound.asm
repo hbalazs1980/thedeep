@@ -300,8 +300,9 @@ snd_voice:
         out (0xAB),a
         ld a,d
         out (0xAF),a
-        xor a
-        out (0xAA),a            ; ch2 itself silent
+        ld a,0                  ; ch2 itself silent (the intro: the hum of the motors)
+hum_vol equ $-1
+        out (0xAA),a
         out (0xAE),a
         ret
 
