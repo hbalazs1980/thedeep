@@ -936,6 +936,14 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 343 (Balázs 2026-12-29 20:39 "a video végén befeketedik a hajó környéke", "ez az alsó sáv is lehet kék", 20:40 "A fékezés is egy folyamat, legyen folytonos ... Miután megállt, lő.")
+- EXOS writes FIXBIAS (port 80h) from its variable 28 in every frame while it reads a file: a picture with scr_bias <> 0 on the screen loses its fixed colours.  ci_cx sets the variable (bias * 8) for the reading of code2 and 0 after it.  It sits
+  at the end of ztune3 (tools/cine.py CXS), so in tune_buf: EXOS takes page 2.
+- ci_low / CI_SEA: colour of the strip below the picture of scene 8 (text bands and the empty lines).
+- The boat: constant speed to TB, cosine braking to T1 = 9.0 s, FIRE = 9.6 s.  43 pictures, 0.16 s each, four to an actor with one corner (mode 2): saves table bytes.
+- monkl.py waits 1800 frames now; "ISR dead" with pg FF = the robot left the menu by EXIT to BASIC (the same in 342), not a hang.
+- CI_BASE / CI_TMAX: 0x9784, 1944.
+
 ## BUILD 342 (Balázs 2026-12-29 20:30 about the intro: "A beszurodo fenycsikok eleg benak. A hang recseg. A tengeralattjaro legyen kicsit messzebb amikor kilovi a torpedot. A torpedo loves hangja most eleg bena, van benne valami hulye modulalt szinusz.")
 - Crackling = the noise generator clocked below ~1 kHz (it was 119 Hz) and a hard throb.  Motors now: noise clock 74 (1.7 kHz) in a soft swell of 0.5 s + a steady low tone on voice 1.  Keep noise clocks above 1.5 kHz.
 - The shot: deep thump sliding down + noise burst that sinks and dies away.  NO sliding or beating tones; the ping has one voice (no 6 Hz beat) and is over before the shot.

@@ -52,12 +52,13 @@ ci_intro:
         jr ci_play
 ; the intro's many pictures of the boat fill the segment of code2, which is loaded
 ; after it (at the start: for the first time), while its last picture still stands
-ci_c2:  ld a,(seg_x)
-        ld b,a
-        ld a,D_CODE2
-        ld hl,WIN
-        call dat_load
-        jr nz,ci_c2
+; the strip below the picture of the intro: A = its colour
+ci_low: ld hl,scr_pal+4*CI_BANDS
+        ld b,SCR_BANDS-CI_BANDS
+        ld de,4
+.l:     ld (hl),a
+        add hl,de
+        djnz .l
         ret
 
 ci_entry:
@@ -98,13 +99,8 @@ ci_play:
 .bk:    ld (hl),0
         inc hl
         djnz .bk
-        ld b,SCR_BANDS-CI_BANDS
-.bt:    ld (hl),0
-        inc hl
-        inc hl
-        inc hl
-        inc hl
-        djnz .bt
+        xor a
+        call ci_low
         call scr_lpt
         ld hl,cs_src            ; (page 2 is EXOS's while it reads: the routine
         ld de,tune_buf          ; waits in the tune's place)
@@ -174,8 +170,16 @@ ci_play:
         ld (scr_p16),hl
         ld a,CI_BANDS
         ld (scr_n16),a
+        ld a,(ci_id)
+        cp D_ZC8B
+        ld a,CI_SEA             ; the sea goes on to the bottom of the screen (20:39)
+        push af
+        call z,ci_low
         call scr_lpt
-        ld a,(T_TUNE)
+        pop af
+        jr nz,.nl
+        ld (WIN+(NICK_PLPT&0x3FFF)+16*(SCR_BANDS+1)+8),a    ; and in the empty lines
+.nl:    ld a,(T_TUNE)
         ld hl,tune_buf
         inc a
         jr nz,.mu
@@ -233,7 +237,9 @@ ci_out: call music_stop
         call snd_init
         ld a,(ci_id)
         cp D_ZC8B
-        call z,ci_c2
+        call z,ci_cx            ; (at the end of the silent tune: tools/cine.py CXS)
+        xor a
+        call ci_low
         xor a                   ; the picture black before the fixed colours go back
         ld (scr_n16),a
         call scr_lpt

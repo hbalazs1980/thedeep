@@ -9,7 +9,7 @@ import math as _m, random as _r
 
 CI_TPS = 25                             # steps a second (ci_loop)
 CI_SPA, CI_SPB = 0x4000 - 12160, 0x3A00 - 12160 - 152   # sprite room in SEG_VB / SEG_VA
-CI_BASE, CI_TMAX = 0x9777, 1957         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
+CI_BASE, CI_TMAX = 0x9784, 1944         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
 KEY = (255, 0, 254)                     # transparent in sprites
 GA, GB = (1, 255, 2), (2, 255, 1)       # glints on the water: slots 3 / 4 of the band, exchanged by swap()
 
@@ -202,11 +202,36 @@ SCENES = []
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cinescn.py'), encoding='utf-8').read())
 for _i, _s in enumerate(SCENES): _s.write(_i)
 _zt = [x for i in range(8) for x in [i]]
-w('cinetxt.inc', ['CINE_BASE equ %d' % CI_BASE, 'CINE_TMAX equ %d' % CI_TMAX] + sum([['z_n%d_hu: db ' % i + ','.join(map(str, enc(NAMESZ[i][0]) + [0])),
+w('cinetxt.inc', ['CINE_BASE equ %d' % CI_BASE, 'CI_SEA equ %d' % nearest((0, 0, 85), ALLN), 'CINE_TMAX equ %d' % CI_TMAX] + sum([['z_n%d_hu: db ' % i + ','.join(map(str, enc(NAMESZ[i][0]) + [0])),
                        'z_n%d_en: db ' % i + ','.join(map(str, enc(NAMESZ[i][1]) + [0]))] for i in range(9)], []) +
   ['z_menu_hu: db ' + ','.join(map(str, enc('TÖRTÉNELEM') + [0])), 'z_menu_en: db ' + ','.join(map(str, enc('HISTORY') + [0]))])
 # tunes of the scenes, like the in-mission ones: assembled at tune_buf
 zl = []
+CXS = '''; end of the intro (ci_c2 in cine.asm): the way back to code2.  EXOS writes FIXBIAS from its own variable (28) in every
+; frame while it reads: the last picture keeps its colours only if that variable is ours for so long (Balazs 2026-12-29:
+; "befeketedik a hajo kornyeke").  Here in page 0/1, because EXOS takes page 2
+ci_cx:  call exos_enter
+        xor a
+        ld (isr_on),a           ; dat_load: EXOS has the machine already
+        ld a,(scr_bias)
+        add a,a
+        add a,a
+        add a,a
+        call .var
+.l:     ld a,(seg_x)
+        ld b,a
+        ld a,D_CODE2
+        ld hl,WIN
+        call dat_load
+        jr nz,.l
+        call .var               ; A = 0
+        ld a,1
+        ld (isr_on),a
+        jp exos_leave
+.var:   ld d,a
+        ld bc,0x011C            ; write variable 28, BIAS_VID
+        EXOS 16
+        ret'''.split('\n')
 for i, (unit, v1, v2, m, b) in enumerate(ZTUNES):
     sm, sb = seq(m, unit), seq(b, unit)
     assert sum(sm[1::2]) == sum(sb[1::2]), ('ztune', i, sum(sm[1::2]) // unit, sum(sb[1::2]) // unit)
@@ -214,6 +239,6 @@ for i, (unit, v1, v2, m, b) in enumerate(ZTUNES):
           ['.b:'] + dbrow(sb + [0xFF], 16) + ['zt%d_end:' % i,
           '        SAVEBIN "../build/dat/ztune%d.bin",zt%d,zt%d_end-zt%d' % (i, i, i, i),
           '        ASSERT zt%d_end-zt%d <= TUNE_SZ' % (i, i)]
-zl += ['        ORG tune_buf', 'zt%d:' % len(ZTUNES), '    db 0,0', '    dw .m, .m', '.m: db 0xFE'] + ['zt%d_end:' % len(ZTUNES),
+zl += ['        ORG tune_buf', 'zt%d:' % len(ZTUNES), '    db 0,0', '    dw .m, .m', '.m: db 0xFE'] + CXS + ['zt%d_end:' % len(ZTUNES),
        '        SAVEBIN "../build/dat/ztune%d.bin",zt%d,zt%d_end-zt%d' % ((len(ZTUNES),) * 4), '        ASSERT zt%d_end-zt%d <= TUNE_SZ' % ((len(ZTUNES),) * 2)]
 w('ztunes.inc', zl)

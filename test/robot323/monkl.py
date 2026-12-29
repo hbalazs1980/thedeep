@@ -2,7 +2,7 @@
 import sys,random; sys.path.insert(0,'/tmp/bot'); from emu import Emu,SYM,K
 seed,ram,lang,mode,nk=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],sys.argv[4],int(sys.argv[5])
 R=random.Random(seed); o='/tmp/dt/mk_%d'%seed; e=Emu(o,'hu',ram)
-e.c('wait 700','type              load "file:thedeep.com"|','wait %d'%(3000 if ram==128 else 1500)); e.key('SPACE',300)
+e.c('wait 700','type              load "file:thedeep.com"|','wait %d'%(3000 if ram==128 else 1800)); e.key('SPACE',300)
 e.poke('lang',1 if lang=='en' else 0)
 def snap(): 
     a=e.peek(0x100,0x4000-0x100); b=e.peek(0x4000,0x3FEC); return a+b

@@ -781,7 +781,7 @@ def crop3d(im):
     q = Pic(x1 - x0, y1 - y0, KEY); q.im.paste(im.im.crop((x0, y0, x1, y1)), (0, 0)); q.d = _Dr.Draw(q.im); return q, x0 // 4, y0 // 2
 def scene_intro():
     s = Scene(20, [(0, 0, 0), (36, 73, 170), (73, 146, 170)], 3); p = Pic(); rr = _r.Random(77)
-    p.grad(0, 112, (50, 150, 245), (6, 100, 225), (0, 66, 170), (0, 36, 95)); p.grad(112, 304, (0, 36, 95), (0, 34, 90), (0, 22, 85), (0, 8, 75), (0, 0, 60), (0, 0, 16))
+    p.grad(0, 112, (50, 150, 245), (6, 100, 225), (0, 66, 170), (0, 36, 95)); p.grad(112, 304, (0, 36, 95), (0, 34, 90), (0, 22, 85), (0, 8, 85), (0, 0, 85), (0, 0, 85))
     # the light: a fan of soft rays from the sun above the surface, they spread and die away with the depth (no edges, no ends)
     px = p.im.load(); SX, SY = 430, -170
     for y in range(0, 230, 2):
@@ -795,17 +795,18 @@ def scene_intro():
         for j in range(12 - y // 2): x = rr.randrange(640) // 4 * 4; p.r(x, y, x + 16 + rr.randrange(10) * 4, y + 2, GA if (j + y // 2) & 1 else GB)
     s.background(p, 9, (219, 255, 255), (73, 182, 255))
     s.text(0, ('', ''), [], [])                               # no words
-    F, L = boat3d(); T0, T1, Z0, Z1 = 2.6, 8.5, 260.0, 76.0
-    zt = lambda t: Z1 + (Z0 - Z1) * (1 - (t - T0) / (T1 - T0)) ** 1.5
-    pos = lambda z: 9 + (z - Z1) * .16
-    zs = [Z0 * .93]
-    while zs[-1] > Z1 * 1.04: zs.append(zs[-1] / 1.042)
-    zs[-1] = Z1
-    for i, z in enumerate(zs):
-        t = T0 + (T1 - T0) * (1 - ((z - Z1) / (Z0 - Z1)) ** (1 / 1.5)) if z > Z1 else T1
-        im, x, y = crop3d(draw3d(view3d(pos(z), z), F, L, min(1, 1.5 * (1 - (z - Z1) / (Z0 - Z1)) - .06)))
-        s.sprite('b%d' % i, [im], False); s.act(t - .1, 0, 'b%d' % i, x, y)
-        s.last = (im, x, y)
+    # it comes on steadily, takes the way off little by little (from TB on) and stands still at T1; only then does it fire (20:40)
+    F, L = boat3d(); T0, TB, T1, Z0, Z1 = 2.4, 5.6, 9.0, 250.0, 76.0
+    speed = lambda t: 1 if t < TB else .5 + .5 * _m.cos(_m.pi * min(1, (t - TB) / (T1 - TB)))
+    def gone(t):                                              # way made: 0..1
+        u = min(1, max(0, (t - TB) / (T1 - TB))); return (min(t, TB) - T0 + (T1 - TB) * (u / 2 + _m.sin(_m.pi * u) / 2 / _m.pi)) / (TB - T0 + (T1 - TB) / 2)
+    pos = lambda z: 9 + (z - Z1) * .16; DT = .16; N = round((T1 - T0) / DT); fr = []
+    for i in range(N + 1):
+        g_ = gone(T0 + DT * i) if i < N else 1; z = Z0 + (Z1 - Z0) * g_; fr.append(crop3d(draw3d(view3d(pos(z), z), F, L, min(1, 1.5 * g_ - .02))))
+    for i in range(0, N + 1, 4):                              # four pictures in one actor, all with the same corner
+        G4 = fr[i:i + 4]; x = min(o[1] for o in G4); y = min(o[2] for o in G4); w_ = max(o[1] * 4 + o[0].w for o in G4) - x * 4; h = max(o[2] * 2 + o[0].h for o in G4) - y * 2; L4 = []
+        for im, x1, y1 in G4: o = spic(w_, h); o.im.paste(im.im, ((x1 - x) * 4, (y1 - y) * 2)); L4.append(o)
+        s.sprite('b%d' % i, L4, False); s.act(T0 + DT * i, 0, 'b%d' % i, x, y, 0, 0, 1 / DT, 2)
     o = spic(4, 2); o.r(0, 0, 4, 2, (73, 146, 170)); s.sprite('mote', [o])
     for i, (x, y, v) in enumerate(((150, 52, -3), (40, 70, -4), (96, 104, -3), (20, 118, -5))): s.act(0, 12 + i, 'mote', x, y, v, .8)
     # the shot: out of the tube towards us and to the left, faster and faster
@@ -825,24 +826,25 @@ def scene_intro():
         for j in range(n):
             a, b = r2.gauss(.5, .2), r2.gauss(.5, .2); x, y = int(max(0, min(.92, a)) * w_) // 4 * 4, int(max(0, min(.9, b)) * h) // 2 * 2; z = r2.choice(sz); o.r(x, y, x + max(4, z), y + max(2, z // 2), (WHT, (73, 146, 170), WHT)[j % 3])
         return o
-    FIRE = 8.9; HUM = 1500; tx, ty = q((3.8, .9, 1.7))[:2]; tx, ty = tx / 4, ty / 2
+    FIRE = 9.6; HUM = 1500; tx, ty = q((3.8, .9, 1.7))[:2]; tx, ty = tx / 4, ty / 2
     s.sprite('bur', [bubbles(1, 24, 20, 12, (4, 8)), bubbles(2, 40, 32, 24, (4, 8)), bubbles(3, 56, 44, 24, (4, 8)), bubbles(4, 64, 52, 14, (4, 4))], False)
     s.sprite('trl', [bubbles(6 + k, 56, 12, 16, (4, 4, 8)) for k in (0, 1)], False)
-    for i, v in enumerate((6, 12, 20, 30, 42)): d = ping(v, i == 4); s.at(1.3 + 1.6 * i, 9, 0, 0, len(d), *d)    # louder and louder, but it never shouts
-    # the motors, louder as the boat comes nearer (20:19): the water swishing round the screws (noise clock above 1.5 kHz: slower
-    # noise crackles, 20:30) in a soft swell of 0.5 s, and a low steady hum on tone voice 1
-    f_ = lambda t: max(0, min(1, (t - 2.9) / 6)) ** 1.7
-    for i in range(12):
-        t = 2.9 + .5 * i; v = 1 + 21 * f_(t + .25); d = []
-        for n, a, e in ((5, .45, 0), (4, .72, 0), (6, 1, 0), (5, .8, 0), (5, .6, 0)): d += [n, 74, 0, max(1, round(v * a)), e, 0]
-        s.at(t, 9, 2, 0, len(d) + 1, *d, 0)
+    for i, v in enumerate((6, 13, 22, 32, 42)): d = ping(v, i == 4); s.at((1.2, 2.8, 4.4, 6.0, 7.8)[i], 9, 0, 0, len(d), *d)    # louder and louder, but it never shouts
+    # the motors, louder as the boat comes nearer (20:19), then dying down while it stops (20:40): the water swishing round the
+    # screws (noise clock above 1.5 kHz: slower noise crackles, 20:30) in soft swells, and a low steady hum on tone voice 1
+    f_ = lambda t: (.12 + .88 * gone(t)) ** 1.6 * speed(t) ** 1.2
+    t = 2.7
+    while t < T1 - .3:
+        k = 1 + .8 * (1 - speed(t)) ; v = 34 * f_(t + .25); d = []      # the screws turn slower and slower
+        for n, a in ((5, .45), (4, .72), (6, 1), (5, .8), (5, .6)): d += [round(n * k), 74, 0, round(v * a), 0, 0]
+        s.at(t, 9, 2, 0, len(d) + 1, *d, 0); t += .04 * round(sum(d[::6]) / 2)
     for i in range(2):
         d = []
-        for u in range(10): d += [15, HUM & 255, HUM >> 8, round(1 + 17 * f_(3.05 + 3 * i + .3 * u)), 0, 0]
-        s.at(2.9 + 3 * i, 9, 1, 0, 61, *d, 0)
+        for u in range(10): d += [17, HUM & 255, HUM >> 8, round(1 + 26 * f_(2.7 + .34 * (10 * i + u + .5))), 0, 0]
+        s.at(2.7 + 3.4 * i, 9, 1, 0, 61, *d, 0)
     # the shot: a deep thump (the water ram), and the compressed air: a quick burst that rushes out, sinks and dies away
     # with the torpedo.  No tone in it (20:30: "valami hulye modulalt szinusz")
-    for v, d in ((1, [12, 12, 3, 62, 4, 120, 4, 200, 8, 14, 3, 0, 60, HUM & 255, HUM >> 8, 12, 0, 0, 30, HUM & 255, HUM >> 8, 6, 0, 0, 0]),
+    for v, d in ((1, [12, 12, 3, 62, 4, 120, 4, 200, 0]),
                  (2, [1, 50, 0, 30, 0, 0, 2, 40, 0, 56, 0, 0, 10, 42, 0, 60, 2, 1, 18, 54, 0, 40, 1, 1, 14, 72, 0, 24, 0, 0, 14, 78, 0, 20, 0, 0, 14, 84, 0, 15, 0, 0, 14, 90, 0, 10, 0, 0, 12, 96, 0, 5, 0, 0, 0])): s.at(FIRE, 9, v, 0, len(d), *d)
     dist = lambda t: 2.0 * t + 9.0 * t * t                    # metres after t seconds
     ts = [.12, .32, .52, .72, .92, 1.12, 1.32, 1.52, 1.72, 1.92, 2.12]

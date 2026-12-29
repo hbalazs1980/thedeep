@@ -52,5 +52,5 @@ def film(ts,f,W=4,z=2):                 # the state at the times ts
                 if 0<=x+a<160 and 0<=y+c<152: p[x+a,y+c]=col
         o.paste(v.resize((160*z,152*z//2),0),(i%W*(160*z+6),i//W*(152*z//2+6)))
     o.save(f)
-film([2,3.0,3.3,3.6,4.2,8.7,9.3,9.6,9.9,10.1,10.3,10.5,10.7,10.8,10.9,11.0],"/tmp/dt/pv.png",4,3); print(max(e[0] for e in S.ev)/25)
+film([2.3,2.8,3.4,4,4.6,5.2,5.8,6.4,7.0,7.6,8.2,8.8,9.2,9.9,10.6,11.0],"/tmp/dt/pv.png",4,3); print(max(e[0] for e in S.ev)/25)
 film([9.6],'/tmp/dt/pvlast.png',1,8)
