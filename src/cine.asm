@@ -179,6 +179,8 @@ ci_play:
         pop af
         jr nz,.nl
         ld (WIN+(NICK_PLPT&0x3FFF)+16*(SCR_BANDS+1)+8),a    ; and in the empty lines
+        ld a,CI_DIM             ; the note at the bottom: a pale blue
+        ld (WIN+(NICK_PLPT&0x3FFF)+16*SCR_BANDS+9),a
 .nl:    ld a,(T_TUNE)
         ld hl,tune_buf
         inc a
@@ -237,8 +239,11 @@ ci_out: call music_stop
         call snd_init
         ld a,(ci_id)
         cp D_ZC8B
-        call z,ci_cx            ; (at the end of the silent tune: tools/cine.py CXS)
-        xor a
+        jr nz,.k
+        call ci_cx              ; (at the end of the silent tune: tools/cine.py CXS)
+        xor a                   ; the note away, before its row gets the page colours back
+        call ci_text
+.k:     xor a
         call ci_low
         xor a                   ; the picture black before the fixed colours go back
         ld (scr_n16),a

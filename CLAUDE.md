@@ -936,6 +936,9 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 347 (Balázs 2026-12-30 15:31 "az intro közben kb a 4. másodperctől legyen egy diszkrét üzenet, hogy SPACE-szel átléptethető")
+- Text 1 of scene 8 ("SPACE: ÁTUGRÁS" / "SPACE: SKIP") in the last row, colour 1 of that band = CI_DIM, written into the LPT; ci_out clears the text before the page colours come back (else it would flash white).
+
 ## BUILD 346 (Balázs 2026-12-29 21:32 "Az intro video végén 2-3 másodpercig tartsuk ki képet, hang maradjon")
 - Scene 8 ends 2.6 s after the torpedo has left the picture; the noise of the shot goes on in a second script (FIRE + 2.0) and dies away.
 

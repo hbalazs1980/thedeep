@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('347', '2026. dec. 30.', '30 Dec 2026',
+  ['Intró: a 4. másodperctől halvány felirat jelzi, hogy a SPACE átugorja (3)'],
+  ['Intro: from second 4 on a pale note says that SPACE skips it (3)']),
  ('346', '2026. dec. 29.', '29 Dec 2026',
   ['Intró: a lövés után a kép még 2-3 másodpercig áll, a távolodó torpedó hangja közben lassan elhal (3)'],
   ['Intro: after the shot the picture stands for 2-3 seconds more while the sound of the torpedo dies away in the distance (3)']),

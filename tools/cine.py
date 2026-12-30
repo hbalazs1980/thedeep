@@ -9,7 +9,7 @@ import math as _m, random as _r
 
 CI_TPS = 25                             # steps a second (ci_loop)
 CI_SPA, CI_SPB = 0x4000 - 12160, 0x3A00 - 12160 - 152   # sprite room in SEG_VB / SEG_VA
-CI_BASE, CI_TMAX = 0x9784, 1944         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
+CI_BASE, CI_TMAX = 0x978F, 1933         # zcNt lies after the code of cine.asm (ci_data; both checked in main.asm)
 KEY = (255, 0, 254)                     # transparent in sprites
 GA, GB = (1, 255, 2), (2, 255, 1)       # glints on the water: slots 3 / 4 of the band, exchanged by swap()
 
@@ -202,7 +202,7 @@ SCENES = []
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cinescn.py'), encoding='utf-8').read())
 for _i, _s in enumerate(SCENES): _s.write(_i)
 _zt = [x for i in range(8) for x in [i]]
-w('cinetxt.inc', ['CINE_BASE equ %d' % CI_BASE, 'CI_SEA equ %d' % nearest((0, 0, 85), ALLN), 'CINE_TMAX equ %d' % CI_TMAX] + sum([['z_n%d_hu: db ' % i + ','.join(map(str, enc(NAMESZ[i][0]) + [0])),
+w('cinetxt.inc', ['CINE_BASE equ %d' % CI_BASE, 'CI_SEA equ %d' % nearest((0, 0, 85), ALLN), 'CI_DIM equ %d' % nearest((73, 109, 170), ALLN), 'CINE_TMAX equ %d' % CI_TMAX] + sum([['z_n%d_hu: db ' % i + ','.join(map(str, enc(NAMESZ[i][0]) + [0])),
                        'z_n%d_en: db ' % i + ','.join(map(str, enc(NAMESZ[i][1]) + [0]))] for i in range(9)], []) +
   ['z_menu_hu: db ' + ','.join(map(str, enc('TÖRTÉNELEM') + [0])), 'z_menu_en: db ' + ','.join(map(str, enc('HISTORY') + [0]))])
 # tunes of the scenes, like the in-mission ones: assembled at tune_buf

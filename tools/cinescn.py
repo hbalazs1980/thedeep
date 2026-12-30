@@ -801,7 +801,8 @@ def scene_intro():
     for y in range(0, 20, 2):                                                                              # the surface from below
         for j in range(12 - y // 2): x = rr.randrange(640) // 4 * 4; p.r(x, y, x + 16 + rr.randrange(10) * 4, y + 2, GA if (j + y // 2) & 1 else GB)
     s.background(p, 9, (219, 255, 255), (73, 182, 255))
-    s.text(0, ('', ''), [], [])                               # no words
+    s.text(0, ('', ''), [], [])                               # no words, only a quiet note from second 4 on (2026-12-30: "legyen egy diszkrét üzenet")
+    s.text(4.0, ('', ''), ('', '', 'SPACE: ÁTUGRÁS'), ('', '', 'SPACE: SKIP'))
     # it comes on steadily, takes the way off little by little (from TB on) and stands still at T1; only then does it fire (20:40)
     F, L = boat3d(); T0, TB, T1, Z0, Z1 = 2.4, 5.6, 9.0, 250.0, 76.0
     speed = lambda t: 1 if t < TB else .5 + .5 * _m.cos(_m.pi * min(1, (t - TB) / (T1 - TB)))
