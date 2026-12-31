@@ -13,10 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('353', '2026. dec. 31.', '31 Dec 2026',
+  ['Nehezebb áttörések (8., 19., 22., 29., 32. küldetés és a véletlen áttörések): az olasz rombolók a kikötő előtti vonalon őrjáratoznak, közepes és nehéz fokozaton eggyel többen; a rádió megmondja, merre vannak (3, 17)',
+   'A 8. küldetés 16 órakor indul, sötétedésig repülőkkel, és egy olasz tengeralattjáró is úton van (16, 17)'],
+  ['Harder breakthroughs (missions 8, 19, 22, 29, 32 and the random ones): the Italian destroyers patrol on a line before the harbour, one more of them at normal and hard; the radio tells where they are (3, 17)',
+   'Mission 8 starts at 16:00, with aircraft until dark, and an Italian submarine is at sea (16, 17)']),
  ('352', '2026. dec. 31.', '31 Dec 2026',
-  ['Új nyitókép: a tűz, a füst, a vízoszlopok és a tengeralattjáró a játék mai rajzaihoz illik (1)',
+  ['Új nyitókép: a tűz, a füst, a vízoszlopok és a tengeralattjáró a játék mai rajzaihoz illik (2)',
    'Kézikönyv: mit jelentenek a felvillanások Málta felett éjjel'],
-  ['New opening picture: the fire, the smoke, the water columns and the submarine match the drawings of the game today (1)',
+  ['New opening picture: the fire, the smoke, the water columns and the submarine match the drawings of the game today (2)',
    'Manual: what the flashes above Malta at night mean']),
  ('351', '2026. dec. 31.', '31 Dec 2026',
   ['A hajó koordinátái a felső sorban, minden nézetben: km a térkép délnyugati sarkától (K = kelet, É = észak); a TAB-térképen tizedes pontossággal (5, 7)'],

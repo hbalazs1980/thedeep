@@ -2,7 +2,61 @@
 ;  a new convoy: route, formation, ships (code3 since BUILD 299, was in
 ;  ships.asm; called through yc_hl)
 ; =====================================================================
+; Breakthrough (BUILD 353, Balázs 2026-12-31 "A 8. Kuldetes ... tul konnyu volt
+; ... Nem talalkoztam senkivel"): three or four destroyers in a line patrol
+; across every way to Malta, from Gozo to the south edge and back (A - B, about
+; 11 km from the harbour).  mex.asm mx_tick calls this too, when the centre is
+; past one of the ends, or nowhere yet (0): then they come at once.
+RB_AX   equ 41                  ; 256 m units
+RB_AY   equ 188
+RB_BX   equ 78
+RB_BY   equ 232
+RB_SE   equ 101                 ; course A -> B
+; from logst.asm ev_kind: a loaded game of another kind asks for its radio text
+; (mex.asm mx_tick), else the picture of a schooner is wanted
+ev_kx:  ld a,(mis_rec+MR_TYPE)
+        ld hl,rn_txt
+        cp (hl)
+        jp z,ev_kd
+; what the radio calls the ships of this mission -> A = its type
+ev_tx:  ld a,(mis_rec+MR_TYPE)
+        ld (rn_txt),a
+        push af
+        cp MT_RUN
+        ld de,ex_con_hu
+        jr nz,.rt
+        ld de,ex_pat_hu
+.rt:    call ov_lang
+        ld hl,m_convoy
+.rc:    ld a,(de)
+        ld (hl),a
+        inc de
+        inc hl
+        or a
+        jr nz,.rc
+        pop af
+        ret
 ev_conv:
+        call ev_tx
+        cp MT_RUN
+        jr nz,.conv
+        ld ix,ships
+        ld b,CONV_SLOTS
+        ld de,SH_SIZE
+.any:   ld a,(ix+SH_TYPE)
+        or a
+        jp nz,rb_turn
+        add ix,de
+        djnz .any
+        ld a,(conv_wait+1)      ; from mx_tick: the next second, by ships.asm (rn_set)
+        cp 900/256
+        jr z,.conv
+        or a                    ; (counted down already: leave it)
+        ret z
+        ld hl,1
+        ld (conv_wait),hl
+        ret
+.conv:
         ld hl,conv_num
         inc (hl)
         ld a,(mis_rec+MR_CFG)   ; free patrol setup: fixed convoy size
@@ -108,6 +162,12 @@ ev_conv:
 .rs:    ld (conv_spd),hl
         ld hl,500
         ld (conv_zig),hl
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
+        jr nz,.nrb
+        call rnd                ; the patrol: at either end
+        call rb_end
+.nrb:
         ; number of merchants: 2 + conv_num (max 5)
         ld a,(conv_num)
         inc a
@@ -128,8 +188,24 @@ ev_conv:
         jr z,.cnt
         ld a,(mis_rec+MR_NM)
         ld (cs_nm),a
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
         ld a,(mis_rec+MR_NE)
-        ld (cs_ne),a
+        jr nz,.ner
+        ld b,a                  ; one more at normal and hard, not for a boat
+        ld a,(mis_rec+MR_FLAGS) ; that is damaged already; at most four
+        rla
+        ld a,(difficulty)
+        jr nc,.nd
+        xor a
+.nd:    or a
+        ld a,b
+        jr z,.n4
+        inc a
+.n4:    cp 5
+        jr c,.ner
+        ld a,4
+.ner:   ld (cs_ne),a
         xor a
         ld b,a
         ld a,(mis_rec+MR_TYPE)
@@ -167,6 +243,11 @@ ev_conv:
         add iy,de
         djnz .mk
 .mkd:   ld iy,form_escort
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
+        jr nz,.fe
+        ld iy,form_patrol
+.fe:
         ld a,(cs_ne)
         or a
         ret z
@@ -187,6 +268,35 @@ ev_conv:
         djnz .me
         ret
 
+; the patrol is past an end of its line: back
+rb_turn:
+        ld a,(conv_obj+7)
+        sub (RB_AY+RB_BY)/2     ; the southern half: B
+        ccf
+        sbc a,a
+; A bit 7 = 1: the end B, else A
+rb_end: ld hl,RB_AX*256+RB_AY
+        ld c,RB_SE
+        rla
+        jr nc,.a
+        ld hl,RB_BX*256+RB_BY
+        ld c,RB_SE+128
+.a:     ld a,h
+        ld (conv_obj+4),a
+        ld a,l
+        ld (conv_obj+7),a
+        ld a,c
+        ld (conv_head),a
+        ld (cs_base),a
+        ld hl,420
+        ld (conv_zig),hl
+        xor a
+        ld (conv_obj+3),a
+        ld (conv_obj+6),a
+        ret
+
+form_patrol:                    ; 3.5 km apart along the line, the fourth to seaward
+        dw 3500,0, -3500,0, 0,0, 0,-3500
 form_merchant:
         dw 0,0, 0,-700, 0,700, -800,-350, -800,350
 form_escort:

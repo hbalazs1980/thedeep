@@ -325,8 +325,11 @@ ev_ca:  call rnd
         jp ev_say
 
 
-; NZ: a convoy is at sea
+; NZ: a convoy is at sea (not the patrol off Malta: it goes nowhere)
 ev_alive:
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
+        ret z
         ld hl,ships
         ld de,SH_SIZE
         ld bc,CONV_SLOTS*256

@@ -351,6 +351,7 @@ hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ech_z:      db 0            ; zoom step of the L page (echo.asm)
 mm_pr:      db 0            ; PROGRESS menu: 1 + the line whose page is open (setm.asm; code3 is
                             ; loaded anew after a page)
+rn_txt:     db 0xFF         ; mission type for which m_convoy was written (conspawn.asm ev_tx)
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
 tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu

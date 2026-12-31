@@ -26,7 +26,18 @@ mx_tick:
         jr z,.c
         ld de,mx_crew
         call nc,mx_say2
-.c:
+.c:     ld a,(mis_rec+MR_TYPE)
+        ld hl,rn_txt            ; a loaded game: what the radio calls them
+        cp (hl)
+        call nz,ev_kind         ; (returns A = the type)
+                                ; breakthrough: the destroyers go up and down
+        cp MT_RUN               ; before Malta (conspawn.asm)
+        jr nz,.nr
+        ld a,(conv_obj+7)
+        sub RB_AY
+        cp RB_BY-RB_AY+1
+        call nc,convoy_spawn
+.nr:
         jp tg_tick
 
 ; ---------------------------------------------------------------------

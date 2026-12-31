@@ -145,7 +145,7 @@ ev_late:        push hl         ; the time for the bonus task is up
                 ld hl,ev_lt
                 jr ev_go
 ev_kind:        push hl         ; IX = ship: the picture of her kind (IX kept)
-                ld hl,ev_kd
+                ld hl,ev_kx  ; or the radio text (mex.asm)
 ev_go:  push af
         ld a,D_EVTC
 ov_go:  ld (.d+1),a

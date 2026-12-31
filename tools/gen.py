@@ -946,7 +946,9 @@ OVS = {'vw2': [('s_kn', ' CSOMÓ', ' KNOTS')],    # code2, view2.asm
                ('ex_none', 'A TÚLÉLŐK NEM TUDNAK KONVOJRÓL.', 'THE SURVIVORS KNOW OF NO CONVOY.'),
                ('ex_late', 'BÓNUSZFELADAT SIKERTELEN: LEJÁRT AZ IDŐ', 'BONUS TASK FAILED: TIME IS UP'),
                ('ex_ul', 'ULTRA: KONVOJ ', 'ULTRA: CONVOY '),
-               ('ex_sv', 'TÚLÉLŐK: KONVOJ ', 'SAILORS: CONVOY ')],
+               ('ex_sv', 'TÚLÉLŐK: KONVOJ ', 'SAILORS: CONVOY '),
+               ('ex_pat', 'RÁDIÓ: OLASZ ROMBOLÓK, IRÁNY', 'RADIO: DESTROYERS, BEARING'),
+               ('ex_con', *[x[1:] for x in STRINGS if x[0] == 'm_convoy'][0])],
        'wxc': [# the weather changes (wxch.asm)
                ('wc_u1', 'ÉLÉNKÜL A SZÉL: ENYHE HULLÁMZÁS', 'THE WIND PICKS UP: SLIGHT SEA'),
                ('wc_u2', 'ERŐSÖDIK A HULLÁMZÁS', 'THE SEA IS GETTING ROUGH'),
