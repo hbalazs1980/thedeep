@@ -311,6 +311,7 @@ dr_n:       db 0                ; minutes of good sights, 3 = the position is kn
 dr_c:       db 0                ; where the current sets, byte angle
 dr_x:       dw 0                ; reckoned minus true position (m)
 dr_y:       dw 0
+rn_txt:     db 0                ; the texts of ev_tx (conspawn.asm) are written for this mission
 RL_V        equ $-rl_v
 td_f:       db 0                ; director field: 0 off, 1 type .. 4 speed, 5 ready
 bt_on:      db 0                ; on the bottom: 1 silent, 2 noisy, stuck
@@ -351,7 +352,6 @@ hv_last:    db 0            ; land.asm wx_heave: the last kick (not saved)
 ech_z:      db 0            ; zoom step of the L page (echo.asm)
 mm_pr:      db 0            ; PROGRESS menu: 1 + the line whose page is open (setm.asm; code3 is
                             ; loaded anew after a page)
-rn_txt:     db 0xFF         ; mission type for which m_convoy was written (conspawn.asm ev_tx)
 tut_air:    db 0            ; 1: the weapons lesson wants the plane
 tut_les:    db 0            ; KIKÉPZÉS lesson 0..5
 tr_back:    db 0            ; 1: the title screen goes back to the KIKÉPZÉS menu

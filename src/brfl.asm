@@ -342,8 +342,13 @@ br_entry:
         ld b,a                  ; patrol, as many as conspawn.asm makes
         ld a,(mis_rec+MR_TYPE)
         cp MT_RUN
+        jr z,.run
+        ld a,(mis_rec+MR_NM)    ; warships only
+        or a
         jr nz,.esc
-        ld de,o_rdd_hu
+        ld de,o_war_hu
+        jr .esc
+.run:   ld de,o_rdd_hu
         ld a,(mis_rec+MR_FLAGS)
         rla
         jr c,.esc

@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('356', '2026. dec. 31.', '31 Dec 2026',
+  ['Ahol csak olasz hadihajók járnak (15., 17., 23., 33. küldetés), a rádió, a feladat, az eligazítás és az Ultra is hadihajókról beszél, nem konvojról (4, 9)',
+   'A 2. lecke elején a hajó áll, így nem úszik ki a radar hatótávolságából, amíg olvasol (4)'],
+  ['Where only Italian warships are at sea (missions 15, 17, 23, 33), the radio, the task, the briefing and Ultra speak of warships, not of a convoy (4, 9)',
+   'In lesson 2 the boat starts stopped, so she does not sail out of the reach of the radar while you read (4)']),
  ('355', '2026. dec. 31.', '31 Dec 2026',
   ['Mélyteszt utáni javítások. A 35. küldetés után a hadinapló mind a 35 őrjáratot mutatja, és a KARRIER FOLYTATÁSA nem írja felül szó nélkül a lezárt karriert (3)',
    'Áttörésnél az eligazítás az őrjáratozó olasz rombolók valódi számát írja ki (4, 17)',

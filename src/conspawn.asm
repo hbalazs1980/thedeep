@@ -12,29 +12,61 @@ RB_AY   equ 188
 RB_BX   equ 78
 RB_BY   equ 232
 RB_SE   equ 101                 ; course A -> B
-; from logst.asm ev_kind: a loaded game of another kind asks for its radio text
+; from logst.asm ev_kind: a new or loaded game asks for its texts first
 ; (mex.asm mx_tick), else the picture of a schooner is wanted
-ev_kx:  ld a,(mis_rec+MR_TYPE)
-        ld hl,rn_txt
-        cp (hl)
-        jp z,ev_kd
-; what the radio calls the ships of this mission -> A = its type
-ev_tx:  ld a,(mis_rec+MR_TYPE)
+ev_kx:  ld a,(rn_txt)
+        or a
+        jp nz,ev_kd
+; what the radio and the task line call the ships of this mission: a convoy,
+; warships only (missions 15, 17, 23, 33), the patrol off Malta -> A = its type
+ev_tx:  ld a,1
         ld (rn_txt),a
-        push af
+        call ev_war
+        ld hl,ev_tn             ; (also the patrol: only its first text matters)
+        jr z,.t
+        ld hl,ev_tw
+.t:     ld b,4
+.n:     push bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)               ; text pair
+        inc hl
+        ld c,(hl)
+        inc hl
+        ld b,(hl)               ; where it goes (page 0/1)
+        inc hl
+        push hl
+        ld h,b
+        ld l,c
+        call .put
+        pop hl
+        pop bc
+        djnz .n
+        ld a,(mis_rec+MR_TYPE)
         cp MT_RUN
-        ld de,ex_con_hu
-        jr nz,.rt
+        ret nz
         ld de,ex_pat_hu
-.rt:    call ov_lang
         ld hl,m_convoy
+        call .put
+        ld a,MT_RUN
+        ret
+.put:   call ov_lang
 .rc:    ld a,(de)
         ld (hl),a
         inc de
         inc hl
         or a
         jr nz,.rc
-        pop af
+        ret
+ev_tn:  dw ex_con_hu,m_convoy, ex_srn_hu,p_srch, ex_ctn_hu,r_cont, ex_rnn_hu,m_rnone
+ev_tw:  dw ex_war_hu,m_convoy, ex_srw_hu,p_srch, ex_ctw_hu,r_cont, ex_rnw_hu,m_rnone
+; NZ: no merchants in this mission, only warships (keeps BC, DE, HL)
+ev_war: ld a,(game_mode)
+        cp GM_FREE              ; (sizes from the setup page: always a convoy)
+        ret z
+        ld a,(mis_rec+MR_NM)
+        cp 1
+        sbc a,a                 ; FF: none
         ret
 ev_conv:
         call ev_tx

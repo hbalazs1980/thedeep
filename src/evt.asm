@@ -235,8 +235,11 @@ ev_as:  call ev_alive
         ld b,2
         jr nc,.t
         ld b,5
-.t:     ld de,ex_sv_hu
-        call ev_info
+.t:     call ev_war
+        ld de,ex_sv_hu
+        jr z,.cv
+        ld de,ex_svw_hu
+.cv:    call ev_info
         ld de,ex_none_hu
         ret nc
         jr ev_say
@@ -249,7 +252,10 @@ ev_ul:
         ld b,3
         jr nc,.t
         ld b,5
-.t:     ld de,ex_ul_hu
+.t:     call ev_war
+        ld de,ex_ul_hu
+        jp z,ev_info
+        ld de,ex_ulw_hu
         jp ev_info
 
 ev_ha:  ld de,ex_ask_hu

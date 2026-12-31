@@ -1196,7 +1196,7 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - conspawn.asm ev_conv / rb_turn / rb_end / form_patrol: line A (41,188) - B (78,232) in 256 m units, centre goes from end to end at MR_CSPD; mex.asm mx_tick asks for the turn when
   conv_obj+7 leaves RB_AY..RB_BY.  Escorts = record after nw_balance, +1 at normal and hard, not with DMG, at most 4.  BUILD 354: the fourth is to seaward from either end
   (form_patrol_b; in 353 it was on the harbour side when the group began at B; found by the Amiga thread).
-- Radio text: m_convoy is overwritten by ev_tx (ex_pat / ex_con in gen.py 'evt'); rn_txt = mission type it was written for; a loaded game of another type: mx_tick -> ev_kind -> ev_kx.
+- Radio text: m_convoy is overwritten by ev_tx (ex_pat / ex_con in gen.py 'evt'); rn_txt: see BUILD 356.
 - Tests: test/robot323 blk.py (patrol; ways on the surface), blk2.py (a careful player: D = dives, N = starts at night), run4.py (all the breakthroughs), rntx.py (radio text), pat.py (figure 57/k).
 ## BUILD 355: deep test (Balázs 2026-12-31 22:30 "A the deep 3 szalan is kezdjel el egy melytesztet")
 - MR_CFG has two meanings: free patrol setup (weather, hospital ship, convoy size) and, in the career, hours of passage (1..4).  conspawn.asm read bits 0-2 as the
@@ -1207,3 +1207,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - time_scale 0..5 = X1, X4, X8, X16, X32, X64: the player's X32 is 4.  5 stalls the main loop for seconds, robots must not use it.
 - Tests (test/robot323): all35.py (every career mission: pages, views, 96 game minutes, code intact), fc3.py / fc2.py / fc4.py (finished career: log, continue, save), ord8.py (figure 57/l),
   sp1.py, sp2.py, spl.py (special operations; at 128 KB wait until loop_cnt runs), les2.py + emu_bot.py (as emu.py) (the boot wait is longer than the intro).
+
+## BUILD 356: missions with warships only (Balázs 2026-12-31 "Ne maradjon hiba nyitva")
+- ev_war (conspawn.asm): NZ = no merchants in the mission (MR_NM = 0, not in free patrol): 15, 17, 23, 33.  ev_tx then writes ex_war, ex_srw, ex_ctw, ex_rnw over
+  m_convoy, p_srch, r_cont, m_rnone in the string block, and the normal ones in every other mission.  A new text must fit into the slot of the old one.
+- rn_txt is now a flag, 0 = to be written; it is in the rl_v block, which new_game_state and load_game zero, so mx_tick writes the texts at the first game second.
+- H page radio log cuts at 40 characters: "ULTRA: HADIHAJÓK 13:00 270,0° 12 KM" lost its KM, so it is HAJÓK / SHIPS.
+- Lesson 2 starts stopped (tt_init, srl a): under way she could leave the 16 km of the radar.  The robot's single stop at the radar step (1 of 120) was not explained.
+- Tests: war.py mn lang ram (texts, save + load), warp.py lang (figure 28/c, Ultra).

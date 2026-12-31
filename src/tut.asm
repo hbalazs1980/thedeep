@@ -458,8 +458,8 @@ tt_init:
         add hl,de
         ld a,(hl)
         ld (tr_seen),a
-        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps)
-        or a
+        ld a,(tut_les)          ; lesson 1 starts stopped (telegraph steps), and
+        srl a                   ; 2: she must not sail out of the radar's reach
         jr nz,.n0
         inc a
         ld (telegraph),a

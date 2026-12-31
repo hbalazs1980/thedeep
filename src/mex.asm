@@ -26,10 +26,10 @@ mx_tick:
         jr z,.c
         ld de,mx_crew
         call nc,mx_say2
-.c:     ld a,(mis_rec+MR_TYPE)
-        ld hl,rn_txt            ; a loaded game: what the radio calls them
-        cp (hl)
-        call nz,ev_kind         ; (returns A = the type)
+.c:     ld a,(rn_txt)           ; a new or loaded game: what the radio calls them
+        or a
+        call z,ev_kind
+        ld a,(mis_rec+MR_TYPE)
                                 ; breakthrough: the destroyers go up and down
         cp MT_RUN               ; before Malta (conspawn.asm)
         jr nz,.nr
