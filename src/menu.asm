@@ -246,10 +246,8 @@ title_frame:
         ld de,40
         add hl,de
         ld (peri_rel),hl
-        ld a,(frame_cnt)
-        and 3
-        call z,xc_ships_tick
-        call xc_render_view
+        call xc_render_view     ; the ships stand still (title_screen in mtick.asm)
+        call rnd                ; the player's time in the menu mixes the dice
         ld a,(frame_cnt)
         and 7
         ret nz

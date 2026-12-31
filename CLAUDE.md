@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 348 (Balázs 2026-12-31 "Itt a menüben egy hajó halad át?", ships nearer: "igen")
+- title_screen sets only SH_BRG, SH_DIST (1408 m), SH_HEAD (broadside) of the demo ships; bearings 82 + n*99 (of 256).  SH_X / SH_Y stay where convoy_spawn put them and mean nothing in the menu.
+- No ships_tick in the menu: the ships turned on the submarine and rammed it after 25 s or more (red border, then the hydrophone view behind the title).  title_frame calls rnd instead, so that the time spent in the menu still mixes the dice.
+- code2 has 58 bytes free since (demo_pos and the coordinates are gone).  Robots: test/robot323/ts2.py (panorama), tsm.py (manual pictures), tsb.py (mission, back to the menu, long wait, new mission).
+
 ## BUILD 347 (Balázs 2026-12-30 15:31 "az intro közben kb a 4. másodperctől legyen egy diszkrét üzenet, hogy SPACE-szel átléptethető")
 - Text 1 of scene 8 ("SPACE: ÁTUGRÁS" / "SPACE: SKIP") in the last row, colour 1 of that band = CI_DIM, written into the LPT; ci_out clears the text before the page colours come back (else it would flash white).
 

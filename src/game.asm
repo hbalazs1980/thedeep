@@ -833,9 +833,6 @@ xc_rad_dial:    call map_x
 xc_beep:        call map_x
                 call beep
                 jr map_y
-xc_ships_tick:  call map_x
-                call ships_tick
-                jr map_y
 xc_render_view: call map_x
                 call render_view
                 jr map_y

@@ -189,25 +189,21 @@ title_screen:
         ld (sub_y),hl
         ld hl,convoy_spawn
         call yc_hl
-        ; place demo ships around the sub at 2-6 km
+        ; the demo ships all round, 1.4 km away and broadside on: near enough to see
+        ; what they are (Balázs 2026-12-31).  Only what the picture needs is set, and
+        ; they stand still: under way they came up and rammed us, and the menu went on
+        ; under water
         ld ix,ships
-        ld iy,demo_pos
         ld b,MAX_SHIPS
-.dp:    ld a,(ix+SH_TYPE)
-        or a
-        jr z,.dn
-        ld l,(iy+0)
-        ld h,(iy+1)
-        ld (ix+3),l
-        ld (ix+4),h
-        ld l,(iy+2)
-        ld h,(iy+3)
-        ld (ix+6),l
-        ld (ix+7),h
-.dn:    ld de,SH_SIZE
+        ld a,82                 ; bearing, 256 = full circle: the first is in the picture at once
+.dp:    ld (ix+SH_BRG+1),a
+        ld (ix+SH_DIST),128     ; 5.5 * 256 m
+        ld (ix+SH_DIST+1),5
+        add a,64
+        ld (ix+SH_HEAD),a
+        add a,99-64             ; well spread, whether they are 3 or 8
+        ld de,SH_SIZE
         add ix,de
-        ld de,4
-        add iy,de
         djnz .dp
         ld a,1
         ld (title_mode),a
@@ -219,17 +215,15 @@ title_screen:
         call nz,music_title
         jp yj_main_menu
 
-demo_pos:
-        dw 32900,29200, 30200,28800, 35500,31000, 28500,33500
-        dw 33800,34900, 31100,35800, 27800,30300, 36500,33000
-
 draw_title_overlay:
         cp 2
-        jr z,.over
+        push af
         ld a,3
         ld (txt_fg),a
         xor a
         ld (txt_bg),a
+        pop af
+        jr z,.over
         ld de,s_name
         push de
         call strlen
@@ -246,11 +240,7 @@ draw_title_overlay:
         ld b,118
         ld de,s_title_ent
         jp pcentre_view
-.over:  ld a,3
-        ld (txt_fg),a
-        xor a
-        ld (txt_bg),a
-        ld b,30
+.over:  ld b,30
         ld de,s_over1
         jp pcentre_view
 

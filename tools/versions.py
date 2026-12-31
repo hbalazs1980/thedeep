@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('348', '2026. dec. 31.', '31 Dec 2026',
+  ['A főmenü mögött a konvoj hajói közelebb vannak, és oldalról látszanak, így felismerhetők (3)',
+   'Javítás: ha sokáig nyitva maradt a főmenü, a háttérben az egyik hajó nekimehetett a tengeralattjárónak (3)'],
+  ['Behind the main menu the ships of the convoy are nearer and seen from the side, so they can be recognised (3)',
+   'Fix: when the main menu was left open for long, a ship in the background could ram the submarine (3)']),
  ('347', '2026. dec. 30.', '30 Dec 2026',
   ['Intró: a 4. másodperctől halvány felirat jelzi, hogy a SPACE átugorja (3)'],
   ['Intro: from second 4 on a pale note says that SPACE skips it (3)']),
