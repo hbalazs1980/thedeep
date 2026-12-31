@@ -34,6 +34,8 @@ dk_init:
         ld bc,SCR_BANDS*4-1
         ld (hl),0
         ldir
+        ld a,SPL_BIAS           ; colours 8-15 of the picture
+        ld (scr_bias),a
         call scr_lpt            ; (restarts Nick: EXOS' LPT has no video interrupt)
         ld a,D_SPLASHPIC
         ld b,SEG_PN
@@ -69,6 +71,7 @@ dk_init:
         ; for ~0.5 s between the opening screen and the main menu (Balázs)
         xor a
         ld (pic_on),a
+        ld (scr_bias),a
         call video_init
         ld a,2
         ld (force_full),a

@@ -1641,9 +1641,9 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pics.py'), e
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finale.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newspic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trainpic.py'), encoding='utf-8').read())
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'splashpic.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'splashpic.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- LPT template
 NICK_VA, NICK_STAT, NICK_MSG, NICK_LPT, NICK_PANEL = 0x0000, 0x2800, 0x2C00, 0x3000, 0x4000

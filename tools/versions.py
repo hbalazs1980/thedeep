@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('352', '2026. dec. 31.', '31 Dec 2026',
+  ['Új nyitókép: a tűz, a füst, a vízoszlopok és a tengeralattjáró a játék mai rajzaihoz illik (1)',
+   'Kézikönyv: mit jelentenek a felvillanások Málta felett éjjel'],
+  ['New opening picture: the fire, the smoke, the water columns and the submarine match the drawings of the game today (1)',
+   'Manual: what the flashes above Malta at night mean']),
  ('351', '2026. dec. 31.', '31 Dec 2026',
   ['A hajó koordinátái a felső sorban, minden nézetben: km a térkép délnyugati sarkától (K = kelet, É = észak); a TAB-térképen tizedes pontossággal (5, 7)'],
   ['The coordinates of the boat in the top line of every view: km from the south-west corner of the chart (E = east, N = north); with one decimal on the TAB chart (5, 7)']),
