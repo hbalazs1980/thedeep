@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('349', '2026. dec. 31.', '31 Dec 2026',
+  ['Binokulár: a fokszám éjjel végig sárga, nappal végig fehér (eddig a felső fele fekete volt), és az irányskála pontjai is világosak (5, 7)',
+   'Binokulár: a kikötő távolsága teljesen kifér, a kerek kép nem vágja le a „KM” végét (7, 8)'],
+  ['Binoculars: the bearing is all yellow at night and all white by day (its upper half was black), and the dots of the bearing scale are bright too (5, 7)',
+   'Binoculars: the distance of the harbour fits in, the round picture no longer cuts off the "KM" (7, 8)']),
  ('348', '2026. dec. 31.', '31 Dec 2026',
   ['A főmenü mögött a konvoj hajói közelebb vannak, és oldalról látszanak, így felismerhetők (3)',
    'Javítás: ha sokáig nyitva maradt a főmenü, a háttérben az egyik hajó nekimehetett a tengeralattjárónak (3)'],

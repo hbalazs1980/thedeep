@@ -97,14 +97,17 @@ view_overlay:
         cp VS_BINO
         ret nz
         ; binoculars: dark notch between the two eyepieces
-        ld a,(pal_buf+3)
+        ; in colour 1 (hulls), made fully black in the notch's 11 rows (3 bands).
+        ; Colour 3 was black there: the upper half of the bearing below it too
+        ; (Balázs 2026-12-31 "felül feketék a számok"), and the stars beside it
+        ld a,(pal_buf+1)
         or a
         jr z,.pk
-        ld hl,pal_buf+3
-        ld b,4
+        ld hl,pal_buf+1
+        ld b,3
         call .blk
-        ld hl,pal_buf+28*4+3
-        ld b,4
+        ld hl,pal_buf+29*4+1
+        ld b,3
         call .blk
         ld a,1
         ld (pal_req),a
@@ -144,7 +147,7 @@ view_overlay:
         sbc hl,de
         ex de,hl
         pop hl
-        ld a,3
+        ld a,1
         jp hline
 .blk:   ld (hl),0
         inc hl
@@ -225,6 +228,7 @@ draw_hydro:
         ld a,(aid_map)
         or a
         ld hl,port_lbl.mk
+        ld de,0
         call nz,yc_hl
 .ndk:
         ; baseline + ticks: when the picture was cleared, else every 8th

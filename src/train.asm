@@ -196,9 +196,12 @@ port_lbl:
 .mk:    ld a,1
         ld (pl_n),a
         ld hl,ps_buf+2          ; (after "D:")
+        push de
         push ix
         call port_str           ; HL ends on its 0
         pop ix
+        pop de                  ; from the caller: 0, or -7 in the binoculars: no room
+        add hl,de               ; for " 225,3°" in the round picture
 .pd:    ld a,l                  ; spaces up to 17 characters
         cp low (ps_buf+17)
         jr z,.pe
@@ -214,7 +217,7 @@ port_lbl:
         or a                    ; for the distance only, right of the bearing
         ld bc,12*256+0
         jr z,.at
-        ld c,23
+        ld c,20
 .at:
         call at_rowcol
         ld de,ps_buf
@@ -263,30 +266,16 @@ port_str:
         add hl,hl
         call utoa
         pop hl
-        ld de,num_buf
         ld b,5
-.mi:    ld a,(de)
-        inc de
-        cp ' '
-        jr z,.ms
-        ld (hl),a
-        inc hl
-.ms:    djnz .mi
+        call ps_dig
         ld de,rl_m
         jr .un
 .km:    ld de,50
         call div16              ; tenths of a km
         call utoa
         pop hl
-        ld de,num_buf
         ld b,3
-.i:     ld a,(de)
-        inc de
-        cp ' '
-        jr z,.is
-        ld (hl),a
-        inc hl
-.is:    djnz .i
+        call ps_dig
         ld a,(de)
         inc de
         cp ' '
@@ -320,6 +309,16 @@ ps_cp:  ld a,(de)
         inc hl
         inc de
         jr ps_cp
+; the first B characters of num_buf to HL but for the spaces, DE = the next one
+ps_dig: ld de,num_buf
+.l:     ld a,(de)
+        inc de
+        cp ' '
+        jr z,.s
+        ld (hl),a
+        inc hl
+.s:     djnz .l
+        ret
 ; new torpedo's flags in C (torp.asm fire_torpedo via yc_hl): bit0 dud 5%, bit1
 ; erratic: easy 0.8%, normal 1.6%, hard 2.3%, + 1.6% per sea state if set
 ; shallow, + up to 5% with the torpedo room wrecked; bit2 set deep.  Half of

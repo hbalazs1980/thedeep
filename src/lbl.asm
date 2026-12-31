@@ -30,7 +30,12 @@ lbl_draw:
         or a                    ; and bearing instead of the name (train.asm
         jr nz,.nd0              ; port_lbl; loaded only in a game)
         ld hl,port_lbl
-        call yc_hl
+        ld de,0                 ; (length of the text, train.asm)
+        ld a,(bino)
+        or a
+        jr z,.pl
+        ld de,-7
+.pl:    call yc_hl
         jr nz,.lbx
 .nd0:   ld b,12
         ld c,4
@@ -47,8 +52,13 @@ lbl_draw:
         ld de,s_peri
 .lb:    call pstr
 .lbx:
-        ld b,12
-        ld c,17                 ; "050,3°", its middle on the hairline
+        ld hl,aid_map           ; "050,3°", its middle on the hairline; in the binoculars
+        ld a,(bino)             ; left of it, with the dock's distance right of it: the
+        and (hl)                ; round picture cut the "KM" off (port_lbl: column 20)
+        ld bc,12*256+17
+        jr z,.bc
+        ld c,14
+.bc:
         call at_rowcol
         ld hl,(view_brg)
         call pdeg
