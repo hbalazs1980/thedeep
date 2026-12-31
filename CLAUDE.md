@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 351 (Balázs 2026-12-31 "A hajó koordinátái látszódjanak a térképen és a tat, hidroszkóp stb. nézetekben is")
+- own_co (panel.asm): A=0 "K24" east, 1 "É31" north, km from the south-west corner; bit 7: tenths ("K24,3").  Our RECKONED place (dr_add), like the mark on the chart.  Status line columns 23-29 (every view), TAB chart rows 16-17 column 35.
+- No latitude/longitude: the sea of the game is not real geography (Lampedusa lies east of Malta here).
+- pr_clk: the clock, shared by the status line and the chart.  Dead code removed (gd_gun, set_fg, pspaces, zmap).  Room: page 0/1 6, code2 14.  Robot: koo.py.
+
 ## BUILD 350 (Balázs 2026-12-31 "A TAB térkép nagyítása felfelé legyen M lefel legyen N. körbefordul.")
 - map_keys (view2.asm): M +1, N -1, and 3.  With the chart open M no longer changes the scale of the small chart (sim.asm).
 - map_mines skips rows of dots off the chart: at X8 one redraw took ~47 frames of every 50, and a key press latched for more than 25 frames (kbd_latch) was forgotten.

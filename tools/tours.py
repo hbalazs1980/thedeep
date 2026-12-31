@@ -117,7 +117,8 @@ TOURS = [
   ((53, 27, 103, 41), ('ADATOK', 'DATA'), [
     ('NAGYÍTÁS, IDŐ ÉS IDŐ-', 'ZOOM, TIME AND TIME'),
     ('GYORSÍTÁS, SEBESSÉG,', 'WARP, SPEED, DEPTH,'),
-    ('MÉLYSÉG, IRÁNY.', 'HEADING.')]),
+    ('MÉLYSÉG, IRÁNY. K, É:', 'HEADING. E, N: KM FROM'),
+    ('KM A DNY-I SAROKTÓL.', 'THE SOUTH-WEST CORNER.')]),
   ((53, 27, 151, 41), ('TÉRKÉP GOMBJAI', 'CHART KEYS'), [
     ('NYILAK: MOZGATÁS.', 'ARROWS: SCROLL.'),
     ('O / I / U: SAJÁT HAJÓ,', 'O / I / U: OWN BOAT,'),

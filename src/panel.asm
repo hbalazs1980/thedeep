@@ -684,13 +684,6 @@ rud_l:  db CH_LEFT,CH_LEFT,CH_BAR,' ',' ',0
 rud_r:  db ' ',' ',CH_BAR,CH_RIGHT,CH_RIGHT,0
 ts_chars:   db 'X1X4X81632'
 ms_km:      db 3,12,98
-; 12-pdr from behind: muzzle (barrel pointing away), breech and cradle,
-; trunnions, pedestal on the casing
-gd_gun: db 103,-2,3, 104,-2,3, 105,-2,3, 106,-3,4, 107,-3,4
-        db 108,-7,8, 109,-7,8, 110,-7,8, 111,-9,10
-        db 112,-4,5, 113,-4,5, 114,-4,5, 115,-5,6, 116,-5,6
-        db 117,-6,7, 118,-8,9, 119,-8,9, 0
-
 nd_ang:     db 0
 nd_x0:      db 0
 nd_y0:      db 0
@@ -1112,15 +1105,13 @@ status_bar_c:
         ld a,2
         ld (txt_fg),a
         ld c,0
-        call at_status
-        call .down
+        call .at
         ld de,s_name
         call pstr
         ld a,1
         ld (txt_fg),a
         ld c,9
-        call at_status
-        call .down
+        call .at
         ld de,s_daypre
         call pstr
         ld a,(clk_day)
@@ -1132,23 +1123,20 @@ status_bar_c:
         ld de,s_day
         call pstr
         ld c,17
-        call at_status
-        call .down
-        ld a,(clk_hour)
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum0
-        ld a,':'
-        call pchar
-        ld a,(clk_min)
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum0
+        call .at
+        call pr_clk
+        ; our place on the chart in whole km, seen in every view (Balázs 2026-12-31:
+        ; "A hajó koordinátái látszódjanak")
         ld c,23
-        call at_status
-        call .down
+        call .at
+        xor a
+        call own_co
+        ld a,' '
+        call pchar
+        ld a,1
+        call own_co
+        ld c,31
+        call .at
         ld de,s_sunk
         call pstr
         ld a,3
@@ -1158,11 +1146,63 @@ status_bar_c:
         call mul_hl_de
         ld b,5
         jp pnum
-.down:  ld hl,(txt_ptr)
+.at:    call at_status
+        ld hl,(txt_ptr)
         ld de,ROWB
         add hl,de
         ld (txt_ptr),hl
         ret
+; "23:09"
+pr_clk: ld a,(clk_hour)
+        call .n
+        ld a,':'
+        call pchar
+        ld a,(clk_min)
+.n:     ld l,a
+        ld h,0
+        ld b,2
+        jp pnum0
+; our reckoned place, km from the chart's south-west corner.  A = 0: "K24" (east),
+; 1: "É31" (north); bit 7: tenths too, "K24,3"
+own_co: push af
+        ld hl,(sub_x)
+        ld de,(sub_y)
+        call dr_add
+        pop af
+        push af
+        ld bc,s_ne
+        rrca
+        jr nc,.e
+        inc bc
+        ld hl,64000
+        sbc hl,de               ; (1 m off: carry)
+.e:     ld a,(bc)
+        push hl
+        call pchar
+        pop hl
+        ld de,100
+        call div16
+        ld de,10
+        call div16              ; A = the rest (DE < 256)
+        pop de                  ; D = flags
+        ld e,a
+        push de
+        ld b,2
+        call pnum0
+        pop de
+        bit 7,d
+        ret z
+        push de
+        ld a,(lang)
+        or a
+        ld a,','
+        jr z,.c
+        ld a,'.'
+.c:     call pchar
+        pop de
+        ld a,e
+        add a,'0'
+        jp pchar
 
 ; forget the status line shadow (first B = 40 columns, or 8 from stat_inval8)
 stat_inval:

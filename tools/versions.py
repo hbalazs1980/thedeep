@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('351', '2026. dec. 31.', '31 Dec 2026',
+  ['A hajó koordinátái a felső sorban, minden nézetben: km a térkép délnyugati sarkától (K = kelet, É = észak); a TAB-térképen tizedes pontossággal (5, 7)'],
+  ['The coordinates of the boat in the top line of every view: km from the south-west corner of the chart (E = east, N = north); with one decimal on the TAB chart (5, 7)']),
  ('350', '2026. dec. 31.', '31 Dec 2026',
   ['TAB-térkép: az M nagyít (X1, X2, X4, X8), az N kicsinyít, mindkettő körbefordul (7, 9)',
    'Gyorsabb a TAB-térkép X8-on; ott eddig el is veszhetett egy gombnyomás (7)'],

@@ -107,7 +107,7 @@ A beállított szintet a játék megjegyzi (`THEDEEP.KEY`); egy közös szint va
 
   * RADAR / MÉLYSÉGMÉRŐ (legalsó sor): piros, amíg a radar ad, illetve a mélységmérő pingel.
 
-  A KORM ablak a kormány állását, az IDŐ ablak az időgyorsítást mutatja. Jobbra lent a lőszer: L (löveg, 120 lövés) és G (géppuska). Az állapotsor jobb szélén az elsüllyesztett tonna: BRT.
+  A KORM ablak a kormány állását, az IDŐ ablak az időgyorsítást mutatja. Jobbra lent a lőszer: L (löveg, 120 lövés) és G (géppuska). Az állapotsor jobb szélén az elsüllyesztett tonna: BRT. Előtte a hajó koordinátái: K24 É31 = 24 km-re keletre és 31 km-re északra a térkép délnyugati sarkától (minden nézetben; a TAB-térképen tizeddel).
 * **Jobbra a térképasztal:**
   * fekete pont és vonal: saját hajó és orrirány
   * négy piros pont a hajótól: merre nézel a hídon, a periszkópban, a binokulárban vagy az irányzékokban (TÉRKÉPJELÖLÉSEK)

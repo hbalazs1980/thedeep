@@ -704,11 +704,7 @@ alarm_tick:
         jp z,status_bar
         MAPSEG SEG_VA
         ld c,0
-        call at_status
-        ld hl,(txt_ptr)
-        ld de,ROWB
-        add hl,de
-        ld (txt_ptr),hl
+        call status_bar_c.at
         ld a,2
         ld (txt_fg),a
         ld a,1

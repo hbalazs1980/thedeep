@@ -1503,18 +1503,7 @@ map_redraw:
         call at_panel
         ld a,1
         ld (txt_fg),a
-        ld a,(clk_hour)
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum0
-        ld a,':'
-        call pchar
-        ld a,(clk_min)
-        ld l,a
-        ld h,0
-        ld b,2
-        call pnum0
+        call pr_clk
         ld a,' '
         call pchar
         call ts_print
@@ -1540,6 +1529,16 @@ map_redraw:
         call pchar
         ld a,'M'
         call pchar
+        ld b,16                 ; our place beside it, in km with tenths
+        ld c,35
+        call at_panel
+        ld a,0x80
+        call own_co
+        ld b,17
+        ld c,35
+        call at_panel
+        ld a,0x81
+        call own_co
         ld b,17
         ld c,27
         call at_panel

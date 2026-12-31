@@ -68,11 +68,6 @@ at_col: ld a,c
         ld (txt_ptr),hl
         ret
 
-; set colours: A = fg, then bg in txt_bg
-set_fg:
-        ld (txt_fg),a
-        ret
-
 ; print 0-terminated string DE
 pstr:
 .lp:    ld a,(de)
@@ -83,18 +78,6 @@ pstr:
         pop de
         inc de
         jr .lp
-
-; print A spaces
-pspaces:
-        or a
-        ret z
-.lp:    push af
-        ld a,' '
-        call pchar
-        pop af
-        dec a
-        jr nz,.lp
-        ret
 
 ; print character A at txt_ptr, advance
 pchar:

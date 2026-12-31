@@ -217,10 +217,6 @@ xm_n:   dw 0
 ; post_msg from the overlay: it maps the message line (SEG_VA) into page 3,
 ; so page 3 goes back to the overlay before returning into it
 zmsg:   call post_msg
-zmap:   ld a,SEG_VB
-        ld (cur_p3),a
-        out (0xB3),a
-        ret
 
 ; ---------------------------------------------------------------------
 ; radio: A = message, IX = sender.  Received only near the surface
