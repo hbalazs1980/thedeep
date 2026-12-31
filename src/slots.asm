@@ -198,7 +198,8 @@ sl_entry:                       ; overlay entry: texts in the language
         ld hl,(sl_ip)
         inc hl
         ld a,(hl)
-        inc a
+        cp NMIS                 ; (a finished career: 35, not 36)
+        adc a,0
         ld l,a
         ld h,0
         ld b,3

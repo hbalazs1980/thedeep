@@ -59,6 +59,9 @@ ev_conv:
 .conv:
         ld hl,conv_num
         inc (hl)
+        ld a,(game_mode)        ; (career: MR_CFG = hours of passage, wp_pos)
+        cp GM_CAREER
+        jr z,.grow
         ld a,(mis_rec+MR_CFG)   ; free patrol setup: fixed convoy size
         and 7
         jr z,.grow

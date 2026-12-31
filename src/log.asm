@@ -450,7 +450,10 @@ ne_keys: db 0x0E,0x02,0x03,0x0B,0x15,0x0C,0x0A,0x08,0x48,0x30,0x32,0x34,0x40
 ; ---------------------------------------------------------------------
 ; main menu: patrol log pages, then the hall of fame
 lo_view:
-        call career_load
+        ld hl,mis_no            ; as career.asm ca_view: a finished career keeps
+        ld de,car_name          ; its 35 missions (career_load makes it 0: only
+        ld bc,CAR_LEN           ; "1 .. in progress" was listed until BUILD 354)
+        call file_read
         jr z,.have
         xor a
         call scr_open

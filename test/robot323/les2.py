@@ -106,7 +106,7 @@ def h(step):
     elif step==16:
         if not e.b('ext_view')&2: e.key('Y',100)
         if not e.b('rad_tx'): e.key('SPACE',60)
-        e.hold('Z',30); e.w(60)
+        e.hold('Z',90); e.w(60)
     elif step==17: e.key('Y',100)
     elif step==18: e.key('U',80)
     elif step==19: e.key('P',80)

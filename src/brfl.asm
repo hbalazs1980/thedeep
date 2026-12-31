@@ -328,7 +328,7 @@ br_entry:
         call scr_text
 .nr:    ld a,(game_mode)
         cp GM_TUT
-        jr z,.wait
+        jp z,.wait
         ld de,o_limit_hu
         call ov_lang
         ld b,12
@@ -338,12 +338,29 @@ br_entry:
         ld a,(mis_rec+MR_LIMIT)
         call .num
         ld de,o_esc_hu
+        ld a,(mis_rec+MR_NE)    ; a breakthrough: no convoy, the destroyers on
+        ld b,a                  ; patrol, as many as conspawn.asm makes
+        ld a,(mis_rec+MR_TYPE)
+        cp MT_RUN
+        jr nz,.esc
+        ld de,o_rdd_hu
+        ld a,(mis_rec+MR_FLAGS)
+        rla
+        jr c,.esc
+        ld a,(difficulty)
+        or a
+        jr z,.esc
+        ld a,b
+        cp 4
+        jr nc,.esc
+        inc b
+.esc:   push bc
         call ov_lang
         ld b,13
         ld c,2
         ld a,1
         call scr_text
-        ld a,(mis_rec+MR_NE)
+        pop af                  ; (B)
         call .num
         ld de,o_start_hu
         call ov_lang

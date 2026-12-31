@@ -1198,3 +1198,12 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   (form_patrol_b; in 353 it was on the harbour side when the group began at B; found by the Amiga thread).
 - Radio text: m_convoy is overwritten by ev_tx (ex_pat / ex_con in gen.py 'evt'); rn_txt = mission type it was written for; a loaded game of another type: mx_tick -> ev_kind -> ev_kx.
 - Tests: test/robot323 blk.py (patrol; ways on the surface), blk2.py (a careful player: D = dives, N = starts at night), run4.py (all the breakthroughs), rntx.py (radio text), pat.py (figure 57/k).
+## BUILD 355: deep test (Balázs 2026-12-31 22:30 "A the deep 3 szalan is kezdjel el egy melytesztet")
+- MR_CFG has two meanings: free patrol setup (weather, hospital ship, convoy size) and, in the career, hours of passage (1..4).  conspawn.asm read bits 0-2 as the
+  convoy size in the career too (conv_num went wrong on the passage).  Any new reader of MR_CFG must look at game_mode.
+- career_load makes mis_no 0 for a finished career (35): lo_view and ca_view read the file themselves.  cont_menu with rank 5 goes to career_menu (the warning).
+- brfl.asm: "ITALIAN DESTROYERS" for MT_RUN; the +1 rule is the same as in conspawn.asm (change both).
+- The hint texts t_/u_ are in the string block (TX_LEN, code3): a longer one must be paid for by shorter ones, and the block must not get shorter either.
+- time_scale 0..5 = X1, X4, X8, X16, X32, X64: the player's X32 is 4.  5 stalls the main loop for seconds, robots must not use it.
+- Tests (test/robot323): all35.py (every career mission: pages, views, 96 game minutes, code intact), fc3.py / fc2.py / fc4.py (finished career: log, continue, save), ord8.py (figure 57/l),
+  sp1.py, sp2.py, spl.py (special operations; at 128 KB wait until loop_cnt runs), les2.py + emu_bot.py (as emu.py) (the boot wait is longer than the intro).

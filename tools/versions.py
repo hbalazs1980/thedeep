@@ -13,6 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('355', '2026. dec. 31.', '31 Dec 2026',
+  ['Mélyteszt utáni javítások. A 35. küldetés után a hadinapló mind a 35 őrjáratot mutatja, és a KARRIER FOLYTATÁSA nem írja felül szó nélkül a lezárt karriert (3)',
+   'Áttörésnél az eligazítás az őrjáratozó olasz rombolók valódi számát írja ki (4, 17)',
+   'A 2. lecke tippje megmondja, mit tegyél, ha a radar már nem éri el Máltát (4)',
+   'Érthetőbb eligazítások, javított kézikönyv: az F billentyű is benne van a táblázatban (9, 16)'],
+  ['Fixes after a deep test. After mission 35 the patrol log shows all 35 patrols, and CONTINUE CAREER no longer writes over the finished career without a word (3)',
+   'In a breakthrough the briefing gives the real number of Italian destroyers on patrol (4, 17)',
+   'The hint of lesson 2 tells what to do when the radar no longer reaches Malta (4)',
+   'Clearer briefings, corrected manual: the F key is in the table too (9, 16)']),
  ('354', '2026. dec. 31.', '31 Dec 2026',
   ['Hibajavítás: az áttörésekben a negyedik romboló mindig a tenger felőli oldalon őrjáratozik (17)'],
   ['Fix: in the breakthroughs the fourth destroyer always patrols on the seaward side (17)']),

@@ -3,8 +3,8 @@ import sys,os
 def game(ram,lang,mn,tag='N',tries=None,bm=[],stop='game'):
     sys.path.insert(0,'/tmp/sub/test/doc'); sys.path.insert(0,'/tmp/bot'); a=sys.argv; sys.argv=['x',lang,'none']
     import emu,gen62 as g; sys.argv=a
-    d='/tmp/dt/nl_%s_%d_%s'%(tag,ram,lang); e=emu.Emu(d,lang,ram); guard(e,emu) if ram==128 else 0; W=600 if ram==128 else 120; e.W=W; e.SYM=emu.SYM; e.d=d
-    e.c('wait 700','type              load "file:thedeep.com"|','wait %d'%(3000 if ram==128 else 1500)); e.key('SPACE',400+W)
+    d='/tmp/dt/nl_%s_%d_%s%s'%(tag,ram,lang,'_o' if 'BD' in os.environ else ''); e=emu.Emu(d,lang,ram); guard(e,emu) if ram==128 else 0; W=300 if ram==128 else 120; e.W=W; e.SYM=emu.SYM; e.d=d
+    e.c('wait 700','type              load "file:thedeep.com"|','wait %d'%(3000 if ram==128 else 1500)); e.key('SPACE',1300 if ram==128 else 400+W)
     e.sel=lambda:e.pk3('mn_sel')[0]
     def goto(i):
         for _ in range(14):

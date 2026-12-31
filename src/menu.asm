@@ -380,12 +380,12 @@ career_menu:                    ; NEW GAME -> CAREER: always a new career
 
 ; CONTINUE CAREER, from setc's mm_run (its return address on the stack).  With a
 ; live career (not yet captain) a menu (Balázs 2026-12-25): the next mission,
-; SPECIAL OPERATIONS, back; a finished one goes straight on
+; SPECIAL OPERATIONS, back; a finished one: the page before a new career
 cont_menu:
         call career_load
         ld a,(car_rank)
         cp 5
-        jr nc,.c
+        jr nc,.fin
         ld hl,ct_def+1
         ld de,o_cnext_hu
         call lsp
@@ -409,6 +409,8 @@ cont_menu:
         ld a,GM_CAREER          ; read by NAPLÓ / ZUBBONYOM: after a restart the
 .go:    ld (game_mode),a        ; next mission wrote an empty log over it,
         jp mission_start        ; Balázs 2026-12-21)
+.fin:   pop hl                  ; finished: nothing to go on with, a new one is
+        jp career_menu          ; asked for first (it began again without a word)
 ct_def:     db 3 : dw 0, y_spec, s_mback
 
 ; main menu items (setc mm_run): with a career, CONTINUE CAREER first
