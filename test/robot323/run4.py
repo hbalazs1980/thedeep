@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0,'/tmp/nv')
 from film import *
 ram,df,lang,mn,ne=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
-e=game(ram,lang,mn-1,'r4%d%d%s%d%d'%(ram,df,lang,mn,ne)); e.poke('difficulty',df); e.w(40)
+e=game(ram,lang,mn-1,'r4%d%d%s%d%d%d'%(ram,df,lang,mn,ne,__import__('os').getpid())); e.poke('difficulty',df); e.w(40)
 rec=e.peek('mis_rec',20)
 if ne: e.poke('mis_rec+4',ne)
 def sh():

@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('354', '2026. dec. 31.', '31 Dec 2026',
+  ['Hibajavítás: az áttörésekben a negyedik romboló mindig a tenger felőli oldalon őrjáratozik (17)'],
+  ['Fix: in the breakthroughs the fourth destroyer always patrols on the seaward side (17)']),
  ('353', '2026. dec. 31.', '31 Dec 2026',
   ['Nehezebb áttörések (8., 19., 22., 29., 32. küldetés és a véletlen áttörések): az olasz rombolók a kikötő előtti vonalon őrjáratoznak, közepes és nehéz fokozaton eggyel többen; a rádió megmondja, merre vannak (3, 17)',
    'A 8. küldetés 16 órakor indul, sötétedésig repülőkkel, és egy olasz tengeralattjáró is úton van (16, 17)'],

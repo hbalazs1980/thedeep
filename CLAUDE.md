@@ -1194,6 +1194,7 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 ## BUILD 353: destroyers before Malta (Balázs 2026-12-31 19:07: mission 8 too easy, "Lehetne bombazo, rombolok stb. Tobb")
 - Cause: the escorts of MT_RUN were a convoy without merchants: they crossed the map on a random lane and were gone after 2.4 h; the start at 21:00 meant no planes.
 - conspawn.asm ev_conv / rb_turn / rb_end / form_patrol: line A (41,188) - B (78,232) in 256 m units, centre goes from end to end at MR_CSPD; mex.asm mx_tick asks for the turn when
-  conv_obj+7 leaves RB_AY..RB_BY.  Escorts = record after nw_balance, +1 at normal and hard, not with DMG, at most 4.
+  conv_obj+7 leaves RB_AY..RB_BY.  Escorts = record after nw_balance, +1 at normal and hard, not with DMG, at most 4.  BUILD 354: the fourth is to seaward from either end
+  (form_patrol_b; in 353 it was on the harbour side when the group began at B; found by the Amiga thread).
 - Radio text: m_convoy is overwritten by ev_tx (ex_pat / ex_con in gen.py 'evt'); rn_txt = mission type it was written for; a loaded game of another type: mx_tick -> ev_kind -> ev_kx.
 - Tests: test/robot323 blk.py (patrol; ways on the surface), blk2.py (a careful player: D = dives, N = starts at night), run4.py (all the breakthroughs), rntx.py (radio text), pat.py (figure 57/k).

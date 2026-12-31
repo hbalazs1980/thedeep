@@ -247,6 +247,10 @@ ev_conv:
         cp MT_RUN
         jr nz,.fe
         ld iy,form_patrol
+        ld a,(conv_head)        ; from the end B the sea is on the other side
+        rla
+        jr nc,.fe
+        ld iy,form_patrol_b
 .fe:
         ld a,(cs_ne)
         or a
@@ -297,6 +301,8 @@ rb_end: ld hl,RB_AX*256+RB_AY
 
 form_patrol:                    ; 3.5 km apart along the line, the fourth to seaward
         dw 3500,0, -3500,0, 0,0, 0,-3500
+form_patrol_b:
+        dw 3500,0, -3500,0, 0,0, 0,3500
 form_merchant:
         dw 0,0, 0,-700, 0,700, -800,-350, -800,350
 form_escort:
