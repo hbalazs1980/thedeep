@@ -13,6 +13,11 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('350', '2026. dec. 31.', '31 Dec 2026',
+  ['TAB-térkép: az M nagyít (X1, X2, X4, X8), az N kicsinyít, mindkettő körbefordul (7, 9)',
+   'Gyorsabb a TAB-térkép X8-on; ott eddig el is veszhetett egy gombnyomás (7)'],
+  ['TAB chart: M zooms in (X1, X2, X4, X8), N zooms out, both go round (7, 9)',
+   'The TAB chart is faster at X8, where a key press could even get lost (7)']),
  ('349', '2026. dec. 31.', '31 Dec 2026',
   ['Binokulár: a fokszám éjjel végig sárga, nappal végig fehér (eddig a felső fele fekete volt), és az irányskála pontjai is világosak (5, 7)',
    'Binokulár: a kikötő távolsága teljesen kifér, a kerek kép nem vágja le a „KM” végét (7, 8)'],

@@ -373,6 +373,9 @@ handle_input:
 .nb:
 .nn2:   KEYHIT K_M
         jr z,.nm
+        ld a,(map_on)
+        or a
+        jr nz,.nm               ; on the chart M zooms the chart
         ld a,(map_scale)
         inc a
         cp 3

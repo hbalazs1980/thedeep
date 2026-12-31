@@ -613,7 +613,7 @@ STRINGS = [
  ('y_mark', '►', '►'),
  # ---- views
  ('s_vext', 'KÜLSŐ', 'OUTSIDE'),
- ('s_maph', 'TAB: VISSZA N: X1-X8 T: IDŐGYORSÍTÁS', 'TAB: BACK N: ZOOM X1-X8 T: TIME WARP'),
+ ('s_maph', 'TAB: VISSZA M/N: +/- T: IDŐGYORSÍTÁS', 'TAB: BACK M/N: ZOOM +/- T: TIME WARP'),
  ('s_port', 'KIKÖTŐ', 'HARBOUR'),
  ('s_mzoom', 'NAGYÍTÁS X', 'ZOOM X'),
  ('s_ml1', '▲▼◄► MOZGAT', '▲▼◄► SCROLL'),

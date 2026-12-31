@@ -124,10 +124,10 @@ TOURS = [
     ('CÉLPONT, TÁRS. ENTER:', 'TARGET, FRIENDLY.'),
     ('KÖZÉPRE ÉS KÖVETI.', 'ENTER: CENTRE + FOLLOW.')]),
   ((0, 80, 192, 8), ('NAGYÍTÁS ÉS VISSZA', 'ZOOM IN AND OUT'), [
-    ('N: X1 ► X2 ► X4 ► X1,', 'N: X1 ► X2 ► X4 ► X1,'),
-    ('X4 UTÁN VISSZA AZ EGÉSZ', 'AFTER X4 BACK TO THE'),
-    ('TERÜLETRE. T: IDŐGYOR-', 'WHOLE AREA. T: TIME'),
-    ('SÍTÁS, TAB/ESC: VISSZA.', 'WARP, TAB/ESC: BACK.')]),
+    ('M: X1 ► X2 ► X4 ► X8,', 'M: X1 ► X2 ► X4 ► X8,'),
+    ('N: VISSZAFELÉ. MINDKÉT', 'N: THE OTHER WAY. BOTH'),
+    ('GOMB KÖRBE. T: IDŐGYOR-', 'GO ROUND. T: TIME WARP,'),
+    ('SÍTÁS, TAB/ESC: VISSZA.', 'TAB / ESC: BACK.')]),
  ]),
  # 4: outside view
  (0, SEG_PN_, PANBOX, 3, 2, FOOT, 38, [

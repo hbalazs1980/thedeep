@@ -199,16 +199,6 @@ game_loop:
         or a
         jr z,.nmesc
         call map_keys
-        KEYHIT K_N
-        jr z,.nmz
-        ld a,(map_zs)
-        inc a
-        cp 4                    ; X1 / X2 / X4 / X8 (X8: Balázs 2026-12-16)
-        jr c,.mz
-        xor a
-.mz:    ld (map_zs),a
-        call map_draw
-.nmz:
         KEYHIT K_ESC
         jr z,.nmesc
         call map_close
@@ -794,6 +784,14 @@ fw_de:  dw 0
 map_x:  push af
         ld a,(seg_x)
         jr map_p2
+; one colour of B bands black (binoculars, view2.asm)
+pal_blk:ld (hl),0
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        djnz pal_blk
+        ret
 map_y:  push af
         ld a,(seg_y)
 map_p2: ld (cur_p2),a

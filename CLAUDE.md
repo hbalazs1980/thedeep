@@ -936,6 +936,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   aid_map on, a schooner with SCB_SEEN within 9 km.  The cabin chart still shows no other unseen ship; es_hid is unchanged (hydrophone, aiming).
 - Tests: scm.py tag ram (cabin chart, before / after the dive, marks on / off, BD= for an older build), scn.py (full chart).  Room: code2 5.
 
+## BUILD 350 (Balázs 2026-12-31 "A TAB térkép nagyítása felfelé legyen M lefel legyen N. körbefordul.")
+- map_keys (view2.asm): M +1, N -1, and 3.  With the chart open M no longer changes the scale of the small chart (sim.asm).
+- map_mines skips rows of dots off the chart: at X8 one redraw took ~47 frames of every 50, and a key press latched for more than 25 frames (kbd_latch) was forgotten.
+- Old chart pictures in docs/img got the new key line (the same line of text in all): /tmp/dt/foot.py.  Robot: mzk.py.  pal_blk moved to page 0/1 for room (code2 6).
+
 ## BUILD 349 (Balázs 2026-12-31 "éjjel binokulárban a fok számok sárgák legyenek? most felül feketék a számok")
 - view2.asm: the notch between the eyepieces is drawn in colour 1, made black in its own 3 bands (0-2, 29-31).  It was colour 3 in 4 bands: band 3 is the upper half of the label row, and the dots of the bearing scale went black too.
 - Binoculars with CHART CONTACTS on: bearing at column 14 (else 17), dock distance at 20, cut after the unit: port_lbl gets the length change in DE (0 or -7; the hydrophone's call of .mk needs it too).

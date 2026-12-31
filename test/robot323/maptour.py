@@ -10,6 +10,7 @@ for i in range(8):
     a=e.w16('loop_cnt'); e.w(100)
     if e.w16('loop_cnt')-a>20: break
     e.key('SPACE',250)
-e.poke('tr_seen',0xEF); e.w(100); e.key('TAB',k//2); shot(e,S); e.w(400); shot(e,S); e.key('SPACE',150); shot(e,S); e.key('SPACE',150); shot(e,S)
-for i in range(8): e.key('SPACE',100)
-e.w(200); shot(e,S); print('seen',e.b('tr_seen'),'map',e.b('map_on')); e.key('TAB',150); shot(e,S); shots(S,'/tmp/r/mt_%s%d.png'%(l,ram)); e.p.kill()
+for i in range(14): e.key('SPACE',120)
+e.poke('tr_seen',0xEF); e.w(100); e.key('TAB',k)
+for i in range(6): shot(e,S); e.key('SPACE',200)
+e.w(200); shot(e,S); print('seen',e.b('tr_seen'),'map',e.b('map_on')); shots(S,'/tmp/r/mt_%s%d.png'%(l,ram)); e.p.kill()

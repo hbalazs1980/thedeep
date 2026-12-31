@@ -105,10 +105,10 @@ view_overlay:
         jr z,.pk
         ld hl,pal_buf+1
         ld b,3
-        call .blk
+        call pal_blk
         ld hl,pal_buf+29*4+1
         ld b,3
-        call .blk
+        call pal_blk
         ld a,1
         ld (pal_req),a
 .pk:    ld hl,bino_notch       ; top rows (0-terminated), mirrored below
@@ -149,13 +149,6 @@ view_overlay:
         pop hl
         ld a,1
         jp hline
-.blk:   ld (hl),0
-        inc hl
-        inc hl
-        inc hl
-        inc hl
-        djnz .blk
-        ret
 
 ; bridge: the front of the bridge screen at the bottom of the picture
 bridge_front:
@@ -2139,6 +2132,19 @@ sel_frame:
 ; chart keys: arrows scroll, O own boat, I next enemy, U next friendly,
 ; ENTER centre on the selection and follow it
 map_keys:
+        ld hl,map_zs            ; X1 X2 X4 X8: M closer, N farther, round and round
+        ld b,(hl)               ; (Balázs 2026-12-31; it was N only)
+        KEYHIT K_M
+        jr z,.nzi
+        inc b
+.nzi:   KEYHIT K_N
+        jr z,.nzo
+        dec b
+.nzo:   ld a,b
+        and 3
+        cp (hl)
+        ld (hl),a
+        call nz,map_draw
         ld hl,(map_span)
         srl h
         rr l
@@ -2366,26 +2372,32 @@ map_mines:
         pop hl
         push hl
         jp c,.next
-        ld a,(hl)               ; x0 * 512
-        call .m512
-        ld (mm_x0),de
-        inc hl
+        ld bc,mm_x0             ; x0, y, then x1, y1 = the far side of their cells
+.co:    ld a,c
+        sub low mm_x1
+        ccf
         ld a,(hl)
+        adc a,0
         call .m512
-        ld (mm_y),de
         inc hl
-        ld a,(hl)
-        inc a
-        call .m512
-        ld (mm_x1),de
-        inc hl
-        ld a,(hl)
-        inc a
-        call .m512
-        ld (mm_y1),de
+        ld a,e
+        ld (bc),a
+        inc bc
+        ld a,d
+        ld (bc),a
+        inc bc
+        ld a,c
+        cp low (mm_y1+2)
+        jr nz,.co
         xor a
         ld (mm_odd),a
-.row:   ld hl,(mm_x0)
+.row:   ld hl,(map_ox)          ; a row off the chart: none of its dots (at X8 the
+        inc h                   ; chart took half a second and key presses were lost)
+        add hl,hl
+        ld de,(mm_y)
+        call map_xy
+        jr c,.re
+        ld hl,(mm_x0)
         ld a,(mm_odd)
         or a
         jr z,.ev
@@ -2408,7 +2420,7 @@ map_mines:
         or a
         sbc hl,de
         jr c,.pt
-        ld a,(mm_odd)
+.re:    ld a,(mm_odd)
         xor 1
         ld (mm_odd),a
         ld hl,(mm_st)
@@ -2436,9 +2448,10 @@ map_mines:
         ld de,64000
         ret
 mm_st:  dw 0
-mm_x0:  dw 0
-mm_x1:  dw 0
-mm_x:   dw 0
+mm_x0:  dw 0                    ; (these four in this order, in one page)
 mm_y:   dw 0
+mm_x1:  dw 0
 mm_y1:  dw 0
+        ASSERT high mm_x0 == high (mm_y1+2)
+mm_x:   dw 0
 mm_odd: db 0
