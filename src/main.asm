@@ -524,8 +524,8 @@ kbd_latch:
         ld hl,klatch_age
         inc (hl)
         ld a,(hl)
-        cp 25
-        ret c
+        cp 50                   ; a second; 25 lost the keys pressed as the chart began
+        ret c                   ; its redraw, which takes 25 frames (BUILD 357)
         ld (hl),0
         ld hl,klatch
         ld b,10

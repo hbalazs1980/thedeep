@@ -200,9 +200,11 @@ game_loop:
         jr z,.nmesc
         call map_keys
         KEYHIT K_ESC
-        jr z,.nmesc
-        call map_close
-        jr .nir0
+        jr nz,.mcl
+        KEYHIT K_Y              ; the radar and the outside view: they went on behind
+        jr nz,.mcl              ; the chart, lesson 2 waited for an echo for ever
+        KEYHIT K_V
+        jr nz,.mcl
 .nmesc:                         ; F3 (music on/off): kbd_edges, everywhere
         ld a,(in_reset)
         or a

@@ -13,6 +13,13 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('357', '2026. dec. 31.', '31 Dec 2026',
+  ['A 2. lecke nem akad el többé: ha a TAB térkép nyitva maradt, az Y a térkép mögött kapcsolta be a radart, és a lecke hiába várt a visszhangra. Most az Y és a V becsukja a térképet, és megmutatja a radart, illetve a külső nézetet (4, 9)',
+   'A TAB térképen nem vész el többé egy-egy rövid billentyűnyomás (9)',
+   'A BILLENTYŰK oldalon nem választható többé olyan billentyű, amelynek rögzített szerepe van (4–9, 0, O, I, ERASE), mert egyszerre két dolgot csinált (3)'],
+  ['Lesson 2 no longer gets stuck: if the TAB chart was left open, Y switched the radar on behind the chart and the lesson waited for an echo in vain. Now Y and V close the chart and show the radar or the outside view (4, 9)',
+   'Short key presses no longer get lost now and then on the TAB chart (9)',
+   'The REDEFINE KEYS page no longer accepts keys with a fixed job (4–9, 0, O, I, ERASE), because such a key did two things at once (3)']),
  ('356', '2026. dec. 31.', '31 Dec 2026',
   ['Ahol csak olasz hadihajók járnak (15., 17., 23., 33. küldetés), a rádió, a feladat, az eligazítás és az Ultra is hadihajókról beszél, nem konvojról (4, 9)',
    'A 2. lecke elején a hajó áll, így nem úszik ki a radar hatótávolságából, amíg olvasol (4)'],

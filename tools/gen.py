@@ -1266,17 +1266,18 @@ KEY_ACTS = [
  ('FELADAT, TIPP', 'TASK, HINT'), ('BILLENTYŰK', 'KEYS'), ('ÁLLAPOT', 'CONDITION'), ('RÁDIÓ: KONVOJ', 'RADIO: CONVOY'),
  ('RÁDIÓ: TÁMADÁS', 'RADIO: ATTACK'), ('RÁDIÓ: HELYZET', 'RADIO: STATUS'), ('MÉLYSÉGMÉRŐ', 'ECHO SOUNDER'),
  ('RADAR', 'RADAR'), ('RADARADÁS', 'RADAR TX'), ('MÉLYSM. BE/KI', 'ECHO ON/OFF')]
-# Enterprise matrix (row<<3 | bit); '' = cannot be bound (missing, or kept fixed: ESC STOP F-keys ENTER ...)
+# Enterprise matrix (row<<3 | bit); '' = cannot be bound (missing, or kept fixed: ESC STOP F-keys ENTER, and
+# 4 .. 0, O, I, ERASE, which the game reads itself: a function put on them did two things, BUILD 357)
 KEY_NAMES = ['N', '', 'B', 'C', 'V', 'X', 'Z', 'LSHFT',
              'H', '', 'G', 'D', 'F', 'S', 'A', '',
              'U', 'Q', 'Y', 'R', 'T', 'E', 'W', 'TAB',
-             '7', '1', '6', '4', '5', '3', '2', '',
+             '', '1', '', '', '', '3', '2', '',
              '', '', '', '', '', '', '', '',
-             '8', '', '9', '-', '0', '', 'ERASE', '',
+             '', '', '', '-', '', '', '', '',
              'J', '', 'K', ';', 'L', ':', '', '',
              '', '▼', '►', '▲', '', '◄', '', '',
              'M', 'DEL', ',', '/', '.', 'RSHFT', 'SPACE', 'INS',
-             'I', '', 'O', '@', 'P', '', '', '']
+             '', '', '', '@', 'P', '', '', '']
 assert len(KEY_NAMES) == 80 and len(KEY_ACTS) == 34
 # packed: key_noff[code] = offset of the name in key_nstr (0 = empty name)
 _ks, _ko = [0], []
@@ -1286,6 +1287,7 @@ for n in KEY_NAMES:
         _ko.append(len(_ks)); _ks += enc(n) + [0]
     else:
         _ko.append(0)
+_ks += [0] * 24                # code3 must keep its length (cine.asm lies behind it)
 assert len(_ks) <= 256
 kl = ['key_noff:'] + dbrow(_ko) + ['key_nstr:'] + dbrow(_ks)
 w('keys.inc', kl)

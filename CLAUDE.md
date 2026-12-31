@@ -1213,5 +1213,12 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   m_convoy, p_srch, r_cont, m_rnone in the string block, and the normal ones in every other mission.  A new text must fit into the slot of the old one.
 - rn_txt is now a flag, 0 = to be written; it is in the rl_v block, which new_game_state and load_game zero, so mx_tick writes the texts at the first game second.
 - H page radio log cuts at 40 characters: "ULTRA: HADIHAJÓK 13:00 270,0° 12 KM" lost its KM, so it is HAJÓK / SHIPS.
-- Lesson 2 starts stopped (tt_init, srl a): under way she could leave the 16 km of the radar.  The robot's single stop at the radar step (1 of 120) was not explained.
+- Lesson 2 starts stopped (tt_init, srl a): under way she could leave the 16 km of the radar.  The robot's single stop at the radar step: BUILD 357.
 - Tests: war.py mn lang ram (texts, save + load), warp.py lang (figure 28/c, Ultra).
+
+## BUILD 357: lesson 2 stuck at the radar step (Balázs 2026-12-31 23:29 "Ezt az elakadast probald javitani")
+- Cause: with the TAB chart open the views are not drawn.  Y set ext_view behind it, rad_render never ran, rad_hit stayed 0.  The robot's second TAB had been lost (next line but one).
+  game.asm: on the chart Y and V go to .mcl (close) and then do their job in handle_input.  Any lesson step that needs a picture must not be reachable with the chart open.
+- Why the TAB was lost: kbd_latch threw a press away after 25 frames, and the chart's redraw (once a second) takes about 25: 1-2 of 50 taps vanished, any key.  Now 50.  Test: mapx.py.
+- map_on is in code2: robots must read it with pk2, not b().  Test: les2m.py (opens the chart at step 16).
+- KEY_NAMES: the keys the game reads itself (4 .. 0, O, I, ERASE) have no name, so they cannot be bound (found by the Amiga thread).
