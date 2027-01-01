@@ -57,6 +57,13 @@ map_tp:
         add ix,de
         djnz .l
         jp map_air
+; HL, DE: world metres -> chart units of 2 m
+half_hd:
+        srl h
+        rr l
+        srl d
+        rr e
+        ret
 ; a filled 5 x 5 disc (his wish: not a square like a merchant's mark) at
 ; x = BC (HL), y = DE, colour A
 mt_pt:  ld h,b
@@ -67,11 +74,8 @@ mt_hl:  push af
         ld (mk_x),de
         ld a,b
         ld (mk_y),a
-        sub 2
-        jr nc,.y
-        xor a
-.y:     ld c,5
-        call ml_mark
+        ld c,2
+        call mk_rows
         pop af
         push af
         ld bc,0x0201

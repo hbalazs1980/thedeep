@@ -241,11 +241,9 @@ map_air:
         ld c,2
         call mk_rows
         ld bc,0x0200            ; wings 5 x 1
-        ld a,3
-        call mk_box
+        call mk_b3
         ld bc,0x0001            ; fuselage 1 x 3 (fill_box loses A: the cross
-        ld a,3                  ; showed as "- -" until 2026-12-20)
-        jp mk_box
+        jp mk_b3                ; showed as "- -" until 2026-12-20)
 
 ; both charts, IX = ship: NZ = seen or heard now, or, with the chart marks
 ; on, a schooner sighted before and still within 9 km (she has no screws to

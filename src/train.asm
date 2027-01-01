@@ -25,7 +25,7 @@ port_map:
         and 31
         ld b,a
         ld a,e
-        add a,10                ; clear of the harbour mark
+        add a,11                ; clear of the harbour mark
         rrca
         rrca
         rrca

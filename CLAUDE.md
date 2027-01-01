@@ -1251,3 +1251,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - The A3 poster has the screens tools/promo/shots/<lang>_*.png (BUILD 360), 18 lessons, 6 operations, 17 decorations (7 career, 6 bonus, 4 operations): keep them up to date.
 - Its logo is enterprise_128_logo.svg (ONE TWO EIGHT) WITHOUT a text 128 beside it; the J-card keeps the small ENTERPRISE logo.
 - BUILD 364 (18:28 "Kicsit frissitsd a rajzot, hogy egybol lehessen latni hogy uj verziorol van szo"): scene(night=True) = the same composition by moonlight, bigger boat with the periscope out of the water, British bombers in the Italian searchlight. The J-card keeps the sunset. The ribbon ÚJ VÁLTOZAT 2027 of 364 was taken off at his wish (BUILD 365): do not put it back.
+
+## BUILD 366: red hills, blinking TAB chart (Balázs 2027-01-01 23:53 "Itt miért piros a hegy?", 23:55 "itt meg villog a kórházhajó, és a bekarikázott részek")
+- view.asm hosp_mark: a 4-line band turns its colour 2 red only when no byte 0x0F (land, grey ship) stands in it at that moment; else the crosses keep the land's colour (or colour 1, rs_bg). Bands from 14 down belong to the torpedo wakes (twfb.asm), so the foot of a cross is never red.
+- view2.asm map_redraw: once a second the marks are gone through with hline_lim / pset_lim = 0 (.mks, nothing drawn); mk_rows keeps 4 bytes a mark (x, row, half height, look mk_k) in pal_buf (free while the chart is open, 31 marks at most, cleared by map_open). Only if one differs (mk_chg): land of the OLD rows, marks, what stands still (.still), marks, mines. A new mark on the chart must call mk_rows (A row, E x, C half height) or it is never drawn again; a mark that changes its looks needs mk_k.
+- TRAP: ml_mark uses ml_n of the last map_land; on a full redraw after a zoom it wrote past ml_dirty into subp (crash minutes later, when a plane came). So mk_rows skips it when ml_full.
+- half_hd moved to convrep.asm. Labels: harbour distance and Ultra time start clear of their marks; the Ultra time goes left of the cross near the chart's right edge.
+- Room: page 0/1 5, code2 2, code3 0.
+- Tests: test/robot323/hred.py (ship before hills and sea, day and night), flick.py (which pixels change), chk.py (after many small redraws = drawn anew; what differs must only be the boat's own way).

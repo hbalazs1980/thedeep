@@ -272,14 +272,14 @@ ul_lbl: ld a,b
         and 31
         ld b,a
         ld a,e
+        add a,12                ; clear of the cross
         rrca
         rrca
         rrca
         and 31
-        inc a
-        cp 22                   ; 5 characters: keep them on the chart
-        jr c,.c
-        ld a,21
+        cp 20                   ; 5 characters: left of it near the edge (they
+        jr c,.c                 ; ran out of the chart and were never wiped)
+        sub 7
 .c:     ld c,a
         call at_panel
         ld a,2

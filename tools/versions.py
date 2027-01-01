@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('366', '2027. jan. 2.', '2 Jan 2027',
+  ['A kórházhajó mögött a hegyek nem válnak pirossá (14.)', 'A teljes térkép jelei nem villognak: csak az rajzolódik újra, ami elmozdult'],
+  ['The hills behind the hospital ship no longer turn red (14)', 'The marks on the full chart no longer blink: only what has moved is drawn again']),
  ('365', '2027. jan. 1.', '1 Jan 2027',
   ['Az A3-as plakátról lekerült az „Új változat” szalag; a játék nem változott'],
   ['The "New version" ribbon is taken off the A3 poster; the game is unchanged']),

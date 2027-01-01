@@ -225,72 +225,58 @@ band_hi:    db 0                ; last row cleared in this picture
 ; shared by all bands, but each 4-line band has its own palette entry: in the
 ; bands of the cross rows colour 2 becomes red.  hp_new: bands wanted this
 ; frame (bit mask, 32 bands), hp_cur: bands now red in pal_buf.
+; Not a band with land (colour 2) anywhere in it: the whole hill would be red
+; (Balázs 2027-01-01: "Itt miért piros a hegy?"); her crosses stay grey there.
 hosp_mark:                      ; rs_y = y0, rs_h = H (sprite rows 0..31)
-        ld c,22
-        ld b,30
+        ld bc,22*256+30
         call .rng
-        ld c,0
-        ld b,4
-.rng:   ; screen rows y0 + r*H/32 for r = C..B -> set the band bits
-        ld a,c
-        call .row
-        push af
+        ld bc,4
+.rng:   ; screen rows y0 + r*H/32 for r = B..C -> set the band bits
         ld a,b
         call .row
-        ld d,a
-        pop af
-        ld e,a                  ; E = first row, D = last row (signed, clipped below)
-        ld a,e
-        bit 7,a
-        jr z,.r0
-        xor a
-.r0:    ld e,a
-        ld a,d
-        bit 7,a
-        ret nz
-        cp VIEW_H
-        jr c,.r1
-        ld a,VIEW_H-1
-.r1:    ld d,a
-        ld a,e
-        cp VIEW_H
-        ret nc
+        jp p,.r0
+        xor a                   ; begins above the view
+.r0:    and 0xFC
+        push af
+        ld a,c
+        call .row
+        pop de                  ; D = first row of the band
+        ret m
+        ld e,a                  ; E = last row
 .bl:    ld a,e
         cp d
-        jr z,.b1
-        ret nc
-.b1:    push de
+        ret c
+        ld a,d
+        push de
+        ld de,ROWB
+        call mul16x8
+        set 7,h                 ; WIN + row * ROWB
+        set 6,h
+        ld a,0x0F               ; four pixels of colour 2
+        ld bc,4*ROWB
+        cpir
+        pop de
+        ld a,d
+        jr z,.nx
         srl a
         srl a                   ; band
-        ld c,a
-        and 7
-        ld b,a
-        ld a,1
-        jr z,.b3
-.b2:    add a,a
-        djnz .b2
-.b3:    ld e,a
-        ld a,c
-        rrca
-        rrca
-        rrca
-        and 3
-        ld hl,hp_new
-        add a,l
-        ld l,a
-        adc a,h
-        sub l
-        ld h,a
-        ld a,(hl)
-        or e
+        ld hl,hp_new-1
+.h:     inc hl
+        sub 8
+        jr nc,.h
+        ld b,a                  ; -8 .. -1 = bit 0 .. 7
+        xor a
+        scf
+.s:     rra
+        inc b
+        jr nz,.s
+        or (hl)
         ld (hl),a
-        pop de
-        ld a,e
-        add a,4
-        and 0xFC                ; next band start
-        ld e,a
+        ld a,d
+.nx:    add a,4                 ; next band
+        ld d,a
         jr .bl
-.row:   ; A = sprite row -> A = y0 + A*H/32
+.row:   ; A = sprite row -> A = y0 + A*H/32, S flag: above the view
         push bc
         ld e,a
         ld d,0

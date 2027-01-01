@@ -1003,31 +1003,23 @@ map_open:
         ld d,(hl)
         inc hl
         push hl
+        ld a,b                  ; the key legend is sand
+        cp 19
         ld a,2
-        call scr_text
+        jr c,.rc
+        dec a
+.rc:    call scr_text
         pop hl
         jr .rt
 .rtd:   ld de,s_maph
         ld b,24
         ld a,2
         call scr_ctext
-        ld hl,map_leg           ; chart key legend
-        ld b,19
-.lg:    ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        push hl
-        push bc
-        ld c,27
-        ld a,1
-        call scr_text
-        pop bc
-        pop hl
-        inc b
-        ld a,b
-        cp 24
-        jr c,.lg
+        ld hl,pal_buf           ; the marks' places (mk_rows); the palette of the
+        ld de,pal_buf+1         ; view is made anew when the chart closes
+        ld bc,NB_VIEW*4-1
+        ld (hl),b
+        ldir
         ld a,0xFF
         ld (map_sel),a
         ld a,1
@@ -1035,14 +1027,17 @@ map_open:
         ld (map_on),a
         xor a
         ld (map_t),a
-        ld (rose_old),a
         jp map_draw
 
-map_leg:    dw s_ml1, s_ml2, s_ml3, s_ml4, s_ml5
 rose_txt:   db 0,32 : dw s_rn
             db 12,32 : dw s_rs
             db 6,25 : dw s_rw
             db 6,38 : dw s_re
+            db 19,27 : dw s_ml1
+            db 20,27 : dw s_ml2
+            db 21,27 : dw s_ml3
+            db 22,27 : dw s_ml4
+            db 23,27 : dw s_ml5
             db 0xFF
 
 ; point on the compass circle: A = angle, B = radius -> DE = x, B = y
@@ -1074,11 +1069,11 @@ rose_pt:
         ret
 ; L = signed sine, A = radius -> HL = sine*radius/128 (signed)
 smul8:
-        ld h,0
-        bit 7,l
-        jr z,.p
-        ld h,0xFF
-.p:     ld e,a
+        ld e,a
+        ld a,l
+        rla
+        sbc a,a
+        ld h,a
         ld d,0
         push hl
         pop bc
@@ -1091,10 +1086,8 @@ smul8:
 .n:     dec a
         jr nz,.m
         ; HL = sine*radius, /128 (arithmetic)
-        add hl,hl
+        add hl,hl               ; carry = the sign
         ld l,h
-        ld a,h
-        rla
         sbc a,a
         ld h,a
         ret
@@ -1110,6 +1103,16 @@ rp_r:   db 0
 ; TAB chart compass needles: heading (white, every 2nd pixel) and the VIEW
 ; direction (red, every 4th pixel: bridge, binoculars, periscope, view_brg)
 map_ndl:
+        ld hl,(mn_hold)         ; only when one of them turned
+        ld a,(sub_head+1)
+        sub l
+        ld l,a
+        ld a,(view_brg+1)
+        sub h
+        or l
+        ld hl,ml_full
+        or (hl)
+        ret z
         ld a,(mn_hold)          ; erase the old needles
         ld c,0
         ld d,2
@@ -1206,12 +1209,15 @@ map_step:
         jr map_redraw
 map_draw:
         ld a,1                  ; everything
+; Nothing may blink (Balázs 2027-01-01 "itt meg villog a kórházhajó, és a
+; bekarikázott részek"): the marks are first gone through with nothing drawn
+; (.lim 0); mk_rows compares their places with the last ones.  Only when one
+; has moved the old places are wiped and all is drawn: the marks at once,
+; then what stands still, then the marks over it.
 ; nothing below row 191: a mark at the bottom edge used to leave a yellow smear
 ; in the key row, which is never redrawn (Balázs 2026-12-23 "itt van egy kis bug")
 map_redraw:
         ld (ml_full),a
-        ld a,192
-        call .lim
         call .all
         ld a,200
 .lim:   ld (hline_lim+1),a
@@ -1238,21 +1244,39 @@ map_redraw:
         ld (ml_lox),hl
         ld hl,(map_oy)
         ld (ml_loy),hl
+        xor a
+        ld (mk_chg),a
+        call .lim
+        call .mks
+        ld a,192
+        call .lim
+        ld hl,(mk_chg)          ; L = mk_chg, H = ml_full
+        ld a,h
+        or l
+        jp z,.txt
         call map_land
+        call .mks
+        call .still
+        call .mks
+        call map_mines          ; slow (every dot)
+        jp .txt
+.mks:   ld hl,pal_buf
+        ld (mk_p),hl
         call dr_org             ; what moves is drawn round our reckoned place
         ; own boat and the selection frame first: they blink least
         ; own boat: yellow with a heading line
         ld hl,(sub_x)
         ld de,(sub_y)
-        call map_xy
-        jr c,.hdx               ; the chart is scrolled away from her
-        ld (mp_sx),de
+        call mk_at
+        jp c,.hdx               ; the chart is scrolled away from her
+        ld hl,(sub_head)        ; her lines turn
+        ld a,(view_brg+1)
+        rlca
+        xor h
+        ld (mk_k),a
         ld a,b
-        ld (mp_sy),a
         ld c,17
         call mk_rows
-        ld a,(mp_sy)
-        ld b,a
         ld c,4
         dec b
         dec b
@@ -1265,11 +1289,9 @@ map_redraw:
         ; where we look (bridge, periscope, binoculars, sights): red, dense, with
         ; TÉRKÉPJELÖLÉSEK on (Balázs 2026-12-23, as on the cabin chart); the
         ; heading over it: white, every 4th pixel
-        ld hl,(mp_sx)           ; the needles' centre for a moment
+        ld hl,(mk_x)           ; the needles' centre for a moment
         ld (rp_cx),hl
-        ld a,(mp_sy)
-        ld l,a
-        ld h,0
+        ld hl,(mk_y)
         ld (rp_cy),hl
         ld a,(aid_map)
         or a
@@ -1283,8 +1305,8 @@ map_redraw:
         call map_ndl.ndb
         call rp_home
 .hdx:   call sel_frame
-        call dr_orgx
-        ; frame
+        jp .shp
+.still: ; frame
         ld b,0
         call map_fl
         ld b,191
@@ -1331,11 +1353,9 @@ map_redraw:
         ld bc,0x0201
         jr z,.lt
         dec c
-        ld a,2
-        call mk_box
+        call mk_b2
         ld bc,0x0002
-        ld a,2
-        call mk_box
+        call mk_b2
         ld bc,0
 .lt:    ld a,3
         call mk_box
@@ -1347,34 +1367,16 @@ map_redraw:
 .lx:    ; harbour
         ld hl,PORT_X
         ld de,PORT_Y
-        call map_xy
-        jr c,.nh
-        push bc
-        push de
-        ld a,b
-        sub 3
-        ld b,a
-        ld c,7
-        ld hl,7
-        add hl,de
-        dec de
-        dec de
-        dec de
-        ld a,2
-        call fill_box
-        pop de
-        pop bc
-        dec b
-        ld c,3
-        ld hl,2
-        add hl,de
-        dec de
+        call mk_at
+        ret c
+        ld bc,0x0303
+        call mk_b2
+        ld bc,0x0101
         ld a,1
-        call fill_box
-.nh:
+        jp mk_box
+.shp:
         ; ships: enemy red (warships a bar), mission targets framed in white,
         ; friendly units a sand-coloured ring (only enemies within 9 km)
-        call dr_org
         ld ix,ships
         ld b,MAX_SHIPS
 .sl:    push bc
@@ -1416,6 +1418,9 @@ map_redraw:
 .sk:    call obj_xy
         call mk_at
         jr c,.sn
+        ld a,(ix+SH_STATE)      ; the ring of a hunter
+        ld (mk_k),a
+        ld a,b
         ld c,3
         call mk_rows
         ld a,TF_ALLY
@@ -1431,14 +1436,11 @@ map_redraw:
         jr nz,.nh2
         ; hospital ship: white square with a red cross
         ld bc,0x0303
-        ld a,2
-        call mk_box
+        call mk_b2
         ld bc,0x0200
-        ld a,3
-        call mk_box
+        call mk_b3
         ld bc,0x0002
-        ld a,3
-        call mk_box
+        call mk_b3
         jr .sn
 .nh2:   ld a,(aid_map)          ; it has detected us: red ring 9 x 9
         or a
@@ -1476,12 +1478,18 @@ map_redraw:
         call map_wp
         call map_spot
         call ul_map
-        call map_mines          ; slow (every dot): after the moving marks
-        call map_ndl            ; compass needles: heading + view direction
+.end:   ld hl,(mk_p)            ; marks that are gone: wipe their places
+        ld a,(hl)
+        or a
+        ret z
+        ld bc,0
+        ld e,b
+        call mk_rows.in
+        jr .end
+.txt:   call map_ndl            ; compass needles: heading + view direction
         call dr_lbl             ; real.asm: ESTIMATED
         ; info: zoom, time, warp, speed, depth
-        ld b,13
-        ld c,27
+        ld bc,13*256+27
         call at_panel
         ld a,2
         ld (txt_fg),a
@@ -1491,15 +1499,14 @@ map_redraw:
         call pstr
         ld a,(map_zs)
         ld b,a
-        or a
-        ld a,1
-        jr z,.zl
-.zm:    add a,a
+        inc b
+        xor a
+        scf
+.zm:    rla
         djnz .zm
-.zl:    add a,'0'
+        add a,'0'
         call pchar
-        ld b,14
-        ld c,27
+        ld bc,14*256+27
         call at_panel
         ld a,1
         ld (txt_fg),a
@@ -1507,8 +1514,7 @@ map_redraw:
         ld a,' '
         call pchar
         call ts_print
-        ld b,15
-        ld c,27
+        ld bc,15*256+27
         call at_panel
         ld a,(sub_spd+1)
         bit 7,a
@@ -1521,26 +1527,22 @@ map_redraw:
         ld de,s_kn_hu
         call ov_lang
         call pstr
-        ld b,16
-        ld c,27
+        ld bc,16*256+27
         call at_panel
         call pr_dep
         ld a,' '
         call pchar
         ld a,'M'
         call pchar
-        ld b,16                 ; our place beside it, in km with tenths
-        ld c,35
+        ld bc,16*256+35         ; our place beside it, in km with tenths
         call at_panel
         ld a,0x80
         call own_co
-        ld b,17
-        ld c,35
+        ld bc,17*256+35
         call at_panel
         ld a,0x81
         call own_co
-        ld b,17
-        ld c,27
+        ld bc,17*256+27
         call at_panel
         ld hl,(sub_head)
         call pdeg
@@ -1551,15 +1553,15 @@ map_redraw:
         ld hl,239
         ld a,1
         call hline
-        ld b,18
-        ld c,31
+        ld bc,18*256+31
         call at_panel
         ld a,(map_zs)
-        ld e,a
-        ld d,0
-        ld hl,.sc
-        add hl,de
-        ld a,(hl)
+        ld b,a
+        inc b
+        ld a,16
+.sc:    rrca                    ; 8 >> zoom
+        djnz .sc
+        add a,'0'
         call pchar
         ld de,s_km              ; " KM"
         call pstr
@@ -1573,7 +1575,6 @@ map_redraw:
         dec b                   ; py 192 is still text row 23
         ld hl,port_map
         jp yc_hl
-.sc:    db "8421"
 
 ; needle of the compass: A = heading, C = colour
 
@@ -1817,7 +1818,7 @@ map_land:
         ld c,a
         push bc
         ld de,0
-        ld hl,1
+        ld hl,MAP_PX
         xor a
         call fill_box
         pop bc
@@ -1881,19 +1882,15 @@ ml_col:     db 0
 ml_rp:      dw 0
 ml_px:      dw 0
 ml_x0:      dw 0
+mk_chg:     db 0                ; a mark moved (ml_full must follow)
 ml_full:    db 1
 ml_lox:     dw 0xFFFF
 ml_loy:     dw 0
 ml_dirty    equ WIN+0x3E7F      ; SEG_PN 0x3E80..0x3EBF, below the 200 shown lines: by remaining-row count (1..64)
 
-; A = top pixel row, C = height: redraw those chart rows next second
+; B = middle pixel row, C = half height, E = x: wipe those chart rows
 ml_mark:
-        push bc
-        push de
-        push hl
-        push af                 ; columns: E = x, +-(C/2 + 2) px
-        ld a,c
-        srl a
+        ld a,c                  ; columns: E = x, +-(C + 2) px
         add a,2
         ld l,a
         ld a,e
@@ -1905,8 +1902,7 @@ ml_mark:
         xor 0xF0
         ld d,a                  ; (15 - first group) << 4
         ld a,e
-        sub MAP_PX
-        add a,l
+        add a,c                 ; (MAP_PX = 2)
         rrca
         rrca
         rrca
@@ -1914,25 +1910,26 @@ ml_mark:
         and 0x0F
         or d
         ld h,a                  ; ((15 - first) << 4) | last; 0 = clean
-        pop af
+        ld a,b
+        sub c
+        jr nc,.y
+        xor a
+.y:     call .row               ; first cell row
         ld e,a
+        ld a,b
         add a,c
-        dec a
+        call .row               ; last
+        ld b,a
         ld c,h
-        call .row
-        ld b,a                  ; last cell row
         ld a,e
-        call .row               ; first
         ld d,0
 .lp:    cp b
         jr z,.l1
-        jr nc,.done
+        ret nc
 .l1:    push af
         ld e,a
         ld a,(ml_n)
         sub e
-        jr c,.sk
-        jr z,.sk
         ld e,a                  ; remaining count = n - row
         ld hl,ml_dirty
         add hl,de
@@ -1954,13 +1951,9 @@ ml_mark:
 .m2:    or b
         ld (hl),a
         pop bc
-.sk:    pop af
+        pop af
         inc a
         jr .lp
-.done:  pop hl
-        pop de
-        pop bc
-        ret
 ; A = pixel row -> A = cell row (row / (3 << zs)); saturates
 .row:   cp 192
         jr c,.r0
@@ -1989,14 +1982,53 @@ map_fl: ld de,0
         ld hl,196
         ld a,1
         jp hline
-; A = middle row, C = half height: a moving mark, its rows are redrawn next time
+; A = middle row, E = x, C = half height, mk_k = how it looks: a moving mark.
+; Has it changed since the last time (4 bytes in pal_buf: x, row, half, look)?
+; Then its old rows are wiped and everything is drawn.
 mk_rows:
-        sub c
-        jr nc,.y
-        xor a
-.y:     sla c
-        inc c
-        jp ml_mark
+        ld b,a
+.in:    push hl
+        push de
+        push bc
+        ld hl,mk_k
+        ld d,(hl)
+        ld hl,(mk_p)
+        ld a,(hl)
+        ld (hl),e
+        ld e,a
+        cp (hl)
+        inc hl
+        ld a,(hl)
+        ld (hl),b
+        jr nz,.c1
+        cp b
+.c1:    ld b,a
+        inc hl
+        ld a,(hl)
+        ld (hl),c
+        jr nz,.c2
+        cp c
+.c2:    ld c,a
+        inc hl
+        ld a,(hl)
+        ld (hl),d
+        jr nz,.c3
+        cp d
+.c3:    inc hl
+        ld (mk_p),hl
+        jr z,.same
+        ld hl,mk_chg
+        inc (hl)
+        inc hl                  ; ml_full: all is drawn anyway (and ml_n is still that
+        ld a,(hl)               ; of the last zoom: the marks fell into subp)
+        or a
+        call z,ml_mark
+.same:  pop bc
+        pop de
+        pop hl
+        ret
+mk_p:       dw 0                ; the next mark's slot
+mk_k:       db 0
 ; as mk_box, only a 1 px frame, sea inside
 mk_ring:
         push bc
@@ -2005,7 +2037,11 @@ mk_ring:
         dec b
         dec c
         xor a
+        jr mk_box
 ; mark centred on (mk_x, mk_y): B = half width, C = half height, A = colour
+mk_b3:  ld a,3
+        jr mk_box
+mk_b2:  ld a,2
 mk_box:
         push af
         ld a,(mk_y)
@@ -2032,7 +2068,7 @@ mk_box:
         pop af
         jp fill_box
 mk_x:       dw 0
-mk_y:       db 0
+mk_y:       dw 0                ; (the high byte stays 0)
 map_ox:     dw 0
 map_oy:     dw 0
 map_span:   dw 32768
@@ -2040,7 +2076,7 @@ map_zs:     db 0
 map_cx:     dw 16384            ; chart centre (2 m units)
 map_cy:     dw 16384
 map_sel:    db 0xFF             ; selected ship slot, FF = own boat
-map_fol:    db 1                ; 1: the chart follows the selected ship
+map_fol:    db 1                ; not 0: the chart follows the selected ship
 
 ; selected ship -> IX, NZ; own boat (or a ship that has gone) -> Z
 sel_ix:
@@ -2061,19 +2097,11 @@ sel_ix:
         ld (map_sel),a
         xor a
         ret
-; HL, DE: world metres -> chart units of 2 m
-half_hd:
-        srl h
-        rr l
-        srl d
-        rr e
-        ret
 ; HL = x, DE = y of the selected ship
 sel_pos:
         call sel_ix
         jr z,.own
-        call obj_xy
-        ret
+        jp obj_xy
 .own:   ld hl,(sub_x)
         ld de,(sub_y)
         ret
@@ -2082,54 +2110,40 @@ sel_frame:
         call sel_pos
         call mk_at
         ret c
-        cp 6
-        ret c
-        cp 186
+        sub 6
+        cp 180
         ret nc
         ld a,e
-        cp MAP_PX+6
-        ret c
-        cp MAP_PX+186
+        sub MAP_PX+6
+        cp 180
         ret nc
         ld a,b
         ld c,6
         call mk_rows
-        ld a,(mk_y)
+        ld hl,mk_y              ; top, bottom
+        ld bc,0x0600
+        call .f
+        ld hl,mk_x              ; left, right
+        ld bc,0x0006
+.f:     ld a,(hl)
+        push af
         sub 6
-        ld b,a
-        call .h                 ; top
-        ld a,(mk_y)
-        add a,6
-        ld b,a
-        call .h                 ; bottom
-        ld hl,(mk_x)
-        ld de,-6
-        add hl,de
-        call .v                 ; left
-        ld hl,(mk_x)
-        ld de,6
-        add hl,de
-.v:     ex de,hl
-        ld hl,1
-        add hl,de
-        ld a,(mk_y)
-        sub 6
-        ld b,a
-        ld c,13
-        ld a,2
-        jp fill_box
-.h:     ld c,1
-        ld hl,(mk_x)
-        ld de,-6
-        add hl,de
-        ex de,hl
-        ld hl,13
-        add hl,de
-        ld a,2
-        jp fill_box
+        call .g
+        add a,12
+        call .g
+        pop af
+        ld (hl),a
+        ret
+.g:     ld (hl),a
+        push af
+        push hl
+        push bc
+        call mk_b2
+        pop bc
+        pop hl
+        pop af
+        ret
 
-; chart keys: arrows scroll, O own boat, I next enemy, U next friendly,
-; ENTER centre on the selection and follow it
 map_keys:
         ld hl,map_zs            ; X1 X2 X4 X8: M closer, N farther, round and round
         ld b,(hl)               ; (Balázs 2026-12-31; it was N only)
@@ -2257,7 +2271,6 @@ map_keys:
         call dr_add
         call map_xy
         sbc a,a
-        and 1
         ld (map_fol),a
         jp map_draw
 mk_step:    dw 0
@@ -2285,9 +2298,6 @@ ts_print:
 
 map_on:     db 0
 map_t:      db 0
-rose_old:   db 0
-mp_sx:      dw 0
-mp_sy:      db 0
 
 ; minefields: red checker dots, about 6 px apart at every zoom
 ; career, on the way from Malta: the patrol point, a white ring
@@ -2326,8 +2336,7 @@ map_spot:
         ld a,2
         call mk_ring
         ld bc,0x0101
-        ld a,2
-        jp mk_box
+        jp mk_b2
 
 ; the place a convoy was reported for (evt.asm): a white cross
 ul_map: ld hl,(ul_h)            ; L = hour | 0x80, H = x
