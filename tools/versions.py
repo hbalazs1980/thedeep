@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('365', '2027. jan. 1.', '1 Jan 2027',
+  ['Az A3-as plakátról lekerült az „Új változat” szalag; a játék nem változott'],
+  ['The "New version" ribbon is taken off the A3 poster; the game is unchanged']),
  ('364', '2027. jan. 1.', '1 Jan 2027',
   ['Az A3-as plakát és a kézikönyv címlapja új, holdfényes rajzot kapott; a játék nem változott'],
   ['The A3 poster and the title page of the manual have a new moonlit drawing; the game is unchanged']),

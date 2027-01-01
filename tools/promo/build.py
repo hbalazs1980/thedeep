@@ -38,7 +38,6 @@ T = {
          '6 különleges bevetés: akna, fénykép, emberi torpedó', 'Olasz tengeralattjárók, sortűz, olajcsel, vészjavítás',
          'Radar, aknazárak, köd, vihar, repülők, kórházhajó', 'Kiképzés 18 leckében, hadinapló, dicsőséglista'],
   burst=['35', 'KÜLDETÉS!'],
-  newver='ÚJ VÁLTOZAT 2027',
   shots=[('hu_torpedo', 'PERISZKÓP: TORPEDÓTALÁLAT!'), ('hu_agyu', 'ÁGYÚVAL, ALKONYATKOR'), ('hu_bombak', 'MÉLYSÉGI BOMBÁK')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
@@ -86,7 +85,6 @@ T = {
          '6 special operations: mines, photographs, divers', 'Italian submarines, salvoes, oil decoy, repairs at sea',
          'Radar, minefields, fog, gales, aircraft, hospital ship', 'Training in 18 lessons, patrol log, hall of fame'],
   burst=['35', 'MISSIONS!'],
-  newver='NEW VERSION 2027',
   shots=[('en_torpedo', 'PERISCOPE: TORPEDO HIT!'), ('en_agyu', 'DECK GUN AT DUSK'), ('en_bombak', 'DEPTH CHARGES')],
   band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
@@ -244,8 +242,6 @@ def poster(lang, bleed=3, cover=False):
     else:
         feats_or_title = (f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin:4.5mm 4mm 0;'
                           f'font-size:4.3mm;font-weight:700;color:#fff">{feats}</div>')
-    new = '' if cover else f'''<div class="abs" style="right:{b+12}mm;top:{b+29}mm;transform:rotate(4deg);background:#e0203a;color:#fff;border:.9mm solid #fff;padding:1.6mm 6mm 1.9mm;
-  font-family:'Inter Display';font-weight:900;font-style:italic;font-size:11mm;line-height:1;letter-spacing:.3mm;box-shadow:1.2mm 1.2mm 0 #020812">{t['newver']}</div>'''
     html = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="page">
 <div class="abs" style="left:0;top:{-32}mm;width:{W}mm;height:{W*1.04:.1f}mm">{scene('ps', night=True)}</div>
 <div class="abs" style="left:0;top:{256+b}mm;width:{W}mm;height:{12}mm;background:linear-gradient(to bottom,rgba(7,6,28,0),#07061c 92%)"></div>
@@ -259,7 +255,7 @@ def poster(lang, bleed=3, cover=False):
 <div class="abs" style="left:0;width:{W}mm;top:{b+112}mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
   font-size:10.5mm;letter-spacing:1.6mm;color:#fff4c8;-webkit-text-stroke:.3mm #140626;text-shadow:.8mm .8mm 0 #140626,0 0 2.5mm #ff4fa3,0 0 7mm #140626">{t['sub']}</div>
 <div class="abs" style="right:{b+10}mm;top:{b+205}mm">{burst(t['burst'], 46)}</div>
-{new}<!-- copy -->
+<!-- copy -->
 <div class="abs" style="left:{b+14}mm;width:{297-28}mm;top:{b+265}mm;color:#fff">
  <div style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:8.4mm;color:#ffd65a;letter-spacing:.2mm;text-align:center;
    text-shadow:.6mm .6mm 0 #b03a6a">{t['tag']}</div>
