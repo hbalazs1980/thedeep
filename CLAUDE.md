@@ -1249,4 +1249,5 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 ## BUILD 363: one poster only (Balázs 2027-01-01 18:22)
 - The second poster of 361-362 (opening picture of the game, fbposter.py) was deleted at his wish: "Inkabb a regi maradjon meg." Do not bring it back.
 - The A3 poster has the screens tools/promo/shots/<lang>_*.png (BUILD 360), 18 lessons, 6 operations, 17 decorations (7 career, 6 bonus, 4 operations): keep them up to date.
-- Its logo is enterprise_128_logo.svg (ONE TWO EIGHT) with the text 128 beside it (he wants both); the J-card keeps the small ENTERPRISE logo.
+- Its logo is enterprise_128_logo.svg (ONE TWO EIGHT) WITHOUT a text 128 beside it; the J-card keeps the small ENTERPRISE logo.
+- BUILD 364 (18:28 "Kicsit frissitsd a rajzot, hogy egybol lehessen latni hogy uj verziorol van szo"): scene(night=True) = the same composition by moonlight, bigger boat with the periscope out of the water, British bombers in the Italian searchlight, ribbon ÚJ VÁLTOZAT 2027 (not on the manual cover). The J-card keeps the sunset.

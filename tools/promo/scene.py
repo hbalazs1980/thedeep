@@ -1,7 +1,15 @@
 import random, math
 from ships import sil
-def scene(p, W=1000, H=1040, reticle=True, k=0.42):
-    """Painted 80s box-art scene. p = id prefix."""
+def bomber(x, y, w, rot, col):
+    """Blenheim from the front: two engines (British: the searchlight and flak are Italian)"""
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({w/100})" fill="{col}"><path d="M-50 -5 L-8 1 L8 1 L50 -5 L50 -3.5 L8 6 L-8 6 L-50 -3.5Z"/>'
+            '<ellipse cx="0" cy="1" rx="6" ry="8"/><circle cx="-17" cy="1" r="4.6"/><circle cx="17" cy="1" r="4.6"/>'
+            '<path d="M-1.2 -16 L1.2 -16 L1.8 -4 L-1.8 -4Z"/><path d="M-15 -7.5 H15 V-6 H-15Z"/>'
+            '<g fill="none" stroke="#cfe6ff" stroke-opacity=".35" stroke-width=".7"><circle cx="-17" cy="1" r="9"/><circle cx="17" cy="1" r="9"/></g></g>')
+
+
+def scene(p, W=1000, H=1040, reticle=True, k=0.42, night=False):
+    """Painted 80s box-art scene. p = id prefix. night = the moonlit drawing of the poster (BUILD 364), else the sunset (J-card)."""
     R=random.Random(7)
     SY=760
     U=lambda y, _k=k: SY+(y-SY)*_k
@@ -35,29 +43,44 @@ def scene(p, W=1000, H=1040, reticle=True, k=0.42):
         o.append(f'<rect x="0" y="{y}" width="{W}" height="{h:.1f}" fill="#000"/>')
         y+=h+14-h*0.6; h*=1.35
     o.append('</mask></defs>')
+    if night:
+        d=''.join(o)
+        for a,b in [('#1d1450','#08173f'),('#5a1f6e','#0d3468'),('#b8325f','#17608f'),('#f2683c','#3aa0b4'),('"1" stop-color="#ffb347"/></linearGradient>\n<linearGradient id="'+p+'sun"','"1" stop-color="#b9ecdc"/></linearGradient>\n<linearGradient id="'+p+'sun"'),
+                    ('#fff3a0','#ffffff'),('#ffb13b','#e6f4ff'),('#ff3d6e','#8fc4e8'),('#2a4f86','#1c6a86'),('#173a6a','#0d4562'),('#0a2140','#06263c')]:
+            assert d.count(a)==1,a
+            d=d.replace(a,b)
+        o=[d]
     o.append(f'<rect width="{W}" height="{SY}" fill="url(#{p}sky)"/>')
     for i in range(160):
         x=R.uniform(0,W); yy=R.uniform(0,430)**1.0; r=R.choice([.8,.8,1,1.2,1.8])
         o.append(f'<circle cx="{x:.0f}" cy="{yy:.0f}" r="{r}" fill="#fff" opacity="{R.uniform(.35,1)*(1-yy/520):.2f}"/>')
     # retro sun
     o.append(f'<circle cx="640" cy="{SY}" r="270" fill="url(#{p}sun)" mask="url(#{p}sunmask)"/>')
-    # star shell
-    o.append(f'<path d="M120 590 C 118 620, 116 660, 114 700" stroke="#ffe2b0" stroke-opacity=".35" stroke-width="3" fill="none" stroke-dasharray="2 7"/>')
-    o.append(f'<circle cx="120" cy="580" r="110" fill="url(#{p}glow)"/><circle cx="120" cy="580" r="7" fill="#fff"/>')
-    o.append(f'<path d="M120 540 L124 576 L158 580 L124 584 L120 622 L116 584 L82 580 L116 576Z" fill="#fff" opacity=".9"/>')
+    if night:   # seas of the moon
+        for (x,y,q) in [(560,600,34),(610,565,24),(735,610,40),(690,545,18),(545,670,26),(800,690,30)]:
+            o.append(f'<ellipse cx="{x}" cy="{y}" rx="{q}" ry="{q*.72:.0f}" fill="#7fb4dc" opacity=".28" mask="url(#{p}sunmask)"/>')
+    else:
+        # star shell
+        o.append(f'<path d="M120 590 C 118 620, 116 660, 114 700" stroke="#ffe2b0" stroke-opacity=".35" stroke-width="3" fill="none" stroke-dasharray="2 7"/>')
+        o.append(f'<circle cx="120" cy="580" r="110" fill="url(#{p}glow)"/><circle cx="120" cy="580" r="7" fill="#fff"/>')
+        o.append(f'<path d="M120 540 L124 576 L158 580 L124 584 L120 622 L116 584 L82 580 L116 576Z" fill="#fff" opacity=".9"/>')
     # distant land: Sicily
     land='M0 {y} L0 690 L40 676 L80 684 L120 660 L150 640 L178 650 L210 628 L250 655 L290 668 L300 {y}Z'.format(y=SY)
-    o.append(f'<path d="{land}" fill="#3b1b4f" opacity=".85"/>')
-    o.append(f'<path d="M0 {SY} L0 720 L60 712 L110 724 L170 716 L190 740 L230 {SY}Z" fill="#2a1240"/>')
+    o.append(f'<path d="{land}" fill="{"#0c3456" if night else "#3b1b4f"}" opacity=".85"/>')
+    o.append(f'<path d="M0 {SY} L0 720 L60 712 L110 724 L170 716 L190 740 L230 {SY}Z" fill="{"#071f3a" if night else "#2a1240"}"/>')
     # searchlight from destroyer
     o.append(f'<polygon points="360,712 20,180 140,140" fill="url(#{p}beam)"/>')
     o.append(f'<polygon points="360,712 470,40 560,60" fill="url(#{p}beam)" opacity=".6"/>')
+    if night:   # bombers in the searchlight, flak
+        for (x,y,q) in [(60,610,13),(205,545,11),(395,600,14),(440,560,10),(120,655,9)]:
+            o.append(f'<circle cx="{x}" cy="{y}" r="{q*2.4:.0f}" fill="url(#{p}glow)"/><path d="M{x} {y-q} L{x+2} {y-2} L{x+q} {y} L{x+2} {y+2} L{x} {y+q} L{x-2} {y+2} L{x-q} {y} L{x-2} {y-2}Z" fill="#fff"/>')
+        o.append(bomber(285,578,125,-7,'#04101f')+bomber(130,568,95,-5,'#04101f')+bomber(415,640,72,-6,'#04101f'))
     # smoke plume of tanker
     for i in range(14):
         cx=700-i*12+R.uniform(-8,8); cy=690-i*32; r=26+i*7
         o.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r}" fill="url(#{p}smoke)"/>')
     # ships
-    SC='#12081e'
+    SC='#030c18' if night else '#12081e'
     o.append(sil('freighter',890,SY,.42,SC,p+'c1',flip=True))
     o.append(sil('tanker',700,SY,.72,SC,p+'c2',flip=True))
     o.append(sil('ldd',330,SY,.85,SC,p+'c3',flip=True))
@@ -71,8 +94,8 @@ def scene(p, W=1000, H=1040, reticle=True, k=0.42):
     o.append(f'<rect x="0" y="{SY}" width="{W}" height="{H-SY}" fill="url(#{p}sea)"/>')
     for i in range(10):
         yy=SY+4+i*i*2.2; ww=260-i*20
-        o.append(f'<rect x="{640-ww/2+R.uniform(-30,30):.0f}" y="{yy:.0f}" width="{ww}" height="{2+i*.3:.1f}" fill="#ffb347" opacity="{.55-i*.05:.2f}"/>')
-    o.append(f'<line x1="0" y1="{SY}" x2="{W}" y2="{SY}" stroke="#ffd9a0" stroke-width="2.5" opacity=".9"/>')
+        o.append(f'<rect x="{640-ww/2+R.uniform(-30,30):.0f}" y="{yy:.0f}" width="{ww}" height="{2+i*.3:.1f}" fill="{"#dff4ff" if night else "#ffb347"}" opacity="{.55-i*.05:.2f}"/>')
+    o.append(f'<line x1="0" y1="{SY}" x2="{W}" y2="{SY}" stroke="{"#d6fbff" if night else "#ffd9a0"}" stroke-width="2.5" opacity=".9"/>')
     # god rays
     for i in range(9):
         x=R.uniform(0,W); w=R.uniform(20,70); d=R.uniform(-120,120)
@@ -81,6 +104,7 @@ def scene(p, W=1000, H=1040, reticle=True, k=0.42):
     for (x,y) in [(250,U(880)),(300,U(960)),(205,U(930))]:
         o.append(f'<g transform="translate({x},{y}) rotate(15)"><rect x="-9" y="-12" width="18" height="24" rx="4" fill="#0a0f18" stroke="#5aa8c8" stroke-width="1.2"/></g>')
         for k in range(5):
+            if night and y-20-k*14<SY+6: continue   # no bubbles above the water
             o.append(f'<circle cx="{x+R.uniform(-6,6):.0f}" cy="{y-20-k*14:.0f}" r="{2+R.random()*2:.1f}" fill="none" stroke="#bfefff" stroke-opacity=".5"/>')
     o.append(f'<circle cx="180" cy="{U(1030)}" r="50" fill="#dff6ff" opacity=".18"/><circle cx="180" cy="{U(1030)}" r="28" fill="#fff" opacity=".25"/>')
     for k in range(40):
@@ -88,16 +112,18 @@ def scene(p, W=1000, H=1040, reticle=True, k=0.42):
         o.append(f'<circle cx="{180+math.cos(a)*d:.0f}" cy="{U(1030)+math.sin(a)*d*.8:.0f}" r="{R.uniform(1.5,6):.1f}" fill="none" stroke="#e8fbff" stroke-opacity=".6"/>')
     # torpedo tracks
     for (x2,y2) in [(760,U(800)),(840,U(820))]:
-        x1,y1=560,U(1050)
+        x1,y1=(610 if night else 560),U(1050)
         for k in range(26):
             t=k/25; x=x1+(x2-x1)*t+R.uniform(-5,5); y=y1+(y2-y1)*t+R.uniform(-5,5)
             o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{1.5+R.random()*3.5:.1f}" fill="none" stroke="#e8fbff" stroke-opacity="{.25+.5*t:.2f}"/>')
         a=math.degrees(math.atan2(y2-y1,x2-x1))
         o.append(f'<g transform="translate({x2},{y2}) rotate({a:.0f})"><rect x="-22" y="-4" width="34" height="8" rx="4" fill="#d9e4ea"/><rect x="-26" y="-6" width="5" height="12" fill="#8aa"/></g>')
+    sc=1.3 if night else 1.05   # night: the periscope reaches the surface
     # submarine, rim lit
-    o.append(sil('uclass',330,U(1080),1.05,'url(#'+p+'rim)',p+'s0',below=True,extra='opacity=".9" transform-origin="0 0"'))
-    o.append(f'<g transform="translate(3,4)">'+sil('uclass',330,U(1080),1.05,'#06121c',p+'s1',below=True)+'</g>')
+    o.append(sil('uclass',330,U(1080),sc,'url(#'+p+'rim)',p+'s0',below=True,extra='opacity=".9" transform-origin="0 0"'))
+    o.append(f'<g transform="translate(3,4)">'+sil('uclass',330,U(1080),sc,'#06121c',p+'s1',below=True)+'</g>')
     for k in range(18):
+        if night and U(960)-k*7<SY+6: continue
         o.append(f'<circle cx="{350+R.uniform(-25,25):.0f}" cy="{U(960)-k*7:.0f}" r="{R.uniform(1.5,4):.1f}" fill="none" stroke="#cdf3ff" stroke-opacity=".45"/>')
     # seabed
     bed=f'M0 {H} L0 {U(1230)} '+' '.join(f'L{x} {U(1230)+R.uniform(-20,15):.0f}' for x in range(40,W+40,40))+f' L{W} {H}Z'
