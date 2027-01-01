@@ -56,9 +56,10 @@ sayn:   call say
 ; ENTER pressed in the patrol view?  NZ
 enter:  ld a,(pic_on)
         or a
-        ld a,0
-        ret nz
-        KEYHIT K_ENTER
+        jr z,.k
+        xor a                   ; chart or page open: Z (until BUILD 359 it was NZ:
+        ret                     ; opening the chart laid a mine, took a photograph)
+.k:     KEYHIT K_ENTER
         ret
 ; carry: HL and DE closer than BC
 near:   or a

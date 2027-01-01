@@ -13,6 +13,13 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('360', '2027. jan. 1.', '1 Jan 2027',
+  ['Az aknarakó, a fényképező és az emberi torpedós különleges bevetésben a TAB térkép megnyitása olyan volt, mintha ENTER-t nyomtál volna: aknát rakott, fényképezett vagy indított; már nem teszi (4)',
+   'A TAB térképen a SPACE nem lő torpedót és nem kapcsolja a radaradót (eddig láthatatlanul megtette); a ; a térképen is kapcsolja a mélységmérőt; a G és a J becsukja a térképet, és megnyitja az irányzékot (7, 9)',
+   'Tanács a 32. küldetéshez: várd meg az éjszakát az átkeléssel (17)'],
+  ['In the special operations with mines, photographs and human torpedoes, opening the TAB chart worked as if ENTER had been pressed: it laid a mine, took a photograph or launched the divers; it no longer does (4)',
+   'On the TAB chart SPACE fires no torpedo and does not switch the radar transmitter (it did so unseen), ; switches the echo sounder on the chart too; G and J close the chart and open the gun sight (7, 9)',
+   'Advice for mission 32: wait for the night before you cross (17)']),
  ('359', '2027. jan. 1.', '1 Jan 2027',
   ['Az ágyú vagy a géppuska irányzékából a B megint a szokásos X4 nagyítású binokulárt nyitja, nem X1-est (9)'],
   ['From the sight of the gun or the Lewis gun B opens the binoculars at the usual X4 again, not at X1 (9)']),

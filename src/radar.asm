@@ -28,7 +28,7 @@ rad_keys:                       ; A = map_on
         call nz,rad_toggle
         pop af                  ; on the chart U picks a friendly ship
         or a
-        ret nz
+        jr nz,.ne
         KEYHIT K_U
         jr z,.ne
         ld a,(rad_tx)           ; switching on needs a radar fitted
@@ -49,7 +49,7 @@ rad_keys:                       ; A = map_on
         jp nz,rad_msg
         ld (echo_cnt),a
         ld de,y_eoff
-        ld a,1
+        dec a                   ; 1
         jp rad_msg
 ; Z: a radar is fitted (career: only from 1943, mission 25)
 rad_fitted:
@@ -104,7 +104,7 @@ rad_txt:
         ld a,2
         jp nz,rad_msg
         ld de,y_roff
-        ld a,1
+        dec a                   ; 1
 ; message line: DE = code3 text (copied to tut_buf, page 0/1), A = colour
 ; rad_msg moved to convrep.asm (2026-12-23: air alarms go to the radio log)
 

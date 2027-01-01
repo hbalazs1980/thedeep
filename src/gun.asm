@@ -154,11 +154,13 @@ gs_keys:
         or (hl)
         ld hl,view_mode
         or (hl)
-        jp nz,.x
+        jr nz,.st
         ld a,(sub_depth+1)
         cp 6
-        jp nc,.x
-        ld a,(gs_on)            ; Lewis sight: up / down raise / lower the
+        jr c,.ok
+.st:    call .x                 ; put away; G / J pressed on the chart (it closed
+        jr .g                   ; just now) still open a sight (BUILD 360)
+.ok:    ld a,(gs_on)            ; Lewis sight: up / down raise / lower the
         dec a                   ; ring sight (mg_ay = its row)
         jr z,.gun
         ld hl,mg_ay
@@ -181,28 +183,27 @@ gs_keys:
         jr z,.nu
         add hl,de
 .nu:    KEYTEST K_DOWN
-        jr z,.nd
-        or a
+        jr z,.nd                ; (carry is 0 all the way)
         sbc hl,de
 .nd:    ld de,200               ; 200 .. 5500 m
-        or a
         sbc hl,de
         jr nc,.n1
         ld hl,0
 .n1:    add hl,de
         ld de,GUN_RANGE+1
-        or a
         sbc hl,de
         jr c,.n2
         ld hl,-1
 .n2:    add hl,de
         ld (gs_rng),hl
-.g:     ld c,1                  ; G: gun sight, J: Lewis sight (Balázs
+.g:     ld hl,.done
+        push hl
+        ld c,1                  ; G: gun sight, J: Lewis sight (Balázs
         KEYHIT K_G              ; 2026-12-17: "hasonlóan a löveghez")
         jr nz,.k
         inc c
         KEYHIT K_J
-        jr z,.done
+        ret z
 .k:     ld a,(gs_on)
         cp c
         jr z,.x                 ; the same key again: back to the bridge
@@ -211,15 +212,13 @@ gs_keys:
         jr c,.on
         ld de,m_gsurf
         ld a,3
-        call post_msg
-        jr .done
+        jp post_msg
 .on:    ld a,c
         ld (gs_on),a
         ld a,1
         ld (zoom),a
-        xor a
-        ld (bino),a
-        ld (ext_view),a
+        ld hl,0                 ; ext_view and bino
+        ld (ext_view),hl
         jr .ff
 .x:     ld a,40                 ; ~2 s: a reflex SPACE fires no torpedo
         ld (gs_lk),a
@@ -229,8 +228,9 @@ gs_keys:
         ld (zoom),a             ; (until BUILD 358 they came up at X1)
 .ff:    ld a,2
         ld (force_full),a
-        ld a,1
+        dec a
         ld (need_pal),a
+        ret
 .done:  ld hl,gs_lk
         ld a,(hl)
         or a

@@ -201,12 +201,19 @@ game_loop:
         call map_keys
         KEYHIT K_ESC
         jr nz,.mcl
-        KEYHIT K_Y              ; the radar and the outside view: they went on behind
-        jr nz,.mcl              ; the chart, lesson 2 waited for an echo for ever
+        ld hl,(kpress+(K_G>>3)) ; Y, G, J, V, B close it and do their job: the radar
+        ld a,h                  ; and the outside view went on behind the chart,
+        or l                    ; lesson 2 waited for an echo for ever
+        and 1<<(K_Y&7)
+        ASSERT K_Y == K_G+8
+        jr nz,.mcl
+        KEYHIT K_J
+        jr nz,.mcl
         ld a,(kpress+(K_V>>3))  ; (so did B's binoculars)
         and 1<<(K_V&7)|1<<(K_B&7)
         ASSERT K_V>>3 == K_B>>3
         jr nz,.mcl
+        call input_reset        ; no torpedo from SPACE on the chart (BUILD 360)
 .nmesc:                         ; F3 (music on/off): kbd_edges, everywhere
         ld a,(in_reset)
         or a

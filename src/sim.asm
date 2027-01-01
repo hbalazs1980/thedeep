@@ -278,11 +278,9 @@ handle_input:
         call post_msg
         jr .ne
 .todi:  ld a,1
-        ld (engine),a
-        call beep
-        jr .ne
+        jr .te
 .toel:  xor a
-        ld (engine),a
+.te:    ld (engine),a
         call beep
 .ne:    KEYHIT K_C
         jr z,.nc
@@ -343,11 +341,12 @@ handle_input:
         call yc_hl
         KEYHIT K_V
         jr z,.nv
-        ld a,(ext_view)         ; off only when it is the picture we see: from
-        dec a                   ; the radar (bit 1) V opens it
+        ld hl,ext_view          ; off only when it is the picture we see: from
+        ld a,(hl)               ; the radar (bit 1) V opens it
+        dec a
         jr z,.vs
         ld a,1
-.vs:    ld (ext_view),a
+.vs:    ld (hl),a
         ld a,1
         ld (need_pal),a
         inc a                   ; both buffers (was 1: the other one kept the
@@ -414,6 +413,9 @@ handle_input:
         ; gun sight: every SPACE press fires (latched, so quick taps count);
         ; Lewis sight: fires while SPACE is held (Balazs 2026-12-17), a short
         ; burst each time the muzzle flash has died down (mg_fl)
+        ld a,(map_on)           ; on the chart nothing fires (unseen)
+        or a
+        jr nz,.nsp
         ld a,(gs_on)
         or a
         jr z,.ngs
@@ -454,17 +456,16 @@ handle_input:
         ld (sp_used),a
         call z,sv_fire          ; torpedo salvo, or radar transmitter in its view
 .nsp:   KEYHIT K_W
-        jr z,.nwk
+        ret z
         ld a,(sub_depth+1)
         cp 6
-        jr nc,.nwk
+        ret nc
         ld a,FX_KLAXON
-        ld b,PAN_C
-        call snd_play
-.nwk:   ret
+        jr beep.fx
 
 beep:
         ld a,FX_BEEP
+.fx:
         ld b,PAN_C
         jp snd_play
 

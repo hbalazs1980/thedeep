@@ -1237,3 +1237,11 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 ## BUILD 359: B from a gun sight (found by the Amiga thread)
 - gun.asm gs_keys .x (the sight put away by another view key) takes zoom from bino: B had set X4, .x made it X1.  Test: gsight.py ram lang (33 orders of G, J, B, V, Y, N, TAB;
   DP = depth, BL = ballast).  The sea differs in every run (R register): a boat left on the surface is bombed, floods and sinks below 6 m, where G and J are refused: not a fault.
+
+## BUILD 360: keys on the TAB chart (three of the points came from the x86 thread)
+- spcom.asm enter: with the chart or a page open (pic_on) it returned NZ = "ENTER pressed" since BUILD 303, so opening the chart laid a mine / took a photograph / launched the divers.
+  Now Z.  Test: mapk2.py, mapk3.py op ram lang (chart and pages change nothing in the record of the operation).
+- sim.asm: nothing fires while map_on (torpedo, gun, Lewis, radar transmitter); game.asm calls input_reset in every chart loop, so a SPACE let go after the chart closed does not fire either.
+  radar.asm: ; works on the chart (U picks a friendly ship there).  Y V B G J close the chart and open their view.
+- gun.asm gs_keys: a sight left open behind the chart is put away first (.st), then G / J are looked at in the same loop.  Everything after .g returns to .done by ret.
+- brk2.py: NIGHT=1 waits for the night east of the line: mission 32 on hard 3 of 3 finished runs home (the fourth ran out of robot steps).

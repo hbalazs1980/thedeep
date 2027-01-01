@@ -1,8 +1,8 @@
 # brk.py ram lang mission difficulty seed [naive] : a breakthrough played with the real keys only, by what the player can see
 # (contacts that are seen or heard, the radio, the gauges), from the start to the berth.  naive: on the surface all the way
-import sys,math; sys.path.insert(0,'/tmp/dt'); from nlib2 import *
+import sys,math,os; sys.path.insert(0,'/tmp/dt'); from nlib2 import *
 ram,lang,mn,df,seed=int(sys.argv[1]),sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]); naive='naive' in sys.argv
-e=game(ram,lang,mn-1,'b%d_%d_%d%s'%(mn,df,seed,'n'*naive)); e.poke('difficulty',df); e.poke('rnd_state',(seed*37+5)&255,(seed*91+7)&255); K=0
+e=game(ram,lang,mn-1,'b%d_%d_%d%s%s'%(mn,df,seed,'n'*naive,os.environ.get('NIGHT',''))); e.poke('difficulty',df); e.poke('rnd_state',(seed*37+5)&255,(seed*91+7)&255); K=0
 [e.poke('ships+%d'%(34*k),0) for k in range(10)]; e.poke('conv_wait',2,0)     # the patrol again, by this difficulty and seed
 PX,PY=e.SYM['PORT_X'],e.SYM['PORT_Y']; ang=lambda a:(a+32768)%65536-32768; ev=[]; dm=0; last=b''; au=-1; mnd=99999; sub=0; down=False; tq=0; lim=None
 def T(): return e.w16('mis_elapsed')
@@ -35,9 +35,9 @@ def surf():
         if e.b('sub_depth+1')<6 or e.b('mis_result'): break
         e.c('down 0D','down 3B','wait 30','up 0D','up 3B')
     if e.b('engine')==0: e.key('E',20)
-res=None
+res=None; NG=os.environ.get('NIGHT')     # NIGHT=1: wait for the night too
 ph=0; WX=(25500,56700); GX=(17000,62500)
-for i in range(2200):
+for i in range(4000):
     if e.b('mis_result') or e.b('title_mode'): break
     x,y=e.w16('sub_x'),e.w16('sub_y'); s=e.peek('ships',340); z=e.b('sub_depth+1'); fl=e.b('floor_d'); d=e.b('damage'); home=math.hypot(PX-x,PY-y)
     S=[(s[34*k+1],math.hypot((s[34*k+3]|s[34*k+4]<<8)-x,(s[34*k+6]|s[34*k+7]<<8)-y),s[34*k+19]) for k in range(10) if s[34*k] in (3,4)]
@@ -71,7 +71,8 @@ for i in range(2200):
     if ph==1:                                            # lie still and listen until they have gone by
         X,Y=x+math.sin(e.w16('sub_head')/65536*6.2832)*900,y-math.cos(e.w16('sub_head')/65536*6.2832)*900
         if heard<9000: got=True
-        if (got and heard>mh+900 and heard>5000) or T()-t1>150: ph=2; ev.append((T(),'go, heard %d'%heard))
+        if NG and not night and T()-t1<700: pass
+        elif (got and heard>mh+900 and heard>5000) or T()-t1>(700 if NG else 150): ph=2; ev.append((T(),'go, heard %d'%heard))
         mh=min(mh,heard) if heard<99999 else mh
     if ph==2:
         X,Y=GX
