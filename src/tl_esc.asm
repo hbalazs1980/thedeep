@@ -18,7 +18,18 @@ l_init: ld hl,256               ; no merchant, one escort (MR_NM, MR_NE)
         ret
 EX      equ 40*256
 EY      equ 200*256
-l_sec:  ld bc,900               ; the destroyer 2.5 km ahead, coming
+l_sec:  ld hl,tut_step          ; sunk before we found it: another one
+        ld a,(ships+SH_TYPE)
+        or (hl)
+        jr nz,.m
+        ld a,(L_MV)
+        or a
+        jr z,.m
+        xor a
+        ld (L_MV),a
+        ld hl,1
+        ld (conv_wait),hl
+.m:     ld bc,900               ; the destroyer 2.5 km ahead, coming
         ld de,-2300
         ld a,160
         call mv

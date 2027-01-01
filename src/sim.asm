@@ -343,9 +343,11 @@ handle_input:
         call yc_hl
         KEYHIT K_V
         jr z,.nv
-        ld a,(ext_view)
-        xor 1
-        ld (ext_view),a
+        ld a,(ext_view)         ; off only when it is the picture we see: from
+        dec a                   ; the radar (bit 1) V opens it
+        jr z,.vs
+        ld a,1
+.vs:    ld (ext_view),a
         ld a,1
         ld (need_pal),a
         inc a                   ; both buffers (was 1: the other one kept the
@@ -362,11 +364,16 @@ handle_input:
         ld a,(sub_depth+1)
         cp 6
         jr nc,.nb
-        ld a,(bino)             ; 0 -> 1, anything else -> 0 (a BUILD 243-245
-        sub 1                   ; save, loaded one byte off, left bino = 40:
-        sbc a,a                 ; xor 1 never closed the binoculars)
-        and 1
-        ld (bino),a
+        ld hl,(ext_view)        ; H = bino: 0 -> 1, anything else -> 0 (a save of
+        ld a,h                  ; BUILD 243-245, loaded one byte off, left 40); from
+        sub 1                   ; the outside view or the radar always the binoculars
+        sbc a,a                 ; (they went on behind it, unseen, until BUILD 357)
+        or l
+        jr z,.b0
+        ld a,1
+.b0:    ld h,a
+        ld l,0
+        ld (ext_view),hl
         ld (zoom),a
         ld a,1
         ld (need_pal),a

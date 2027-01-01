@@ -18,11 +18,30 @@ l_init: ld a,3                  ; three merchants
         ld hl,0xFFFF
         ld (conv_wait),hl
         ret
-l_sec:  ld bc,-2200             ; from the left, going our way
+l_sec:  ld a,(L_MV)             ; sailed 12 km away, or sunk: put ahead again
+        or a
+        jr z,.m
+        ld a,(tut_step)
+        cp 5
+        jr nc,.m
+        ld a,(ships+SH_TYPE)
+        or a
+        jr z,.nx
+        ld a,(ships+SH_DIST+1)
+        cp 12*1024/256
+        jr c,.m
+.nx:    xor a
+        ld (L_MV),a
+        ld hl,1
+        ld (conv_wait),hl
+.m:     ld bc,-2200             ; from the left, going our way
         ld de,-4600
         ld a,40
         call mv
-        ld a,(tut_step)
+        jr nz,.k
+        ld a,4
+        ld (ships+SH_DIST+1),a
+.k:     ld a,(tut_step)
         cp 4
         ret nz
         ld ix,ships             ; a merchant within 6 km?

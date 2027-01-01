@@ -343,10 +343,12 @@ br_entry:
         ld a,(mis_rec+MR_TYPE)
         cp MT_RUN
         jr z,.run
+        cp 11                   ; operations in the harbour (11..13): the guard
+        jr nc,.war              ; ships of the anchorage
         ld a,(mis_rec+MR_NM)    ; warships only
         or a
         jr nz,.esc
-        ld de,o_war_hu
+.war:   ld de,o_war_hu
         jr .esc
 .run:   ld de,o_rdd_hu
         ld a,(mis_rec+MR_FLAGS)

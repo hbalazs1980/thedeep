@@ -1222,3 +1222,14 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - Why the TAB was lost: kbd_latch threw a press away after 25 frames, and the chart's redraw (once a second) takes about 25: 1-2 of 50 taps vanished, any key.  Now 50.  Test: mapx.py.
 - map_on is in code2: robots must read it with pk2, not b().  Test: les2m.py (opens the chart at step 16).
 - KEY_NAMES: the keys the game reads itself (4 .. 0, O, I, ERASE) have no name, so they cannot be bound (found by the Amiga thread).
+
+## BUILD 358: second, narrower test round (Balázs 2027-01-01 03:03 "Inditsd a the deep kovetkezo koros javitast")
+- Lessons: a step must be able to end whatever the player did before it.  tut.asm tc_mv puts the target back (6 km away) or asks for a new one (gone), tc_sunk / tc_kil4 / tc_esub
+  the same; tut_back goes one step back (9: key 6 pressed again; 2: surfaced during the trim).  lestgt.asm mv_tgt, tl_esc, tl_rec, tl_map: L_MV = 0 and conv_wait = 1.
+  A condition returns Z = not done: after dec (hl) set the flags again.
+- View keys: B = binoculars from every view (ext_view 0), V from the radar = outside view; on the TAB chart Y, V, B close it first (V and B are in the same keyboard row: one test).
+- Orders page: MT_ >= 11 (harbour operations) say o_war.
+- Tests (test/robot323): home.py (every career mission to the berth and the debriefing), sph.py (operations with the way home), unexp.py (every key in every view and page), bino.py,
+  lost.py (lost key presses), les2jm.py / les3m.py (lessons with a random page opened at every step; MS = seed), deadend.py case lang (the dead ends; BD=old build/ to compare),
+  brk2.py ram lang mission difficulty seed (a breakthrough with real keys only: waits for the destroyers to go by; 13 of 15 home; sailing straight on: 5 of 15).
+  Robots need long waits at 128 KB: pages load from the disk, keys pressed meanwhile come late or not at all.

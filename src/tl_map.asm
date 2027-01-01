@@ -16,11 +16,30 @@ l_init: ld a,1
         ld hl,0
         ld (sub_spd),hl
         jp xc_clock_tod         ; how far one sees in the fog
-l_sec:  ld bc,3000
+l_sec:  ld a,(L_MV)             ; gone by, unheard: put ahead again
+        or a
+        jr z,.m
+        ld a,(tut_step)
+        cp 3
+        jr nc,.m
+        ld a,(ships+SH_TYPE)
+        or a
+        jr z,.nx
+        ld a,(ships+SH_DIST+1)
+        cp 9*1024/256
+        jr c,.m
+.nx:    xor a
+        ld (L_MV),a
+        ld hl,1
+        ld (conv_wait),hl
+.m:     ld bc,3000
         ld de,-7200
         ld a,144
         call mv
-        ld a,(tut_step)         ; she waits 8.3 km off until the third step
+        jr nz,.k
+        ld a,8*1024/256
+        ld (ships+SH_DIST+1),a
+.k:     ld a,(tut_step)         ; she waits 8.3 km off until the third step
         ld hl,0
         cp 2
         jr c,.go

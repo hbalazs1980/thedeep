@@ -13,6 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('358', '2027. jan. 1.', '1 Jan 2027',
+  ['A leckék szokatlan sorrendben játszva sem akadnak el: ha a célhajó a lépése előtt elsüllyed vagy messzire kerül, új jön (4., 6., 8., 10., 11., 12., 13., 15., 16., 18. lecke); ha a javítás korábban kész, vagy a 6 újbóli megnyomása leállítja, a lecke ehhez igazodik (9., 17.); a 2. lecke radaros lépése nyitott radarképnél is továbbmegy, és ha merülés közben feljössz, újra a merülést kéri (4)',
+   'A B a TAB térképen, a külső nézetben és a radar képén is a binokulárt mutatja, a radar képén a V a külső nézetet; eddig a háttérben, láthatatlanul kapcsoltak (9)',
+   'A kikötő elleni különleges bevetések eligazítása nem konvojkísérőkről beszél, hanem OLASZ HADIHAJÓKRÓL (4)',
+   'Kipróbált tanács az áttörésekhez: várd ki, hogy a rombolók elhaladjanak (17)'],
+  ['Lessons played in an unusual order no longer come to a dead end: if the target sinks before its step or gets far away, a new one comes (lessons 4, 6, 8, 10, 11, 12, 13, 15, 16, 18); if the repairs are finished early, or stopped by pressing 6 again, the lesson follows (9, 17); the radar step of lesson 2 also goes on with the radar view open, and if you surface during the dive it asks for the dive again (4)',
+   'B shows the binoculars from the TAB chart, the outside view and the radar view too, and V the outside view from the radar view; until now they switched unseen in the background (9)',
+   'The briefing of the special operations against the harbour speaks of ITALIAN WARSHIPS, not of convoy escorts (4)',
+   'Tested advice for the breakthroughs: wait until the destroyers have gone by (17)']),
  ('357', '2026. dec. 31.', '31 Dec 2026',
   ['A 2. lecke nem akad el többé: ha a TAB térkép nyitva maradt, az Y a térkép mögött kapcsolta be a radart, és a lecke hiába várt a visszhangra. Most az Y és a V becsukja a térképet, és megmutatja a radart, illetve a külső nézetet (4, 9)',
    'A TAB térképen nem vész el többé egy-egy rövid billentyűnyomás (9)',

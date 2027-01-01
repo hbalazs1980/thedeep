@@ -28,11 +28,20 @@ l_in:   db 0xFF
 c_ext:  ld a,(L_C)
         ld c,8
         jp c_ge
-c_rp:   ld a,(rp_on)
+c_rp:   ld a,(oil_on)           ; (repaired already)
+        or a
+        jp z,yes
+        ld a,(rp_on)
         or a
         ret
 c_dry:  ld a,(oil_on)
         or a
+        jp z,yes
+        ld a,(rp_on)            ; 6 again stopped the work: back to the step
+        or a                    ; that asks for it
         jp nz,no
-        jp yes
+        ld hl,tut_step
+        dec (hl)
+        ld (tut_t),a
+        jp no
         INCLUDE "gen/tl_oil.inc"

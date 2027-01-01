@@ -203,7 +203,9 @@ game_loop:
         jr nz,.mcl
         KEYHIT K_Y              ; the radar and the outside view: they went on behind
         jr nz,.mcl              ; the chart, lesson 2 waited for an echo for ever
-        KEYHIT K_V
+        ld a,(kpress+(K_V>>3))  ; (so did B's binoculars)
+        and 1<<(K_V&7)|1<<(K_B&7)
+        ASSERT K_V>>3 == K_B>>3
         jr nz,.mcl
 .nmesc:                         ; F3 (music on/off): kbd_edges, everywhere
         ld a,(in_reset)

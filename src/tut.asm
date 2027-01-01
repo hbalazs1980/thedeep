@@ -127,13 +127,13 @@ tut_cond:
 tut_ctab:   dw tc_rud, tc_slow, tc_tel, tc_stop, tc_back, tc_tel, tc_warp, tc_warp0, tc_flag                                ; lesson 0
             dw tc_look, tc_ahead, tc_bino, tc_nobino, tc_flag, tc_scale, tc_flag, tc_radar, tc_radcl, tc_radoff ; 1
             dw tc_perid, tc_elec, tc_dive, tc_hold, tc_echo, tc_deep, tc_echo0, tc_surf, tc_diesel ; 2
-            dw tc_tdep, tc_periu, tc_zoomx, tc_ship, tc_kill                       ; 3 (torpedo depth here since 2026-12-16)
+            dw tc_tdep, tc_periu, tc_zoomx, tc_ship, tc_kil4                       ; 3 (torpedo depth here since 2026-12-16)
             dw tc_dock                                                            ; 4
-            dw tc_gunf, tut_sink, tc_air      ; 5: the plane comes once the target sinks
+            dw tc_gunf, tc_sunk, tc_air      ; 5: the plane comes once the target sinks
             dw tc_d15, tc_gone, tc_surf, tc_d15, tc_gone, tc_surf, tc_flag        ; 6: wait till the plane has gone, surface, D (Balazs 2026-12-17)
-            dw tc_stat, tc_ack, tc_rep, tc_atk, tut_sink                          ; 7: 7 = answer (radio.asm)
+            dw tc_stat, tc_ack, tc_rep, tc_atk, tc_sunk                           ; 7: 7 = answer (radio.asm)
             dw tc_flag, tc_rp, tc_rpok                                            ; 8
-            dw tc_esee, tc_kill, tc_d20p, tc_oil                                  ; 9
+            dw tc_esee, tc_kils, tc_d20p, tc_oil                                  ; 9
             ASSERT ($-tut_ctab)/2 == TUT_N
 tc_ack:     ld hl,rq_ok         ; key 7 answered a radio message; the
             ld a,(hl)           ; "VETTEM" line stays a moment before the
@@ -144,10 +144,22 @@ tc_ack:     ld hl,rq_ok         ; key 7 answered a radio message; the
             ccf
             sbc a,a
             ret
-tc_rp:      ld a,(rp_on)        ; repair lesson: key 6
+tc_rp:      call tc_60          ; repair lesson: key 6, or nothing left to
+            ret nz              ; repair (pressed before the D page was read)
+            ld a,(rp_on)
             or a
             ret
-tc_rpok:    ld hl,sec_cond      ; every section at 60 % or more
+tc_rpok:    call tc_60
+            ret nz
+            ld a,(rp_on)        ; 6 pressed again stopped the work: back to
+            or a                ; the step that asks for it
+            jr nz,tc_60.n
+tut_back:   ld hl,tut_step
+            dec (hl)
+            xor a
+            ld (tut_t),a
+            ret
+tc_60:      ld hl,sec_cond      ; NZ: every section at 60 % or more
             ld b,6
 .l:         ld a,(hl)
             cp 60
@@ -158,7 +170,32 @@ tc_rpok:    ld hl,sec_cond      ; every section at 60 % or more
             ret
 .n:         xor a
             ret
-tc_esee:    ld a,(ships+(MAX_SHIPS-2)*SH_SIZE+SH_SEEN)  ; the submarine in sight
+tc_kils:    ld a,(score_n)      ; lesson 10: sunk
+            or a
+            ret nz
+            call tc_esub
+            xor a
+            ret
+; the Italian submarine sunk by others, dived, or farther than 6 km: a new one
+tc_esub:    ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+            ld a,(ix+SH_SINK)
+            or a
+            ret nz
+            ld a,(ix+SH_TYPE)
+            or a
+            jp z,es_new
+            ld a,(ix+SH_LOST)
+            or a
+            jp nz,es_new
+            ld a,(ix+SH_DIST+1)
+            cp 6144/256
+            ret c
+            jp es_new
+tc_esee:    ld a,(score_n)      ; (sunk already)
+            or a
+            ret nz
+            call tc_esub
+            ld a,(ships+(MAX_SHIPS-2)*SH_SIZE+SH_SEEN)  ; the submarine in sight
             dec a
             sub 1
             sbc a,a
@@ -215,7 +252,8 @@ tc_rep:     call tc_mv          ; the target 2 km ahead; reported (key 1)
             ld a,(rep_on)
             or a
             ret
-tc_atk:     ld a,(atk_sig)      ; attack signal (key 2)
+tc_atk:     call tc_mv
+            ld a,(atk_sig)      ; attack signal (key 2)
             or a
             ret
 tc_rud:     ld a,(rud_hold)     ; an arrow pressed (tap or hold)
@@ -292,6 +330,8 @@ tc_dive:    ld a,(sub_depth+1)
             jr nc,tc_yes
             jr tc_no
 tc_hold:    ld a,(sub_depth+1)  ; 10..20 m keel depth with the tanks near the red mark
+            cp 6                ; on the surface again: back to "flood, dive"
+            jp c,tut_back
             sub 10
             cp 11
             jr nc,tc_no
@@ -340,12 +380,9 @@ tc_radcl:   ld a,(ext_view)     ; radar view closed
             and 2
             jr z,tc_yes
             jr tc_no
-tc_radoff:  ld a,(ext_view)     ; view closed and not transmitting
-            and 2
-            ld b,a
-            ld a,(rad_tx)
-            or b
-            jr z,tc_yes
+tc_radoff:  ld a,(rad_tx)       ; not transmitting (in any view: with the radar
+            or a                ; opened again the step never ended, and did not
+            jr z,tc_yes         ; say why, until BUILD 357)
             jr tc_no
 tc_dock:    ld a,(docked)
             or a
@@ -377,12 +414,35 @@ tc_zoomx:   call tc_mv          ; step TUT_SHIP: the ship is already on its way
             jr tc_zoom
 tc_ship:    call tc_mv
             jr tc_fire
-tc_mv:      ld a,(tut_moved)
-            or a
+tc_sunk:    call tut_sink       ; lessons 6, 8: somebody is sinking
             ret nz
-            ld a,(ships+SH_TYPE)
+            call tc_mv
+            xor a
+            ret
+tc_kil4:    call tc_kill
+            ret nz
+            call tc_mv
+            xor a
+            ret
+; the target to her place; again when she has got 6 km away, and the next one
+; when she is gone (the step waited for her for ever, until BUILD 357)
+tc_mv:      ld a,(ships+SH_TYPE)
+            or a
+            ld a,(tut_moved)
+            jr nz,.is
             or a
             ret z
+            jp tut_ship
+.is:        or a
+            jr z,.put
+            ld a,(ships+SH_SINK)
+            or a
+            ret nz
+            ld a,(ships+SH_DIST+1)
+            cp 6144/256
+            ret c
+.put:       ld a,2236/256       ; (until the ships' own tick measures it)
+            ld (ships+SH_DIST+1),a
             ld (tut_moved),a
             ld hl,(sub_x)
             ld de,707
@@ -531,13 +591,19 @@ tt_init:
         ld (mis_rec+MR_FLAGS),a
         jp al_go
 .n8:    cp 9                    ; Italian submarine 2.5 km ahead on the surface:
-        jr nz,.n9               ; no torpedoes left, keeps up for a while
-        ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
+        jr nz,tt_n9               ; no torpedoes left, keeps up for a while
+es_new: ld ix,ships+(MAX_SHIPS-2)*SH_SIZE
         ld (ix+SH_TYPE),T_ESUB
         ld (ix+SH_HP),1
         ld (ix+SH_TONS),9
-        ld (ix+SH_OFFX),255
-        ld (ix+SH_OFFY),255
+        xor a
+        ld (ix+SH_STATE),a
+        ld (ix+SH_LOST),a
+        ld (ix+SH_SEEN),a
+        ld (ix+SH_DIST+1),9
+        dec a
+        ld (ix+SH_OFFX),a
+        ld (ix+SH_OFFY),a
         ld hl,(sub_x)
         ld de,1200
         add hl,de
@@ -555,7 +621,7 @@ tt_init:
         ld (ix+SH_TY),l
         ld (ix+SH_TY+1),h
         ret
-.n9:    cp 3
+tt_n9:  cp 3
         ret nz
         ; attack: at 10 m on the electric motor, slow ahead, periscope down
         xor a

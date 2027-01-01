@@ -4,7 +4,14 @@
 mv_tgt: ld a,(L_MV)
         or a
         jr z,.m
-        ld a,(ships+SH_DIST+1)
+        ld a,(ships+SH_TYPE)    ; sunk before she was needed: the next one
+        or a                    ; now, not in 15 minutes
+        jr nz,.a
+        ld (L_MV),a
+        ld hl,1
+        ld (conv_wait),hl
+        ret
+.a:     ld a,(ships+SH_DIST+1)
         cp 3584/256
         ret c
         ld a,(ships+SH_SINK)
