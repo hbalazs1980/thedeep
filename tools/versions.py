@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('361', '2027. jan. 1.', '1 Jan 2027',
+  ['A docs.sh az A3-as plakát mellett a Facebookra szánt álló posztert is elkészíti, magyarul és angolul; a játék nem változott'],
+  ['docs.sh makes the upright poster for Facebook beside the A3 poster, in Hungarian and English; the game is unchanged']),
  ('360', '2027. jan. 1.', '1 Jan 2027',
   ['Az aknarakó, a fényképező és az emberi torpedós különleges bevetésben a TAB térkép megnyitása olyan volt, mintha ENTER-t nyomtál volna: aknát rakott, fényképezett vagy indított; már nem teszi (4)',
    'A TAB térképen a SPACE nem lő torpedót és nem kapcsolja a radaradót (eddig láthatatlanul megtette); a ; a térképen is kapcsolja a mélységmérőt; a G és a J becsukja a térképet, és megnyitja az irányzékot (7, 9)',

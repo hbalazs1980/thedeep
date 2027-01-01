@@ -251,7 +251,7 @@ sudo pacman -S --needed chromium python-pillow python-img2pdf python-pypdf pytho
 ./docs.sh
 ```
 
-A hat PDF (magyar és angol kézikönyv, puskalap és egylapos „Első őrjárat” útmutató: `THEDEEP_elso_orjarat.pdf` / `THEDEEP_first_patrol.pdf`) a `build/docs/` könyvtárba kerül. A kézikönyvekben a tartalomjegyzék oldalszámos és kattintható, az oldalak alján oldalszám van, és a fejezetek könyvjelzőként is megjelennek (`tools/toc.py`, a `docs.sh` hívja). A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is; ezeket a `tools/promo/` készíti. Ha a `python-pypdf` vagy a `python-reportlab` hiányzik, a `docs.sh` szól, és a kézikönyveket tartalomjegyzék-oldalszámok nélkül készíti el. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
+A hat PDF (magyar és angol kézikönyv, puskalap és egylapos „Első őrjárat” útmutató: `THEDEEP_elso_orjarat.pdf` / `THEDEEP_first_patrol.pdf`) a `build/docs/` könyvtárba kerül. A kézikönyvekben a tartalomjegyzék oldalszámos és kattintható, az oldalak alján oldalszám van, és a fejezetek könyvjelzőként is megjelennek (`tools/toc.py`, a `docs.sh` hívja). A reklámplakát (A3, kifutóval) és a kazettaborító (nyomdai és otthoni A4-es változat) magyarul és angolul a `build/docs/promo/` mappába kerül, PNG-ben is (`promo/png/`); ezeket a `tools/promo/` készíti. Ugyanitt van a Facebookra szánt álló (4:5) poszter: `promo/png/THEDEEP_facebook_poszter_HU.png` és `_EN.png`. Ennek a fő képe a legutóbbi `./build.sh` nyitóképe, a sarkában a build száma áll. Ha a `python-pypdf` vagy a `python-reportlab` hiányzik, a `docs.sh` szól, és a kézikönyveket tartalomjegyzék-oldalszámok nélkül készíti el. Más helyre: `./docs.sh /út/a/mappához`. Másik böngészővel: `BROWSER=google-chrome ./docs.sh`. A szöveg a `docs/*.html` fájlokban van, a hajórajzokat a `tools/shipsvg.py` készíti (a `docs.sh` ezt is lefuttatja).
 
 ### Zenék és hangeffektek MP3-ban
 
@@ -273,7 +273,7 @@ A forrás felépítése:
 * `tools/land.py` – a szárazföld 64×64-es cellatérképe és a látóhatár-sziluettek adatai (`src/gen/land.inc`).
 * `tools/shipsvg.py` – a kézikönyv hajórajzai (`docs/img/ships/`).
 * `tools/finale.py` – a hadjárat végi győzelmi zárókép.
-* `tools/promo/` – a plakát és a kazettaborító (a `docs.sh` hívja).
+* `tools/promo/` – a plakát, a Facebook-poszter és a kazettaborító (a `docs.sh` hívja).
 * `tools/panel_gfx.py` – a műszerfal háttérképe, RLE-tömörítve.
 * `tools/mkdat.py` – összerakja a `THEDEEP.DAT`-ot.
 * `tools/jukebox.py` – emulátorszkriptet ír, amely felveszi a zenéket és a hangeffekteket (WAV); a `tools/hangok.sh` ebből csinál MP3-at.

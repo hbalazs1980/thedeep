@@ -19,6 +19,8 @@ python3 tools/versions.py
 # promo poster + cassette J-card (HU/EN) into $OUT/promo; also renders docs/img/cover_*.png,
 # the manuals' title pages. Needs Pillow and img2pdf (pip install img2pdf).
 BROWSER="$BROWSER" python3 tools/promo/render.py "$OUT/promo"
+# the 4:5 poster for Facebook (HU/EN) beside the pictures of the A3 poster
+BROWSER="$BROWSER" python3 tools/promo/fbposter.py "$OUT/promo/png"
 # manuals: clickable contents with page numbers, page numbers at the foot,
 # chapter bookmarks (tools/toc.py prints twice; needs pypdf + reportlab)
 # Without pypdf/reportlab the manuals are still printed, only without the TOC page numbers.
