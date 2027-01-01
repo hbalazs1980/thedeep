@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('362', '2027. jan. 1.', '1 Jan 2027',
+  ['Az új poszter A3-as méretben, PDF-ben és PNG-ben is elkészül, mint az első; a játék nem változott'],
+  ['The new poster is made in A3 too, as PDF and PNG like the first one; the game is unchanged']),
  ('361', '2027. jan. 1.', '1 Jan 2027',
   ['A docs.sh az A3-as plakát mellett a Facebookra szánt álló posztert is elkészíti, magyarul és angolul; a játék nem változott'],
   ['docs.sh makes the upright poster for Facebook beside the A3 poster, in Hungarian and English; the game is unchanged']),

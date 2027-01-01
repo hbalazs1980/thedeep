@@ -1249,3 +1249,4 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 ## BUILD 361: Facebook poster in docs.sh (Balázs 2027-01-01 "A docs.sh az eredeti posztert is allitsa elo, de ezt az ujat is.")
 - tools/promo/fbposter.py (HU + EN, promo/png/THEDEEP_facebook_poszter_*.png): opening picture of the last build (fb/hero.png without one), screens fb/<lang>_*.png of BUILD 360; take new
   screens when the panel or the top line changes.  The A3 poster stays (render.py); its text says 18 lessons now: keep the numbers of both posters up to date.
+- BUILD 362 ("Az uj poszter is ugyanolyan formatumban keszuljon mint a regi (pdf, png) ugyanabban a meretben"): fbposter.py makes THEDEEP_poszter_uj_* (A3 + bleed, PDF + PNG, with the list of features) and the 4:5 picture from one layout.
