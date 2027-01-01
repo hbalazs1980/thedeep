@@ -225,7 +225,8 @@ gs_keys:
         ld (gs_lk),a
         xor a
         ld (gs_on),a
-        ld (zoom),a
+        ld a,(bino)             ; B put the sight away: the binoculars are X4
+        ld (zoom),a             ; (until BUILD 358 they came up at X1)
 .ff:    ld a,2
         ld (force_full),a
         ld a,1

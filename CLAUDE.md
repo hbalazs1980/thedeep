@@ -1233,3 +1233,7 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
   lost.py (lost key presses), les2jm.py / les3m.py (lessons with a random page opened at every step; MS = seed), deadend.py case lang (the dead ends; BD=old build/ to compare),
   brk2.py ram lang mission difficulty seed (a breakthrough with real keys only: waits for the destroyers to go by; 13 of 15 home; sailing straight on: 5 of 15).
   Robots need long waits at 128 KB: pages load from the disk, keys pressed meanwhile come late or not at all.
+
+## BUILD 359: B from a gun sight (found by the Amiga thread)
+- gun.asm gs_keys .x (the sight put away by another view key) takes zoom from bino: B had set X4, .x made it X1.  Test: gsight.py ram lang (33 orders of G, J, B, V, Y, N, TAB;
+  DP = depth, BL = ballast).  The sea differs in every run (R register): a boat left on the surface is bombed, floods and sinks below 6 m, where G and J are refused: not a fault.

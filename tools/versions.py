@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('359', '2027. jan. 1.', '1 Jan 2027',
+  ['Az ágyú vagy a géppuska irányzékából a B megint a szokásos X4 nagyítású binokulárt nyitja, nem X1-est (9)'],
+  ['From the sight of the gun or the Lewis gun B opens the binoculars at the usual X4 again, not at X1 (9)']),
  ('358', '2027. jan. 1.', '1 Jan 2027',
   ['A leckék szokatlan sorrendben játszva sem akadnak el: ha a célhajó a lépése előtt elsüllyed vagy messzire kerül, új jön (4., 6., 8., 10., 11., 12., 13., 15., 16., 18. lecke); ha a javítás korábban kész, vagy a 6 újbóli megnyomása leállítja, a lecke ehhez igazodik (9., 17.); a 2. lecke radaros lépése nyitott radarképnél is továbbmegy, és ha merülés közben feljössz, újra a merülést kéri (4)',
    'A B a TAB térképen, a külső nézetben és a radar képén is a binokulárt mutatja, a radar képén a V a külső nézetet; eddig a háttérben, láthatatlanul kapcsoltak (9)',
