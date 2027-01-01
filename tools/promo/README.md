@@ -6,11 +6,6 @@ Minden kép 300 dpi-s, magyar (HU) és angol (EN) változatban.
 * `THEDEEP_poszter_HU_A3_kifutoval.pdf` / `_EN_`: A3 (297 × 420 mm), körben 3 mm kifutóval (a lap mérete 303 × 426 mm). Nyomdának ezt kell leadni. A2-re is felnagyítható, ott kb. 210 dpi lesz.
 * `png/THEDEEP_poszter_HU.png`: ugyanez képként (3579 × 5031 px).
 
-## Új poszter (a játék nyitóképével)
-* `THEDEEP_poszter_uj_HU_A3_kifutoval.pdf` / `_EN_`, `png/THEDEEP_poszter_uj_HU.png` / `_EN`: ugyanaz a méret, mint az első poszteré (A3, 3 mm kifutóval, 303 × 426 mm, 3579 × 5031 px).
-* `png/THEDEEP_facebook_poszter_HU.png` / `_EN.png`: 4:5 arányú kép (2160 × 2700 px) a telefonos hírfolyamhoz.
-* Külön: `python3 tools/promo/fbposter.py [mappa]`, más buildszámmal: `BUILDNO=360 python3 tools/promo/fbposter.py`.
-
 ## Kazettaborító (J-card)
 A méretek egy szabványos kazettatokhoz illenek. Magassága 101,6 mm, öt panelje balról jobbra (külső oldal):
 fül 15,9 · gerinc 12,7 · borító 63,5 · 4. panel 63,5 · 5. panel 62 mm, ez összesen 217,6 mm.

@@ -1246,7 +1246,7 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - gun.asm gs_keys: a sight left open behind the chart is put away first (.st), then G / J are looked at in the same loop.  Everything after .g returns to .done by ret.
 - brk2.py: NIGHT=1 waits for the night east of the line: mission 32 on hard 3 of 3 finished runs home (the fourth ran out of robot steps).
 
-## BUILD 361: Facebook poster in docs.sh (Balázs 2027-01-01 "A docs.sh az eredeti posztert is allitsa elo, de ezt az ujat is.")
-- tools/promo/fbposter.py (HU + EN, promo/png/THEDEEP_facebook_poszter_*.png): opening picture of the last build (fb/hero.png without one), screens fb/<lang>_*.png of BUILD 360; take new
-  screens when the panel or the top line changes.  The A3 poster stays (render.py); its text says 18 lessons now: keep the numbers of both posters up to date.
-- BUILD 362 ("Az uj poszter is ugyanolyan formatumban keszuljon mint a regi (pdf, png) ugyanabban a meretben"): fbposter.py makes THEDEEP_poszter_uj_* (A3 + bleed, PDF + PNG, with the list of features) and the 4:5 picture from one layout.
+## BUILD 363: one poster only (Balázs 2027-01-01 18:22)
+- The second poster of 361-362 (opening picture of the game, fbposter.py) was deleted at his wish: "Inkabb a regi maradjon meg." Do not bring it back.
+- The A3 poster has the screens tools/promo/shots/<lang>_*.png (BUILD 360), 18 lessons, 6 operations, 17 decorations (7 career, 6 bonus, 4 operations): keep them up to date.
+- Its logo is enterprise_128_logo.svg (ONE TWO EIGHT) with the text 128 beside it (he wants both); the J-card keeps the small ENTERPRISE logo.

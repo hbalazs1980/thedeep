@@ -18,6 +18,9 @@ def prepare_shots():
               'v5_hu_officer', 'v5_en_officer', 'v5_hu_hydro', 'v5_en_hydro', 'v26_hu_radon', 'v26_en_radon', 'v37_hu_fan', 'v37_en_fan']:
         top = 46 if n.startswith(('v26', 'v37')) else 86     # taller picture since the panel got row 13
         Image.open(os.path.join(img, n + '.png')).convert('RGB').crop((64, top, 704, 590)).save(os.path.join(SH, n + '.png'))
+    for l in ['hu', 'en']:   # the three screens of the poster, whole game screen (BUILD 360)
+        for n in ['torpedo', 'agyu', 'bombak']:
+            f = f'{l}_{n}.png'; Image.open(os.path.join(ROOT, 'tools', 'promo', 'shots', f)).convert('RGB').crop((64, 45, 704, 592)).save(os.path.join(SH, f))
     for l in ['hu', 'en']:   # gen62.py B: finished career with all 10 bonus tasks, MY UNIFORM
         Image.open(os.path.join(img, 'v62_%s_uni35.png' % l)).convert('RGB').crop((64, 138, 704, 538)).save(os.path.join(SH, l + '_final.png'))
 
@@ -30,12 +33,12 @@ T = {
   body='Átveszed a <b>HMS UNDERTOW</b> parancsnokságát: egy kis U-osztályú tengeralattjáróét a máltai 10. flottillánál. '
        'Periszkóppal és hidrofonnal kutatod fel az olasz és német konvojokat, Mk VIII torpedókkal támadod őket, '
        'és túléled a rombolók mélységi bombáit… ha elég mélyre merülsz.',
-  feats=['35 küldetéses karrier, 10 bónuszfeladat', 'Kadéttól sorhajókapitányig, 13 kitüntetés',
+  feats=['35 küldetéses karrier, 10 bónuszfeladat', 'Kadéttól sorhajókapitányig, 17 kitüntetés',
          'Éjszakai támadás, világítólövedék, elsötétítés', 'Flottaakciók: társ-tengeralattjárók és a Force K',
-         'Olasz tengeralattjárók vadásznak rád', 'Sortűz, olajcsel, vészjavítás a tengeren',
+         '6 különleges bevetés: akna, fénykép, emberi torpedó', 'Olasz tengeralattjárók, sortűz, olajcsel, vészjavítás',
          'Radar, aknazárak, köd, vihar, repülők, kórházhajó', 'Kiképzés 18 leckében, hadinapló, dicsőséglista'],
   burst=['35', 'KÜLDETÉS!'],
-  shots=[('v18_hu_attack', 'HÍD: RÁNK TÁMADNAK!'), ('v8_hu_nflare', 'ÉJSZAKA, VILÁGÍTÓLÖVEDÉK'), ('v5_hu_officer', 'ELIGAZÍTÁS MÁLTÁN')],
+  shots=[('hu_torpedo', 'PERISZKÓP: TORPEDÓTALÁLAT!'), ('hu_agyu', 'ÁGYÚVAL, ALKONYATKOR'), ('hu_bombak', 'MÉLYSÉGI BOMBÁK')],
   band='ENTERPRISE 128 · 128 KB RAM · SD-KÁRTYA VAGY LEMEZ · MAGYAR ÉS ANGOL NYELVEN',
   lang2='MAGYAR · ENGLISH',
   story_h='A KÜLDETÉS',
@@ -77,12 +80,12 @@ T = {
   body='Take command of <b>HMS UNDERTOW</b>, a small U-class submarine of the 10th Flotilla at Malta. '
        'Find Italian and German convoys by periscope and hydrophone, attack them with Mk VIII torpedoes, '
        'and survive the destroyers’ depth charges… if you dive deep enough.',
-  feats=['35-mission career, 10 bonus tasks', 'From Midshipman to Captain, 13 decorations',
+  feats=['35-mission career, 10 bonus tasks', 'From Midshipman to Captain, 17 decorations',
          'Night attacks, star shells, total blackout', 'Fleet actions with allied subs and Force K',
-         'Italian submarines hunt you', 'Salvoes, oil decoy, repairs at sea',
+         '6 special operations: mines, photographs, divers', 'Italian submarines, salvoes, oil decoy, repairs at sea',
          'Radar, minefields, fog, gales, aircraft, hospital ship', 'Training in 18 lessons, patrol log, hall of fame'],
   burst=['35', 'MISSIONS!'],
-  shots=[('v18_en_attack', 'BRIDGE: UNDER ATTACK!'), ('v8_en_nflare', 'NIGHT, STAR SHELL'), ('v5_en_officer', 'BRIEFING AT MALTA')],
+  shots=[('en_torpedo', 'PERISCOPE: TORPEDO HIT!'), ('en_agyu', 'DECK GUN AT DUSK'), ('en_bombak', 'DEPTH CHARGES')],
   band='ENTERPRISE 128 · 128 KB RAM · SD CARD OR DISK · ENGLISH AND HUNGARIAN',
   lang2='ENGLISH · MAGYAR',
   story_h='THE MISSION',
@@ -130,6 +133,14 @@ def ep_logo(w_mm, shadow=True):
     sh = f'box-shadow:{w_mm*0.025:.2f}mm {w_mm*0.035:.2f}mm 0 rgba(0,0,0,.5);' if shadow else ''
     return (f'<svg viewBox="0 0 336 80" width="{w_mm}mm" height="{h:.2f}mm" style="display:block;background:#000;{sh}">'
             f'{_LOGO_IN}</svg>')
+
+
+_L128 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'enterprise_128_logo.svg')).read()
+
+
+def ep128_logo(w_mm):
+    """the ENTERPRISE ONE TWO EIGHT logo for a dark ground (the same as on the EPSUITE poster), for the A3 poster"""
+    return f'<svg viewBox="60 0 4464 1415" width="{w_mm}mm" height="{w_mm * 1415 / 4464:.2f}mm" style="display:block">{_L128[_L128.find(">") + 1:_L128.rfind("</svg>")]}</svg>'
 
 
 FONTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
@@ -209,8 +220,8 @@ def burst(txt, size_mm, rot=-12):
             '</svg>')
 
 
-def shot(name, w_mm, cap=None, frame=True, capsize=3.2):
-    h = w_mm * 504 / 640
+def shot(name, w_mm, cap=None, frame=True, capsize=3.2, ph=504):
+    h = w_mm * ph / 640
     f = 'border:1.6mm solid #111;border-radius:2.5mm;box-shadow:0 0 0 .5mm #6a6a7a, 1.2mm 1.6mm 0 #000' if frame else ''
     c = f'<div class="pix" style="color:#ffd65a;font-size:{capsize}mm;text-align:center;margin-top:1.4mm;letter-spacing:.2mm">{cap}</div>' if cap else ''
     return (f'<div style="width:{w_mm+ (3.2 if frame else 0)}mm"><div style="{f};overflow:hidden;background:#000">'
@@ -224,7 +235,7 @@ def poster(lang, bleed=3, cover=False):
     b = bleed
     css = FONTS + f'@page {{ size:{W}mm {H}mm }} .page {{ position:relative; width:{W}mm; height:{H}mm; overflow:hidden; background:#07061c }}'
     feats = ''.join(f'<div style="display:flex;gap:2mm;align-items:baseline;margin-bottom:1.6mm"><span style="color:#ff9a1a;font-size:4.2mm">▶</span><span>{f}</span></div>' for f in t['feats'])
-    shots = ''.join(shot(n, 78, c) for n, c in t['shots'])
+    shots = ''.join(shot(n, 72, c, ph=547) for n, c in t['shots'])
     if cover:
         feats_or_title = (f'<div style="margin-top:5mm;text-align:center;font-family:\'Inter Display\';font-weight:900;font-style:italic;'
                           f'font-size:11mm;letter-spacing:.8mm;color:#9fdcff;text-shadow:.8mm .8mm 0 #2b1a7a">{t["manual"]}</div>')
@@ -235,11 +246,11 @@ def poster(lang, bleed=3, cover=False):
 <div class="abs" style="left:0;top:{-32}mm;width:{W}mm;height:{W*1.04:.1f}mm">{scene('ps')}</div>
 <div class="abs" style="left:0;top:{256+b}mm;width:{W}mm;height:{12}mm;background:linear-gradient(to bottom,rgba(7,6,28,0),#07061c 92%)"></div>
 <!-- top band -->
-<div class="abs" style="left:0;top:0;width:{W}mm;height:{b+13}mm;background:#07061c"></div>
-<div class="abs" style="left:0;top:{b+13}mm;width:{W}mm;height:5mm">{stripes(100,6)}</div>
-<div class="abs" style="left:{b+9}mm;top:{b+2.5}mm">{ep_logo(56)}</div>
-<div class="abs pix" style="left:{b+70}mm;top:{b+3.6}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">128</div>
-<div class="abs pix" style="right:{b+10}mm;top:{b+3.2}mm;color:#9fdcff;font-size:7.4mm;letter-spacing:1mm">{t['lang2']}</div>
+<div class="abs" style="left:0;top:0;width:{W}mm;height:{b+19}mm;background:#07061c"></div>
+<div class="abs" style="left:0;top:{b+19}mm;width:{W}mm;height:5mm">{stripes(100,6)}</div>
+<div class="abs" style="left:{b+9}mm;top:{b+2}mm">{ep128_logo(49)}</div>
+<div class="abs pix" style="left:{b+63}mm;top:{b+6}mm;color:#ffd65a;font-size:7.4mm;letter-spacing:1.3mm">128</div>
+<div class="abs pix" style="right:{b+10}mm;top:{b+6}mm;color:#9fdcff;font-size:7.4mm;letter-spacing:1mm">{t['lang2']}</div>
 <!-- logo -->
 <div class="abs" style="left:{b+24}mm;top:{b+20}mm">{chrome('pt', 25, 76, 250, 96, 36, 25, 88)}</div>
 <div class="abs" style="left:0;width:{W}mm;top:{b+112}mm;text-align:center;font-family:'Inter Display';font-weight:900;font-style:italic;
@@ -249,7 +260,7 @@ def poster(lang, bleed=3, cover=False):
 <div class="abs" style="left:{b+14}mm;width:{297-28}mm;top:{b+265}mm;color:#fff">
  <div style="font-family:'Inter Display';font-weight:900;font-style:italic;font-size:8.4mm;color:#ffd65a;letter-spacing:.2mm;text-align:center;
    text-shadow:.6mm .6mm 0 #b03a6a">{t['tag']}</div>
- <div style="font-size:4.15mm;line-height:1.42;margin:3mm 0 0;text-align:center;color:#e8e4ff">{t['body']}</div>
+ <div style="font-size:3.95mm;line-height:1.5;margin:3.4mm 0 0;text-align:center;color:#e8e4ff">{t['body']}</div>
  <div style="display:flex;justify-content:space-between;margin-top:5mm">{shots}</div>
  {feats_or_title}
 </div>
