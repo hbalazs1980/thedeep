@@ -996,13 +996,15 @@ contact:
 
 ; pen of the aim mark (aim.asm; the room is here, before the aligned tables):
 ; white, dark when the rows it stands in burn (white is a flame there)
+; (not at night: dark on the dark sky nobody would see it)
 aim_pen:
-        ld a,(pv_c3)            ; (band 11, the palette of the last picture)
-        push hl
-        ld hl,pal_buf+47
-        sub (hl)
-        pop hl
+        ld a,(tod_idx)          ; (is_night)
+        sub 10
+        cp 31
         ld a,3
+        jr nc,.n
+        ld a,(cld_bb)           ; 3: nothing burns in the picture (fire_pal)
+.n:     cp 3
         ret z
         ld a,1
         ret

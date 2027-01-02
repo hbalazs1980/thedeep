@@ -427,6 +427,8 @@ gs_bx:  ld a,(hl)
         ld l,a
         ld a,h
         ld h,d
+        cp 3                    ; white: dark while something burns (the ring
+        call z,aim_pen          ; sight would flicker as the flames)
         call fill_box
         pop hl
         inc hl

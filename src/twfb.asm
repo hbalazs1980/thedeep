@@ -105,6 +105,9 @@ tw_np:  ld de,(flash_t)         ; (the flash owns the palette)
         ld a,(pv_c2)
         jr c,.s
         ld c,a
+        ld a,(gs_on)            ; in a gun sight the gun would shine
+        or a
+        jr nz,.d
         ld a,(fog)
         cp 3
         ld a,(tod_idx)          ; (is_night)
@@ -124,6 +127,5 @@ tw_np:  ld de,(flash_t)         ; (the flash owns the palette)
 .l:     ld (hl),a
         add hl,de
         djnz .l
-        ld a,1
-        ld (pal_req),a
+        ld (pal_req),a          ; (a colour: never 0)
         ret

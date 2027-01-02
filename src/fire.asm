@@ -35,11 +35,12 @@ ship_fire:
         pop bc
         ld (ix+SH_PING),c
 sf_one:
-        ld a,(ix+SH_SINK)       ; flames go out once a third of the hull is
+        ld c,(ix+SH_SINK)
+        ld a,c                  ; flames go out once a third of the hull is
         cp 80                   ; under, at every zoom alike (Balázs: X4
         sbc a,a                 ; showed only smoke, the bridge still fire)
         ld (sf_on),a
-        ld a,(ix+SH_SINK)
+        ld a,c
         or a
         ld b,3                  ; sinking: three fires
         jr nz,.go
@@ -239,10 +240,9 @@ boom:   cp 29
         srl a
 .b:     srl a
         inc a
-        cp 3                    ; far away still a spark
-        jr nc,.f
-        ld a,3
-.f:     cp 20                   ; (a near ship: not a wall of fire)
+        inc a
+        inc a                   ; far away still a spark
+        cp 20                   ; (a near ship: not a wall of fire)
         jr c,.c
         ld a,20
 .c:     ld (sf_fh),a
@@ -260,14 +260,16 @@ boom:   cp 29
 ; HL - 2 tw; heights fh * (1,2,3,2,1) / 2 + flicker
 sf_tong:
         ld a,(sf_tw)
-        add a,a
+        add a,a                 ; (no carry)
         ld e,a
         ld d,0
-        or a
         sbc hl,de
         ld b,5
 .tg:    push bc
         push hl
+        ld de,-320              ; beside the picture: no band burns
+        add hl,de
+        jp c,.tn
         ld hl,sf_th
         ld e,b
         ld d,0
@@ -410,6 +412,11 @@ fire_pal:
         ld a,(pv_c3)
         dec c
         jr nz,.set              ; gone out: normal colour
+        ld c,a
+        ld a,(hp_cur+3)         ; the hospital ship is white too: no flicker, she
+        rla                     ; would be orange (only a little warmer)
+        ld a,c
+        jr c,.st
         ld a,b                  ; from the tips down: red, orange, yellow,
 .mx:    cp 4                    ; pale (not in a flash: 3); every other picture the colour above
         adc a,0
@@ -419,14 +426,12 @@ fire_pal:
         inc a
         add a,b
         ex de,hl
-        ld hl,sf_col
-        add a,l
+        ld h,high sf_col
+        add a,low sf_col
         ld l,a
-        adc a,h
-        sub l
-        ld h,a
         ld a,(hl)
         ex de,hl
+.st:    and 0xDF                ; (a little less blue)
 .set:   ld (hl),a
         ld a,1
         ld (pal_req),a
@@ -489,18 +494,22 @@ sf_bulge:   db 0,1,2,3,3,2,1,0
 sf_bt:      db 5,6,7,8,9,10,11,12,13,14,15,16,0
 sf_cur:     ds 12               ; = sf_bt+13: band now coloured
 sf_col:     db 0x59,0x4B,0x4B,0x7B,0xDF ; orange-red, orange (twice), yellow, pale yellow
-sf_seed:    db 0
-sf_fh:      db 0
-sf_tw:      db 0
-sf_wl:      db 0
-sf_wat:     db 0
-sf_on:      db 0
-sf_cut:     db 0
-sf_x:       dw 0
-sf_y:       db 0
-sf_ph:      db 0
-sf_row:     db 0
-sf_fade:    db 0
+            ASSERT high sf_col == high (sf_col+4)
+; only while a fire is drawn: they share the place of the variables of the
+; dials' needles (panel.asm)
+sf_seed     equ nd_ang
+sf_fh       equ nd_ang+1
+sf_tw       equ nd_ang+2
+sf_wl       equ nd_ang+3
+sf_wat      equ nd_ang+4
+sf_on       equ nd_ang+5
+sf_cut      equ nd_ang+6
+sf_x        equ nd_ang+7        ; word
+sf_y        equ nd_ang+9
+sf_ph       equ nd_ang+10
+sf_row      equ nd_ang+11
+sf_fade     equ nd_ang+12
+            ASSERT db_x0+2-nd_ang >= 13
 sf_any:     db 2
 sf_band:    ds 17
 

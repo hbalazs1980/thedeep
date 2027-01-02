@@ -331,11 +331,9 @@ dial_needle:
 ; A = angle, IX = dial: draw needle (red) + hub (black)
 needle_draw:
         ld (nd_ang),a
-        ld a,(ix+2)
-        ld (nd_x0),a
-        ld a,DIAL_CY
-        ld (nd_y0),a
-        ld a,(nd_ang)
+        ld l,(ix+2)
+        ld h,DIAL_CY
+        ld (nd_x0),hl           ; and nd_y0
         call sin_a
         ld hl,NEEDLE_L
         call mulsin
@@ -356,11 +354,9 @@ needle_draw:
         dec a
         ld e,a
         ld d,0
+        add a,3
         ld l,a
-        ld h,0
-        inc hl
-        inc hl
-        inc hl
+        ld h,d
         ld b,DIAL_CY-1
         ld c,3
         ld a,C_BLACK
@@ -369,10 +365,8 @@ needle_draw:
 ; Bresenham line in the mapped panel: nd_x0,nd_y0 -> nd_x1,nd_y1, colour A
 draw_line:
         ld (ln_col),a
-        ld a,(nd_x0)
-        ld (ln_x),a
-        ld a,(nd_y0)
-        ld (ln_y),a
+        ld hl,(nd_x0)           ; and nd_y0
+        ld (ln_x),hl
         ld a,(nd_x1)
         ld hl,nd_x0
         sub (hl)
@@ -403,11 +397,9 @@ draw_line:
         or a
         sbc hl,de
         ld (ln_err),hl
-.lp:    ld a,(ln_x)
-        ld e,a
+.lp:    ld de,(ln_x)            ; and ln_y
+        ld b,d
         ld d,0
-        ld a,(ln_y)
-        ld b,a
         ld a,(ln_col)
         call pset
         ld a,(ln_x)
@@ -701,6 +693,23 @@ db_x0:      dw 0
 
 ; ---------------------------------------------------------------------
 draw_map:
+        ; nothing blinks: first gone through without drawing (limit 0), only
+        ; the sum of the marks is made; when it is the old one all is there
+        ; (deep test 2027-01-02, as the TAB chart in BUILD 366)
+        xor a
+        call .lm
+        ld a,200
+        call map_redraw.lim
+        ld hl,(mp_h)
+        ld de,(mp_h0)
+        ld (mp_h0),hl
+        or a
+        sbc hl,de
+        ld a,(map_frame)
+        dec a
+        or h
+        or l
+        ret z
         ; erase marks drawn last time (restore chart background)
         ld hl,mp_list
         ld a,(mp_cnt)
@@ -710,35 +719,26 @@ draw_map:
 .el:    push bc
         ld b,(hl)               ; y
         inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)               ; DE = x0
+        ld a,(hl)               ; x0 - 64
         inc hl
         ld c,(hl)               ; size
         inc hl
         push hl
         ; bytes: x0>>2 .. (x0+size-1)>>2
-        push de
-        ld a,c
-        dec a
-        add a,e
-        ld l,a
-        ld a,d
-        adc a,0
-        ld h,a
-        srl h
-        rr l
-        srl h
-        rr l
-        pop de
-        srl d
-        rr e
-        srl d
-        rr e
-        ld a,l
+        ld e,a
+        dec c
+        add a,c
+        rra
+        srl a
+        inc c
+        srl e
+        srl e
         sub e
         inc a
         ld d,a
+        ld a,16
+        add a,e
+        ld e,a
         call restore_rect
         pop hl
         pop bc
@@ -755,8 +755,12 @@ draw_map:
         ld e,MAP_X0/4
         ld d,(320-MAP_X0)/4
         call restore_rect
-.fr:
-        ; origin & shift
+.fr:    jr .dr
+.lm:    call map_redraw.lim     ; view2.asm (code2)
+        ld h,a
+        ld l,a
+        ld (mp_h),hl
+.dr:    ; origin & shift
         ld a,(map_scale)
         ld e,a
         ld d,0
@@ -764,7 +768,7 @@ draw_map:
         add hl,de
         ld a,(hl)
         ld (mp_shift),a
-        ld a,(map_scale)
+        ld a,e
         cp 2
         jr z,.whole
         ld hl,(sub_x)
@@ -779,15 +783,9 @@ draw_map:
         ld (mp_oy),de
         ; area border (64 km = 64 px)
         ld b,16
-        ld de,MAP_CX-32
-        ld hl,MAP_CX+32
-        ld a,C_BLACK
-        call hline
+        call .ln
         ld b,79
-        ld de,MAP_CX-32
-        ld hl,MAP_CX+32
-        ld a,C_BLACK
-        call hline
+        call .ln
 .org:   ; port
         ld hl,PORT_X
         ld de,PORT_Y
@@ -850,6 +848,10 @@ draw_map:
         jr .sn
 .torps: call map_torps            ; code2 weapons.asm: torpedoes, the plane
         jp map_needles          ; convrep.asm: the sub, heading + view direction
+.ln:    ld de,MAP_CX-32
+        ld hl,MAP_CX+32
+        ld a,C_BLACK
+        jp hline
 
 ; cabin chart ray: B = dots (3 px apart, from the sub's mark)
 ; (convrep.asm map_ray stores A into mr_a1 / mr_a2 and C into mr_c first)
@@ -865,7 +867,7 @@ mr_a1:  ld a,0
         call sin_a
         ld hl,(mp_len)
         call mulsin
-        ld de,(mp_subpx)
+        ld de,(mp_px)           ; (the sub's: map_needles)
         add hl,de
         ld (mp_tx),hl
 mr_a2:  ld a,0
@@ -873,7 +875,7 @@ mr_a2:  ld a,0
         neg
         ld hl,(mp_len)
         call mulsin
-        ld de,(mp_subpy)
+        ld de,(mp_py)
         add hl,de
         ld b,l
         ld de,(mp_tx)
@@ -892,30 +894,17 @@ map_plot:
         ld (mp_size),a
         push de
         ld de,(mp_ox)
-        call dsub
         call mp_shift_hl
         ld de,MAP_CX
         add hl,de
         ld (mp_px),hl
         pop hl
         ld de,(mp_oy)
-        call dsub
         call mp_shift_hl
         ld de,MAP_CY
         add hl,de
         ld (mp_py),hl
-        ; remember sub position
-        ld a,(mp_size)
-        cp 3
-        jr nz,.ns
-        ld a,(mp_col)
-        cp C_BLACK
-        jr nz,.ns
-        ld hl,(mp_px)
-        ld (mp_subpx),hl
-        ld hl,(mp_py)
-        ld (mp_subpy),hl
-.ns:    ; clip: x 226..316, y 2..92
+        ; clip: x 226..316, y 2..92
         ld hl,(mp_px)
         ld de,226
         or a
@@ -1003,14 +992,29 @@ map_cross:
 mp_record:
         push af
         push hl
+        ld hl,(mp_h)
+        add hl,hl
+        ld a,(mp_col)
+        adc a,l
+        xor b
+        ld l,a
+        ld a,h
+        xor e
+        add a,c
+        ld h,a
+        ld (mp_h),hl
+        ld a,(hline_lim+1)      ; nothing is drawn now
+        or a
+        jr z,.x
         ld a,(mp_cnt)
         cp MP_MAX
-        jr nc,.x
+        jr nc,.f
+        ld l,a
         inc a
         ld (mp_cnt),a
-        dec a
+        ld a,l
         add a,a
-        add a,a
+        add a,l
         ld l,a
         ld h,0
         push de
@@ -1019,15 +1023,20 @@ mp_record:
         pop de
         ld (hl),b
         inc hl
-        ld (hl),e
-        inc hl
-        ld (hl),d
+        ld a,e
+        sub 64
+        ld (hl),a
         inc hl
         ld (hl),c
 .x:     pop hl
         pop af
         ret
-mp_shift_hl: ld a,(mp_shift)
+.f:     xor a                   ; too many to remember: next time the whole
+        ld (map_frame),a        ; chart is restored
+        jr .x
+mp_shift_hl:                    ; (HL - DE) >> mp_shift
+        call dsub
+        ld a,(mp_shift)
         ld b,a
 .s:     sra h
         rr l
@@ -1367,9 +1376,9 @@ mp_col:     db 0
 mp_size:    db 0
 mp_len:     dw 0
 mp_tx:      dw 0
-mp_subpx:   dw 0
-mp_subpy:   dw 0
-MP_MAX      equ 28
+mp_h:       dw 0                ; sum of the marks, of those on the chart
+mp_h0:      dw 0
+MP_MAX      equ 37
 mp_cnt:     db 0
 map_frame:  db 0
-mp_list:    ds MP_MAX*4
+mp_list:    ds MP_MAX*3+1

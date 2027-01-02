@@ -232,7 +232,7 @@ mx_dr:
         or a
         ret z
         cp 4
-        jr nc,.gate
+        jp nc,.gate
         ; the measuring marks: the length such a ship would have
         ld a,(td_ty)
         ld e,a
@@ -291,15 +291,16 @@ mx_dr:
         add hl,de
         call .bar
         jr .txt
-.bar:   push de                 ; a bar 2 px wide, 9 rows, through the horizon
-        ld bc,(HORIZON-4)*256+9
-        call .b1
+.bar:   push de                 ; a bar 2 px wide, 9 rows, down from the horizon
+        ld bc,HORIZON*256+9     ; (below it: above it a flame would colour it)
+        ld a,3
+        call .b2
         pop de
         ret
-.b1:    ex de,hl
+.b1:    call aim_pen            ; dark while something burns
+.b2:    ex de,hl
         ld hl,2
         add hl,de
-        ld a,3
         jp fill_box
 .gate:  ; the gate: fire when the middle of the ship is between its posts
         call td_lead

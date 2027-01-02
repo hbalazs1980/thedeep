@@ -1259,3 +1259,13 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - half_hd moved to convrep.asm. Labels: harbour distance and Ultra time start clear of their marks; the Ultra time goes left of the cross near the chart's right edge.
 - Room: page 0/1 5, code2 2, code3 0.
 - Tests: test/robot323/hred.py (ship before hills and sea, day and night), flick.py (which pixels change), chk.py (after many small redraws = drawn anew; what differs must only be the boat's own way).
+
+## BUILD 367: what else blinks or takes a wrong colour (Balázs 2027-01-02 01:07 "Ehhet hasonlo hibak keresesere indits egy alapos melytesztet")
+- Measure: blink.py / blink2.py / lf.py (every view, day and night): pixels that go A -> B -> A, B at most 30 pictures, heat map beside the picture. About 130 scenes. What is left is meant to move: flames, smoke, rain, waves, hydrophone noise, radar trace, masts of moving ships, stars of the lighthouse.
+- Cabin chart (panel.asm draw_map): gone through with map_redraw.lim 0 first, mp_record makes only a sum (mp_h: colour, place, size); same as last time (mp_h0) and map_frame 1: nothing is touched. mp_list has 3 bytes a mark (y, x - 64, size), 37 marks; more: the whole chart is restored next time. cabchk.py: many redraws = drawn anew.
+- Colour 3 is a flame's in burning bands. aim_pen (A = 3, Z; by day while cld_bb < 3: A = 1, NZ) is the pen of the aiming mark, the upper bar of the reticle, the director's gate, the ring sight. At night they stay 3 (dark ones cannot be seen). The director's two bars start at the horizon now.
+- fire.asm: a tongue whose middle is beside the picture (x >= 320) marks no band. hosp_mark sets bit 7 of hp_new+3 (band 31, not on the screen) = she is in the picture: the flames stand still in colour (pv_c3 and 0xDF).
+- twfb.asm tw_np: no pale colour 2 in a gun sight (the gun shone light blue at night).
+- sf_seed .. sf_fade share the place of nd_ang .. db_x0 (dials' needles). TRAP: a build with an "error:" line still writes a COM that hangs; look for it before running robots.
+- TAB chart: a mark that really moves is away for 1-2 pictures while its rows are drawn again (at X4 time and zoom: about once a second). Left as it is.
+- Room: code before the tables 1 byte, page 0/1 5, code2 2, code3 0, mex 0, twb 1.

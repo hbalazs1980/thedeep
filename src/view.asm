@@ -228,6 +228,8 @@ band_hi:    db 0                ; last row cleared in this picture
 ; Not a band with land (colour 2) anywhere in it: the whole hill would be red
 ; (Balázs 2027-01-01: "Itt miért piros a hegy?"); her crosses stay grey there.
 hosp_mark:                      ; rs_y = y0, rs_h = H (sprite rows 0..31)
+        ld hl,hp_new+3          ; band 31 (not on the screen): she is in the picture,
+        set 7,(hl)              ; a fire's colour stands still (fire_pal)
         ld bc,22*256+30
         call .rng
         ld bc,4
@@ -938,14 +940,19 @@ draw_reticle:
         ld (hl_ymin),hl
         ret
 .draw:  ; vertical line (pixels 159,160: byte 39 pixel 3, byte 40 pixel 0)
-        ld hl,WIN+20*ROWB+39    ; rows 20-45: still there unless something was
-        ld b,26/2               ; cleared or drawn above row 46
-        ld a,(hl_ymin)
-        cp 46
-        jr c,.up
-        ld a,(band_lo)
-        cp 46
-.up:    call c,vbar
+        ; rows 20-45: dark while something burns, as the aiming mark, or its
+        ; end flickers in the colour of the flames (deep test 2027-01-02)
+        call aim_pen
+        jr z,.up
+        ld bc,20*256+26
+        ld de,159
+        ld hl,160
+        call fill_box
+        jr .lo
+.up:    ld hl,WIN+20*ROWB+39
+        ld b,26/2
+        call vbar
+.lo:
         ; the lower bar is still there unless rows were cleared or drawn there
         ld a,(hl_ymax)          ; (the gun sight's box overwrites it)
         ld hl,band_hi

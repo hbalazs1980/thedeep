@@ -13,6 +13,15 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('367', '2027. jan. 2.', '2 Jan 2027',
+  ['A műszerfal kis térképe nem villan másodpercenként: csak akkor rajzolódik újra, ha valami elmozdult',
+   'Égő hajó mellett nappal nem villognak a célzójelek: sötétek, amíg tűz van a képen (11)',
+   'Az égő hajó melletti kórházhajó nem villog narancsszínben; a képen kívüli tűz nem színezi át a vonalat',
+   'Éjjel a löveg nem világít kéken, amikor torpedó fut'],
+  ['The small chart on the panel no longer blinks every second: it is drawn again only when something has moved',
+   'By day the aiming marks no longer flicker beside a burning ship: they are dark as long as there is a fire in the picture (11)',
+   'A hospital ship beside a burning ship no longer flickers orange; a fire outside the picture does not colour the line',
+   'At night the deck gun no longer shines blue while a torpedo is running']),
  ('366', '2027. jan. 2.', '2 Jan 2027',
   ['A kórházhajó mögött a hegyek nem válnak pirossá (14.)', 'A teljes térkép jelei nem villognak: csak az rajzolódik újra, ami elmozdult'],
   ['The hills behind the hospital ship no longer turn red (14)', 'The marks on the full chart no longer blink: only what has moved is drawn again']),
