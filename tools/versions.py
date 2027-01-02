@@ -13,6 +13,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 # (builds, date HU, date EN, [items HU], [items EN])
 ROWS = [
+ ('368', '2027. jan. 2.', '2 Jan 2027',
+  ['Az O célpontváltás akkor is működik, ha egy hajó pont a kép közepén van: eddig az visszavette a ▼ jelet (11)'],
+  ['O (next target) also works with a ship right in the middle of the picture: she used to take the ▼ mark back (11)']),
  ('367', '2027. jan. 2.', '2 Jan 2027',
   ['A műszerfal kis térképe nem villan másodpercenként: csak akkor rajzolódik újra, ha valami elmozdult',
    'Égő hajó mellett nappal nem villognak a célzójelek: sötétek, amíg tűz van a képen (11)',

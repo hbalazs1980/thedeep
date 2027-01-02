@@ -1269,3 +1269,8 @@ the card: "Kapcsoló, és ritkább hibák"; "A default beallitas legyen a "be"".
 - sf_seed .. sf_fade share the place of nd_ang .. db_x0 (dials' needles). TRAP: a build with an "error:" line still writes a COM that hangs; look for it before running robots.
 - TAB chart: a mark that really moves is away for 1-2 pictures while its rows are drawn again (at X4 time and zoom: about once a second). Left as it is.
 - Room: code before the tables 1 byte, page 0/1 5, code2 2, code3 0, mex 0, twb 1.
+
+## BUILD 368: O did not change the target (Balázs 2027-01-02 11:57 "Itt nem működik "o"-val a célpontválasztás (9. küldetés)")
+- aim.asm: the ship locked by O counts 0, but a ship within 1.4 degrees of the middle counted 0 as well and, earlier in the slots, took the mark back in the next picture. Now every other ship counts 1 or more: only the locked one is 0. With one ship in the window O keeps the mark (it was away for one picture) and locks her.
+- Test: test/robot323/okey.py (seven directions / numbers of ships; every O = the next ship, and it stays).
+- Room: page 0/1 4, code before the tables 0.

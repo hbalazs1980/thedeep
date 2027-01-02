@@ -49,7 +49,8 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         neg
 .p:     cp 21                   ; within ~28 degrees of the view centre
         jr nc,.n
-        ld e,a
+        inc a                   ; 1..21: only the locked ship may count 0 (one
+        ld e,a                  ; dead ahead took the mark back from O's choice)
         ld d,0x80               ; D: bit 7 = locked (C bit 7: last one locked)
         KEYHIT K_O              ; O: the next ship in slot order after the
         jr z,.ns                ; last one, round, and it stays locked while
@@ -57,6 +58,7 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         and 0x7F                ; "billentyűvel is lehessen váltani")
         sub b
         dec a
+        and 0x7F                ; the last one itself: 7F, when she is alone
         jr .np
 .ns:    ld a,c                  ; the last target counts at half its angle,
         and 0x7F                ; so the mark stays on one ship and does not
@@ -90,10 +92,8 @@ aim_draw:                       ; (view_overlay calls gun_draw first)
         ret nz                  ; the range of the ship picked here
         ld ix,(aim_ix)
         ; lead (1/65536 turns) = Vt * sin(course - bearing) * 117 / 64
-        ld a,(ix+SH_BRG+1)
-        ld b,a
         ld a,(ix+SH_HEAD)
-        sub b
+        sub (ix+SH_BRG+1)
         call sin_a
         push af                 ; sign of the lead
         bit 7,a
